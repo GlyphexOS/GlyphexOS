@@ -1,0 +1,43 @@
+/*
+ * GlyphexOS - installed packages (apps and home managers).
+ *
+ * A package is a ZIP archive with the extension .gxa containing a manifest
+ * (manifest.ini), an icon and Lua code. Apps live in ~/Apps, home managers in
+ * ~/Homes. See docs/sdk/packages.md.
+ */
+#ifndef GLYPHEX_PACKAGES_H
+#define GLYPHEX_PACKAGES_H
+
+#include <stdbool.h>
+#include <stdint.h>
+#include <glyphex/gfx.h>
+
+enum pkg_type { PKG_APP = 0, PKG_HOME = 1 };
+
+struct package {
+    char id[64];             /* reverse-DNS, unique: org.glyphex.atrium */
+    char name[48];
+    char version[24];
+    char author[64];
+    char description[192];
+    char entry[64];          /* Lua file to run, default main.lua */
+    char icon[64];           /* image inside the archive, default icon.png */
+    char permissions[128];   /* declared, comma separated (informational in API 1) */
+    char path[192];          /* archive on disk */
+    enum pkg_type type;
+    int  api;                /* minimum API level */
+    bool valid;
+    char error[128];         /* why it cannot be used, if !valid */
+    uint32_t size;           /* archive size in bytes */
+};
+
+int  packages_scan(void);                          /* (re)read ~/Apps and ~/Homes; returns count */
+int  packages_count(void);
+const struct package *packages_at(int index);
+const struct package *packages_find(const char *id);
+int  packages_count_type(enum pkg_type type);
+/* Package icon scaled to size x size (cached; do not free). NULL if none. */
+const struct gfx_image *packages_icon(const char *id, int size);
+const char *packages_type_name(enum pkg_type type);
+
+#endif

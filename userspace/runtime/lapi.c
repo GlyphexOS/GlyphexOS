@@ -1,0 +1,630 @@
+/*
+ * GlyphexOS - Lua API: everything except graphics (docs/sdk/lua-api.md).
+ */
+#define LOG_TAG "lapi"
+#include "runtime_internal.h"
+#include <glyphex/paths.h>
+#include <glyphex/settings.h>
+#include <glyphex/packages.h>
+#include <glyphex/books.h>
+#include <glyphex/powermon.h>
+#include <glyphex/hwstatus.h>
+#include <glyphex/config.h>
+#include <glyphex/vfs.h>
+#include <glyphex/fb.h>
+#include <glyphex/time.h>
+#include <glyphex/klog.h>
+#include <glyphex/kprintf.h>
+#include <glyphex/kernel.h>
+
+#include <stdlib.h>
+#include <string.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <sys/stat.h>
+
+extern size_t heap_used(void);
+extern size_t heap_total(void);
+int lapi_push_image(lua_State *L, struct gfx_image *img);
+
+#define SETF_S(k, v) (lua_pushstring(L, (v)), lua_setfield(L, -2, (k)))
+#define SETF_I(k, v) (lua_pushinteger(L, (lua_Integer)(v)), lua_setfield(L, -2, (k)))
+#define SETF_B(k, v) (lua_pushboolean(L, (v)), lua_setfield(L, -2, (k)))
+
+static int fail(lua_State *L, const char *msg)
+{
+    lua_pushnil(L);
+    lua_pushstring(L, msg);
+    return 2;
+}
+
+/* ------------------------------------------------------------ gx (base) */
+
+static int g_log(lua_State *L)
+{
+    struct gx_proc *p = proc_of(L);
+    klog(KLOG_INFO, p->pkg.id, "%s", luaL_checkstring(L, 1));
+    return 0;
+}
+static int g_warn(lua_State *L)
+{
+    struct gx_proc *p = proc_of(L);
+    klog(KLOG_WARN, p->pkg.id, "%s", luaL_checkstring(L, 1));
+    return 0;
+}
+static int g_exit(lua_State *L)
+{
+    struct gx_proc *p = proc_of(L);
+    ksnprintf(p->result, sizeof(p->result), "%s", luaL_optstring(L, 1, ""));
+    lua_pushlightuserdata(L, &gx_exit_sentinel);
+    return lua_error(L);
+}
+static int g_delay(lua_State *L)
+{
+    struct gx_proc *p = proc_of(L);
+    lua_Integer ms = luaL_checkinteger(L, 1);
+    p->waiting = true;
+    vTaskDelay(pdMS_TO_TICKS(CLAMP(ms, 0, 10000)));
+    p->waiting = false;
+    p->busy_since = uptime_ms();
+    return 0;
+}
+static int g_uptime(lua_State *L) { lua_pushinteger(L, uptime_ms()); return 1; }
+
+/* ------------------------------------------------------------ gx.event / gx.timer */
+
+static const char *const dirs[] = { "", "left", "right", "up", "down" };
+
+static const char *const event_names[GXE_COUNT] = {
+    "none", "tap", "long_press", "swipe", "down", "move", "up", "resume", "pause", "timer",
+    "battery", "setting", "packages", "quit", "sleep", "wake",
+};
+const char *gx_event_name(int t) { return (t >= 0 && t < GXE_COUNT) ? event_names[t] : "none"; }
+
+static void push_event(lua_State *L, const struct gx_event *ev)
+{
+    lua_createtable(L, 0, 8);
+    SETF_S("type", gx_event_name(ev->type));
+    SETF_I("time", ev->time);
+    switch (ev->type) {
+    case GXE_TAP: case GXE_LONG_PRESS: case GXE_DOWN: case GXE_MOVE: case GXE_UP:
+        SETF_I("x", ev->x);
+        SETF_I("y", ev->y);
+        break;
+    case GXE_SWIPE:
+        SETF_I("x", ev->x); SETF_I("y", ev->y); SETF_I("x0", ev->x0); SETF_I("y0", ev->y0);
+        SETF_S("dir", dirs[ev->dir < 5 ? ev->dir : 0]);
+        break;
+    case GXE_TIMER:
+        SETF_I("id", ev->id);
+        break;
+    case GXE_SETTING:
+        SETF_S("key", ev->key);
+        break;
+    case GXE_RESUME:
+        SETF_S("result", ev->key);
+        SETF_B("failed", ev->id == 1);
+        break;
+    case GXE_PAUSE: case GXE_QUIT:
+        SETF_S("reason", ev->key);
+        break;
+    default:
+        break;
+    }
+}
+
+static int e_wait(lua_State *L)
+{
+    struct gx_proc *p = proc_of(L);
+    int timeout = lua_isnoneornil(L, 1) ? -1 : (int)luaL_checkinteger(L, 1);
+    struct gx_event ev;
+    if (!proc_wait_event(p, &ev, timeout)) return 0;
+    push_event(L, &ev);
+    return 1;
+}
+
+static int e_flush(lua_State *L)
+{
+    struct gx_proc *p = proc_of(L);
+    struct gx_event ev;
+    int n = 0;
+    while (xQueueReceive(p->q, &ev, 0) == pdTRUE) {
+        if (ev.type == GXE_QUIT) { xQueueSendToFront(p->q, &ev, 0); break; }
+        n++;
+    }
+    lua_pushinteger(L, n);
+    return 1;
+}
+
+static int t_start(lua_State *L)
+{
+    int id = proc_timer_start(proc_of(L), (uint32_t)CLAMP(luaL_checkinteger(L, 1), 0, 86400000),
+                              lua_toboolean(L, 2));
+    if (id < 0) return fail(L, "too many timers");
+    lua_pushinteger(L, id);
+    return 1;
+}
+static int t_stop(lua_State *L) { proc_timer_stop(proc_of(L), (int)luaL_checkinteger(L, 1)); return 0; }
+
+/* ------------------------------------------------------------ gx.package (own package) */
+
+static int pk_read(lua_State *L)
+{
+    struct gx_proc *p = proc_of(L);
+    size_t len;
+    char *d = p->zip ? zip_read_name(p->zip, luaL_checkstring(L, 1), &len) : NULL;
+    if (!d) return fail(L, "not in the package");
+    lua_pushlstring(L, d, len);
+    free(d);
+    return 1;
+}
+static int pk_files(lua_State *L)
+{
+    struct gx_proc *p = proc_of(L);
+    lua_newtable(L);
+    for (int i = 0; p->zip && i < zip_count(p->zip); i++) {
+        lua_pushstring(L, zip_name(p->zip, i));
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 1;
+}
+
+static void push_package(lua_State *L, const struct package *p)
+{
+    lua_createtable(L, 0, 12);
+    SETF_S("id", p->id); SETF_S("name", p->name); SETF_S("type", packages_type_name(p->type));
+    SETF_S("version", p->version); SETF_S("author", p->author); SETF_S("description", p->description);
+    SETF_S("path", p->path); SETF_S("permissions", p->permissions); SETF_I("api", p->api);
+    SETF_I("size", p->size); SETF_B("valid", p->valid);
+    if (!p->valid) SETF_S("error", p->error);
+}
+
+/* ------------------------------------------------------------ gx.fs */
+
+/* Relative paths are relative to the package's data directory. */
+static const char *fs_path(lua_State *L, int i, char *buf, size_t n)
+{
+    const char *path = luaL_checkstring(L, i);
+    if (path[0] == '/') return path;
+    ksnprintf(buf, n, GX_DATA_DIR "/%s/%s", proc_of(L)->pkg.id, path);
+    return buf;
+}
+
+static int fs_read(lua_State *L)
+{
+    char b[256];
+    const char *path = fs_path(L, 1, b, sizeof(b));
+    struct stat st;
+    if (stat(path, &st) < 0) return fail(L, "no such file");
+    if (st.st_size > 64 * 1024 * 1024) return fail(L, "file too large");
+    char *d = malloc((size_t)st.st_size + 1);
+    ssize_t n = d ? vfs_read_file(path, d, (size_t)st.st_size) : -1;
+    if (n < 0) { free(d); return fail(L, "read error"); }
+    lua_pushlstring(L, d, (size_t)n);
+    free(d);
+    return 1;
+}
+static int fs_write(lua_State *L)
+{
+    char b[256];
+    const char *path = fs_path(L, 1, b, sizeof(b));
+    size_t len;
+    const char *data = luaL_checklstring(L, 2, &len);
+    if (vfs_write_file(path, data, len, lua_toboolean(L, 3)) < 0) return fail(L, "write error");
+    lua_pushboolean(L, 1);
+    return 1;
+}
+static int fs_list(lua_State *L)
+{
+    char b[256];
+    const char *path = fs_path(L, 1, b, sizeof(b));
+    vfs_dir_t *d;
+    if (vfs_opendir(path, &d) < 0) return fail(L, "cannot open directory");
+    lua_newtable(L);
+    struct vfs_dirent de;
+    int i = 0;
+    while (vfs_readdir(d, &de) > 0) {
+        if (!strcmp(de.name, ".") || !strcmp(de.name, "..")) continue;
+        lua_createtable(L, 0, 2);
+        SETF_S("name", de.name);
+        SETF_B("dir", de.type == 4);
+        lua_rawseti(L, -2, ++i);
+    }
+    vfs_closedir(d);
+    return 1;
+}
+static int fs_stat(lua_State *L)
+{
+    char b[256];
+    struct stat st;
+    if (stat(fs_path(L, 1, b, sizeof(b)), &st) < 0) return 0;
+    lua_createtable(L, 0, 3);
+    SETF_I("size", st.st_size);
+    SETF_I("mtime", st.st_mtime);
+    SETF_B("dir", S_ISDIR(st.st_mode));
+    return 1;
+}
+static int fs_mkdir(lua_State *L)
+{
+    char b[256];
+    lua_pushboolean(L, vfs_mkdir_p(fs_path(L, 1, b, sizeof(b)), 0755) == 0);
+    return 1;
+}
+static int fs_remove(lua_State *L)
+{
+    char b[256];
+    const char *path = fs_path(L, 1, b, sizeof(b));
+    lua_pushboolean(L, vfs_unlink(path) == 0 || vfs_rmdir(path) == 0);
+    return 1;
+}
+
+/* ------------------------------------------------------------ gx.power / gx.light */
+
+static int pw_battery(lua_State *L)
+{
+    struct pm_status s;
+    if (!powermon_status(&s)) return 0;
+    lua_createtable(L, 0, 10);
+    SETF_I("percent", s.percent); SETF_I("voltage_mv", s.voltage_mv); SETF_I("current_ma", s.current_ma);
+    SETF_I("power_mw", s.power_mw); SETF_B("charging", s.charging); SETF_B("usb", s.usb);
+    SETF_B("full", s.full); SETF_I("minutes_left", s.minutes_left); SETF_S("state", s.state);
+    return 1;
+}
+static int pw_sleep(lua_State *L) { (void)L; session_sleep(); return 0; }
+static int pw_action(lua_State *L, const char *key)
+{
+    char err[96];
+    if (settings_action(key, err, sizeof(err)) < 0) return fail(L, err);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+static int pw_poweroff(lua_State *L) { return pw_action(L, "system.power_off"); }
+static int pw_restart(lua_State *L) { return pw_action(L, "system.restart"); }
+
+static int li_get(lua_State *L)
+{
+    lua_createtable(L, 0, 3);
+    SETF_B("on", settings_get_int("light.on", 0) != 0);
+    SETF_I("brightness", settings_get_int("light.brightness", 30));
+    SETF_I("warmth", settings_get_int("light.warmth", 30));
+    return 1;
+}
+static int li_set(lua_State *L)
+{
+    luaL_checktype(L, 1, LUA_TTABLE);
+    char err[96], v[16];
+    static const char *const keys[][2] = { { "brightness", "light.brightness" }, { "warmth", "light.warmth" },
+                                          { "on", "light.on" } };
+    for (unsigned i = 0; i < ARRAY_SIZE(keys); i++) {
+        int t = lua_getfield(L, 1, keys[i][0]);
+        if (t != LUA_TNIL) {
+            if (t == LUA_TBOOLEAN) ksnprintf(v, sizeof(v), "%d", lua_toboolean(L, -1));
+            else ksnprintf(v, sizeof(v), "%d", (int)luaL_checkinteger(L, -1));
+            if (settings_set(keys[i][1], v, err, sizeof(err)) < 0) return fail(L, err);
+        }
+        lua_pop(L, 1);
+    }
+    lua_pushboolean(L, 1);
+    return 1;
+}
+/* Temporary level while a slider is dragged (not saved). */
+static int li_preview(lua_State *L)
+{
+    light_set_percent((int)luaL_checkinteger(L, 1), (int)luaL_optinteger(L, 2, settings_get_int("light.warmth", 30)));
+    return 0;
+}
+
+/* ------------------------------------------------------------ gx.settings */
+
+static const char *const types[] = { "bool", "int", "enum", "action", "info" };
+
+static void push_value(lua_State *L, const struct setting *s)
+{
+    char v[160];
+    settings_get(s->key, v, sizeof(v));
+    switch (s->type) {
+    case SETTING_BOOL: lua_pushboolean(L, atoi(v) != 0); break;
+    case SETTING_INT: lua_pushinteger(L, atoi(v)); break;
+    case SETTING_ACTION: lua_pushnil(L); break;
+    default: lua_pushstring(L, v); break;
+    }
+}
+
+static void push_setting(lua_State *L, const struct setting *s)
+{
+    lua_createtable(L, 0, 16);
+    SETF_S("key", s->key); SETF_S("category", s->category); SETF_S("label", s->label);
+    SETF_S("help", s->help ? s->help : ""); SETF_S("type", types[s->type]);
+    if (s->type == SETTING_INT) {
+        SETF_I("min", s->min); SETF_I("max", s->max); SETF_I("step", s->step ? s->step : 1);
+    }
+    SETF_S("unit", s->unit ? s->unit : "");
+    if (s->def) SETF_S("default", s->def);
+    SETF_B("restart", s->flags & SETTING_RESTART);
+    SETF_B("advanced", s->flags & SETTING_ADVANCED);
+    SETF_B("future", s->flags & SETTING_FUTURE);
+    if (s->type == SETTING_ENUM) {
+        struct setting_option opts[48];
+        int n = settings_options(s, opts, 48);
+        char cur[96];
+        settings_get(s->key, cur, sizeof(cur));
+        const char *cur_label = NULL;
+        lua_createtable(L, n, 0);
+        for (int i = 0; i < n; i++) {
+            lua_createtable(L, 0, 2);
+            SETF_S("value", opts[i].value);
+            SETF_S("label", opts[i].label);
+            lua_rawseti(L, -2, i + 1);
+            if (!strcmp(opts[i].value, cur)) cur_label = opts[i].label;
+        }
+        lua_setfield(L, -2, "options");
+        if (cur_label) SETF_S("value_label", cur_label);
+    }
+    push_value(L, s);
+    lua_setfield(L, -2, "value");
+}
+
+static int st_categories(lua_State *L)
+{
+    int n = settings_category_count();
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) {
+        const struct setting_category *c = settings_category(i);
+        lua_createtable(L, 0, 4);
+        SETF_S("id", c->id); SETF_S("label", c->label); SETF_S("icon", c->icon);
+        SETF_S("description", c->description);
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 1;
+}
+static int st_list(lua_State *L)
+{
+    const char *cat = luaL_optstring(L, 1, NULL);
+    lua_newtable(L);
+    int k = 0;
+    for (int i = 0; i < settings_count(); i++) {
+        const struct setting *s = settings_at(i);
+        if (cat && strcmp(cat, s->category)) continue;
+        push_setting(L, s);
+        lua_rawseti(L, -2, ++k);
+    }
+    return 1;
+}
+static int st_describe(lua_State *L)
+{
+    const struct setting *s = settings_find(luaL_checkstring(L, 1));
+    if (!s) return 0;
+    push_setting(L, s);
+    return 1;
+}
+static int st_get(lua_State *L)
+{
+    const struct setting *s = settings_find(luaL_checkstring(L, 1));
+    if (!s) return 0;
+    push_value(L, s);
+    return 1;
+}
+static int st_set(lua_State *L)
+{
+    const char *key = luaL_checkstring(L, 1);
+    char v[96], err[128];
+    if (lua_isboolean(L, 2)) ksnprintf(v, sizeof(v), "%d", lua_toboolean(L, 2));
+    else ksnprintf(v, sizeof(v), "%s", luaL_tolstring(L, 2, NULL));
+    if (settings_set(key, v, err, sizeof(err)) < 0) return fail(L, err);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+static int st_action(lua_State *L)
+{
+    char err[128];
+    if (settings_action(luaL_checkstring(L, 1), err, sizeof(err)) < 0) return fail(L, err);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+/* ------------------------------------------------------------ gx.packages */
+
+static int pg_list(lua_State *L)
+{
+    const char *type = luaL_optstring(L, 1, NULL);
+    lua_newtable(L);
+    int k = 0;
+    for (int i = 0; i < packages_count(); i++) {
+        const struct package *p = packages_at(i);
+        if (type && strcmp(type, packages_type_name(p->type))) continue;
+        push_package(L, p);
+        lua_rawseti(L, -2, ++k);
+    }
+    return 1;
+}
+static int pg_get(lua_State *L)
+{
+    const struct package *p = packages_find(luaL_checkstring(L, 1));
+    if (!p) return 0;
+    push_package(L, p);
+    return 1;
+}
+static int pg_launch(lua_State *L)
+{
+    char err[160];
+    if (runtime_launch(luaL_checkstring(L, 1), luaL_optstring(L, 2, ""), err, sizeof(err)) < 0)
+        return fail(L, err);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+static int pg_rescan(lua_State *L)
+{
+    lua_pushinteger(L, packages_scan());
+    struct gx_event ev = { .type = GXE_PACKAGES, .time = uptime_ms() };
+    session_broadcast(&ev);
+    return 1;
+}
+
+/* ------------------------------------------------------------ gx.system / gx.time */
+
+static int sy_info(lua_State *L)
+{
+    lua_createtable(L, 0, 12);
+    SETF_S("name", GLYPHEX_NAME); SETF_S("version", GLYPHEX_VERSION); SETF_S("codename", GLYPHEX_CODENAME);
+    SETF_S("build", g_build_info); SETF_I("api", GX_API_LEVEL); SETF_S("device", "Kobo Clara HD (N249)");
+    SETF_I("uptime_ms", uptime_ms());
+    SETF_I("memory_free", heap_total() - heap_used()); SETF_I("memory_total", heap_total());
+    struct vfs_statfs sf;
+    if (vfs_statfs("/", &sf) == 0) {
+        SETF_I("storage_free", sf.blocks_free * sf.block_size);
+        SETF_I("storage_total", sf.blocks * sf.block_size);
+    }
+    SETF_I("screen_width", fb_width()); SETF_I("screen_height", fb_height()); SETF_I("dpi", 300);
+    struct gx_proc *p = proc_of(L);
+    SETF_I("memory_used", p->mem); SETF_I("memory_limit", p->mem_limit);
+    return 1;
+}
+static int sy_hardware(lua_State *L)
+{
+    lua_newtable(L);
+    for (int i = 0; i < hwstatus_count(); i++) {
+        const struct hw_item *it = hwstatus_get(i);
+        lua_createtable(L, 0, 3);
+        SETF_S("name", it->name); SETF_S("state", hwstatus_state_name(it->state)); SETF_S("detail", it->detail);
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 1;
+}
+static int sy_boot_menu(lua_State *L) { (void)L; session_request_boot_menu(); return 0; }
+static int sy_home(lua_State *L)
+{
+    char v[96];
+    settings_get("system.home", v, sizeof(v));
+    lua_pushstring(L, v);
+    return 1;
+}
+static int sy_set_home(lua_State *L)
+{
+    char err[128];
+    if (settings_set("system.home", luaL_checkstring(L, 1), err, sizeof(err)) < 0) return fail(L, err);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int tm_now(lua_State *L) { lua_pushinteger(L, (lua_Integer)time_wallclock()); return 1; }
+static int tm_valid(lua_State *L) { lua_pushboolean(L, time_wallclock_valid()); return 1; }
+static int tm_local(lua_State *L)
+{
+    if (!time_wallclock_valid()) return 0;
+    struct ktm t;
+    unix_to_ktm(time_wallclock() + (int64_t)settings_get_int("time.utc_offset", 0) * 60, &t);
+    lua_createtable(L, 0, 7);
+    SETF_I("year", t.year); SETF_I("month", t.mon); SETF_I("day", t.mday); SETF_I("hour", t.hour);
+    SETF_I("min", t.min); SETF_I("sec", t.sec); SETF_I("wday", t.wday);
+    return 1;
+}
+static int tm_clock(lua_State *L)
+{
+    if (!time_wallclock_valid()) { lua_pushstring(L, "--:--"); return 1; }
+    struct ktm t;
+    unix_to_ktm(time_wallclock() + (int64_t)settings_get_int("time.utc_offset", 0) * 60, &t);
+    char b[16];
+    if (settings_get_int("time.24h", 1)) ksnprintf(b, sizeof(b), "%02d:%02d", t.hour, t.min);
+    else ksnprintf(b, sizeof(b), "%d:%02d %s", t.hour % 12 ? t.hour % 12 : 12, t.min, t.hour < 12 ? "AM" : "PM");
+    lua_pushstring(L, b);
+    return 1;
+}
+
+/* ------------------------------------------------------------ gx.books */
+
+static void push_book(lua_State *L, const struct book *b)
+{
+    lua_createtable(L, 0, 8);
+    SETF_S("path", b->path); SETF_S("title", b->title); SETF_S("author", b->author);
+    SETF_S("format", b->format); SETF_I("size", b->size); SETF_I("mtime", b->mtime);
+    SETF_B("has_cover", b->has_cover);
+}
+static int bk_list(lua_State *L)
+{
+    if (books_count() == 0) books_scan();
+    lua_createtable(L, books_count(), 0);
+    for (int i = 0; i < books_count(); i++) {
+        push_book(L, books_at(i));
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 1;
+}
+static int bk_scan(lua_State *L) { lua_pushinteger(L, books_scan()); return 1; }
+static int bk_open(lua_State *L)
+{
+    luaL_checkstring(L, 1);
+    return fail(L, "Reading books is not available yet");
+}
+
+/* ------------------------------------------------------------ registration */
+
+static void lib(lua_State *L, const char *name, const luaL_Reg *fns)
+{
+    lua_newtable(L);
+    luaL_setfuncs(L, fns, 0);
+    lua_setfield(L, -2, name);
+}
+
+void lapi_open(lua_State *L, struct gx_proc *p)
+{
+    static const luaL_Reg base[] = {
+        { "log", g_log }, { "warn", g_warn }, { "exit", g_exit }, { "delay", g_delay }, { "uptime", g_uptime },
+        { NULL, NULL } };
+    static const luaL_Reg event[] = { { "wait", e_wait }, { "flush", e_flush }, { NULL, NULL } };
+    static const luaL_Reg timer[] = { { "start", t_start }, { "stop", t_stop }, { NULL, NULL } };
+    static const luaL_Reg fs[] = {
+        { "read", fs_read }, { "write", fs_write }, { "list", fs_list }, { "stat", fs_stat },
+        { "mkdir", fs_mkdir }, { "remove", fs_remove }, { NULL, NULL } };
+    static const luaL_Reg power[] = {
+        { "battery", pw_battery }, { "sleep", pw_sleep }, { "poweroff", pw_poweroff },
+        { "restart", pw_restart }, { NULL, NULL } };
+    static const luaL_Reg light[] = { { "get", li_get }, { "set", li_set }, { "preview", li_preview },
+                                      { NULL, NULL } };
+    static const luaL_Reg settings[] = {
+        { "categories", st_categories }, { "list", st_list }, { "describe", st_describe }, { "get", st_get },
+        { "set", st_set }, { "action", st_action }, { NULL, NULL } };
+    static const luaL_Reg packages[] = {
+        { "list", pg_list }, { "get", pg_get }, { "launch", pg_launch }, { "rescan", pg_rescan },
+        { NULL, NULL } };
+    static const luaL_Reg system[] = {
+        { "info", sy_info }, { "hardware", sy_hardware }, { "boot_menu", sy_boot_menu },
+        { "home", sy_home }, { "set_home", sy_set_home }, { NULL, NULL } };
+    static const luaL_Reg tm[] = { { "now", tm_now }, { "valid", tm_valid }, { "localtime", tm_local },
+                                   { "clock", tm_clock }, { NULL, NULL } };
+    static const luaL_Reg books[] = { { "list", bk_list }, { "scan", bk_scan }, { "open", bk_open },
+                                      { NULL, NULL } };
+    static const luaL_Reg pkg[] = { { "read", pk_read }, { "files", pk_files }, { NULL, NULL } };
+
+    luaL_newlib(L, base);
+    SETF_S("version", GLYPHEX_VERSION);
+    SETF_I("api", GX_API_LEVEL);
+    lib(L, "event", event);
+    lib(L, "timer", timer);
+    lib(L, "fs", fs);
+    lib(L, "power", power);
+    lib(L, "light", light);
+    lib(L, "settings", settings);
+    lib(L, "packages", packages);
+    lib(L, "system", system);
+    lib(L, "time", tm);
+    lib(L, "books", books);
+
+    /* gx.package: this package's manifest, directories and archive access. */
+    push_package(L, &p->pkg);
+    luaL_setfuncs(L, pkg, 0);
+    char dir[192];
+    ksnprintf(dir, sizeof(dir), GX_DATA_DIR "/%s", p->pkg.id); SETF_S("data_dir", dir);
+    ksnprintf(dir, sizeof(dir), GX_CONFIG_DIR "/%s", p->pkg.id); SETF_S("config_dir", dir);
+    ksnprintf(dir, sizeof(dir), GX_CACHE_DIR "/%s", p->pkg.id); SETF_S("cache_dir", dir);
+    SETF_S("arg", p->arg);
+    lua_setfield(L, -2, "package");
+
+    /* Standard locations. */
+    lua_createtable(L, 0, 6);
+    SETF_S("home", GX_HOME); SETF_S("books", GX_BOOKS_DIR); SETF_S("apps", GX_APPS_DIR);
+    SETF_S("homes", GX_HOMES_DIR); SETF_S("lua", GX_LUA_LIB_DIR); SETF_S("share", GX_SHARE_DIR);
+    lua_setfield(L, -2, "paths");
+
+    lapi_gfx_open(L);
+    lua_setglobal(L, "gx");
+}

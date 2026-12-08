@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Build a GlyphexOS package (.gxa) from a directory.
+
+    tools/gxpack.py <package-dir> [output.gxa]
+
+The directory must contain manifest.ini (see docs/sdk/packages.md), the
+entry Lua file and usually icon.png. Everything in the directory is added
+(except hidden files and *.gxa). The manifest is checked the same way the
+device checks it, and Lua files are syntax-checked with luac if available.
+
+Install: copy the .gxa into /home/reader/Apps (apps) or /home/reader/Homes
+(home managers) on the SD card.
+"""
+import re
+import shutil
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+API_LEVEL = 1
+
+
+def read_manifest(d):
+    """Parse manifest.ini exactly like the device does (userspace/system/packages.c):
+    'key = value' lines; [sections], '#' and ';' comments are ignored."""
+    m = {}
+    for line in (Path(d) / "manifest.ini").read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line[0] in "#;[" or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        m[k.strip()] = v.strip()
+    return m
+
+
+def check(d, m):
+    errors = []
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+", m.get("id", "")) or "." not in m.get("id", ""):
+        errors.append("id must be reverse-DNS like com.example.myapp")
+    if m.get("type", "app") not in ("app", "home"):
+        errors.append("type must be 'app' or 'home'")
+    if not m.get("name"):
+        errors.append("name is missing")
+    if int(m.get("api", "1")) > API_LEVEL:
+        errors.append(f"api {m['api']} is newer than this SDK ({API_LEVEL})")
+    entry = m.get("entry", "main.lua")
+    if not (d / entry).is_file():
+        errors.append(f"entry file {entry} not found")
+    icon = m.get("icon", "icon.png")
+    if not (d / icon).is_file():
+        print(f"gxpack: warning: icon {icon} not found (a letter will be shown instead)")
+    luac = shutil.which("luac5.4") or shutil.which("luac")
+    if luac:
+        for f in d.rglob("*.lua"):
+            r = subprocess.run([luac, "-p", str(f)], capture_output=True, text=True)
+            if r.returncode:
+                errors.append(r.stderr.strip())
+    return errors
+
+
+def pack(d, out=None):
+    d = Path(d)
+    m = read_manifest(d)
+    errors = check(d, m)
+    if errors:
+        raise SystemExit("gxpack: %s:\n  " % d + "\n  ".join(errors))
+    out = Path(out) if out else Path(d.name + ".gxa")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    files = sorted(p for p in d.rglob("*") if p.is_file() and not any(
+        part.startswith(".") for part in p.relative_to(d).parts) and p.suffix != ".gxa")
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        # manifest first, so it is quick to find
+        z.write(d / "manifest.ini", "manifest.ini")
+        for f in files:
+            rel = f.relative_to(d).as_posix()
+            if rel != "manifest.ini":
+                z.write(f, rel, compress_type=zipfile.ZIP_STORED if f.suffix == ".png" else zipfile.ZIP_DEFLATED)
+    return m, out
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        raise SystemExit(__doc__)
+    m, out = pack(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
+    print(f"gxpack: {m['id']} {m.get('version', '')} ({m.get('type', 'app')}) -> {out} "
+          f"({out.stat().st_size} bytes)")

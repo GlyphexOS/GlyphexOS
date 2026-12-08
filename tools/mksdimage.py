@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Build the GlyphexOS SD card image.
+
+Layout (512-byte sectors):
+    0 .. 49151      boot area copied from the stock card (U-Boot, NTX HW CONFIG,
+                    device tree, U-Boot environment, E-Ink waveform at 14336),
+                    with the GlyphexOS kernel written at sector 2048 (where the
+                    stock U-Boot loads the kernel from) and a new partition table
+    49152 ..        partition 1: ext2 root filesystem (256 MiB by default)
+
+The rest of the card is left untouched (unpartitioned) for later use.
+
+Usage: tools/mksdimage.py --kernel build/glyphex.bin --out build/glyphex-sdcard.img
+"""
+import argparse
+import hashlib
+import os
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+SECTOR = 512
+BOOT_AREA_SECTORS = 49152
+KERNEL_SECTOR = 2048
+WAVEFORM_SECTOR = 14336
+NTX_MAGIC = bytes.fromhex("fff5afff78563412")
+EARLY_DESC_SECTOR = 2040          # raw sector, unused by the stock layout
+EARLY_LOG_BYTES = 256 * 1024
+
+
+def die(msg):
+    sys.exit(f"mksdimage: {msg}")
+
+
+def run(*cmd):
+    subprocess.run(cmd, check=True)
+
+
+def install_user_files(staging):
+    """Bundled packages into ~/Homes and ~/Apps, books into ~/Books."""
+    sys.path.insert(0, str(REPO / "tools"))
+    import gxpack
+    home = staging / "home" / "reader"
+    for sub in ("Books", "Apps", "Homes", ".config", ".local/share", ".cache"):
+        (home / sub).mkdir(parents=True, exist_ok=True)
+    for d in sorted((REPO / "packages").iterdir()):
+        if not (d / "manifest.ini").is_file():
+            continue
+        m = gxpack.read_manifest(d)
+        dest = home / ("Homes" if m.get("type") == "home" else "Apps") / (d.name + ".gxa")
+        gxpack.pack(d, dest)
+        print(f"  package {m['id']} -> /home/reader/{dest.parent.name}/{dest.name}")
+    # Books from the original card's user partition (the user's own files).
+    for book in sorted((REPO / "stock-firmware" / "user-partition").glob("*.epub")):
+        shutil.copy(book, home / "Books" / book.name)
+        print(f"  book {book.name}")
+
+
+def build_rootfs(staging, kernel, size_mb, out_img):
+    shutil.copytree(REPO / "rootfs", staging, symlinks=True)
+    for keep in staging.rglob(".keep"):
+        keep.unlink()
+    shutil.copy(kernel, staging / "boot" / "glyphex.bin")
+    install_user_files(staging)
+    # Preallocated early boot log (written directly by drivers/mmc/earlylog.c).
+    head = b"(early log: the GlyphexOS kernel has not written here yet)\n"
+    (staging / "var" / "log" / "early.log").write_bytes(head + b"\n" * (EARLY_LOG_BYTES - len(head)))
+    # Preallocated crash report file (written directly by the panic handler).
+    (staging / "var" / "log" / "panic.log").write_bytes(
+        b"(no crash recorded)\n" + b"\n" * (1024 * 1024 - 20))
+    with open(out_img, "wb") as f:
+        f.truncate(size_mb * 1024 * 1024)
+    run("mke2fs", "-q", "-F", "-t", "ext2", "-b", "4096", "-I", "128",
+        "-O", "none,filetype,sparse_super", "-L", "glyphex-root",
+        "-E", "root_owner=0:0", "-d", str(staging), str(out_img))
+    run("e2fsck", "-fn", str(out_img))
+
+
+def file_extent(root_img, path):
+    """Return (first_block, block_count) of a contiguous file in an ext2 image."""
+    out = subprocess.run(["debugfs", "-R", f"blocks {path}", str(root_img)], check=True,
+                         capture_output=True, text=True).stdout.split()
+    blocks = [int(b) for b in out]
+    if not blocks or blocks != list(range(blocks[0], blocks[0] + len(blocks))):
+        die(f"{path} is not contiguous in the root image")
+    return blocks[0], len(blocks)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--kernel", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--boot-area", default=str(REPO / "stock-firmware/raw/boot-area.img"))
+    ap.add_argument("--rootfs-mb", type=int, default=256)
+    args = ap.parse_args()
+
+    kernel = Path(args.kernel).read_bytes()
+    if struct.unpack_from("<I", kernel, 0x24)[0] != 0x016F2818:
+        die("kernel image has no zImage header")
+    if struct.unpack_from("<I", kernel, 0x2C)[0] != len(kernel):
+        die("zImage end field does not match the image size")
+    max_kernel = (WAVEFORM_SECTOR - 1 - KERNEL_SECTOR) * SECTOR
+    if len(kernel) > max_kernel:
+        die(f"kernel too large ({len(kernel)} > {max_kernel} bytes)")
+
+    boot = bytearray(Path(args.boot_area).read_bytes())
+    if len(boot) != BOOT_AREA_SECTORS * SECTOR:
+        die(f"{args.boot_area}: expected {BOOT_AREA_SECTORS * SECTOR} bytes")
+    if boot[1024 * SECTOR:1024 * SECTOR + 10] != b"HW CONFIG ":
+        die("boot area has no NTX HW CONFIG at sector 1024 (not a Kobo card dump?)")
+    wf_hdr = boot[(WAVEFORM_SECTOR - 1) * SECTOR + 0x1F0:(WAVEFORM_SECTOR - 1) * SECTOR + 0x200]
+    if wf_hdr[:8] != NTX_MAGIC:
+        die("no waveform header at sector 14335 - refusing to build an image without the waveform")
+
+    # Replace the stock kernel: clear its old extent, then write ours.
+    old_end = struct.unpack_from("<I", boot, KERNEL_SECTOR * SECTOR + 0x2C)[0]
+    old_sectors = (old_end + SECTOR - 1) // SECTOR if 0 < old_end <= max_kernel else 0
+    clear_to = KERNEL_SECTOR + max(old_sectors, (len(kernel) + SECTOR - 1) // SECTOR)
+    boot[KERNEL_SECTOR * SECTOR:clear_to * SECTOR] = bytes((clear_to - KERNEL_SECTOR) * SECTOR)
+    boot[KERNEL_SECTOR * SECTOR:KERNEL_SECTOR * SECTOR + len(kernel)] = kernel
+
+    # New MBR partition table: one Linux partition at 49152.
+    root_sectors = args.rootfs_mb * 1024 * 1024 // SECTOR
+    mbr = bytearray(boot[:SECTOR])
+    mbr[446:510] = bytes(64)
+    entry = struct.pack("<B3sB3sII", 0x00, b"\xfe\xff\xff", 0x83, b"\xfe\xff\xff",
+                        BOOT_AREA_SECTORS, root_sectors)
+    mbr[446:462] = entry
+    mbr[510:512] = b"\x55\xaa"
+    boot[:SECTOR] = mbr
+
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        staging = Path(tmp) / "rootfs"
+        root_img = Path(tmp) / "root.ext2"
+        build_rootfs(staging, args.kernel, args.rootfs_mb, root_img)
+        first, count = file_extent(root_img, "/var/log/early.log")
+        lba, nsect = BOOT_AREA_SECTORS + first * 8, count * 8
+        desc = bytearray(SECTOR)
+        struct.pack_into("<8sIIII", desc, 0, b"GLXEARLY", 1, lba, nsect, lba ^ nsect ^ 0x474C5845)
+        boot[EARLY_DESC_SECTOR * SECTOR:(EARLY_DESC_SECTOR + 1) * SECTOR] = desc
+        print(f"  early log: /var/log/early.log = sectors {lba}..{lba + nsect - 1} (descriptor at {EARLY_DESC_SECTOR})")
+        with open(out, "wb") as f:
+            f.write(boot)
+            with open(root_img, "rb") as r:
+                shutil.copyfileobj(r, f, 4 * 1024 * 1024)
+
+    h = hashlib.sha256(out.read_bytes()).hexdigest()
+    (out.parent / (out.name + ".sha256")).write_text(f"{h}  {out.name}\n")
+    size = out.stat().st_size
+    print(f"image: {out} ({size // (1024 * 1024)} MiB, {size // SECTOR} sectors)")
+    print(f"  kernel {len(kernel)} bytes at sector {KERNEL_SECTOR}, waveform kept at {WAVEFORM_SECTOR}")
+    print(f"  partition 1: ext2 \"glyphex-root\", {args.rootfs_mb} MiB at sector {BOOT_AREA_SECTORS}")
+    print(f"  sha256 {h}")
+
+
+if __name__ == "__main__":
+    main()

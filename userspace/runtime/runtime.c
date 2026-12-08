@@ -1,0 +1,665 @@
+/*
+ * GlyphexOS - runtime: processes (Lua states in tasks), the process stack,
+ * and the session layer (gestures, sleep, hang detection).
+ * See include/glyphex/runtime.h and docs/sdk/architecture.md.
+ */
+#define LOG_TAG "runtime"
+#include "runtime_internal.h"
+#include <glyphex/paths.h>
+#include <glyphex/settings.h>
+#include <glyphex/config.h>
+#include <glyphex/fb.h>
+#include <glyphex/gfx.h>
+#include <glyphex/epdc.h>
+#include <glyphex/powermon.h>
+#include <glyphex/frontlight.h>
+#include <glyphex/vfs.h>
+#include <glyphex/klog.h>
+#include <glyphex/kprintf.h>
+#include <glyphex/time.h>
+#include <glyphex/kernel.h>
+
+#include "lualib.h"
+
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+
+#define MAX_STACK        4
+#define HOME_MEM_LIMIT   (96u << 20)
+#define APP_MEM_LIMIT    (48u << 20)
+#define TASK_STACK_WORDS (32 * 1024)           /* 128 KB: Lua recursion uses the C stack */
+#define HANG_FG_MS       20000
+#define HANG_BG_MS       60000
+#define TAP_SLOP         40
+#define LONG_PRESS_MS    600
+#define SWIPE_MIN        110
+
+int gx_exit_sentinel;
+
+static struct gx_proc *stack[MAX_STACK];
+static int nstack;
+static kmutex_t stack_lock;
+static char home_error[640];
+static bool home_failed, home_ran;
+static volatile bool system_ui;
+static volatile bool boot_menu_req;
+
+/* ------------------------------------------------------------ helpers */
+
+
+void runtime_set_system_ui(bool on) { system_ui = on; }
+bool runtime_system_ui(void) { return system_ui; }
+
+bool proc_is_foreground(const struct gx_proc *p)
+{
+    return !system_ui && nstack > 0 && stack[nstack - 1] == p && !session_sleeping();
+}
+
+static struct gx_proc *top(void) { return nstack ? stack[nstack - 1] : NULL; }
+
+static void post(struct gx_proc *p, const struct gx_event *ev)
+{
+    if (p && p->q && xQueueSend(p->q, ev, 0) != pdTRUE)
+        LOGD("%s: event queue full, dropped %s", p->pkg.id, gx_event_name(ev->type));
+}
+
+static void post_type(struct gx_proc *p, int type, const char *key)
+{
+    struct gx_event ev = { .type = (uint8_t)type, .time = uptime_ms() };
+    if (key) ksnprintf(ev.key, sizeof(ev.key), "%s", key);
+    post(p, &ev);
+}
+
+/* ------------------------------------------------------------ timers */
+
+int proc_timer_start(struct gx_proc *p, uint32_t ms, bool repeat)
+{
+    for (int i = 0; i < PROC_TIMERS; i++)
+        if (!p->timers[i].id) {
+            p->timers[i].id = ++p->next_timer;
+            p->timers[i].due = uptime_ms() + ms;
+            p->timers[i].period = repeat ? (ms ? ms : 1) : 0;
+            return p->timers[i].id;
+        }
+    return -1;
+}
+
+void proc_timer_stop(struct gx_proc *p, int id)
+{
+    for (int i = 0; i < PROC_TIMERS; i++)
+        if (p->timers[i].id == id) p->timers[i].id = 0;
+}
+
+bool proc_wait_event(struct gx_proc *p, struct gx_event *ev, int timeout_ms)
+{
+    uint32_t start = uptime_ms();
+    p->waiting = true;
+    for (;;) {
+        uint32_t now = uptime_ms();
+        int next = -1;
+        for (int i = 0; i < PROC_TIMERS; i++)
+            if (p->timers[i].id && (next < 0 || (int32_t)(p->timers[i].due - p->timers[next].due) < 0))
+                next = i;
+        if (next >= 0 && (int32_t)(now - p->timers[next].due) >= 0) {
+            *ev = (struct gx_event){ .type = GXE_TIMER, .id = p->timers[next].id, .time = now };
+            if (p->timers[next].period) p->timers[next].due = now + p->timers[next].period;
+            else p->timers[next].id = 0;
+            break;
+        }
+        uint32_t wait = UINT32_MAX;
+        if (timeout_ms >= 0) {
+            uint32_t el = now - start;
+            if (el >= (uint32_t)timeout_ms) { p->waiting = false; p->busy_since = uptime_ms(); return false; }
+            wait = (uint32_t)timeout_ms - el;
+        }
+        if (next >= 0) {
+            uint32_t t = p->timers[next].due - now;
+            if (t < wait) wait = t;
+        }
+        if (p->kill) {
+            *ev = (struct gx_event){ .type = GXE_QUIT, .time = now };
+            break;
+        }
+        if (wait > 1000) wait = 1000;                  /* re-check kill once a second */
+        if (xQueueReceive(p->q, ev, pdMS_TO_TICKS(wait ? wait : 1)) == pdTRUE)
+            break;
+    }
+    p->waiting = false;
+    p->busy_since = uptime_ms();
+    p->events++;
+    return true;
+}
+
+/* ------------------------------------------------------------ Lua state */
+
+static void *l_alloc(void *ud, void *ptr, size_t osize, size_t nsize)
+{
+    struct gx_proc *p = ud;
+    if (!ptr) osize = 0;
+    if (nsize == 0) {
+        free(ptr);
+        p->mem -= osize;
+        return NULL;
+    }
+    if (nsize > osize && p->mem + (nsize - osize) > p->mem_limit)
+        return NULL;                                  /* Lua raises "not enough memory" */
+    void *np = realloc(ptr, nsize);
+    if (np) {
+        p->mem = p->mem - osize + nsize;
+        if (p->mem > p->mem_peak) p->mem_peak = p->mem;
+    }
+    return np;
+}
+
+static void l_hook(lua_State *L, lua_Debug *ar)
+{
+    (void)ar;
+    struct gx_proc *p = proc_of(L);
+    if (p->kill)
+        luaL_error(L, "stopped by the system: %s", p->kill_reason);
+}
+
+static int l_traceback(lua_State *L)
+{
+    if (lua_touserdata(L, 1) == &gx_exit_sentinel) return 1;
+    const char *msg = lua_tostring(L, 1);
+    if (!msg) msg = luaL_tolstring(L, 1, NULL);
+    luaL_traceback(L, L, msg, 1);
+    return 1;
+}
+
+/* package.searchers[2]: modules from the package archive, then the system
+ * Lua library directory. "a.b" -> "a/b.lua". */
+static int l_searcher(lua_State *L)
+{
+    struct gx_proc *p = proc_of(L);
+    const char *name = luaL_checkstring(L, 1);
+    char rel[128];
+    ksnprintf(rel, sizeof(rel), "%s.lua", name);
+    for (char *c = rel; *c && strcmp(c, ".lua"); c++)
+        if (*c == '.') *c = '/';
+    size_t len = 0;
+    char *data = p->zip ? zip_read_name(p->zip, rel, &len) : NULL;
+    char chunk[160];
+    if (data) {
+        ksnprintf(chunk, sizeof(chunk), "@%s/%s", p->pkg.id, rel);
+    } else {
+        char path[192];
+        ksnprintf(path, sizeof(path), GX_LUA_LIB_DIR "/%s", rel);
+        struct stat st;
+        if (stat(path, &st) == 0 && st.st_size > 0 && st.st_size < 4 * 1024 * 1024) {
+            data = malloc((size_t)st.st_size + 1);
+            ssize_t n = data ? vfs_read_file(path, data, (size_t)st.st_size) : -1;
+            if (n != st.st_size) { free(data); data = NULL; }
+            else { len = (size_t)n; data[len] = '\0'; }
+        }
+        ksnprintf(chunk, sizeof(chunk), "@%s", path);
+    }
+    if (!data) {
+        lua_pushfstring(L, "no '%s' in package %s or in " GX_LUA_LIB_DIR, rel, p->pkg.id);
+        return 1;
+    }
+    int r = luaL_loadbuffer(L, data, len, chunk);
+    free(data);
+    if (r != LUA_OK) return lua_error(L);
+    lua_pushstring(L, chunk + 1);
+    return 2;
+}
+
+static int l_print(lua_State *L)
+{
+    struct gx_proc *p = proc_of(L);
+    luaL_Buffer b;
+    luaL_buffinit(L, &b);
+    int n = lua_gettop(L);
+    for (int i = 1; i <= n; i++) {
+        if (i > 1) luaL_addchar(&b, ' ');
+        luaL_tolstring(L, i, NULL);
+        luaL_addvalue(&b);
+    }
+    luaL_pushresult(&b);
+    klog(KLOG_INFO, p->pkg.id, "%s", lua_tostring(L, -1));
+    return 0;
+}
+
+static void setup_state(struct gx_proc *p)
+{
+    lua_State *L = p->L;
+    luaL_openlibs(L);
+    /* os.exit/os.execute would stop or hang the whole system: replaced by
+     * gx.exit(); everything else of the standard library stays available. */
+    lua_getglobal(L, "os");
+    lua_pushnil(L); lua_setfield(L, -2, "exit");
+    lua_pushnil(L); lua_setfield(L, -2, "execute");
+    lua_pop(L, 1);
+    lua_pushcfunction(L, l_print);
+    lua_setglobal(L, "print");
+    /* Module search: preload, then package archive / system library. */
+    lua_getglobal(L, "package");
+    lua_getfield(L, -1, "searchers");
+    lua_pushcfunction(L, l_searcher);
+    lua_rawseti(L, -2, 2);
+    lua_pushnil(L); lua_rawseti(L, -2, 3);
+    lua_pushnil(L); lua_rawseti(L, -2, 4);
+    lua_pop(L, 1);
+    lua_pushstring(L, "");
+    lua_setfield(L, -2, "cpath");
+    lua_pushstring(L, GX_LUA_LIB_DIR "/?.lua");
+    lua_setfield(L, -2, "path");
+    lua_pop(L, 1);
+    lapi_open(L, p);
+    lua_sethook(L, l_hook, LUA_MASKCOUNT, 20000);
+}
+
+static void proc_main(void *arg)
+{
+    struct gx_proc *p = arg;
+    p->state = PS_RUNNING;
+    p->busy_since = uptime_ms();
+    char err[96];
+    p->zip = zip_open(p->pkg.path, err, sizeof(err));
+    p->L = p->zip ? lua_newstate(l_alloc, p) : NULL;
+    if (!p->zip) {
+        ksnprintf(p->error, sizeof(p->error), "cannot open %s: %s", p->pkg.path, err);
+    } else if (!p->L) {
+        ksnprintf(p->error, sizeof(p->error), "cannot create a Lua state (out of memory)");
+    } else {
+        *(struct gx_proc **)lua_getextraspace(p->L) = p;
+        setup_state(p);
+        size_t len;
+        char *code = zip_read_name(p->zip, p->pkg.entry, &len);
+        char chunk[96];
+        ksnprintf(chunk, sizeof(chunk), "@%s/%s", p->pkg.id, p->pkg.entry);
+        lua_pushcfunction(p->L, l_traceback);
+        int r = code ? luaL_loadbuffer(p->L, code, len, chunk) : LUA_ERRFILE;
+        free(code);
+        if (r == LUA_OK) {
+            lua_pushstring(p->L, p->arg);
+            r = lua_pcall(p->L, 1, 0, -3);
+        }
+        if (r != LUA_OK && !(lua_touserdata(p->L, -1) == &gx_exit_sentinel)) {
+            const char *msg = lua_tostring(p->L, -1);
+            ksnprintf(p->error, sizeof(p->error), "%s", msg ? msg : code ? "error object is not a string"
+                                                                  : "entry file missing");
+        }
+    }
+    if (p->L) lua_close(p->L);
+    p->L = NULL;
+    zip_close(p->zip);
+    p->zip = NULL;
+    if (p->error[0]) {
+        LOGE("%s stopped with an error (peak memory %lu KB): %s", p->pkg.id,
+             (unsigned long)(p->mem_peak / 1024), p->error);
+        p->state = PS_FAILED;
+    } else {
+        LOGI("%s exited (ran %lu s, %lu events, peak memory %lu KB)", p->pkg.id,
+             (unsigned long)((uptime_ms() - p->started_ms) / 1000), (unsigned long)p->events,
+             (unsigned long)(p->mem_peak / 1024));
+        p->state = PS_EXITED;
+    }
+    struct input_event wake = { .type = EV_NONE };
+    input_post(&wake);                                /* let the session reap us */
+    vTaskDelete(NULL);
+}
+
+static struct gx_proc *spawn(const struct package *pkg, const char *arg, char *err, size_t errlen)
+{
+    if (!pkg->valid) {
+        ksnprintf(err, errlen, "%s cannot be started: %s", pkg->name, pkg->error);
+        return NULL;
+    }
+    struct gx_proc *p = calloc(1, sizeof(*p));
+    if (!p) { ksnprintf(err, errlen, "out of memory"); return NULL; }
+    p->pkg = *pkg;
+    p->mem_limit = pkg->type == PKG_HOME ? HOME_MEM_LIMIT : APP_MEM_LIMIT;
+    p->q = xQueueCreate(64, sizeof(struct gx_event));
+    p->started_ms = uptime_ms();
+    if (arg) ksnprintf(p->arg, sizeof(p->arg), "%s", arg);
+    char dir[160];
+    ksnprintf(dir, sizeof(dir), GX_DATA_DIR "/%s", pkg->id);
+    vfs_mkdir_p(dir, 0755);
+    char tname[16];
+    ksnprintf(tname, sizeof(tname), "%.15s", pkg->name);
+    if (!p->q || xTaskCreate(proc_main, tname, TASK_STACK_WORDS, p, tskIDLE_PRIORITY + 3, &p->task) != pdPASS) {
+        if (p->q) vQueueDelete(p->q);
+        free(p);
+        ksnprintf(err, errlen, "cannot create a task for %s", pkg->id);
+        return NULL;
+    }
+    LOGI("started %s %s %s (%s)", packages_type_name(pkg->type), pkg->id, pkg->version, pkg->path);
+    return p;
+}
+
+/* ------------------------------------------------------------ stack */
+
+void runtime_init(void)
+{
+    kmutex_init(&stack_lock);
+}
+
+int runtime_start_home(const struct package *pkg, char *err, size_t errlen)
+{
+    kmutex_lock(&stack_lock);
+    if (nstack) {
+        kmutex_unlock(&stack_lock);
+        ksnprintf(err, errlen, "a home manager is already running");
+        return -1;
+    }
+    struct gx_proc *p = spawn(pkg, "", err, errlen);
+    if (p) {
+        stack[nstack++] = p;
+        home_failed = false;
+        home_error[0] = '\0';
+        home_ran = true;
+        session_note_activity();
+    }
+    kmutex_unlock(&stack_lock);
+    return p ? 0 : -1;
+}
+
+int runtime_launch(const char *id, const char *arg, char *err, size_t errlen)
+{
+    const struct package *pkg = packages_find(id);
+    if (!pkg) { ksnprintf(err, errlen, "no package '%s'", id); return -1; }
+    kmutex_lock(&stack_lock);
+    if (nstack >= MAX_STACK) {
+        kmutex_unlock(&stack_lock);
+        ksnprintf(err, errlen, "too many apps open");
+        return -1;
+    }
+    struct gx_proc *prev = top();
+    struct gx_proc *p = spawn(pkg, arg, err, errlen);
+    if (p) {
+        stack[nstack++] = p;
+        if (prev) post_type(prev, GXE_PAUSE, pkg->id);
+    }
+    kmutex_unlock(&stack_lock);
+    return p ? 0 : -1;
+}
+
+bool runtime_active(void) { return nstack > 0; }
+const char *runtime_home_error(void) { return home_error; }
+bool runtime_home_failed(void) { return home_failed; }
+
+static void kill_proc(struct gx_proc *p, const char *why)
+{
+    if (!p->kill) {
+        ksnprintf(p->kill_reason, sizeof(p->kill_reason), "%s", why);
+        p->kill = true;
+        post_type(p, GXE_QUIT, why);
+    }
+}
+
+/* Remove finished processes; returns true if the stack changed. */
+static bool reap(void)
+{
+    bool changed = false;
+    kmutex_lock(&stack_lock);
+    for (int i = 0; i < nstack; i++) {
+        struct gx_proc *p = stack[i];
+        if (p->state != PS_EXITED && p->state != PS_FAILED) continue;
+        /* The task no longer touches *p once it set its final state (it
+         * only posts a wake-up event and deletes itself). */
+        bool was_top = i == nstack - 1;
+        if (i == 0) {
+            home_failed = p->state == PS_FAILED;
+            ksnprintf(home_error, sizeof(home_error), "%s", p->error);
+            for (int j = 1; j < nstack; j++) kill_proc(stack[j], "the home manager stopped");
+        }
+        char result[48];
+        ksnprintf(result, sizeof(result), "%s", p->state == PS_FAILED ? "error" : p->result);
+        bool failed = p->state == PS_FAILED;
+        char failed_id[64];
+        ksnprintf(failed_id, sizeof(failed_id), "%s", p->pkg.id);
+        vQueueDelete(p->q);
+        free(p);
+        memmove(&stack[i], &stack[i + 1], sizeof(stack[0]) * (size_t)(nstack - i - 1));
+        nstack--;
+        i--;
+        changed = true;
+        if (was_top && nstack > 0) {
+            struct gx_event ev = { .type = GXE_RESUME, .time = uptime_ms(), .id = failed ? 1 : 0 };
+            ksnprintf(ev.key, sizeof(ev.key), "%s", failed ? failed_id : result);
+            post(stack[nstack - 1], &ev);
+        }
+    }
+    kmutex_unlock(&stack_lock);
+    return changed;
+}
+
+void runtime_stop_all(uint32_t timeout_ms)
+{
+    kmutex_lock(&stack_lock);
+    for (int i = nstack - 1; i >= 0; i--) kill_proc(stack[i], "the system is stopping it");
+    kmutex_unlock(&stack_lock);
+    uint32_t t0 = uptime_ms();
+    while (nstack && uptime_ms() - t0 < timeout_ms) {
+        reap();
+        vTaskDelay(pdMS_TO_TICKS(20));
+    }
+    if (nstack) {
+        LOGE("%d processes did not stop in %lu ms; deleting them", nstack, (unsigned long)timeout_ms);
+        kmutex_lock(&stack_lock);
+        for (int i = 0; i < nstack; i++) {
+            vTaskDelete(stack[i]->task);
+            vQueueDelete(stack[i]->q);
+            /* Lua state memory is leaked deliberately: the task was killed mid-way. */
+            free(stack[i]);
+        }
+        nstack = 0;
+        kmutex_unlock(&stack_lock);
+    }
+    home_failed = false;
+    home_error[0] = '\0';
+}
+
+/* ------------------------------------------------------------ session */
+
+static struct {
+    bool     down, long_sent;
+    int16_t  x0, y0, x, y;
+    int      max_d2;
+    uint32_t t0;
+} touch;
+static volatile bool sleeping;
+static uint32_t last_activity, sleep_since;
+static void deliver(struct gx_event *ev);
+
+bool session_sleeping(void) { return sleeping; }
+bool session_boot_menu_requested(void) { bool r = boot_menu_req; return r; }
+void session_request_boot_menu(void) { boot_menu_req = true; }
+void session_clear_boot_menu_request(void) { boot_menu_req = false; }
+
+void session_resume_top(void)
+{
+    struct gx_event ev = { .type = GXE_RESUME, .time = uptime_ms() };
+    deliver(&ev);
+}
+void session_note_activity(void) { last_activity = uptime_ms(); }
+
+void session_broadcast(const struct gx_event *ev)
+{
+    kmutex_lock(&stack_lock);
+    for (int i = 0; i < nstack; i++) post(stack[i], ev);
+    kmutex_unlock(&stack_lock);
+}
+
+static void deliver(struct gx_event *ev)
+{
+    kmutex_lock(&stack_lock);
+    struct gx_proc *p = top();
+    if (p && !system_ui) post(p, ev);
+    kmutex_unlock(&stack_lock);
+}
+
+static void sleep_screen(void)
+{
+    char mode[16];
+    settings_get("power.sleep_screen", mode, sizeof(mode));
+    int w = fb_width(), h = fb_height();
+    struct pm_status st;
+    bool bat = powermon_status(&st);
+    if (!strcmp(mode, "current")) {
+        const struct pfont *f = gfx_font("sans", 28, true);
+        int bh = 76;
+        fb_fill_rect(0, h - bh, w, bh, GRAY_BLACK);
+        gfx_text((w - gfx_text_width(f, "Sleeping")) / 2, h - bh + (bh - gfx_line_height(f)) / 2, f,
+                 "Sleeping", GRAY_WHITE);
+    } else {
+        fb_clear(GRAY_WHITE);
+        if (!strcmp(mode, "logo")) {
+            const struct pfont *big = gfx_font("sans", 64, true), *mid = gfx_font("sans", 32, false);
+            int y = h / 2 - 140;
+            gfx_text((w - gfx_text_width(big, GLYPHEX_NAME)) / 2, y, big, GLYPHEX_NAME, GRAY_BLACK);
+            gfx_text((w - gfx_text_width(mid, "Sleeping")) / 2, y + 110, mid, "Sleeping", GRAY_BLACK);
+            gfx_text((w - gfx_text_width(mid, "Press the power button to wake")) / 2, y + 170, mid,
+                     "Press the power button to wake", 0x55);
+            if (bat) {
+                char b[32];
+                ksnprintf(b, sizeof(b), "Battery %d%%", st.percent);
+                gfx_text((w - gfx_text_width(mid, b)) / 2, h - 140, mid, b, GRAY_BLACK);
+            }
+        }
+    }
+    fb_refresh_sync(FB_FULL);
+}
+
+void session_sleep(void)
+{
+    if (sleeping || !nstack) return;
+    LOGI("going to sleep");
+    struct gx_event ev = { .type = GXE_SLEEP, .time = uptime_ms() };
+    deliver(&ev);
+    vTaskDelay(pdMS_TO_TICKS(100));                  /* let the app save its state */
+    sleeping = true;
+    int b, w;
+    light_get_percent(&b, &w);
+    light_set_percent(0, w);
+    sleep_screen();
+    epdc_power_off_idle();
+    sleep_since = uptime_ms();
+}
+
+void session_wake(void)
+{
+    if (!sleeping) return;
+    sleeping = false;
+    light_restore();
+    LOGI("woke up after %lu s", (unsigned long)((uptime_ms() - sleep_since) / 1000));
+    session_note_activity();
+    struct gx_event ev = { .type = GXE_WAKE, .time = uptime_ms() };
+    deliver(&ev);
+    ev.type = GXE_RESUME;
+    deliver(&ev);
+}
+
+void session_input(const struct input_event *in)
+{
+    uint32_t now = uptime_ms();
+    switch (in->type) {
+    case EV_POWER_SHORT:
+        if (sleeping) session_wake(); else session_sleep();
+        return;
+    case EV_COVER_CLOSED:
+        if (settings_get_int("power.sleep_cover", 1)) session_sleep();
+        return;
+    case EV_COVER_OPENED:
+        if (settings_get_int("power.sleep_cover", 1)) session_wake();
+        return;
+    case EV_BATTERY: {
+        struct gx_event ev = { .type = GXE_BATTERY, .time = now };
+        session_broadcast(&ev);
+        return;
+    }
+    default:
+        break;
+    }
+    if (sleeping || in->type < EV_TOUCH_DOWN || in->type > EV_TOUCH_UP) return;
+    session_note_activity();
+    struct gx_event ev = { .x = (int16_t)in->x, .y = (int16_t)in->y, .time = now, .id = in->id };
+    if (in->type == EV_TOUCH_DOWN) {
+        touch.down = true;
+        touch.long_sent = false;
+        touch.x0 = touch.x = (int16_t)in->x;
+        touch.y0 = touch.y = (int16_t)in->y;
+        touch.max_d2 = 0;
+        touch.t0 = now;
+        ev.type = GXE_DOWN;
+        deliver(&ev);
+    } else if (in->type == EV_TOUCH_MOVE) {
+        touch.x = (int16_t)in->x;
+        touch.y = (int16_t)in->y;
+        int dx = touch.x - touch.x0, dy = touch.y - touch.y0;
+        if (dx * dx + dy * dy > touch.max_d2) touch.max_d2 = dx * dx + dy * dy;
+        ev.type = GXE_MOVE;
+        ev.x0 = touch.x0;
+        ev.y0 = touch.y0;
+        deliver(&ev);
+    } else {                                          /* EV_TOUCH_UP */
+        ev.type = GXE_UP;
+        ev.x = touch.x;
+        ev.y = touch.y;
+        deliver(&ev);
+        if (!touch.down) return;
+        touch.down = false;
+        uint32_t dt = now - touch.t0;
+        int dx = touch.x - touch.x0, dy = touch.y - touch.y0;
+        if (!touch.long_sent && touch.max_d2 <= TAP_SLOP * TAP_SLOP && dt < 1500) {
+            ev.type = GXE_TAP;
+            ev.x = touch.x0;
+            ev.y = touch.y0;
+            deliver(&ev);
+        } else if (!touch.long_sent && dx * dx + dy * dy >= SWIPE_MIN * SWIPE_MIN && dt < 1500) {
+            ev.type = GXE_SWIPE;
+            ev.x0 = touch.x0;
+            ev.y0 = touch.y0;
+            if (abs(dx) > abs(dy)) ev.dir = dx < 0 ? GXD_LEFT : GXD_RIGHT;
+            else ev.dir = dy < 0 ? GXD_UP : GXD_DOWN;
+            deliver(&ev);
+        }
+    }
+}
+
+uint32_t session_tick(void)
+{
+    uint32_t now = uptime_ms(), next = 1000;
+    if (reap() && !nstack) LOGI("no process left");
+    if (touch.down && !touch.long_sent) {
+        if (touch.max_d2 <= TAP_SLOP * TAP_SLOP && now - touch.t0 >= LONG_PRESS_MS) {
+            touch.long_sent = true;
+            struct gx_event ev = { .type = GXE_LONG_PRESS, .x = touch.x0, .y = touch.y0, .time = now };
+            deliver(&ev);
+        } else {
+            next = 50;
+        }
+    }
+    /* Hung processes: busy (not waiting for events) for too long. */
+    kmutex_lock(&stack_lock);
+    for (int i = 0; i < nstack; i++) {
+        struct gx_proc *p = stack[i];
+        uint32_t limit = i == nstack - 1 ? HANG_FG_MS : HANG_BG_MS;
+        if (p->state == PS_RUNNING && !p->waiting && !p->kill && now - p->busy_since > limit) {
+            LOGE("%s is not responding (busy for %lu s); stopping it", p->pkg.id,
+                 (unsigned long)((now - p->busy_since) / 1000));
+            kill_proc(p, "not responding");
+        }
+    }
+    kmutex_unlock(&stack_lock);
+    /* Auto sleep / power off. */
+    if (nstack && !sleeping) {
+        int mins = settings_get_int("power.sleep_after", 10);
+        if (mins > 0 && !touch.down && now - last_activity > (uint32_t)mins * 60000u) {
+            LOGI("no activity for %d min", mins);
+            session_sleep();
+        }
+    } else if (sleeping) {
+        int hours = settings_get_int("power.off_after", 24);
+        if (hours > 0 && now - sleep_since > (uint32_t)hours * 3600000u) {
+            LOGI("asleep for %d h: powering off", hours);
+            char err[64];
+            settings_action("system.power_off", err, sizeof(err));
+        }
+    }
+    return next;
+}

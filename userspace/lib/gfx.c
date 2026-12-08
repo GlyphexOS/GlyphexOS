@@ -1,0 +1,465 @@
+/*
+ * GlyphexOS - 2D graphics: proportional text, rounded shapes, images.
+ */
+#define LOG_TAG "gfx"
+#include <glyphex/gfx.h>
+#include <glyphex/fb.h>
+#include <glyphex/klog.h>
+#include <glyphex/kprintf.h>
+#include <glyphex/kernel.h>
+
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <sys/stat.h>
+
+/* ------------------------------------------------------------------ fonts */
+
+const struct pfont *gfx_font(const char *family, int size, bool bold)
+{
+    const struct pfont *best = NULL;
+    int best_d = 1 << 30;
+    for (int i = 0; pfont_table[i]; i++) {
+        const struct pfont *f = pfont_table[i];
+        if ((family && strcasecmp(f->family, family)) || (bool)f->bold != bold)
+            continue;
+        int d = abs((int)f->size - size);
+        if (d < best_d || (d == best_d && f->size < best->size)) {
+            best = f;
+            best_d = d;
+        }
+    }
+    return best ? best : pfont_table[0];
+}
+
+int gfx_line_height(const struct pfont *f) { return f->ascent + f->descent; }
+
+uint32_t utf8_next(const char **sp)
+{
+    const unsigned char *s = (const unsigned char *)*sp;
+    uint32_t c = *s++;
+    int extra = 0;
+    if (c < 0x80) extra = 0;
+    else if ((c & 0xE0) == 0xC0) { c &= 0x1F; extra = 1; }
+    else if ((c & 0xF0) == 0xE0) { c &= 0x0F; extra = 2; }
+    else if ((c & 0xF8) == 0xF0) { c &= 0x07; extra = 3; }
+    else { *sp = (const char *)s; return 0xFFFD; }
+    for (int i = 0; i < extra; i++) {
+        if ((*s & 0xC0) != 0x80) { *sp = (const char *)s; return 0xFFFD; }
+        c = (c << 6) | (*s++ & 0x3F);
+    }
+    *sp = (const char *)s;
+    return c;
+}
+
+static const struct pglyph *glyph(const struct pfont *f, uint32_t code)
+{
+    int lo = 0, hi = f->count - 1;
+    while (lo <= hi) {
+        int mid = (lo + hi) / 2;
+        uint32_t c = f->glyphs[mid].code;
+        if (c == code) return &f->glyphs[mid];
+        if (c < code) lo = mid + 1; else hi = mid - 1;
+    }
+    /* Fallbacks: typographic -> ASCII, otherwise '?'. */
+    if (code == 0xFFFD || code > 0xFF) {
+        if (code != '?') return glyph(f, '?');
+    }
+    return code == '?' ? &f->glyphs[0] : glyph(f, '?');
+}
+
+static void draw_glyph(int px, int py, const struct pfont *f, const struct pglyph *g, uint8_t gray)
+{
+    if (!g->w || !g->h) return;
+    const unsigned char *bits = f->bits + g->offset;
+    int stride = (g->w + 1) / 2;
+    int gx0 = px + g->xoff, gy0 = py + g->yoff;
+    for (int y = 0; y < g->h; y++) {
+        const unsigned char *row = bits + y * stride;
+        for (int x = 0; x < g->w; x++) {
+            unsigned a = (x & 1) ? (row[x >> 1] & 0xF) : (row[x >> 1] >> 4);
+            if (!a) continue;
+            int X = gx0 + x, Y = gy0 + y;
+            if (a == 15) {
+                fb_poke(X, Y, gray);
+            } else {
+                int bg = fb_peek(X, Y);
+                fb_poke(X, Y, (uint8_t)(bg + ((int)gray - bg) * (int)a / 15));
+            }
+        }
+    }
+}
+
+int gfx_text_n(int x, int y, const struct pfont *f, const char *s, size_t n, uint8_t gray)
+{
+    const char *end = s + n;
+    int x0 = x;
+    while (s < end && *s) {
+        uint32_t c = utf8_next(&s);
+        if (c == '\n') break;
+        const struct pglyph *g = glyph(f, c);
+        draw_glyph(x, y, f, g, gray);
+        x += g->advance;
+    }
+    if (x > x0)
+        fb_damage(x0 - 4, y, x - x0 + 8, gfx_line_height(f));
+    return x - x0;
+}
+
+int gfx_text(int x, int y, const struct pfont *f, const char *s, uint8_t gray)
+{
+    return gfx_text_n(x, y, f, s, strlen(s), gray);
+}
+
+int gfx_text_width_n(const struct pfont *f, const char *s, size_t n)
+{
+    const char *end = s + n;
+    int w = 0;
+    while (s < end && *s) {
+        uint32_t c = utf8_next(&s);
+        if (c == '\n') break;
+        w += glyph(f, c)->advance;
+    }
+    return w;
+}
+
+int gfx_text_width(const struct pfont *f, const char *s)
+{
+    return gfx_text_width_n(f, s, strlen(s));
+}
+
+size_t gfx_text_fit(const struct pfont *f, const char *s, int max_w)
+{
+    const char *start = s;
+    int w = 0;
+    while (*s) {
+        const char *prev = s;
+        uint32_t c = utf8_next(&s);
+        if (c == '\n') return (size_t)(prev - start);
+        w += glyph(f, c)->advance;
+        if (w > max_w) return (size_t)(prev - start);
+    }
+    return (size_t)(s - start);
+}
+
+int gfx_text_ellipsis(int x, int y, const struct pfont *f, const char *s, int max_w, uint8_t gray)
+{
+    if (gfx_text_width(f, s) <= max_w)
+        return gfx_text(x, y, f, s, gray);
+    static const char ell[] = "\xE2\x80\xA6";       /* U+2026 */
+    int ew = gfx_text_width(f, ell);
+    size_t n = gfx_text_fit(f, s, max_w - ew);
+    while (n > 0 && s[n - 1] == ' ') n--;
+    int w = gfx_text_n(x, y, f, s, n, gray);
+    return w + gfx_text(x + w, y, f, ell, gray);
+}
+
+int gfx_text_wrap(int x, int y, const struct pfont *f, const char *s, int max_w, int max_lines,
+                  int line_gap, uint8_t gray, bool draw)
+{
+    int lines = 0, lh = gfx_line_height(f) + line_gap;
+    while (*s && lines < max_lines) {
+        while (*s == ' ') s++;
+        if (!*s) break;
+        size_t fit = gfx_text_fit(f, s, max_w);
+        size_t len = strlen(s);
+        const char *nl = strchr(s, '\n');
+        size_t take = fit;
+        if (nl && (size_t)(nl - s) <= fit) {
+            take = (size_t)(nl - s);
+        } else if (fit < len) {
+            /* break at the last space that fits */
+            size_t sp = fit;
+            while (sp > 0 && s[sp] != ' ') sp--;
+            if (sp > 0) take = sp;
+            if (take == 0) take = 1;
+        }
+        bool last = lines == max_lines - 1;
+        if (draw) {
+            if (last && take < len && !(nl && (size_t)(nl - s) == take && !nl[1])) {
+                gfx_text_ellipsis(x, y + lines * lh, f, s, max_w, gray);
+            } else {
+                gfx_text_n(x, y + lines * lh, f, s, take, gray);
+            }
+        }
+        lines++;
+        s += take;
+        if (*s == '\n') s++;
+    }
+    return lines;
+}
+
+/* ------------------------------------------------------------------ shapes */
+
+static void hspan(int x0, int x1, int y, uint8_t gray)
+{
+    if (x1 < x0) return;
+    fb_fill_rect(x0, y, x1 - x0 + 1, 1, gray);
+}
+
+void gfx_fill_rrect(int x, int y, int w, int h, int r, uint8_t gray)
+{
+    if (w <= 0 || h <= 0) return;
+    if (r * 2 > w) r = w / 2;
+    if (r * 2 > h) r = h / 2;
+    if (r <= 0) { fb_fill_rect(x, y, w, h, gray); return; }
+    fb_fill_rect(x, y + r, w, h - 2 * r, gray);
+    for (int dy = 0; dy < r; dy++) {
+        /* inset of the corner arc at this row (pixel-centre test) */
+        int yy = r - dy;
+        int inset = 0;
+        while (inset < r && (r - inset - 0.5f) * (r - inset - 0.5f) + (yy - 0.5f) * (yy - 0.5f) > (float)r * r)
+            inset++;
+        hspan(x + inset, x + w - 1 - inset, y + dy, gray);
+        hspan(x + inset, x + w - 1 - inset, y + h - 1 - dy, gray);
+    }
+    fb_damage(x, y, w, h);
+}
+
+void gfx_rrect(int x, int y, int w, int h, int r, int t, uint8_t gray)
+{
+    if (w <= 0 || h <= 0 || t <= 0) return;
+    if (r <= 0) { fb_rect(x, y, w, h, t, gray); return; }
+    if (r * 2 > w) r = w / 2;
+    if (r * 2 > h) r = h / 2;
+    fb_fill_rect(x + r, y, w - 2 * r, t, gray);
+    fb_fill_rect(x + r, y + h - t, w - 2 * r, t, gray);
+    fb_fill_rect(x, y + r, t, h - 2 * r, gray);
+    fb_fill_rect(x + w - t, y + r, t, h - 2 * r, gray);
+    float ro = (float)r, ri = (float)(r - t);
+    for (int dy = 0; dy < r; dy++)
+        for (int dx = 0; dx < r; dx++) {
+            float fx = r - dx - 0.5f, fy = r - dy - 0.5f, d2 = fx * fx + fy * fy;
+            if (d2 <= ro * ro && d2 >= ri * ri) {
+                fb_poke(x + dx, y + dy, gray);
+                fb_poke(x + w - 1 - dx, y + dy, gray);
+                fb_poke(x + dx, y + h - 1 - dy, gray);
+                fb_poke(x + w - 1 - dx, y + h - 1 - dy, gray);
+            }
+        }
+    fb_damage(x, y, w, h);
+}
+
+void gfx_line(int x0, int y0, int x1, int y1, int t, uint8_t gray)
+{
+    int dx = abs(x1 - x0), sx = x0 < x1 ? 1 : -1;
+    int dy = -abs(y1 - y0), sy = y0 < y1 ? 1 : -1;
+    int err = dx + dy, h = t / 2;
+    int minx = MIN(x0, x1) - h, miny = MIN(y0, y1) - h;
+    int maxx = MAX(x0, x1) + h, maxy = MAX(y0, y1) + h;
+    for (;;) {
+        for (int a = -h; a < t - h; a++)
+            for (int b = -h; b < t - h; b++)
+                fb_poke(x0 + a, y0 + b, gray);
+        if (x0 == x1 && y0 == y1) break;
+        int e2 = 2 * err;
+        if (e2 >= dy) { err += dy; x0 += sx; }
+        if (e2 <= dx) { err += dx; y0 += sy; }
+    }
+    fb_damage(minx, miny, maxx - minx + 1, maxy - miny + 1);
+}
+
+void gfx_fill_triangle(int x0, int y0, int x1, int y1, int x2, int y2, uint8_t gray)
+{
+    int minx = MIN(x0, MIN(x1, x2)), maxx = MAX(x0, MAX(x1, x2));
+    int miny = MIN(y0, MIN(y1, y2)), maxy = MAX(y0, MAX(y1, y2));
+    for (int y = miny; y <= maxy; y++)
+        for (int x = minx; x <= maxx; x++) {
+            int w0 = (x1 - x0) * (y - y0) - (y1 - y0) * (x - x0);
+            int w1 = (x2 - x1) * (y - y1) - (y2 - y1) * (x - x1);
+            int w2 = (x0 - x2) * (y - y2) - (y0 - y2) * (x - x2);
+            if ((w0 >= 0 && w1 >= 0 && w2 >= 0) || (w0 <= 0 && w1 <= 0 && w2 <= 0))
+                fb_poke(x, y, gray);
+        }
+    fb_damage(minx, miny, maxx - minx + 1, maxy - miny + 1);
+}
+
+/* ------------------------------------------------------------------ images */
+
+#define STBI_NO_STDIO
+#define STBI_NO_LINEAR
+#define STBI_NO_HDR
+#define STBI_NO_PSD
+#define STBI_NO_TGA
+#define STBI_NO_PIC
+#define STBI_NO_THREAD_LOCALS
+#define STB_IMAGE_IMPLEMENTATION
+#define STBI_ASSERT(x) ((void)0)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wsign-compare"
+#pragma GCC diagnostic ignored "-Wunused-function"
+#pragma GCC diagnostic ignored "-Wshadow=local"
+#pragma GCC diagnostic ignored "-Wimplicit-fallthrough"
+#pragma GCC diagnostic ignored "-Wmisleading-indentation"
+#include "stb_image.h"
+#pragma GCC diagnostic pop
+
+static struct gfx_image *img_alloc(int w, int h, bool alpha)
+{
+    struct gfx_image *img = calloc(1, sizeof(*img));
+    if (!img) return NULL;
+    img->w = w;
+    img->h = h;
+    img->gray = malloc((size_t)w * h);
+    img->alpha = alpha ? malloc((size_t)w * h) : NULL;
+    if (!img->gray || (alpha && !img->alpha)) {
+        gfx_image_free(img);
+        return NULL;
+    }
+    return img;
+}
+
+void gfx_image_free(struct gfx_image *img)
+{
+    if (!img) return;
+    free(img->gray);
+    free(img->alpha);
+    free(img);
+}
+
+struct gfx_image *gfx_image_decode(const void *data, size_t len, char *err, size_t errlen)
+{
+    int w, h, comp;
+    if (!stbi_info_from_memory(data, (int)len, &w, &h, &comp)) {
+        if (err) ksnprintf(err, errlen, "%s", stbi_failure_reason());
+        return NULL;
+    }
+    if ((int64_t)w * h > 16 * 1024 * 1024) {
+        if (err) ksnprintf(err, errlen, "image too large (%dx%d)", w, h);
+        return NULL;
+    }
+    bool has_alpha = comp == 2 || comp == 4;
+    unsigned char *px = stbi_load_from_memory(data, (int)len, &w, &h, &comp, has_alpha ? 2 : 1);
+    if (!px) {
+        if (err) ksnprintf(err, errlen, "%s", stbi_failure_reason());
+        return NULL;
+    }
+    struct gfx_image *img = img_alloc(w, h, has_alpha);
+    if (!img) {
+        stbi_image_free(px);
+        if (err) ksnprintf(err, errlen, "out of memory");
+        return NULL;
+    }
+    size_t n = (size_t)w * h;
+    if (has_alpha) {
+        for (size_t i = 0; i < n; i++) {
+            img->gray[i] = px[2 * i];
+            img->alpha[i] = px[2 * i + 1];
+        }
+    } else {
+        memcpy(img->gray, px, n);
+    }
+    stbi_image_free(px);
+    return img;
+}
+
+struct gfx_image *gfx_image_load(const char *path, char *err, size_t errlen)
+{
+    struct stat st;
+    if (stat(path, &st) < 0 || st.st_size <= 0 || st.st_size > 32 * 1024 * 1024) {
+        if (err) ksnprintf(err, errlen, "cannot read %s", path);
+        return NULL;
+    }
+    int fd = open(path, O_RDONLY);
+    if (fd < 0) {
+        if (err) ksnprintf(err, errlen, "cannot open %s", path);
+        return NULL;
+    }
+    void *buf = malloc((size_t)st.st_size);
+    ssize_t got = buf ? read(fd, buf, (size_t)st.st_size) : -1;
+    close(fd);
+    if (got != st.st_size) {
+        free(buf);
+        if (err) ksnprintf(err, errlen, "read error on %s", path);
+        return NULL;
+    }
+    struct gfx_image *img = gfx_image_decode(buf, (size_t)got, err, errlen);
+    free(buf);
+    return img;
+}
+
+struct gfx_image *gfx_image_scale(const struct gfx_image *src, int w, int h)
+{
+    if (!src || w <= 0 || h <= 0) return NULL;
+    struct gfx_image *dst = img_alloc(w, h, src->alpha != NULL);
+    if (!dst) return NULL;
+    for (int y = 0; y < h; y++) {
+        int sy0 = y * src->h / h, sy1 = (y + 1) * src->h / h;
+        if (sy1 <= sy0) sy1 = sy0 + 1;
+        for (int x = 0; x < w; x++) {
+            int sx0 = x * src->w / w, sx1 = (x + 1) * src->w / w;
+            if (sx1 <= sx0) sx1 = sx0 + 1;
+            uint32_t sg = 0, sa = 0, wsum = 0, cnt = 0;
+            for (int yy = sy0; yy < sy1; yy++)
+                for (int xx = sx0; xx < sx1; xx++) {
+                    size_t i = (size_t)yy * src->w + xx;
+                    uint32_t a = src->alpha ? src->alpha[i] : 255;
+                    sg += src->gray[i] * a;
+                    wsum += a;
+                    sa += a;
+                    cnt++;
+                }
+            size_t o = (size_t)y * w + x;
+            dst->gray[o] = wsum ? (uint8_t)(sg / wsum) : 255;
+            if (dst->alpha) dst->alpha[o] = (uint8_t)(sa / cnt);
+        }
+    }
+    return dst;
+}
+
+struct gfx_image *gfx_image_fit(const struct gfx_image *src, int w, int h)
+{
+    if (!src) return NULL;
+    int tw = w, th = src->h * w / src->w;
+    if (th > h) { th = h; tw = src->w * h / src->h; }
+    if (tw < 1) tw = 1;
+    if (th < 1) th = 1;
+    return gfx_image_scale(src, tw, th);
+}
+
+void gfx_image_draw(const struct gfx_image *img, int x, int y)
+{
+    if (!img) return;
+    for (int j = 0; j < img->h; j++)
+        for (int i = 0; i < img->w; i++) {
+            size_t k = (size_t)j * img->w + i;
+            unsigned a = img->alpha ? img->alpha[k] : 255;
+            if (a == 0) continue;
+            if (a == 255) {
+                fb_poke(x + i, y + j, img->gray[k]);
+            } else {
+                int bg = fb_peek(x + i, y + j);
+                fb_poke(x + i, y + j, (uint8_t)(bg + ((int)img->gray[k] - bg) * (int)a / 255));
+            }
+        }
+    fb_damage(x, y, img->w, img->h);
+}
+
+void gfx_image_draw_tinted(const struct gfx_image *img, int x, int y, uint8_t gray)
+{
+    if (!img) return;
+    for (int j = 0; j < img->h; j++)
+        for (int i = 0; i < img->w; i++) {
+            size_t k = (size_t)j * img->w + i;
+            /* coverage = alpha x darkness */
+            unsigned a = (img->alpha ? img->alpha[k] : 255) * (255u - img->gray[k]) / 255u;
+            if (a < 8) continue;
+            int bg = fb_peek(x + i, y + j);
+            fb_poke(x + i, y + j, (uint8_t)(bg + ((int)gray - bg) * (int)a / 255));
+        }
+    fb_damage(x, y, img->w, img->h);
+}
+
+int gfx_image_save_pgm(const struct gfx_image *img, const char *path)
+{
+    int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (fd < 0) return -1;
+    char hdr[32];
+    int n = ksnprintf(hdr, sizeof(hdr), "P5\n%d %d\n255\n", img->w, img->h);
+    bool ok = write(fd, hdr, (size_t)n) == n &&
+              write(fd, img->gray, (size_t)img->w * img->h) == (ssize_t)((size_t)img->w * img->h);
+    close(fd);
+    return ok ? 0 : -1;
+}

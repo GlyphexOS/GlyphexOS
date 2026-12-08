@@ -1,0 +1,659 @@
+--[[
+GlyphexOS UI toolkit (system module):  local ui = require("ui")
+
+A small retained-mode widget library on top of gx.screen, made for E Ink:
+  * paging instead of scrolling (lists and grids flip whole pages),
+  * every widget draws its own background, so a partial redraw is clean,
+  * the run loop picks the refresh: "fast" for press feedback, "text" for
+    in-place changes, "full" for new screens (the system adds ghost-cleaning
+    full refreshes by itself, see docs/display-refresh.md).
+
+Full reference: docs/sdk/ui-toolkit.md. Everything here is plain Lua using the
+public gx API, so you can copy and change any widget for your own package.
+]]
+
+local ui = {}
+
+ui.W, ui.H = gx.screen.width(), gx.screen.height()
+ui.BLACK, ui.DARK, ui.GRAY, ui.LIGHT, ui.WHITE = gx.BLACK, gx.DARK, gx.GRAY, gx.LIGHT, gx.WHITE
+ui.MID = 0x77
+
+ui.theme = {
+  margin = 40,        -- outer page margin
+  pad = 20,           -- inner padding
+  radius = 18,        -- corner radius of buttons and cards
+  line = 2,           -- hairline thickness
+  row = 116,          -- default list row height
+}
+
+local font_cache = {}
+--- ui.font(size, bold) -> font (cached)
+function ui.font(size, bold)
+  local k = size .. (bold and "b" or "r")
+  local f = font_cache[k]
+  if not f then f = gx.font.get(size, bold); font_cache[k] = f end
+  return f
+end
+
+local S = gx.screen
+
+-- ---------------------------------------------------------------- classes
+
+--- ui.class(base) -> new class; instances via Class{...} or Class.new{...}
+function ui.class(base)
+  local c = {}
+  c.__index = c
+  if base then setmetatable(c, { __index = base, __call = function(cls, o) return cls.new(o) end })
+  else setmetatable(c, { __call = function(cls, o) return cls.new(o) end }) end
+  c.new = function(o)
+    o = setmetatable(o or {}, c)
+    if o.init then o:init() end
+    return o
+  end
+  return c
+end
+
+-- ---------------------------------------------------------------- View
+
+--[[ View: rectangle with children.
+  fields: x, y, w, h, bg (gray or nil = transparent), children, hidden
+  override: draw_self(), on_tap(x, y), on_long_press(x, y), on_swipe(dir),
+            on_drag(phase, x, y) with phase "down"|"move"|"up" ]]
+local View = ui.class()
+ui.View = View
+
+function View:init()
+  self.x, self.y, self.w, self.h = self.x or 0, self.y or 0, self.w or 0, self.h or 0
+  self.children = self.children or {}
+end
+
+function View:add(child)
+  child.parent = self
+  self.children[#self.children + 1] = child
+  return child
+end
+
+function View:clear_children() self.children = {} end
+
+function View:contains(x, y)
+  return not self.hidden and x >= self.x and y >= self.y and x < self.x + self.w and y < self.y + self.h
+end
+
+--- Draw this view and its children (does not refresh the screen).
+function View:draw()
+  if self.hidden then return end
+  if self.bg then S.fill(self.x, self.y, self.w, self.h, self.bg) end
+  if self.draw_self then self:draw_self() end
+  for _, c in ipairs(self.children) do c:draw() end
+end
+
+--- Redraw now and ask the run loop for a refresh of the given kind.
+function View:redraw(kind)
+  self:draw()
+  ui.request_refresh(kind or "text")
+end
+
+--- Deepest visible view at (x, y) that has the handler 'name'.
+function View:find(x, y, name)
+  if not self:contains(x, y) then return nil end
+  for i = #self.children, 1, -1 do
+    local v = self.children[i]:find(x, y, name)
+    if v then return v end
+  end
+  if self[name] then return self end
+  return nil
+end
+
+-- ---------------------------------------------------------------- Label
+
+--[[ Label{text, font, gray, align="left"|"center"|"right", lines=1, valign="top"|"middle",
+           bg=gray (default white), transparent=true (no background)} ]]
+local Label = ui.class(View)
+ui.Label = Label
+
+function Label:init()
+  View.init(self)
+  if self.bg == nil and not self.transparent then self.bg = ui.WHITE end   -- clean redraws
+  self.font = self.font or ui.font(28)
+  self.gray = self.gray or ui.BLACK
+  self.lines = self.lines or 1
+end
+
+function Label:draw_self()
+  local f, t = self.font, self.text or ""
+  local lh = f:height()
+  local y = self.y
+  if self.valign == "middle" then
+    local n = self.lines == 1 and 1 or math.min(self.lines, f:lines(t, self.w, self.lines))
+    y = self.y + (self.h - n * lh) // 2
+  end
+  if self.lines == 1 then
+    local w = math.min(f:width(t), self.w)
+    local x = self.x
+    if self.align == "center" then x = self.x + (self.w - w) // 2
+    elseif self.align == "right" then x = self.x + self.w - w end
+    S.text_ellipsis(x, y, t, f, self.w, self.gray)
+  else
+    S.text_wrap(self.x, y, t, f, self.w, self.lines, 2, self.gray)
+  end
+end
+
+-- ---------------------------------------------------------------- Button
+
+--[[ Button{label, on_tap=function(btn), style="outline"|"filled"|"flat",
+            font, icon (image), radius} ]]
+local Button = ui.class(View)
+ui.Button = Button
+
+function Button:init()
+  View.init(self)
+  self.style = self.style or "outline"
+  self.font = self.font or ui.font(30, true)
+  self.radius = self.radius or ui.theme.radius
+end
+
+function Button:draw_self(pressed)
+  local filled = (self.style == "filled") ~= (pressed == true)
+  local bg, fg = filled and ui.BLACK or ui.WHITE, filled and ui.WHITE or ui.BLACK
+  if self.style == "flat" and not pressed then
+    S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+  else
+    S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+    S.rrect(self.x, self.y, self.w, self.h, self.radius, bg)
+    if not filled then S.rrect_outline(self.x, self.y, self.w, self.h, self.radius, 3, ui.BLACK) end
+  end
+  local tw = self.font:width(self.label or "")
+  local ix = 0
+  if self.icon then ix = self.icon:width() + 14 end
+  local x = self.x + (self.w - tw - ix) // 2
+  if self.icon then
+    S.image(self.icon, x, self.y + (self.h - self.icon:height()) // 2, fg)
+    x = x + ix
+  end
+  S.text_ellipsis(x, self.y + (self.h - self.font:height()) // 2, self.label or "", self.font,
+                  self.w - 2 * ui.theme.pad, fg)
+end
+
+--- Show the pressed state at once (fast black/white update).
+function ui.press_feedback(v)
+  if v.draw_self then
+    v:draw_self(true)
+    S.refresh_sync("fast")
+  end
+end
+
+-- ---------------------------------------------------------------- Toggle
+
+--[[ Toggle{value=bool, on_change=function(toggle, value)} - a switch 96x52 ]]
+local Toggle = ui.class(View)
+ui.Toggle = Toggle
+
+function Toggle:init()
+  View.init(self)
+  self.w, self.h = self.w > 0 and self.w or 96, self.h > 0 and self.h or 52
+end
+
+function Toggle:draw_self()
+  local r = self.h // 2
+  S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+  if self.value then
+    S.rrect(self.x, self.y, self.w, self.h, r, ui.BLACK)
+    S.circle(self.x + self.w - r, self.y + r, r - 7, ui.WHITE)
+  else
+    S.rrect_outline(self.x, self.y, self.w, self.h, r, 3, ui.BLACK)
+    S.circle(self.x + r, self.y + r, r - 9, ui.BLACK)
+  end
+end
+
+function Toggle:on_tap()
+  self.value = not self.value
+  self:redraw("fast")
+  if self.on_change then self.on_change(self, self.value) end
+end
+
+-- ---------------------------------------------------------------- Stepper
+
+--[[ Stepper{value, min, max, step=1, unit="", on_change=function(s, v)}
+     "−  value  +" ; tap the buttons. Height 72, width >= 300. ]]
+local Stepper = ui.class(View)
+ui.Stepper = Stepper
+
+function Stepper:init()
+  View.init(self)
+  self.step = self.step or 1
+  self.unit = self.unit or ""
+  self.h = self.h > 0 and self.h or 72
+end
+
+function Stepper:draw_self()
+  local b = self.h
+  S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+  S.rrect_outline(self.x, self.y, b, b, 14, 3, ui.BLACK)
+  S.rrect_outline(self.x + self.w - b, self.y, b, b, 14, 3, ui.BLACK)
+  local f = ui.font(40, true)
+  S.text(self.x + (b - f:width("−")) // 2, self.y + (b - f:height()) // 2, "−", f)
+  S.text(self.x + self.w - b + (b - f:width("+")) // 2, self.y + (b - f:height()) // 2, "+", f)
+  local v = tostring(self.value) .. (self.unit ~= "" and (" " .. self.unit) or "")
+  local fv = ui.font(32, true)
+  S.text(self.x + (self.w - fv:width(v)) // 2, self.y + (b - fv:height()) // 2, v, fv)
+end
+
+function Stepper:on_tap(x)
+  local nv = self.value
+  if x < self.x + self.h then nv = nv - self.step
+  elseif x >= self.x + self.w - self.h then nv = nv + self.step
+  else return end
+  nv = math.max(self.min, math.min(self.max, nv))
+  if nv ~= self.value then
+    self.value = nv
+    self:redraw("text")
+    if self.on_change then self.on_change(self, nv) end
+  end
+end
+
+-- ---------------------------------------------------------------- Slider
+
+--[[ Slider{value, min, max, step=1, on_change=function(s, v) (on release),
+           on_preview=function(s, v) (while dragging)} - height 72 ]]
+local Slider = ui.class(View)
+ui.Slider = Slider
+
+function Slider:init()
+  View.init(self)
+  self.step = self.step or 1
+  self.h = self.h > 0 and self.h or 72
+end
+
+function Slider:value_at(x)
+  local r = self.h // 2
+  local t = (x - self.x - r) / math.max(1, self.w - 2 * r)
+  t = math.max(0, math.min(1, t))
+  local v = self.min + t * (self.max - self.min)
+  v = math.floor((v - self.min) / self.step + 0.5) * self.step + self.min
+  return math.max(self.min, math.min(self.max, v))
+end
+
+function Slider:draw_self()
+  local r = self.h // 2
+  local cy = self.y + r
+  S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+  S.rrect_outline(self.x + r - 6, cy - 9, self.w - 2 * r + 12, 18, 9, 2, ui.BLACK)
+  local t = (self.value - self.min) / math.max(1, self.max - self.min)
+  local px = self.x + r + math.floor(t * (self.w - 2 * r))
+  S.rrect(self.x + r - 6, cy - 9, px - self.x - r + 12, 18, 9, ui.BLACK)
+  S.circle(px, cy, r - 6, ui.BLACK)
+  S.circle(px, cy, r - 14, ui.WHITE)
+end
+
+function Slider:on_drag(phase, x)
+  local v = self:value_at(x)
+  if v ~= self.value or phase == "up" then
+    self.value = v
+    self:redraw(phase == "up" and "text" or "fast")
+    if phase ~= "up" and self.on_preview then self.on_preview(self, v) end
+  end
+  if phase == "up" and self.on_change then self.on_change(self, v) end
+end
+
+-- ---------------------------------------------------------------- Paged list / grid
+
+--[[ Pager{items, item_h, cols=1, draw_item=function(pager, item, x, y, w, h, index),
+           on_item=function(pager, item, index), footer=true}
+     Shows one page of items; swipe left/right (or tap the footer arrows)
+     to flip pages. ]]
+local Pager = ui.class(View)
+ui.Pager = Pager
+
+function Pager:init()
+  View.init(self)
+  self.items = self.items or {}
+  self.cols = self.cols or 1
+  self.item_h = self.item_h or ui.theme.row
+  self.page = self.page or 1
+  if self.footer == nil then self.footer = true end
+end
+
+function Pager:footer_h() return self.footer and 76 or 0 end
+
+function Pager:per_page()
+  local rows = math.max(1, (self.h - self:footer_h()) // self.item_h)
+  return rows * self.cols
+end
+
+function Pager:pages() return math.max(1, (#self.items + self:per_page() - 1) // self:per_page()) end
+
+function Pager:set_items(items)
+  self.items = items
+  self.page = math.min(self.page, self:pages())
+end
+
+function Pager:cell(i)                    -- i: index on the page, 1-based
+  local cw = self.w // self.cols
+  local r, c = (i - 1) // self.cols, (i - 1) % self.cols
+  return self.x + c * cw, self.y + r * self.item_h, cw, self.item_h
+end
+
+function Pager:draw_self()
+  S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+  local first = (self.page - 1) * self:per_page()
+  for i = 1, self:per_page() do
+    local item = self.items[first + i]
+    if not item then break end
+    local x, y, w, h = self:cell(i)
+    self.draw_item(self, item, x, y, w, h, first + i)
+  end
+  if self.footer and self:pages() > 1 then
+    local fy = self.y + self.h - self:footer_h()
+    local f = ui.font(26, false)
+    local t = string.format("Page %d of %d", self.page, self:pages())
+    S.text(self.x + (self.w - f:width(t)) // 2, fy + (self:footer_h() - f:height()) // 2, t, f, ui.DARK)
+    local a = ui.font(44, true)
+    if self.page > 1 then S.text(self.x + ui.theme.pad, fy + (self:footer_h() - a:height()) // 2, "‹", a) end
+    if self.page < self:pages() then
+      S.text(self.x + self.w - ui.theme.pad - a:width("›"), fy + (self:footer_h() - a:height()) // 2, "›", a)
+    end
+  end
+end
+
+function Pager:flip(d)
+  local p = math.max(1, math.min(self:pages(), self.page + d))
+  if p ~= self.page then
+    self.page = p
+    self:redraw("text")
+    return true
+  end
+  return false
+end
+
+function Pager:on_swipe(dir)
+  if dir == "left" or dir == "up" then self:flip(1) elseif dir == "right" or dir == "down" then self:flip(-1) end
+end
+
+function Pager:on_tap(x, y)
+  local fy = self.y + self.h - self:footer_h()
+  if self.footer and y >= fy then
+    if x < self.x + self.w // 3 then self:flip(-1) elseif x > self.x + self.w * 2 // 3 then self:flip(1) end
+    return
+  end
+  local first = (self.page - 1) * self:per_page()
+  for i = 1, self:per_page() do
+    local cx, cy, cw, ch = self:cell(i)
+    if x >= cx and x < cx + cw and y >= cy and y < cy + ch then
+      local item = self.items[first + i]
+      if item and self.on_item then
+        if self.press_item then
+          self.press_item(self, item, cx, cy, cw, ch)
+          S.refresh_sync("fast")
+        end
+        self.on_item(self, item, first + i)
+      end
+      return
+    end
+  end
+end
+
+-- ---------------------------------------------------------------- overlays
+
+--[[ ui.popover{anchor={x,y,w,h}, w, h, draw=function(rect),
+                views=function(rect) -> {view, ...}, on_tap=function(x,y) -> keep_open}
+     A card below (or above) the anchor with a caret pointing at it. Views
+     returned by 'views' (sliders, toggles, buttons) are interactive. Tapping
+     outside closes it. Returns the overlay. ]]
+function ui.popover(o)
+  local W = o.w or 480
+  local a = o.anchor
+  local x = math.max(16, math.min(ui.W - W - 16, a.x + a.w // 2 - W // 2))
+  local below = a.y + a.h + 20 + o.h < ui.H
+  local y = below and (a.y + a.h + 20) or (a.y - 20 - o.h)
+  local ov = { x = x, y = y, w = W, h = o.h, kind = "popover" }
+  ov.views = o.views and o.views({ x = x, y = y, w = W, h = o.h }) or {}
+  function ov.draw()
+    S.rrect(x - 3, y - 3, W + 6, o.h + 6, 22, ui.BLACK)        -- 3 px frame
+    S.rrect(x, y, W, o.h, 20, ui.WHITE)
+    local cx = math.max(x + 40, math.min(x + W - 40, a.x + a.w // 2))
+    if below then
+      S.triangle(cx - 22, y, cx + 22, y, cx, y - 20, ui.BLACK)
+      S.triangle(cx - 17, y + 1, cx + 17, y + 1, cx, y - 15, ui.WHITE)
+    else
+      S.triangle(cx - 22, y + o.h, cx + 22, y + o.h, cx, y + o.h + 20, ui.BLACK)
+      S.triangle(cx - 17, y + o.h - 1, cx + 17, y + o.h - 1, cx, y + o.h + 15, ui.WHITE)
+    end
+    if o.draw then o.draw({ x = x, y = y, w = W, h = o.h }) end
+    for _, v in ipairs(ov.views) do v:draw() end
+  end
+  ov.on_tap = o.on_tap
+  ov.on_drag = o.on_drag
+  ui.open_overlay(ov)
+  return ov
+end
+
+--[[ ui.dialog{title, text, buttons={{label=, on_tap=}, ...}} - modal, centred ]]
+function ui.dialog(o)
+  local W = ui.W - 2 * 90
+  local ft, fb = ui.font(36, true), ui.font(28)
+  local lines = o.text and fb:lines(o.text, W - 2 * 40, 12) or 0
+  local H = 40 + ft:height() + 20 + lines * (fb:height() + 2) + 40 + 96 + 40
+  local x, y = 90, (ui.H - H) // 2
+  local ov = { x = x, y = y, w = W, h = H, kind = "dialog", modal = true, buttons = {} }
+  local bw = (W - 80 - (#o.buttons - 1) * 24) // #o.buttons
+  for i, b in ipairs(o.buttons) do
+    ov.buttons[i] = Button{ x = x + 40 + (i - 1) * (bw + 24), y = y + H - 40 - 96, w = bw, h = 96,
+                            label = b.label, style = i == #o.buttons and "filled" or "outline",
+                            action = b.on_tap }
+  end
+  function ov.draw()
+    S.rrect(x - 4, y - 4, W + 8, H + 8, 26, ui.BLACK)
+    S.rrect(x, y, W, H, 22, ui.WHITE)
+    S.text(x + 40, y + 40, o.title or "", ft)
+    if o.text then S.text_wrap(x + 40, y + 40 + ft:height() + 20, o.text, fb, W - 80, 12, 2, ui.BLACK) end
+    for _, b in ipairs(ov.buttons) do b:draw() end
+  end
+  function ov.on_tap(tx, ty)
+    for _, b in ipairs(ov.buttons) do
+      if b:contains(tx, ty) then
+        ui.press_feedback(b)
+        ui.close_overlay(ov)
+        if b.action then b.action() end
+        return false
+      end
+    end
+    return true
+  end
+  ui.open_overlay(ov)
+  return ov
+end
+
+--- ui.toast(text, ms=2500): a short message at the bottom, closes itself.
+function ui.toast(text, ms)
+  local f = ui.font(28, true)
+  local w = math.min(ui.W - 80, f:width(text) + 64)
+  local h = f:height() + 40
+  local ov = { x = (ui.W - w) // 2, y = ui.H - 260 - h, w = w, h = h, kind = "toast", passive = true }
+  function ov.draw()
+    S.rrect(ov.x, ov.y, w, h, h // 2, ui.BLACK)
+    S.text_ellipsis(ov.x + 32, ov.y + 20, text, f, w - 64, ui.WHITE)
+  end
+  ui.open_overlay(ov)
+  ui.after(ms or 2500, function() ui.close_overlay(ov) end)
+  return ov
+end
+
+-- ---------------------------------------------------------------- app / run loop
+
+local app = { root = nil, overlays = {}, refresh = nil, timers = {}, drag = nil, running = false }
+ui.app = app
+
+local rank = { fast = 1, text = 2, full = 3 }
+--- Ask for a screen refresh at the end of the current event (strongest wins).
+function ui.request_refresh(kind)
+  if not app.refresh or rank[kind] > rank[app.refresh] then app.refresh = kind end
+end
+
+--- Set the root view (a whole screen) and redraw it with a full refresh.
+function ui.set_root(view)
+  app.root = view
+  app.overlays = {}
+  ui.redraw_all("full")
+end
+
+--- Redraw root and overlays.
+function ui.redraw_all(kind)
+  if not app.root then return end
+  S.clear(ui.WHITE)
+  app.root:draw()
+  for _, ov in ipairs(app.overlays) do ov.draw() end
+  ui.request_refresh(kind or "text")
+end
+
+function ui.open_overlay(ov)
+  app.overlays[#app.overlays + 1] = ov
+  ov.draw()
+  ui.request_refresh("text")
+end
+
+function ui.close_overlay(ov)
+  for i, o in ipairs(app.overlays) do
+    if o == ov then
+      table.remove(app.overlays, i)
+      if ov.on_close then ov.on_close() end
+      -- repaint what was under it
+      if app.root then
+        app.root:draw()
+        for _, o2 in ipairs(app.overlays) do o2.draw() end
+      end
+      ui.request_refresh("text")
+      return
+    end
+  end
+end
+
+function ui.top_overlay()
+  for i = #app.overlays, 1, -1 do
+    if not app.overlays[i].passive then return app.overlays[i] end
+  end
+end
+
+--- ui.after(ms, fn) -> id ; ui.every(ms, fn) -> id ; ui.cancel(id)
+function ui.after(ms, fn) local id = gx.timer.start(ms, false); app.timers[id] = { fn = fn }; return id end
+function ui.every(ms, fn) local id = gx.timer.start(ms, true); app.timers[id] = { fn = fn, rep = true }; return id end
+function ui.cancel(id) if id then gx.timer.stop(id); app.timers[id] = nil end end
+
+local function inside(ov, x, y) return x >= ov.x and y >= ov.y and x < ov.x + ov.w and y < ov.y + ov.h end
+
+local function find_in(views, x, y, name)
+  for i = #(views or {}), 1, -1 do
+    local v = views[i]:find(x, y, name)
+    if v then return v end
+  end
+end
+
+-- Tap a view: buttons show their pressed state first and are restored after.
+local function tap_view(v, x, y)
+  local root = app.root
+  local is_button = getmetatable(v) == Button and v.feedback ~= false
+  if is_button then ui.press_feedback(v) end
+  v:on_tap(x, y)
+  if is_button and app.root == root then v:draw(); ui.request_refresh("text") end
+end
+
+local function dispatch(ev, handlers)
+  local t = ev.type
+  local ov = ui.top_overlay()
+  if t == "tap" then
+    if ov then
+      if inside(ov, ev.x, ev.y) then
+        local v = find_in(ov.views, ev.x, ev.y, "on_tap")
+        if v then tap_view(v, ev.x, ev.y)
+        elseif ov.on_tap and not ov.on_tap(ev.x, ev.y) and ov.kind == "popover" then ui.close_overlay(ov) end
+      elseif not ov.modal then
+        ui.close_overlay(ov)
+      end
+      return
+    end
+    local v = app.root and app.root:find(ev.x, ev.y, "on_tap")
+    if v then tap_view(v, ev.x, ev.y) end
+  elseif t == "long_press" then
+    local v = not ov and app.root and app.root:find(ev.x, ev.y, "on_long_press")
+    if v then v:on_long_press(ev.x, ev.y) end
+  elseif t == "swipe" then
+    if ov then return end
+    local v = app.root and app.root:find(ev.x0, ev.y0, "on_swipe")
+    if v then v:on_swipe(ev.dir) elseif handlers.on_swipe then handlers.on_swipe(ev.dir) end
+  elseif t == "down" then
+    if ov and inside(ov, ev.x, ev.y) then app.drag = find_in(ov.views, ev.x, ev.y, "on_drag")
+    elseif not ov then app.drag = app.root and app.root:find(ev.x, ev.y, "on_drag") end
+    if app.drag then app.drag:on_drag("down", ev.x, ev.y) end
+  elseif t == "move" then
+    if app.drag then app.drag:on_drag("move", ev.x, ev.y) end
+  elseif t == "up" then
+    if app.drag then app.drag:on_drag("up", ev.x, ev.y); app.drag = nil end
+  elseif t == "timer" then
+    local tm = app.timers[ev.id]
+    if tm then
+      if not tm.rep then app.timers[ev.id] = nil end
+      tm.fn(ev.id)
+    end
+  elseif t == "resume" then
+    ui.redraw_all("full")
+    if handlers.on_resume then handlers.on_resume(ev) end
+  elseif handlers["on_" .. t] then
+    handlers["on_" .. t](ev)
+  end
+end
+
+--[[ ui.run{root=view, on_battery=fn, on_setting=fn, on_resume=fn, on_quit=fn,
+           on_swipe=fn, on_event=fn(ev) (every event, before the toolkit)}
+     The event loop. Returns when the system asks the package to quit or
+     ui.quit() is called. ]]
+function ui.run(handlers)
+  handlers = handlers or {}
+  if handlers.root then ui.set_root(handlers.root) end
+  app.running = true
+  while app.running do
+    if app.refresh then
+      S.refresh(app.refresh)
+      app.refresh = nil
+    end
+    local ev = gx.event.wait()
+    if ev then
+      if handlers.on_event then handlers.on_event(ev) end
+      if ev.type == "quit" then
+        if handlers.on_quit then handlers.on_quit(ev) end
+        app.running = false
+      else
+        local ok, err = xpcall(dispatch, debug.traceback, ev, handlers)
+        if not ok then error(err, 0) end
+      end
+    end
+  end
+end
+
+function ui.quit() app.running = false end
+
+-- ---------------------------------------------------------------- helpers
+
+--- Format a byte count: 1536 -> "1.5 KB"
+function ui.size_text(n)
+  if n >= 1048576 then return string.format("%.1f MB", n / 1048576) end
+  if n >= 1024 then return string.format("%.0f KB", n / 1024) end
+  return n .. " B"
+end
+
+--- Draw a battery icon (w x h) at x, y for percent p; charging adds a bolt.
+function ui.draw_battery(x, y, w, h, p, charging)
+  local t = math.max(2, h // 11)
+  S.fill(x, y, w, h, ui.WHITE)
+  S.rrect_outline(x, y, w - h // 5, h, h // 5, t, ui.BLACK)
+  S.rrect(x + w - h // 5, y + h // 3, h // 5, h - 2 * (h // 3), 2, ui.BLACK)
+  local inner = w - h // 5 - 4 * t
+  local fill = math.max(0, math.min(inner, inner * (p or 0) // 100))
+  if fill > 0 then S.fill(x + 2 * t, y + 2 * t, fill, h - 4 * t, ui.BLACK) end
+  if charging then
+    local cx, cy = x + (w - h // 5) // 2, y + h // 2
+    local s = h // 2
+    S.triangle(cx + s // 4, cy - s, cx - s // 2, cy + s // 8, cx, cy + s // 8, fill > inner // 2 and ui.WHITE or ui.BLACK)
+    S.triangle(cx - s // 4, cy + s, cx + s // 2, cy - s // 8, cx, cy - s // 8, fill > inner // 2 and ui.WHITE or ui.BLACK)
+  end
+end
+
+return ui

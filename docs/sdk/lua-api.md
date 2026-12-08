@@ -1,0 +1,228 @@
+# The `gx` API (Lua)
+
+Every package runs Lua 5.4 with the standard library (`string`, `table`,
+`math`, `utf8`, `io`, `os` without `exit`/`execute`, `coroutine`, `debug`)
+plus the global table **`gx`**. Implementation:
+`userspace/runtime/lapi.c` and `lapi_gfx.c`.
+
+Conventions:
+- Coordinates are portrait pixels: x 0…1071, y 0…1447 (`gx.screen.width()`
+  and `height()`). The panel has 300 dpi, so 10 px ≈ 0.85 mm.
+- Gray levels are 0 (black) … 255 (white). The panel shows 16 levels.
+  Constants: `gx.BLACK` (0), `gx.DARK` (0x55), `gx.GRAY` (0x99),
+  `gx.LIGHT` (0xDD), `gx.WHITE` (255).
+- Functions that can fail return `nil, "message"` (or `false`, `"message"`).
+- Strings are UTF-8. The UI fonts cover Latin-1 plus typographic
+  punctuation (‘ ’ “ ” – — … • € ← ↑ → ↓ ‹ ›).
+
+---
+
+## gx (base)
+
+| Function | Description |
+|---|---|
+| `gx.version` | system version string, e.g. `"0.2.0"` |
+| `gx.api` | API level (number), `1` |
+| `gx.log(msg)` / `gx.warn(msg)` | write to the system log (`/var/log/latest.log`) with your package id as tag. `print()` also logs |
+| `gx.exit([result])` | end this process normally. The process below gets a `resume` event with `result` (string, ≤ 47 bytes) |
+| `gx.delay(ms)` | sleep without handling events (≤ 10 s; prefer timers) |
+| `gx.uptime()` | milliseconds since boot |
+
+## gx.event
+
+| Function | Description |
+|---|---|
+| `gx.event.wait([timeout_ms])` | next event table, or `nil` after the timeout. Without a timeout it waits forever (timers still fire) |
+| `gx.event.flush()` | drop queued events (except `quit`); returns how many |
+
+Event types and fields: see [architecture.md](architecture.md#events).
+Always handle `quit` (return or `gx.exit()`) and `resume` (redraw the whole
+screen). The `ui` toolkit does both for you.
+
+```lua
+while true do
+  local ev = gx.event.wait()
+  if ev.type == "quit" then break end
+  if ev.type == "tap" then print("tap at", ev.x, ev.y) end
+end
+```
+
+## gx.timer
+
+| Function | Description |
+|---|---|
+| `gx.timer.start(ms, [repeat])` | start a timer, returns its id. A `timer` event with that `id` arrives after `ms` (and every `ms` if `repeat`) |
+| `gx.timer.stop(id)` | cancel it |
+
+At most 16 timers per process. The `ui` toolkit wraps these as
+`ui.after(ms, fn)` and `ui.every(ms, fn)`.
+
+## gx.screen — drawing
+
+Drawing goes into the framebuffer. Nothing appears until you call
+`refresh`. Calls from a process that is not in front are ignored and return
+`false`.
+
+| Function | Description |
+|---|---|
+| `width()`, `height()` | 1072, 1448 |
+| `clear([gray=255])` | fill the screen |
+| `fill(x, y, w, h, [gray=0])` | filled rectangle |
+| `rect(x, y, w, h, [thickness=1], [gray=0])` | rectangle outline |
+| `rrect(x, y, w, h, radius, [gray=0])` | filled rounded rectangle |
+| `rrect_outline(x, y, w, h, radius, [thickness=1], [gray=0])` | rounded outline |
+| `line(x0, y0, x1, y1, [thickness=1], [gray=0])` | line |
+| `circle(cx, cy, r, [gray=0], [thickness])` | filled circle, or an outline if `thickness` is given |
+| `triangle(x0, y0, x1, y1, x2, y2, [gray=0])` | filled triangle |
+| `text(x, y, str, font, [gray=0])` | draw text, top-left at (x, y). Returns the width. Anti-aliased over what is there (no background) |
+| `text_ellipsis(x, y, str, font, max_w, [gray])` | like `text`, shortened with "…" to fit |
+| `text_wrap(x, y, str, font, max_w, [max_lines], [line_gap=0], [gray])` | word-wrapped; the last line gets "…" if text remains. Returns lines used |
+| `image(img, x, y, [tint])` | draw an image (alpha-blended). With `tint`, every opaque dark pixel becomes that gray (monochrome icons) |
+| `peek(x, y)` | gray value of a pixel |
+| `refresh(kind)` | show what was drawn: `"fast"`, `"text"` or `"full"` (below). Returns at once |
+| `refresh_sync(kind)` | same, but waits until the panel has finished |
+| `foreground()` | true if this process may draw |
+
+### Choosing a refresh
+
+| kind | use for | how it looks |
+|---|---|---|
+| `"fast"` | pen strokes, pressed buttons, anything **pure black and white** | ~120–260 ms, no flash. Gray content is upgraded to `text` automatically |
+| `"text"` | normal updates: new text, a changed row, a page of a list | ~450 ms, no flash, 16 grays |
+| `"full"` | a completely new screen | flashes once, cleans ghosting |
+
+You do not need to schedule ghost cleaning: after about six page turns'
+worth of `text` updates, the system turns the next one into a cleaning
+refresh (`display.full_refresh_every`). Only the changed area is updated.
+Repeated requests while the panel is busy are merged.
+
+## gx.font
+
+| Function | Description |
+|---|---|
+| `gx.font.get(size, [bold], [family="sans"])` | a font. Sizes 20, 24, 28, 32, 40, 48, 64 px exist; others give the nearest |
+| `font:width(str)` | width in px |
+| `font:height()` | line height (ascent + descent) |
+| `font:ascent()`, `font:size()`, `font:bold()` | metrics |
+| `font:fit(str, max_w)` | number of bytes of `str` that fit |
+| `font:lines(str, max_w, [max_lines])` | lines `text_wrap` would use |
+
+Readable sizes at 300 dpi: 24 for small print, 28–32 for body text, 40+
+for titles.
+
+## gx.image
+
+| Function | Description |
+|---|---|
+| `gx.image.load(path)` | decode PNG/JPEG/BMP/GIF/PGM from a file, or `"pkg:name"` from your package. Returns `img` or `nil, err` |
+| `gx.image.decode(data)` | decode from a string |
+| `gx.image.icon(package_id, [size=96])` | a package's icon scaled to fit size × size |
+| `gx.image.cover(book_path, w, h)` | a book's cover scaled to fit (cached on disk) |
+| `img:width()`, `img:height()` | size |
+| `img:scale(w, h)` | new image, exactly w × h (area-averaged) |
+| `img:fit(w, h)` | new image fitting inside w × h, aspect kept |
+
+Images are freed by the garbage collector.
+
+## gx.power
+
+| Function | Description |
+|---|---|
+| `gx.power.battery()` | `{ percent, voltage_mv, current_ma, power_mw, charging, usb, full, minutes_left, state }`, or `nil` if the fuel gauge is unreadable. `current_ma`/`power_mw` are negative while discharging. `minutes_left` is -1 when unknown or charging (smoothed estimate) |
+| `gx.power.sleep()` | go to sleep now |
+| `gx.power.poweroff()` | shut down (asks nothing: confirm first) |
+| `gx.power.restart()` | restart |
+
+Listen for `battery` events instead of polling.
+
+## gx.light — front light (ComfortLight PRO)
+
+| Function | Description |
+|---|---|
+| `gx.light.get()` | `{ on = bool, brightness = 1…100, warmth = 0…100 }` |
+| `gx.light.set{ on =, brightness =, warmth = }` | change and save (any subset of fields) |
+| `gx.light.preview(brightness, [warmth])` | set the LEDs without saving (while a slider is dragged) |
+
+Brightness uses a perceptual curve: 1 % is very dim and suits reading in
+the dark. Warmth 0 % is cool white, 100 % is warm amber. These are the
+settings `light.on`, `light.brightness` and `light.warmth`.
+
+## gx.settings — the system settings registry
+
+| Function | Description |
+|---|---|
+| `gx.settings.categories()` | `{ {id, label, icon, description}, ... }` in display order |
+| `gx.settings.list([category])` | setting descriptions (below), all or one category |
+| `gx.settings.describe(key)` | one description |
+| `gx.settings.get(key)` | current value: boolean (bool), number (int), string (enum, info) |
+| `gx.settings.set(key, value)` | validate, save, apply; `true` or `nil, err`. Everyone gets a `setting` event |
+| `gx.settings.action(key)` | run an action setting (restart, touch calibration, …) |
+
+A description: `{ key, category, label, help, type = "bool"|"int"|"enum"|"action"|"info", value, default, min, max, step, unit, options = {{value, label}, ...}, value_label, restart, advanced, future }`.
+See [settings.md](settings.md) for every key and how to render them.
+
+## gx.packages
+
+| Function | Description |
+|---|---|
+| `gx.packages.list([type])` | installed packages (`"app"`, `"home"` or all): `{ id, name, type, version, author, description, path, permissions, api, size, valid, error }` |
+| `gx.packages.get(id)` | one of them |
+| `gx.packages.launch(id, [arg])` | start it on top of the caller. `true` or `nil, err`. The caller gets `pause`, and later `resume` |
+| `gx.packages.rescan()` | re-read `~/Apps` and `~/Homes`; returns the count and sends `packages` to everyone |
+
+## gx.package — your own package
+
+| Field / function | Description |
+|---|---|
+| `id`, `name`, `type`, `version`, `author`, `description`, `path`, `permissions`, `api`, `size` | from the manifest |
+| `data_dir`, `config_dir`, `cache_dir` | your folders (see filesystem.md) |
+| `arg` | the launch argument (also passed to the main chunk as `...`) |
+| `gx.package.read(name)` | a file from your archive as a string |
+| `gx.package.files()` | names of all files in your archive |
+
+## gx.books — the library
+
+| Function | Description |
+|---|---|
+| `gx.books.list()` | `{ {path, title, author, format, size, mtime, has_cover}, ... }` sorted by title. Scans `~/Books` the first time |
+| `gx.books.scan()` | rescan; returns the count. Metadata is cached in `~/.cache/glyphex/library.tsv` |
+| `gx.books.open(path)` | open in the reader. **API 1:** returns `nil, "Reading books is not available yet"` |
+
+Covers: `gx.image.cover(path, w, h)`.
+
+## gx.system
+
+| Function | Description |
+|---|---|
+| `gx.system.info()` | `{ name, version, codename, build, api, device, uptime_ms, memory_free, memory_total, storage_free, storage_total, screen_width, screen_height, dpi, memory_used, memory_limit }` (the last two: this process) |
+| `gx.system.hardware()` | the bring-up results: `{ {name, state = "OK"|"WARN"|"FAIL"|"SKIP", detail}, ... }` |
+| `gx.system.home()` / `set_home(id)` | the default home manager (setting `system.home`) |
+| `gx.system.boot_menu()` | stop all packages and show the boot menu |
+
+## gx.time
+
+| Function | Description |
+|---|---|
+| `gx.time.now()` | UTC seconds since 1970 |
+| `gx.time.valid()` | whether the clock was ever set |
+| `gx.time.localtime()` | `{ year, month, day, hour, min, sec, wday }` in the user's time zone (`time.utc_offset`) |
+| `gx.time.clock()` | `"14:05"` or `"2:05 PM"` (setting `time.24h`) |
+
+The standard `os.time()`/`os.date()` work too, in UTC.
+
+## gx.fs — files
+
+Relative paths are relative to `gx.package.data_dir`.
+
+| Function | Description |
+|---|---|
+| `read(path)` | whole file as a string, or `nil, err` |
+| `write(path, data, [append])` | write (or append); `true` or `nil, err` |
+| `list(dir)` | `{ {name, dir = bool}, ... }` |
+| `stat(path)` | `{ size, mtime, dir }` or `nil` |
+| `mkdir(path)` | create with parents |
+| `remove(path)` | delete a file or empty folder |
+
+## gx.paths
+
+`home`, `books`, `apps`, `homes`, `lua` (system modules), `share`.
