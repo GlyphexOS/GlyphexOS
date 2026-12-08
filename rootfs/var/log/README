@@ -1,0 +1,7 @@
+GlyphexOS logs
+
+  latest.log      -> symlink to the log of the most recent boot
+  boot-NNNN.log   kernel log of boot number NNNN (last 50 are kept)
+  hardware.txt    hardware bring-up summary of the most recent boot
+  panic.log       crash report of the most recent crash (1 MB, preallocated;
+                  starts with "GLYPHEXOS PANIC" when it contains a report)

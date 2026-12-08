@@ -1,0 +1,105 @@
+# CLAUDE.md — GlyphexOS for Kobo Clara HD (N249)
+
+You are building **GlyphexOS**, a complete custom operating system for the **Kobo Clara HD model N249**. It is **not based on Linux**.
+
+**Foundation**: FreeRTOS + Newlib (or newlib-nano). Everything FreeRTOS and Newlib do not provide is written in C or C++ (choose whichever is clearer or more performant for the specific component).
+
+**GlyphexOS is Unix-like.** It is not Linux, but it should feel familiar to anyone who develops for Linux, BSD or macOS (see "Unix-like Design" below). When in doubt, do what a Unix system would do.
+
+The goal is an OS that matches or exceeds the stock Kobo firmware in hardware support, battery life, page-turn speed, front-light quality, touch responsiveness, Wi-Fi reliability, and overall polish for an e-reader, while providing a clean application API so others can build apps for it.
+
+## Hardware Facts
+
+Verified against the device's own stock device tree and kernel (`stock-firmware/`, see `docs/hardware.md`).
+
+- **SoC**: NXP i.MX6SLL (SoloLite), single Cortex-A9 @ 1 GHz, ARMv7-A, VFPv3-D32 + NEON
+- **RAM**: 512 MB at 0x80000000
+- **Storage**: Internal microSD on uSDHC2. The unpartitioned start of the card holds U-Boot (sector 2), NTX HW CONFIG (sector 1024), MCU firmware (1030), the DTB (1286), the U-Boot env (1536), the kernel (2048) and the panel-specific E-Ink waveform (sector 14336, already in i.MX EPDC format).
+- **Display**: 6" E Ink Carta, 1448×1072 @ 300 ppi, 16 levels of gray, on-chip EPDC. Stock panel mode "PENG060D": 80 MHz pixel clock, 85 Hz.
+- **Display power**: TI TPS65185 E-Ink PMIC on I2C2 @ 0x68.
+- **Touch**: Cypress TT21000 (cyttsp5 family) on I2C2 @ 0x24, IRQ GPIO5_IO06, reset GPIO5_IO13.
+- **Front light**: ComfortLight PRO (warm + cold LEDs) via TI LM3630A on I2C1 @ 0x36 (bank A = warm, bank B = cold), enable GPIO2_IO10. There is no MSP430 on this board.
+- **Main PMIC**: Ricoh RC5T619 on I2C3 @ 0x32 (regulators, charger, fuel gauge, RTC, power-off).
+- **Wi-Fi**: Realtek RTL8189FS on SDIO (uSDHC3), power GPIO4_IO29, reset GPIO5_IO00.
+- **USB**: Micro-USB OTG1 (device mode for charging + file transfer).
+- **Other**: Power button GPIO5_IO08, Hall sensor GPIO5_IO12, white LED GPIO5_IO07 (all active low). No page-turn buttons.
+- **Board marking**: 37NB-E60K00+4A4 (or +4B0). Serial numbers often start with E60K02.
+
+Different board revisions have different regulator wiring. Detect and handle both.
+
+## Unix-like Design
+
+GlyphexOS follows Unix conventions so that development feels like Linux/BSD/macOS:
+
+- **One file tree.** A VFS with mount points. The root (`/`) is an ext2 filesystem on the SD card (readable and writable from any Linux PC). Virtual filesystems are mounted at `/dev` (devices) and `/proc` (kernel/process info).
+- **Standard layout.** `/bin`, `/boot`, `/dev`, `/etc`, `/home`, `/lib`, `/mnt`, `/proc`, `/tmp`, `/usr`, `/var/log`, …
+- **Everything is a file.** Devices appear under `/dev` (`console`, `null`, `zero`, `kmsg`, `mmcblk0`, `mmcblk0p1`, `fb0`, `input/touch0`, …).
+- **POSIX-style API.** Programs use `open/read/write/close/lseek/stat/mkdir/unlink`, file descriptors 0/1/2, `opendir/readdir`, `printf`, `fopen`, errno. Newlib's syscalls are routed to the VFS.
+- **Text configuration** in `/etc` (e.g. `/etc/glyphex.conf`, `/etc/fstab`, `/etc/hostname`).
+- **Logging like syslog/dmesg.** A kernel log ring (`/dev/kmsg`) with `[seconds.micros] subsystem: message` lines, persisted to `/var/log/`.
+- New subsystems should expose themselves through files (`/dev`, `/proc`) rather than ad-hoc APIs where reasonable.
+
+## Logging Is Mandatory
+
+Bring-up happens without a serial console (the SD card is moved between the Kobo and a PC), so the log on the card is the main debugging tool.
+
+- Every driver logs what it detects, register values that matter, and every failure with enough detail to diagnose it remotely.
+- The log is written to `/var/log/boot-NNNN.log` (with `/var/log/latest.log` pointing at the newest) and flushed after every line during boot, so a hang still leaves a trace.
+- Crashes (data/prefetch abort, undefined instruction, asserts) dump registers and the log ring to the card before halting.
+- Never wait on hardware without a timeout; log the timeout.
+
+## Critical Non-Negotiables
+
+1. **Waveform data is mandatory**. Without the correct panel-specific waveform the display will ghost, refresh slowly, or fail. Extract it from the original microSD before writing any display code.
+2. The EPDC must be driven correctly (partial updates, full refreshes, proper timing, waveform selection).
+3. Front-light color temperature and brightness must be controllable independently and smoothly (including very low levels).
+4. Power management must put the system into deep sleep with near-zero draw when idle (stock achieves weeks of standby).
+5. Touch must be low-latency and accurate.
+6. Boot must be fast and reliable (U-Boot or custom bootloader → FreeRTOS kernel → userspace).
+
+## Repository Structure
+
+```
+glyphexos/
+├── CLAUDE.md
+├── README.md
+├── Makefile                 ← `make` builds the kernel, `make image` the SD card image
+├── docs/                    ← hardware.md, overview.md, waveform.md, known-issues.md, building.md
+├── hardware/                ← pinmux.md, board-revisions.md, serial-console.md
+├── boot/                    ← startup assembly, vectors, linker script
+├── kernel/                  ← FreeRTOS (vendored), arch (MMU/caches/exceptions), core, VFS + filesystems
+├── drivers/                 ← soc/ uart/ i2c/ mmc/ epdc/ touch/ frontlight/ power/ usb/ wifi/
+├── include/glyphex/         ← kernel and driver API headers
+├── userspace/               ← init, UI, apps, app API
+├── rootfs/                  ← skeleton of the ext2 root filesystem (/etc, /var, …)
+├── tools/                   ← host tools (font generator, SD image builder, flasher, tests)
+├── stock-firmware/          ← copy of the original Kobo card (proprietary, git-ignored)
+└── waveforms/               ← extracted EPDC waveforms (proprietary, git-ignored)
+```
+
+`stock-firmware/` and `waveforms/` are proprietary and must never be committed (enforced by `.gitignore`). The image builder reads the stock boot area from `stock-firmware/raw/boot-area.img`.
+
+## Coding Rules
+
+- Primary language: C. C++ is acceptable (and preferred) where it improves clarity or performance without heavy runtime cost.
+- FreeRTOS for scheduling, tasks, queues, semaphores, timers, and tickless idle.
+- Newlib / newlib-nano for the C library.
+- Everything else (drivers, EPDC engine, UI, EPUB rendering, app API, etc.) is custom C or C++.
+- Every driver must be written against the actual register map from the i.MX6SLL Reference Manual and the pinmux from the device tree (the stock DTB in `stock-firmware/` is authoritative for this board; mainline `imx6sll-kobo-clarahd.dts` agrees).
+- Power management is a first-class citizen from the start.
+- Test what can be tested off-device: host unit tests (e.g. ext2 against `e2fsck`) and QEMU `sabrelite` (same UART, GIC, GPT/EPIT and uSDHC addresses as the i.MX6SLL).
+- The final image must be flashable by a normal user (replace the internal microSD or provide a recovery path).
+
+## Success Criteria
+
+- Boot to a usable home screen quickly from cold power-on.
+- Multi-week standby battery life with Wi-Fi and front light off.
+- Full and partial screen updates with quality equal to or better than stock.
+- Accurate, low-latency touch.
+- Correct ComfortLight PRO control (brightness + color temperature).
+- Support for the major ebook formats the stock firmware supports.
+- Clean suspend/resume.
+- Recoverable if a bad image is flashed.
+- Clean application API so third parties can write apps.
+
+Start with the ordered overview in `docs/overview.md` and the hardware documentation. Do not skip waveform extraction or serial console bring-up.

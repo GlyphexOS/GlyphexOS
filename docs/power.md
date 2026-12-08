@@ -1,0 +1,96 @@
+# Power and Battery Monitoring
+
+`kernel/core/powermon.c` measures battery use continuously and records it.
+Bring-up happens without a serial console, so everything lands on the SD card.
+
+## Where to look
+
+| Where | What |
+|---|---|
+| Boot screen, top right | battery %, icon, and "charging" / "charged" / "USB power" / "~N h left" |
+| Power-off screen | battery % at shutdown |
+| `/var/log/latest.log` | `power report (...)` blocks after boot, every 10 min and at shutdown; one `sample:` line per minute; `charger:` lines whenever USB is plugged in or out or the charge state changes; `battery N% -> M%` on every percent change |
+| `/var/log/power.log` | CSV, one row per minute, kept across boots (rotated to `power.log.1` at 1 MB) — open it in a spreadsheet |
+| `/proc/power` | the current full report |
+| `/proc/battery` | raw fuel-gauge values |
+| `/proc/display` | display activity (updates, rail time) |
+
+## A power report
+
+```
+power report (periodic), 2026-12-08 10:15:00, uptime 612 s
+battery: 57% (790/1385 mAh), 3899 mV, -74 mA = 288 mW drawn from battery, charger off, ~10 h 40 min left at this rate
+since power-on: -1%, -6 mAh in 10 min; energy out 48.0 mWh, in 0.000 mWh
+activity over the last 60 s:
+  CPU busy 1.2% at 792 MHz; busiest tasks: powermon 0.4% klogd 0.3% touch 0.2%
+  wakeups: 1006 interrupts/s: tick 1000/s GPIO5 (touch/power key) 4/s ...
+  display: 0 updates, high-voltage rails on 0 ms (0.0% of the time)
+  touch: 0 reports; I2C: 3 transfers/s; front light: warm 0 cold 0; Wi-Fi: off; LED heartbeat: on
+estimated breakdown (model, see docs/power.md):
+  platform idle floor (SoC+DRAM+regulators)   280 mW  96%
+  CPU work                                      2 mW   0%
+  ...
+biggest consumer: platform idle floor (SoC+DRAM+regulators) (~280 mW)
+not optimised yet:
+  - no low-power idle: ...
+```
+
+## Measured vs estimated
+
+**Measured** (exact, from hardware):
+- battery voltage, current, remaining/full capacity, percent, temperature
+  and charger state (RC5T619 fuel gauge); power = voltage × current;
+- CPU busy time, total and per task (FreeRTOS run-time statistics with the
+  1 MHz GPT);
+- interrupts per second per source (wake-ups);
+- time the E Ink high-voltage rails were on, number of display updates;
+- touch reports, I2C transfers, front-light level, Wi-Fi power pin, LED state.
+
+**Estimated** (a model, labelled as such everywhere): how the measured
+battery power splits between subsystems. Constants, from datasheet and
+typical values:
+
+| Item | Assumption |
+|---|---|
+| CPU work | 200 mW × busy fraction at 792 MHz (scaled with frequency) |
+| Display | 120 mW while the TPS65185 rails are on |
+| Front light | 0.5 mW per brightness step per LED bank |
+| Wi-Fi | 60 mW when the module's power pin is on |
+| Touch controller | 4 mW (continuous scanning) |
+| LED heartbeat | 10 mW × duty cycle |
+| **Platform idle floor** | whatever is left: SoC idle (clocks, PLLs), DRAM, regulators, PMIC |
+
+The model only splits the measured total. It does not replace it. When the
+battery is charging the current includes the charge current, so no breakdown
+is computed.
+
+## "Not optimised yet" list
+
+Each report checks the hardware state and lists what still wastes power,
+biggest first. On 0.1.x this is:
+
+1. **No low-power idle.** The CPU only executes WFI. The i.MX6 WAIT/STOP modes
+   (clock gating, DRAM self-refresh, PLLs off) are never used. This is most of
+   the ~290 mW idle draw; stock Kobo standby is a few mW.
+2. **1000 Hz scheduler tick.** It wakes the CPU 1000 times a second (no
+   tickless idle).
+3. **All peripheral clock gates on.** U-Boot leaves CCGR0–6 at `0xffffffff`.
+4. **No DVFS.** The ARM core stays at 792 MHz even when ~99 % idle.
+5. **L2 cache off.**
+6. **All PMIC regulators on**, including rails of idle devices.
+7. **E Ink PMIC in standby** between updates instead of sleep.
+8. **Touch controller scans continuously.**
+9. **LED heartbeat** (bring-up indicator; `led.heartbeat = 0` disables it).
+
+Already done in 0.1.1: display rails off 1 s after the last update, unchanged
+areas never refreshed, log flushes every 2 s after boot instead of every 250 ms
+(warnings and errors still flushed immediately), front light and Wi-Fi off when
+unused.
+
+## CSV columns (`/var/log/power.log`)
+
+`time, boot, uptime_s, percent, voltage_mv, current_ma, power_mw, remain_mah,
+batt_temp_c, charger, usb, cpu_busy_pct, irq_per_s, epd_updates, epd_rails_ms,
+frontlight_warm, frontlight_cold, wifi, est_floor_mw, minutes_left`
+
+`current_ma` and `power_mw` are negative while discharging.

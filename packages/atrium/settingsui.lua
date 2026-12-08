@@ -1,0 +1,347 @@
+--[[
+Atrium: the Settings tab.
+
+Entirely generic: it shows whatever the system's settings registry
+(gx.settings) contains - categories, then each setting drawn according to
+its type (bool, int, enum, action, info). New settings added to GlyphexOS
+appear here without changes to Atrium.
+]]
+
+local ui = require("ui")
+local S = gx.screen
+
+local M = {}
+local A
+local stack = {}            -- navigation: { build = fn, title = str, page = n }
+local cur_view, cur_pages, cur_page = nil, nil, 1
+
+local HEADER_H = 96
+
+-- ---------------------------------------------------------------- shared bits
+
+local function chevron(x, y, h)
+  local f = ui.font(44, true)
+  S.text(x - f:width("›"), y + (h - f:height()) // 2, "›", f, ui.DARK)
+end
+
+--- Header with a back arrow and a title (sub-pages).
+local Header = ui.class(ui.View)
+function Header:draw_self()
+  S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+  local back = A.icon("back", 44)
+  if back then S.image(back, A.M - 8, self.y + (self.h - 44) // 2) end
+  local f = ui.font(34, true)
+  S.text_ellipsis(A.M + 52, self.y + (self.h - f:height()) // 2, self.title, f, self.w - 2 * A.M - 60)
+  S.fill(A.M, self.y + self.h - 2, self.w - 2 * A.M, 2, ui.LIGHT)
+end
+function Header:on_tap(x)
+  if x < self.w // 2 then M.back() end
+end
+
+local function note(s)
+  local t = {}
+  if s.future then t[#t + 1] = "Used by the reader (coming soon)." end
+  if s.restart then t[#t + 1] = "Takes effect after a restart." end
+  return table.concat(t, " ")
+end
+
+local function help_text(s)
+  local h = s.help or ""
+  local n = note(s)
+  if n ~= "" then h = (h ~= "" and (h .. " ") or "") .. n end
+  return h
+end
+
+-- ---------------------------------------------------------------- rows
+
+-- Each row: height and a function that adds its views at (y).
+local function row_for(s, w)
+  local m = A.M
+  local fl, fh, fv = ui.font(30, true), ui.font(22, false), ui.font(28, false)
+  local help = help_text(s)
+  local help_lines = help ~= "" and math.min(3, fh:lines(help, w - 2 * m - 140, 3)) or 0
+  local help_h = help_lines * (fh:height() + 2)
+
+  if s.type == "bool" then
+    local h = 36 + fl:height() + 6 + help_h + 30
+    return h, function(parent, y)
+      local row = parent:add(ui.View{ x = 0, y = y, w = w, h = h })
+      function row:draw_self()
+        S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+        S.text_ellipsis(m, y + 36, s.label, fl, w - 2 * m - 140)
+        if help ~= "" then S.text_wrap(m, y + 36 + fl:height() + 6, help, fh, w - 2 * m - 140, 3, 2, ui.DARK) end
+        S.fill(m, y + h - 1, w - 2 * m, 1, ui.LIGHT)
+      end
+      local t = row:add(ui.Toggle{ x = w - m - 96, y = y + (h - 52) // 2, value = s.value })
+      t.on_change = function(_, v)
+        local ok, err = gx.settings.set(s.key, v)
+        if not ok then ui.toast(err) end
+      end
+      function row:on_tap() t:on_tap() end
+    end
+  elseif s.type == "int" then
+    local slider = (s.max - s.min) // (s.step or 1) > 12
+    local h = 30 + fl:height() + 14 + 76 + (help ~= "" and (8 + help_h) or 0) + 26
+    return h, function(parent, y)
+      local row = parent:add(ui.View{ x = 0, y = y, w = w, h = h })
+      local value_x = w - m
+      function row:draw_self()
+        S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+        S.text_ellipsis(m, y + 30, s.label, fl, w - 2 * m - 200)
+        if slider then
+          local v = tostring(self.value or s.value) .. (s.unit ~= "" and (" " .. s.unit) or "")
+          S.fill(w - m - 200, y + 30, 200, fl:height(), ui.WHITE)
+          S.text(value_x - fv:width(v), y + 30, v, fv, ui.DARK)
+        end
+        if help ~= "" then
+          S.text_wrap(m, y + 30 + fl:height() + 14 + 76 + 8, help, fh, w - 2 * m, 3, 2, ui.DARK)
+        end
+        S.fill(m, y + h - 1, w - 2 * m, 1, ui.LIGHT)
+      end
+      local cy = y + 30 + fl:height() + 14
+      if slider then
+        local sl = row:add(ui.Slider{ x = m - 12, y = cy, w = w - 2 * m + 24, min = s.min, max = s.max,
+                                       step = s.step, value = s.value })
+        sl.on_preview = function(_, v)
+          row.value = v
+          row:draw_self(); for _, c in ipairs(row.children) do c:draw() end
+          if s.key == "light.brightness" then gx.light.preview(v)
+          elseif s.key == "light.warmth" then gx.light.preview(gx.light.get().brightness, v) end
+        end
+        sl.on_change = function(_, v)
+          row.value = v
+          local ok, err = gx.settings.set(s.key, v)
+          if not ok then ui.toast(err) end
+          row:redraw("text")
+        end
+      else
+        local st = row:add(ui.Stepper{ x = m, y = cy, w = math.min(440, w - 2 * m), value = s.value,
+                                        min = s.min, max = s.max, step = s.step, unit = s.unit })
+        st.on_change = function(_, v)
+          local ok, err = gx.settings.set(s.key, v)
+          if not ok then ui.toast(err) end
+        end
+      end
+    end
+  elseif s.type == "enum" then
+    local h = 30 + fl:height() + 6 + fv:height() + (help ~= "" and (8 + help_h) or 0) + 28
+    return h, function(parent, y)
+      local row = parent:add(ui.View{ x = 0, y = y, w = w, h = h })
+      function row:draw_self(pressed)
+        S.fill(self.x, self.y, self.w, self.h, pressed and ui.LIGHT or ui.WHITE)
+        S.text_ellipsis(m, y + 30, s.label, fl, w - 2 * m - 60)
+        S.text_ellipsis(m, y + 30 + fl:height() + 6, s.value_label or s.value or "", fv, w - 2 * m - 60, ui.DARK)
+        if help ~= "" then
+          S.text_wrap(m, y + 30 + fl:height() + 6 + fv:height() + 8, help, fh, w - 2 * m - 60, 3, 2, ui.MID)
+        end
+        chevron(w - m, y, h)
+        S.fill(m, y + h - 1, w - 2 * m, 1, ui.LIGHT)
+      end
+      function row:on_tap()
+        self:draw_self(true); S.refresh_sync("fast")
+        M.push(function() return M.options_page(s) end, s.label)
+      end
+    end
+  elseif s.type == "action" then
+    local h = 30 + 92 + (help ~= "" and (10 + help_h) or 0) + 26
+    return h, function(parent, y)
+      local row = parent:add(ui.View{ x = 0, y = y, w = w, h = h })
+      function row:draw_self()
+        S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+        if help ~= "" then S.text_wrap(m, y + 30 + 92 + 10, help, fh, w - 2 * m, 3, 2, ui.DARK) end
+      end
+      local b = row:add(ui.Button{ x = m, y = y + 30, w = w - 2 * m, h = 92, label = s.label })
+      b.on_tap = function()
+        local run = function()
+          local ok, err = gx.settings.action(s.key)
+          if not ok then ui.toast(err) end
+        end
+        if s.key == "system.power_off" or s.key == "system.restart" or s.key == "system.boot_menu" then
+          ui.dialog{ title = s.label, text = s.key == "system.boot_menu"
+              and "Atrium will close and the GlyphexOS boot menu opens." or "Are you sure?",
+            buttons = { { label = "Cancel" }, { label = s.label, on_tap = run } } }
+        else
+          run()
+        end
+      end
+    end
+  else -- info
+    local lines = math.min(4, fv:lines(tostring(s.value or ""), w - 2 * m, 4))
+    local h = 24 + fh:height() + 6 + lines * (fv:height() + 2) + 24
+    return h, function(parent, y)
+      local row = parent:add(ui.View{ x = 0, y = y, w = w, h = h })
+      function row:draw_self()
+        S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+        S.text(m, y + 24, s.label, ui.font(24, true), ui.DARK)
+        S.text_wrap(m, y + 24 + fh:height() + 6, tostring(s.value or ""), fv, w - 2 * m, 4, 2, ui.BLACK)
+        S.fill(m, y + h - 1, w - 2 * m, 1, ui.LIGHT)
+      end
+    end
+  end
+end
+
+-- ---------------------------------------------------------------- paged stack of rows
+
+--[[ Build pages from rows of different heights. Returns a view that shows
+     page 'page' and flips on swipe / footer taps. ]]
+local function paged(rows, top, title, page)
+  local c = A.CONTENT
+  local area_y = c.y + top
+  local area_h = c.h - top - 72
+  local pages = { {} }
+  local used = 0
+  for _, r in ipairs(rows) do
+    if used + r.h > area_h and #pages[#pages] > 0 then pages[#pages + 1] = {}; used = 0 end
+    table.insert(pages[#pages], r)
+    used = used + r.h
+  end
+  page = math.min(page or 1, #pages)
+  local view = ui.View{ x = c.x, y = c.y, w = c.w, h = c.h, bg = ui.WHITE }
+  if title then view:add(Header{ x = c.x, y = c.y, w = c.w, h = HEADER_H, title = title }) end
+  local y = area_y
+  for _, r in ipairs(pages[page]) do
+    r.build(view, y)
+    y = y + r.h
+  end
+  if #pages > 1 then
+    local foot = view:add(ui.View{ x = c.x, y = c.y + c.h - 72, w = c.w, h = 72 })
+    function foot:draw_self()
+      S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+      local f, a = ui.font(26), ui.font(44, true)
+      local t = string.format("Page %d of %d", page, #pages)
+      S.text((self.w - f:width(t)) // 2, self.y + (self.h - f:height()) // 2, t, f, ui.DARK)
+      if page > 1 then S.text(A.M, self.y + (self.h - a:height()) // 2, "‹", a) end
+      if page < #pages then S.text(self.w - A.M - a:width("›"), self.y + (self.h - a:height()) // 2, "›", a) end
+    end
+    function foot:on_tap(x)
+      if x < self.w // 3 then M.flip(-1) elseif x > self.w * 2 // 3 then M.flip(1) end
+    end
+  end
+  return view, #pages, page
+end
+
+-- ---------------------------------------------------------------- pages
+
+local function categories_page()
+  local cats = gx.settings.categories()
+  local rows = {}
+  local w = A.CONTENT.w
+  for _, cat in ipairs(cats) do
+    local h = 136
+    rows[#rows + 1] = { h = h, build = function(parent, y)
+      local row = parent:add(ui.View{ x = 0, y = y, w = w, h = h })
+      function row:draw_self(pressed)
+        S.fill(self.x, self.y, self.w, self.h, pressed and ui.LIGHT or ui.WHITE)
+        local ic = A.icon(cat.icon, 60)
+        if ic then S.image(ic, A.M, y + (h - 60) // 2, ui.BLACK) end
+        local x = A.M + 60 + 32
+        local fl, fd = ui.font(32, true), ui.font(24, false)
+        S.text(x, y + 28, cat.label, fl)
+        S.text_ellipsis(x, y + 28 + fl:height() + 4, cat.description, fd, w - x - A.M - 60, ui.DARK)
+        chevron(w - A.M, y, h)
+        S.fill(x, y + h - 1, w - x - A.M, 1, ui.LIGHT)
+      end
+      function row:on_tap()
+        self:draw_self(true); S.refresh_sync("fast")
+        M.push(function() return M.category_page(cat) end, cat.label)
+      end
+    end }
+  end
+  return rows, 16, nil
+end
+
+function M.category_page(cat)
+  local rows = {}
+  for _, s in ipairs(gx.settings.list(cat.id)) do
+    if not s.advanced or M.show_advanced then
+      local h, build = row_for(s, A.CONTENT.w)
+      rows[#rows + 1] = { h = h, build = build }
+    end
+  end
+  return rows, HEADER_H, cat.label
+end
+
+function M.options_page(s)
+  s = gx.settings.describe(s.key)
+  local rows = {}
+  local w = A.CONTENT.w
+  for _, o in ipairs(s.options or {}) do
+    local h = 104
+    rows[#rows + 1] = { h = h, build = function(parent, y)
+      local row = parent:add(ui.View{ x = 0, y = y, w = w, h = h })
+      function row:draw_self(pressed)
+        local sel = o.value == s.value
+        S.fill(self.x, self.y, self.w, self.h, pressed and ui.LIGHT or ui.WHITE)
+        local r = 22
+        local cx, cy = A.M + r, y + h // 2
+        S.circle(cx, cy, r, ui.BLACK, 3)
+        if sel then S.circle(cx, cy, r - 9, ui.BLACK) end
+        S.text_ellipsis(A.M + 2 * r + 28, y + (h - ui.font(30):height()) // 2, o.label,
+                        ui.font(30, sel), w - 2 * A.M - 80)
+        S.fill(A.M, y + h - 1, w - 2 * A.M, 1, ui.LIGHT)
+      end
+      function row:on_tap()
+        local ok, err = gx.settings.set(s.key, o.value)
+        if not ok then ui.toast(err); return end
+        M.back()
+      end
+    end }
+  end
+  return rows, HEADER_H, s.label
+end
+
+-- ---------------------------------------------------------------- navigation
+
+local function render(kind)
+  local top = stack[#stack]
+  local rows, header_h, title = top.build()
+  cur_view, cur_pages, top.page = paged(rows, header_h, title, top.page)
+  A.set_content(cur_view, "Settings", kind)
+end
+
+function M.push(build, title)
+  stack[#stack + 1] = { build = build, title = title, page = 1 }
+  render("full")
+end
+
+function M.back()
+  if #stack > 1 then
+    table.remove(stack)
+    render("full")
+  end
+end
+
+function M.flip(d)
+  local top = stack[#stack]
+  local p = math.max(1, math.min(cur_pages, top.page + d))
+  if p ~= top.page then
+    top.page = p
+    render("text")
+  end
+end
+
+function M.show(a)
+  A = a
+  stack = { { build = categories_page, title = "Settings", page = 1 } }
+  render("full")
+end
+
+function M.on_reselect()
+  M.show(A)
+end
+
+function M.on_swipe(dir)
+  if dir == "left" or dir == "up" then M.flip(1)
+  elseif dir == "down" then M.flip(-1)
+  elseif dir == "right" then
+    local top = stack[#stack]
+    if top.page > 1 then M.flip(-1) else M.back() end
+  end
+end
+
+-- Values shown on the current page changed (e.g. the clock): rebuild it.
+function M.on_setting(key)
+  if #stack > 1 then render("text") end
+end
+
+return M

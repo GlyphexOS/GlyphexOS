@@ -1,0 +1,16 @@
+# Proprietary Kobo/Netronix firmware copied from the stock microSD card.
+# Reference only: never commit it, not even to a private repo.
+/stock-firmware/*
+!/stock-firmware/README.md
+
+# Panel-specific E-Ink waveforms extracted from the device (proprietary).
+/waveforms/*
+!/waveforms/README.md
+
+# Raw disk images anywhere in the tree.
+*.img
+*.wbf
+*.wrf
+
+# Build output (the SD image contains the proprietary stock boot area).
+/build/

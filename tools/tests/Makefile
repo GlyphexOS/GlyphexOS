@@ -1,0 +1,41 @@
+# Host-side unit tests.
+REPO   := ../..
+CC     := cc
+CFLAGS := -std=gnu11 -O1 -g -Wall -Wextra -Wno-unused-parameter -fsanitize=address,undefined \
+          -Ihostinc -I$(REPO)/include
+OUT    := $(REPO)/build/tests
+
+.PHONY: all ext2 qemu render policy
+all: ext2 render policy
+
+$(OUT)/ext2_test: ext2_test.c $(REPO)/kernel/vfs/ext2.c $(REPO)/kernel/vfs/vfs.c hostinc/glyphex/*.h
+	@mkdir -p $(OUT)
+	$(CC) $(CFLAGS) ext2_test.c $(REPO)/kernel/vfs/ext2.c $(REPO)/kernel/vfs/vfs.c -o $@
+
+ext2: $(OUT)/ext2_test
+	./run_ext2_test.sh $(OUT)
+
+qemu:
+	./qemu_regress.sh
+
+# Host render of the boot screen and the power-off screen (layout and font
+# check): writes build/tests/bootscreen.pgm and poweroff.pgm.
+RENDER_SRC := render_test.c $(REPO)/userspace/ui/fb.c $(REPO)/userspace/ui/bootscreen.c \
+              $(REPO)/kernel/core/hwstatus.c $(REPO)/kernel/core/kprintf.c $(REPO)/build/gen/font_data.c
+$(OUT)/render_test: $(RENDER_SRC) hostinc/*.h hostinc/glyphex/*.h
+	@mkdir -p $(OUT)
+	$(CC) -std=gnu11 -O1 -g -w -Ihostinc -I$(REPO)/include $(RENDER_SRC) -o $@
+
+render: $(OUT)/render_test
+	$(OUT)/render_test $(OUT)/bootscreen.pgm 2>/dev/null
+	$(OUT)/render_test $(OUT)/poweroff.pgm off 2>/dev/null
+	@echo "rendered $(OUT)/bootscreen.pgm and $(OUT)/poweroff.pgm"
+
+# Refresh policy decisions (waveform choice, ghosting -> full refresh).
+POLICY_SRC := policy_test.c $(REPO)/userspace/ui/fb.c $(REPO)/kernel/core/kprintf.c $(REPO)/build/gen/font_data.c
+$(OUT)/policy_test: $(POLICY_SRC) hostinc/*.h hostinc/glyphex/*.h
+	@mkdir -p $(OUT)
+	$(CC) -std=gnu11 -O1 -g -w -fsanitize=address,undefined -Ihostinc -I$(REPO)/include $(POLICY_SRC) -o $@
+
+policy: $(OUT)/policy_test
+	$(OUT)/policy_test

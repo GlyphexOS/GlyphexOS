@@ -1,0 +1,292 @@
+/*
+ * GlyphexOS - Ricoh RC5T619 power management IC (I2C3 @ 0x32).
+ *
+ * Register map: Ricoh RC5T619 datasheet / mainline drivers/mfd/rn5t618.c,
+ * drivers/power/supply/rn5t618_power.c, drivers/rtc/rtc-rc5t619.c.
+ * The regulators are left exactly as U-Boot configured them; this driver
+ * only reports them (board revisions differ in their wiring).
+ */
+#define LOG_TAG "rc5t619"
+#include <glyphex/power.h>
+#include <glyphex/i2c.h>
+#include <glyphex/klog.h>
+#include <glyphex/time.h>
+#include <glyphex/kernel.h>
+#include <glyphex/kprintf.h>
+#include <stdlib.h>
+
+#define ADDR          0x32
+
+#define R_LSIVER      0x00
+#define R_OTPVER      0x01
+#define R_PONHIS      0x09
+#define R_POFFHIS     0x0A
+#define R_WATCHDOG    0x0B
+#define R_SLPCNT      0x0E
+#define R_REPCNT      0x0F
+#define R_PWRONTIMSET 0x10
+#define R_DC1CTL      0x2C           /* DCn CTL at 0x2C + 2*(n-1) */
+#define R_DC1DAC      0x36           /* DCn DAC at 0x36 + (n-1) */
+#define R_LDOEN1      0x44
+#define R_LDOEN2      0x45
+#define R_LDO1DAC     0x4C           /* LDOn DAC at 0x4C + (n-1) */
+#define R_LDORTC1DAC  0x56
+#define R_CHGSTATE    0xBD
+#define R_CONTROL     0xE0
+#define R_SOC         0xE1
+#define R_RE_CAP_H    0xE2
+#define R_FA_CAP_H    0xE4
+#define R_TT_EMPTY_H  0xE7
+#define R_VOLTAGE_1   0xEB
+#define R_TEMP_1      0xED
+#define R_CC_AVEREG1  0xFB
+#define R_RTC_SEC     0xA0
+#define R_RTC_CTRL1   0xAE
+#define R_RTC_CTRL2   0xAF
+
+static struct i2c_bus *bus;
+static bool present;
+
+int rc5t619_read_reg(uint8_t reg, uint8_t *val)
+{
+    return i2c_read_reg(bus, ADDR, reg, val);
+}
+
+static int read16(uint8_t reg, uint16_t *out)
+{
+    uint8_t d[2];
+    uint16_t old = 0xFFFF;
+    for (int i = 0; i < 3; i++) {                 /* re-read until stable */
+        int r = i2c_read_regs(bus, ADDR, reg, d, 2);
+        if (r) return r;
+        uint16_t v = (uint16_t)(d[0] << 8 | d[1]);
+        if (v == old) break;
+        old = v;
+    }
+    *out = old;
+    return 0;
+}
+
+bool rc5t619_present(void) { return present; }
+
+/* List the set bits ("bit0,bit3"); their meaning is in the RC5T619 datasheet. */
+static const char *bit_list(uint8_t v)
+{
+    static char buf[48];
+    int pos = 0;
+    buf[0] = '\0';
+    for (int i = 0; i < 8; i++)
+        if (v & (1u << i))
+            pos += ksnprintf(buf + pos, sizeof(buf) - pos, "%sbit%d", pos ? "," : "", i);
+    return pos ? buf : "none";
+}
+
+const char *rc5t619_charge_state_name(uint8_t s)
+{
+    static const char *names[] = {
+        "charger off", "ready (adapter)", "trickle charge", "rapid charge", "charge complete",
+        "suspended", "VCHG over-voltage", "battery error", "no battery", "battery over-voltage",
+        "battery temperature error", "die error", "die shutdown", "no battery", "ready (USB)",
+    };
+    s &= 0x1F;
+    return s < ARRAY_SIZE(names) ? names[s] : "unknown";
+}
+
+void rc5t619_log_regulators(void)
+{
+    uint8_t en1 = 0, en2 = 0;
+    i2c_read_reg(bus, ADDR, R_LDOEN1, &en1);
+    i2c_read_reg(bus, ADDR, R_LDOEN2, &en2);
+    for (int n = 1; n <= 5; n++) {
+        uint8_t ctl = 0, dac = 0;
+        i2c_read_reg(bus, ADDR, (uint8_t)(R_DC1CTL + 2 * (n - 1)), &ctl);
+        i2c_read_reg(bus, ADDR, (uint8_t)(R_DC1DAC + (n - 1)), &dac);
+        LOGI("DCDC%d: %s, %u mV (CTL=0x%02x DAC=0x%02x)", n, (ctl & 1) ? "on " : "off",
+             600 + dac * 125 / 10, ctl, dac);
+    }
+    for (int n = 1; n <= 10; n++) {
+        uint8_t dac = 0;
+        i2c_read_reg(bus, ADDR, (uint8_t)(R_LDO1DAC + (n - 1)), &dac);
+        bool on = n <= 8 ? (en1 >> (n - 1)) & 1 : (en2 >> (n - 9)) & 1;
+        unsigned base = (n == 5 || n == 6) ? 600 : 900;
+        LOGI("LDO%-2d: %s, %u mV (DAC=0x%02x)", n, on ? "on " : "off", base + (dac & 0x7F) * 25, dac);
+    }
+    uint8_t rtcdac = 0;
+    i2c_read_reg(bus, ADDR, R_LDORTC1DAC, &rtcdac);
+    LOGI("LDORTC1: %s, %u mV", (en2 & 0x10) ? "on " : "off", 1700 + (rtcdac & 0x7F) * 25);
+}
+
+int rc5t619_init(void)
+{
+    bus = i2c_get(3);
+    uint8_t lsi = 0, otp = 0, pon = 0, poff = 0, slp = 0, rep = 0, wdt = 0, ctrl = 0;
+    int r = i2c_read_reg(bus, ADDR, R_LSIVER, &lsi);
+    if (r) {
+        LOGE("no response at i2c3 0x%02x (%d)", ADDR, r);
+        return r;
+    }
+    present = true;
+    i2c_read_reg(bus, ADDR, R_OTPVER, &otp);
+    i2c_read_reg(bus, ADDR, R_PONHIS, &pon);
+    i2c_read_reg(bus, ADDR, R_POFFHIS, &poff);
+    i2c_read_reg(bus, ADDR, R_SLPCNT, &slp);
+    i2c_read_reg(bus, ADDR, R_REPCNT, &rep);
+    i2c_read_reg(bus, ADDR, R_WATCHDOG, &wdt);
+    LOGI("found: LSI version 0x%02x, OTP version 0x%02x", lsi, otp);
+    LOGI("power-on history 0x%02x (%s)", pon, bit_list(pon));
+    LOGI("power-off history 0x%02x (%s)", poff, bit_list(poff));
+    LOGI("SLPCNT=0x%02x REPCNT=0x%02x WATCHDOG=0x%02x", slp, rep, wdt);
+    rc5t619_log_regulators();
+
+    /* Make sure the fuel gauge runs (the stock kernel enables it too). */
+    bool gauge_was_off = false;
+    if (i2c_read_reg(bus, ADDR, R_CONTROL, &ctrl) == 0 && !(ctrl & 1)) {
+        LOGI("enabling fuel gauge (CONTROL=0x%02x)", ctrl);
+        i2c_write_reg(bus, ADDR, R_CONTROL, ctrl | 1);
+        gauge_was_off = true;
+    }
+
+    struct battery_info bi;
+    if (rc5t619_read_battery(&bi) == 0) {
+        LOGI("battery: %d%%, %d mV, %d mA, %d.%d C, full %d mAh, remaining %d mAh, %s%s%s",
+             bi.percent, bi.voltage_mv, bi.current_ma, bi.temp_dc / 10, abs(bi.temp_dc % 10),
+             bi.full_mah, bi.remain_mah, rc5t619_charge_state_name(bi.chgstate),
+             bi.usb_power ? ", USB power" : "", bi.adapter_power ? ", adapter" : "");
+        if (gauge_was_off)
+            LOGI("(the current reading is not meaningful yet: the gauge was just enabled and "
+                 "averages over its next measurement period)");
+    }
+
+    struct ktm t;
+    if (rc5t619_rtc_read(&t) == 0) {
+        LOGI("RTC: %04d-%02d-%02d %02d:%02d:%02d", t.year, t.mon, t.mday, t.hour, t.min, t.sec);
+        time_set_wallclock(ktm_to_unix(&t));
+    } else {
+        LOGW("RTC time not valid (never set or battery was removed)");
+    }
+    return 0;
+}
+
+int rc5t619_read_battery(struct battery_info *bi)
+{
+    if (!present) return -1;
+    uint8_t soc = 0, chg = 0;
+    uint16_t v = 0, temp = 0, cur = 0, fa = 0, re = 0, tte = 0;
+    int err = i2c_read_reg(bus, ADDR, R_SOC, &soc);
+    err |= i2c_read_reg(bus, ADDR, R_CHGSTATE, &chg);
+    err |= read16(R_VOLTAGE_1, &v);
+    err |= read16(R_TEMP_1, &temp);
+    err |= read16(R_CC_AVEREG1, &cur);
+    err |= read16(R_FA_CAP_H, &fa);
+    err |= read16(R_RE_CAP_H, &re);
+    err |= read16(R_TT_EMPTY_H, &tte);
+    if (err) return -1;
+    bi->valid = true;
+    bi->percent = soc;
+    bi->voltage_mv = (int)((uint32_t)v * 2 * 2500 / 4095);
+    int16_t t12 = (int16_t)(temp << 4) >> 4;          /* sign-extend 12 bits */
+    bi->temp_dc = t12 * 10 / 16;
+    int16_t c14 = (int16_t)(cur << 2) >> 2;           /* sign-extend 14 bits */
+    bi->current_ma = c14;
+    bi->full_mah = fa;
+    bi->remain_mah = re;
+    bi->minutes_to_empty = tte == 0xFFFF ? -1 : tte;
+    bi->chgstate = chg;
+    bi->usb_power = chg & 0x80;
+    bi->adapter_power = chg & 0x40;
+    uint8_t s = chg & 0x1F;
+    bi->charging = s == 2 || s == 3;
+    bi->charge_full = s == 4;
+    bi->present = !(s == 8 || s == 13);
+    return 0;
+}
+
+void rc5t619_count_enabled(int *dcdc, int *ldo)
+{
+    *dcdc = *ldo = 0;
+    if (!present) return;
+    uint8_t en1 = 0, en2 = 0;
+    i2c_read_reg(bus, ADDR, R_LDOEN1, &en1);
+    i2c_read_reg(bus, ADDR, R_LDOEN2, &en2);
+    *ldo = __builtin_popcount(en1) + __builtin_popcount(en2 & 0x03);
+    for (int n = 1; n <= 5; n++) {
+        uint8_t ctl = 0;
+        i2c_read_reg(bus, ADDR, (uint8_t)(R_DC1CTL + 2 * (n - 1)), &ctl);
+        *dcdc += ctl & 1;
+    }
+}
+
+int rc5t619_read_chgstate(uint8_t *chg)
+{
+    if (!present) return -1;
+    return i2c_read_reg(bus, ADDR, R_CHGSTATE, chg);
+}
+
+static int bcd(uint8_t v) { return (v >> 4) * 10 + (v & 0xF); }
+
+int rc5t619_rtc_read(struct ktm *t)
+{
+    if (!present) return -1;
+    uint8_t ctrl1 = 0, ctrl2 = 0, b[7];
+    if (i2c_read_reg(bus, ADDR, R_RTC_CTRL2, &ctrl2)) return -1;
+    if (ctrl2 & 0x10) return -1;                      /* PON: oscillator stopped */
+    if (i2c_read_reg(bus, ADDR, R_RTC_CTRL1, &ctrl1)) return -1;
+    if (i2c_read_regs(bus, ADDR, R_RTC_SEC, b, 7)) return -1;
+    t->sec = bcd(b[0] & 0x7F);
+    t->min = bcd(b[1] & 0x7F);
+    if (ctrl1 & 0x20) {
+        t->hour = bcd(b[2] & 0x3F);
+    } else {                                          /* 12-hour mode */
+        int h = bcd(b[2] & 0x1F) % 12;
+        t->hour = (b[2] & 0x20) ? h + 12 : h;
+    }
+    t->wday = bcd(b[3] & 7);
+    t->mday = bcd(b[4] & 0x3F);
+    t->mon = bcd(b[5] & 0x1F);
+    /* Month register bit 7 is the century flag: set = 20xx, clear = 19xx
+     * (mainline rtc-rc5t619.c). It was read as "+100" before, giving 2126. */
+    t->year = 1900 + bcd(b[6]) + ((b[5] & 0x80) ? 100 : 0);
+    if (t->mon < 1 || t->mon > 12 || t->mday < 1 || t->mday > 31 || t->year < 2010 || t->year > 2099)
+        return -1;
+    return 0;
+}
+
+void rc5t619_power_off(void)
+{
+    LOGI("powering off");
+    if (present) {
+        uint8_t v;
+        if (i2c_read_reg(bus, ADDR, R_REPCNT, &v) == 0)
+            i2c_write_reg(bus, ADDR, R_REPCNT, v & ~1u);   /* no automatic re-power */
+        if (i2c_read_reg(bus, ADDR, R_SLPCNT, &v) == 0)
+            i2c_write_reg(bus, ADDR, R_SLPCNT, v | 1u);    /* SWPWROFF */
+    }
+    mdelay(2000);
+    LOGE("power-off did not take effect");
+    for (;;)
+        __asm__ volatile("wfi");
+}
+
+static uint8_t tobcd(int v) { return (uint8_t)(((v / 10) << 4) | (v % 10)); }
+
+/* Set the RTC (24-hour mode, century bit = 20xx) and clear the
+ * "oscillator stopped / time invalid" flag. */
+int rc5t619_rtc_write(const struct ktm *t)
+{
+    if (!present || t->year < 2000 || t->year > 2099) return -1;
+    uint8_t ctrl1 = 0, ctrl2 = 0;
+    if (i2c_read_reg(bus, ADDR, R_RTC_CTRL1, &ctrl1)) return -1;
+    i2c_write_reg(bus, ADDR, R_RTC_CTRL1, ctrl1 | 0x20);            /* 24-hour */
+    uint8_t b[7] = {
+        tobcd(t->sec), tobcd(t->min), tobcd(t->hour), (uint8_t)(t->wday & 7),
+        tobcd(t->mday), (uint8_t)(tobcd(t->mon) | 0x80), tobcd(t->year % 100),
+    };
+    int r = 0;
+    for (int i = 0; i < 7; i++)
+        r |= i2c_write_reg(bus, ADDR, (uint8_t)(R_RTC_SEC + i), b[i]);
+    if (i2c_read_reg(bus, ADDR, R_RTC_CTRL2, &ctrl2) == 0 && (ctrl2 & 0x10))
+        i2c_write_reg(bus, ADDR, R_RTC_CTRL2, ctrl2 & ~0x10u);
+    LOGI("RTC set to %04d-%02d-%02d %02d:%02d:%02d%s", t->year, t->mon, t->mday, t->hour, t->min, t->sec,
+         r ? " (write error)" : "");
+    return r ? -1 : 0;
+}

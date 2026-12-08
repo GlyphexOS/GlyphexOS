@@ -1,0 +1,226 @@
+/*
+ * GlyphexOS - package registry: scans ~/Apps and ~/Homes for .gxa archives
+ * and reads their manifest.ini (see docs/sdk/packages.md).
+ */
+#define LOG_TAG "packages"
+#include <glyphex/packages.h>
+#include <glyphex/paths.h>
+#include <glyphex/zip.h>
+#include <glyphex/vfs.h>
+#include <glyphex/klog.h>
+#include <glyphex/kprintf.h>
+#include <glyphex/kernel.h>
+
+#include <ctype.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include <sys/stat.h>
+
+#define MAX_PACKAGES 128
+
+static struct package pkgs[MAX_PACKAGES];
+static int npkgs;
+static kmutex_t lock;
+
+struct icon_cache { char id[64]; int size; struct gfx_image *img; };
+static struct icon_cache icons[64];
+
+const char *packages_type_name(enum pkg_type t) { return t == PKG_HOME ? "home" : "app"; }
+int packages_count(void) { return npkgs; }
+const struct package *packages_at(int i) { return (i >= 0 && i < npkgs) ? &pkgs[i] : NULL; }
+
+const struct package *packages_find(const char *id)
+{
+    for (int i = 0; i < npkgs; i++)
+        if (!strcmp(pkgs[i].id, id)) return &pkgs[i];
+    return NULL;
+}
+
+int packages_count_type(enum pkg_type t)
+{
+    int n = 0;
+    for (int i = 0; i < npkgs; i++)
+        n += pkgs[i].type == t && pkgs[i].valid;
+    return n;
+}
+
+static char *trim(char *s)
+{
+    while (isspace((unsigned char)*s)) s++;
+    char *e = s + strlen(s);
+    while (e > s && isspace((unsigned char)e[-1])) *--e = '\0';
+    return s;
+}
+
+static void setf(char *dst, size_t n, const char *v) { size_t l = strlen(v); if (l >= n) l = n - 1; memmove(dst, v, l); dst[l] = 0; }
+
+static bool valid_id(const char *id)
+{
+    if (!*id || strlen(id) > 63) return false;
+    for (const char *p = id; *p; p++)
+        if (!isalnum((unsigned char)*p) && *p != '.' && *p != '_' && *p != '-') return false;
+    return strchr(id, '.') != NULL;
+}
+
+static void parse_manifest(struct package *p, char *text)
+{
+    for (char *line = text, *next; line; line = next) {
+        next = strchr(line, '\n');
+        if (next) *next++ = '\0';
+        char *l = trim(line);
+        if (!*l || *l == '#' || *l == ';' || *l == '[') continue;
+        char *eq = strchr(l, '=');
+        if (!eq) continue;
+        *eq = '\0';
+        char *k = trim(l), *v = trim(eq + 1);
+        if (!strcmp(k, "id")) setf(p->id, sizeof(p->id), v);
+        else if (!strcmp(k, "name")) setf(p->name, sizeof(p->name), v);
+        else if (!strcmp(k, "version")) setf(p->version, sizeof(p->version), v);
+        else if (!strcmp(k, "author")) setf(p->author, sizeof(p->author), v);
+        else if (!strcmp(k, "description")) setf(p->description, sizeof(p->description), v);
+        else if (!strcmp(k, "entry")) setf(p->entry, sizeof(p->entry), v);
+        else if (!strcmp(k, "icon")) setf(p->icon, sizeof(p->icon), v);
+        else if (!strcmp(k, "permissions")) setf(p->permissions, sizeof(p->permissions), v);
+        else if (!strcmp(k, "api")) p->api = atoi(v);
+        else if (!strcmp(k, "type")) {
+            if (!strcasecmp(v, "home")) p->type = PKG_HOME;
+            else if (!strcasecmp(v, "app")) p->type = PKG_APP;
+            else ksnprintf(p->error, sizeof(p->error), "unknown type '%s'", v);
+        }
+    }
+}
+
+static void load_one(const char *path, enum pkg_type expect)
+{
+    if (npkgs >= MAX_PACKAGES) return;
+    struct package *p = &pkgs[npkgs];
+    memset(p, 0, sizeof(*p));
+    setf(p->path, sizeof(p->path), path);
+    strcpy(p->entry, "main.lua");
+    strcpy(p->icon, "icon.png");
+    p->api = 1;
+    p->type = expect;
+    struct stat st;
+    if (stat(path, &st) == 0) p->size = (uint32_t)st.st_size;
+    /* Name from the file name until the manifest says otherwise. */
+    const char *base = strrchr(path, '/');
+    setf(p->name, sizeof(p->name), base ? base + 1 : path);
+
+    char err[96];
+    struct zip *z = zip_open(path, err, sizeof(err));
+    if (!z) {
+        ksnprintf(p->error, sizeof(p->error), "not a valid archive: %s", err);
+    } else {
+        char *m = zip_read_name(z, "manifest.ini", NULL);
+        if (!m) {
+            ksnprintf(p->error, sizeof(p->error), "no manifest.ini");
+        } else {
+            parse_manifest(p, m);
+            free(m);
+            if (!p->error[0] && !valid_id(p->id))
+                ksnprintf(p->error, sizeof(p->error), "missing or invalid id '%s'", p->id);
+            else if (!p->error[0] && p->api > GX_API_LEVEL)
+                ksnprintf(p->error, sizeof(p->error), "needs API level %d (this system has %d)", p->api,
+                          GX_API_LEVEL);
+            else if (!p->error[0] && zip_find(z, p->entry) < 0)
+                ksnprintf(p->error, sizeof(p->error), "entry '%s' not in the archive", p->entry);
+            else if (!p->error[0] && p->type != expect)
+                ksnprintf(p->error, sizeof(p->error), "is a %s but installed in the %s folder",
+                          packages_type_name(p->type), packages_type_name(expect));
+        }
+        zip_close(z);
+    }
+    for (int i = 0; i < npkgs && !p->error[0]; i++)
+        if (!strcmp(pkgs[i].id, p->id))
+            ksnprintf(p->error, sizeof(p->error), "duplicate id (also %s)", pkgs[i].path);
+    p->valid = !p->error[0];
+    if (!p->id[0]) setf(p->id, sizeof(p->id), p->name);
+    if (p->valid)
+        LOGI("%s %s %s (%s) from %s", packages_type_name(p->type), p->id, p->version, p->name, path);
+    else
+        LOGW("%s: %s", path, p->error);
+    npkgs++;
+}
+
+static void scan_dir(const char *dir, enum pkg_type type)
+{
+    vfs_dir_t *d;
+    if (vfs_opendir(dir, &d) < 0) {
+        vfs_mkdir_p(dir, 0755);
+        return;
+    }
+    struct vfs_dirent de;
+    while (vfs_readdir(d, &de) > 0) {
+        size_t l = strlen(de.name);
+        if (l > 4 && !strcasecmp(de.name + l - 4, GX_PACKAGE_EXT)) {
+            char path[192];
+            ksnprintf(path, sizeof(path), "%s/%s", dir, de.name);
+            load_one(path, type);
+        }
+    }
+    vfs_closedir(d);
+}
+
+static int by_name(const void *a, const void *b)
+{
+    const struct package *x = a, *y = b;
+    if (x->type != y->type) return (int)x->type - (int)y->type;
+    return strcasecmp(x->name, y->name);
+}
+
+int packages_scan(void)
+{
+    kmutex_lock(&lock);
+    npkgs = 0;
+    scan_dir(GX_HOMES_DIR, PKG_HOME);
+    scan_dir(GX_APPS_DIR, PKG_APP);
+    qsort(pkgs, (size_t)npkgs, sizeof(pkgs[0]), by_name);
+    for (unsigned i = 0; i < ARRAY_SIZE(icons); i++) {
+        gfx_image_free(icons[i].img);
+        icons[i] = (struct icon_cache){ 0 };
+    }
+    kmutex_unlock(&lock);
+    LOGI("%d packages: %d home managers, %d apps", npkgs, packages_count_type(PKG_HOME),
+         packages_count_type(PKG_APP));
+    return npkgs;
+}
+
+const struct gfx_image *packages_icon(const char *id, int size)
+{
+    kmutex_lock(&lock);
+    for (unsigned i = 0; i < ARRAY_SIZE(icons); i++)
+        if (icons[i].img && icons[i].size == size && !strcmp(icons[i].id, id)) {
+            kmutex_unlock(&lock);
+            return icons[i].img;
+        }
+    const struct package *p = packages_find(id);
+    struct gfx_image *img = NULL;
+    if (p) {
+        struct zip *z = zip_open(p->path, NULL, 0);
+        size_t len;
+        void *data = z ? zip_read_name(z, p->icon, &len) : NULL;
+        if (data) {
+            char err[64];
+            struct gfx_image *full = gfx_image_decode(data, len, err, sizeof(err));
+            if (full) {
+                img = gfx_image_fit(full, size, size);
+                gfx_image_free(full);
+            } else {
+                LOGW("%s: icon %s: %s", id, p->icon, err);
+            }
+            free(data);
+        }
+        zip_close(z);
+    }
+    if (img) {
+        unsigned slot = 0;
+        for (unsigned i = 0; i < ARRAY_SIZE(icons); i++)
+            if (!icons[i].img) { slot = i; break; }
+        gfx_image_free(icons[slot].img);
+        icons[slot] = (struct icon_cache){ .size = size, .img = img };
+        setf(icons[slot].id, sizeof(icons[slot].id), id);
+    }
+    kmutex_unlock(&lock);
+    return img;
+}

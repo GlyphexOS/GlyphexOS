@@ -1,0 +1,505 @@
+/*
+ * GlyphexOS - framebuffer, drawing primitives and text rendering.
+ */
+#define LOG_TAG "fb"
+#include <glyphex/fb.h>
+#include <glyphex/epdc.h>
+#include <glyphex/klog.h>
+#include <glyphex/kernel.h>
+#include <glyphex/kprintf.h>
+#include <glyphex/config.h>
+#include <glyphex/time.h>
+
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+
+#include "FreeRTOS.h"
+#include "task.h"
+
+static uint8_t *fb;                       /* native, cached RAM */
+static enum fb_rotation rot = FB_ROT_CW;
+static int lw = EPD_HEIGHT, lh = EPD_WIDTH;
+static struct { int x0, y0, x1, y1; bool any; } dmg;   /* native coordinates */
+static kmutex_t fb_lock;
+
+static void set_dims(void)
+{
+    if (rot == FB_ROT_CW || rot == FB_ROT_CCW) { lw = EPD_HEIGHT; lh = EPD_WIDTH; }
+    else { lw = EPD_WIDTH; lh = EPD_HEIGHT; }
+}
+
+int fb_init(enum fb_rotation r)
+{
+    kmutex_init(&fb_lock);
+    fb = malloc((size_t)EPD_WIDTH * EPD_HEIGHT);
+    if (!fb) return -1;
+    memset(fb, 0xFF, (size_t)EPD_WIDTH * EPD_HEIGHT);
+    rot = r;
+    set_dims();
+    static const char *names[] = { "0", "cw", "180", "ccw" };
+    LOGI("framebuffer %dx%d logical (rotation %s), native %dx%d", lw, lh, names[rot & 3],
+         EPD_WIDTH, EPD_HEIGHT);
+    return 0;
+}
+
+void fb_set_rotation(enum fb_rotation r) { rot = r; set_dims(); }
+enum fb_rotation fb_rotation(void) { return rot; }
+int fb_width(void) { return lw; }
+int fb_height(void) { return lh; }
+uint8_t *fb_native(void) { return fb; }
+
+void fb_to_native(int lx, int ly, int *nx, int *ny)
+{
+    switch (rot) {
+    case FB_ROT_CW:  *nx = ly;                  *ny = EPD_HEIGHT - 1 - lx; break;
+    case FB_ROT_CCW: *nx = EPD_WIDTH - 1 - ly;  *ny = lx;                  break;
+    case FB_ROT_180: *nx = EPD_WIDTH - 1 - lx;  *ny = EPD_HEIGHT - 1 - ly; break;
+    default:         *nx = lx;                  *ny = ly;                  break;
+    }
+}
+
+static inline uint8_t quant(uint8_t g)
+{
+    /* 16 gray levels; both nibbles set so either nibble may be sampled. */
+    return (uint8_t)((g & 0xF0) | (g >> 4));
+}
+
+static inline void put(int lx, int ly, uint8_t g)
+{
+    if ((unsigned)lx >= (unsigned)lw || (unsigned)ly >= (unsigned)lh) return;
+    int nx, ny;
+    fb_to_native(lx, ly, &nx, &ny);
+    fb[(size_t)ny * EPD_WIDTH + nx] = g;
+}
+
+static inline uint8_t get(int lx, int ly)
+{
+    int nx, ny;
+    fb_to_native(lx, ly, &nx, &ny);
+    return fb[(size_t)ny * EPD_WIDTH + nx];
+}
+
+uint8_t fb_peek(int lx, int ly)
+{
+    if ((unsigned)lx >= (unsigned)lw || (unsigned)ly >= (unsigned)lh) return 0xFF;
+    return get(lx, ly);
+}
+
+void fb_poke(int lx, int ly, uint8_t g)
+{
+    put(lx, ly, quant(g));
+}
+
+void fb_damage(int x, int y, int w, int h)
+{
+    if (w <= 0 || h <= 0) return;
+    int ax, ay, bx, by;
+    fb_to_native(x, y, &ax, &ay);
+    fb_to_native(x + w - 1, y + h - 1, &bx, &by);
+    int x0 = MIN(ax, bx), x1 = MAX(ax, bx), y0 = MIN(ay, by), y1 = MAX(ay, by);
+    x0 = CLAMP(x0, 0, EPD_WIDTH - 1); x1 = CLAMP(x1, 0, EPD_WIDTH - 1);
+    y0 = CLAMP(y0, 0, EPD_HEIGHT - 1); y1 = CLAMP(y1, 0, EPD_HEIGHT - 1);
+    uint32_t f = irq_save();
+    if (!dmg.any) {
+        dmg.x0 = x0; dmg.y0 = y0; dmg.x1 = x1; dmg.y1 = y1; dmg.any = true;
+    } else {
+        dmg.x0 = MIN(dmg.x0, x0); dmg.y0 = MIN(dmg.y0, y0);
+        dmg.x1 = MAX(dmg.x1, x1); dmg.y1 = MAX(dmg.y1, y1);
+    }
+    irq_restore(f);
+}
+
+void fb_damage_all(void)
+{
+    dmg.x0 = 0; dmg.y0 = 0; dmg.x1 = EPD_WIDTH - 1; dmg.y1 = EPD_HEIGHT - 1; dmg.any = true;
+}
+
+int fb_flush(int role, bool full)
+{
+    kmutex_lock(&fb_lock);
+    uint32_t f = irq_save();
+    bool any = dmg.any;
+    int x0 = dmg.x0, y0 = dmg.y0, x1 = dmg.x1, y1 = dmg.y1;
+    dmg.any = false;
+    irq_restore(f);
+    int r = 0;
+    if (any && epdc_ready())
+        r = epdc_update(fb, x0, y0, x1 - x0 + 1, y1 - y0 + 1, (enum wf_role)role, full);
+    kmutex_unlock(&fb_lock);
+    return r;
+}
+
+/* ------------------------------------------------------------ refresh policy */
+
+static struct {
+    int      full_every;          /* page turns between full refreshes (0 = never) */
+    enum wf_role text_role;       /* GL16 (default) or REAGL */
+    bool     fast_allowed;        /* A2/DU for black/white content */
+} pol = { 6, WF_GL16, true };
+
+static struct {
+    uint32_t debt;                /* ghosting since the last full refresh, 1/1000 page turns */
+    uint32_t partials;            /* partial updates since the last full refresh */
+    bool     any;
+    int      x0, y0, x1, y1;      /* area touched by partial updates since then */
+} ghost;
+
+static struct {
+    uint32_t requests[3], promoted, upgraded, merged, updates, failures;
+    uint64_t latency_ms_total;
+    uint32_t latency_ms_max;
+} fst;
+
+static TaskHandle_t disp_task;
+static volatile int pending_kind = -1;
+static volatile uint32_t req_seq, done_seq;
+static volatile uint64_t pending_since_us;
+
+void fb_load_policy_config(void)
+{
+    pol.full_every = config_get_int("display.full_refresh_every", 6);
+    if (pol.full_every < 0) pol.full_every = 0;
+    const char *t = config_get("display.text_waveform", "gl16");
+    pol.text_role = WF_GL16;
+    if (!strcasecmp(t, "reagl"))
+        /* REAGL (GLR16) needs an extra PXP "REAGL" pre-processing pass that
+         * GlyphexOS does not implement yet; used without it, the image would
+         * be subtly wrong. */
+        LOGW("display.text_waveform = reagl is not supported yet; using GL16");
+    pol.fast_allowed = config_get_bool("display.fast_updates", true);
+    epdc_set_power_off_delay((uint32_t)config_get_int("display.power_off_delay_ms", 1000));
+    LOGI("refresh policy: text waveform %s, full refresh every %d page turns%s, fast updates %s, "
+         "rails off %d ms after the last update", waveform_role_name(pol.text_role), pol.full_every,
+         pol.full_every ? "" : " (never: ghosting will build up)", pol.fast_allowed ? "on" : "off",
+         config_get_int("display.power_off_delay_ms", 1000));
+}
+
+/* How much an update ghosts compared with GL16, in tenths. */
+static uint32_t role_weight(enum wf_role r)
+{
+    switch (r) {
+    case WF_A2: case WF_DU: return 20;            /* ghost the most */
+    case WF_REAGL: case WF_DU4: return 15;
+    default: return 10;
+    }
+}
+
+static void ghost_add(int x0, int y0, int x1, int y1)
+{
+    if (!ghost.any) {
+        ghost.x0 = x0; ghost.y0 = y0; ghost.x1 = x1; ghost.y1 = y1; ghost.any = true;
+    } else {
+        ghost.x0 = MIN(ghost.x0, x0); ghost.y0 = MIN(ghost.y0, y0);
+        ghost.x1 = MAX(ghost.x1, x1); ghost.y1 = MAX(ghost.y1, y1);
+    }
+}
+
+
+/* Perform one refresh of the native rectangle with the policy. fb_lock held. */
+static int do_refresh(int kind, int x0, int y0, int x1, int y1)
+{
+    enum wf_role role = WF_GC16;
+    bool full = false;
+    const char *why = "";
+    if (kind == FB_FULL) {
+        x0 = 0; y0 = 0; x1 = EPD_WIDTH - 1; y1 = EPD_HEIGHT - 1;
+        role = WF_GC16;
+        full = true;
+        why = "requested";
+    } else {
+        int w = x1 - x0 + 1, h = y1 - y0 + 1;
+        if (kind == FB_FAST) {
+            bool panel_bw = false;
+            bool new_bw = epdc_region_is_bw(fb, x0, y0, w, h, &panel_bw);
+            if (pol.fast_allowed && new_bw) {
+                /* A2 only drives black<->white: the old pixels must be B/W too. */
+                role = panel_bw ? WF_A2 : WF_DU;
+            } else {
+                kind = FB_TEXT;                    /* gray content: DU would corrupt it */
+                fst.upgraded++;
+            }
+        }
+        if (kind == FB_TEXT) {
+            role = pol.text_role;
+            if (pol.full_every > 0 &&
+                (ghost.debt >= (uint32_t)pol.full_every * 1000u || ghost.partials >= (uint32_t)pol.full_every * 10u)) {
+                /* Clean the ghosting: flashing GC16 over everything touched since
+                 * the last full refresh, plus this update. */
+                if (ghost.any) {
+                    x0 = MIN(x0, ghost.x0); y0 = MIN(y0, ghost.y0);
+                    x1 = MAX(x1, ghost.x1); y1 = MAX(y1, ghost.y1);
+                }
+                role = WF_GC16;
+                full = true;
+                why = ghost.debt >= (uint32_t)pol.full_every * 1000u ? "ghosting (page turns)" : "ghosting (many small updates)";
+                fst.promoted++;
+            }
+        }
+    }
+    int w = x1 - x0 + 1, h = y1 - y0 + 1;
+    uint32_t changed = epdc_count_changed(fb, x0, y0, w, h);
+    if (full)
+        LOGD("full refresh %dx%d+%d+%d (%s, ghost debt %lu.%03lu page turns, %lu partials)", w, h,
+             x0, y0, why, (unsigned long)(ghost.debt / 1000), (unsigned long)(ghost.debt % 1000),
+             (unsigned long)ghost.partials);
+    int r = epdc_update(fb, x0, y0, w, h, role, full);
+    if (r < 0) {
+        fst.failures++;
+        return r;
+    }
+    fst.updates++;
+    if (full) {
+        bool covers = !ghost.any || (x0 <= ghost.x0 && y0 <= ghost.y0 && x1 >= ghost.x1 && y1 >= ghost.y1);
+        if (covers) {
+            ghost.debt = 0;
+            ghost.partials = 0;
+            ghost.any = false;
+        }
+    } else if (changed) {
+        /* An update that changes 10% of the screen counts as one page turn. */
+        uint32_t frac = (uint32_t)((uint64_t)changed * 10000u / ((uint32_t)EPD_WIDTH * EPD_HEIGHT));
+        if (frac > 1000) frac = 1000;
+        ghost.debt += frac * role_weight(role) / 10;
+        ghost.partials++;
+        ghost_add(x0, y0, x1, y1);
+    }
+    return 0;
+}
+
+static void display_task(void *arg)
+{
+    (void)arg;
+    for (;;) {
+        ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(200));
+        for (;;) {
+            uint32_t f = irq_save();
+            int kind = pending_kind;
+            uint32_t seq = req_seq;
+            uint64_t since = pending_since_us;
+            bool any = dmg.any;
+            int x0 = dmg.x0, y0 = dmg.y0, x1 = dmg.x1, y1 = dmg.y1;
+            pending_kind = -1;
+            if (kind >= 0) dmg.any = false;
+            irq_restore(f);
+            if (kind < 0)
+                break;
+            if (any || kind == FB_FULL) {
+                kmutex_lock(&fb_lock);
+                if (epdc_ready())
+                    do_refresh(kind, x0, y0, x1, y1);
+                kmutex_unlock(&fb_lock);
+                uint32_t lat = (uint32_t)((uptime_us() - since) / 1000);
+                fst.latency_ms_total += lat;
+                if (lat > fst.latency_ms_max) fst.latency_ms_max = lat;
+            }
+            done_seq = seq;
+        }
+        epdc_poll_idle();
+    }
+}
+
+int fb_start_display_task(void)
+{
+    if (disp_task) return 0;
+    if (xTaskCreate(display_task, "display", 4096, NULL, tskIDLE_PRIORITY + 5, &disp_task) != pdPASS) {
+        LOGE("cannot create the display task; refreshes will be synchronous");
+        disp_task = NULL;
+        return -1;
+    }
+    return 0;
+}
+
+static uint32_t request(enum fb_refresh_kind kind)
+{
+    uint32_t f = irq_save();
+    if (pending_kind >= 0) fst.merged++;
+    else pending_since_us = uptime_us();
+    if ((int)kind > pending_kind) pending_kind = (int)kind;
+    uint32_t seq = ++req_seq;
+    irq_restore(f);
+    fst.requests[kind]++;
+    return seq;
+}
+
+void fb_refresh(enum fb_refresh_kind kind)
+{
+    if (!disp_task || !can_block()) {
+        fb_refresh_sync(kind);
+        return;
+    }
+    request(kind);
+    xTaskNotifyGive(disp_task);
+}
+
+int fb_refresh_sync(enum fb_refresh_kind kind)
+{
+    if (!disp_task || !can_block()) {
+        /* No display task (early boot, panic): do it here. */
+        kmutex_lock(&fb_lock);
+        uint32_t f = irq_save();
+        bool any = dmg.any;
+        int x0 = dmg.x0, y0 = dmg.y0, x1 = dmg.x1, y1 = dmg.y1;
+        dmg.any = false;
+        irq_restore(f);
+        int r = 0;
+        fst.requests[kind]++;
+        if ((any || kind == FB_FULL) && epdc_ready())
+            r = do_refresh(kind, x0, y0, x1, y1);
+        kmutex_unlock(&fb_lock);
+        return r;
+    }
+    uint32_t seq = request(kind);
+    xTaskNotifyGive(disp_task);
+    uint64_t t0 = uptime_us();
+    while ((int32_t)(done_seq - seq) < 0) {
+        if (uptime_us() - t0 > 15000000ull) {
+            LOGE("refresh did not complete within 15 s");
+            return -1;
+        }
+        vTaskDelay(pdMS_TO_TICKS(5));
+    }
+    return 0;
+}
+
+bool fb_wait_idle(uint32_t timeout_ms)
+{
+    uint64_t t0 = uptime_us();
+    while ((pending_kind >= 0 || done_seq != req_seq || epdc_busy()) && can_block()) {
+        if (uptime_us() - t0 > (uint64_t)timeout_ms * 1000) return false;
+        vTaskDelay(pdMS_TO_TICKS(5));
+    }
+    return true;
+}
+
+int fb_format_stats(char *b, size_t n)
+{
+    uint32_t total = fst.requests[0] + fst.requests[1] + fst.requests[2];
+    return ksnprintf(b, n,
+        "policy: text=%s full_refresh_every=%d fast_updates=%d\n"
+        "requests: fast %lu, text %lu, full %lu (merged %lu)\n"
+        "fast->text upgrades (gray content): %lu\n"
+        "promoted to full refresh (ghosting): %lu\n"
+        "updates done: %lu, failed: %lu\n"
+        "latency: avg %lu ms, max %lu ms\n"
+        "ghost debt now: %lu.%03lu page turns, %lu partial updates since last full refresh\n",
+        waveform_role_name(pol.text_role), pol.full_every, pol.fast_allowed,
+        (unsigned long)fst.requests[0], (unsigned long)fst.requests[1], (unsigned long)fst.requests[2],
+        (unsigned long)fst.merged, (unsigned long)fst.upgraded, (unsigned long)fst.promoted,
+        (unsigned long)fst.updates, (unsigned long)fst.failures,
+        (unsigned long)(total ? fst.latency_ms_total / (fst.updates ? fst.updates : 1) : 0),
+        (unsigned long)fst.latency_ms_max, (unsigned long)(ghost.debt / 1000),
+        (unsigned long)(ghost.debt % 1000), (unsigned long)ghost.partials);
+}
+
+void fb_pixel(int x, int y, uint8_t g)
+{
+    put(x, y, quant(g));
+    fb_damage(x, y, 1, 1);
+}
+
+void fb_fill_rect(int x, int y, int w, int h, uint8_t g)
+{
+    if (x < 0) { w += x; x = 0; }
+    if (y < 0) { h += y; y = 0; }
+    if (x + w > lw) w = lw - x;
+    if (y + h > lh) h = lh - y;
+    if (w <= 0 || h <= 0) return;
+    g = quant(g);
+    if (rot == FB_ROT_0) {
+        for (int j = 0; j < h; j++)
+            memset(fb + (size_t)(y + j) * EPD_WIDTH + x, g, (size_t)w);
+    } else {
+        for (int j = 0; j < h; j++)
+            for (int i = 0; i < w; i++)
+                put(x + i, y + j, g);
+    }
+    fb_damage(x, y, w, h);
+}
+
+void fb_clear(uint8_t g)
+{
+    memset(fb, quant(g), (size_t)EPD_WIDTH * EPD_HEIGHT);
+    fb_damage_all();
+}
+
+void fb_hline(int x, int y, int w, int t, uint8_t g) { fb_fill_rect(x, y, w, t, g); }
+
+void fb_rect(int x, int y, int w, int h, int t, uint8_t g)
+{
+    fb_fill_rect(x, y, w, t, g);
+    fb_fill_rect(x, y + h - t, w, t, g);
+    fb_fill_rect(x, y, t, h, g);
+    fb_fill_rect(x + w - t, y, t, h, g);
+}
+
+void fb_fill_circle(int cx, int cy, int r, uint8_t g)
+{
+    g = quant(g);
+    for (int dy = -r; dy <= r; dy++)
+        for (int dx = -r; dx <= r; dx++)
+            if (dx * dx + dy * dy <= r * r)
+                put(cx + dx, cy + dy, g);
+    fb_damage(cx - r, cy - r, 2 * r + 1, 2 * r + 1);
+}
+
+void fb_circle(int cx, int cy, int r, int t, uint8_t g)
+{
+    g = quant(g);
+    int ri = r - t;
+    for (int dy = -r; dy <= r; dy++)
+        for (int dx = -r; dx <= r; dx++) {
+            int d = dx * dx + dy * dy;
+            if (d <= r * r && d > ri * ri)
+                put(cx + dx, cy + dy, g);
+        }
+    fb_damage(cx - r, cy - r, 2 * r + 1, 2 * r + 1);
+}
+
+int fb_text_width(const struct font *f, const char *s)
+{
+    return (int)strlen(s) * f->width;
+}
+
+static int text(int x, int y, const struct font *f, const char *s, uint8_t fg, uint8_t bg, bool mono)
+{
+    int x0 = x;
+    for (; *s; s++) {
+        unsigned char c = (unsigned char)*s;
+        if (c < f->first || c > f->last) c = '?';
+        const unsigned char *gl = f->bits + (size_t)(c - f->first) * f->stride * f->height;
+        for (int gy = 0; gy < f->height; gy++) {
+            const unsigned char *row = gl + gy * f->stride;
+            for (int gx = 0; gx < f->width; gx++) {
+                unsigned a = (gx & 1) ? (row[gx / 2] & 0xF) : (row[gx / 2] >> 4);
+                if (mono) a = a >= 7 ? 15 : 0;
+                int v = bg + ((int)fg - (int)bg) * (int)a / 15;
+                put(x + gx, y + gy, quant((uint8_t)v));
+            }
+        }
+        x += f->width;
+    }
+    fb_damage(x0, y, x - x0, f->height);
+    return x - x0;
+}
+
+int fb_text(int x, int y, const struct font *f, const char *s, uint8_t fg, uint8_t bg)
+{
+    return text(x, y, f, s, fg, bg, false);
+}
+
+int fb_text_mono(int x, int y, const struct font *f, const char *s, uint8_t fg, uint8_t bg)
+{
+    return text(x, y, f, s, fg, bg, true);
+}
+
+int fb_text_right(int right, int y, const struct font *f, const char *s, uint8_t fg, uint8_t bg)
+{
+    return fb_text(right - fb_text_width(f, s), y, f, s, fg, bg);
+}
+
+int fb_text_centered(int cx, int y, const struct font *f, const char *s, uint8_t fg, uint8_t bg)
+{
+    int w = fb_text_width(f, s);
+    return fb_text(cx - w / 2, y, f, s, fg, bg);
+}

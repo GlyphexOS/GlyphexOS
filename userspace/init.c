@@ -1,0 +1,871 @@
+/*
+ * GlyphexOS - init: the first task. Brings up every piece of hardware in
+ * order, records each result (boot screen, /proc/hw, log), then runs the
+ * bring-up UI (status screen, touch test, power off).
+ */
+#define LOG_TAG "init"
+#include <glyphex/kernel.h>
+#include <glyphex/klog.h>
+#include <glyphex/kprintf.h>
+#include <glyphex/time.h>
+#include <glyphex/arch.h>
+#include <glyphex/ccm.h>
+#include <glyphex/gpio.h>
+#include <glyphex/pinmux.h>
+#include <glyphex/imx6sll.h>
+#include <glyphex/bootinfo.h>
+#include <glyphex/soc.h>
+#include <glyphex/mmc.h>
+#include <glyphex/block.h>
+#include <glyphex/vfs.h>
+#include <glyphex/devfs.h>
+#include <glyphex/ext2.h>
+#include <glyphex/config.h>
+#include <glyphex/hwstatus.h>
+#include <glyphex/i2c.h>
+#include <glyphex/power.h>
+#include <glyphex/epdc.h>
+#include <glyphex/fb.h>
+#include <glyphex/touch.h>
+#include <glyphex/frontlight.h>
+#include <glyphex/uart.h>
+#include <glyphex/ui.h>
+#include <glyphex/earlylog.h>
+#include <glyphex/powermon.h>
+#include <glyphex/settings.h>
+#include <glyphex/packages.h>
+#include <glyphex/books.h>
+#include <glyphex/runtime.h>
+
+#include <errno.h>
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+
+#include "FreeRTOS.h"
+#include "task.h"
+
+extern size_t heap_used(void);
+extern size_t heap_total(void);
+void panic_hooks_install(void);
+void panic_log_prepare(struct ext2_fs *fs, struct blockdev *bd, unsigned boot_number);
+void sched_set_idle_hook(void (*fn)(void));
+
+#define WAVEFORM_SECTOR 14336
+#define HWCONFIG_SECTOR 1024
+
+static struct usdhc     sd_host;
+static struct sd_card   sd;
+static struct blockdev *disk, *rootpart;
+static struct ext2_fs  *rootfs;
+static bool             root_ok, display_ok, display_fallback;
+static unsigned         boot_number;
+static uint8_t          i2c_found[3][16];
+static int              i2c_nfound[3];
+
+/* ------------------------------------------------------------ helpers */
+
+static int sd_bd_read(struct blockdev *bd, uint64_t lba, uint32_t n, void *buf)
+{
+    return sd_read(bd->priv, lba, n, buf);
+}
+
+static int sd_bd_write(struct blockdev *bd, uint64_t lba, uint32_t n, const void *buf)
+{
+    return sd_write(bd->priv, lba, n, buf);
+}
+
+static bool i2c_has(int bus, uint8_t addr)
+{
+    for (int i = 0; i < i2c_nfound[bus - 1] && i < 16; i++)
+        if (i2c_found[bus - 1][i] == addr) return true;
+    return false;
+}
+
+/* Fallback when text rendering fails: one square per step, drawn with EPDC
+ * fixed-value fills in native panel coordinates. Black = OK, dark gray =
+ * warning, light gray = failure, small = skipped. */
+static void draw_fallback_square(int id)
+{
+    const struct hw_item *it = hwstatus_get(id);
+    if (!it || it->state == HW_RUNNING || it->state == HW_PENDING) return;
+    int col = id % 8, row = id / 8;
+    int x = 64 + col * 168, y = 120 + row * 190, sz = 128;
+    uint8_t gray = it->state == HW_OK ? 0x00 : it->state == HW_WARN ? 0x55 : 0xAA;
+    if (it->state == HW_SKIP) { x += 40; y += 40; sz = 48; }
+    epdc_fill_fixed(x, y, sz, sz, 0xFF, gray, WF_MODE_GC16);
+}
+
+static void on_hw_change(int id)
+{
+    if (display_ok)
+        bootscreen_update_item(id);
+    else if (display_fallback)
+        draw_fallback_square(id);
+}
+
+static void idle_hook(void)
+{
+    static uint32_t last;
+    uint32_t now = xTaskGetTickCount();
+    if (now - last > pdMS_TO_TICKS(1000)) {
+        last = now;
+        wdog_service();
+    }
+}
+
+/* ------------------------------------------------------------ steps */
+
+static void step_cpu(void)
+{
+    int id = hwstatus_add("CPU / SoC");
+    soc_info_init();
+    ccm_log_summary();
+    hwstatus_set(id, HW_OK, "%s, ARM %lu MHz, AHB %lu MHz", soc_name(),
+                 (unsigned long)(ccm_arm_hz() / 1000000), (unsigned long)(ccm_ahb_hz() / 1000000));
+}
+
+static void step_memory(void)
+{
+    int id = hwstatus_add("Memory");
+    /* Pattern test of 8 MB of heap through the cache. */
+    size_t sz = 8u << 20;
+    uint32_t *p = malloc(sz);
+    if (!p) {
+        hwstatus_set(id, HW_FAIL, "cannot allocate test buffer");
+        return;
+    }
+    size_t n = sz / 4, bad = 0;
+    for (size_t i = 0; i < n; i++) p[i] = (uint32_t)(i * 2654435761u) ^ 0xA5A5A5A5u;
+    dcache_flush_range(p, sz);
+    for (size_t i = 0; i < n; i++)
+        if (p[i] != ((uint32_t)(i * 2654435761u) ^ 0xA5A5A5A5u)) bad++;
+    free(p);
+    uint64_t mb = g_bootinfo.mem_size ? g_bootinfo.mem_size >> 20 : DRAM_SIZE >> 20;
+    if (bad)
+        hwstatus_set(id, HW_FAIL, "%u errors in 8 MB pattern test!", (unsigned)bad);
+    else
+        hwstatus_set(id, HW_OK, "%llu MB, %lu MB free, test passed",
+                     (unsigned long long)mb, (unsigned long)((heap_total() - heap_used()) >> 20));
+}
+
+static void step_timers(void)
+{
+    int id = hwstatus_add("IRQs & timers");
+    /* Busy-wait (not vTaskDelay) so a dead scheduler tick is reported
+     * instead of hanging the boot here. */
+    TickType_t t0 = xTaskGetTickCount();
+    uint64_t u0 = uptime_us();
+    while (uptime_us() - u0 < 100000)
+        ;
+    TickType_t dt = xTaskGetTickCount() - t0;
+    LOGI("100 ms busy wait: %lu ticks (time source: %s)", (unsigned long)dt, time_source_name());
+    if (dt == 0) {
+        hwstatus_set(id, HW_FAIL, "scheduler tick NOT running (%s)", time_source_name());
+        return;
+    }
+    bool ok = dt >= 90 && dt <= 110;
+    hwstatus_set(id, ok ? HW_OK : HW_WARN, "GIC %u IRQs, %lu Hz tick, %s timer",
+                 gic_num_irqs(), (unsigned long)dt * 10,
+                 time_source() == TS_GPT ? "GPT" : time_source() == TS_GLOBAL ? "global" : "no");
+}
+
+static void step_pinmux(void)
+{
+    int id = hwstatus_add("Pin mux");
+    pinmux_apply_all();
+    hwstatus_set(id, HW_OK, "%u groups from stock device tree", clarahd_pin_group_count);
+}
+
+static bool mbr_ok(void)
+{
+    static uint8_t b[512] __attribute__((aligned(4)));
+    if (sd_read(&sd, 0, 1, b) < 0)
+        return false;                                   /* last_err says why */
+    if (b[510] == 0x55 && b[511] == 0xAA)
+        return true;
+    ksnprintf(sd_host.last_err, sizeof(sd_host.last_err), "read OK but no MBR (%02x%02x)", b[510], b[511]);
+    LOGE("sector 0 has no partition table: %s", sd_host.last_err);
+    return false;
+}
+
+static void step_sd(void)
+{
+    int id = hwstatus_add("SD card");
+    LOGI("early SD log: %s; handing the controller to the SD driver", earlylog_state());
+    earlylog_stop();
+    klog_set_line_hook(NULL);
+#ifdef GLYPHEX_QEMU
+    /* QEMU's sabrelite attaches -device sd-card to the 4th controller. */
+    const char *name = "usdhc4"; uintptr_t base = 0x0219C000u; int idx = 4;
+#else
+    const char *name = "usdhc2"; uintptr_t base = USDHC2_BASE; int idx = 2;
+#endif
+    char tried[72] = "";
+    bool ok = false;
+
+    /* 1. The card exactly as U-Boot left it (it just loaded us from it). */
+    usdhc_attach(&sd_host, name, base, idx);
+    if (sd_attach_inherited(&sd, &sd_host) == 0) {      /* checks the MBR itself */
+        ok = true;
+    } else {
+        ksnprintf(tried, sizeof(tried), "uboot:%s", sd_host.last_err[0] ? sd_host.last_err : "no MBR");
+        LOGW("boot loader setup unusable (%s); initialising the card ourselves", tried);
+    }
+
+    /* 2. Full initialisation, progressively slower / narrower. */
+    static const struct { uint32_t hz; int width; } modes[] = {
+        { 25000000, 4 }, { 12500000, 4 }, { 6000000, 1 },
+    };
+    for (unsigned m = 0; !ok && m < ARRAY_SIZE(modes); m++) {
+        LOGI("SD init attempt %u: %lu Hz, %d-bit", m + 1, (unsigned long)modes[m].hz, modes[m].width);
+        sd_host.last_err[0] = '\0';
+        if (usdhc_init(&sd_host, name, base, idx) == 0 &&
+            sd_init(&sd, &sd_host, modes[m].hz, modes[m].width) == 0 && mbr_ok()) {
+            ok = true;
+            break;
+        }
+        LOGE("SD init attempt %u failed: %s", m + 1, sd_host.last_err);
+        usdhc_log_regs(&sd_host);
+        size_t l = strlen(tried);
+        ksnprintf(tried + l, sizeof(tried) - l, "%s%s", l ? "; " : "", sd_host.last_err);
+    }
+    if (!ok) {
+        hwstatus_set(id, HW_FAIL, "%s", tried[0] ? tried : "card did not initialise");
+        return;
+    }
+    disk = blockdev_register_disk("mmcblk0", sd.sectors, sd_bd_read, sd_bd_write, &sd);
+    int parts = block_scan_mbr(disk);
+    rootpart = blockdev_find("mmcblk0p1");
+    if (sd.inherited)
+        hwstatus_set(id, rootpart ? HW_OK : HW_WARN, "%d-bit %lu MHz, %d partition(s), U-Boot setup",
+                     sd_host.bus_width, (unsigned long)(sd_host.clock_hz / 1000000), parts < 0 ? 0 : parts);
+    else
+        hwstatus_set(id, rootpart ? HW_OK : HW_WARN, "%s %llu MB, %d part., %d-bit %lu MHz",
+                     sd.product, (unsigned long long)(sd.sectors / 2048), parts < 0 ? 0 : parts,
+                     sd_host.bus_width, (unsigned long)(sd_host.clock_hz / 1000000));
+}
+
+static void open_boot_log(void)
+{
+    /* Boot counter */
+    char buf[32];
+    ssize_t n = vfs_read_file("/var/lib/glyphex/bootcount", buf, sizeof(buf) - 1);
+    boot_number = n > 0 ? (unsigned)strtoul((buf[n] = 0, buf), NULL, 10) + 1 : 1;
+    vfs_mkdir_p("/var/lib/glyphex", 0755);
+    int l = ksnprintf(buf, sizeof(buf), "%u\n", boot_number);
+    vfs_write_file("/var/lib/glyphex/bootcount", buf, (size_t)l, false);
+
+    vfs_mkdir_p("/var/log", 0755);
+    char path[64];
+    ksnprintf(path, sizeof(path), "/var/log/boot-%04u.log", boot_number);
+    vfs_unlink(path);
+    if (klog_attach_file(path) == 0) {
+        vfs_unlink("/var/log/latest.log");
+        vfs_symlink(path + strlen("/var/log/"), "/var/log/latest.log");
+        klog_start_flusher();
+    }
+    /* Keep the last 50 boot logs. */
+    if (boot_number > 50) {
+        ksnprintf(path, sizeof(path), "/var/log/boot-%04u.log", boot_number - 50);
+        vfs_unlink(path);
+    }
+    LOGI("this is boot number %u", boot_number);
+}
+
+static void step_rootfs(void)
+{
+    int id = hwstatus_add("Root filesystem");
+    if (!rootpart) {
+        hwstatus_set(id, HW_FAIL, "no partition 1 on the SD card");
+        return;
+    }
+    int r = ext2_open_fs(rootpart, true, &rootfs);
+    if (r < 0) {
+        hwstatus_set(id, HW_FAIL, "ext2 mount failed (%d)", r);
+        return;
+    }
+    vfs_mount("/", "/dev/mmcblk0p1", &ext2_ops, rootfs, ext2_is_readonly(rootfs));
+    vfs_mount("/proc", "proc", &procfs_ops, NULL, true);
+    root_ok = true;
+    open_boot_log();
+
+    config_load(CONFIG_PATH);
+    config_log();
+    klog_console_enable(config_get_bool("console.uart", true));
+    panic_log_prepare(rootfs, rootpart, boot_number);
+
+    struct vfs_statfs sf;
+    vfs_statfs("/", &sf);
+    hwstatus_set(id, ext2_is_readonly(rootfs) ? HW_WARN : HW_OK, "ext2 %s, %llu/%llu MB free, boot #%u",
+                 ext2_is_readonly(rootfs) ? "READ-ONLY" : "rw",
+                 (unsigned long long)(sf.blocks_free * sf.block_size >> 20),
+                 (unsigned long long)(sf.blocks * sf.block_size >> 20), boot_number);
+}
+
+static void step_hwconfig(void)
+{
+    int id = hwstatus_add("Board config");
+    if (!disk) { hwstatus_set(id, HW_SKIP, "no SD card"); return; }
+    uint8_t *b = malloc(512);
+    if (!b || block_read(disk, HWCONFIG_SECTOR, 1, b) < 0) {
+        free(b);
+        hwstatus_set(id, HW_FAIL, "cannot read sector %d", HWCONFIG_SECTOR);
+        return;
+    }
+    if (memcmp(b, "HW CONFIG ", 10)) {
+        hwstatus_set(id, HW_WARN, "no NTX HW CONFIG block (stock boot area missing?)");
+        free(b);
+        return;
+    }
+    char ver[6];
+    memcpy(ver, b + 10, 5);
+    ver[5] = 0;
+    klog_hexdump(KLOG_INFO, LOG_TAG, "NTX HW CONFIG (sector 1024)", b, 112);
+    hwstatus_set(id, HW_OK, "NTX HW CONFIG %s present", ver);
+    free(b);
+}
+
+static void step_i2c(void)
+{
+    int id = hwstatus_add("I2C buses");
+    int total = 0;
+    for (int bus = 1; bus <= 3; bus++) {
+        i2c_init(bus, 100000);
+        i2c_nfound[bus - 1] = i2c_scan(bus, i2c_found[bus - 1], 16);
+        if (i2c_nfound[bus - 1] > 0) total += i2c_nfound[bus - 1];
+    }
+    /* Identify the board variant from what answered. */
+    LOGI("board variant: touch %s, EPD PMIC %s, main PMIC %s, front light %s",
+         i2c_has(2, 0x24) ? "Cypress TT21000 @0x24" : i2c_has(2, 0x38) ? "FocalTech @0x38" : "not found",
+         i2c_has(2, 0x68) ? "TPS65185 @0x68" : i2c_has(2, 0x62) ? "SY7636A @0x62"
+                          : "asleep (normal: woken and probed in the E-Ink power step)",
+         i2c_has(3, 0x32) ? "RC5T619 @0x32" : "not found",
+         i2c_has(1, 0x36) ? "LM3630A @0x36" : "not found");
+    hwstatus_set(id, total ? HW_OK : HW_FAIL, "i2c1: %d, i2c2: %d, i2c3: %d device(s)",
+                 i2c_nfound[0], i2c_nfound[1], i2c_nfound[2]);
+}
+
+static void step_pmic(void)
+{
+    int id = hwstatus_add("Power PMIC");
+    int r = rc5t619_init();
+    powermon_init();                     /* battery + power logging from here on */
+    if (r < 0) {
+        hwstatus_set(id, HW_FAIL, "PMIC not responding");
+        return;
+    }
+    struct battery_info bi;
+    if (rc5t619_read_battery(&bi) == 0)
+        hwstatus_set(id, HW_OK, "battery %d%% %d mV, %s%s", bi.percent, bi.voltage_mv,
+                     rc5t619_charge_state_name(bi.chgstate), bi.usb_power ? ", USB" : "");
+    else
+        hwstatus_set(id, HW_WARN, "PMIC ok, fuel gauge unreadable");
+}
+
+static void step_epd_pmic(void)
+{
+    int id = hwstatus_add("E-Ink power");
+    if (tps65185_init() < 0) {
+        hwstatus_set(id, HW_FAIL, "TPS65185 not responding");
+        return;
+    }
+    int t = 0;
+    tps65185_read_temp(&t);
+    hwstatus_set(id, HW_OK, "TPS65185, VCOM %d mV, panel %d C", tps65185_vcom_mv(), t);
+}
+
+static void step_waveform(void)
+{
+    int id = hwstatus_add("Waveform");
+    bool from_sd = disk && waveform_load(disk, WAVEFORM_SECTOR) == 0;
+    if (!from_sd) {
+        LOGW("waveform not readable from the SD card; using the copy built into the kernel");
+        if (waveform_load_builtin() < 0) {
+            hwstatus_set(id, HW_FAIL, "not on SD card and no built-in copy");
+            return;
+        }
+    }
+    const struct waveform_info *w = waveform_info();
+    hwstatus_set(id, from_sd ? HW_OK : HW_WARN, "%s: %lu KB, %lu modes, %u temps",
+                 from_sd ? "SD card" : "built-in", (unsigned long)(w->file_size / 1024),
+                 (unsigned long)w->mode_count, w->trt_entries);
+}
+
+static enum fb_rotation rotation_from_config(void)
+{
+    const char *r = config_get("display.rotation", "cw");
+    if (!strcasecmp(r, "ccw")) return FB_ROT_CCW;
+    if (!strcasecmp(r, "0")) return FB_ROT_0;
+    if (!strcasecmp(r, "180")) return FB_ROT_180;
+    return FB_ROT_CW;
+}
+
+static void step_display(void)
+{
+    int id = hwstatus_add("Display");
+    if (fb_init(rotation_from_config()) < 0) {
+        hwstatus_set(id, HW_FAIL, "no memory for framebuffer");
+        return;
+    }
+    if (epdc_init() < 0) {
+        hwstatus_set(id, HW_FAIL, "EPDC init failed");
+        return;
+    }
+    if (epdc_clear_init() < 0) {
+        hwstatus_set(id, HW_FAIL, "INIT refresh did not complete");
+        return;
+    }
+    uint32_t v = epdc_version();
+    bootscreen_draw_all();
+    if (fb_flush(WF_MODE_GC16, true) < 0) {
+        LOGE("drawing the boot screen failed; falling back to status squares");
+        display_fallback = true;
+        hwstatus_set(id, HW_WARN, "EPDC v%lu.%lu: text path failed, showing status squares",
+                     (unsigned long)(v >> 24), (unsigned long)((v >> 16) & 0xFF));
+        for (int i = 0; i < hwstatus_count(); i++)
+            draw_fallback_square(i);
+        return;
+    }
+    display_ok = true;
+    fb_load_policy_config();
+    fb_start_display_task();             /* later refreshes are asynchronous */
+    const struct waveform_info *wf = waveform_info();
+    hwstatus_set(id, HW_OK, "EPDC v%lu.%lu, %lu waveform modes OK", (unsigned long)(v >> 24),
+                 (unsigned long)((v >> 16) & 0xFF), (unsigned long)wf->mode_count);
+}
+
+static void step_touch(void)
+{
+    int id = hwstatus_add("Touchscreen");
+    struct touch_calibration cal;
+    touch_get_calibration(&cal);
+    cal.swap_xy = config_get_bool("touch.swap_xy", cal.swap_xy);
+    cal.invert_x = config_get_bool("touch.invert_x", cal.invert_x);
+    cal.invert_y = config_get_bool("touch.invert_y", cal.invert_y);
+    touch_set_calibration(&cal);
+    if (touch_init() < 0) {
+        hwstatus_set(id, HW_FAIL, "Cypress controller not responding");
+        return;
+    }
+    const struct touch_info *ti = touch_info();
+    hwstatus_set(id, HW_OK, "Cypress %04x:%04x, %ux%u, %u touches", ti->vendor, ti->product,
+                 ti->res_x, ti->res_y, ti->max_touches);
+}
+
+static void step_frontlight(void)
+{
+    int id = hwstatus_add("Front light");
+    if (frontlight_init() < 0) {
+        hwstatus_set(id, HW_FAIL, "LM3630A not responding");
+        return;
+    }
+    frontlight_self_test();
+    hwstatus_set(id, HW_OK, "LM3630A warm+cold, tested, now off");
+}
+
+static void step_buttons(void)
+{
+    int id = hwstatus_add("Buttons & cover");
+    buttons_init();
+    hwstatus_set(id, HW_OK, "power key %s, cover %s", power_button_pressed() ? "down" : "up",
+                 cover_closed() ? "closed" : "open");
+}
+
+static void step_led(void)
+{
+    int id = hwstatus_add("LED");
+    bool screen = display_ok || display_fallback;
+    int code = root_ok ? (screen ? 2 : 4) : (screen ? 3 : 5);
+    led_set_blinks(code);
+    /* Errors always blink; the "all fine" heartbeat can be turned off. */
+    if (code != 2 || config_get_bool("led.heartbeat", true)) {
+        led_heartbeat_start();
+        hwstatus_set(id, HW_OK, "heartbeat: %d blinks every 3 s", code);
+    } else {
+        led_set(false);
+        hwstatus_set(id, HW_OK, "off (led.heartbeat = 0)");
+    }
+}
+
+static void step_usb(void)
+{
+    int id = hwstatus_add("USB");
+    struct usb_info ui;
+    if (usb_probe(&ui) < 0) {
+        hwstatus_set(id, HW_FAIL, "controller not responding");
+        return;
+    }
+    hwstatus_set(id, HW_OK, "OTG1 rev %lu, VBUS %s",
+                 (unsigned long)((ui.id >> 16) & 0xFF), ui.vbus_valid ? "present" : "absent");
+}
+
+static void step_wifi(void)
+{
+    int id = hwstatus_add("Wi-Fi");
+    struct sdio_info si;
+    if (wifi_probe(&si) < 0) {
+        hwstatus_set(id, HW_FAIL, "no SDIO response");
+        return;
+    }
+    hwstatus_set(id, si.vendor == 0x024C ? HW_OK : HW_WARN, "SDIO %04x:%04x%s, powered off",
+                 si.vendor, si.device, si.vendor == 0x024C ? " Realtek" : "");
+}
+
+static void step_temps(void)
+{
+    int id = hwstatus_add("Temperatures");
+    int cpu_mc = 0, panel = 0;
+    bool cpu_ok = tempmon_read_mc(&cpu_mc) == 0;
+    bool panel_ok = tps65185_read_temp(&panel) == 0;
+    if (panel_ok) epdc_set_temperature(panel);
+    char cpu[24] = "n/a", pan[16] = "n/a";
+    if (cpu_ok) ksnprintf(cpu, sizeof(cpu), "%d.%d C", cpu_mc / 1000, abs(cpu_mc % 1000) / 100);
+    if (panel_ok) ksnprintf(pan, sizeof(pan), "%d C", panel);
+    hwstatus_set(id, (cpu_ok || panel_ok) ? HW_OK : HW_WARN, "CPU %s, panel %s", cpu, pan);
+}
+
+static void step_rtc(void)
+{
+    int id = hwstatus_add("Clock (RTC)");
+    struct ktm t;
+    if (rc5t619_rtc_read(&t) == 0) {
+        hwstatus_set(id, HW_OK, "%04d-%02d-%02d %02d:%02d:%02d UTC", t.year, t.mon, t.mday, t.hour, t.min, t.sec);
+    } else {
+        hwstatus_set(id, HW_WARN, "RTC not set (time unknown)");
+    }
+}
+
+static void step_watchdog(void)
+{
+    int id = hwstatus_add("Watchdog");
+    const struct soc_info *si = soc_info();
+    sched_set_idle_hook(idle_hook);
+    hwstatus_set(id, HW_OK, "%s, last reset: %s", si->wdog_enabled ? "enabled, serviced" : "off",
+                 (si->reset_status & 0x10) ? "watchdog" : (si->reset_status & 1) ? "power-on" : "other");
+}
+
+/* ------------------------------------------------------------ shutdown */
+
+static void stop_everything(void)
+{
+    if (runtime_active()) {
+        LOGI("stopping the running packages");
+        runtime_stop_all(4000);
+    }
+}
+
+void system_shutdown(const char *why) __attribute__((noreturn));
+void system_shutdown(const char *why)
+{
+    LOGI("shutdown requested (%s)", why);
+    stop_everything();
+    frontlight_off();
+    powermon_shutdown();
+    if (display_ok) {
+        /* Last image: one full GC16 refresh (leaves every pixel settled and
+         * DC-balanced), then wait until the panel is idle before cutting power. */
+        ui_message("Powered off", "GlyphexOS has shut down.", "Press the power button to start.");
+        if (!fb_wait_idle(10000))
+            LOGW("display still busy after 10 s");
+    }
+    epdc_power_off_idle();
+    tps65185_sleep();
+    LOGI("unmounting root filesystem");
+    klog_detach_file();
+    if (root_ok && vfs_umount("/") < 0)
+        vfs_sync_all();
+    uart_flush();
+    rc5t619_power_off();
+}
+
+static void system_restart(void)
+{
+    LOGI("restart requested");
+    stop_everything();
+    frontlight_off();
+    powermon_shutdown();
+    if (display_ok) {
+        ui_message("Restarting", "GlyphexOS is restarting.", NULL);
+        fb_wait_idle(10000);
+    }
+    epdc_power_off_idle();
+    klog_detach_file();
+    if (root_ok && vfs_umount("/") < 0)
+        vfs_sync_all();
+    uart_flush();
+    soc_reboot();
+}
+
+/* ------------------------------------------------------------ session */
+
+/* Settings actions arrive from package tasks; the init task carries them out. */
+#define PENDING_TOUCH   0x1
+#define PENDING_OFF     0x2
+#define PENDING_RESTART 0x4
+static volatile unsigned pending;
+static void hook_boot_menu(void) { session_request_boot_menu(); }
+static void hook_touch(void) { pending |= PENDING_TOUCH; }
+static void hook_off(void) { pending |= PENDING_OFF; }
+static void hook_restart(void) { pending |= PENDING_RESTART; }
+
+static void periodic_status(void);
+
+/* Runs while a home manager is active; returns when it stopped or the boot
+ * menu was requested. */
+static void session_loop(void)
+{
+    uint32_t last_status = uptime_ms();
+    while (runtime_active()) {
+        uint32_t wait = session_tick();
+        struct input_event ev;
+        if (input_wait(&ev, wait)) {
+            if (ev.type == EV_POWER_LONG) system_shutdown("power button held");
+            session_input(&ev);
+        }
+        if (pending & PENDING_OFF) system_shutdown("requested from the settings");
+        if (pending & PENDING_RESTART) system_restart();
+        if (pending & PENDING_TOUCH) {
+            pending &= ~PENDING_TOUCH;
+            runtime_set_system_ui(true);
+            touchtest_run();
+            runtime_set_system_ui(false);
+            session_resume_top();
+        }
+        if (session_boot_menu_requested()) {
+            LOGI("boot menu requested from the home manager");
+            session_clear_boot_menu_request();
+            runtime_stop_all(5000);
+            break;
+        }
+        if (uptime_ms() - last_status > 600000) {
+            last_status = uptime_ms();
+            periodic_status();
+        }
+    }
+}
+
+/* ------------------------------------------------------------ main */
+
+#ifdef GLYPHEX_QEMU
+/* QEMU has no EPDC, but the framebuffer exists: run the real home manager
+ * headless with synthetic taps to test the runtime on ARM (Lua, tasks,
+ * package archives on ext2). Result: "runtime self-test: PASSED/FAILED". */
+static void tap_at(int x, int y)
+{
+    struct input_event d = { .type = EV_TOUCH_DOWN, .x = (uint16_t)x, .y = (uint16_t)y };
+    struct input_event u = d;
+    u.type = EV_TOUCH_UP;
+    session_input(&d);
+    session_input(&u);
+}
+
+static void run_for(uint32_t ms)
+{
+    uint32_t t0 = uptime_ms();
+    while (runtime_active() && uptime_ms() - t0 < ms) {
+        uint32_t w = session_tick();
+        struct input_event ev;
+        if (input_wait(&ev, w < 100 ? w : 100)) session_input(&ev);
+    }
+}
+
+static void qemu_runtime_selftest(void)
+{
+    LOGI("runtime self-test: starting");
+    settings_init();
+    packages_scan();
+    books_scan();
+    runtime_init();
+    const struct package *home = packages_find("org.glyphex.atrium");
+    char err[160];
+    bool ok = home && runtime_start_home(home, err, sizeof(err)) == 0;
+    if (!ok) LOGE("runtime self-test: cannot start Atrium");
+    static const int taps[][2] = { { 536, 1370 }, { 900, 1370 }, { 400, 180 }, { 100, 150 },
+                                   { 160, 1370 }, { 1000, 52 }, { 500, 900 } };
+    for (unsigned i = 0; ok && i < ARRAY_SIZE(taps); i++) {
+        run_for(500);
+        tap_at(taps[i][0], taps[i][1]);
+    }
+    run_for(500);
+    if (ok && runtime_active() && runtime_launch("org.glyphex.sysmon", "", err, sizeof(err)) < 0) {
+        LOGE("runtime self-test: launch failed: %s", err);
+        ok = false;
+    }
+    run_for(1000);
+    ok = ok && runtime_active() && !runtime_home_failed();
+    runtime_stop_all(5000);
+    if (runtime_home_failed()) ok = false;
+    LOGI("runtime self-test: %s", ok ? "PASSED" : "FAILED");
+    klog_sync();
+}
+#endif
+
+/* Tell every package about setting changes (they may redraw). */
+static void on_setting_changed(const char *key, const char *value)
+{
+    (void)value;
+    struct gx_event ev = { .type = GXE_SETTING, .time = uptime_ms() };
+    ksnprintf(ev.key, sizeof(ev.key), "%s", key);
+    session_broadcast(&ev);
+}
+
+static void periodic_status(void)
+{
+    int cpu = 0;
+    char cpu_s[16] = "n/a";
+    if (tempmon_read_mc(&cpu) == 0) ksnprintf(cpu_s, sizeof(cpu_s), "%d C", cpu / 1000);
+    uint32_t rep = 0, err = 0, rec = 0;
+    touch_get_stats(&rep, &err, &rec);
+    LOGI("status: CPU %s, heap %lu KB used, touch events %lu (read errors %lu, recoveries %lu), "
+         "display updates %lu", cpu_s, (unsigned long)(heap_used() / 1024),
+         (unsigned long)touch_event_count(), (unsigned long)err, (unsigned long)rec,
+         (unsigned long)epdc_update_count());
+}
+
+void init_main(void *arg)
+{
+    (void)arg;
+    LOGI("stage: scheduler running, init task started (tick count %lu)", (unsigned long)xTaskGetTickCount());
+    LOGI("init: hardware bring-up starting");
+    panic_hooks_install();
+    hwstatus_set_listener(on_hw_change);
+
+    step_cpu();
+    step_memory();
+    step_timers();
+    step_pinmux();
+    step_sd();
+    step_rootfs();
+    step_hwconfig();
+    step_i2c();
+    step_pmic();
+    step_epd_pmic();
+    step_waveform();
+    step_display();
+    step_touch();
+    step_frontlight();
+    step_buttons();
+    step_led();
+    step_usb();
+    step_wifi();
+    step_temps();
+    step_rtc();
+    step_watchdog();
+
+    int ok = 0, warn = 0, fail = 0;
+    for (int i = 0; i < hwstatus_count(); i++) {
+        enum hw_state s = hwstatus_get(i)->state;
+        if (s == HW_OK) ok++;
+        else if (s == HW_WARN) warn++;
+        else if (s == HW_FAIL) fail++;
+    }
+    LOGI("bring-up finished in %lu ms: %d OK, %d warnings, %d failures",
+         (unsigned long)uptime_ms(), ok, warn, fail);
+    char summary[4096];
+    hwstatus_format(summary, sizeof(summary));
+    LOGI("hardware summary:");
+    for (char *line = summary, *nl; line && *line; line = nl ? nl + 1 : NULL) {
+        nl = strchr(line, '\n');
+        if (nl) *nl = '\0';
+        LOGI("  %s", line);
+        if (nl) *nl = '\n';
+    }
+    if (root_ok)
+        vfs_write_file("/var/log/hardware.txt", summary, strlen(summary), false);
+    klog_sync();
+
+    if (config_get_bool("debug.crash_test", false)) {
+        LOGW("debug.crash_test is set: deliberately dereferencing NULL to test the crash path");
+        klog_sync();
+        volatile uint32_t *bad = (volatile uint32_t *)(uintptr_t)config_get_int("debug.crash_addr", 0x10);
+        *bad = 0xDEAD;
+    }
+
+    bootscreen_finish(ok, warn, fail);
+    if (display_ok)
+        bootscreen_show();              /* full GC16 refresh: clean image */
+    else if (display_fallback)
+        epdc_fill_fixed(64, 900, 1320, 60, 0xFF, 0x00, WF_MODE_GC16);   /* "finished" bar */
+    if (root_ok)
+        powermon_boot_done(boot_number);
+    klog_set_flush_interval(2000);      /* boot done: fewer SD card writes */
+
+    if (display_ok && root_ok) {
+        /* The system proper: settings, packages, boot menu, home manager. */
+        settings_init();
+        packages_scan();
+        runtime_init();
+        static const struct settings_hooks hooks = {
+            .boot_menu = hook_boot_menu, .touch_test = hook_touch, .power_off = hook_off,
+            .restart = hook_restart,
+        };
+        settings_set_hooks(&hooks);
+        settings_listen(on_setting_changed);
+        bool autostart = true;
+        static char last_error[640];
+        for (;;) {
+            const struct package *home = bootmenu_run(autostart, last_error);
+            autostart = false;
+            last_error[0] = '\0';
+            char err[160];
+            if (runtime_start_home(home, err, sizeof(err)) < 0) {
+                LOGE("cannot start %s: %s", home->id, err);
+                ksnprintf(last_error, sizeof(last_error), "%s", err);
+                continue;
+            }
+            session_loop();
+            if (runtime_home_failed())
+                ksnprintf(last_error, sizeof(last_error), "%s: %s", home->name, runtime_home_error());
+            packages_scan();                         /* the user may have changed files */
+        }
+    }
+
+#ifdef GLYPHEX_QEMU
+    if (root_ok) qemu_runtime_selftest();
+#endif
+
+    /* Without display or root file system: the bring-up screen only. */
+    uint32_t last_status = uptime_ms();
+    for (;;) {
+        struct input_event ev;
+        if (input_wait(&ev, 500)) {
+            switch (ev.type) {
+            case EV_TOUCH_DOWN: {
+                const struct button *b = bootscreen_test_button();
+                bool hit = ui_hit(&b->r, ev.x, ev.y, 30) ||
+                           ui_hit_any_orientation(&b->r, ev.raw_x, ev.raw_y, 30);
+                LOGI("tap at (%u,%u) raw (%u,%u)%s", ev.x, ev.y, ev.raw_x, ev.raw_y,
+                     hit ? " -> TOUCH TEST button" : "");
+                if (hit && display_ok) {
+                    ui_draw_button(b, true);
+                    fb_refresh_sync(FB_FAST);       /* instant black/white feedback */
+                    touchtest_run();
+                    bootscreen_show();
+                }
+                break;
+            }
+            case EV_BATTERY:
+                bootscreen_update_battery();
+                break;
+            case EV_POWER_LONG:
+                system_shutdown("power button held");
+                break;
+            case EV_POWER_SHORT:
+                LOGI("power button short press (hold for 2 s to power off)");
+                break;
+            case EV_COVER_CLOSED:
+            case EV_COVER_OPENED:
+                break;
+            default:
+                break;
+            }
+        }
+        if (uptime_ms() - last_status > 600000) {
+            last_status = uptime_ms();
+            periodic_status();
+        }
+    }
+}

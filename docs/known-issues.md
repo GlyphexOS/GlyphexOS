@@ -1,0 +1,81 @@
+# Known Issues & Hard Problems
+
+## 0.2.0 (platform) — limits to know
+
+- **Reading books is not implemented yet**: the Library lists EPUBs with
+  title, author and cover; opening one shows "not available yet".
+- **Kernel size**: the kernel is about 4.4 MB (Lua, fonts, image decoder).
+  The stock U-Boot loads it using the size in the zImage header. The stock
+  kernel (4.57 MB) proves loading works up to that size. Before the kernel
+  grows past that, move the fonts to the file system or test a larger kernel
+  first.
+- **Sleep is not deep sleep**: the screen and front light switch off, but
+  the SoC keeps running (≈290 mW). See docs/power.md.
+- **Packages are not sandboxed** from each other (API level 1, open
+  system). Permissions in the manifest are informational.
+- **REAGL** text waveform needs the PXP "reagl" pass (not implemented). The
+  setting falls back to GL16.
+- **Root partition is 256 MB**; books must fit there for now.
+- `power.log`'s first row could contain garbage (buffer overflow) and the
+  time-left estimate jumped between readings; both fixed in 0.2.0 (larger
+  buffer, smoothed current).
+
+## Fixed in 0.1.2 (after the second hardware run)
+
+- Inverted image (light text on dark), old text never erased, overlapping
+  garbled text after a few updates, power-off screen unreadable. Cause: the
+  EPDC was run in its internal working-buffer mode. The stock kernel instead
+  uses NXP's standard mode, with the PXP waveform engine building the working
+  buffer, and fresh LUT numbers with clean-up. GlyphexOS now does the same
+  (docs/display-refresh.md). This path runs on real hardware for the first
+  time in 0.1.2. If it fails, the log has PXP register values and `WB check`
+  lines.
+
+## Fixed in 0.1.1 (after the first hardware run)
+
+- Text drawn after the first screen was garbled: every update used DU (black/
+  white only) on anti-aliased gray text. Now a refresh policy picks the
+  waveform from the content (docs/display-refresh.md).
+- The waveform header claims 12 modes, but only 8 are valid; modes 8–11 are
+  now never used.
+- Touch stopped working after an I2C read error (the controller held the bus);
+  the driver now resets the controller and recovers. The I2C data-byte timeout
+  was raised from 3 to 10 ms (clock stretching).
+- A calibration from mis-hit taps was saved and broke the touch mapping;
+  implausible calibrations are now rejected.
+- RTC year read as 2126 (century bit misread), which also gave files 1990 dates.
+- The last log lines before power-off were not written.
+
+## Bring-up (0.1.0) — expected to need adjustment after the first hardware run
+
+- **EPDC update path.** The EPDC is driven in its internal working-buffer mode
+  (update buffer = 8-bit gray); confirmed working on hardware in 0.1.0.
+- **Screen orientation** (`display.rotation`) is a best guess (`cw`); the stock
+  firmware rotates in software, so the panel's native orientation is not known yet.
+  Change it in `/etc/glyphex.conf` (no rebuild needed).
+- **Touch orientation** defaults to the usual Kobo mapping (swap X/Y, mirror X); the
+  touch test calibrates it from two taps and saves the result.
+- **VCOM** is left as stored in the TPS65185 (same as the stock kernel on this board,
+  whose HW CONFIG has no VCOM value). Contrast tuning may need it later.
+- **USB and Wi-Fi** are only detected (controller/PHY identity, VBUS; SDIO
+  enumeration of the RTL8189FS) and then powered down. No USB gadget or Wi-Fi stack yet.
+- **No suspend/deep sleep yet.** Idle uses WFI; the EPD rails and front light are
+  switched off when unused, but standby current is far from stock: about
+  290 mW measured at idle (74 mA at 3.9 V). docs/power.md lists the causes
+  in order (no WAIT/STOP mode, 1000 Hz tick, all clocks on, no DVFS, ...);
+  every power report on the card repeats that list with live values.
+- The L2 cache (PL310) is kept off; enabling it needs outer-cache maintenance.
+- Partition 1 is 256 MiB; the rest of the card is left unpartitioned for now.
+
+## General
+
+- Waveform is panel-batch specific. A single waveform may not be optimal for every unit.
+- Two board revisions with different PMIC wiring. GlyphexOS reports the regulators
+  but does not change any of them.
+- EPDC programming is complex. Partial-update region tracking and waveform mode
+  selection need careful tuning to match stock quality.
+- Deep sleep current must be measured on real hardware.
+- Realtek Wi-Fi firmware and driver bring-up is non-trivial.
+- USB gadget + charging while suspended requires careful PMIC coordination.
+- Early documentation mentioned an MSP430 front-light controller: the Clara HD has none
+  (the LM3630A is driven directly over I2C).
