@@ -58,6 +58,9 @@ int  runtime_start_home(const struct package *p, char *err, size_t errlen);
 /* Start an app on top of the stack. */
 int  runtime_launch(const char *id, const char *arg, char *err, size_t errlen);
 bool runtime_active(void);                  /* a home manager is running */
+/* Called during long system work for the current process (library scans):
+ * keeps the hang detector from stopping it. */
+void runtime_keepalive(void);
 /* After the home manager stopped: why (empty if it exited normally). */
 const char *runtime_home_error(void);
 bool runtime_home_failed(void);

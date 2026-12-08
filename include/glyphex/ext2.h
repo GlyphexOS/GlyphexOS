@@ -25,4 +25,10 @@ bool ext2_is_readonly(struct ext2_fs *fs);
 int  ext2_map_file(struct ext2_fs *fs, const char *path, struct ext2_extent *runs, int max_runs,
                    uint64_t *size_out);
 
+/* Grow the (unmounted) ext2 filesystem on bd to fill bd. Returns 1 when it
+ * grew, 0 when there was nothing to do, < 0 on error (filesystem unchanged).
+ * Limited to what the existing group descriptor table can describe (with
+ * 4 KB blocks: 128 groups = 16 GB per GDT block). */
+int  ext2_grow(struct blockdev *bd, uint64_t *old_blocks, uint64_t *new_blocks);
+
 #endif

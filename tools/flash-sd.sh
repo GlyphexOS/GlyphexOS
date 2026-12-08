@@ -59,4 +59,22 @@ GOT=$(head -c "$IMGSIZE" "$DEV" | sha256sum | cut -d' ' -f1)
 [[ "$WANT" == "$GOT" ]] || die "verification FAILED (image $WANT, card $GOT)"
 blockdev --rereadpt "$DEV" 2>/dev/null || true
 echo "Done: $DEV verified ($WANT)."
+
+# Use the whole card: grow partition 1 and its ext2 filesystem to the end of
+# the card. (GlyphexOS also does this itself on first boot when the image was
+# written some other way, e.g. with balenaEtcher.)
+if command -v sfdisk >/dev/null && command -v resize2fs >/dev/null; then
+    PART="$(lsblk -lnpo NAME "$DEV" | sed -n 2p)"
+    if [[ -n "$PART" ]] && [[ "$(lsblk -lnpo NAME "$DEV" | wc -l)" == 2 ]]; then
+        echo "growing $PART to the whole card..."
+        echo ", +" | sfdisk -q --no-reread -N 1 "$DEV"
+        blockdev --rereadpt "$DEV" 2>/dev/null || partprobe "$DEV" 2>/dev/null || true
+        sleep 1
+        e2fsck -fy "$PART" >/dev/null || true
+        resize2fs "$PART"
+        e2fsck -fn "$PART" >/dev/null && echo "root filesystem: $(lsblk -no SIZE "$PART" | tr -d ' ') (checked)"
+    fi
+else
+    echo "(sfdisk/resize2fs not found: the Kobo grows the root filesystem on first boot instead)"
+fi
 echo "Put the card back into the Kobo and press the power button."

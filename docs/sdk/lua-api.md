@@ -22,7 +22,7 @@ Conventions:
 | Function | Description |
 |---|---|
 | `gx.version` | system version string, e.g. `"0.2.0"` |
-| `gx.api` | API level (number), `1` |
+| `gx.api` | API level (number), `2` (1: first release; 2: reading managers, `gx.doc`, `gx.reader`, TrueType fonts, time zones) |
 | `gx.log(msg)` / `gx.warn(msg)` | write to the system log (`/var/log/latest.log`) with your package id as tag. `print()` also logs |
 | `gx.exit([result])` | end this process normally. The process below gets a `resume` event with `result` (string, ≤ 47 bytes) |
 | `gx.delay(ms)` | sleep without handling events (≤ 10 s; prefer timers) |
@@ -98,17 +98,29 @@ Repeated requests while the panel is busy are merged.
 
 ## gx.font
 
+Two kinds of fonts work everywhere a font is expected:
+
+- the built-in **UI font** (Noto Sans, pre-rendered, fast): `gx.font.get(size, [bold])`;
+- **TrueType / OpenType fonts** from `/usr/share/fonts` and the user's `~/Fonts`
+  (any size, kerned, quarter-pixel positioned, missing characters from Noto Sans).
+
 | Function | Description |
 |---|---|
-| `gx.font.get(size, [bold], [family="sans"])` | a font. Sizes 20, 24, 28, 32, 40, 48, 64 px exist; others give the nearest |
-| `font:width(str)` | width in px |
+| `gx.font.get(size, [bold], [family="sans"], [italic])` | the UI font (sizes 20, 24, 28, 32, 40, 48, 64 px; others give the nearest), or an installed family by name |
+| `gx.font.family(name, px, [{bold, italic, darken}])` | an installed family ("Noto Serif", "Liberation Sans", ...); missing bold/italic styles are synthesised. `darken` 0–4 makes strokes heavier. `nil, err` if unknown |
+| `gx.font.load(path_or_bytes, px, [{bold, italic, darken, data}])` | one font file, or font bytes (`data = true`), e.g. embedded in a book |
+| `gx.font.families([rescan])` | `{ {name, bold, italic, bold_italic, user}, ... }` |
+| `font:width(str)` | width in px (integer) |
+| `font:measure(str)` | exact width (fractional), for justification |
 | `font:height()` | line height (ascent + descent) |
-| `font:ascent()`, `font:size()`, `font:bold()` | metrics |
+| `font:ascent()`, `font:descent()`, `font:xheight()`, `font:size()`, `font:bold()` | metrics |
+| `font:is_ttf()`, `font:has(char)` | TrueType font? does it have this character (without fallback)? |
 | `font:fit(str, max_w)` | number of bytes of `str` that fit |
 | `font:lines(str, max_w, [max_lines])` | lines `text_wrap` would use |
 
-Readable sizes at 300 dpi: 24 for small print, 28–32 for body text, 40+
-for titles.
+`gx.screen.text(x, y, ...)` accepts a fractional `x` with TrueType fonts.
+Readable sizes at 300 dpi: 24 for small print, 28–32 for UI text, 37 (9 pt)
+for book text, 40+ for titles. 1 pt = 4.17 px.
 
 ## gx.image
 
@@ -121,6 +133,9 @@ for titles.
 | `img:width()`, `img:height()` | size |
 | `img:scale(w, h)` | new image, exactly w × h (area-averaged) |
 | `img:fit(w, h)` | new image fitting inside w × h, aspect kept |
+| `img:crop(x, y, w, h)` | new image, a part of this one |
+| `img:bounds([threshold=230])` | x, y, w, h of the content darker than `threshold` (e.g. to trim page margins), `nil` if blank |
+| `img:invert()` | invert in place (dark mode) |
 
 Images are freed by the garbage collector.
 
@@ -143,8 +158,10 @@ Listen for `battery` events instead of polling.
 | `gx.light.set{ on =, brightness =, warmth = }` | change and save (any subset of fields) |
 | `gx.light.preview(brightness, [warmth])` | set the LEDs without saving (while a slider is dragged) |
 
-Brightness uses a perceptual curve: 1 % is very dim and suits reading in
-the dark. Warmth 0 % is cool white, 100 % is warm amber. These are the
+Brightness and warmth go through the factory calibration of the
+ComfortLight PRO, exactly like the stock firmware (drivers/frontlight): each
+percentage has the same perceived brightness at every colour, and 1 % is very
+dim for reading in the dark. Warmth 0 % is cool white, 100 % is warm amber. These are the
 settings `light.on`, `light.brightness` and `light.warmth`.
 
 ## gx.settings — the system settings registry
@@ -182,13 +199,63 @@ See [settings.md](settings.md) for every key and how to render them.
 
 ## gx.books — the library
 
+Every book, comic and document under `~/Books`, with series and reading
+state. See [reading-managers.md](reading-managers.md) for the full story.
+
 | Function | Description |
 |---|---|
-| `gx.books.list()` | `{ {path, title, author, format, size, mtime, has_cover}, ... }` sorted by title. Scans `~/Books` the first time |
+| `gx.books.list([kind])` | entries sorted by title (`kind`: `"book"`, `"comic"`, `"document"`). Scans `~/Books` the first time |
+| `gx.books.get(path)` | one entry |
 | `gx.books.scan()` | rescan; returns the count. Metadata is cached in `~/.cache/glyphex/library.tsv` |
-| `gx.books.open(path)` | open in the reader. **API 1:** returns `nil, "Reading books is not available yet"` |
+| `gx.books.series([kind])` | series with their books in reading order, read counts and the book to `continue` with |
+| `gx.books.series_of(path)`, `gx.books.next(path, [dir])` | a book's series; the next / previous book in it |
+| `gx.books.open(path, [reader_id])` | open with the right reading manager (it starts on top of you: you get `pause`, later `resume`). `true` or `nil, err` |
+| `gx.books.readers(path)` | reading managers that can open it: `{ {id, name, version, default, chosen}, ... }` |
+| `gx.books.set_reader(path, [id])` | always open this book with `id` (`nil`: automatic) |
+| `gx.books.mark(path, "new"|"reading"|"finished")`, `gx.books.forget(path)` | change / clear the reading state |
+| `gx.books.formats()` | every format: `{ {id, label, kind, reader}, ... }` (`reader`: who would open it) |
 
-Covers: `gx.image.cover(path, w, h)`.
+An entry: `path, title, author, format, kind, size, mtime, has_cover,
+language, folder, year, rtl, manga`; in a series also `series, number
+("Chapter 4.5"), index`; reading state `progress (0–1), status, last_read,
+chapter, page, pages, reader, open_with, reading_seconds`.
+
+Covers: `gx.image.cover(path, w, h)` (EPUB/MOBI/FB2 covers, the first page
+of comics and PDFs; cached).
+
+## gx.reader — for reading managers
+
+Available to every package, meaningful in packages of type `reader`
+(started by `gx.books.open` with a book). See
+[reading-managers.md](reading-managers.md#gxreader--talking-to-the-system).
+
+| Function | Description |
+|---|---|
+| `gx.reader.book()` | the book this process was opened with (a library entry) |
+| `gx.reader.state()` | the saved state: `{ position, progress, chapter, page, pages, status, last_read }` or `nil` |
+| `gx.reader.save{ position, progress, chapter, page, pages, finished }` | save the reading state |
+| `gx.reader.next([dir])` | next / previous book of the series |
+| `gx.reader.open(path)` | end this process and open another book (does not return) |
+
+## gx.doc — document engines
+
+| Function | Description |
+|---|---|
+| `gx.doc.open(path)` | a document, or `nil, err` ("this book is protected by DRM", ...) |
+| `gx.doc.format(path)` | format id and kind: `"epub", "book"` |
+| `gx.doc.formats()` | `{ {id, label, kind}, ... }` |
+| `gx.doc.natcmp(a, b)` | natural comparison (`"Chapter 9" < "Chapter 10"`) |
+| `doc:info()` | metadata and `kind` (`"reflow"` / `"fixed"`) |
+| `doc:toc()`, `doc:cover([w, h])`, `doc:close()` | both kinds |
+| `doc:spine()`, `doc:read(href)`, `doc:image(href, [w, h])` | reflowable documents (XHTML chapters and resources) |
+| `doc:pages()`, `doc:page_size(i)`, `doc:render(i, scale)`, `doc:page_text(i)` | paged documents (PDF, comics) |
+
+## gx.xml
+
+| Function | Description |
+|---|---|
+| `gx.xml.parse(text)` | (X)HTML / XML → `{ tag = "#root", [i] = child }`, elements `{ tag, attr = {...}, [i] = child or text }` (lower-case local names; tolerant of HTML) |
+| `gx.xml.text(s)` | decode character entities |
 
 ## gx.system
 
@@ -205,7 +272,7 @@ Covers: `gx.image.cover(path, w, h)`.
 |---|---|
 | `gx.time.now()` | UTC seconds since 1970 |
 | `gx.time.valid()` | whether the clock was ever set |
-| `gx.time.localtime()` | `{ year, month, day, hour, min, sec, wday }` in the user's time zone (`time.utc_offset`) |
+| `gx.time.localtime()` | `{ year, month, day, hour, min, sec, wday }` in the user's time zone (setting `time.zone`, daylight saving included) |
 | `gx.time.clock()` | `"14:05"` or `"2:05 PM"` (setting `time.24h`) |
 
 The standard `os.time()`/`os.date()` work too, in UTC.
@@ -225,4 +292,5 @@ Relative paths are relative to `gx.package.data_dir`.
 
 ## gx.paths
 
-`home`, `books`, `apps`, `homes`, `lua` (system modules), `share`.
+`home`, `books`, `apps`, `homes`, `readers`, `fonts` (the user's fonts),
+`system_fonts`, `lua` (system modules), `share`.

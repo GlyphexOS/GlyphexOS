@@ -5,8 +5,8 @@ CFLAGS := -std=gnu11 -O1 -g -Wall -Wextra -Wno-unused-parameter -fsanitize=addre
           -Ihostinc -I$(REPO)/include
 OUT    := $(REPO)/build/tests
 
-.PHONY: all ext2 qemu render policy
-all: ext2 render policy
+.PHONY: all ext2 qemu render policy tz
+all: ext2 render policy tz
 
 $(OUT)/ext2_test: ext2_test.c $(REPO)/kernel/vfs/ext2.c $(REPO)/kernel/vfs/vfs.c hostinc/glyphex/*.h
 	@mkdir -p $(OUT)
@@ -39,3 +39,11 @@ $(OUT)/policy_test: $(POLICY_SRC) hostinc/*.h hostinc/glyphex/*.h
 
 policy: $(OUT)/policy_test
 	$(OUT)/policy_test
+
+# Time-zone rules against the host's IANA database (Python zoneinfo).
+$(OUT)/tz_test: tz_test.c $(REPO)/userspace/system/timezone.c tzinc/glyphex/*.h
+	@mkdir -p $(OUT)
+	$(CC) -Itzinc $(CFLAGS) tz_test.c $(REPO)/userspace/system/timezone.c -o $@
+
+tz: $(OUT)/tz_test
+	./tz_test.sh $(OUT)

@@ -10,10 +10,11 @@ SRC  := sim.c \
         $(REPO)/userspace/system/books.c $(REPO)/userspace/runtime/lapi.c \
         $(REPO)/userspace/runtime/lapi_gfx.c $(REPO)/kernel/core/config.c \
         $(REPO)/kernel/core/hwstatus.c $(REPO)/kernel/core/kprintf.c $(REPO)/build/gen/font_data.c \
-        $(REPO)/userspace/ui/bootmenu.c $(REPO)/userspace/ui/bootscreen.c
+        $(REPO)/userspace/ui/bootmenu.c $(REPO)/userspace/ui/bootscreen.c \
+        $(REPO)/drivers/frontlight/fl_curve.c $(REPO)/userspace/system/timezone.c $(REPO)/userspace/system/reading.c $(REPO)/userspace/runtime/lapi_doc.c $(REPO)/userspace/lib/ttf.c $(wildcard $(REPO)/userspace/doc/*.c $(REPO)/userspace/doc/pdf/*.c)
 CFLAGS := -std=gnu11 -O1 -g -w -DGLYPHEX_SIM -Iinc -I$(REPO)/include -I$(REPO)/third_party/lua \
-          -I$(REPO)/third_party/stb -I$(REPO)/userspace/runtime -DLUA_USE_POSIX
-LDFLAGS := -Wl,--wrap=open,--wrap=stat,--wrap=rename -lm
+          -I$(REPO)/third_party/stb -I$(REPO)/userspace/runtime -I$(REPO)/userspace/doc -DLUA_USE_POSIX
+LDFLAGS := -Wl,--wrap=open,--wrap=stat,--wrap=rename,--wrap=fopen -lm
 
 $(OUT)/gxsim: $(SRC) $(wildcard inc/*.h inc/glyphex/*.h) Makefile
 	@mkdir -p $(OUT)

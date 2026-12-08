@@ -1447,3 +1447,196 @@ out:
     kmutex_unlock(&fs->lock);
     return r;
 }
+
+/* ------------------------------------------------------------ online grow */
+
+static bool group_has_super(const struct ext2_sb *sb, uint32_t g)
+{
+    if (!(sb->s_rev_level >= 1 && (sb->s_feature_ro_compat & RO_COMPAT_SPARSE)))
+        return true;
+    if (g <= 1) return true;
+    static const uint32_t bases[] = { 3, 5, 7 };
+    for (int i = 0; i < 3; i++) {
+        uint64_t n = bases[i];
+        while (n < g) n *= bases[i];
+        if (n == g) return true;
+    }
+    return false;
+}
+
+static void bits_set(uint8_t *bm, uint32_t from, uint32_t to)
+{
+    for (uint32_t i = from; i < to; i++) bm[i / 8] |= (uint8_t)(1u << (i % 8));
+}
+
+static void bits_clear(uint8_t *bm, uint32_t from, uint32_t to)
+{
+    for (uint32_t i = from; i < to; i++) bm[i / 8] &= (uint8_t)~(1u << (i % 8));
+}
+
+/*
+ * Grow an unmounted ext2 filesystem to fill its block device (see ext2.h).
+ * New block groups are written first (bitmaps, zeroed inode tables, backup
+ * superblocks), then the group descriptor tables, and finally the primary
+ * superblock: until that last write the filesystem is unchanged, so a power
+ * cut at any point leaves a consistent filesystem.
+ */
+int ext2_grow(struct blockdev *bd, uint64_t *old_blocks_out, uint64_t *new_blocks_out)
+{
+    struct ext2_sb *sb = malloc(sizeof(*sb));
+    if (!sb) return -ENOMEM;
+    int r = -EIO;
+    uint8_t *gdt = NULL, *buf = NULL, *zero = NULL;
+    if (block_read(bd, 2, 2, sb) < 0) goto out;
+    r = -EINVAL;
+    if (sb->s_magic != EXT2_MAGIC || sb->s_log_block_size > 2 || !sb->s_blocks_per_group ||
+        !sb->s_inodes_per_group) {
+        LOGE("grow: %s has no usable ext2 superblock", bd->name);
+        goto out;
+    }
+    if (sb->s_rev_level >= 1 && (sb->s_feature_compat & 0x0010)) {
+        LOGW("grow: resize_inode feature present: not supported, filesystem left as is");
+        r = -ENOTSUP;
+        goto out;
+    }
+    uint32_t bs = 1024u << sb->s_log_block_size, spb = bs / BLOCK_SECTOR;
+    uint32_t bpg = sb->s_blocks_per_group, ipg = sb->s_inodes_per_group, fdb = sb->s_first_data_block;
+    uint32_t isz = sb->s_rev_level >= 1 ? sb->s_inode_size : 128;
+    uint32_t old_blocks = sb->s_blocks_count;
+    uint32_t old_groups = (old_blocks - fdb + bpg - 1) / bpg;
+    uint32_t gdt_blocks = (old_groups * 32 + bs - 1) / bs;
+    uint32_t max_groups = gdt_blocks * bs / 32;            /* the GDT cannot move: limit */
+    uint32_t itb = (ipg * isz + bs - 1) / bs;
+    uint64_t dev_blocks = bd->sectors / spb;
+    if (dev_blocks > 0xFFFFFFF0u) dev_blocks = 0xFFFFFFF0u;
+    if (bpg > bs * 8 || ipg > bs * 8) goto out;
+
+    uint32_t new_blocks = (uint32_t)dev_blocks;
+    uint32_t new_groups = (new_blocks - fdb + bpg - 1) / bpg;
+    if (new_groups > max_groups) {
+        LOGW("grow: the group descriptor table has room for %lu groups only: growing to %lu MB",
+             (unsigned long)max_groups, (unsigned long)(((uint64_t)max_groups * bpg * bs) >> 20));
+        new_groups = max_groups;
+        new_blocks = fdb + new_groups * bpg;
+    }
+    /* A last group too small for its own metadata is dropped (like mke2fs). */
+    uint32_t last = new_groups - 1;
+    uint32_t last_start = fdb + last * bpg;
+    uint32_t last_over = (group_has_super(sb, last) ? 1 + gdt_blocks : 0) + 2 + itb;
+    if (last >= old_groups && new_blocks - last_start < last_over + 50) {
+        new_groups--;
+        new_blocks = last_start;
+    }
+    *old_blocks_out = old_blocks;
+    *new_blocks_out = new_blocks;
+    if (new_blocks <= old_blocks + bpg / 8) {               /* nothing worth doing */
+        r = 0;
+        goto out;
+    }
+    LOGI("grow: %s from %lu to %lu blocks (%lu -> %lu MB), %lu -> %lu groups, %lu inodes per group",
+         bd->name, (unsigned long)old_blocks, (unsigned long)new_blocks,
+         (unsigned long)(((uint64_t)old_blocks * bs) >> 20), (unsigned long)(((uint64_t)new_blocks * bs) >> 20),
+         (unsigned long)old_groups, (unsigned long)new_groups, (unsigned long)ipg);
+
+    r = -ENOMEM;
+    gdt = calloc(gdt_blocks, bs);
+    buf = malloc(bs);
+    const uint32_t ZCHUNK = 64 * 1024;
+    zero = calloc(1, ZCHUNK);
+    if (!gdt || !buf || !zero) goto out;
+    r = -EIO;
+    if (block_read(bd, (uint64_t)(fdb + 1) * spb, gdt_blocks * spb, gdt) < 0) goto out;
+    struct ext2_gd *gd = (struct ext2_gd *)gdt;
+
+    uint64_t add_free_blocks = 0, add_inodes = 0;
+
+    /* 1. New groups. */
+    for (uint32_t g = old_groups; g < new_groups; g++) {
+        uint32_t start = fdb + g * bpg;
+        uint32_t size = new_blocks - start < bpg ? new_blocks - start : bpg;
+        uint32_t meta = start;
+        bool sup = group_has_super(sb, g);
+        if (sup) {
+            /* backup superblock + GDT copy are written in step 2 */
+            meta += 1 + gdt_blocks;
+        }
+        uint32_t used = meta + 2 + itb - start;
+        memset(buf, 0, bs);
+        bits_set(buf, 0, used);
+        bits_set(buf, size, bs * 8);
+        if (block_write(bd, (uint64_t)meta * spb, spb, buf) < 0) goto out;
+        memset(buf, 0, bs);
+        bits_set(buf, ipg, bs * 8);
+        if (block_write(bd, (uint64_t)(meta + 1) * spb, spb, buf) < 0) goto out;
+        uint64_t lba = (uint64_t)(meta + 2) * spb, left = (uint64_t)itb * spb;
+        while (left) {
+            uint32_t n = left > ZCHUNK / BLOCK_SECTOR ? ZCHUNK / BLOCK_SECTOR : (uint32_t)left;
+            if (block_write(bd, lba, n, zero) < 0) goto out;
+            lba += n;
+            left -= n;
+        }
+        memset(&gd[g], 0, sizeof(gd[g]));
+        gd[g].bg_block_bitmap = meta;
+        gd[g].bg_inode_bitmap = meta + 1;
+        gd[g].bg_inode_table = meta + 2;
+        gd[g].bg_free_blocks_count = (uint16_t)(size - used);
+        gd[g].bg_free_inodes_count = (uint16_t)ipg;
+        add_free_blocks += size - used;
+        add_inodes += ipg;
+        if ((g - old_groups) % 8 == 7)
+            LOGI("grow: %lu of %lu new groups written", (unsigned long)(g - old_groups + 1),
+                 (unsigned long)(new_groups - old_groups));
+    }
+
+    /* The old last group may have been partial: its padding becomes free. */
+    uint32_t og = old_groups - 1, og_start = fdb + og * bpg;
+    uint32_t og_old_size = old_blocks - og_start;
+    uint32_t og_new_size = new_blocks - og_start < bpg ? new_blocks - og_start : bpg;
+    uint8_t *ogbm = NULL;
+    if (og_new_size > og_old_size) {
+        ogbm = malloc(bs);
+        if (!ogbm || block_read(bd, (uint64_t)gd[og].bg_block_bitmap * spb, spb, ogbm) < 0) {
+            free(ogbm);
+            goto out;
+        }
+        bits_clear(ogbm, og_old_size, og_new_size);
+        gd[og].bg_free_blocks_count = (uint16_t)(gd[og].bg_free_blocks_count + og_new_size - og_old_size);
+        add_free_blocks += og_new_size - og_old_size;
+    }
+
+    /* 2. New superblock values, backups and GDT copies. */
+    struct ext2_sb nsb = *sb;
+    nsb.s_blocks_count = new_blocks;
+    nsb.s_free_blocks_count = (uint32_t)(sb->s_free_blocks_count + add_free_blocks);
+    nsb.s_inodes_count = new_groups * ipg;
+    nsb.s_free_inodes_count = (uint32_t)(sb->s_free_inodes_count + add_inodes);
+    nsb.s_r_blocks_count = (uint32_t)((uint64_t)sb->s_r_blocks_count * new_blocks / old_blocks);
+    for (uint32_t g = 1; g < new_groups; g++) {
+        if (!group_has_super(sb, g)) continue;
+        uint32_t start = fdb + g * bpg;
+        memset(buf, 0, bs);
+        struct ext2_sb *bsb = (struct ext2_sb *)buf;
+        memcpy(bsb, &nsb, sizeof(nsb));
+        bsb->s_block_group_nr = (uint16_t)g;
+        if (block_write(bd, (uint64_t)start * spb, spb, buf) < 0) { free(ogbm); goto out; }
+        if (block_write(bd, (uint64_t)(start + 1) * spb, gdt_blocks * spb, gdt) < 0) { free(ogbm); goto out; }
+    }
+    if (ogbm) {
+        if (block_write(bd, (uint64_t)gd[og].bg_block_bitmap * spb, spb, ogbm) < 0) { free(ogbm); goto out; }
+        free(ogbm);
+    }
+    if (block_write(bd, (uint64_t)(fdb + 1) * spb, gdt_blocks * spb, gdt) < 0) goto out;
+
+    /* 3. Commit. */
+    nsb.s_block_group_nr = 0;
+    if (block_write(bd, 2, 2, &nsb) < 0) goto out;
+    LOGI("grow: done, %lu MB free of %lu MB", (unsigned long)(((uint64_t)nsb.s_free_blocks_count * bs) >> 20),
+         (unsigned long)(((uint64_t)new_blocks * bs) >> 20));
+    r = 1;
+out:
+    free(sb);
+    free(gdt);
+    free(buf);
+    free(zero);
+    return r;
+}

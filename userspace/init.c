@@ -28,6 +28,7 @@
 #include <glyphex/fb.h>
 #include <glyphex/touch.h>
 #include <glyphex/frontlight.h>
+#include <glyphex/reading.h>
 #include <glyphex/uart.h>
 #include <glyphex/ui.h>
 #include <glyphex/earlylog.h>
@@ -240,7 +241,8 @@ static void step_sd(void)
     int parts = block_scan_mbr(disk);
     rootpart = blockdev_find("mmcblk0p1");
     if (sd.inherited)
-        hwstatus_set(id, rootpart ? HW_OK : HW_WARN, "%d-bit %lu MHz, %d partition(s), U-Boot setup",
+        hwstatus_set(id, rootpart ? HW_OK : HW_WARN, "%llu MB, %d-bit %lu MHz, %d partition(s), U-Boot setup",
+                     (unsigned long long)(sd.sectors / 2048),
                      sd_host.bus_width, (unsigned long)(sd_host.clock_hz / 1000000), parts < 0 ? 0 : parts);
     else
         hwstatus_set(id, rootpart ? HW_OK : HW_WARN, "%s %llu MB, %d part., %d-bit %lu MHz",
@@ -275,6 +277,40 @@ static void open_boot_log(void)
     LOGI("this is boot number %u", boot_number);
 }
 
+/*
+ * First boot after flashing: the image's root partition is small (so it can
+ * be written quickly); grow the partition and the ext2 filesystem to fill
+ * the card. Runs before the mount, so nothing has the filesystem open.
+ * Also finishes a grow that a power cut interrupted.
+ */
+static void grow_rootfs(void)
+{
+    if (!disk || !rootpart || disk->sectors == 0xFFFFFFFFu) {
+        LOGI("root grow: card size unknown, skipped");
+        return;
+    }
+    uint64_t end = disk->sectors & ~7ull;                     /* 4 KB aligned */
+    uint64_t want = end > rootpart->offset ? end - rootpart->offset : 0;
+    if (want > 0xFFFFFFF0ull) want = 0xFFFFFFF0ull & ~7ull;
+    if (want > rootpart->sectors + 131072) {                  /* > 64 MB unused */
+        LOGI("root grow: card has %llu MB, root partition %llu MB: growing the partition",
+             (unsigned long long)(disk->sectors / 2048), (unsigned long long)(rootpart->sectors / 2048));
+        int r = block_grow_partition(rootpart, want);
+        if (r < 0) {
+            LOGW("root grow: partition not grown (%d)", r);
+            return;
+        }
+    }
+    uint64_t t0 = uptime_us(), oldb = 0, newb = 0;
+    int r = ext2_grow(rootpart, &oldb, &newb);
+    if (r > 0)
+        LOGI("root grow: filesystem grown from %llu to %llu MB in %lu ms",
+             (unsigned long long)(oldb >> 8), (unsigned long long)(newb >> 8),
+             (unsigned long)((uptime_us() - t0) / 1000));
+    else if (r < 0)
+        LOGW("root grow: filesystem not grown (%d); it stays usable at its old size", r);
+}
+
 static void step_rootfs(void)
 {
     int id = hwstatus_add("Root filesystem");
@@ -282,6 +318,7 @@ static void step_rootfs(void)
         hwstatus_set(id, HW_FAIL, "no partition 1 on the SD card");
         return;
     }
+    grow_rootfs();
     int r = ext2_open_fs(rootpart, true, &rootfs);
     if (r < 0) {
         hwstatus_set(id, HW_FAIL, "ext2 mount failed (%d)", r);
@@ -462,8 +499,16 @@ static void step_frontlight(void)
         hwstatus_set(id, HW_FAIL, "LM3630A not responding");
         return;
     }
+    /* Factory brightness/colour calibration, as used by the stock kernel. */
+    uint8_t *fw = disk ? malloc(NTXFW_SECTORS * 512) : NULL;
+    if (fw && block_read(disk, NTXFW_SECTOR, NTXFW_SECTORS, fw) == 0)
+        fl_curve_load(fw, NTXFW_SECTORS * 512);
+    else
+        LOGW("cannot read the NTX firmware blob (sector %d): built-in brightness model", NTXFW_SECTOR);
+    free(fw);
     frontlight_self_test();
-    hwstatus_set(id, HW_OK, "LM3630A warm+cold, tested, now off");
+    hwstatus_set(id, HW_OK, "LM3630A warm+cold, %s, tested, now off",
+                 fl_curve_loaded() ? "stock calibration" : "built-in curve");
 }
 
 static void step_buttons(void)
@@ -677,6 +722,7 @@ static void qemu_runtime_selftest(void)
     LOGI("runtime self-test: starting");
     settings_init();
     packages_scan();
+    reading_init();
     books_scan();
     runtime_init();
     const struct package *home = packages_find("org.glyphex.atrium");
@@ -797,6 +843,7 @@ void init_main(void *arg)
         /* The system proper: settings, packages, boot menu, home manager. */
         settings_init();
         packages_scan();
+        reading_init();
         runtime_init();
         static const struct settings_hooks hooks = {
             .boot_menu = hook_boot_menu, .touch_test = hook_touch, .power_off = hook_off,

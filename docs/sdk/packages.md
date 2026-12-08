@@ -21,7 +21,7 @@ is optional (stored and deflate are supported).
 [package]
 id = com.example.myapp          ; required, reverse-DNS, unique, letters/digits/. _ -
 name = My App                   ; required, shown to the user
-type = app                      ; app (installed in ~/Apps) or home (~/Homes)
+type = app                      ; app (~/Apps), home (~/Homes) or reader (~/Readers)
 version = 1.2.0
 api = 1                         ; lowest GlyphexOS API level it needs
 entry = main.lua                ; default main.lua
@@ -29,6 +29,7 @@ icon = icon.png                 ; default icon.png
 author = Your Name
 description = One sentence shown in launchers and the boot menu.
 permissions = files, books      ; informational in API level 1
+formats = epub, pdf             ; reading managers only: the formats they open (reading-managers.md)
 ```
 
 `key = value` lines. `#` and `;` start comments. `[sections]` are ignored.

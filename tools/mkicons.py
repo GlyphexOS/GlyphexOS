@@ -215,5 +215,18 @@ def hello_icon(c):
     c.d.polygon(c.p(24, 30, 76, 30, 76, 64, 46, 64, 32, 78, 34, 64, 24, 64), fill=255)
 
 
+@icon("packages/lectern/icon.png", 192)
+def lectern_icon(c):
+    c.rrect(4, 4, 96, 96, 22)
+    # an open book on a reading stand
+    c.poly([(14, 34), (48, 42), (48, 74), (14, 66)], value=0)
+    c.poly([(86, 34), (52, 42), (52, 74), (86, 66)], value=0)
+    for y in (46, 54, 62):
+        c.d.line(c.p(20, y - 5, 42, y), fill=255, width=int(2.5 * c.s))
+        c.d.line(c.p(80, y - 5, 58, y), fill=255, width=int(2.5 * c.s))
+    c.d.rectangle(c.p(46, 74, 54, 86), fill=0)
+    c.d.rectangle(c.p(34, 84, 66, 90), fill=0)
+
+
 if __name__ == "__main__":
     print("icons written")

@@ -149,7 +149,14 @@ static int send_byte_t(struct i2c_bus *b, uint8_t v, uint32_t timeout_us)
 }
 
 static int send_byte(struct i2c_bus *b, uint8_t v) { return send_byte_t(b, v, DATA_TIMEOUT_US); }
-static int send_addr(struct i2c_bus *b, uint8_t v) { return send_byte_t(b, v, TIMEOUT_US); }
+/* Address bytes of real transfers get the data timeout: a present, busy
+ * device may stretch SCL, and the touch controller did so for more than 3 ms
+ * (boot 1 logged "report read failed (-116)"). Bus probes (scans) keep the
+ * short one so they stay fast even where a NACK is slow to show. */
+static int send_addr_t(struct i2c_bus *b, uint8_t v, bool probe)
+{
+    return send_byte_t(b, v, probe ? TIMEOUT_US : DATA_TIMEOUT_US);
+}
 
 static int start(struct i2c_bus *b)
 {
@@ -181,7 +188,7 @@ static int xfer_locked(struct i2c_bus *b, uint8_t addr, const uint8_t *w, size_t
     int err = start(b);
     if (err) return err;
     if (wlen || !rlen) {
-        if ((err = send_addr(b, (uint8_t)(addr << 1)))) goto out;
+        if ((err = send_addr_t(b, (uint8_t)(addr << 1), !wlen && !rlen))) goto out;
         for (size_t i = 0; i < wlen; i++)
             if ((err = send_byte(b, w[i]))) goto out;
     }
@@ -190,7 +197,7 @@ static int xfer_locked(struct i2c_bus *b, uint8_t addr, const uint8_t *w, size_t
             wr(b, I2CR, CR_IEN | CR_MSTA | CR_MTX | CR_RSTA);
             udelay(2);
         }
-        if ((err = send_addr(b, (uint8_t)((addr << 1) | 1)))) goto out;
+        if ((err = send_addr_t(b, (uint8_t)((addr << 1) | 1), false))) goto out;
         wr(b, I2CR, CR_IEN | CR_MSTA | (rlen == 1 ? CR_TXAK : 0));
         (void)rd(b, I2DR);                                     /* start reception */
         for (size_t i = 0; i < rlen; i++) {

@@ -124,15 +124,20 @@ local function row_for(s, w)
       end
     end
   elseif s.type == "enum" then
-    local h = 30 + fl:height() + 6 + fv:height() + (help ~= "" and (8 + help_h) or 0) + 28
+    local vd = s.value_detail
+    local vd_h = vd and (fh:height() + 4) or 0
+    local h = 30 + fl:height() + 6 + fv:height() + vd_h + (help ~= "" and (8 + help_h) or 0) + 28
     return h, function(parent, y)
       local row = parent:add(ui.View{ x = 0, y = y, w = w, h = h })
       function row:draw_self(pressed)
         S.fill(self.x, self.y, self.w, self.h, pressed and ui.LIGHT or ui.WHITE)
         S.text_ellipsis(m, y + 30, s.label, fl, w - 2 * m - 60)
-        S.text_ellipsis(m, y + 30 + fl:height() + 6, s.value_label or s.value or "", fv, w - 2 * m - 60, ui.DARK)
+        local vl = s.value_label or s.value or ""
+        if s.value_group and s.grouped and not s.value_group:find("^Other") then vl = vl .. "  (" .. s.value_group .. ")" end
+        S.text_ellipsis(m, y + 30 + fl:height() + 6, vl, fv, w - 2 * m - 60, ui.DARK)
+        if vd then S.text_ellipsis(m, y + 30 + fl:height() + 6 + fv:height() + 4, vd, fh, w - 2 * m - 60, ui.DARK) end
         if help ~= "" then
-          S.text_wrap(m, y + 30 + fl:height() + 6 + fv:height() + 8, help, fh, w - 2 * m - 60, 3, 2, ui.MID)
+          S.text_wrap(m, y + 30 + fl:height() + 6 + fv:height() + vd_h + 8, help, fh, w - 2 * m - 60, 3, 2, ui.MID)
         end
         chevron(w - m, y, h)
         S.fill(m, y + h - 1, w - 2 * m, 1, ui.LIGHT)
@@ -261,33 +266,79 @@ function M.category_page(cat)
   return rows, HEADER_H, cat.label
 end
 
-function M.options_page(s)
+--[[ Options of an enum. Options that carry a 'group' (e.g. time zones:
+     region -> city) are picked in two steps: first the group, then the
+     option. Options may carry a 'detail' second line. ]]
+function M.options_page(s, group)
   s = gx.settings.describe(s.key)
   local rows = {}
   local w = A.CONTENT.w
-  for _, o in ipairs(s.options or {}) do
-    local h = 104
-    rows[#rows + 1] = { h = h, build = function(parent, y)
-      local row = parent:add(ui.View{ x = 0, y = y, w = w, h = h })
-      function row:draw_self(pressed)
-        local sel = o.value == s.value
-        S.fill(self.x, self.y, self.w, self.h, pressed and ui.LIGHT or ui.WHITE)
-        local r = 22
-        local cx, cy = A.M + r, y + h // 2
-        S.circle(cx, cy, r, ui.BLACK, 3)
-        if sel then S.circle(cx, cy, r - 9, ui.BLACK) end
-        S.text_ellipsis(A.M + 2 * r + 28, y + (h - ui.font(30):height()) // 2, o.label,
-                        ui.font(30, sel), w - 2 * A.M - 80)
-        S.fill(A.M, y + h - 1, w - 2 * A.M, 1, ui.LIGHT)
-      end
-      function row:on_tap()
-        local ok, err = gx.settings.set(s.key, o.value)
-        if not ok then ui.toast(err); return end
-        M.back()
-      end
-    end }
+
+  if s.grouped and not group then
+    local groups, count = {}, {}
+    for _, o in ipairs(s.options or {}) do
+      local g = o.group or "Other"
+      if not count[g] then groups[#groups + 1] = g; count[g] = 0 end
+      count[g] = count[g] + 1
+    end
+    for _, g in ipairs(groups) do
+      local h = 116
+      local cur = g == s.value_group
+      rows[#rows + 1] = { h = h, build = function(parent, y)
+        local row = parent:add(ui.View{ x = 0, y = y, w = w, h = h })
+        function row:draw_self(pressed)
+          S.fill(self.x, self.y, self.w, self.h, pressed and ui.LIGHT or ui.WHITE)
+          local f, fd = ui.font(30, cur), ui.font(22)
+          S.text_ellipsis(A.M, y + 22, g, f, w - 2 * A.M - 60)
+          local sub = count[g] .. (count[g] == 1 and " choice" or " choices")
+          if cur then sub = "Current: " .. (s.value_label or "") end
+          S.text_ellipsis(A.M, y + 22 + f:height() + 6, sub, fd, w - 2 * A.M - 60, ui.DARK)
+          chevron(w - A.M, y, h)
+          S.fill(A.M, y + h - 1, w - 2 * A.M, 1, ui.LIGHT)
+        end
+        function row:on_tap()
+          self:draw_self(true); S.refresh_sync("fast")
+          M.push(function() return M.options_page(s, g) end, g)
+        end
+      end }
+    end
+    return rows, HEADER_H, s.label
   end
-  return rows, HEADER_H, s.label
+
+  for _, o in ipairs(s.options or {}) do
+    if not group or (o.group or "Other") == group then
+      local h = o.detail and 124 or 104
+      rows[#rows + 1] = { h = h, build = function(parent, y)
+        local row = parent:add(ui.View{ x = 0, y = y, w = w, h = h })
+        function row:draw_self(pressed)
+          local sel = o.value == s.value
+          S.fill(self.x, self.y, self.w, self.h, pressed and ui.LIGHT or ui.WHITE)
+          local r = 22
+          local cx, cy = A.M + r, y + h // 2
+          S.circle(cx, cy, r, ui.BLACK, 3)
+          if sel then S.circle(cx, cy, r - 9, ui.BLACK) end
+          local f = ui.font(30, sel)
+          local tx = A.M + 2 * r + 28
+          if o.detail then
+            local fd = ui.font(22)
+            local ty = y + (h - f:height() - 6 - fd:height()) // 2
+            S.text_ellipsis(tx, ty, o.label, f, w - tx - A.M)
+            S.text_ellipsis(tx, ty + f:height() + 6, o.detail, fd, w - tx - A.M, ui.DARK)
+          else
+            S.text_ellipsis(tx, y + (h - f:height()) // 2, o.label, f, w - tx - A.M)
+          end
+          S.fill(A.M, y + h - 1, w - 2 * A.M, 1, ui.LIGHT)
+        end
+        function row:on_tap()
+          local ok, err = gx.settings.set(s.key, o.value)
+          if not ok then ui.toast(err); return end
+          if group then table.remove(stack) end      -- leave both the city and the region page
+          M.back()
+        end
+      end }
+    end
+  end
+  return rows, HEADER_H, group or s.label
 end
 
 -- ---------------------------------------------------------------- navigation
