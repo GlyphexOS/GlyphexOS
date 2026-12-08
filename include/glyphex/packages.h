@@ -3,7 +3,8 @@
  *
  * A package is a ZIP archive with the extension .gxa containing a manifest
  * (manifest.ini), an icon and Lua code. Apps live in ~/Apps, home managers in
- * ~/Homes. See docs/sdk/packages.md.
+ * ~/Homes, reading managers in ~/Readers. See docs/sdk/packages.md and
+ * docs/sdk/reading-managers.md.
  */
 #ifndef GLYPHEX_PACKAGES_H
 #define GLYPHEX_PACKAGES_H
@@ -12,7 +13,7 @@
 #include <stdint.h>
 #include <glyphex/gfx.h>
 
-enum pkg_type { PKG_APP = 0, PKG_HOME = 1 };
+enum pkg_type { PKG_APP = 0, PKG_HOME = 1, PKG_READER = 2 };
 
 struct package {
     char id[64];             /* reverse-DNS, unique: org.glyphex.atrium */
@@ -23,6 +24,7 @@ struct package {
     char entry[64];          /* Lua file to run, default main.lua */
     char icon[64];           /* image inside the archive, default icon.png */
     char permissions[128];   /* declared, comma separated (informational in API 1) */
+    char formats[160];       /* reading managers: file formats they open, "epub, pdf, cbz" */
     char path[192];          /* archive on disk */
     enum pkg_type type;
     int  api;                /* minimum API level */
@@ -39,5 +41,7 @@ int  packages_count_type(enum pkg_type type);
 /* Package icon scaled to size x size (cached; do not free). NULL if none. */
 const struct gfx_image *packages_icon(const char *id, int size);
 const char *packages_type_name(enum pkg_type type);
+/* Whether a reading manager declares a format ("epub"); case-insensitive. */
+bool packages_reader_supports(const struct package *p, const char *format);
 
 #endif

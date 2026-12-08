@@ -185,3 +185,43 @@ int block_scan_mbr(struct blockdev *disk)
     free(mbr);
     return found;
 }
+
+/* Grow an MBR partition in place (same start, new length). Refuses if the
+ * new end would overlap another partition or pass the end of the disk. */
+int block_grow_partition(struct blockdev *part, uint64_t new_count)
+{
+    struct blockdev *disk = part->parent;
+    if (!disk || new_count <= part->sectors || new_count > 0xFFFFFFFFu) return -EINVAL;
+    if (part->offset + new_count > disk->sectors) return -ENOSPC;
+    uint8_t *mbr = malloc(BLOCK_SECTOR);
+    if (!mbr) return -ENOMEM;
+    int r = -EIO;
+    if (block_read(disk, 0, 1, mbr) < 0 || mbr[510] != 0x55 || mbr[511] != 0xAA) goto out;
+    int idx = -1;
+    for (int i = 0; i < 4; i++) {
+        uint8_t *e = mbr + 446 + 16 * i;
+        uint32_t start = (uint32_t)e[8] | e[9] << 8 | e[10] << 16 | (uint32_t)e[11] << 24;
+        uint32_t count = (uint32_t)e[12] | e[13] << 8 | e[14] << 16 | (uint32_t)e[15] << 24;
+        if (!e[4] || !count) continue;
+        if (start == part->offset && count == part->sectors) { idx = i; continue; }
+        if (start < part->offset + new_count && start + count > part->offset) {
+            LOGW("%s: cannot grow over partition %d (start %lu)", part->name, i + 1, (unsigned long)start);
+            r = -EEXIST;
+            goto out;
+        }
+    }
+    if (idx < 0) { r = -ENOENT; goto out; }
+    uint8_t *e = mbr + 446 + 16 * idx;
+    uint32_t n = (uint32_t)new_count;
+    e[12] = (uint8_t)n; e[13] = (uint8_t)(n >> 8); e[14] = (uint8_t)(n >> 16); e[15] = (uint8_t)(n >> 24);
+    e[5] = 0xFE; e[6] = 0xFF; e[7] = 0xFF;                  /* CHS end: "use LBA" */
+    if (block_write(disk, 0, 1, mbr) < 0) goto out;
+    LOGI("%s: partition grown from %llu to %llu sectors (%llu MB)", part->name,
+         (unsigned long long)part->sectors, (unsigned long long)new_count,
+         (unsigned long long)(new_count / 2048));
+    part->sectors = new_count;
+    r = 0;
+out:
+    free(mbr);
+    return r;
+}

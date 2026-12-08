@@ -10,11 +10,12 @@ All system settings live in one **registry**
 | `label`, `help` | text for the user |
 | `type` | `bool`, `int`, `enum`, `action`, `info` |
 | `min`, `max`, `step`, `unit` | for `int` |
-| `options` | for `enum`: `{ {value, label}, ... }`. Some are computed, e.g. installed home managers |
+| `options` | for `enum`: `{ {value, label, group, detail}, ... }`. Some are computed, e.g. installed home managers. Options with a `group` are picked in two steps (region → city); `detail` is a second line ("UTC−05:00 · now 13:53") |
+| `grouped`, `value_group`, `value_detail` | enums with groups: whether to show a two-step picker; the current option's group and detail |
 | `value`, `default`, `value_label` | current value, default, label of the current enum option |
 | `restart` | takes effect after a restart |
 | `advanced` | hide in simple UIs |
-| `future` | stored now, used by a later feature (the reader) |
+| `future` | stored now, used by a later feature |
 
 Because UIs render settings **from this data**, a home manager that shows
 `gx.settings` generically shows every setting, including ones added in
@@ -41,7 +42,7 @@ on a PC.
 | Key | Type | Default | |
 |---|---|---|---|
 | `light.on` | bool | 0 | front light on/off |
-| `light.brightness` | int 1–100 % | 30 | perceptual curve |
+| `light.brightness` | int 1–100 % | 30 | stock calibration tables (drivers/frontlight) |
 | `light.warmth` | int 0–100 %, step 5 | 30 | 0 cool … 100 warm |
 | `display.full_refresh_every` | enum 1,2,3,4,5,6,10,20,0 (never) | 6 | ghost cleaning (docs/display-refresh.md) |
 | `display.fast_updates` | bool | 1 | A2/DU for black-and-white updates |
@@ -49,12 +50,28 @@ on a PC.
 | `ui.show_battery_percent` | bool | 1 | home managers: number next to the battery icon |
 | `display.power_off_delay_ms` | int 200–5000 | 1000 | advanced |
 
-### Reading (`reading`), all `future`
-`reading.font` (serif/sans), `reading.font_size` (6–32 pt, 12),
-`reading.line_spacing` (100/120/140/170/200 %), `reading.margins`
-(narrow/normal/wide), `reading.justify`, `reading.hyphenation`,
-`reading.tap_zones` (sides/bottom/swipe), `reading.show_progress`,
-`reading.night_mode`.
+### Reading (`reading`)
+Preferences every reading manager should follow (reading-managers.md):
+| Key | Type | Default | |
+|---|---|---|---|
+| `reading.font` | enum of installed font families | Noto Serif | your fonts in `~/Fonts` appear too |
+| `reading.font_size` | int 5–24 pt | 9 | 1 pt = 4.17 px at 300 dpi |
+| `reading.font_weight` | int 0–4 | 1 | font darkness |
+| `reading.line_spacing` | enum 100/115/130/150/175/200 % | 130 | |
+| `reading.margins` | enum narrow/normal/wide | normal | |
+| `reading.justify`, `reading.hyphenation`, `reading.publisher_styles` | bool | 1 | |
+| `reading.tap_zones` | enum sides/bottom/swipe | sides | |
+| `reading.show_progress`, `reading.night_mode` | bool | 1, 0 | |
+| `reading.comic_direction` | enum auto/ltr/rtl | auto | auto: right-to-left when the comic says it is manga |
+| `reading.comic_fit` | enum page/width | page | |
+| `reading.continue_series` | bool | 1 | offer / open the next book or chapter at the end |
+
+### Reading managers (`readers`)
+| Key | Type | Default | |
+|---|---|---|---|
+| `reading.managers` | info | | installed reading managers and their formats |
+| `reading.manager` | enum of installed reading managers | org.glyphex.lectern | the default |
+| `reading.manager.<format>` | enum: `auto` + managers that open the format | auto | one per format: epub, kepub, mobi, azw3, fb2, pdf, cbz, cbr, txt, html, rtf, image |
 
 ### Power & battery (`power`)
 | Key | Type | Default | |
@@ -68,10 +85,20 @@ on a PC.
 | `led.heartbeat` | bool | 1 | advanced |
 
 ### Date & time (`time`)
-`time.now` (info), `time.24h` (bool, 1), `time.utc_offset` (enum minutes,
-0), and `time.year`, `time.month`, `time.day`, `time.hour`, `time.minute`
-(int, *volatile*: they read and set the real-time clock in local time,
-nothing is stored).
+`time.now` (info: "Tuesday, 8 December 2026, 13:53 (UTC−05:00)"), `time.24h`
+(bool, 1), **`time.zone`** (enum of about 230 cities grouped by region, plus
+fixed UTC offsets; default `Etc/UTC`), and `time.year`, `time.month`,
+`time.day`, `time.hour`, `time.minute` (int, *volatile*: they read and set the
+real-time clock in local time, nothing is stored).
+
+Time zones are cities, like the stock firmware: the user picks a region,
+then the nearest city; each city shows its current time, so it is enough to
+pick the one whose clock matches. Every city carries its IANA time zone
+rule (userspace/system/timezone.c, POSIX TZ strings checked against the
+host's tz database by `make -C tools/tests tz`), so daylight saving time
+switches by itself. The value is the IANA zone id (`America/New_York`, or
+`America/New_York:Boston` for additional cities). The old `time.utc_offset`
+(0.2.0) is migrated to the matching zone on first boot.
 
 ### Device (`device`)
 | Key | Type | |

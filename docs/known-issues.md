@@ -1,9 +1,32 @@
 # Known Issues & Hard Problems
 
+## 0.3.0 (reading) — limits to know
+
+- **Reading**: Lectern has no dictionary, highlights, notes or full-text
+  search yet. Bookmarks, table of contents, links and series work.
+- **PDF**: Type 1 font programs (FontFile) are drawn with metric-compatible
+  stand-ins (Liberation Serif / Sans / Mono) at the PDF's own widths, so the
+  text is right but the typeface may differ. JPEG 2000 (JPX) and JBIG2 images
+  show as light boxes. Shadings are not drawn; even-odd fills are drawn like
+  non-zero fills; clipping is rectangular (the bounding box of the clip
+  path). Encrypted PDFs open when they have an empty user password (RC4 and
+  AES-128); AES-256 (PDF 2.0, R6) is not supported. Files are read into memory:
+  PDFs larger than 160 MB are refused.
+- **CBR**: only pages stored without compression can be read (most comics);
+  pages packed with RAR compression need converting to CBZ.
+- **AZW3 (KF8-only)**: read in a simplified mode (text and images in reading
+  order, internal links dropped). MOBI and files with a MOBI 6 part are fine.
+- **DRM**: protected books (Kindle, Adobe) cannot be opened.
+- **Embedded fonts of EPUBs** are not used (the user's reading font is); the
+  book's other styles are (unless *Publisher styles* is off).
+- **Kernel size**: 4.55 MB. The image now writes an NTX header with the
+  kernel size at sector 2047, which the Netronix U-Boot uses to load the
+  whole kernel (without it, it loads exactly 9216 sectors = 4.5 MiB). Up to
+  6.29 MB fit before the waveform.
+
 ## 0.2.0 (platform) — limits to know
 
-- **Reading books is not implemented yet**: the Library lists EPUBs with
-  title, author and cover; opening one shows "not available yet".
+- ~~Reading books is not implemented yet~~: done in 0.3.0 (Lectern).
 - **Kernel size**: the kernel is about 4.4 MB (Lua, fonts, image decoder).
   The stock U-Boot loads it using the size in the zImage header. The stock
   kernel (4.57 MB) proves loading works up to that size. Before the kernel
@@ -15,7 +38,11 @@
   system). Permissions in the manifest are informational.
 - **REAGL** text waveform needs the PXP "reagl" pass (not implemented). The
   setting falls back to GL16.
-- **Root partition is 256 MB**; books must fit there for now.
+- ~~Root partition is 256 MB~~: fixed in 0.3.0. The kernel now reads the
+  card's size (CSD) without resetting the card, and grows the root partition
+  and the ext2 file system to the whole card on first boot (`ext2_grow`,
+  checked with e2fsck by `make -C tools/tests ext2`); `tools/flash-sd.sh`
+  grows it on the PC already.
 - `power.log`'s first row could contain garbage (buffer overflow) and the
   time-left estimate jumped between readings; both fixed in 0.2.0 (larger
   buffer, smoothed current).

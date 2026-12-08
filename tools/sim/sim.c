@@ -90,6 +90,8 @@ int __wrap_open(const char *path, int flags, ...)
 }
 int __real_stat(const char *path, struct stat *st);
 int __wrap_stat(const char *path, struct stat *st) { char b[1024]; return __real_stat(P(path, b, sizeof(b)), st); }
+FILE *__real_fopen(const char *path, const char *mode);
+FILE *__wrap_fopen(const char *path, const char *mode) { char b[1024]; return __real_fopen(P(path, b, sizeof(b)), mode); }
 int __real_rename(const char *a, const char *b);
 int __wrap_rename(const char *a, const char *b)
 {
@@ -216,6 +218,12 @@ int vfs_rmdir(const char *path) { char b[1024]; return rmdir(P(path, b, sizeof(b
 static int light_w, light_c;
 bool frontlight_present(void) { return true; }
 int frontlight_set(uint8_t w, uint8_t c) { light_w = w; light_c = c; return 0; }
+int frontlight_set_level(int p, int warmth)
+{
+    struct fl_levels l;
+    fl_curve_lookup(p, warmth, &l);
+    return frontlight_set(l.brt_warm, l.brt_cold);
+}
 void frontlight_get(uint8_t *w, uint8_t *c) { *w = (uint8_t)light_w; *c = (uint8_t)light_c; }
 static struct pm_status bat = { true, 58, 3846, -74, -284, false, false, false, 640, "charger off" };
 bool powermon_status(struct pm_status *st) { *st = bat; return true; }
@@ -257,6 +265,7 @@ int klog_recent_errors_unused;
 
 /* session / runtime pieces the API calls */
 bool session_sleeping(void) { return false; }
+void runtime_keepalive(void) {}
 void session_sleep(void) { klog(KLOG_INFO, "gxsim", "(sleep requested)"); }
 void session_request_boot_menu(void) { klog(KLOG_INFO, "gxsim", "(boot menu requested)"); }
 void session_broadcast(const struct gx_event *ev) { (void)ev; }
@@ -425,7 +434,7 @@ static int l_searcher(lua_State *L)
 int main(int argc, char **argv)
 {
     if (argc < 5) {
-        fprintf(stderr, "usage: gxsim <sysroot> <package.gxa> <script> <out-dir>\n");
+        fprintf(stderr, "usage: gxsim <sysroot> <package.gxa> <script> <out-dir> [argument]\n");
         return 2;
     }
     if (!realpath(argv[1], root)) { perror(argv[1]); return 2; }
@@ -466,13 +475,17 @@ int main(int argc, char **argv)
             if (!strcmp(k, "name")) snprintf(proc.pkg.name, sizeof(proc.pkg.name), "%s", v);
             if (!strcmp(k, "entry")) snprintf(proc.pkg.entry, sizeof(proc.pkg.entry), "%s", v);
             if (!strcmp(k, "version")) snprintf(proc.pkg.version, sizeof(proc.pkg.version), "%s", v);
+            if (!strcmp(k, "formats")) snprintf(proc.pkg.formats, sizeof(proc.pkg.formats), "%s", v);
+            if (!strcmp(k, "type")) proc.pkg.type = !strcmp(v, "home") ? PKG_HOME : !strcmp(v, "reader") ? PKG_READER : PKG_APP;
         }
     }
     free(m);
     snprintf(proc.pkg.path, sizeof(proc.pkg.path), "%s", pkgpath);
     proc.pkg.valid = true;
     proc.zip = z;
-    proc.mem_limit = 96u << 20;
+    proc.mem_limit = 112u << 20;
+    /* optional 5th argument: the launch argument (a reading manager's book) */
+    if (argc > 5) snprintf(proc.arg, sizeof(proc.arg), "%s", argv[5]);
 
     lua_State *L = luaL_newstate();
     proc.L = L;
@@ -489,7 +502,7 @@ int main(int argc, char **argv)
     lua_pushcfunction(L, l_traceback);
     int r = luaL_loadbuffer(L, code, len, proc.pkg.entry);
     free(code);
-    if (r == LUA_OK) { lua_pushstring(L, ""); r = lua_pcall(L, 1, 0, -3); }
+    if (r == LUA_OK) { lua_pushstring(L, proc.arg); r = lua_pcall(L, 1, 0, -3); }
     int rc = 0;
     if (r != LUA_OK && lua_touserdata(L, -1) != &gx_exit_sentinel) {
         fprintf(stderr, "gxsim: %s stopped with an error:\n%s\n", proc.pkg.id, lua_tostring(L, -1));

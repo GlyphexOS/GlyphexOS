@@ -89,7 +89,7 @@ static int program(const struct fl_levels *l)
         r |= i2c_write_reg(bus, ADDR, R_CTRL, 0x00);           /* leave sleep */
         reg_ctrl = 0;
         awake = true;
-        usleep(1000);
+        msleep(1);
     }
     if (on) {
         if (l->cur_warm != reg_ia) { r |= i2c_write_reg(bus, ADDR, R_I_A, l->cur_warm & 0x1f); reg_ia = l->cur_warm; }

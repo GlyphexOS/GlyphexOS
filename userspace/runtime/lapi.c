@@ -5,8 +5,11 @@
 #include "runtime_internal.h"
 #include <glyphex/paths.h>
 #include <glyphex/settings.h>
+#include <glyphex/timezone.h>
 #include <glyphex/packages.h>
 #include <glyphex/books.h>
+#include <glyphex/reading.h>
+#include <glyphex/doc.h>
 #include <glyphex/powermon.h>
 #include <glyphex/hwstatus.h>
 #include <glyphex/config.h>
@@ -344,21 +347,30 @@ static void push_setting(lua_State *L, const struct setting *s)
     SETF_B("advanced", s->flags & SETTING_ADVANCED);
     SETF_B("future", s->flags & SETTING_FUTURE);
     if (s->type == SETTING_ENUM) {
-        struct setting_option opts[48];
-        int n = settings_options(s, opts, 48);
+        struct setting_option *opts = malloc(SETTINGS_MAX_OPTIONS * sizeof(*opts));
+        int n = opts ? settings_options(s, opts, SETTINGS_MAX_OPTIONS) : 0;
         char cur[96];
         settings_get(s->key, cur, sizeof(cur));
-        const char *cur_label = NULL;
+        const char *cur_label = NULL, *cur_detail = NULL, *cur_group = NULL;
+        bool grouped = false;
         lua_createtable(L, n, 0);
         for (int i = 0; i < n; i++) {
-            lua_createtable(L, 0, 2);
+            lua_createtable(L, 0, 4);
             SETF_S("value", opts[i].value);
             SETF_S("label", opts[i].label);
+            if (opts[i].group) { SETF_S("group", opts[i].group); grouped = true; }
+            if (opts[i].detail) SETF_S("detail", opts[i].detail);
             lua_rawseti(L, -2, i + 1);
-            if (!strcmp(opts[i].value, cur)) cur_label = opts[i].label;
+            if (!strcmp(opts[i].value, cur)) {
+                cur_label = opts[i].label; cur_detail = opts[i].detail; cur_group = opts[i].group;
+            }
         }
         lua_setfield(L, -2, "options");
+        SETF_B("grouped", grouped);
         if (cur_label) SETF_S("value_label", cur_label);
+        if (cur_detail) SETF_S("value_detail", cur_detail);
+        if (cur_group) SETF_S("value_group", cur_group);
+        free(opts);
     }
     push_value(L, s);
     lua_setfield(L, -2, "value");
@@ -512,7 +524,7 @@ static int tm_local(lua_State *L)
 {
     if (!time_wallclock_valid()) return 0;
     struct ktm t;
-    unix_to_ktm(time_wallclock() + (int64_t)settings_get_int("time.utc_offset", 0) * 60, &t);
+    unix_to_ktm((uint64_t)tz_local((int64_t)time_wallclock()), &t);
     lua_createtable(L, 0, 7);
     SETF_I("year", t.year); SETF_I("month", t.mon); SETF_I("day", t.mday); SETF_I("hour", t.hour);
     SETF_I("min", t.min); SETF_I("sec", t.sec); SETF_I("wday", t.wday);
@@ -522,7 +534,7 @@ static int tm_clock(lua_State *L)
 {
     if (!time_wallclock_valid()) { lua_pushstring(L, "--:--"); return 1; }
     struct ktm t;
-    unix_to_ktm(time_wallclock() + (int64_t)settings_get_int("time.utc_offset", 0) * 60, &t);
+    unix_to_ktm((uint64_t)tz_local((int64_t)time_wallclock()), &t);
     char b[16];
     if (settings_get_int("time.24h", 1)) ksnprintf(b, sizeof(b), "%02d:%02d", t.hour, t.min);
     else ksnprintf(b, sizeof(b), "%d:%02d %s", t.hour % 12 ? t.hour % 12 : 12, t.min, t.hour < 12 ? "AM" : "PM");
@@ -532,29 +544,288 @@ static int tm_clock(lua_State *L)
 
 /* ------------------------------------------------------------ gx.books */
 
+static const char *status_name(int st) { return st == RS_FINISHED ? "finished" : st == RS_READING ? "reading" : "new"; }
+
+static void push_state_fields(lua_State *L, const char *path)
+{
+    const struct reading_state *r = reading_state(path);
+    lua_pushnumber(L, r ? r->progress / 10000.0 : 0.0); lua_setfield(L, -2, "progress");
+    SETF_S("status", status_name(r ? r->status : RS_NEW));
+    SETF_I("last_read", r ? r->last_read : 0);
+    if (r && r->chapter[0]) SETF_S("chapter", r->chapter);
+    if (r && r->reader[0]) SETF_S("reader", r->reader);
+    if (r && r->prefer[0]) SETF_S("open_with", r->prefer);
+    if (r && r->pages > 0) { SETF_I("page", r->page); SETF_I("pages", r->pages); }
+    if (r) SETF_I("reading_seconds", r->seconds);
+}
+
 static void push_book(lua_State *L, const struct book *b)
 {
-    lua_createtable(L, 0, 8);
+    lua_createtable(L, 0, 24);
     SETF_S("path", b->path); SETF_S("title", b->title); SETF_S("author", b->author);
-    SETF_S("format", b->format); SETF_I("size", b->size); SETF_I("mtime", b->mtime);
-    SETF_B("has_cover", b->has_cover);
+    SETF_S("format", b->format); SETF_S("kind", b->kind); SETF_I("size", b->size); SETF_I("mtime", b->mtime);
+    SETF_B("has_cover", b->has_cover); SETF_S("language", b->language); SETF_S("folder", b->folder);
+    if (b->year) SETF_I("year", b->year);
+    SETF_B("rtl", b->rtl); SETF_B("manga", b->manga);
+    if (b->series[0]) {
+        SETF_S("series", b->series);
+        if (b->idx_major >= 0) {
+            char label[32];
+            books_number_label(b, label, sizeof(label));
+            SETF_S("number", label);
+            /* sortable value: 4.5 -> 4.005 keeps 4.10 after 4.9 */
+            lua_pushnumber(L, b->idx_major + (b->idx_minor >= 0 ? (b->idx_minor + 1) / 100000.0 : 0));
+            lua_setfield(L, -2, "index");
+        }
+    }
+    push_state_fields(L, b->path);
 }
+
+static void need_scan(void) { if (books_count() == 0) books_scan(); }
+
+/* gx.books.list([kind]) */
 static int bk_list(lua_State *L)
 {
-    if (books_count() == 0) books_scan();
+    need_scan();
+    const char *kind = luaL_optstring(L, 1, NULL);
     lua_createtable(L, books_count(), 0);
+    int n = 0;
     for (int i = 0; i < books_count(); i++) {
+        if (kind && strcmp(books_at(i)->kind, kind)) continue;
         push_book(L, books_at(i));
-        lua_rawseti(L, -2, i + 1);
+        lua_rawseti(L, -2, ++n);
     }
     return 1;
 }
 static int bk_scan(lua_State *L) { lua_pushinteger(L, books_scan()); return 1; }
+
+static int bk_get(lua_State *L)
+{
+    need_scan();
+    const struct book *b = books_find(luaL_checkstring(L, 1));
+    if (!b) return 0;
+    push_book(L, b);
+    return 1;
+}
+
+static void push_series(lua_State *L, const struct series *s)
+{
+    lua_createtable(L, 0, 12);
+    SETF_S("name", s->name); SETF_S("kind", s->kind); SETF_I("count", s->count);
+    int finished = 0, started = 0;
+    uint32_t last = 0;
+    double sum = 0;
+    const char *resume = NULL;
+    for (int k = 0; k < s->count; k++) {
+        const struct book *b = books_at(s->books[k]);
+        const struct reading_state *r = reading_state(b->path);
+        if (r && r->status == RS_FINISHED) finished++;
+        if (r && r->status != RS_NEW) started++;
+        if (r) sum += r->progress / 10000.0;
+        if (r && r->last_read > last && r->status == RS_READING) { last = r->last_read; resume = b->path; }
+        if (r && r->last_read > last) last = r->last_read;
+    }
+    /* where to continue: the book being read, else the first unfinished one after the last finished */
+    if (!resume) {
+        int lastdone = -1;
+        for (int k = 0; k < s->count; k++) {
+            const struct reading_state *r = reading_state(books_at(s->books[k])->path);
+            if (r && r->status == RS_FINISHED) lastdone = k;
+        }
+        int k = lastdone + 1 < s->count ? lastdone + 1 : 0;
+        resume = books_at(s->books[k])->path;
+    }
+    SETF_I("finished", finished); SETF_I("started", started); SETF_I("unread", s->count - finished);
+    lua_pushnumber(L, s->count ? sum / s->count : 0); lua_setfield(L, -2, "progress");
+    SETF_I("last_read", last);
+    SETF_S("continue", resume);
+    SETF_S("cover", books_at(s->books[0])->path);
+    const struct book *first = books_at(s->books[0]);
+    SETF_S("author", first->author);
+    lua_createtable(L, s->count, 0);
+    for (int k = 0; k < s->count; k++) {
+        push_book(L, books_at(s->books[k]));
+        lua_rawseti(L, -2, k + 1);
+    }
+    lua_setfield(L, -2, "books");
+}
+
+/* gx.books.series([kind]) */
+static int bk_series(lua_State *L)
+{
+    need_scan();
+    const char *kind = luaL_optstring(L, 1, NULL);
+    lua_createtable(L, books_series_count(), 0);
+    int n = 0;
+    for (int i = 0; i < books_series_count(); i++) {
+        const struct series *s = books_series_at(i);
+        if (kind && strcmp(s->kind, kind)) continue;
+        push_series(L, s);
+        lua_rawseti(L, -2, ++n);
+    }
+    return 1;
+}
+
+static int bk_series_of(lua_State *L)
+{
+    need_scan();
+    const struct series *s = books_series_of(luaL_checkstring(L, 1));
+    if (!s) return 0;
+    push_series(L, s);
+    return 1;
+}
+
+static int bk_next(lua_State *L)
+{
+    need_scan();
+    const struct book *b = books_series_next(luaL_checkstring(L, 1), (int)luaL_optinteger(L, 2, 1));
+    if (!b) return 0;
+    push_book(L, b);
+    return 1;
+}
+
+/* gx.books.open(path, [reader_id]) */
 static int bk_open(lua_State *L)
 {
-    luaL_checkstring(L, 1);
-    return fail(L, "Reading books is not available yet");
+    char err[160];
+    if (reading_open(luaL_checkstring(L, 1), luaL_optstring(L, 2, NULL), err, sizeof(err)) < 0) return fail(L, err);
+    lua_pushboolean(L, 1);
+    return 1;
 }
+
+/* gx.books.readers(path) -> reading managers that can open it */
+static int bk_readers(lua_State *L)
+{
+    const char *path = luaL_checkstring(L, 1);
+    const char *fmt = doc_format_of(path);
+    char err[128];
+    const char *def = reading_resolve(path, NULL, err, sizeof(err));
+    const struct reading_state *r = reading_state(path);
+    lua_newtable(L);
+    int n = 0;
+    for (int i = 0; fmt && i < packages_count(); i++) {
+        const struct package *p = packages_at(i);
+        if (!packages_reader_supports(p, fmt)) continue;
+        lua_createtable(L, 0, 4);
+        SETF_S("id", p->id); SETF_S("name", p->name); SETF_S("version", p->version);
+        SETF_B("default", def && !strcmp(def, p->id));
+        SETF_B("chosen", r && !strcmp(r->prefer, p->id));
+        lua_rawseti(L, -2, ++n);
+    }
+    return 1;
+}
+
+static int bk_set_reader(lua_State *L)
+{
+    reading_set_preferred(luaL_checkstring(L, 1), luaL_optstring(L, 2, NULL));
+    return 0;
+}
+
+static int bk_mark(lua_State *L)
+{
+    static const char *const names[] = { "new", "reading", "finished", NULL };
+    reading_set_status(luaL_checkstring(L, 1), (enum reading_status)luaL_checkoption(L, 2, NULL, names));
+    return 0;
+}
+
+static int bk_forget(lua_State *L) { reading_forget(luaL_checkstring(L, 1)); return 0; }
+
+static int bk_formats(lua_State *L)
+{
+    lua_newtable(L);
+    for (int i = 0; doc_formats[i]; i++) {
+        lua_createtable(L, 0, 4);
+        SETF_S("id", doc_formats[i]);
+        SETF_S("label", doc_format_label(doc_formats[i]));
+        SETF_S("kind", doc_format_kind(doc_formats[i]));
+        char fake[32], err[96];
+        ksnprintf(fake, sizeof(fake), "x.%s", !strcmp(doc_formats[i], "kepub") ? "kepub.epub"
+                                              : !strcmp(doc_formats[i], "image") ? "png" : doc_formats[i]);
+        const char *id = reading_resolve(fake, NULL, err, sizeof(err));
+        if (id) SETF_S("reader", id);
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 1;
+}
+
+/* ------------------------------------------------------------ gx.reader */
+
+static const char *my_book(lua_State *L) { return proc_of(L)->arg; }
+
+static int rd_book(lua_State *L)
+{
+    const char *path = my_book(L);
+    if (!path[0]) return 0;
+    need_scan();
+    const struct book *b = books_find(path);
+    if (b) { push_book(L, b); return 1; }
+    /* not in the library (outside ~/Books): describe it from the file */
+    lua_createtable(L, 0, 8);
+    SETF_S("path", path);
+    const char *fmt = doc_format_of(path);
+    SETF_S("format", fmt ? fmt : "");
+    SETF_S("kind", doc_format_kind(fmt));
+    const char *base = strrchr(path, '/');
+    SETF_S("title", base ? base + 1 : path);
+    SETF_S("author", "");
+    push_state_fields(L, path);
+    return 1;
+}
+
+static int rd_state(lua_State *L)
+{
+    const struct reading_state *r = reading_state(my_book(L));
+    if (!r) return 0;
+    lua_createtable(L, 0, 8);
+    SETF_S("position", r->position);
+    lua_pushnumber(L, r->progress / 10000.0); lua_setfield(L, -2, "progress");
+    SETF_S("chapter", r->chapter);
+    SETF_I("page", r->page); SETF_I("pages", r->pages);
+    SETF_S("status", status_name(r->status));
+    SETF_I("last_read", r->last_read);
+    return 1;
+}
+
+/* gx.reader.save{ position =, progress = 0..1, chapter =, page =, pages =, finished = } */
+static int rd_save(lua_State *L)
+{
+    luaL_checktype(L, 1, LUA_TTABLE);
+    struct gx_proc *p = proc_of(L);
+    lua_getfield(L, 1, "position"); const char *pos = lua_tostring(L, -1);
+    lua_getfield(L, 1, "chapter"); const char *ch = lua_tostring(L, -1);
+    lua_getfield(L, 1, "progress"); int prog = lua_isnumber(L, -1) ? (int)(lua_tonumber(L, -1) * 10000 + 0.5) : -1;
+    lua_getfield(L, 1, "page"); int page = (int)lua_tointeger(L, -1);
+    lua_getfield(L, 1, "pages"); int pages = (int)lua_tointeger(L, -1);
+    lua_getfield(L, 1, "finished"); bool fin = lua_toboolean(L, -1);
+    reading_update(p->arg, p->pkg.id, prog, pos, ch, page, pages, fin);
+    lua_pop(L, 6);
+    return 0;
+}
+
+static int rd_next(lua_State *L)
+{
+    need_scan();
+    const struct book *b = books_series_next(my_book(L), (int)luaL_optinteger(L, 1, 1));
+    if (!b) return 0;
+    push_book(L, b);
+    return 1;
+}
+
+/* gx.reader.open(path): close this reading manager and open another book
+ * (the next chapter...). Does not return. */
+static int rd_open(lua_State *L)
+{
+    struct gx_proc *p = proc_of(L);
+    ksnprintf(p->chain, sizeof(p->chain), "%s", luaL_checkstring(L, 1));
+    ksnprintf(p->result, sizeof(p->result), "open");
+    lua_pushlightuserdata(L, &gx_exit_sentinel);
+    return lua_error(L);
+}
+
+static const luaL_Reg reader_funcs[] = {
+    { "book", rd_book }, { "state", rd_state }, { "save", rd_save }, { "next", rd_next }, { "open", rd_open },
+    { NULL, NULL },
+};
 
 /* ------------------------------------------------------------ registration */
 
@@ -591,8 +862,10 @@ void lapi_open(lua_State *L, struct gx_proc *p)
         { "home", sy_home }, { "set_home", sy_set_home }, { NULL, NULL } };
     static const luaL_Reg tm[] = { { "now", tm_now }, { "valid", tm_valid }, { "localtime", tm_local },
                                    { "clock", tm_clock }, { NULL, NULL } };
-    static const luaL_Reg books[] = { { "list", bk_list }, { "scan", bk_scan }, { "open", bk_open },
-                                      { NULL, NULL } };
+    static const luaL_Reg books[] = {
+        { "list", bk_list }, { "scan", bk_scan }, { "get", bk_get }, { "open", bk_open }, { "series", bk_series },
+        { "series_of", bk_series_of }, { "next", bk_next }, { "readers", bk_readers }, { "set_reader", bk_set_reader },
+        { "mark", bk_mark }, { "forget", bk_forget }, { "formats", bk_formats }, { NULL, NULL } };
     static const luaL_Reg pkg[] = { { "read", pk_read }, { "files", pk_files }, { NULL, NULL } };
 
     luaL_newlib(L, base);
@@ -608,6 +881,7 @@ void lapi_open(lua_State *L, struct gx_proc *p)
     lib(L, "system", system);
     lib(L, "time", tm);
     lib(L, "books", books);
+    lib(L, "reader", reader_funcs);
 
     /* gx.package: this package's manifest, directories and archive access. */
     push_package(L, &p->pkg);
@@ -623,8 +897,10 @@ void lapi_open(lua_State *L, struct gx_proc *p)
     lua_createtable(L, 0, 6);
     SETF_S("home", GX_HOME); SETF_S("books", GX_BOOKS_DIR); SETF_S("apps", GX_APPS_DIR);
     SETF_S("homes", GX_HOMES_DIR); SETF_S("lua", GX_LUA_LIB_DIR); SETF_S("share", GX_SHARE_DIR);
+    SETF_S("readers", GX_READERS_DIR); SETF_S("fonts", GX_FONTS_DIR); SETF_S("system_fonts", GX_SYS_FONTS_DIR);
     lua_setfield(L, -2, "paths");
 
     lapi_gfx_open(L);
+    lapi_doc_open(L);
     lua_setglobal(L, "gx");
 }

@@ -92,6 +92,14 @@ int main(int argc, char **argv)
     fseeko(img, 0, SEEK_END);
     disk.sectors = (uint64_t)ftello(img) / 512;
 
+    if (argc > 2 && !strcmp(argv[2], "grow")) {
+        uint64_t ob = 0, nb = 0;
+        int g = ext2_grow(&disk, &ob, &nb);
+        printf("grow: %d (%llu -> %llu blocks)\n", g, (unsigned long long)ob, (unsigned long long)nb);
+        fclose(img);
+        return g < 0;
+    }
+
     vfs_init();
     struct ext2_fs *fs;
     int r = ext2_open_fs(&disk, true, &fs);

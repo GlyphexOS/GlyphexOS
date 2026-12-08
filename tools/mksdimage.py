@@ -45,13 +45,19 @@ def install_user_files(staging):
     sys.path.insert(0, str(REPO / "tools"))
     import gxpack
     home = staging / "home" / "reader"
-    for sub in ("Books", "Apps", "Homes", ".config", ".local/share", ".cache"):
+    for sub in ("Books", "Apps", "Homes", "Readers", "Fonts", ".config", ".local/share", ".cache"):
         (home / sub).mkdir(parents=True, exist_ok=True)
+    # Book fonts (SIL OFL, third_party/fonts) with their licenses.
+    fonts = staging / "usr" / "share" / "fonts"
+    fonts.mkdir(parents=True, exist_ok=True)
+    for f in sorted((REPO / "third_party" / "fonts").iterdir()):
+        shutil.copy(f, fonts / f.name)
+    folder = {"home": "Homes", "reader": "Readers"}
     for d in sorted((REPO / "packages").iterdir()):
         if not (d / "manifest.ini").is_file():
             continue
         m = gxpack.read_manifest(d)
-        dest = home / ("Homes" if m.get("type") == "home" else "Apps") / (d.name + ".gxa")
+        dest = home / folder.get(m.get("type"), "Apps") / (d.name + ".gxa")
         gxpack.pack(d, dest)
         print(f"  package {m['id']} -> /home/reader/{dest.parent.name}/{dest.name}")
     # Books from the original card's user partition (the user's own files).
@@ -74,7 +80,10 @@ def build_rootfs(staging, kernel, size_mb, out_img):
         b"(no crash recorded)\n" + b"\n" * (1024 * 1024 - 20))
     with open(out_img, "wb") as f:
         f.truncate(size_mb * 1024 * 1024)
-    run("mke2fs", "-q", "-F", "-t", "ext2", "-b", "4096", "-I", "128",
+    # One inode per 16 KB: the filesystem is grown to fill the card on first
+    # boot (kernel ext2_grow), and every new group gets the same inode table,
+    # so a smaller ratio would waste hundreds of MB on an 8 GB card.
+    run("mke2fs", "-q", "-F", "-t", "ext2", "-b", "4096", "-I", "128", "-i", "16384",
         "-O", "none,filetype,sparse_super", "-L", "glyphex-root",
         "-E", "root_owner=0:0", "-d", str(staging), str(out_img))
     run("e2fsck", "-fn", str(out_img))
@@ -122,6 +131,13 @@ def main():
     clear_to = KERNEL_SECTOR + max(old_sectors, (len(kernel) + SECTOR - 1) // SECTOR)
     boot[KERNEL_SECTOR * SECTOR:clear_to * SECTOR] = bytes((clear_to - KERNEL_SECTOR) * SECTOR)
     boot[KERNEL_SECTOR * SECTOR:KERNEL_SECTOR * SECTOR + len(kernel)] = kernel
+    # NTX binary header in the last 16 bytes of the sector before the kernel
+    # (same format as the stock DTB header at sector 1285). The Netronix
+    # U-Boot (load_ntxkernel, board/freescale/common/ntx_comm.c) reads the
+    # kernel size from it; without it, it loads a fixed 9216 sectors
+    # (4.5 MiB) and a larger kernel would be cut off.
+    hdr_off = (KERNEL_SECTOR - 1) * SECTOR + 0x1F0
+    boot[hdr_off:hdr_off + 16] = NTX_MAGIC + struct.pack("<II", len(kernel), 0)
 
     # New MBR partition table: one Linux partition at 49152.
     root_sectors = args.rootfs_mb * 1024 * 1024 // SECTOR

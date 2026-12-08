@@ -56,7 +56,7 @@ Every running package is a **process** (`userspace/runtime/runtime.c`):
 |---|---|
 | Interpreter | Lua 5.4.7, full standard library except `os.exit`/`os.execute` (use `gx.exit()`) |
 | Task | its own FreeRTOS task, 128 KB stack |
-| Memory limit | home managers 96 MB, apps 48 MB. Exceeding it raises a Lua "not enough memory" error, not a crash |
+| Memory limit | home managers 96 MB, reading managers 112 MB, apps 48 MB. Exceeding it raises a Lua "not enough memory" error, not a crash |
 | Event queue | 64 events. `gx.event.wait()` blocks until the next one |
 | Timers | 16 per process (`gx.timer`) |
 | Data folders | `~/.local/share/<id>` (created automatically), `~/.config/<id>`, `~/.cache/<id>` |
@@ -68,6 +68,17 @@ started with `gx.packages.launch()` goes on top. The previous top gets a
 `result`/`failed`) and must redraw. Only the top process may draw: drawing
 calls from others are ignored and return `false`. Only the top process gets
 input.
+
+### Reading managers
+
+Opening a book (`gx.books.open(path)`) starts a **reading manager** (a
+package of type `reader`, chosen by the system: see
+[reading-managers.md](reading-managers.md)) on top of the caller, with the
+book's path as its argument. It behaves like an app, with a larger memory
+limit. When it calls `gx.reader.open(other)` it ends and the system opens
+the other book at once (the next chapter of a manga) without resuming the
+caller in between. The time between opening and closing a book is added to
+the book's reading time.
 
 ### Ending and crashing
 
@@ -136,8 +147,14 @@ uses unsafe waveforms for gray content. See docs/display-refresh.md.
 | `userspace/runtime/lapi.c`, `lapi_gfx.c` | the `gx` Lua API |
 | `userspace/system/settings.c` | settings registry |
 | `userspace/system/packages.c` | package registry |
-| `userspace/system/books.c` | library (EPUB metadata and covers) |
+| `userspace/system/books.c` | library: all formats, metadata, covers, series and numbering |
+| `userspace/system/reading.c` | reading managers (which one opens a file) and the reading state of every book |
+| `userspace/system/timezone.c` | time zones (cities, POSIX TZ rules, daylight saving) |
+| `userspace/doc/` | document engines: EPUB/KEPUB, MOBI/AZW3, FB2, TXT, HTML, RTF, CBZ, CBR, images, `pdf/` (PDF) |
+| `userspace/lib/ttf.c` | TrueType/OpenType text (stb_truetype), font registry |
+| `userspace/runtime/lapi_doc.c` | `gx.doc`, `gx.xml` |
+| `packages/lectern` | the bundled reading manager (docs/sdk/lectern.md) |
 | `userspace/lib/gfx.c`, `zip.c` | fonts, shapes, images; ZIP reader |
 | `rootfs/usr/lib/glyphex/lua/ui.lua` | the UI toolkit |
 | `packages/atrium`, `packages/sketchpad`, `packages/sysmon` | bundled packages |
-| `third_party/lua`, `third_party/stb` | Lua 5.4.7, stb_image |
+| `third_party/lua`, `third_party/stb`, `third_party/fonts` | Lua 5.4.7, stb_image, stb_truetype, Noto and Liberation fonts |

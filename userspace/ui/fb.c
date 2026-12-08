@@ -168,7 +168,13 @@ void fb_load_policy_config(void)
          * be subtly wrong. */
         LOGW("display.text_waveform = reagl is not supported yet; using GL16");
     pol.fast_allowed = config_get_bool("display.fast_updates", true);
-    epdc_set_power_off_delay((uint32_t)config_get_int("display.power_off_delay_ms", 1000));
+    int delay = config_get_int("display.power_off_delay_ms", 1000);
+    epdc_set_power_off_delay((uint32_t)delay);
+    /* Several settings apply this at boot: log only real changes. */
+    static int last[4] = { -1, -1, -1, -1 };
+    int now[4] = { pol.full_every, (int)pol.text_role, pol.fast_allowed, delay };
+    if (!memcmp(last, now, sizeof(now))) return;
+    memcpy(last, now, sizeof(now));
     LOGI("refresh policy: text waveform %s, full refresh every %d page turns%s, fast updates %s, "
          "rails off %d ms after the last update", waveform_role_name(pol.text_role), pol.full_every,
          pol.full_every ? "" : " (never: ghosting will build up)", pol.fast_allowed ? "on" : "off",

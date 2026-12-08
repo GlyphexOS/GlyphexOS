@@ -13,6 +13,8 @@ share. This folder documents everything needed to do that.
 | [lua-api.md](lua-api.md) | Complete reference of the `gx` API |
 | [ui-toolkit.md](ui-toolkit.md) | The `ui` widget library (views, buttons, lists, popovers, the run loop) |
 | [home-managers.md](home-managers.md) | Writing your own home screen; what the system expects from it |
+| [reading-managers.md](reading-managers.md) | Reading managers: how books are opened, the document engines, series, progress, writing your own |
+| [lectern.md](lectern.md) | The bundled reading manager, Lectern: features, typesetting, files |
 | [settings.md](settings.md) | The settings registry: every setting, its type, and how to add new ones |
 | [atrium.md](atrium.md) | How the bundled home manager, Atrium, is built (a worked example) |
 | [simulator.md](simulator.md) | `gxsim`: run and screenshot packages on a PC |
@@ -37,6 +39,9 @@ under **Apps** in Atrium.
   menu. The bundled one is **Atrium**.
 - **App**: any other package, installed in `~/Apps`, started by a home
   manager (or another app) with `gx.packages.launch(id)`.
+- **Reading manager**: the package that shows books, comics and documents,
+  installed in `~/Readers`. The system picks one per book, per format, or the
+  default (Settings → Reading managers). The bundled one is **Lectern**.
 - **Package**: a ZIP file with the extension `.gxa` containing
   `manifest.ini`, an icon and Lua code.
 - **Runtime**: each running package is a *process*. It has its own Lua 5.4
@@ -46,5 +51,5 @@ under **Apps** in Atrium.
   home manager can do everything Atrium does: library, apps, all settings,
   battery, front light.
 
-API level: **1** (`gx.api`). The runtime refuses packages that need a
+API level: **2** (`gx.api`). The runtime refuses packages that need a
 newer level than the system provides.

@@ -13,7 +13,9 @@ SD=build/qemu-regress-sd.img
 P1=build/qemu-regress-p1.img
 cp build/glyphex-sdcard.img "$SD"
 fail() { echo "QEMU REGRESSION FAILED: $*"; exit 1; }
-extract() { dd if="$SD" of="$P1" bs=512 skip=49152 count=524288 status=none; }
+# partition 1 as the MBR describes it now (the first boot grows it to the card's end)
+p1_sectors() { python3 -I -c "import struct,sys; d=open(sys.argv[1],'rb').read(512); print(struct.unpack_from('<I', d, 446 + 12)[0])" "$SD"; }
+extract() { dd if="$SD" of="$P1" bs=512 skip=49152 count="$(p1_sectors)" status=none; }
 inject() { dd if="$P1" of="$SD" bs=512 seek=49152 conv=notrunc status=none; }
 fsck_ok() { extract; e2fsck -fn "$P1" >/dev/null 2>&1 || fail "e2fsck after $1"; }
 set_conf() {
@@ -30,6 +32,7 @@ boot() { tools/run-qemu.sh "$SD" "$1" > "build/qemu-boot$2.log" 2>&1 || true; }
 
 boot 240 1
 grep -q "bring-up finished" build/qemu-boot1.log || fail "boot 1 did not finish"
+grep -q "root grow: filesystem grown" build/qemu-boot1.log || fail "boot 1 did not grow the root file system to the card"
 grep -q "persisting kernel log to /var/log/boot-0001.log" build/qemu-boot1.log || fail "no log file on boot 1"
 fsck_ok "boot 1"
 dcat /var/log/boot-0001.log; grep -q "bring-up finished" build/regress-cat.txt || fail "boot log incomplete"

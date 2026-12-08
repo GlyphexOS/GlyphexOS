@@ -41,7 +41,7 @@ FREERTOS_ASM := kernel/freertos/portable/GCC/ARM_CA9/portASM.S
 C_SRC   := $(FREERTOS_SRC) \
            $(wildcard kernel/arch/*.c kernel/core/*.c kernel/vfs/*.c) \
            $(wildcard drivers/*/*.c) \
-           $(wildcard userspace/*.c userspace/*/*.c) \
+           $(wildcard userspace/*.c userspace/*/*.c userspace/doc/pdf/*.c) \
            $(wildcard third_party/lua/*.c) \
            $(BUILD)/gen/buildinfo.c $(BUILD)/gen/font_data.c
 ASM_SRC := boot/start.S boot/vectors.S $(FREERTOS_ASM) $(BUILD)/gen/waveform_blob.S

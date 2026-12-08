@@ -32,8 +32,9 @@ struct gx_proc {
     volatile bool    waiting;          /* blocked in gx.event.wait */
     volatile uint32_t busy_since;      /* uptime ms when it last left wait */
     struct zip      *zip;
-    char             arg[256];
+    char             arg[320];
     char             result[48];
+    char             chain[320];       /* gx.reader.open: book to open when this process ends */
     struct { int id; uint32_t due, period; } timers[PROC_TIMERS];
     int              next_timer;
     uint32_t         started_ms;
@@ -58,6 +59,7 @@ extern int gx_exit_sentinel;
 void lapi_open(lua_State *L, struct gx_proc *p);
 void lapi_gfx_open(lua_State *L);
 void lapi_sys_open(lua_State *L);
+void lapi_doc_open(lua_State *L);
 
 /* System UI (touch test) borrows the screen: processes may not draw. */
 void runtime_set_system_ui(bool on);

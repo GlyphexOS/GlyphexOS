@@ -32,6 +32,9 @@ int  block_write(struct blockdev *bd, uint64_t lba, uint32_t count, const void *
  * number of partitions found or < 0. Also creates /dev nodes. */
 int  block_scan_mbr(struct blockdev *disk);
 
+/* Grow an MBR partition in place (same start); updates the MBR and bd. */
+int  block_grow_partition(struct blockdev *part, uint64_t new_count);
+
 /* Translate a partition-relative sector to an absolute disk sector. */
 uint64_t block_abs_lba(struct blockdev *bd, uint64_t lba);
 struct blockdev *block_disk(struct blockdev *bd);

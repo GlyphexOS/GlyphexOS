@@ -19,6 +19,10 @@
 #include <glyphex/soc.h>
 #include <glyphex/vfs.h>
 #include <glyphex/time.h>
+#include <glyphex/timezone.h>
+#include <glyphex/reading.h>
+#include <glyphex/doc.h>
+#include <glyphex/ttf.h>
 #include <glyphex/klog.h>
 #include <glyphex/kprintf.h>
 #include <glyphex/kernel.h>
@@ -49,15 +53,12 @@ int light_set_percent(int b, int w)
 {
     b = CLAMP(b, 0, 100);
     w = CLAMP(w, 0, 100);
-    /* Perceptual curve: the eye is far more sensitive at the low end, so
-     * 1 % must be very dim (code 1) and steps there must be small. */
-    int code = b == 0 ? 0 : (b * b * 255 + 5000) / 10000;
-    if (b > 0 && code < 1) code = 1;
-    int warm = code * w / 100, cold = code - warm;
-    if (code > 0 && warm == 0 && cold == 0) cold = 1;
     cur_brightness = b;
     cur_warmth = w;
-    return frontlight_present() ? frontlight_set((uint8_t)warm, (uint8_t)cold) : -1;
+    /* Stock behaviour: the percentage and colour are looked up in the
+     * factory calibration tables (drivers/frontlight/fl_curve.c), so every
+     * colour has the same perceived brightness and 1 % is very dim. */
+    return frontlight_present() ? frontlight_set_level(b, w) : -1;
 }
 
 void light_get_percent(int *b, int *w)
@@ -165,12 +166,10 @@ static int info_uptime(char *b, size_t n)
 
 /* ------------------------------------------------------------ clock */
 
-static int utc_offset_min(void) { return config_get_int("time.utc_offset", 0); }
-
 static bool local_tm(struct ktm *t)
 {
     if (!time_wallclock_valid()) return false;
-    unix_to_ktm(time_wallclock() + (int64_t)utc_offset_min() * 60, t);
+    unix_to_ktm((uint64_t)tz_local((int64_t)time_wallclock()), t);
     return true;
 }
 
@@ -189,7 +188,10 @@ static void set_local_field(int field, const char *v)
     static const int mdays[] = { 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
     if (t.mday > mdays[t.mon - 1]) t.mday = mdays[t.mon - 1];
     t.sec = 0;
-    uint64_t utc = ktm_to_unix(&t) - (int64_t)utc_offset_min() * 60;
+    /* local -> UTC: the offset depends on the instant (DST), so refine once. */
+    int64_t local = (int64_t)ktm_to_unix(&t);
+    int64_t guess = local - (int64_t)tz_offset_min(local) * 60;
+    uint64_t utc = (uint64_t)(local - (int64_t)tz_offset_min(guess) * 60);
     struct ktm u;
     unix_to_ktm(utc, &u);
     time_set_wallclock(utc);
@@ -212,7 +214,62 @@ static int info_now(char *b, size_t n)
 {
     struct ktm t;
     if (!local_tm(&t)) return ksnprintf(b, n, "not set");
-    return ksnprintf(b, n, "%04d-%02d-%02d %02d:%02d", t.year, t.mon, t.mday, t.hour, t.min);
+    static const char *const wd[] = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" };
+    static const char *const mo[] = { "January", "February", "March", "April", "May", "June", "July",
+                                      "August", "September", "October", "November", "December" };
+    char clock[16], off[16];
+    if (config_get_bool("time.24h", true)) ksnprintf(clock, sizeof(clock), "%02d:%02d", t.hour, t.min);
+    else ksnprintf(clock, sizeof(clock), "%d:%02d %s", t.hour % 12 ? t.hour % 12 : 12, t.min, t.hour < 12 ? "AM" : "PM");
+    bool dst = false;
+    int m = tz_rule_offset_min(tz_current()->rule, (int64_t)time_wallclock(), &dst);
+    tz_format_offset(m, off, sizeof(off));
+    return ksnprintf(b, n, "%s, %d %s %d, %s (%s%s)", wd[t.wday % 7], t.mday, mo[(t.mon + 11) % 12], t.year,
+                     clock, off, dst ? ", daylight saving time" : "");
+}
+
+/* Time zone picker: every city, grouped by region, with its current time so
+ * people can simply pick the city whose clock matches theirs. */
+static int zone_options(struct setting_option *out, int max)
+{
+    static char detail[400][40];
+    int n = 0;
+    int64_t now = time_wallclock_valid() ? (int64_t)time_wallclock() : 0;
+    bool h24 = config_get_bool("time.24h", true);
+    static int order[400], norder;
+    if (!norder) {                                     /* regions in a fixed order, cities A-Z */
+        static const char *const regions[] = { "North America", "Central & South America", "Europe",
+            "Africa", "Middle East", "Asia", "Australia & Pacific", "Atlantic & Indian Ocean",
+            "Other: fixed UTC offset", NULL };
+        for (int r = 0; regions[r]; r++) {
+            int first = norder;
+            for (int i = 0; i < tz_count() && norder < 400; i++)
+                if (!strcmp(tz_at(i)->region, regions[r])) order[norder++] = i;
+            bool sort = strcmp(regions[r], "Other: fixed UTC offset") != 0;
+            for (int a = first + 1; sort && a < norder; a++)          /* insertion sort */
+                for (int b = a; b > first && strcasecmp(tz_at(order[b - 1])->city, tz_at(order[b])->city) > 0; b--) {
+                    int t = order[b]; order[b] = order[b - 1]; order[b - 1] = t;
+                }
+        }
+    }
+    for (int k = 0; k < norder && n < max && n < 400; k++) {
+        const struct tz_city *c = tz_at(order[k]);
+        bool dst = false;
+        int m = tz_rule_offset_min(c->rule, now, &dst);
+        char off[16];
+        tz_format_offset(m, off, sizeof(off));
+        if (now) {
+            struct ktm t;
+            unix_to_ktm((uint64_t)(now + (int64_t)m * 60), &t);
+            if (h24) ksnprintf(detail[n], sizeof(detail[n]), "%s \xc2\xb7 now %02d:%02d%s", off, t.hour, t.min, dst ? " (summer time)" : "");
+            else ksnprintf(detail[n], sizeof(detail[n]), "%s \xc2\xb7 now %d:%02d %s%s", off, t.hour % 12 ? t.hour % 12 : 12,
+                           t.min, t.hour < 12 ? "AM" : "PM", dst ? " (summer time)" : "");
+        } else {
+            ksnprintf(detail[n], sizeof(detail[n]), "%s", off);
+        }
+        out[n] = (struct setting_option){ c->id, c->city, c->region, detail[n] };
+        n++;
+    }
+    return n;
 }
 
 /* ------------------------------------------------------------ actions */
@@ -235,11 +292,50 @@ static int home_options(struct setting_option *out, int max)
     return n;
 }
 
+/* ------------------------------------------------------------ reading */
+
+static int font_options(struct setting_option *out, int max)
+{
+    int n = 0;
+    for (int i = 0; i < ttf_registry_count() && n < max; i++) {
+        const struct ttf_family *f = ttf_registry_at(i);
+        out[n++] = (struct setting_option){ f->name, f->name, NULL, f->user ? "Your font" : NULL };
+    }
+    if (!n && max) out[n++] = (struct setting_option){ "Noto Serif", "Noto Serif", NULL, NULL };
+    return n;
+}
+
+static int opts_default_reader(struct setting_option *out, int max) { return reading_manager_options(NULL, out, max); }
+#define FMT_OPTS(f) static int opts_##f(struct setting_option *o, int m) { return reading_manager_options(#f, o, m); }
+FMT_OPTS(epub) FMT_OPTS(kepub) FMT_OPTS(mobi) FMT_OPTS(azw3) FMT_OPTS(fb2) FMT_OPTS(pdf) FMT_OPTS(cbz)
+FMT_OPTS(cbr) FMT_OPTS(txt) FMT_OPTS(html) FMT_OPTS(rtf) FMT_OPTS(image)
+#define FORMAT_ROW(f, lbl) S(.key = "reading.manager." #f, .category = "readers", .label = lbl,      \
+      .help = "Reading manager for these files.", .type = SETTING_ENUM, .options_fn = opts_##f,    \
+      .def = "auto", .flags = SETTING_ADVANCED * 0)
+
+static int info_readers(char *b, size_t n)
+{
+    size_t l = 0;
+    b[0] = 0;
+    int k = 0;
+    for (int i = 0; i < packages_count(); i++) {
+        const struct package *p = packages_at(i);
+        if (p->type != PKG_READER) continue;
+        int w = ksnprintf(b + l, n - l, "%s%s %s%s: %s", k++ ? "\n" : "", p->name, p->version,
+                          p->valid ? "" : " (unusable)", p->valid ? p->formats : p->error);
+        if (w < 0 || (size_t)w >= n - l) break;
+        l += (size_t)w;
+    }
+    if (!k) ksnprintf(b, n, "None. Copy reading managers (.gxa) into /home/reader/Readers.");
+    return (int)strlen(b);
+}
+
 /* ------------------------------------------------------------ the registry */
 
 static const struct setting_category categories[] = {
     { "display", "Display & light", "light", "Front light, screen refresh and orientation" },
-    { "reading", "Reading", "book", "How books look (used by the reader)" },
+    { "reading", "Reading", "book", "Fonts, layout and page turning in books and comics" },
+    { "readers", "Reading managers", "book", "Which reading manager opens each kind of file" },
     { "power", "Power & battery", "battery", "Sleep, power off and battery status" },
     { "time", "Date & time", "clock", "Clock, time zone and format" },
     { "device", "Device", "device", "Home manager, touch screen, restart" },
@@ -254,11 +350,14 @@ static const struct setting_option o_refresh[] = {
     { "20", "Every 20 pages" }, { "0", "Never" }, { 0, 0 } };
 static const struct setting_option o_rotation[] = {
     { "cw", "Portrait" }, { "ccw", "Portrait, upside down" }, { 0, 0 } };
-static const struct setting_option o_font[] = {
-    { "serif", "Serif" }, { "sans", "Sans serif" }, { 0, 0 } };
 static const struct setting_option o_spacing[] = {
-    { "100", "Tight" }, { "120", "Normal" }, { "140", "Relaxed" }, { "170", "Loose" },
+    { "100", "Tight" }, { "115", "Compact" }, { "130", "Normal" }, { "150", "Relaxed" }, { "175", "Loose" },
     { "200", "Double" }, { 0, 0 } };
+static const struct setting_option o_comic_dir[] = {
+    { "auto", "Automatic (right to left for manga)" }, { "ltr", "Left to right" },
+    { "rtl", "Right to left (manga)" }, { 0, 0 } };
+static const struct setting_option o_comic_fit[] = {
+    { "page", "Whole page" }, { "width", "Fit width (scroll down)" }, { 0, 0 } };
 static const struct setting_option o_margins[] = {
     { "narrow", "Narrow" }, { "normal", "Normal" }, { "wide", "Wide" }, { 0, 0 } };
 static const struct setting_option o_tap[] = {
@@ -274,16 +373,6 @@ static const struct setting_option o_off[] = {
 static const struct setting_option o_sleep_screen[] = {
     { "logo", "GlyphexOS logo and battery" }, { "current", "Keep the current page" },
     { "blank", "Blank" }, { 0, 0 } };
-static const struct setting_option o_offset[] = {
-    { "-720", "UTC−12:00" }, { "-660", "UTC−11:00" }, { "-600", "UTC−10:00" }, { "-540", "UTC−09:00" },
-    { "-480", "UTC−08:00" }, { "-420", "UTC−07:00" }, { "-360", "UTC−06:00" }, { "-300", "UTC−05:00" },
-    { "-240", "UTC−04:00" }, { "-210", "UTC−03:30" }, { "-180", "UTC−03:00" }, { "-120", "UTC−02:00" },
-    { "-60", "UTC−01:00" }, { "0", "UTC" }, { "60", "UTC+01:00" }, { "120", "UTC+02:00" },
-    { "180", "UTC+03:00" }, { "210", "UTC+03:30" }, { "240", "UTC+04:00" }, { "270", "UTC+04:30" },
-    { "300", "UTC+05:00" }, { "330", "UTC+05:30" }, { "345", "UTC+05:45" }, { "360", "UTC+06:00" },
-    { "390", "UTC+06:30" }, { "420", "UTC+07:00" }, { "480", "UTC+08:00" }, { "540", "UTC+09:00" },
-    { "570", "UTC+09:30" }, { "600", "UTC+10:00" }, { "660", "UTC+11:00" }, { "720", "UTC+12:00" },
-    { "780", "UTC+13:00" }, { "840", "UTC+14:00" }, { 0, 0 } };
 static const struct setting_option o_countdown[] = {
     { "0", "Start immediately" }, { "2", "2 seconds" }, { "3", "3 seconds" }, { "5", "5 seconds" },
     { "10", "10 seconds" }, { "-1", "Always wait" }, { 0, 0 } };
@@ -315,28 +404,53 @@ static const struct setting table[] = {
       .help = "How long the display's high-voltage supply stays on after an update.",
       .type = SETTING_INT, .min = 200, .max = 5000, .step = 100, .unit = "ms", .def = "1000",
       .flags = SETTING_ADVANCED, .apply = apply_refresh),
-    /* Reading */
-    S(.key = "reading.font", .category = "reading", .label = "Font", .help = "Typeface for book text.",
-      .type = SETTING_ENUM, .options = o_font, .def = "serif", .flags = SETTING_FUTURE),
-    S(.key = "reading.font_size", .category = "reading", .label = "Font size", .help = "Size of book text.",
-      .type = SETTING_INT, .min = 6, .max = 32, .step = 1, .unit = "pt", .def = "12", .flags = SETTING_FUTURE),
+    /* Reading (defaults for every reading manager; Lectern can override them per book) */
+    S(.key = "reading.font", .category = "reading", .label = "Font",
+      .help = "Typeface for book text. Add your own TTF/OTF fonts to the Fonts folder.",
+      .type = SETTING_ENUM, .options_fn = font_options, .def = "Noto Serif"),
+    S(.key = "reading.font_size", .category = "reading", .label = "Font size",
+      .help = "Size of book text in points.", .type = SETTING_INT, .min = 5, .max = 24, .step = 1, .unit = "pt",
+      .def = "9"),
+    S(.key = "reading.font_weight", .category = "reading", .label = "Font darkness",
+      .help = "Makes thin letters heavier and blacker on E Ink.", .type = SETTING_INT, .min = 0, .max = 4,
+      .step = 1, .def = "1"),
     S(.key = "reading.line_spacing", .category = "reading", .label = "Line spacing",
-      .help = "Space between lines.", .type = SETTING_ENUM, .options = o_spacing, .def = "120",
-      .flags = SETTING_FUTURE),
+      .help = "Space between lines.", .type = SETTING_ENUM, .options = o_spacing, .def = "130"),
     S(.key = "reading.margins", .category = "reading", .label = "Margins", .help = "Space around the text.",
-      .type = SETTING_ENUM, .options = o_margins, .def = "normal", .flags = SETTING_FUTURE),
+      .type = SETTING_ENUM, .options = o_margins, .def = "normal"),
     S(.key = "reading.justify", .category = "reading", .label = "Justify text",
-      .help = "Align both edges of paragraphs.", .type = SETTING_BOOL, .def = "1", .flags = SETTING_FUTURE),
+      .help = "Align both edges of paragraphs.", .type = SETTING_BOOL, .def = "1"),
     S(.key = "reading.hyphenation", .category = "reading", .label = "Hyphenation",
-      .help = "Break long words at line ends.", .type = SETTING_BOOL, .def = "1", .flags = SETTING_FUTURE),
+      .help = "Break long words at line ends (English).", .type = SETTING_BOOL, .def = "1"),
+    S(.key = "reading.publisher_styles", .category = "reading", .label = "Publisher styles",
+      .help = "Use the book's own alignment, indents and spacing. Turn off for plain, uniform text.",
+      .type = SETTING_BOOL, .def = "1"),
     S(.key = "reading.tap_zones", .category = "reading", .label = "Page turning",
-      .help = "How to turn pages.", .type = SETTING_ENUM, .options = o_tap, .def = "sides",
-      .flags = SETTING_FUTURE),
+      .help = "How to turn pages. The middle of the screen always opens the menu.", .type = SETTING_ENUM,
+      .options = o_tap, .def = "sides"),
     S(.key = "reading.show_progress", .category = "reading", .label = "Show reading progress",
-      .help = "Page numbers and chapter progress at the bottom.", .type = SETTING_BOOL, .def = "1",
-      .flags = SETTING_FUTURE),
+      .help = "Page numbers and chapter progress at the bottom.", .type = SETTING_BOOL, .def = "1"),
     S(.key = "reading.night_mode", .category = "reading", .label = "Dark mode",
-      .help = "White text on a black page.", .type = SETTING_BOOL, .def = "0", .flags = SETTING_FUTURE),
+      .help = "White text on a black page.", .type = SETTING_BOOL, .def = "0"),
+    S(.key = "reading.comic_direction", .category = "reading", .label = "Comic page order",
+      .help = "Which way pages turn in comics and manga.", .type = SETTING_ENUM, .options = o_comic_dir,
+      .def = "auto"),
+    S(.key = "reading.comic_fit", .category = "reading", .label = "Comic page size",
+      .help = "Show whole pages, or fill the screen width and scroll.", .type = SETTING_ENUM,
+      .options = o_comic_fit, .def = "page"),
+    S(.key = "reading.continue_series", .category = "reading", .label = "Continue the series",
+      .help = "At the end of a chapter or book, offer the next one in the series (manga chapters open directly).",
+      .type = SETTING_BOOL, .def = "1"),
+    /* Reading managers */
+    S(.key = "reading.managers", .category = "readers", .label = "Installed", .type = SETTING_INFO,
+      .info = info_readers),
+    S(.key = "reading.manager", .category = "readers", .label = "Default reading manager",
+      .help = "Opens every format it supports, unless a format below says otherwise.",
+      .type = SETTING_ENUM, .options_fn = opts_default_reader, .def = READING_BUNDLED),
+    FORMAT_ROW(epub, "EPUB books"), FORMAT_ROW(kepub, "Kobo EPUB (KEPUB)"), FORMAT_ROW(mobi, "Kindle MOBI / AZW"),
+    FORMAT_ROW(azw3, "Kindle AZW3 (KF8)"), FORMAT_ROW(fb2, "FictionBook (FB2)"), FORMAT_ROW(pdf, "PDF documents"),
+    FORMAT_ROW(cbz, "Comics (CBZ)"), FORMAT_ROW(cbr, "Comics (CBR)"), FORMAT_ROW(txt, "Text files"),
+    FORMAT_ROW(html, "Web pages (HTML)"), FORMAT_ROW(rtf, "Rich Text (RTF)"), FORMAT_ROW(image, "Pictures"),
     /* Power & battery */
     S(.key = "battery.level", .category = "power", .label = "Battery", .type = SETTING_INFO,
       .info = info_battery_level),
@@ -363,9 +477,9 @@ static const struct setting table[] = {
     S(.key = "time.now", .category = "time", .label = "Current time", .type = SETTING_INFO, .info = info_now),
     S(.key = "time.24h", .category = "time", .label = "24-hour clock", .help = "Show 13:00 instead of 1:00 PM.",
       .type = SETTING_BOOL, .def = "1"),
-    S(.key = "time.utc_offset", .category = "time", .label = "Time zone",
-      .help = "Offset from UTC. Adjust for daylight saving time.", .type = SETTING_ENUM,
-      .options = o_offset, .def = "0"),
+    S(.key = "time.zone", .category = "time", .label = "Time zone",
+      .help = "Choose your region, then the nearest city. Daylight saving time changes automatically.",
+      .type = SETTING_ENUM, .options_fn = zone_options, .def = "Etc/UTC"),
     S(.key = "time.year", .category = "time", .label = "Year", .type = SETTING_INT, .min = 2020, .max = 2099,
       .step = 1, .flags = SETTING_VOLATILE, .info = info_year, .apply = apply_year),
     S(.key = "time.month", .category = "time", .label = "Month", .type = SETTING_INT, .min = 1, .max = 12,
@@ -481,10 +595,12 @@ int settings_set(const char *key, const char *value, char *err, size_t errlen)
         break;
     }
     case SETTING_ENUM: {
-        struct setting_option opts[48];
-        int n = settings_options(s, opts, 48);
+        struct setting_option *opts = malloc(SETTINGS_MAX_OPTIONS * sizeof(*opts));
+        if (!opts) ERR("out of memory");
+        int n = settings_options(s, opts, SETTINGS_MAX_OPTIONS);
         bool ok = false;
         for (int i = 0; i < n && !ok; i++) ok = !strcmp(opts[i].value, value);
+        free(opts);
         if (!ok) ERR("%s: '%s' is not one of the options", key, value);
         ksnprintf(norm, sizeof(norm), "%s", value);
         break;
@@ -515,6 +631,14 @@ int settings_action(const char *key, char *err, size_t errlen)
 void settings_init(void)
 {
     int applied = 0;
+    /* 0.2.0 stored a fixed UTC offset; carry it over as the matching zone. */
+    if (!config_get("time.zone", NULL) && config_get("time.utc_offset", NULL)) {
+        const struct tz_city *c = tz_current();
+        config_set("time.zone", c->id);
+        config_save(CONFIG_PATH);
+        LOGI("time zone: migrated time.utc_offset to %s (%s)", c->id, c->city);
+    }
+    LOGI("time zone: %s (%s), rule %s", tz_current()->id, tz_current()->city, tz_current()->rule);
     for (unsigned i = 0; i < ARRAY_SIZE(table); i++) {
         const struct setting *s = &table[i];
         if (!s->apply || (s->flags & SETTING_VOLATILE) || s->apply == apply_light) continue;

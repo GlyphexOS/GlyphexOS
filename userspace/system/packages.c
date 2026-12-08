@@ -26,7 +26,24 @@ static kmutex_t lock;
 struct icon_cache { char id[64]; int size; struct gfx_image *img; };
 static struct icon_cache icons[64];
 
-const char *packages_type_name(enum pkg_type t) { return t == PKG_HOME ? "home" : "app"; }
+const char *packages_type_name(enum pkg_type t)
+{
+    return t == PKG_HOME ? "home" : t == PKG_READER ? "reader" : "app";
+}
+
+bool packages_reader_supports(const struct package *p, const char *format)
+{
+    if (!p || p->type != PKG_READER || !p->valid || !format || !*format) return false;
+    size_t fl = strlen(format);
+    for (const char *s = p->formats; *s;) {
+        while (*s == ' ' || *s == ',' || *s == '.') s++;
+        const char *e = s;
+        while (*e && *e != ',' && *e != ' ') e++;
+        if ((size_t)(e - s) == fl && !strncasecmp(s, format, fl)) return true;
+        s = e;
+    }
+    return false;
+}
 int packages_count(void) { return npkgs; }
 const struct package *packages_at(int i) { return (i >= 0 && i < npkgs) ? &pkgs[i] : NULL; }
 
@@ -82,10 +99,12 @@ static void parse_manifest(struct package *p, char *text)
         else if (!strcmp(k, "entry")) setf(p->entry, sizeof(p->entry), v);
         else if (!strcmp(k, "icon")) setf(p->icon, sizeof(p->icon), v);
         else if (!strcmp(k, "permissions")) setf(p->permissions, sizeof(p->permissions), v);
+        else if (!strcmp(k, "formats")) setf(p->formats, sizeof(p->formats), v);
         else if (!strcmp(k, "api")) p->api = atoi(v);
         else if (!strcmp(k, "type")) {
             if (!strcasecmp(v, "home")) p->type = PKG_HOME;
             else if (!strcasecmp(v, "app")) p->type = PKG_APP;
+            else if (!strcasecmp(v, "reader")) p->type = PKG_READER;
             else ksnprintf(p->error, sizeof(p->error), "unknown type '%s'", v);
         }
     }
@@ -125,6 +144,8 @@ static void load_one(const char *path, enum pkg_type expect)
                           GX_API_LEVEL);
             else if (!p->error[0] && zip_find(z, p->entry) < 0)
                 ksnprintf(p->error, sizeof(p->error), "entry '%s' not in the archive", p->entry);
+            else if (!p->error[0] && p->type == PKG_READER && !p->formats[0])
+                ksnprintf(p->error, sizeof(p->error), "reading manager without 'formats' in its manifest");
             else if (!p->error[0] && p->type != expect)
                 ksnprintf(p->error, sizeof(p->error), "is a %s but installed in the %s folder",
                           packages_type_name(p->type), packages_type_name(expect));
@@ -175,14 +196,15 @@ int packages_scan(void)
     npkgs = 0;
     scan_dir(GX_HOMES_DIR, PKG_HOME);
     scan_dir(GX_APPS_DIR, PKG_APP);
+    scan_dir(GX_READERS_DIR, PKG_READER);
     qsort(pkgs, (size_t)npkgs, sizeof(pkgs[0]), by_name);
     for (unsigned i = 0; i < ARRAY_SIZE(icons); i++) {
         gfx_image_free(icons[i].img);
         icons[i] = (struct icon_cache){ 0 };
     }
     kmutex_unlock(&lock);
-    LOGI("%d packages: %d home managers, %d apps", npkgs, packages_count_type(PKG_HOME),
-         packages_count_type(PKG_APP));
+    LOGI("%d packages: %d home managers, %d apps, %d reading managers", npkgs, packages_count_type(PKG_HOME),
+         packages_count_type(PKG_APP), packages_count_type(PKG_READER));
     return npkgs;
 }
 

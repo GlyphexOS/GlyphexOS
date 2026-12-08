@@ -43,7 +43,7 @@ static struct touch_info info;
 static struct touch_calibration cal = { .swap_xy = true, .invert_x = true, .invert_y = false };
 static uint8_t inbuf[MAX_INPUT];
 static SemaphoreHandle_t irq_sem;
-static uint32_t n_events, n_reports, n_errors, n_recoveries;
+static uint32_t n_events, n_reports, n_errors, n_recoveries, n_retried_ok;
 
 struct contact { bool down; uint16_t x, y, rx, ry; };
 static struct contact contacts[MAX_CONTACTS];
@@ -66,7 +66,26 @@ static uint16_t crc_itu_t(const uint8_t *d, size_t n)
 }
 
 /* Read one report: size first, then the whole report. Returns length or <0. */
+static int read_report_once(void);
+
+/* A read that fails (clock stretched past the timeout, arbitration lost) is
+ * retried once before it counts as an error, so a touch is not dropped. */
 static int read_report(void)
+{
+    int n = read_report_once();
+    if (n < 0) {
+        udelay(500);
+        int n2 = read_report_once();
+        if (n2 >= 0) {
+            n_retried_ok++;
+            LOGD("report read retry succeeded (first attempt: %d, %lu retries so far)", n, (unsigned long)n_retried_ok);
+            return n2;
+        }
+    }
+    return n;
+}
+
+static int read_report_once(void)
 {
     uint8_t reg = REG_INPUT;
     int r = i2c_transfer(bus, ADDR, &reg, 1, inbuf, 2);

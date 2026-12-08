@@ -69,9 +69,78 @@ static int wait_ready(struct sd_card *card, uint32_t timeout_us)
     }
 }
 
+static void parse_cid_csd(struct sd_card *card)
+{
+    /* CID */
+    card->manufacturer = (uint8_t)rbits(card->cid, 120, 8);
+    card->oem = (uint16_t)rbits(card->cid, 104, 16);
+    for (int i = 0; i < 5; i++)
+        card->product[i] = (char)rbits(card->cid, 96 - 8 * i, 8);
+    card->product[5] = '\0';
+    for (int i = 0; i < 5; i++)
+        if (card->product[i] < 32 || card->product[i] > 126) card->product[i] = '?';
+    uint32_t prv = rbits(card->cid, 56, 8);
+    card->rev_major = prv >> 4;
+    card->rev_minor = prv & 0xF;
+    card->serial = rbits(card->cid, 24, 32);
+    card->mfg_year = (uint16_t)(2000 + rbits(card->cid, 12, 8));
+    card->mfg_month = (uint8_t)rbits(card->cid, 8, 4);
+
+    /* CSD capacity */
+    uint32_t csd_ver = rbits(card->csd, 126, 2);
+    if (csd_ver == 1) {
+        uint32_t c_size = rbits(card->csd, 48, 22);
+        card->sectors = (uint64_t)(c_size + 1) * 1024;
+    } else {
+        uint32_t c_size = rbits(card->csd, 62, 12);
+        uint32_t mult = rbits(card->csd, 47, 3);
+        uint32_t bl_len = rbits(card->csd, 80, 4);
+        card->sectors = ((uint64_t)(c_size + 1) << (mult + 2 + bl_len)) / 512;
+    }
+
+}
+
 /* Use the card exactly as the boot loader left it: probe by reading sector 0
  * (works with both byte and block addressing), then sector 1 to tell SDHC
  * (block addressing) from SDSC. */
+/*
+ * Learn the card's size and identity without resetting it. U-Boot leaves
+ * the card selected (transfer state) and we do not know the RCA it got, so:
+ *   CMD7(0)   deselect           -> stand-by state
+ *   CMD3      publish a new RCA  (allowed in stand-by, SD spec 4.3.2)
+ *   CMD9/10   read CSD / CID with that RCA
+ *   CMD7(RCA) select again       -> transfer state
+ * The bus width (ACMD6) and block length survive this. If anything fails the
+ * card is left deselected and the caller falls back to a full initialisation.
+ */
+static int identify_inherited(struct sd_card *card)
+{
+    struct usdhc *h = card->host;
+    uint32_t resp[4];
+    cmd(h, 7, 0, MMC_RSP_NONE, NULL);                       /* no response by design */
+    if (cmd(h, 3, 0, MMC_RSP_R1, resp) < 0) {
+        LOGW("identify: CMD3 (new RCA) failed: %s", h->last_err);
+        return -1;
+    }
+    card->rca = resp[0] >> 16;
+    if (cmd(h, 9, card->rca << 16, MMC_RSP_R2, card->csd) < 0) {
+        LOGW("identify: CMD9 (CSD) failed: %s", h->last_err);
+        return -1;
+    }
+    if (cmd(h, 10, card->rca << 16, MMC_RSP_R2, card->cid) < 0)
+        LOGW("identify: CMD10 (CID) failed: %s (continuing)", h->last_err);
+    if (cmd(h, 7, card->rca << 16, MMC_RSP_R1B, NULL) < 0) {
+        LOGW("identify: CMD7 (re-select RCA 0x%04lx) failed: %s", (unsigned long)card->rca, h->last_err);
+        return -1;
+    }
+    parse_cid_csd(card);
+    LOGI("identify: card \"%s\" mfr 0x%02x, %llu sectors (%llu MB), RCA 0x%04lx, CSD v%lu",
+         card->product, card->manufacturer, (unsigned long long)card->sectors,
+         (unsigned long long)(card->sectors / 2048), (unsigned long)card->rca,
+         (unsigned long)rbits(card->csd, 126, 2) + 1);
+    return 0;
+}
+
 int sd_attach_inherited(struct sd_card *card, struct usdhc *h)
 {
     memset(card, 0, sizeof(*card));
@@ -107,6 +176,8 @@ int sd_attach_inherited(struct sd_card *card, struct usdhc *h)
     card->present = true;
     card->sectors = 0xFFFFFFFFu;                            /* unknown: bounded by the partitions */
     strcpy(card->product, "boot");
+    if (identify_inherited(card) < 0)
+        return -1;                                          /* card deselected: caller re-initialises */
     LOGI("using the boot loader's card setup: %s addressing, %d-bit bus, ~%lu Hz",
          card->high_capacity ? "block (SDHC)" : "byte (SDSC)", h->bus_width,
          (unsigned long)h->clock_hz);
@@ -155,32 +226,7 @@ int sd_init(struct sd_card *card, struct usdhc *h, uint32_t max_hz, int max_widt
     card->rca = resp[0] >> 16;
     if (cmd(h, 9, card->rca << 16, MMC_RSP_R2, card->csd) < 0) { LOGE("CMD9 (CSD) failed"); return -1; }
 
-    /* CID */
-    card->manufacturer = (uint8_t)rbits(card->cid, 120, 8);
-    card->oem = (uint16_t)rbits(card->cid, 104, 16);
-    for (int i = 0; i < 5; i++)
-        card->product[i] = (char)rbits(card->cid, 96 - 8 * i, 8);
-    card->product[5] = '\0';
-    for (int i = 0; i < 5; i++)
-        if (card->product[i] < 32 || card->product[i] > 126) card->product[i] = '?';
-    uint32_t prv = rbits(card->cid, 56, 8);
-    card->rev_major = prv >> 4;
-    card->rev_minor = prv & 0xF;
-    card->serial = rbits(card->cid, 24, 32);
-    card->mfg_year = (uint16_t)(2000 + rbits(card->cid, 12, 8));
-    card->mfg_month = (uint8_t)rbits(card->cid, 8, 4);
-
-    /* CSD capacity */
-    uint32_t csd_ver = rbits(card->csd, 126, 2);
-    if (csd_ver == 1) {
-        uint32_t c_size = rbits(card->csd, 48, 22);
-        card->sectors = (uint64_t)(c_size + 1) * 1024;
-    } else {
-        uint32_t c_size = rbits(card->csd, 62, 12);
-        uint32_t mult = rbits(card->csd, 47, 3);
-        uint32_t bl_len = rbits(card->csd, 80, 4);
-        card->sectors = ((uint64_t)(c_size + 1) << (mult + 2 + bl_len)) / 512;
-    }
+    parse_cid_csd(card);
 
     if (cmd(h, 7, card->rca << 16, MMC_RSP_R1B, NULL) < 0) { LOGE("CMD7 (select) failed"); return -1; }
     if (!card->high_capacity && cmd(h, 16, 512, MMC_RSP_R1, NULL) < 0) {

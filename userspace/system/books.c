@@ -1,19 +1,22 @@
 /*
- * GlyphexOS - book library: finds EPUB files under ~/Books and reads their
- * metadata (title, author, cover) from META-INF/container.xml and the OPF
- * package document. Metadata is cached in ~/.cache/glyphex/library.tsv and
- * cover thumbnails in ~/.cache/glyphex/covers/, so opening the library does
- * not have to unpack every book again.
+ * GlyphexOS - the library (see include/glyphex/books.h).
+ *
+ * Every file under ~/Books that a document engine understands is a library
+ * entry. Metadata comes from the engines (doc_probe) and is cached in
+ * ~/.cache/glyphex/library.tsv; cover thumbnails in ~/.cache/glyphex/covers.
+ * Series and numbering are worked out after every scan from folders, file
+ * names and metadata.
  */
 #define LOG_TAG "books"
 #include <glyphex/books.h>
+#include <glyphex/doc.h>
 #include <glyphex/paths.h>
-#include <glyphex/zip.h>
 #include <glyphex/vfs.h>
 #include <glyphex/klog.h>
 #include <glyphex/kprintf.h>
 #include <glyphex/time.h>
 #include <glyphex/kernel.h>
+#include <glyphex/runtime.h>
 
 #include <ctype.h>
 #include <stdio.h>
@@ -25,213 +28,220 @@
 #include <unistd.h>
 #include <sys/stat.h>
 
-#define MAX_BOOKS   2000
+#define MAX_BOOKS   8000
 #define CACHE_DIR   GX_CACHE_DIR "/glyphex"
 #define INDEX_FILE  CACHE_DIR "/library.tsv"
+#define INDEX_VER   "#glyphex-library 2"
 #define COVER_DIR   CACHE_DIR "/covers"
 
 static struct book *books;
 static int nbooks, cap;
+static struct series *series;
+static int nseries;
 static kmutex_t lock;
 
 int books_count(void) { return nbooks; }
 const struct book *books_at(int i) { return (i >= 0 && i < nbooks) ? &books[i] : NULL; }
 
-const struct book *books_find(const char *path)
+int books_index_of(const char *path)
 {
     for (int i = 0; i < nbooks; i++)
-        if (!strcmp(books[i].path, path)) return &books[i];
+        if (!strcmp(books[i].path, path)) return i;
+    return -1;
+}
+
+const struct book *books_find(const char *path)
+{
+    int i = books_index_of(path);
+    return i >= 0 ? &books[i] : NULL;
+}
+
+static void copy(char *dst, size_t n, const char *src) { doc_set(dst, n, src); }
+
+/* ------------------------------------------------------------ file names */
+
+static const char *ci_find(const char *h, const char *n)
+{
+    size_t l = strlen(n);
+    for (; *h; h++) if (!strncasecmp(h, n, l)) return h;
     return NULL;
 }
 
-static void copy(char *dst, size_t n, const char *src) { size_t l = strlen(src); if (l >= n) l = n - 1; memmove(dst, src, l); dst[l] = 0; }
-
-/* ------------------------------------------------------------ tiny XML helpers */
-
-static void put_utf8(char **o, char *end, uint32_t c)
+/* "04.5" -> 4, 5;  "120" -> 120, -1. Returns chars consumed (0 = no number). */
+static int parse_number(const char *s, int32_t *major, int32_t *minor)
 {
-    char *p = *o;
-    if (c < 0x80) { if (p < end) *p++ = (char)c; }
-    else if (c < 0x800) { if (p + 1 < end) { *p++ = (char)(0xC0 | c >> 6); *p++ = (char)(0x80 | (c & 0x3F)); } }
-    else if (c < 0x10000) {
-        if (p + 2 < end) { *p++ = (char)(0xE0 | c >> 12); *p++ = (char)(0x80 | ((c >> 6) & 0x3F));
-                           *p++ = (char)(0x80 | (c & 0x3F)); } }
-    *o = p;
+    const char *p = s;
+    if (!isdigit((unsigned char)*p)) return 0;
+    long a = 0;
+    while (isdigit((unsigned char)*p) && a < 1000000) a = a * 10 + (*p++ - '0');
+    long b = -1;
+    if ((*p == '.' || *p == ',') && isdigit((unsigned char)p[1])) {
+        p++;
+        b = 0;
+        while (isdigit((unsigned char)*p) && b < 100000) b = b * 10 + (*p++ - '0');
+    }
+    *major = (int32_t)a;
+    *minor = (int32_t)b;
+    return (int)(p - s);
 }
 
-/* Copy XML text, decoding entities and collapsing white space. */
-static void xml_text(char *dst, size_t n, const char *s, const char *e)
+static bool word_start(const char *stem, const char *at)
 {
-    char *o = dst, *end = dst + n - 1;
-    bool space = false;
-    while (s < e && o < end) {
-        if (*s == '<') {                               /* nested markup: skip */
-            while (s < e && *s != '>') s++;
-            s++;
-            continue;
-        }
-        if (isspace((unsigned char)*s)) { space = o > dst; s++; continue; }
-        if (space) { *o++ = ' '; space = false; if (o >= end) break; }
-        if (*s == '&') {
-            const char *semi = memchr(s, ';', (size_t)(e - s));
-            if (semi && semi - s < 10) {
-                uint32_t c = 0;
-                if (s[1] == '#') c = (s[2] == 'x' || s[2] == 'X') ? strtoul(s + 3, NULL, 16) : strtoul(s + 2, NULL, 10);
-                else if (!strncmp(s, "&amp;", 5)) c = '&';
-                else if (!strncmp(s, "&lt;", 4)) c = '<';
-                else if (!strncmp(s, "&gt;", 4)) c = '>';
-                else if (!strncmp(s, "&quot;", 6)) c = '"';
-                else if (!strncmp(s, "&apos;", 6)) c = '\'';
-                if (c) { put_utf8(&o, end, c); s = semi + 1; continue; }
-            }
-        }
-        *o++ = *s++;
-    }
-    *o = '\0';
+    return at == stem || !isalnum((unsigned char)at[-1]);
 }
 
-/* Text of the first element named 'name' (any namespace prefix). */
-static bool xml_element(const char *xml, const char *name, char *out, size_t n)
+/* Number of a book from its file name stem. */
+static uint8_t number_from_name(const char *stem, int32_t *major, int32_t *minor)
 {
-    size_t nl = strlen(name);
-    for (const char *p = strchr(xml, '<'); p; p = strchr(p + 1, '<')) {
-        const char *q = p + 1;
-        if (*q == '/' || *q == '?' || *q == '!') continue;
-        const char *colon = q;
-        while (*colon && *colon != ':' && *colon != '>' && !isspace((unsigned char)*colon)) colon++;
-        if (*colon == ':') q = colon + 1;
-        if (strncmp(q, name, nl) || (q[nl] != '>' && !isspace((unsigned char)q[nl]))) continue;
-        const char *start = strchr(q, '>');
-        if (!start || start[-1] == '/') continue;
-        start++;
-        const char *end = strstr(start, "</");
-        if (!end) return false;
-        xml_text(out, n, start, end);
-        return out[0] != '\0';
+    static const struct { const char *word; uint8_t unit; } words[] = {
+        { "chapter", SU_CHAPTER }, { "chap", SU_CHAPTER }, { "ch.", SU_CHAPTER }, { "ch", SU_CHAPTER },
+        { "volume", SU_VOLUME }, { "vol.", SU_VOLUME }, { "vol", SU_VOLUME },
+        { "book", SU_BOOK }, { "part", SU_PART }, { "issue", SU_ISSUE }, { "episode", SU_CHAPTER },
+    };
+    for (unsigned k = 0; k < ARRAY_SIZE(words); k++) {
+        const char *s = stem;
+        const char *at;
+        while ((at = ci_find(s, words[k].word)) != NULL) {
+            s = at + 1;
+            if (!word_start(stem, at)) continue;
+            const char *p = at + strlen(words[k].word);
+            while (*p == ' ' || *p == '-' || *p == '_' || *p == '.' || *p == '#') p++;
+            if (parse_number(p, major, minor)) return words[k].unit;
+        }
     }
+    /* "v03" (volume) / "c012" (chapter) in scanlation names */
+    for (const char *p = stem; *p; p++) {
+        if ((*p == 'v' || *p == 'V' || *p == 'c' || *p == 'C') && word_start(stem, p) && isdigit((unsigned char)p[1])) {
+            int n = parse_number(p + 1, major, minor);
+            if (n && !isalpha((unsigned char)p[1 + n])) return (*p == 'v' || *p == 'V') ? SU_VOLUME : SU_CHAPTER;
+        }
+    }
+    /* leading "01 - ", "0.5 - ", "12. " */
+    int n = parse_number(stem, major, minor);
+    if (n) {
+        const char *p = stem + n;
+        while (*p == ' ') p++;
+        if (*p == '-' || *p == '_' || *p == ')' || (unsigned char)*p == 0xE2 || (*p == '.' && p[1] == ' ') || !*p)
+            return SU_BOOK;
+    }
+    /* "#4" */
+    const char *h = strchr(stem, '#');
+    if (h && parse_number(h + 1, major, minor)) return SU_ISSUE;
+    /* trailing number: "Naruto 012" */
+    size_t l = strlen(stem);
+    size_t e = l;
+    while (e > 0 && (isdigit((unsigned char)stem[e - 1]) || stem[e - 1] == '.')) e--;
+    if (e < l && e > 0 && stem[e - 1] == ' ' && parse_number(stem + e, major, minor)) return SU_BOOK;
+    *major = *minor = -1;
+    return SU_NONE;
+}
+
+/* Title / author / year from names like
+ *   "Title - Author (Year)", "01 - Title - Author (Year)",
+ *   "Title -- Author -- year -- publisher -- hash -- Anna's Archive". */
+static bool meta_from_name(const char *stem, char *title, size_t tn, char *author, size_t an, int16_t *year)
+{
+    char s[320];
+    copy(s, sizeof(s), stem);
+    for (char *p = s; *p; p++) if (*p == '_') *p = ' ';
+    if (strstr(s, " -- ")) {
+        char *a = strstr(s, " -- ");
+        *a = 0;
+        copy(title, tn, s);
+        char *b = a + 4, *c = strstr(b, " -- ");
+        if (c) *c = 0;
+        char *br = strchr(b, '[');
+        if (br) *br = 0;
+        size_t l = strlen(b);
+        while (l && b[l - 1] == ' ') b[--l] = 0;
+        copy(author, an, b);
+        if (c) { int y = atoi(c + 4); if (y > 1000 && y < 2200) *year = (int16_t)y; }
+        return false;
+    }
+    char *p = s;
+    int32_t a, b;
+    int n = parse_number(p, &a, &b);
+    if (n && (p[n] == ' ' || p[n] == '-')) {
+        p += n;
+        while (*p == ' ' || *p == '-' || *p == '.') p++;
+    }
+    /* "(1945)" or trailing " 2015" */
+    bool has_year = false;
+    char *paren = strrchr(p, '(');
+    if (paren && isdigit((unsigned char)paren[1])) {
+        int y = atoi(paren + 1);
+        if (y > 1000 && y < 2200) { *year = (int16_t)y; *paren = 0; has_year = true; }
+    } else {
+        size_t l = strlen(p);
+        if (l > 5 && isdigit((unsigned char)p[l - 1]) && p[l - 5] == ' ') {
+            int y = atoi(p + l - 4);
+            if (y > 1000 && y < 2200) { *year = (int16_t)y; p[l - 5] = 0; has_year = true; }
+        }
+    }
+    size_t l = strlen(p);
+    while (l && (p[l - 1] == ' ' || p[l - 1] == '-')) p[--l] = 0;
+    char *dash = strstr(p, " - ");
+    char *last = NULL;
+    for (char *q = dash; q; q = strstr(q + 3, " - ")) last = q;
+    if (last) {
+        *last = 0;
+        copy(title, tn, p);
+        copy(author, an, last + 3);
+        return has_year;
+    }
+    copy(title, tn, p);
     return false;
 }
 
-/* Value of attribute 'attr' inside the tag starting at 'tag'. */
-static bool xml_attr(const char *tag, const char *attr, char *out, size_t n)
+void books_number_label(const struct book *b, char *out, size_t n)
 {
-    const char *end = strchr(tag, '>');
-    size_t al = strlen(attr);
-    for (const char *p = tag; p && p < end; p++) {
-        if (!strncmp(p, attr, al) && (p == tag || isspace((unsigned char)p[-1]))) {
-            const char *q = p + al;
-            while (isspace((unsigned char)*q)) q++;
-            if (*q != '=') continue;
-            q++;
-            while (isspace((unsigned char)*q)) q++;
-            char quote = *q;
-            if (quote != '"' && quote != '\'') continue;
-            const char *v = q + 1, *ve = strchr(v, quote);
-            if (!ve || ve > end) return false;
-            xml_text(out, n, v, ve);
-            return true;
-        }
-    }
-    return false;
+    if (b->idx_major < 0) { if (n) out[0] = 0; return; }
+    static const char *const names[] = { "", "Book", "Volume", "Chapter", "Part", "#" };
+    const char *w = names[b->unit < ARRAY_SIZE(names) ? b->unit : 0];
+    if (!*w) w = "Book";
+    const char *sep = b->unit == SU_ISSUE ? "" : " ";
+    if (b->idx_minor >= 0) ksnprintf(out, n, "%s%s%ld.%ld", w, sep, (long)b->idx_major, (long)b->idx_minor);
+    else ksnprintf(out, n, "%s%s%ld", w, sep, (long)b->idx_major);
 }
 
-/* Find a tag <...name ...> whose attribute attr == value. */
-static const char *xml_find_tag(const char *xml, const char *name, const char *attr, const char *value)
-{
-    size_t nl = strlen(name);
-    for (const char *p = strchr(xml, '<'); p; p = strchr(p + 1, '<')) {
-        const char *q = p + 1, *colon = q;
-        while (*colon && *colon != ':' && *colon != '>' && !isspace((unsigned char)*colon)) colon++;
-        if (*colon == ':') q = colon + 1;
-        if (strncmp(q, name, nl) || !isspace((unsigned char)q[nl])) continue;
-        char v[160];
-        if (!attr) return p;
-        if (xml_attr(p, attr, v, sizeof(v))) {
-            if (!strcmp(attr, "properties") ? strstr(v, value) != NULL : !strcmp(v, value))
-                return p;
-        }
-    }
-    return NULL;
-}
+/* ------------------------------------------------------------ metadata */
 
-static void url_decode(char *s)
+static void probe(struct book *b)
 {
-    char *o = s;
-    for (; *s; s++) {
-        if (*s == '%' && isxdigit((unsigned char)s[1]) && isxdigit((unsigned char)s[2])) {
-            char h[3] = { s[1], s[2], 0 };
-            *o++ = (char)strtol(h, NULL, 16);
-            s += 2;
-        } else {
-            *o++ = *s;
-        }
-    }
-    *o = '\0';
-}
-
-/* ------------------------------------------------------------ EPUB metadata */
-
-static void title_from_filename(struct book *b)
-{
+    char err[96];
+    struct doc *d = doc_probe(b->path, err, sizeof(err));
+    if (!d) { LOGW("%s: %s", b->path, err); return; }
+    const struct doc_meta *m = doc_meta(d);
+    /* a title equal to the file name is not metadata */
     const char *base = strrchr(b->path, '/');
     base = base ? base + 1 : b->path;
-    copy(b->title, sizeof(b->title), base);
-    char *dot = strrchr(b->title, '.');
-    if (dot) *dot = '\0';
-    for (char *p = b->title; *p; p++) if (*p == '_') *p = ' ';
-}
-
-static void read_epub(struct book *b)
-{
-    char err[64];
-    struct zip *z = zip_open(b->path, err, sizeof(err));
-    if (!z) { LOGW("%s: %s", b->path, err); return; }
-    char *container = zip_read_name(z, "META-INF/container.xml", NULL);
-    char opf_path[160] = "";
-    if (container) {
-        const char *rf = xml_find_tag(container, "rootfile", NULL, NULL);
-        if (rf) xml_attr(rf, "full-path", opf_path, sizeof(opf_path));
-        free(container);
+    /* A file named "[NN - ]Title - Author (Year)" was named by the user on
+     * purpose: its title and author win over the (often messy) metadata. */
+    if (!b->curated) {
+        if (m->title[0] && strncmp(m->title, base, strlen(m->title))) copy(b->title, sizeof(b->title), m->title);
+        if (m->author[0]) copy(b->author, sizeof(b->author), m->author);
+    } else if (!b->author[0] && m->author[0]) {
+        copy(b->author, sizeof(b->author), m->author);
     }
-    char *opf = opf_path[0] ? zip_read_name(z, opf_path, NULL) : NULL;
-    if (!opf) {
-        LOGW("%s: no OPF package document (%s)", b->path, opf_path[0] ? opf_path : "no container.xml");
-        zip_close(z);
-        return;
+    copy(b->language, sizeof(b->language), m->language);
+    copy(b->meta_series, sizeof(b->meta_series), m->series);
+    copy(b->meta_index, sizeof(b->meta_index), m->series_index);
+    if (m->date[0] && isdigit((unsigned char)m->date[0])) {
+        int y = atoi(m->date);
+        if (y > 1000 && y < 2200 && !b->year) b->year = (int16_t)y;
     }
-    char t[160];
-    if (xml_element(opf, "title", t, sizeof(t))) copy(b->title, sizeof(b->title), t);
-    if (xml_element(opf, "creator", t, sizeof(t))) copy(b->author, sizeof(b->author), t);
-
-    /* Cover: EPUB 3 properties="cover-image", EPUB 2 <meta name="cover">. */
-    char href[160] = "";
-    const char *item = xml_find_tag(opf, "item", "properties", "cover-image");
-    if (!item) {
-        const char *meta = xml_find_tag(opf, "meta", "name", "cover");
-        char id[96];
-        if (meta && xml_attr(meta, "content", id, sizeof(id)))
-            item = xml_find_tag(opf, "item", "id", id);
+    b->rtl = m->rtl;
+    b->manga = m->manga;
+    if (doc_cover_href(d)) {
+        copy(b->cover_href, sizeof(b->cover_href), doc_cover_href(d));
+        b->has_cover = true;
+    } else if (doc_kind(d) == DOC_FIXED) {
+        b->has_cover = true;                   /* page 1 */
     }
-    if (!item) item = xml_find_tag(opf, "item", "id", "cover-image");
-    if (!item) item = xml_find_tag(opf, "item", "id", "cover");
-    if (item && xml_attr(item, "href", href, sizeof(href))) {
-        url_decode(href);
-        char full[160];
-        const char *slash = strrchr(opf_path, '/');
-        if (slash) ksnprintf(full, sizeof(full), "%.*s/%s", (int)(slash - opf_path), opf_path, href);
-        else copy(full, sizeof(full), href);
-        if (zip_find(z, full) >= 0) {
-            copy(b->cover_href, sizeof(b->cover_href), full);
-            b->has_cover = true;
-        }
-    }
-    free(opf);
-    zip_close(z);
+    doc_close(d);
 }
 
 /* ------------------------------------------------------------ index cache */
-
-struct cached { char *line; };
 
 static char *index_data;
 
@@ -239,10 +249,11 @@ static const char *cache_lookup(const char *path, uint32_t size, uint64_t mtime)
 {
     if (!index_data) return NULL;
     size_t pl = strlen(path);
-    for (const char *l = index_data; *l; ) {
+    for (const char *l = index_data; *l;) {
         const char *nl = strchr(l, '\n');
         if (!strncmp(l, path, pl) && l[pl] == '\t') {
-            unsigned long s = 0; unsigned long long m = 0;
+            unsigned long s = 0;
+            unsigned long long m = 0;
             if (sscanf(l + pl + 1, "%lu\t%llu", &s, &m) == 2 && s == size && m == mtime) return l;
         }
         if (!nl) break;
@@ -251,24 +262,40 @@ static const char *cache_lookup(const char *path, uint32_t size, uint64_t mtime)
     return NULL;
 }
 
+enum { F_PATH, F_SIZE, F_MTIME, F_TITLE, F_AUTHOR, F_COVER, F_HASCOVER, F_LANG, F_MSERIES, F_MINDEX, F_YEAR,
+       F_RTL, F_MANGA, F_COUNT };
+
 static void from_cache(struct book *b, const char *line)
 {
-    /* path \t size \t mtime \t title \t author \t cover_href */
-    const char *f[6];
+    const char *f[F_COUNT];
     int n = 0;
     f[n++] = line;
-    for (const char *p = line; *p && *p != '\n' && n < 6; p++)
+    for (const char *p = line; *p && *p != '\n' && n < F_COUNT; p++)
         if (*p == '\t') f[n++] = p + 1;
-    if (n < 6) return;
-    #define FIELD(i, dst) do { const char *e = strpbrk(f[i], "\t\n");                     \
-        size_t l = e ? (size_t)(e - f[i]) : strlen(f[i]);                                   \
-        if (l >= sizeof(dst)) l = sizeof(dst) - 1;                                          \
+    if (n < F_COUNT) return;
+#define FIELD(i, dst) do { const char *e = strpbrk(f[i], "\t\n");             \
+        size_t l = e ? (size_t)(e - f[i]) : strlen(f[i]);                       \
+        if (l >= sizeof(dst)) l = sizeof(dst) - 1;                              \
         memcpy(dst, f[i], l); dst[l] = '\0'; } while (0)
-    FIELD(3, b->title);
-    FIELD(4, b->author);
-    FIELD(5, b->cover_href);
-    #undef FIELD
-    b->has_cover = b->cover_href[0] != '\0';
+    FIELD(F_TITLE, b->title);
+    FIELD(F_AUTHOR, b->author);
+    FIELD(F_COVER, b->cover_href);
+    FIELD(F_LANG, b->language);
+    FIELD(F_MSERIES, b->meta_series);
+    FIELD(F_MINDEX, b->meta_index);
+#undef FIELD
+    b->has_cover = f[F_HASCOVER][0] == '1';
+    int y = atoi(f[F_YEAR]);
+    if (y) b->year = (int16_t)y;
+    b->rtl = f[F_RTL][0] == '1';
+    b->manga = f[F_MANGA][0] == '1';
+}
+
+static void clean(char *dst, size_t n, const char *s)
+{
+    size_t o = 0;
+    for (; *s && o + 1 < n; s++) dst[o++] = (*s == '\t' || *s == '\n' || *s == '\r') ? ' ' : *s;
+    dst[o] = 0;
 }
 
 static void save_index(void)
@@ -276,11 +303,17 @@ static void save_index(void)
     vfs_mkdir_p(CACHE_DIR, 0755);
     int fd = open(INDEX_FILE ".tmp", O_WRONLY | O_CREAT | O_TRUNC, 0644);
     if (fd < 0) return;
+    write(fd, INDEX_VER "\n", sizeof(INDEX_VER));
     for (int i = 0; i < nbooks; i++) {
-        char line[700];
-        int l = ksnprintf(line, sizeof(line), "%s\t%lu\t%llu\t%s\t%s\t%s\n", books[i].path,
-                          (unsigned long)books[i].size, (unsigned long long)books[i].mtime, books[i].title,
-                          books[i].author, books[i].cover_href);
+        const struct book *b = &books[i];
+        char t[160], a[96], s[96];
+        clean(t, sizeof(t), b->title);
+        clean(a, sizeof(a), b->author);
+        clean(s, sizeof(s), b->meta_series);
+        char line[1200];
+        int l = ksnprintf(line, sizeof(line), "%s\t%lu\t%llu\t%s\t%s\t%s\t%d\t%s\t%s\t%s\t%d\t%d\t%d\n", b->path,
+                          (unsigned long)b->size, (unsigned long long)b->mtime, t, a, b->cover_href, b->has_cover,
+                          b->language, s, b->meta_index, b->year, b->rtl, b->manga);
         if (l > 0 && l < (int)sizeof(line)) write(fd, line, (size_t)l);
     }
     close(fd);
@@ -298,18 +331,21 @@ static void scan(const char *dir, int depth)
     struct vfs_dirent de;
     while (vfs_readdir(d, &de) > 0 && nbooks < MAX_BOOKS) {
         if (de.name[0] == '.') continue;
-        char path[224];
-        ksnprintf(path, sizeof(path), "%s/%s", dir, de.name);
-        if (de.type == DT_DIR) {
-            if (depth < 4) scan(path, depth + 1);
+        char path[320];
+        if (ksnprintf(path, sizeof(path), "%s/%s", dir, de.name) >= (int)sizeof(path)) {
+            LOGW("path too long, skipped: %s/%s", dir, de.name);
             continue;
         }
-        size_t l = strlen(de.name);
-        if (l < 6 || strcasecmp(de.name + l - 5, ".epub")) continue;
+        if (de.type == DT_DIR) {
+            if (depth < 6) scan(path, depth + 1);
+            continue;
+        }
+        const char *fmt = doc_format_of(path);
+        if (!fmt) continue;
         struct stat st;
         if (stat(path, &st) < 0) continue;
         if (nbooks == cap) {
-            int nc = cap ? cap * 2 : 64;
+            int nc = cap ? cap * 2 : 128;
             struct book *nb = realloc(books, (size_t)nc * sizeof(*nb));
             if (!nb) break;
             books = nb;
@@ -318,25 +354,216 @@ static void scan(const char *dir, int depth)
         struct book *b = &books[nbooks];
         memset(b, 0, sizeof(*b));
         copy(b->path, sizeof(b->path), path);
-        strcpy(b->format, "epub");
+        copy(b->format, sizeof(b->format), fmt);
+        copy(b->kind, sizeof(b->kind), doc_format_kind(fmt));
         b->size = (uint32_t)st.st_size;
         b->mtime = (uint64_t)st.st_mtime;
-        title_from_filename(b);
+        b->idx_major = b->idx_minor = -1;
+        /* folder relative to ~/Books */
+        const char *rel = path + strlen(GX_BOOKS_DIR);
+        if (*rel == '/') rel++;
+        const char *slash = strrchr(rel, '/');
+        if (slash) {
+            const char *prev = slash;
+            while (prev > rel && prev[-1] != '/') prev--;
+            ksnprintf(b->folder, sizeof(b->folder), "%.*s", (int)(slash - prev), prev);
+        }
+        /* defaults from the file name; metadata overrides */
+        char stem[320];
+        copy(stem, sizeof(stem), slash ? slash + 1 : rel);
+        char *dot = strrchr(stem, '.');
+        if (dot && dot != stem) *dot = 0;
+        if (!strcasecmp(fmt, "kepub")) { dot = strrchr(stem, '.'); if (dot) *dot = 0; }
+        b->curated = meta_from_name(stem, b->title, sizeof(b->title), b->author, sizeof(b->author), &b->year);
         const char *c = cache_lookup(path, b->size, b->mtime);
         if (c) {
             from_cache(b, c);
+            if (b->curated) {             /* the file name still wins */
+                char t[160], a[96];
+                int16_t y = 0;
+                meta_from_name(stem, t, sizeof(t), a, sizeof(a), &y);
+                copy(b->title, sizeof(b->title), t);
+                if (a[0]) copy(b->author, sizeof(b->author), a);
+                if (y) b->year = y;
+            }
         } else {
-            read_epub(b);
+            probe(b);
             parsed++;
+            runtime_keepalive();
+            if (parsed % 25 == 0) LOGI("indexing: %d new files read...", parsed);
         }
+        if (!strcmp(b->kind, "comic")) {
+            /* comics keep their file name as the title: "Chapter 04.5 Extra" */
+            const char *base = slash ? slash + 1 : rel;
+            if (!b->title[0] || !strcmp(b->title, stem) || b->folder[0]) {
+                copy(b->title, sizeof(b->title), base);
+                char *e = strrchr(b->title, '.');
+                if (e && e != b->title) *e = 0;
+            }
+        }
+        b->unit = number_from_name(stem, &b->idx_major, &b->idx_minor);
         nbooks++;
     }
     vfs_closedir(d);
 }
 
+/* ------------------------------------------------------------ series */
+
+static int cmp_number(const struct book *x, const struct book *y)
+{
+    bool nx = x->idx_major >= 0, ny = y->idx_major >= 0;
+    if (nx != ny) return nx ? -1 : 1;                  /* numbered first */
+    if (nx) {
+        if (x->idx_major != y->idx_major) return x->idx_major < y->idx_major ? -1 : 1;
+        if (x->idx_minor != y->idx_minor) return x->idx_minor < y->idx_minor ? -1 : 1;
+    }
+    return doc_natcmp(x->title, y->title);
+}
+
+static const struct series *g_sort_series;
+static int by_series_order(const void *a, const void *b)
+{
+    (void)g_sort_series;
+    return cmp_number(&books[*(const int *)a], &books[*(const int *)b]);
+}
+
+static int by_series_name(const void *a, const void *b)
+{
+    const char *x = ((const struct series *)a)->name, *y = ((const struct series *)b)->name;
+    if (!strncasecmp(x, "the ", 4)) x += 4;
+    if (!strncasecmp(y, "the ", 4)) y += 4;
+    return doc_natcmp(x, y);
+}
+
+static void free_series(void)
+{
+    for (int i = 0; i < nseries; i++) free(series[i].books);
+    free(series);
+    series = NULL;
+    nseries = 0;
+}
+
+static struct series *series_get(const char *name)
+{
+    for (int i = 0; i < nseries; i++)
+        if (!strcasecmp(series[i].name, name)) return &series[i];
+    struct series *ns = realloc(series, sizeof(*ns) * (size_t)(nseries + 1));
+    if (!ns) return NULL;
+    series = ns;
+    struct series *s = &series[nseries++];
+    memset(s, 0, sizeof(*s));
+    copy(s->name, sizeof(s->name), name);
+    return s;
+}
+
+static void build_series(void)
+{
+    free_series();
+    /* 1. Folders whose files are mostly numbered are series. */
+    for (int i = 0; i < nbooks; i++) { books[i].series[0] = 0; books[i].folder_series = false; }
+    for (int i = 0; i < nbooks; i++) {
+        struct book *b = &books[i];
+        if (!b->folder[0] || b->series[0]) continue;
+        int total = 0, numbered = 0;
+        for (int k = 0; k < nbooks; k++) {
+            /* same parent directory */
+            const char *s1 = strrchr(b->path, '/'), *s2 = strrchr(books[k].path, '/');
+            if (s1 - b->path != s2 - books[k].path || strncmp(b->path, books[k].path, (size_t)(s1 - b->path))) continue;
+            total++;
+            if (books[k].idx_major >= 0 || books[k].meta_series[0]) numbered++;
+        }
+        bool is_series = numbered * 2 >= total && numbered > 0;
+        for (int k = 0; k < nbooks; k++) {
+            const char *s1 = strrchr(b->path, '/'), *s2 = strrchr(books[k].path, '/');
+            if (s1 - b->path != s2 - books[k].path || strncmp(b->path, books[k].path, (size_t)(s1 - b->path))) continue;
+            if (is_series) { copy(books[k].series, sizeof(books[k].series), b->folder); books[k].folder_series = true; }
+            else books[k].series[0] = 1;              /* visited, not a series (cleared below) */
+        }
+    }
+    for (int i = 0; i < nbooks; i++) {
+        struct book *b = &books[i];
+        if (b->series[0] == 1) b->series[0] = 0;
+        /* 2. Metadata series for books not organised in a series folder. */
+        if (!b->series[0] && b->meta_series[0]) {
+            copy(b->series, sizeof(b->series), b->meta_series);
+            if (b->idx_major < 0 && b->meta_index[0]) {
+                int32_t a, c;
+                if (parse_number(b->meta_index, &a, &c)) {
+                    b->idx_major = a;
+                    /* calibre writes "2.0" for book 2 */
+                    b->idx_minor = c == 0 ? -1 : c;
+                    b->unit = !strcmp(b->kind, "comic") ? SU_ISSUE : SU_BOOK;
+                }
+            }
+        }
+        /* inside a series folder, a book without a number in its name may
+         * still have one in its metadata */
+        if (b->series[0] && b->idx_major < 0 && b->meta_index[0] && !strcasecmp(b->meta_series, b->series)) {
+            int32_t a, c;
+            if (parse_number(b->meta_index, &a, &c)) { b->idx_major = a; b->idx_minor = c == 0 ? -1 : c; b->unit = SU_BOOK; }
+        }
+        if (!b->series[0]) continue;
+        struct series *s = series_get(b->series);
+        if (!s) continue;
+        int *nb = realloc(s->books, sizeof(int) * (size_t)(s->count + 1));
+        if (!nb) continue;
+        s->books = nb;
+        s->books[s->count++] = i;
+    }
+    /* A series known only from one book's metadata (often a publisher's
+     * imprint, "S.F. Masterworks") is not shown as a series. */
+    for (int i = 0; i < nseries; i++) {
+        struct series *s = &series[i];
+        if (s->count == 1 && strcasecmp(books[s->books[0]].folder, s->name) &&
+            !books[s->books[0]].folder_series) {
+            books[s->books[0]].series[0] = 0;
+            free(s->books);
+            series[i] = series[--nseries];
+            i--;
+        }
+    }
+    for (int i = 0; i < nseries; i++) {
+        struct series *s = &series[i];
+        qsort(s->books, (size_t)s->count, sizeof(int), by_series_order);
+        int comics = 0;
+        for (int k = 0; k < s->count; k++) if (!strcmp(books[s->books[k]].kind, "comic")) comics++;
+        copy(s->kind, sizeof(s->kind), comics * 2 > s->count ? "comic" : books[s->books[0]].kind);
+    }
+    qsort(series, (size_t)nseries, sizeof(*series), by_series_name);
+}
+
+int books_series_count(void) { return nseries; }
+const struct series *books_series_at(int i) { return i >= 0 && i < nseries ? &series[i] : NULL; }
+
+const struct series *books_series_of(const char *path)
+{
+    const struct book *b = books_find(path);
+    if (!b || !b->series[0]) return NULL;
+    for (int i = 0; i < nseries; i++)
+        if (!strcasecmp(series[i].name, b->series)) return &series[i];
+    return NULL;
+}
+
+const struct book *books_series_next(const char *path, int dir)
+{
+    const struct series *s = books_series_of(path);
+    if (!s) return NULL;
+    for (int k = 0; k < s->count; k++) {
+        if (strcmp(books[s->books[k]].path, path)) continue;
+        int j = k + (dir < 0 ? -1 : 1);
+        return j >= 0 && j < s->count ? &books[s->books[j]] : NULL;
+    }
+    return NULL;
+}
+
+/* ------------------------------------------------------------ scan entry */
+
 static int by_title(const void *a, const void *b)
 {
-    return strcasecmp(((const struct book *)a)->title, ((const struct book *)b)->title);
+    const char *x = ((const struct book *)a)->title, *y = ((const struct book *)b)->title;
+    if (!strncasecmp(x, "the ", 4)) x += 4;
+    if (!strncasecmp(y, "the ", 4)) y += 4;
+    return doc_natcmp(x, y);
 }
 
 int books_scan(void)
@@ -344,10 +571,11 @@ int books_scan(void)
     kmutex_lock(&lock);
     uint64_t t0 = uptime_us();
     vfs_mkdir_p(GX_BOOKS_DIR, 0755);
-    index_data = malloc(512 * 1024);
+    index_data = malloc(2 * 1024 * 1024);
     if (index_data) {
-        ssize_t n = vfs_read_file(INDEX_FILE, index_data, 512 * 1024 - 1);
+        ssize_t n = vfs_read_file(INDEX_FILE, index_data, 2 * 1024 * 1024 - 1);
         index_data[n > 0 ? n : 0] = '\0';
+        if (strncmp(index_data, INDEX_VER, strlen(INDEX_VER))) index_data[0] = 0;   /* old format */
     }
     nbooks = 0;
     parsed = 0;
@@ -355,12 +583,19 @@ int books_scan(void)
     free(index_data);
     index_data = NULL;
     qsort(books, (size_t)nbooks, sizeof(*books), by_title);
+    build_series();
     if (parsed) save_index();
-    LOGI("%d books in %s (%d read, %d from cache) in %lu ms", nbooks, GX_BOOKS_DIR, parsed, nbooks - parsed,
+    int kinds[3] = { 0 };
+    for (int i = 0; i < nbooks; i++)
+        kinds[!strcmp(books[i].kind, "book") ? 0 : !strcmp(books[i].kind, "comic") ? 1 : 2]++;
+    LOGI("%d files in %s (%d books, %d comics, %d documents; %d series), %d read, %d from cache, in %lu ms",
+         nbooks, GX_BOOKS_DIR, kinds[0], kinds[1], kinds[2], nseries, parsed, nbooks - parsed,
          (unsigned long)((uptime_us() - t0) / 1000));
     kmutex_unlock(&lock);
     return nbooks;
 }
+
+/* ------------------------------------------------------------ covers */
 
 static uint32_t hash(const char *s)
 {
@@ -378,20 +613,12 @@ struct gfx_image *books_cover(const char *path, int w, int h)
               (unsigned long)b->mtime, w, h);
     struct gfx_image *img = gfx_image_load(cpath, NULL, 0);
     if (img) return img;
-    struct zip *z = zip_open(path, NULL, 0);
-    size_t len;
-    void *data = z ? zip_read_name(z, b->cover_href, &len) : NULL;
-    zip_close(z);
-    if (!data) return NULL;
-    char err[64];
-    struct gfx_image *full = gfx_image_decode(data, len, err, sizeof(err));
-    free(data);
-    if (!full) {
-        LOGW("%s: cover %s: %s", path, b->cover_href, err);
-        return NULL;
-    }
-    img = gfx_image_fit(full, w, h);
-    gfx_image_free(full);
+    char err[96];
+    struct doc *d = doc_probe(path, err, sizeof(err));
+    if (!d) { LOGW("%s: cover: %s", path, err); return NULL; }
+    runtime_keepalive();
+    img = doc_cover(d, w, h);
+    doc_close(d);
     if (img) {
         vfs_mkdir_p(COVER_DIR, 0755);
         if (gfx_image_save_pgm(img, cpath) < 0) LOGD("could not cache %s", cpath);

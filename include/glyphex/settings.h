@@ -30,7 +30,12 @@ enum setting_type {
 struct setting_option {
     const char *value;
     const char *label;
+    const char *group;      /* optional: options with groups are picked in two steps
+                               (group, then option), e.g. region -> city */
+    const char *detail;     /* optional second line, e.g. "UTC−05:00 · now 10:42" */
 };
+
+#define SETTINGS_MAX_OPTIONS 320
 
 struct setting {
     const char *key;            /* "light.brightness" */

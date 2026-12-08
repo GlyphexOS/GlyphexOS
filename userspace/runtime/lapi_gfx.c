@@ -8,6 +8,7 @@
 #include "runtime_internal.h"
 #include <glyphex/fb.h>
 #include <glyphex/gfx.h>
+#include <glyphex/ttf.h>
 #include <glyphex/zip.h>
 #include <glyphex/packages.h>
 #include <glyphex/books.h>
@@ -16,6 +17,7 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 
 #define FONT_MT  "gx.font"
 #define IMAGE_MT "gx.image"
@@ -35,45 +37,174 @@ static int gray_arg(lua_State *L, int i, int def)
 
 /* ------------------------------------------------------------ fonts */
 
-static const struct pfont *check_font(lua_State *L, int i)
+/* A font is either a built-in bitmap UI font or a TrueType font (ttf.h). */
+struct lfont { struct gxfont f; };
+
+static const struct gxfont *check_font(lua_State *L, int i)
 {
-    const struct pfont **f = luaL_checkudata(L, i, FONT_MT);
-    return *f;
+    struct lfont *lf = luaL_checkudata(L, i, FONT_MT);
+    return &lf->f;
 }
 
+static int push_font(lua_State *L, const struct pfont *pf, struct tfont *tf)
+{
+    struct lfont *lf = lua_newuserdatauv(L, sizeof(*lf), 0);
+    lf->f.pf = pf;
+    lf->f.tf = tf;
+    luaL_setmetatable(L, FONT_MT);
+    return 1;
+}
+
+static int f_gc(lua_State *L)
+{
+    struct lfont *lf = luaL_checkudata(L, 1, FONT_MT);
+    if (lf->f.tf) ttf_font_free(lf->f.tf);
+    lf->f.tf = NULL;
+    return 0;
+}
+
+/* Options table: { bold =, italic =, darken = 0..4 } */
+static void font_opts(lua_State *L, int i, bool *bold, bool *italic, int *darken)
+{
+    if (!lua_istable(L, i)) return;
+    lua_getfield(L, i, "bold"); if (!lua_isnil(L, -1)) *bold = lua_toboolean(L, -1); lua_pop(L, 1);
+    lua_getfield(L, i, "italic"); if (!lua_isnil(L, -1)) *italic = lua_toboolean(L, -1); lua_pop(L, 1);
+    lua_getfield(L, i, "darken"); if (!lua_isnil(L, -1)) *darken = (int)lua_tointeger(L, -1); lua_pop(L, 1);
+}
+
+/* gx.font.get(size, [bold], [family="sans"], [italic]): the built-in UI font,
+ * or an installed TrueType family by name ("Noto Serif"). */
 static int f_get(lua_State *L)
 {
     int size = (int)luaL_optinteger(L, 1, 28);
     bool bold = lua_toboolean(L, 2);
     const char *family = luaL_optstring(L, 3, "sans");
-    const struct pfont **ud = lua_newuserdatauv(L, sizeof(*ud), 0);
-    *ud = gfx_font(family, size, bold);
-    luaL_setmetatable(L, FONT_MT);
+    bool italic = lua_toboolean(L, 4);
+    if (strcasecmp(family, "sans") && strcasecmp(family, "ui")) {
+        struct tfont *tf = ttf_family_font(family, (float)size, bold, italic, 0);
+        if (tf) return push_font(L, NULL, tf);
+    }
+    return push_font(L, gfx_font("sans", size, bold), NULL);
+}
+
+/* gx.font.family(name, px, [opts]) -> font or nil, err */
+static int f_family(lua_State *L)
+{
+    const char *name = luaL_checkstring(L, 1);
+    float px = (float)luaL_checknumber(L, 2);
+    bool bold = false, italic = false;
+    int darken = 0;
+    font_opts(L, 3, &bold, &italic, &darken);
+    struct tfont *tf = ttf_family_font(name, px, bold, italic, darken);
+    if (!tf) { lua_pushnil(L); lua_pushfstring(L, "no font family '%s'", name); return 2; }
+    return push_font(L, NULL, tf);
+}
+
+/* gx.font.load(path_or_data, px, [opts]): a font file, or font bytes when
+ * opts.data is true (e.g. a font embedded in a book). */
+static int f_load(lua_State *L)
+{
+    size_t len;
+    const char *src = luaL_checklstring(L, 1, &len);
+    float px = (float)luaL_checknumber(L, 2);
+    bool bold = false, italic = false, is_data = false;
+    int darken = 0;
+    font_opts(L, 3, &bold, &italic, &darken);
+    if (lua_istable(L, 3)) { lua_getfield(L, 3, "data"); is_data = lua_toboolean(L, -1); lua_pop(L, 1); }
+    char err[96] = "";
+    struct tface *face;
+    if (is_data) {
+        void *copy = malloc(len);
+        if (!copy) return luaL_error(L, "out of memory");
+        memcpy(copy, src, len);
+        face = ttf_face_from_memory(copy, len, 0, "embedded", err, sizeof(err));
+        if (!face) free(copy);
+    } else {
+        face = ttf_face_load(src, err, sizeof(err));
+    }
+    if (!face) { lua_pushnil(L); lua_pushstring(L, err); return 2; }
+    struct tfont *tf = ttf_font(face, px, (bold ? TTF_SYNTH_BOLD : 0) | (italic ? TTF_SYNTH_ITALIC : 0), darken);
+    ttf_face_unref(face);
+    if (!tf) { lua_pushnil(L); lua_pushstring(L, "cannot create font"); return 2; }
+    return push_font(L, NULL, tf);
+}
+
+/* gx.font.families([rescan]) -> { {name, bold, italic, bold_italic, user}, ... } */
+static int f_families(lua_State *L)
+{
+    if (lua_toboolean(L, 1)) ttf_registry_scan();
+    int n = ttf_registry_count();
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) {
+        const struct ttf_family *fam = ttf_registry_at(i);
+        lua_createtable(L, 0, 5);
+        lua_pushstring(L, fam->name); lua_setfield(L, -2, "name");
+        lua_pushboolean(L, fam->path[1][0] != 0); lua_setfield(L, -2, "bold");
+        lua_pushboolean(L, fam->path[2][0] != 0); lua_setfield(L, -2, "italic");
+        lua_pushboolean(L, fam->path[3][0] != 0); lua_setfield(L, -2, "bold_italic");
+        lua_pushboolean(L, fam->user); lua_setfield(L, -2, "user");
+        lua_rawseti(L, -2, i + 1);
+    }
     return 1;
 }
 
-static int f_width(lua_State *L) { lua_pushinteger(L, gfx_text_width(check_font(L, 1), luaL_checkstring(L, 2))); return 1; }
-static int f_height(lua_State *L) { lua_pushinteger(L, gfx_line_height(check_font(L, 1))); return 1; }
-static int f_ascent(lua_State *L) { lua_pushinteger(L, check_font(L, 1)->ascent); return 1; }
-static int f_size(lua_State *L) { lua_pushinteger(L, check_font(L, 1)->size); return 1; }
-static int f_bold(lua_State *L) { lua_pushboolean(L, check_font(L, 1)->bold); return 1; }
+static int f_width(lua_State *L)
+{
+    size_t n;
+    const char *s = luaL_checklstring(L, 2, &n);
+    lua_pushinteger(L, gxf_width(check_font(L, 1), s, n));
+    return 1;
+}
+/* Exact (fractional) width, for justification. */
+static int f_measure(lua_State *L)
+{
+    size_t n;
+    const struct gxfont *f = check_font(L, 1);
+    const char *s = luaL_checklstring(L, 2, &n);
+    lua_pushnumber(L, f->tf ? ttf_width(f->tf, s, n) : (lua_Number)gxf_width(f, s, n));
+    return 1;
+}
+static int f_height(lua_State *L) { lua_pushinteger(L, gxf_height(check_font(L, 1))); return 1; }
+static int f_ascent(lua_State *L) { lua_pushinteger(L, gxf_ascent(check_font(L, 1))); return 1; }
+static int f_descent(lua_State *L)
+{
+    const struct gxfont *f = check_font(L, 1);
+    lua_pushinteger(L, f->tf ? ttf_descent(f->tf) : f->pf->descent);
+    return 1;
+}
+static int f_xheight(lua_State *L)
+{
+    const struct gxfont *f = check_font(L, 1);
+    lua_pushinteger(L, f->tf ? ttf_x_height(f->tf) : f->pf->ascent / 2);
+    return 1;
+}
+static int f_size(lua_State *L) { lua_pushinteger(L, gxf_size(check_font(L, 1))); return 1; }
+static int f_bold(lua_State *L) { const struct gxfont *f = check_font(L, 1); lua_pushboolean(L, f->pf ? f->pf->bold : 0); return 1; }
+static int f_is_ttf(lua_State *L) { lua_pushboolean(L, check_font(L, 1)->tf != NULL); return 1; }
+static int f_has(lua_State *L)
+{
+    const struct gxfont *f = check_font(L, 1);
+    const char *s = luaL_checkstring(L, 2);
+    uint32_t cp = utf8_next(&s);
+    lua_pushboolean(L, f->tf ? ttf_has(f->tf, cp) : cp < 256);
+    return 1;
+}
 static int f_fit(lua_State *L)
 {
-    lua_pushinteger(L, (lua_Integer)gfx_text_fit(check_font(L, 1), luaL_checkstring(L, 2),
-                                                 (int)luaL_checkinteger(L, 3)));
+    lua_pushinteger(L, (lua_Integer)gxf_fit(check_font(L, 1), luaL_checkstring(L, 2), (int)luaL_checkinteger(L, 3)));
     return 1;
 }
 static int f_lines(lua_State *L)
 {
-    lua_pushinteger(L, gfx_text_wrap(0, 0, check_font(L, 1), luaL_checkstring(L, 2),
-                                     (int)luaL_checkinteger(L, 3), (int)luaL_optinteger(L, 4, 1000), 0, 0,
-                                     false));
+    lua_pushinteger(L, gxf_text_wrap(check_font(L, 1), 0, 0, luaL_checkstring(L, 2), (int)luaL_checkinteger(L, 3),
+                                     (int)luaL_optinteger(L, 4, 1000), 0, 0, false));
     return 1;
 }
 
 static const luaL_Reg font_methods[] = {
-    { "width", f_width }, { "height", f_height }, { "ascent", f_ascent }, { "size", f_size },
-    { "bold", f_bold }, { "fit", f_fit }, { "lines", f_lines }, { NULL, NULL },
+    { "width", f_width }, { "measure", f_measure }, { "height", f_height }, { "ascent", f_ascent },
+    { "descent", f_descent }, { "xheight", f_xheight }, { "size", f_size }, { "bold", f_bold },
+    { "is_ttf", f_is_ttf }, { "has", f_has }, { "fit", f_fit }, { "lines", f_lines }, { NULL, NULL },
 };
 
 /* ------------------------------------------------------------ images */
@@ -116,8 +247,66 @@ static int i_fit(lua_State *L)
                                             (int)luaL_checkinteger(L, 3)));
 }
 
+/* img:crop(x, y, w, h) -> new image (clipped to the image) */
+static int i_crop(lua_State *L)
+{
+    struct gfx_image *src = check_image(L, 1);
+    int x = (int)luaL_checkinteger(L, 2), y = (int)luaL_checkinteger(L, 3);
+    int w = (int)luaL_checkinteger(L, 4), h = (int)luaL_checkinteger(L, 5);
+    if (x < 0) { w += x; x = 0; }
+    if (y < 0) { h += y; y = 0; }
+    if (x + w > src->w) w = src->w - x;
+    if (y + h > src->h) h = src->h - y;
+    if (w <= 0 || h <= 0) return 0;
+    struct gfx_image *img = calloc(1, sizeof(*img));
+    if (!img) return luaL_error(L, "out of memory");
+    img->w = w; img->h = h;
+    img->gray = malloc((size_t)w * (size_t)h);
+    if (!img->gray) { free(img); return luaL_error(L, "out of memory"); }
+    for (int r = 0; r < h; r++) memcpy(img->gray + (size_t)r * w, src->gray + (size_t)(y + r) * src->w + x, (size_t)w);
+    if (src->alpha) {
+        img->alpha = malloc((size_t)w * (size_t)h);
+        if (img->alpha)
+            for (int r = 0; r < h; r++) memcpy(img->alpha + (size_t)r * w, src->alpha + (size_t)(y + r) * src->w + x, (size_t)w);
+    }
+    return lapi_push_image(L, img);
+}
+
+/* img:bounds([threshold=230]) -> x, y, w, h of the content (pixels darker
+ * than threshold), ignoring isolated specks; nil for a blank image. */
+static int i_bounds(lua_State *L)
+{
+    struct gfx_image *im = check_image(L, 1);
+    int th = (int)luaL_optinteger(L, 2, 230);
+    int x0 = im->w, y0 = im->h, x1 = -1, y1 = -1;
+    for (int y = 0; y < im->h; y++) {
+        const uint8_t *row = im->gray + (size_t)y * im->w;
+        int cnt = 0, first = -1, last = -1;
+        for (int x = 0; x < im->w; x++)
+            if (row[x] < th) { cnt++; if (first < 0) first = x; last = x; }
+        if (cnt < 2) continue;
+        if (first < x0) x0 = first;
+        if (last > x1) x1 = last;
+        if (y < y0) y0 = y;
+        y1 = y;
+    }
+    if (x1 < 0) return 0;
+    lua_pushinteger(L, x0); lua_pushinteger(L, y0);
+    lua_pushinteger(L, x1 - x0 + 1); lua_pushinteger(L, y1 - y0 + 1);
+    return 4;
+}
+
+/* img:invert() in place (night mode) */
+static int i_invert(lua_State *L)
+{
+    struct gfx_image *im = check_image(L, 1);
+    for (size_t i = 0; i < (size_t)im->w * im->h; i++) im->gray[i] = (uint8_t)(255 - im->gray[i]);
+    return 0;
+}
+
 static const luaL_Reg image_methods[] = {
-    { "width", i_width }, { "height", i_height }, { "scale", i_scale }, { "fit", i_fit }, { NULL, NULL },
+    { "width", i_width }, { "height", i_height }, { "scale", i_scale }, { "fit", i_fit }, { "crop", i_crop },
+    { "bounds", i_bounds }, { "invert", i_invert }, { NULL, NULL },
 };
 
 /* gx.image.load(path): "pkg:name" loads from the package archive. */
@@ -237,27 +426,33 @@ static int s_triangle(lua_State *L)
 }
 static int s_text(lua_State *L)
 {
-    const char *s = luaL_checkstring(L, 3);
-    const struct pfont *f = check_font(L, 4);
-    if (!may_draw(L)) { lua_pushinteger(L, gfx_text_width(f, s)); return 1; }
-    lua_pushinteger(L, gfx_text(IARG(1), IARG(2), f, s, (uint8_t)gray_arg(L, 5, 0)));
+    size_t n;
+    const char *s = luaL_checklstring(L, 3, &n);
+    const struct gxfont *f = check_font(L, 4);
+    if (!may_draw(L)) { lua_pushinteger(L, gxf_width(f, s, n)); return 1; }
+    if (f->tf) {                       /* fractional x for justified text */
+        lua_pushinteger(L, (lua_Integer)ttf_draw(f->tf, (float)luaL_checknumber(L, 1), IARG(2), s, n,
+                                                 (uint8_t)gray_arg(L, 5, 0)));
+        return 1;
+    }
+    lua_pushinteger(L, gxf_text(f, IARG(1), IARG(2), s, n, (uint8_t)gray_arg(L, 5, 0)));
     return 1;
 }
 static int s_text_ellipsis(lua_State *L)
 {
     const char *s = luaL_checkstring(L, 3);
-    const struct pfont *f = check_font(L, 4);
+    const struct gxfont *f = check_font(L, 4);
     int maxw = IARG(5);
-    if (!may_draw(L)) { lua_pushinteger(L, MIN(gfx_text_width(f, s), maxw)); return 1; }
-    lua_pushinteger(L, gfx_text_ellipsis(IARG(1), IARG(2), f, s, maxw, (uint8_t)gray_arg(L, 6, 0)));
+    if (!may_draw(L)) { lua_pushinteger(L, MIN(gxf_width(f, s, strlen(s)), maxw)); return 1; }
+    lua_pushinteger(L, gxf_text_ellipsis(f, IARG(1), IARG(2), s, maxw, (uint8_t)gray_arg(L, 6, 0)));
     return 1;
 }
 static int s_text_wrap(lua_State *L)
 {
     const char *s = luaL_checkstring(L, 3);
-    const struct pfont *f = check_font(L, 4);
+    const struct gxfont *f = check_font(L, 4);
     bool draw = may_draw(L);
-    lua_pushinteger(L, gfx_text_wrap(IARG(1), IARG(2), f, s, IARG(5), (int)luaL_optinteger(L, 6, 1000),
+    lua_pushinteger(L, gxf_text_wrap(f, IARG(1), IARG(2), s, IARG(5), (int)luaL_optinteger(L, 6, 1000),
                                      (int)luaL_optinteger(L, 7, 0), (uint8_t)gray_arg(L, 8, 0), draw));
     return 1;
 }
@@ -304,7 +499,9 @@ static const luaL_Reg screen_funcs[] = {
     { "peek", s_peek }, { NULL, NULL },
 };
 
-static const luaL_Reg font_funcs[] = { { "get", f_get }, { NULL, NULL } };
+static const luaL_Reg font_funcs[] = {
+    { "get", f_get }, { "family", f_family }, { "load", f_load }, { "families", f_families }, { NULL, NULL },
+};
 static const luaL_Reg image_funcs[] = {
     { "load", img_load }, { "decode", img_decode }, { "icon", img_icon }, { "cover", img_cover },
     { NULL, NULL },
@@ -323,7 +520,7 @@ static void new_mt(lua_State *L, const char *name, const luaL_Reg *methods, lua_
 /* Expects the gx table on top of the stack. */
 void lapi_gfx_open(lua_State *L)
 {
-    new_mt(L, FONT_MT, font_methods, NULL);
+    new_mt(L, FONT_MT, font_methods, f_gc);
     new_mt(L, IMAGE_MT, image_methods, i_gc);
     luaL_newlib(L, screen_funcs);
     lua_setfield(L, -2, "screen");

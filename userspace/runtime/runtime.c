@@ -5,6 +5,7 @@
  */
 #define LOG_TAG "runtime"
 #include "runtime_internal.h"
+#include <glyphex/reading.h>
 #include <glyphex/paths.h>
 #include <glyphex/settings.h>
 #include <glyphex/config.h>
@@ -28,6 +29,7 @@
 #define MAX_STACK        4
 #define HOME_MEM_LIMIT   (96u << 20)
 #define APP_MEM_LIMIT    (48u << 20)
+#define READER_MEM_LIMIT (112u << 20)
 #define TASK_STACK_WORDS (32 * 1024)           /* 128 KB: Lua recursion uses the C stack */
 #define HANG_FG_MS       20000
 #define HANG_BG_MS       60000
@@ -312,7 +314,7 @@ static struct gx_proc *spawn(const struct package *pkg, const char *arg, char *e
     struct gx_proc *p = calloc(1, sizeof(*p));
     if (!p) { ksnprintf(err, errlen, "out of memory"); return NULL; }
     p->pkg = *pkg;
-    p->mem_limit = pkg->type == PKG_HOME ? HOME_MEM_LIMIT : APP_MEM_LIMIT;
+    p->mem_limit = pkg->type == PKG_HOME ? HOME_MEM_LIMIT : pkg->type == PKG_READER ? READER_MEM_LIMIT : APP_MEM_LIMIT;
     p->q = xQueueCreate(64, sizeof(struct gx_event));
     p->started_ms = uptime_ms();
     if (arg) ksnprintf(p->arg, sizeof(p->arg), "%s", arg);
@@ -379,6 +381,15 @@ int runtime_launch(const char *id, const char *arg, char *err, size_t errlen)
 }
 
 bool runtime_active(void) { return nstack > 0; }
+
+/* Long system work done on behalf of a process (indexing the library,
+ * opening a large PDF) tells the hang detector that progress is being made. */
+void runtime_keepalive(void)
+{
+    TaskHandle_t me = xTaskGetCurrentTaskHandle();
+    for (int i = 0; i < nstack; i++)
+        if (stack[i]->task == me) { stack[i]->busy_since = uptime_ms(); return; }
+}
 const char *runtime_home_error(void) { return home_error; }
 bool runtime_home_failed(void) { return home_failed; }
 
@@ -409,6 +420,12 @@ static bool reap(void)
         }
         char result[48];
         ksnprintf(result, sizeof(result), "%s", p->state == PS_FAILED ? "error" : p->result);
+        /* reading managers: account reading time; gx.reader.open chains to the next book */
+        char chain[320] = "";
+        if (p->pkg.type == PKG_READER) {
+            reading_session_end(p->arg);
+            if (p->state == PS_EXITED && !p->kill) ksnprintf(chain, sizeof(chain), "%s", p->chain);
+        }
         bool failed = p->state == PS_FAILED;
         char failed_id[64];
         ksnprintf(failed_id, sizeof(failed_id), "%s", p->pkg.id);
@@ -418,6 +435,13 @@ static bool reap(void)
         nstack--;
         i--;
         changed = true;
+        if (was_top && nstack > 0 && chain[0]) {
+            char err[160];
+            if (reading_open(chain, NULL, err, sizeof(err)) == 0) continue;
+            LOGW("could not open %s: %s", chain, err);
+            failed = true;
+            ksnprintf(failed_id, sizeof(failed_id), "%s", err);
+        }
         if (was_top && nstack > 0) {
             struct gx_event ev = { .type = GXE_RESUME, .time = uptime_ms(), .id = failed ? 1 : 0 };
             ksnprintf(ev.key, sizeof(ev.key), "%s", failed ? failed_id : result);

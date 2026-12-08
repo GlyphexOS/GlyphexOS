@@ -8,7 +8,7 @@ entry Lua file and usually icon.png. Everything in the directory is added
 (except hidden files and *.gxa). The manifest is checked the same way the
 device checks it, and Lua files are syntax-checked with luac if available.
 
-Install: copy the .gxa into /home/reader/Apps (apps) or /home/reader/Homes
+Install: copy the .gxa into /home/reader/Apps (apps), /home/reader/Readers (reading managers) or /home/reader/Homes
 (home managers) on the SD card.
 """
 import re
@@ -18,7 +18,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-API_LEVEL = 1
+API_LEVEL = 2
 
 
 def read_manifest(d):
@@ -38,8 +38,10 @@ def check(d, m):
     errors = []
     if not re.fullmatch(r"[A-Za-z0-9_.-]+", m.get("id", "")) or "." not in m.get("id", ""):
         errors.append("id must be reverse-DNS like com.example.myapp")
-    if m.get("type", "app") not in ("app", "home"):
-        errors.append("type must be 'app' or 'home'")
+    if m.get("type", "app") not in ("app", "home", "reader"):
+        errors.append("type must be 'app', 'home' or 'reader'")
+    if m.get("type") == "reader" and not m.get("formats"):
+        errors.append("a reading manager must list the file formats it opens: formats = epub, pdf, ...")
     if not m.get("name"):
         errors.append("name is missing")
     if int(m.get("api", "1")) > API_LEVEL:

@@ -39,7 +39,8 @@ The system handles these, so every home manager behaves the same:
 
 | You want | Use |
 |---|---|
-| the user's books | `gx.books.list()`, covers: `gx.image.cover(path, w, h)` |
+| the user's books | `gx.books.list()`, `gx.books.series()`, covers: `gx.image.cover(path, w, h)` |
+| open a book | `gx.books.open(path)` (the system picks the reading manager; you get `pause`, then `resume` when the user closes the book: re-read the list for the new progress). "Open with…": `gx.books.readers(path)` |
 | installed apps and their icons | `gx.packages.list("app")`, `gx.image.icon(id, size)` |
 | start an app | `gx.packages.launch(id)` (you get `pause`, then `resume` with `result`/`failed`) |
 | all system settings | `gx.settings.categories()`, `gx.settings.list(cat)`, `get`, `set`, `action` (see settings.md: render them generically and you show every setting, including future ones) |
