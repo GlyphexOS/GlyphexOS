@@ -633,7 +633,8 @@ void system_shutdown(const char *why)
     rc5t619_power_off();
 }
 
-static void system_restart(void)
+void system_restart(void) __attribute__((noreturn));
+void system_restart(void)
 {
     LOGI("restart requested");
     stop_everything();
@@ -664,6 +665,27 @@ static void hook_off(void) { pending |= PENDING_OFF; }
 static void hook_restart(void) { pending |= PENDING_RESTART; }
 
 static void periodic_status(void);
+
+/* Power button held 2 s: tell the user what releasing / holding on does. */
+static void power_hold_banner(void)
+{
+    int w = fb_width();
+    fb_fill_rect(0, 0, w, 110, GRAY_BLACK);
+    const struct pfont *f = gfx_font("sans", 32, true), *g = gfx_font("sans", 24, false);
+    const char *a = "Release to power off", *b = "Keep holding 5 seconds to restart";
+    gfx_text((w - gfx_text_width(f, a)) / 2, 18, f, a, GRAY_WHITE);
+    gfx_text((w - gfx_text_width(g, b)) / 2, 66, g, b, GRAY_WHITE);
+    fb_refresh(FB_TEXT);
+}
+
+/* The power button events every input loop must honour. */
+static bool power_event(const struct input_event *ev)
+{
+    if (ev->type == EV_POWER_HOLD) { power_hold_banner(); return true; }
+    if (ev->type == EV_POWER_LONG) system_shutdown("power button held");
+    if (ev->type == EV_POWER_RESTART) { LOGI("restart requested (power button held 7 s)"); system_restart(); }
+    return false;
+}
 
 /* ------------------------------------------------------------ USB: sharing the card with a computer */
 
@@ -752,7 +774,7 @@ static void usb_share_session(void)
     while (!usbms_ejected()) {
         struct input_event ev;
         input_wait(&ev, 500);
-        if (ev.type == EV_POWER_LONG) break;            /* nothing written yet: safe enough to power off later */
+        if (ev.type == EV_POWER_LONG || ev.type == EV_POWER_RESTART) break;   /* give the card back first */
         if (uptime_ms() - last > 300000) { last = uptime_ms(); LOGI("USB: still shared"); }
     }
     usbms_set_medium(false);
@@ -834,7 +856,7 @@ static void session_loop(void)
         uint32_t wait = session_tick();
         struct input_event ev;
         if (input_wait(&ev, wait)) {
-            if (ev.type == EV_POWER_LONG) system_shutdown("power button held");
+            if (power_event(&ev)) continue;
             if (!(ev.type == EV_POWER_SHORT && (int32_t)(ignore_power_until - uptime_ms()) > 0))
                 session_input(&ev);
         }
@@ -1076,7 +1098,9 @@ void init_main(void *arg)
                 bootscreen_update_battery();
                 break;
             case EV_POWER_LONG:
-                system_shutdown("power button held");
+            case EV_POWER_HOLD:
+            case EV_POWER_RESTART:
+                power_event(&ev);
                 break;
             case EV_POWER_SHORT:
                 LOGI("power button short press (hold for 2 s to power off)");

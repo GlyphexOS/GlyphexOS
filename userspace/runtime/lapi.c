@@ -274,6 +274,9 @@ static int pw_battery(lua_State *L)
     SETF_I("percent", s.percent); SETF_I("voltage_mv", s.voltage_mv); SETF_I("current_ma", s.current_ma);
     SETF_I("power_mw", s.power_mw); SETF_B("charging", s.charging); SETF_B("usb", s.usb);
     SETF_B("full", s.full); SETF_I("minutes_left", s.minutes_left); SETF_S("state", s.state);
+    SETF_B("plugged", s.plugged); SETF_B("paused", s.paused); SETF_S("note", s.note ? s.note : "");
+    lua_pushnumber(L, s.temp_dc / 10.0); lua_setfield(L, -2, "temperature");
+    SETF_I("charge_limit", settings_get_int("battery.charge_limit", 100));
     return 1;
 }
 static int pw_sleep(lua_State *L) { (void)L; session_sleep(); return 0; }

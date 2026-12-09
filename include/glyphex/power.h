@@ -34,7 +34,8 @@ int  rc5t619_read_reg(uint8_t reg, uint8_t *val);
 void rc5t619_count_enabled(int *dcdc, int *ldo);
 /* Charger state register only (cheap; for change detection). */
 int  rc5t619_read_chgstate(uint8_t *chg);
-void rc5t619_set_usb_current(int ma);      /* input current limit for USB power */
+void rc5t619_set_usb_current(int ma);
+void rc5t619_set_charging(bool on);        /* pause / resume charging (charge limit, temperature) */      /* input current limit for USB power */
 bool usb_vbus_present(void);               /* drivers/usb/usb_msc.c: cable in (SoC VBUS detector) */
 
 /* Buttons, Hall sensor, LED */
@@ -50,7 +51,9 @@ bool led_heartbeat_running(void);
 /* Events from buttons (delivered to the UI). */
 enum input_event_type { EV_NONE, EV_POWER_SHORT, EV_POWER_LONG, EV_COVER_CLOSED, EV_COVER_OPENED,
                         EV_TOUCH_DOWN, EV_TOUCH_MOVE, EV_TOUCH_UP,
-                        EV_BATTERY /* battery percentage or charging state changed */ };
+                        EV_BATTERY /* battery percentage or charging state changed */,
+                        EV_POWER_HOLD,    /* held 2 s: release = power off (EV_POWER_LONG), keep holding = restart */
+                        EV_POWER_RESTART  /* held 7 s */ };
 struct input_event {
     uint8_t  type;
     uint8_t  id;                 /* touch contact id */

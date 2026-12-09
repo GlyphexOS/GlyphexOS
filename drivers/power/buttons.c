@@ -14,7 +14,8 @@
 #include "queue.h"
 #include "timers.h"
 
-#define LONG_PRESS_MS 2000
+#define LONG_PRESS_MS 2000          /* release after this: power off */
+#define RESTART_PRESS_MS 7000       /* keep holding (5 s more): restart, like the stock firmware */
 
 static QueueHandle_t queue;
 static uint32_t dropped;
@@ -55,7 +56,7 @@ static void buttons_task(void *arg)
     bool pressed = power_button_pressed();
     bool closed = cover_closed();
     uint32_t press_start = 0;
-    bool long_sent = false;
+    bool long_sent = false, restart_sent = false;
     /* A button that reads "pressed" at boot (held, or a pin problem) is
      * ignored until it has been released once, so it cannot power us off. */
     bool armed = !pressed;
@@ -78,13 +79,20 @@ static void buttons_task(void *arg)
             LOGI("power button pressed");
         } else if (p && pressed && !long_sent && uptime_ms() - press_start >= LONG_PRESS_MS) {
             long_sent = true;
-            LOGI("power button held %u ms -> long press", LONG_PRESS_MS);
-            post_simple(EV_POWER_LONG);
+            restart_sent = false;
+            LOGI("power button held %u ms: release to power off, keep holding to restart", LONG_PRESS_MS);
+            post_simple(EV_POWER_HOLD);
+        } else if (p && pressed && long_sent && !restart_sent && uptime_ms() - press_start >= RESTART_PRESS_MS) {
+            restart_sent = true;
+            LOGI("power button held %u ms -> restart", RESTART_PRESS_MS);
+            post_simple(EV_POWER_RESTART);
         } else if (!p && pressed) {
             uint32_t held = uptime_ms() - press_start;
             LOGI("power button released after %lu ms", (unsigned long)held);
             if (!long_sent)
                 post_simple(EV_POWER_SHORT);
+            else if (!restart_sent)
+                post_simple(EV_POWER_LONG);          /* released between 2 and 7 s: power off */
         }
         pressed = p;
 

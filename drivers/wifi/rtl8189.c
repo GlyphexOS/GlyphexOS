@@ -192,11 +192,19 @@ static bool use_cmd53(uint32_t a)
     if (!(a >> 16) && (a & 0xFFFF) < 0x100) return false;
     return true;
 }
+/* Reads of baseband registers (0x800-0xFFF) with CMD53 time out on this chip
+ * (0.4.1 log: 2 s per channel change): read those with CMD52 bytes. */
+static bool read_cmd53(uint32_t a)
+{
+    if (!use_cmd53(a)) return false;
+    uint32_t o = a & 0xFFFF;
+    return (a >> 16) || o < 0x800 || o > 0xFFF;
+}
 
 static uint32_t rd32(uint32_t a)
 {
     uint32_t v = 0;
-    if (!use_cmd53(a) || cmd53(ftaddr(a >> 16 ? DEV_LOCAL : DEV_IOREG, a & 0xFFFF), false, &v, 4) < 0)
+    if (!read_cmd53(a) || cmd53(ftaddr(a >> 16 ? DEV_LOCAL : DEV_IOREG, a & 0xFFFF), false, &v, 4) < 0)
         v = (uint32_t)rd8(a) | (uint32_t)rd8(a + 1) << 8 | (uint32_t)rd8(a + 2) << 16 | (uint32_t)rd8(a + 3) << 24;
     return v;
 }
@@ -556,8 +564,16 @@ static int mac_init(char *err, size_t n)
     wr8(REG_HWSEQ_CTRL, 0xFF);
     wr8(REG_BCN_CTRL, 0x10);                     /* no TSF update until we have a BSS */
     wr8(REG_SECCFG, 0);
-    wr32(REG_CR, 0x0B0002FF);                    /* DMA + MAC on, network type: none yet */
-    wr8(LOCAL(SDIO_HIMR), 0);                    /* we poll */
+    wr8(0x0577, 0x03);                           /* secondary CCA */
+    wr8(0x0976, 0x00);
+    wr32(0x04CC, 0x0201FFFF);                    /* BAR mode */
+    wr8(0x0524, 0x0F);                           /* RD_CTRL */
+    wr8(0x0525, 0xCF);
+    wr8(REG_LBK_BF_HD, 0x80);
+    wr32(REG_CR, 0x0B0202FF);                    /* DMA + MAC TX/RX on, network type infrastructure (vendor value) */
+    wr32(LOCAL(SDIO_TX_CTRL), rd32(LOCAL(SDIO_TX_CTRL)) & 0x0000FFF8);
+    wr32(LOCAL(SDIO_HIMR), 0x01);                /* RX request latches in HISR (we poll it) */
+    wr32(REG_FWHW_TXQ_CTRL, rd32(REG_FWHW_TXQ_CTRL) | (1u << 12));
     LOGI("MAC set up: RQPN=0x%08lx TRXDMA=0x%04x RCR=0x%08lx CR=0x%08lx", (unsigned long)rd32(REG_RQPN),
          rd16(REG_TRXDMA_CTRL), (unsigned long)rd32(REG_RCR), (unsigned long)rd32(REG_CR));
     return 0;
@@ -651,6 +667,24 @@ int wl_power_on(uint8_t mac[6], char *err, size_t n)
     }
     if (mac_init(err, n) < 0) goto fail;
     for (int i = 0; i < 6; i++) wr8(REG_MACID + i, mac[i]);
+    /* BBTurnOnBlock_8188F: the baseband table leaves the CCK and OFDM
+     * receivers off (0x800 bits 24/25) - 0.4.1 was deaf because of this. */
+    bb_set(0x800, 0x03000000, 0x3);
+    /* phy_PostSetBwMode8188F, 20 MHz */
+    bb_set(0x800, 0x00000001, 0); bb_set(0x900, 0x00000001, 0);
+    bb_set(0x800, 0x00000700, 7); bb_set(0x800, 0x00007000, 5);
+    bb_set(0xCE4, 0xC0000000, 0); bb_set(0xCE4, 0x30000000, 1);
+    bb_set(0xC10, 0x30000000, 1);
+    bb_set(0x954, 0x00080000, 0); bb_set(0x954, 0x00F00000, 3);
+    /* LC calibration of the RF synthesizer (phy_lc_calibrate_8188f) */
+    wr8(REG_TXPAUSE, 0xFF);
+    uint32_t lc = rf18 ? rf18 : 0x407;
+    rf_write(0x18, lc | 0x08000);
+    msleep(100);
+    rf_write(0x18, lc);
+    wr8(REG_TXPAUSE, 0x00);
+    LOGI("baseband on: RFMOD 0x800=0x%08lx, LC calibration done (RF18 0x%05lx)", (unsigned long)rd32(0x800),
+         (unsigned long)lc);
     wl_clear_keys();
     powered = true;
     kmutex_unlock(&io_lock);
@@ -703,7 +737,7 @@ void wl_set_bssid(const uint8_t b[6])
     if (!powered) return;
     kmutex_lock(&io_lock);
     for (int i = 0; i < 6; i++) wr8(REG_BSSID + i, b ? b[i] : 0);
-    wr8(REG_CR + 2, b ? 0x02 : 0x00);            /* network type: infrastructure station */
+    wr8(REG_CR + 2, 0x02);                       /* network type: infrastructure station (vendor keeps it) */
     wr8(REG_BCN_CTRL, b ? 0x08 : 0x10);          /* update TSF from our AP's beacons */
     kmutex_unlock(&io_lock);
 }
@@ -821,8 +855,11 @@ int wl_rx(uint8_t *out, size_t max, struct wl_rxinfo *ri, uint32_t timeout_ms)
         }
         have = pos = 0;
         kmutex_lock(&io_lock);
+        static uint32_t polls;
         uint32_t hisr = rd8(LOCAL(SDIO_HISR));
         uint32_t len = 0;
+        if (!(hisr & 0x01) && (++polls % 4) == 0 && (rd8(LOCAL(SDIO_RX0_REQ_LEN)) | rd8(LOCAL(SDIO_RX0_REQ_LEN + 1))))
+            hisr |= 0x01;
         if (hisr & 0x01) {
             len = rd32(LOCAL(SDIO_RX0_REQ_LEN)) & 0x3FFF;
             if (len && len <= sizeof(buf)) {
@@ -841,4 +878,19 @@ int wl_rx(uint8_t *out, size_t max, struct wl_rxinfo *ri, uint32_t timeout_ms)
 void wl_stats(uint32_t *tx, uint32_t *rx, uint32_t *te, uint32_t *rd)
 {
     *tx = st_tx; *rx = st_rx; *te = st_txerr; *rd = st_rxdrop;
+}
+
+/* For the log when a scan hears nothing: the receive path state. */
+void wl_debug_dump(void)
+{
+    if (!powered) return;
+    kmutex_lock(&io_lock);
+    uint8_t hisr = rd8(LOCAL(SDIO_HISR));
+    uint16_t rxlen = (uint16_t)(rd8(LOCAL(SDIO_RX0_REQ_LEN)) | rd8(LOCAL(SDIO_RX0_REQ_LEN + 1)) << 8);
+    LOGI("rx state: RFMOD=0x%08lx RCR=0x%08lx CR=0x%08lx RXFLTMAP0=0x%04x HISR=0x%02x RX0_REQ_LEN=%u RXPKT_NUM=0x%08lx "
+         "IGI(0xC50)=0x%08lx RF18=0x%05lx; frames %lu, dropped %lu, CMD53 errors %lu",
+         (unsigned long)rd32(0x800), (unsigned long)rd32(REG_RCR), (unsigned long)rd32(REG_CR), rd16(REG_RXFLTMAP0),
+         hisr, rxlen, (unsigned long)rd32(0x284), (unsigned long)rd32(0xC50), (unsigned long)rf18, (unsigned long)st_rx,
+         (unsigned long)st_rxdrop, (unsigned long)cmd53_errors);
+    kmutex_unlock(&io_lock);
 }

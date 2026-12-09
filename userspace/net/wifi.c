@@ -599,7 +599,11 @@ static void do_scan(void)
         }
     int n = nscan;
     kmutex_unlock(&lock);
-    LOGI("scan: %d network(s)", n);
+    uint32_t tx, rx, te, rd;
+    wl_stats(&tx, &rx, &te, &rd);
+    LOGI("scan: %d network(s); radio totals: %lu frames received, %lu dropped, %lu sent, %lu send errors", n,
+         (unsigned long)rx, (unsigned long)rd, (unsigned long)tx, (unsigned long)te);
+    if (n == 0) wl_debug_dump();
     for (int i = 0; i < n && i < 8; i++)
         LOGI("  %-24s ch %2d %4d dBm %s", scan_res[i].ssid, scan_res[i].channel, scan_res[i].rssi,
              wifi_security_name(scan_res[i].security));

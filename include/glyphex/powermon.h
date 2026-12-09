@@ -28,6 +28,10 @@ struct pm_status {
     bool charging, usb, full;
     int  minutes_left;        /* at the current drain, -1 unknown */
     const char *state;        /* charger state name */
+    bool plugged;             /* a cable / charger is connected */
+    bool paused;              /* plugged in but charging is stopped (note says why) */
+    const char *note;         /* "", "Charging paused at 80 % ...", "Fully charged", ... */
+    int  temp_dc;             /* battery temperature, tenths of a degree C */
 };
 
 /* What the battery monitor has learned over time (battery history, see

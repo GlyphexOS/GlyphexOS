@@ -11,6 +11,7 @@
  */
 #define LOG_TAG "power"
 #include <glyphex/powermon.h>
+#include <glyphex/config.h>
 #include <glyphex/power.h>
 #include <glyphex/epdc.h>
 #include <glyphex/touch.h>
@@ -41,6 +42,7 @@
 #define SAMPLE_MS      PM_SAMPLE_MS
 #define REPORT_MS      600000u          /* full report */
 #define POLL_MS        5000u            /* charger / percentage change detection */
+#define POLL_PLUGGED_MS 2000u           /* while a cable is in: the UI follows the charger closely */
 #define IRQ_TICK       29               /* Cortex-A9 private timer (scheduler tick) */
 #define MAX_TASKS      32
 
@@ -416,6 +418,60 @@ int powermon_format(char *b, size_t n)
     return r;
 }
 
+/* ------------------------------------------------------------ charge control
+ *
+ * The PMIC terminates the charge at 100 % by itself (charge-complete state).
+ * On top of that, like the stock driver's software JEITA rules: charging is
+ * paused outside 0..45 C (resumes between 2 and 43 C), and with the setting
+ * battery.charge_limit = 80 it stops at 80 % and resumes at 77 %.
+ */
+static const char *charge_note = "";
+static bool charge_paused;
+static uint32_t plug_ms;
+
+static void charge_control(const struct battery_info *b)
+{
+    bool plugged = b->usb_power || b->adapter_power;
+    static bool was_plugged;
+    if (plugged && !was_plugged) plug_ms = uptime_ms();
+    was_plugged = plugged;
+    if (!plugged) {
+        if (charge_paused) { rc5t619_set_charging(true); charge_paused = false; }
+        charge_note = "";
+        return;
+    }
+    int limit = config_get_int("battery.charge_limit", 100);
+    int t = b->temp_dc;
+    const char *why = NULL;
+    if (t > 450 || (charge_paused && !strcmp(charge_note, "hot") && t > 430)) why = "hot";
+    else if (t < 0 || (charge_paused && !strcmp(charge_note, "cold") && t < 20)) why = "cold";
+    else if (limit < 100 && (b->percent >= limit || (charge_paused && !strcmp(charge_note, "limit") && b->percent > limit - 3)))
+        why = "limit";
+    if (why) {
+        if (!charge_paused || strcmp(charge_note, why)) {
+            rc5t619_set_charging(false);
+            LOGI("charging paused: %s (%d%%, %d.%d C)", !strcmp(why, "limit") ? "charge limit reached" : why, b->percent,
+                 t / 10, abs(t % 10));
+        }
+        charge_paused = true;
+        charge_note = why;
+    } else {
+        if (charge_paused) { rc5t619_set_charging(true); LOGI("charging resumed (%d%%, %d.%d C)", b->percent, t / 10, abs(t % 10)); }
+        charge_paused = false;
+        charge_note = b->charge_full ? "full" : "";
+    }
+}
+
+static const char *note_text(const struct battery_info *b, int limit)
+{
+    static char t[96];
+    if (!strcmp(charge_note, "limit")) { ksnprintf(t, sizeof(t), "Charging paused at %d %% to protect the battery", limit); return t; }
+    if (!strcmp(charge_note, "hot")) { ksnprintf(t, sizeof(t), "Charging paused: battery too warm (%d C)", b->temp_dc / 10); return t; }
+    if (!strcmp(charge_note, "cold")) { ksnprintf(t, sizeof(t), "Charging paused: battery too cold (%d C)", b->temp_dc / 10); return t; }
+    if (!strcmp(charge_note, "full") || b->charge_full) return "Fully charged, charging stopped";
+    return "";
+}
+
 bool powermon_status(struct pm_status *st)
 {
     memset(st, 0, sizeof(*st));
@@ -430,6 +486,16 @@ bool powermon_status(struct pm_status *st)
     st->full = bat.charge_full;
     st->minutes_left = minutes_left(&bat);
     st->state = rc5t619_charge_state_name(bat.chgstate);
+    st->plugged = st->usb;
+    st->temp_dc = bat.temp_dc;
+    st->paused = st->plugged && charge_paused;
+    int limit = config_get_int("battery.charge_limit", 100);
+    st->note = st->plugged ? note_text(&bat, limit) : "";
+    /* just plugged in: the PMIC needs a few seconds; show "charging" at once */
+    if (st->plugged && !st->charging && !st->full && !charge_paused && uptime_ms() - plug_ms < 8000) st->charging = true;
+    if (st->plugged && !st->charging && !st->full && !charge_paused && !st->note[0])
+        st->note = "Plugged in, not charging (the computer or charger gives no power)";
+    if (st->charging) st->note = "";
     return true;
 }
 
@@ -782,6 +848,9 @@ static bool read_battery(void)
     ema_update(bi.current_ma);
     if (first) { bat_first = bi; bat_first_us = now; }
     if (!first && last_us) learn_step(&old, &bi, (float)(now - last_us) / 3.6e9f);
+    const char *note_before = charge_note;
+    bool paused_before = charge_paused;
+    charge_control(&bi);
     /* Integrate battery energy (uWh = mW * s / 3.6). */
     if (last_us) {
         uint64_t ds = (now - last_us) / 1000000ull;
@@ -800,6 +869,8 @@ static bool read_battery(void)
             LOGI("charger: %s -> %s; %s", ext_old ? "power connected" : "on battery",
                  ext_new ? "power connected" : "on battery", s);
             post_battery_event();
+        } else if (note_before != charge_note || paused_before != charge_paused || old.charging != bi.charging) {
+            post_battery_event();
         } else if (old.percent != bi.percent) {
             LOGI("battery %d%% -> %d%% (%d mV, %+d mA)", old.percent, bi.percent, bi.voltage_mv, bi.current_ma);
             post_battery_event();
@@ -813,7 +884,7 @@ static void monitor_task(void *arg)
     (void)arg;
     uint32_t last_sample = uptime_ms(), last_report = uptime_ms();
     for (;;) {
-        vTaskDelay(pdMS_TO_TICKS(POLL_MS));
+        vTaskDelay(pdMS_TO_TICKS(have_bat && (bat.usb_power || bat.adapter_power) ? POLL_PLUGGED_MS : POLL_MS));
         read_battery();
         if (!boot_done_flag) continue;
         uint32_t now = uptime_ms();

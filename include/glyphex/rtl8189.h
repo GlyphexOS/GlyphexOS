@@ -35,6 +35,7 @@ void wl_set_bssid(const uint8_t bssid[6]);             /* NULL: no link */
 void wl_set_link(bool associated);
 int  wl_set_key(int keyid, bool pairwise, int cipher, const uint8_t *key, const uint8_t mac[6]);
 void wl_clear_keys(void);
+void wl_debug_dump(void);
 void wl_stats(uint32_t *tx, uint32_t *rx, uint32_t *tx_err, uint32_t *rx_drop);
 
 #define WL_CIPHER_CCMP 4

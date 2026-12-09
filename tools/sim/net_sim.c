@@ -197,6 +197,7 @@ void powermon_stats(struct battery_stats *bs)
         .charge_minutes = -1, .cycles_x10 = 127, .drain_pct_per_hour_x10 = done ? 81 : -1, .ready = done };
 }
 void powermon_sleep_begin(void) {}
+void powermon_poke(void) {}
 void powermon_sleep_end(uint32_t ms) { (void)ms; }
 void powermon_live(struct pm_live *l)
 {

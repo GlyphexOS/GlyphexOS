@@ -262,6 +262,7 @@ void input_post(const struct input_event *ev) { (void)ev; }
 void touchtest_run(void) {}
 bool ui_hit_any_orientation(const struct rect *r, uint16_t x, uint16_t y, int m) { (void)r; (void)x; (void)y; (void)m; return false; }
 void system_shutdown(const char *why) { (void)why; exit(0); }
+void system_restart(void) { exit(0); }
 int klog_recent_errors_unused;
 
 /* session / runtime pieces the API calls */
@@ -399,6 +400,10 @@ bool proc_wait_event(struct gx_proc *p, struct gx_event *ev, int timeout_ms)
         } else if (!strcmp(cmd, "battery")) {
             bat.charging = !bat.charging;
             bat.usb = bat.charging;
+            bat.plugged = bat.usb;
+            bat.paused = bat.plugged && getenv("GXSIM_PAUSED");
+            if (bat.paused) { bat.charging = false; bat.note = "Charging paused at 80 % to protect the battery"; }
+            else bat.note = "";
             *ev = (struct gx_event){ .type = GXE_BATTERY, .time = t };
             return true;
         } else if (!strcmp(cmd, "shot") && sscanf(line, "%*s %63s", arg) == 1) {
