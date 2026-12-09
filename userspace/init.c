@@ -37,6 +37,10 @@
 #include <glyphex/packages.h>
 #include <glyphex/books.h>
 #include <glyphex/runtime.h>
+#include <glyphex/wifi.h>
+#include <glyphex/usbms.h>
+#include <glyphex/suspend.h>
+#include <glyphex/gfx.h>
 
 #include <errno.h>
 #include <fcntl.h>
@@ -250,6 +254,8 @@ static void step_sd(void)
                      sd_host.bus_width, (unsigned long)(sd_host.clock_hz / 1000000));
 }
 
+static char boot_log_path[64];
+
 static void open_boot_log(void)
 {
     /* Boot counter */
@@ -264,6 +270,7 @@ static void open_boot_log(void)
     char path[64];
     ksnprintf(path, sizeof(path), "/var/log/boot-%04u.log", boot_number);
     vfs_unlink(path);
+    ksnprintf(boot_log_path, sizeof(boot_log_path), "%s", path);
     if (klog_attach_file(path) == 0) {
         vfs_unlink("/var/log/latest.log");
         vfs_symlink(path + strlen("/var/log/"), "/var/log/latest.log");
@@ -658,6 +665,166 @@ static void hook_restart(void) { pending |= PENDING_RESTART; }
 
 static void periodic_status(void);
 
+/* ------------------------------------------------------------ USB: sharing the card with a computer */
+
+bool usbms_share_requested(void);
+void usbms_set_medium(bool present);
+bool usbms_ejected(void);
+static bool restart_home_directly;
+
+static void usb_screen(const char *title, const char *line1, const char *line2)
+{
+    int w = fb_width(), h = fb_height();
+    fb_clear(GRAY_WHITE);
+    const struct pfont *big = gfx_font("sans", 48, true), *mid = gfx_font("sans", 32, false);
+    int y = h / 2 - 160;
+    gfx_text((w - gfx_text_width(big, title)) / 2, y, big, title, GRAY_BLACK);
+    if (line1) gfx_text((w - gfx_text_width(mid, line1)) / 2, y + 110, mid, line1, GRAY_BLACK);
+    if (line2) gfx_text((w - gfx_text_width(mid, line2)) / 2, y + 170, mid, line2, 0x55);
+    fb_refresh_sync(FB_FULL);
+}
+
+/* "Connect to your computer?" - drawn by the system so it works in any app.
+ * Returns true for Connect. */
+static bool usb_ask(void)
+{
+    runtime_set_system_ui(true);
+    int w = fb_width(), h = fb_height();
+    int bw = 360, bh = 110, by = h / 2 + 120;
+    struct button no = { { w / 2 - bw - 30, by, bw, bh }, "Charge only" };
+    struct button yes = { { w / 2 + 30, by, bw, bh }, "Connect" };
+    fb_fill_rect(60, h / 2 - 260, w - 120, 560, GRAY_BLACK);
+    fb_fill_rect(64, h / 2 - 256, w - 128, 552, GRAY_WHITE);
+    const struct pfont *big = gfx_font("sans", 40, true), *mid = gfx_font("sans", 28, false);
+    const char *t = "Computer detected";
+    gfx_text((w - gfx_text_width(big, t)) / 2, h / 2 - 210, big, t, GRAY_BLACK);
+    const char *l1 = "Connect to it to copy books and files?";
+    const char *l2 = "You can keep reading while charging if you say no.";
+    gfx_text((w - gfx_text_width(mid, l1)) / 2, h / 2 - 110, mid, l1, GRAY_BLACK);
+    gfx_text((w - gfx_text_width(mid, l2)) / 2, h / 2 - 60, mid, l2, 0x55);
+    const char *l3 = "(Settings > Computer connection can connect without asking.)";
+    gfx_text((w - gfx_text_width(mid, l3)) / 2, h / 2 + 20, mid, l3, 0x55);
+    ui_draw_button(&no, false);
+    ui_draw_button(&yes, false);
+    fb_refresh_sync(FB_TEXT);
+    LOGI("USB: asking whether to connect to the computer");
+    uint32_t t0 = uptime_ms();
+    bool answer = false, answered = false;
+    while (!answered && usbms_state() == USBC_HOST && uptime_ms() - t0 < 120000) {
+        struct input_event ev;
+        if (!input_wait(&ev, 200)) continue;
+        if (ev.type == EV_TOUCH_UP || ev.type == EV_TOUCH_DOWN) {
+            if (ui_hit(&yes.r, ev.x, ev.y, 20)) { answer = true; answered = true; ui_draw_button(&yes, true); }
+            else if (ui_hit(&no.r, ev.x, ev.y, 20)) { answered = true; ui_draw_button(&no, true); }
+            if (answered) fb_refresh_sync(FB_FAST);
+        } else if (ev.type == EV_POWER_SHORT) answered = true;
+    }
+    LOGI("USB: %s", answer ? "user chose Connect" : answered ? "user chose charge only" : "no answer");
+    runtime_set_system_ui(false);
+    session_resume_top();
+    return answer;
+}
+
+static int remount_root(void)
+{
+    int r = ext2_open_fs(rootpart, true, &rootfs);
+    if (r < 0) { LOGE("USB: cannot mount the root file system again (%d)", r); return r; }
+    vfs_mount("/", "/dev/mmcblk0p1", &ext2_ops, rootfs, ext2_is_readonly(rootfs));
+    vfs_mount("/proc", "proc", &procfs_ops, NULL, true);
+    if (boot_log_path[0]) klog_attach_file(boot_log_path);
+    return 0;
+}
+
+/* Give the card to the computer until it is ejected or the cable is pulled. */
+static void usb_share_session(void)
+{
+    LOGI("USB: sharing the card: stopping packages and releasing the file system");
+    runtime_stop_all(5000);
+    usb_screen("Connected to your computer", "Copy books into home/reader/Books.", "Eject the drive on the computer when done.");
+    wifi_suspend();
+    klog_sync();
+    klog_detach_file();
+    vfs_sync_all();
+    vfs_umount("/proc");
+    vfs_umount("/");
+    usbms_set_medium(true);
+    uint32_t last = uptime_ms();
+    while (!usbms_ejected()) {
+        struct input_event ev;
+        input_wait(&ev, 500);
+        if (ev.type == EV_POWER_LONG) break;            /* nothing written yet: safe enough to power off later */
+        if (uptime_ms() - last > 300000) { last = uptime_ms(); LOGI("USB: still shared"); }
+    }
+    usbms_set_medium(false);
+    usb_screen("Updating your library", "One moment…", NULL);
+    if (remount_root() == 0) {
+        LOGI("USB: file system back after the computer was done");
+        config_load(CONFIG_PATH);
+        packages_scan();
+        books_scan();
+    }
+    wifi_resume();
+    restart_home_directly = true;
+}
+
+static void usb_check(void)
+{
+    static bool asked;
+    usbms_poll();
+    enum usb_conn c = usbms_state();
+    if (c == USBC_NONE || c == USBC_POWER) asked = false;
+    if (c == USBC_HOST && !asked && !usbms_share_requested() && config_get_bool("usb.ask", true)) {
+        asked = true;
+        if (usb_ask()) usbms_share();
+        else usbms_decline();
+    }
+}
+
+
+/* ------------------------------------------------------------ deep sleep */
+
+/* The session is asleep (screen drawn, light off): stop the SoC until the
+ * power button, the cover or the power-off alarm. */
+static uint32_t ignore_power_until;     /* the press that woke us must not send us back to sleep */
+
+static void deep_sleep(void)
+{
+    static uint32_t asleep_since;
+    if (!asleep_since) asleep_since = uptime_ms();
+    if (uptime_ms() - asleep_since < 3000) return;                 /* let packages finish saving */
+    if (!settings_get_int("power.deep_sleep", 1)) return;
+    if (usbms_state() != USBC_NONE) return;                        /* cable in: stay light asleep */
+    int hours = settings_get_int("power.off_after", 24);
+    uint32_t max_s = hours > 0 ? (uint32_t)hours * 3600u : 0;
+    uint32_t done = (uptime_ms() - asleep_since) / 1000;
+    max_s = max_s > done ? max_s - done : 1;
+    powermon_sleep_begin();
+    wifi_suspend();
+    touch_power(false);
+    led_heartbeat_stop();
+    led_set(false);
+    epdc_power_off_idle();
+    tps65185_sleep();
+    uint32_t slept;
+    char why[24];
+    int r = pm_deep_sleep(max_s, &slept, why, sizeof(why));
+    touch_power(true);
+    if (settings_get_int("led.heartbeat", 0)) led_heartbeat_start();
+    powermon_sleep_end(slept);
+    if (r == PM_WAKE_ALARM && hours > 0) {
+        LOGI("asleep for %d h: powering off", hours);
+        system_shutdown("asleep too long");
+    }
+    if (r == PM_WAKE_POWER || (r == PM_WAKE_COVER && !cover_closed() && settings_get_int("power.sleep_cover", 1))) {
+        asleep_since = 0;
+        ignore_power_until = uptime_ms() + 2500;
+        wifi_resume();
+        session_wake();
+        return;
+    }
+    asleep_since = uptime_ms() - 3000;                               /* spurious: straight back to sleep */
+}
+
 /* Runs while a home manager is active; returns when it stopped or the boot
  * menu was requested. */
 static void session_loop(void)
@@ -668,7 +835,8 @@ static void session_loop(void)
         struct input_event ev;
         if (input_wait(&ev, wait)) {
             if (ev.type == EV_POWER_LONG) system_shutdown("power button held");
-            session_input(&ev);
+            if (!(ev.type == EV_POWER_SHORT && (int32_t)(ignore_power_until - uptime_ms()) > 0))
+                session_input(&ev);
         }
         if (pending & PENDING_OFF) system_shutdown("requested from the settings");
         if (pending & PENDING_RESTART) system_restart();
@@ -678,6 +846,12 @@ static void session_loop(void)
             touchtest_run();
             runtime_set_system_ui(false);
             session_resume_top();
+        }
+        usb_check();
+        if (session_sleeping()) deep_sleep();
+        if (usbms_share_requested()) {
+            usb_share_session();
+            break;                                   /* the home manager restarts on the fresh file system */
         }
         if (session_boot_menu_requested()) {
             LOGI("boot menu requested from the home manager");
@@ -851,9 +1025,13 @@ void init_main(void *arg)
         };
         settings_set_hooks(&hooks);
         settings_listen(on_setting_changed);
+        pm_check_last_sleep();
+        usbms_init();
+        wifi_init();
         bool autostart = true;
         static char last_error[640];
         for (;;) {
+            if (restart_home_directly) { restart_home_directly = false; autostart = true; }
             const struct package *home = bootmenu_run(autostart, last_error);
             autostart = false;
             last_error[0] = '\0';

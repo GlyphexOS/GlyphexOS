@@ -34,6 +34,8 @@ int  rc5t619_read_reg(uint8_t reg, uint8_t *val);
 void rc5t619_count_enabled(int *dcdc, int *ldo);
 /* Charger state register only (cheap; for change detection). */
 int  rc5t619_read_chgstate(uint8_t *chg);
+void rc5t619_set_usb_current(int ma);      /* input current limit for USB power */
+bool usb_vbus_present(void);               /* drivers/usb/usb_msc.c: cable in (SoC VBUS detector) */
 
 /* Buttons, Hall sensor, LED */
 void buttons_init(void);

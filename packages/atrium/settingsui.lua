@@ -12,10 +12,12 @@ local S = gx.screen
 
 local M = {}
 local A
+M.custom = {}               -- "@name" pages, filled below
 local stack = {}            -- navigation: { build = fn, title = str, page = n }
 local cur_view, cur_pages, cur_page = nil, nil, 1
 
 local HEADER_H = 96
+local render                -- forward
 
 -- ---------------------------------------------------------------- shared bits
 
@@ -170,6 +172,42 @@ local function row_for(s, w)
         end
       end
     end
+  elseif s.type == "page" or s.type == "text" then
+    local vtext
+    if s.type == "text" then
+      if s.secret then vtext = (s.value or "") ~= "" and string.rep("•", 8) or "Not set"
+      else vtext = (s.value or "") ~= "" and s.value or "Not set" end
+    else
+      vtext = s.value ~= "" and s.value or nil
+    end
+    local vh = vtext and (fv:height() + 6) or 0
+    local h = 30 + fl:height() + vh + (help ~= "" and (8 + help_h) or 0) + 28
+    return h, function(parent, y)
+      local row = parent:add(ui.View{ x = 0, y = y, w = w, h = h })
+      function row:draw_self(pressed)
+        S.fill(self.x, self.y, self.w, self.h, pressed and ui.LIGHT or ui.WHITE)
+        S.text_ellipsis(m, y + 30, s.label, fl, w - 2 * m - 60)
+        if vtext then S.text_ellipsis(m, y + 30 + fl:height() + 6, vtext, fv, w - 2 * m - 60, ui.DARK) end
+        if help ~= "" then S.text_wrap(m, y + 30 + fl:height() + vh + 8, help, fh, w - 2 * m - 60, 3, 2, ui.MID) end
+        chevron(w - m, y, h)
+        S.fill(m, y + h - 1, w - 2 * m, 1, ui.LIGHT)
+      end
+      function row:on_tap()
+        self:draw_self(true); S.refresh_sync("fast")
+        if s.type == "page" then
+          M.open_page(s.page, s.label)
+        else
+          ui.ask_text{ title = s.label, text = s.secret and "" or (s.value or ""), mask = s.secret, max_len = s.max,
+            placeholder = s.secret and "Leave empty for no password" or "",
+            hint = s.help, done_label = "Save",
+            on_done = function(t)
+              local ok, err = gx.settings.set(s.key, t)
+              if not ok then ui.toast(err) else ui.toast(s.label .. (t == "" and " cleared" or " saved")) end
+              render("full")
+            end }
+        end
+      end
+    end
   else -- info
     local lines = math.min(4, fv:lines(tostring(s.value or ""), w - 2 * m, 4))
     local h = 24 + fh:height() + 6 + lines * (fv:height() + 2) + 24
@@ -248,22 +286,77 @@ local function categories_page()
       end
       function row:on_tap()
         self:draw_self(true); S.refresh_sync("fast")
-        M.push(function() return M.category_page(cat) end, cat.label)
+        M.push(function() return M.category_page(cat) end, cat.label, cat.id == "network" or cat.id == "usb")
       end
     end }
   end
   return rows, 16, nil
 end
 
+local function section_row(title)
+  local h = 84
+  return { h = h, build = function(parent, y)
+    local row = parent:add(ui.View{ x = 0, y = y, w = A.CONTENT.w, h = h })
+    function row:draw_self()
+      S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+      local f = ui.font(24, true)
+      S.text(A.M, y + h - f:height() - 12, title:upper(), f, ui.DARK)
+      S.fill(A.M, y + h - 4, self.w - 2 * A.M, 3, ui.BLACK)
+    end
+  end }
+end
+
+-- "Settings of <reading manager>": the rows below it belong to that package
+function M.owner_row(id)
+  local p = gx.packages.get(id) or { name = id, version = "" }
+  local h = 150
+  return { h = h, build = function(parent, y)
+    local row = parent:add(ui.View{ x = 0, y = y, w = A.CONTENT.w, h = h })
+    function row:draw_self()
+      local w = self.w
+      S.fill(self.x, self.y, w, h, ui.WHITE)
+      S.rrect(A.M, y + 24, w - 2 * A.M, h - 36, 18, ui.LIGHT)
+      local ic = gx.image.icon(id, 72)
+      local x = A.M + 24
+      if ic then S.image(ic, x, y + 24 + (h - 36 - 72) // 2); x = x + 72 + 24 end
+      local f, fs = ui.font(30, true), ui.font(22)
+      S.text_ellipsis(x, y + 46, p.name .. " settings", f, w - x - A.M - 20)
+      S.text_ellipsis(x, y + 46 + f:height() + 4, "From the reading manager chosen above " .. (p.version or ""),
+                      fs, w - x - A.M - 20, ui.DARK)
+    end
+  end }
+end
+
 function M.category_page(cat)
   local rows = {}
+  local section, owner
   for _, s in ipairs(gx.settings.list(cat.id)) do
     if not s.advanced or M.show_advanced then
+      if s.owner and s.owner ~= owner then
+        owner = s.owner
+        rows[#rows + 1] = M.owner_row(s.owner)
+        section = nil
+      end
+      if s.section and s.section ~= section then rows[#rows + 1] = section_row(s.section) end
+      section = s.section
       local h, build = row_for(s, A.CONTENT.w)
       rows[#rows + 1] = { h = h, build = build }
     end
   end
   return rows, HEADER_H, cat.label
+end
+
+--- Open a page by id: a (hidden) settings category, or "@name" for pages
+--- drawn by Atrium itself (e.g. "@wifi": the network list).
+function M.open_page(page, title)
+  if page:sub(1, 1) == "@" then
+    local mod = M.custom[page]
+    if mod then M.push(function() return mod.page(M, A) end, title, true) end
+    return
+  end
+  for _, c in ipairs(gx.settings.categories(true)) do
+    if c.id == page then M.push(function() return M.category_page(c) end, title or c.label); return end
+  end
 end
 
 --[[ Options of an enum. Options that carry a 'group' (e.g. time zones:
@@ -341,17 +434,23 @@ function M.options_page(s, group)
   return rows, HEADER_H, group or s.label
 end
 
+M.row_for = function(s, w) return row_for(s, w) end
+M.section_row = section_row
+M.chevron = chevron
+M.HEADER_H = HEADER_H
+M.rerender = function(kind) render(kind) end
+
 -- ---------------------------------------------------------------- navigation
 
-local function render(kind)
+render = function(kind)
   local top = stack[#stack]
   local rows, header_h, title = top.build()
   cur_view, cur_pages, top.page = paged(rows, header_h, title, top.page)
   A.set_content(cur_view, "Settings", kind)
 end
 
-function M.push(build, title)
-  stack[#stack + 1] = { build = build, title = title, page = 1 }
+function M.push(build, title, wifi_aware)
+  stack[#stack + 1] = { build = build, title = title, page = 1, wifi_aware = wifi_aware }
   render("full")
 end
 
@@ -373,8 +472,14 @@ end
 
 function M.show(a)
   A = a
+  M.custom["@wifi"] = M.custom["@wifi"] or require("wifiui")
   stack = { { build = categories_page, title = "Settings", page = 1 } }
   render("full")
+end
+
+function M.on_wifi(what)
+  local top = stack[#stack]
+  if top and top.wifi_aware then render("text") end
 end
 
 function M.on_reselect()

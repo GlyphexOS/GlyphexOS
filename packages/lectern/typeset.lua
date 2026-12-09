@@ -510,7 +510,7 @@ function M.layout(dom, ctx)
       for k, it in ipairs(ln.items) do
         for _, p in ipairs(it.parts) do
           frags[#frags + 1] = { x = x, w = p.w, text = p.text, font = p.font, rise = p.rise,
-                                invisible = p.style.invisible, link = p.style.link }
+                                invisible = p.style.invisible, link = p.style.link, word = it.word }
           x = x + p.w
         end
         if k < #ln.items then x = x + (it.sp or 0) + extra end

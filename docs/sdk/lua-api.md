@@ -47,6 +47,36 @@ while true do
 end
 ```
 
+## gx.wifi
+
+| Function | Description |
+|---|---|
+| `status()` | `{ hardware, enabled, state, connected, ssid, signal (0–100), rssi, channel, mac, ip, netmask, gateway, dns, error, connected_s, rx_bytes, tx_bytes, ftp, ftp_clients }`; `state`: `unavailable`, `off`, `starting`, `disconnected`, `scanning`, `connecting`, `connected`, `failed` |
+| `set_enabled(on)` | switch the radio (setting `wifi.enabled`; the FTP server follows `ftp.mode`) |
+| `scan()` | look for networks; a `wifi` event with `what = "scan"` follows |
+| `networks()` | last scan, strongest first: `{ {ssid, bssid, rssi, signal, channel, security, secure, saved, connected}, ... }` |
+| `connect(ssid, [password], [save=true])` | blocks until connected or failed (up to 30 s): `true` or `nil, err` |
+| `disconnect()`, `forget(ssid)`, `saved()` | |
+
+Event `wifi` (`ev.what`: `"state"` or `"scan"`).
+
+## gx.usb
+
+`status()` → `{ state = "none"|"power"|"computer"|"shared", cable, computer, shared }`;
+`share()`, `decline()`. Event `usb` (`ev.what`: `plugged`, `ask`, `shared`,
+`unplugged`). The system itself shows the "Computer detected" dialog.
+
+## gx.dict — dictionaries (StarDict)
+
+| Function | Description |
+|---|---|
+| `list()` | `{ {id, name, words, path, user, description}, ... }` |
+| `lookup(word, [dict_id])` | `{ {dict, dict_id, word, form_of, text}, ... }` (`form_of`: the inflected word asked for) |
+| `prefix(prefix, [n=20], [dict_id])` | headwords starting with prefix |
+| `rescan()` | after copying dictionaries |
+
+See [../dictionaries.md](../dictionaries.md).
+
 ## gx.timer
 
 | Function | Description |
@@ -79,7 +109,9 @@ Drawing goes into the framebuffer. Nothing appears until you call
 | `text_wrap(x, y, str, font, max_w, [max_lines], [line_gap=0], [gray])` | word-wrapped; the last line gets "…" if text remains. Returns lines used |
 | `image(img, x, y, [tint])` | draw an image (alpha-blended). With `tint`, every opaque dark pixel becomes that gray (monochrome icons) |
 | `peek(x, y)` | gray value of a pixel |
-| `refresh(kind)` | show what was drawn: `"fast"`, `"text"` or `"full"` (below). Returns at once |
+| `capture(x, y, w, h)` | an image of what is on screen there |
+| `save(path, x, y, w, h)` | write that part of the screen as an 8-bit gray PNG; returns the size |
+| `refresh(kind)` | show what was drawn: `"fast"`, `"typing"`, `"text"` or `"full"` (below). Returns at once |
 | `refresh_sync(kind)` | same, but waits until the panel has finished |
 | `foreground()` | true if this process may draw |
 
@@ -88,6 +120,7 @@ Drawing goes into the framebuffer. Nothing appears until you call
 | kind | use for | how it looks |
 |---|---|---|
 | `"fast"` | pen strokes, pressed buttons, anything **pure black and white** | ~120–260 ms, no flash. Gray content is upgraded to `text` automatically |
+| `"typing"` | keys and typed text (on-screen keyboard) | ~260 ms (DU4, 4 grays); redraw with `"text"` when typing pauses |
 | `"text"` | normal updates: new text, a changed row, a page of a list | ~450 ms, no flash, 16 grays |
 | `"full"` | a completely new screen | flashes once, cleans ghosting |
 
@@ -136,6 +169,7 @@ for book text, 40+ for titles. 1 pt = 4.17 px.
 | `img:crop(x, y, w, h)` | new image, a part of this one |
 | `img:bounds([threshold=230])` | x, y, w, h of the content darker than `threshold` (e.g. to trim page margins), `nil` if blank |
 | `img:invert()` | invert in place (dark mode) |
+| `img:save(path)` | write as PNG (relative paths: your data folder) |
 
 Images are freed by the garbage collector.
 
@@ -144,6 +178,7 @@ Images are freed by the garbage collector.
 | Function | Description |
 |---|---|
 | `gx.power.battery()` | `{ percent, voltage_mv, current_ma, power_mw, charging, usb, full, minutes_left, state }`, or `nil` if the fuel gauge is unreadable. `current_ma`/`power_mw` are negative while discharging. `minutes_left` is -1 when unknown or charging (smoothed estimate) |
+| `gx.power.battery_stats()` | what the system learned: `{ ready, minutes_left, learn_progress, health, health_progress, capacity_mah, design_mah, cycles, drain_pct_per_hour, standby_days, charge_minutes, awake_mw, asleep_mw }` (fields missing until known; `health` appears only when fully calculated) |
 | `gx.power.sleep()` | go to sleep now |
 | `gx.power.poweroff()` | shut down (asks nothing: confirm first) |
 | `gx.power.restart()` | restart |
@@ -196,6 +231,8 @@ See [settings.md](settings.md) for every key and how to render them.
 | `arg` | the launch argument (also passed to the main chunk as `...`) |
 | `gx.package.read(name)` | a file from your archive as a string |
 | `gx.package.files()` | names of all files in your archive |
+| `gx.package.setting(name, [default])` | one of your own settings (declared in `settings.ini`) |
+| `gx.package.set_setting(name, value)` | change it (validated, saved, `setting` event `pkg.<id>.<name>`) |
 
 ## gx.books — the library
 
@@ -265,6 +302,37 @@ Available to every package, meaningful in packages of type `reader`
 | `gx.system.hardware()` | the bring-up results: `{ {name, state = "OK"|"WARN"|"FAIL"|"SKIP", detail}, ... }` |
 | `gx.system.home()` / `set_home(id)` | the default home manager (setting `system.home`) |
 | `gx.system.boot_menu()` | stop all packages and show the boot menu |
+| `gx.system.load()` | `{ cpu (% since the previous call), irq_per_s, tasks = { {name, cpu, stack_free}, ... } }` |
+
+## gx.wifi
+
+| Function | Description |
+|---|---|
+| `status()` | `{ hardware, enabled, state, connected, ssid, signal (0–100), rssi, channel, mac, ip, netmask, gateway, dns, error, connected_s, rx_bytes, tx_bytes, ftp, ftp_clients }`; `state`: `unavailable`, `off`, `starting`, `disconnected`, `scanning`, `connecting`, `connected`, `failed` |
+| `set_enabled(on)` | switch the radio (setting `wifi.enabled`; the FTP server follows `ftp.mode`) |
+| `scan()` | look for networks; a `wifi` event with `what = "scan"` follows |
+| `networks()` | last scan, strongest first: `{ {ssid, bssid, rssi, signal, channel, security, secure, saved, connected}, ... }` |
+| `connect(ssid, [password], [save=true])` | blocks until connected or failed (up to 30 s): `true` or `nil, err` |
+| `disconnect()`, `forget(ssid)`, `saved()` | |
+
+Event `wifi` (`ev.what`: `"state"` or `"scan"`).
+
+## gx.usb
+
+`status()` → `{ state = "none"|"power"|"computer"|"shared", cable, computer, shared }`;
+`share()`, `decline()`. Event `usb` (`ev.what`: `plugged`, `ask`, `shared`,
+`unplugged`). The system itself shows the "Computer detected" dialog.
+
+## gx.dict — dictionaries (StarDict)
+
+| Function | Description |
+|---|---|
+| `list()` | `{ {id, name, words, path, user, description}, ... }` |
+| `lookup(word, [dict_id])` | `{ {dict, dict_id, word, form_of, text}, ... }` (`form_of`: the inflected word asked for) |
+| `prefix(prefix, [n=20], [dict_id])` | headwords starting with prefix |
+| `rescan()` | after copying dictionaries |
+
+See [../dictionaries.md](../dictionaries.md).
 
 ## gx.time
 

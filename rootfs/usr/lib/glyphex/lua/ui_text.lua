@@ -1,0 +1,540 @@
+--[[
+GlyphexOS UI toolkit: text input (loaded by ui.lua; use it through `ui`).
+
+  ui.Keyboard{...}     on-screen keyboard (letters, numbers, symbols, accents)
+  ui.TextEdit{...}     a text field / multi-line editor with a cursor
+  ui.edit_text{...}    a whole-screen editor: title bar, text, keyboard
+  ui.ask_text{...}     same, for one line (names, passwords, search)
+
+E Ink notes: keys and typed text are shown with the 4-level "typing"
+refresh (~260 ms); when typing pauses for a moment the text area is
+redrawn with the normal 16-level refresh so it is crisp again.
+Full reference: docs/sdk/ui-toolkit.md.
+]]
+
+local ui = package.loaded.ui
+local S = gx.screen
+
+local function utf8_prev(s, i)          -- byte index of the codepoint before byte i (1-based end)
+  if i <= 0 then return 0 end
+  local j = i
+  repeat j = j - 1 until j <= 0 or (s:byte(j + 1) & 0xC0) ~= 0x80
+  return j
+end
+
+local function utf8_next(s, i)
+  if i >= #s then return #s end
+  local j = i + 1
+  while j < #s and (s:byte(j + 1) & 0xC0) == 0x80 do j = j + 1 end
+  return j
+end
+
+-- ---------------------------------------------------------------- Keyboard
+
+local LAYOUTS = {
+  abc = {
+    { "q", "w", "e", "r", "t", "y", "u", "i", "o", "p" },
+    { "a", "s", "d", "f", "g", "h", "j", "k", "l", indent = 0.5 },
+    { { "shift", 1.5 }, "z", "x", "c", "v", "b", "n", "m", { "back", 1.5 } },
+  },
+  ["123"] = {
+    { "1", "2", "3", "4", "5", "6", "7", "8", "9", "0" },
+    { "-", "/", ":", ";", "(", ")", "€", "&", "@", "\"" },
+    { { "#+=", 1.5 }, "?", "!", "'", "%", "+", "=", "*", { "back", 1.5 } },
+  },
+  ["#+="] = {
+    { "[", "]", "{", "}", "#", "^", "_", "\\", "|", "~" },
+    { "<", ">", "£", "$", "¥", "•", "°", "§", "©", "®" },
+    { { "123", 1.5 }, "…", "–", "—", "«", "»", "¿", "¡", { "back", 1.5 } },
+  },
+}
+
+-- long-press a key for these
+local ACCENTS = {
+  a = { "à", "á", "â", "ä", "æ", "ã", "å" }, e = { "è", "é", "ê", "ë" }, i = { "ì", "í", "î", "ï" },
+  o = { "ò", "ó", "ô", "ö", "õ", "ø" }, u = { "ù", "ú", "û", "ü" }, c = { "ç" }, n = { "ñ" }, s = { "ß" },
+  y = { "ý", "ÿ" }, ["-"] = { "–", "—", "_" }, ["'"] = { "’", "‘", "`" }, ["\""] = { "“", "”", "«", "»" },
+  ["."] = { "…", "·" }, [","] = { ";" }, ["?"] = { "¿" }, ["!"] = { "¡" }, ["€"] = { "$", "£", "¥" },
+}
+
+--[[ Keyboard{ x=0, y=H-height, w=W, on_text=fn(str), on_backspace=fn(), on_enter=fn(),
+               on_move=fn(dir) (cursor ‹ ›), enter_label="Done", multiline }
+     Height: ui.Keyboard.HEIGHT. ]]
+local Keyboard = ui.class(ui.View)
+ui.Keyboard = Keyboard
+Keyboard.HEIGHT = 4 * 108 + 24
+
+function Keyboard:init()
+  ui.View.init(self)
+  self.w = self.w > 0 and self.w or ui.W
+  self.h = Keyboard.HEIGHT
+  self.y = self.y > 0 and self.y or (ui.H - self.h)
+  self.layer = "abc"
+  self.shift = false      -- one capital
+  self.caps = false       -- caps lock (double-tap shift)
+  self.keys = {}
+  self:layout()
+end
+
+function Keyboard:layout()
+  local pad, gap, kh = 8, 8, 100
+  local unit = (self.w - 2 * pad) / 10
+  local keys = {}
+  local rows = LAYOUTS[self.layer]
+  for r, row in ipairs(rows) do
+    local x = self.x + pad + (row.indent or 0) * unit
+    local y = self.y + 12 + (r - 1) * (kh + gap)
+    for _, k in ipairs(row) do
+      local id, wu = k, 1
+      if type(k) == "table" then id, wu = k[1], k[2] end
+      keys[#keys + 1] = { id = id, x = math.floor(x + gap / 2), y = y, w = math.floor(wu * unit - gap), h = kh }
+      x = x + wu * unit
+    end
+  end
+  -- bottom row: layer | ‹ | , | space | . | › | enter
+  local y = self.y + 12 + 3 * (kh + gap)
+  local x = self.x + pad
+  for _, k in ipairs({ { self.layer == "abc" and "123" or "abc", 1.5 }, { "left", 1 }, { ",", 1 },
+                       { "space", 3 }, { ".", 1 }, { "right", 1 }, { "enter", 1.5 } }) do
+    keys[#keys + 1] = { id = k[1], x = math.floor(x + gap / 2), y = y, w = math.floor(k[2] * unit - gap), h = kh }
+    x = x + k[2] * unit
+  end
+  self.keys = keys
+end
+
+function Keyboard:char_of(id)
+  if #id > 0 and utf8.len(id) == 1 and (self.shift or self.caps) and self.layer == "abc" then return id:upper() end
+  return id
+end
+
+function Keyboard:draw_key(k, pressed)
+  local special = not (utf8.len(k.id) == 1 or k.id == "space")
+  local filled = pressed or (k.id == "shift" and (self.shift or self.caps))
+  S.fill(k.x - 3, k.y - 3, k.w + 6, k.h + 6, ui.WHITE)
+  if filled then S.rrect(k.x, k.y, k.w, k.h, 14, ui.BLACK)
+  else
+    S.rrect(k.x, k.y, k.w, k.h, 14, special and ui.LIGHT or ui.WHITE)
+    S.rrect_outline(k.x, k.y, k.w, k.h, 14, 2, ui.BLACK)
+  end
+  local fg = filled and ui.WHITE or ui.BLACK
+  local icons = { shift = self.caps and "shift_on" or "shift", back = "backspace", enter = "enter" }
+  if icons[k.id] and not (k.id == "enter" and self.enter_label) then
+    local ic = ui.icon(icons[k.id], 52)
+    if ic then S.image(ic, k.x + (k.w - ic:width()) // 2, k.y + (k.h - ic:height()) // 2, fg) end
+    if k.id == "shift" and self.caps then S.fill(k.x + k.w // 2 - 18, k.y + k.h - 18, 36, 5, fg) end
+    return
+  end
+  local label = k.id
+  if k.id == "space" then label = "space"
+  elseif k.id == "left" then label = "‹" elseif k.id == "right" then label = "›"
+  elseif k.id == "enter" then label = self.enter_label
+  else label = self:char_of(k.id) end
+  local f = (special or k.id == "space") and ui.font(28, true) or ui.font(40, false)
+  if k.id == "left" or k.id == "right" then f = ui.font(48, true) end
+  S.text(k.x + (k.w - f:width(label)) // 2, k.y + (k.h - f:height()) // 2, label, f, fg)
+  if ACCENTS[k.id] and not special then S.fill(k.x + k.w - 16, k.y + 10, 6, 6, filled and ui.WHITE or ui.MID) end
+end
+
+function Keyboard:draw_self()
+  S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+  S.fill(self.x, self.y, self.w, 2, ui.BLACK)
+  for _, k in ipairs(self.keys) do self:draw_key(k) end
+end
+
+function Keyboard:key_at(x, y)
+  for _, k in ipairs(self.keys) do
+    if x >= k.x - 4 and x < k.x + k.w + 4 and y >= k.y - 4 and y < k.y + k.h + 4 then return k end
+  end
+end
+
+function Keyboard:emit(text)
+  if self.on_text then self.on_text(text) end
+  if self.shift and not self.caps then
+    self.shift = false
+    self:draw_self()
+  end
+end
+
+function Keyboard:press(k)
+  self:draw_key(k, true)
+  ui.request_refresh("typing")
+  local id = k.id
+  -- the key is restored when the typed text is shown (same refresh) or shortly after
+  local root = ui.app.root
+  ui.after(180, function()
+    if ui.app.root == root and not ui.top_overlay() then
+      self:draw_key(self:key_at(k.x + 2, k.y + 2) or k); ui.request_refresh("typing")
+    end
+  end)
+  if id == "shift" then
+    local now = gx.uptime()
+    if self.last_shift and now - self.last_shift < 450 then self.caps = true; self.shift = false
+    elseif self.caps then self.caps = false; self.shift = false
+    else self.shift = not self.shift end
+    self.last_shift = now
+    self:draw_self()
+  elseif id == "back" then if self.on_backspace then self.on_backspace() end
+  elseif id == "enter" then if self.on_enter then self.on_enter() end
+  elseif id == "space" then self:emit(" ")
+  elseif id == "left" or id == "right" then if self.on_move then self.on_move(id == "left" and -1 or 1) end
+  elseif id == "123" or id == "abc" or id == "#+=" then
+    self.layer = id
+    self:layout()
+    self:draw_self()
+  else
+    self:emit(self:char_of(id))
+  end
+end
+
+function Keyboard:on_tap(x, y)
+  local k = self:key_at(x, y)
+  if k then self:press(k) end
+end
+
+-- long press: accents / variants in a small strip above the key
+function Keyboard:on_long_press(x, y)
+  local k = self:key_at(x, y)
+  if not k then return end
+  if k.id == "back" then                       -- delete the whole word
+    if self.on_delete_word then self.on_delete_word() end
+    return
+  end
+  local list = ACCENTS[k.id]
+  if not list then self:press(k); return end
+  local f = ui.font(40)
+  local cw = 96
+  local w = #list * cw + 16
+  local ox = math.max(8, math.min(ui.W - w - 8, k.x + k.w // 2 - w // 2))
+  local oy = k.y - 120
+  local kb = self
+  local ov = { x = ox, y = oy, w = w, h = 112, kind = "popover" }
+  function ov.draw()
+    S.rrect(ox - 3, oy - 3, w + 6, 118, 18, ui.BLACK)
+    S.rrect(ox, oy, w, 112, 16, ui.WHITE)
+    for i, c in ipairs(list) do
+      local t = kb:char_of(c)
+      S.text(ox + 8 + (i - 1) * cw + (cw - f:width(t)) // 2, oy + (112 - f:height()) // 2, t, f)
+      if i > 1 then S.fill(ox + 8 + (i - 1) * cw, oy + 20, 1, 72, ui.LIGHT) end
+    end
+  end
+  function ov.on_tap(tx)
+    local i = math.floor((tx - ox - 8) / cw) + 1
+    if list[i] then ui.close_overlay(ov); kb:emit(kb:char_of(list[i])) end
+    return false
+  end
+  ui.open_overlay(ov)
+  ui.request_refresh("typing")
+end
+
+-- ---------------------------------------------------------------- TextEdit
+
+--[[ TextEdit{ x, y, w, h, text="", font, multiline=true, mask=false (passwords),
+               placeholder, on_change=fn(edit, text), line_gap=8 }
+     Tap to move the cursor. Use :insert(str), :backspace(), :move(d). ]]
+local TextEdit = ui.class(ui.View)
+ui.TextEdit = TextEdit
+
+function TextEdit:init()
+  ui.View.init(self)
+  self.text = self.text or ""
+  self.font = self.font or ui.font(32)
+  if self.multiline == nil then self.multiline = true end
+  self.cursor = #self.text
+  self.first = 1
+  self.line_gap = self.line_gap or 8
+  self.pad = self.pad or 20
+  self:wrap()
+end
+
+function TextEdit:shown_text()
+  if self.mask and not self.reveal then return string.rep("•", utf8.len(self.text) or #self.text) end
+  return self.text
+end
+
+-- Lines as { s = first byte (1-based), e = last byte } of self.text.
+function TextEdit:wrap()
+  local t, f = self.text, self.font
+  local maxw = self.w - 2 * self.pad
+  local lines = {}
+  if self.mask and not self.reveal then
+    lines[1] = { s = 1, e = #t }
+    self.lines = lines
+    return
+  end
+  if not self.multiline then
+    lines[1] = { s = 1, e = #t }
+    self.lines = lines
+    return
+  end
+  local i = 1
+  while i <= #t + 1 do
+    local nl = t:find("\n", i, true)
+    local para_end = nl and nl - 1 or #t
+    if para_end < i then
+      lines[#lines + 1] = { s = i, e = i - 1, nl = nl ~= nil }
+    else
+      local s = i
+      while s <= para_end do
+        local seg = t:sub(s, para_end)
+        local n = f:fit(seg, maxw)
+        if n >= #seg then
+          lines[#lines + 1] = { s = s, e = para_end }
+          break
+        end
+        n = math.max(1, n)
+        -- back up to the last space
+        local cut = n
+        local sp = seg:sub(1, n):match(".*()%s")
+        if sp and sp > 1 then cut = sp end
+        while cut < #seg and (seg:byte(cut + 1) & 0xC0) == 0x80 do cut = cut + 1 end
+        lines[#lines + 1] = { s = s, e = s + cut - 1 }
+        s = s + cut
+      end
+    end
+    if not nl then break end
+    i = nl + 1
+    if i > #t then lines[#lines + 1] = { s = i, e = i - 1 } break end
+  end
+  if #lines == 0 then lines[1] = { s = 1, e = 0 } end
+  self.lines = lines
+end
+
+function TextEdit:line_h() return self.font:height() + self.line_gap end
+function TextEdit:visible_lines() return math.max(1, (self.h - 2 * self.pad + self.line_gap) // self:line_h()) end
+
+function TextEdit:cursor_line()
+  local c = self.cursor
+  for k = 1, #self.lines - 1 do
+    if c < self.lines[k + 1].s - 1 then return k end
+  end
+  return #self.lines
+end
+
+function TextEdit:keep_cursor_visible()
+  local cl = self:cursor_line()
+  local n = self:visible_lines()
+  if cl < self.first then self.first = cl
+  elseif cl >= self.first + n then self.first = cl - n + 1 end
+  self.first = math.max(1, math.min(self.first, math.max(1, #self.lines - n + 1)))
+end
+
+function TextEdit:draw_self()
+  S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+  if self.frame ~= false then S.rrect_outline(self.x, self.y, self.w, self.h, 16, 2, ui.BLACK) end
+  local f, lh = self.font, self:line_h()
+  local x0, y0 = self.x + self.pad, self.y + self.pad
+  if not self.multiline then y0 = self.y + (self.h - f:height()) // 2 end
+  if self.text == "" and self.placeholder then
+    S.text_ellipsis(x0, y0, self.placeholder, f, self.w - 2 * self.pad, ui.GRAY)
+  end
+  local shown = self:shown_text()
+  local masked = self.mask and not self.reveal
+  local cl = self:cursor_line()
+  for k = self.first, math.min(#self.lines, self.first + self:visible_lines() - 1) do
+    local l = self.lines[k]
+    local y = y0 + (k - self.first) * lh
+    local str = masked and shown or self.text:sub(l.s, l.e)
+    local ox = 0
+    if not self.multiline then          -- single line: scroll horizontally to the cursor
+      local before = masked and string.rep("•", utf8.len(self.text:sub(1, self.cursor)) or 0) or self.text:sub(1, self.cursor)
+      local cw = f:width(before)
+      local room = self.w - 2 * self.pad - 8
+      if cw > room then
+        local cut = 1
+        while f:width(before:sub(cut)) > room and cut < #before do cut = utf8_next(before, cut - 1) + 1 end
+        ox = f:width(before:sub(1, cut - 1))
+        str = str:sub(cut)
+        before = before:sub(cut)
+      end
+      self._ox = ox
+    end
+    S.text(x0, y, str, f, ui.BLACK)
+    if k == cl and self.focus ~= false then
+      local before
+      if masked then before = string.rep("•", utf8.len(self.text:sub(1, self.cursor)) or 0)
+      else before = self.text:sub(l.s, self.cursor) end
+      local cx = x0 + f:width(before) - ox
+      S.fill(math.floor(cx), y - 2, 3, f:height() + 4, ui.BLACK)
+    end
+  end
+  -- scroll indicator
+  local total, n = #self.lines, self:visible_lines()
+  if self.multiline and total > n then
+    local bh = self.h - 2 * self.pad
+    local th = math.max(40, bh * n // total)
+    local ty = self.y + self.pad + (bh - th) * (self.first - 1) // math.max(1, total - n)
+    S.fill(self.x + self.w - 10, self.y + self.pad, 4, bh, ui.LIGHT)
+    S.fill(self.x + self.w - 12, ty, 8, th, ui.DARK)
+  end
+end
+
+function TextEdit:changed()
+  self:wrap()
+  self:keep_cursor_visible()
+  self:draw()
+  ui.request_refresh("typing")
+  if self.on_change then self.on_change(self, self.text) end
+  -- crisp redraw when typing pauses
+  if self.clean_timer then ui.cancel(self.clean_timer) end
+  local root = ui.app.root
+  self.clean_timer = ui.after(1100, function()
+    self.clean_timer = nil
+    if ui.app.root == root then self:draw(); ui.request_refresh("text") end
+  end)
+end
+
+function TextEdit:insert(str)
+  if not self.multiline then str = str:gsub("\n", "") end
+  if self.max_len and #self.text + #str > self.max_len then return end
+  self.text = self.text:sub(1, self.cursor) .. str .. self.text:sub(self.cursor + 1)
+  self.cursor = self.cursor + #str
+  self:changed()
+end
+
+function TextEdit:backspace()
+  if self.cursor <= 0 then return end
+  local p = utf8_prev(self.text, self.cursor)
+  self.text = self.text:sub(1, p) .. self.text:sub(self.cursor + 1)
+  self.cursor = p
+  self:changed()
+end
+
+function TextEdit:delete_word()
+  if self.cursor <= 0 then return end
+  local before = self.text:sub(1, self.cursor)
+  local cut = before:match("^(.-)%S*%s*$") or ""
+  self.text = cut .. self.text:sub(self.cursor + 1)
+  self.cursor = #cut
+  self:changed()
+end
+
+function TextEdit:move(d)
+  if d < 0 then self.cursor = utf8_prev(self.text, self.cursor) else self.cursor = utf8_next(self.text, self.cursor) end
+  self:keep_cursor_visible()
+  self:draw()
+  ui.request_refresh("typing")
+end
+
+function TextEdit:set_text(t)
+  self.text = t or ""
+  self.cursor = #self.text
+  self:wrap()
+  self:keep_cursor_visible()
+end
+
+function TextEdit:on_tap(x, y)
+  local f, lh = self.font, self:line_h()
+  local k
+  if self.multiline then k = self.first + math.max(0, (y - self.y - self.pad) // lh) else k = 1 end
+  k = math.min(k, #self.lines)
+  local l = self.lines[k]
+  if self.mask and not self.reveal then self.cursor = #self.text
+  else
+    local seg = self.text:sub(l.s, l.e)
+    local rel = x - self.x - self.pad + (self._ox or 0)
+    local best, bi = math.huge, 0
+    local i = 0
+    while true do
+      local d = math.abs(f:width(seg:sub(1, i)) - rel)
+      if d < best then best, bi = d, i end
+      if i >= #seg then break end
+      i = utf8_next(seg, i)
+    end
+    self.cursor = l.s - 1 + bi
+  end
+  self:draw()
+  ui.request_refresh("typing")
+end
+
+function TextEdit:on_swipe(dir)
+  local n = self:visible_lines()
+  if dir == "up" then self.first = math.min(math.max(1, #self.lines - n + 1), self.first + n - 1)
+  elseif dir == "down" then self.first = math.max(1, self.first - n + 1)
+  else return end
+  self:draw()
+  ui.request_refresh("text")
+end
+
+-- ---------------------------------------------------------------- whole-screen editor
+
+--[[ ui.edit_text{ title, text, placeholder, multiline=true, mask=false, done_label="Done",
+                   on_done=fn(text), on_cancel=fn(), extra=fn(screen, rect) (add views above the
+                   text), allow_empty=true, hint="..." }
+     Pushes a screen with a title bar (Cancel · title · Done), the text and the keyboard. ]]
+function ui.edit_text(o)
+  local W, H = ui.W, ui.H
+  local BAR = 112
+  local screen = ui.View{ x = 0, y = 0, w = W, h = H, bg = ui.WHITE }
+  local Bar = ui.class(ui.View)
+  function Bar:draw_self()
+    S.fill(0, 0, W, BAR, ui.WHITE)
+    S.fill(0, BAR - 2, W, 2, ui.BLACK)
+    local f = ui.font(34, true)
+    S.text_ellipsis(220, (BAR - f:height()) // 2, o.title or "", f, W - 440)
+  end
+  screen:add(Bar{ x = 0, y = 0, w = W, h = BAR })
+  local cancel = screen:add(ui.Button{ x = 24, y = 18, w = 180, h = BAR - 36, label = "Cancel" })
+  local done = screen:add(ui.Button{ x = W - 24 - 180, y = 18, w = 180, h = BAR - 36, label = o.done_label or "Done",
+                                    style = "filled" })
+  local top = BAR + 24
+  local extra_h = o.extra_h or 0
+  if o.extra then o.extra(screen, { x = 0, y = top, w = W, h = extra_h }); top = top + extra_h end
+  local hint_h = 0
+  if o.hint then
+    local fh = ui.font(24)
+    hint_h = fh:lines(o.hint, W - 80, 3) * (fh:height() + 2) + 16
+    local hint = screen:add(ui.Label{ x = 40, y = top, w = W - 80, h = hint_h, text = o.hint, font = fh,
+                                      lines = 3, gray = ui.DARK })
+    top = top + hint_h
+  end
+  local multiline = o.multiline ~= false
+  local kb_y = H - ui.Keyboard.HEIGHT
+  local eh = multiline and (kb_y - top - 24) or 104
+  local edit = screen:add(ui.TextEdit{ x = 24, y = top, w = W - 48, h = eh, text = o.text or "",
+                                       placeholder = o.placeholder, multiline = multiline, mask = o.mask,
+                                       font = o.font or ui.font(multiline and 32 or 36), max_len = o.max_len })
+  if o.mask then
+    local show = screen:add(ui.Button{ x = W - 24 - 200, y = top + eh + 20, w = 200, h = 72, label = "Show",
+                                       font = ui.font(26, true) })
+    show.on_tap = function()
+      edit.reveal = not edit.reveal
+      show.label = edit.reveal and "Hide" or "Show"
+      edit:wrap(); edit:draw(); show:draw()
+      ui.request_refresh("text")
+    end
+  end
+  local finished = false
+  local function finish(ok)
+    if finished then return end
+    finished = true
+    if edit.clean_timer then ui.cancel(edit.clean_timer) end
+    ui.pop_screen()
+    if ok then if o.on_done then o.on_done(edit.text) end
+    elseif o.on_cancel then o.on_cancel() end
+  end
+  local function try_done()
+    if o.allow_empty == false and edit.text:match("^%s*$") then ui.toast("Please type something first"); return end
+    if o.validate then
+      local msg = o.validate(edit.text)
+      if msg then ui.toast(msg); return end
+    end
+    finish(true)
+  end
+  cancel.on_tap = function() finish(false) end
+  done.on_tap = try_done
+  screen:add(ui.Keyboard{ y = kb_y, enter_label = not multiline and (o.done_label or "Done") or nil,
+    on_text = function(t) edit:insert(t) end,
+    on_backspace = function() edit:backspace() end,
+    on_delete_word = function() edit:delete_word() end,
+    on_move = function(d) edit:move(d) end,
+    on_enter = function() if multiline then edit:insert("\n") else try_done() end end,
+  })
+  ui.push_screen(screen)
+  return edit
+end
+
+--- ui.ask_text{title, text, placeholder, mask, on_done, ...}: one-line version.
+function ui.ask_text(o)
+  o.multiline = false
+  return ui.edit_text(o)
+end

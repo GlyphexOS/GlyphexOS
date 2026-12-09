@@ -7,6 +7,7 @@
  */
 #define LOG_TAG "touch"
 #include <glyphex/touch.h>
+#include <glyphex/suspend.h>
 #include <glyphex/power.h>
 #include <glyphex/i2c.h>
 #include <glyphex/gpio.h>
@@ -357,6 +358,20 @@ static void touch_task(void *arg)
                 LOGD("unsolicited report id 0x%02x (%d bytes)", inbuf[2], n);
         }
     }
+}
+
+/* HID SET_POWER: the controller stops scanning (deep sleep) or resumes.
+ * Used around the system's deep sleep (kernel/arch/suspend.c). */
+void touch_power(bool on)
+{
+    if (!info.present) return;
+    uint8_t cmd[2] = { on ? 0x00 : 0x01, 0x08 };
+    int r = write_reg(REG_COMMAND, cmd, sizeof(cmd));
+    if (on) {
+        msleep(20);
+        release_all_contacts();
+    }
+    LOGI("controller %s%s", on ? "awake" : "asleep", r ? " (command failed)" : "");
 }
 
 int touch_init(void)

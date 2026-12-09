@@ -1,0 +1,288 @@
+--[[
+GlyphexOS UI toolkit: status items shared by home and reading managers
+(loaded by ui.lua; use it through `ui`).
+
+  ui.StatusCluster{...}   clock · Wi-Fi · front light · battery, right-aligned;
+                          tapping Wi-Fi turns it on/off, the others open panels
+  ui.wifi_toggle()        quick Wi-Fi on/off with a short message
+  ui.battery_popover(r)   battery panel (level, time left, learned health)
+  ui.light_popover(r)     front light panel (on/off, brightness, colour)
+  ui.draw_wifi(x, y, size, [gray]) / ui.wifi_icon()
+
+Everything goes through the public API (gx.wifi, gx.power, gx.light).
+]]
+
+local ui = package.loaded.ui
+local S = gx.screen
+
+-- ---------------------------------------------------------------- Wi-Fi
+
+local function wifi_status()
+  if not gx.wifi then return { enabled = false, state = "unavailable" } end
+  return gx.wifi.status() or { enabled = false, state = "unavailable" }
+end
+ui.wifi_status = wifi_status
+
+local BUSY = { starting = true, scanning = true, connecting = true }
+
+--- Icon name and gray for the current Wi-Fi state:
+---   off / not available  crossed-out fan
+---   starting, connecting fan in gray with a dot (busy)
+---   on, no connection    fan with a small x
+---   connected            black fan
+function ui.wifi_icon(st)
+  st = st or wifi_status()
+  if not st.enabled or st.state == "off" or st.state == "unavailable" then return "wifi_off", ui.DARK end
+  if st.state == "connected" then return "wifi", ui.BLACK end
+  if BUSY[st.state] then return "wifi", ui.GRAY end
+  return "wifi_noconn", ui.DARK
+end
+
+function ui.draw_wifi(x, y, size, st)
+  st = st or wifi_status()
+  local name, gray = ui.wifi_icon(st)
+  local ic = ui.icon(name, size)
+  if ic then S.image(ic, x, y, gray) end
+  if st.enabled and BUSY[st.state] then S.circle(x + size - 6, y + 6, 6, ui.BLACK) end
+end
+
+--- Call from a package's on_wifi handler: short messages when the state
+--- changes (could not start, connected, connection lost).
+local last_state
+function ui.wifi_event(what)
+  if what ~= "state" then return end
+  local st = wifi_status()
+  if st.state == last_state then return end
+  local prev = last_state
+  last_state = st.state
+  if st.state == "unavailable" and prev then ui.toast("Wi-Fi could not start: " .. (st.error or "unknown error"), 4000)
+  elseif st.state == "connected" then ui.toast("Connected to " .. (st.ssid or "Wi-Fi"), 2000)
+  elseif st.state == "failed" then ui.toast("Wi-Fi: " .. (st.error or "could not connect"), 3000)
+  elseif st.state == "disconnected" and prev == "connected" then ui.toast("Wi-Fi connection lost", 2000) end
+end
+
+--- Set by a home manager: called when Wi-Fi is switched on and no network is
+--- saved yet (Atrium opens the network list).
+ui.on_wifi_needs_network = nil
+
+local function wifi_message(st)
+  if not st.enabled then return "Wi-Fi off" end
+  if st.state == "connected" then return "Wi-Fi: " .. (st.ssid or "connected") end
+  if st.state == "connecting" then return "Wi-Fi: connecting to " .. (st.ssid or "…") end
+  if st.state == "failed" then return "Wi-Fi: " .. (st.error or "could not connect") end
+  return "Wi-Fi on"
+end
+ui.wifi_message = wifi_message
+
+function ui.wifi_toggle()
+  if not gx.wifi then ui.toast("Wi-Fi is not available"); return end
+  local st = wifi_status()
+  if st.state == "unavailable" then ui.toast(st.error or "No Wi-Fi hardware found"); return end
+  local on = not st.enabled
+  local ok, err = gx.wifi.set_enabled(on)
+  if not ok then ui.toast(err or "Wi-Fi could not be switched"); return end
+  last_state = nil
+  if on and #gx.wifi.saved() == 0 then
+    if ui.on_wifi_needs_network then ui.on_wifi_needs_network()
+    else ui.toast("Wi-Fi starting. Choose a network in Settings > Wi-Fi & FTP", 3000) end
+    return
+  end
+  ui.toast(on and "Wi-Fi starting…" or "Wi-Fi off", 1500)
+end
+
+-- ---------------------------------------------------------------- battery
+
+local function hm(min)
+  if not min or min < 0 then return nil end
+  if min >= 48 * 60 then return string.format("%d days %d h", min // 1440, min // 60 % 24) end
+  return string.format("%d h %02d min", min // 60, min % 60)
+end
+ui.hours_minutes = hm
+
+--- Text for the battery state ("About 9 h 40 min left").
+function ui.battery_text(bat, stats)
+  if not bat then return "Battery not readable" end
+  if bat.full then return "Fully charged" end
+  if bat.charging then
+    local m = stats and stats.charge_minutes
+    return m and m > 0 and ("Charging, full in about " .. hm(m)) or "Charging"
+  end
+  if bat.usb then return "Connected to USB" end
+  local m = stats and stats.ready and stats.minutes_left or bat.minutes_left
+  if m and m >= 0 then return "About " .. hm(m) .. " left" end
+  return "On battery"
+end
+
+function ui.battery_popover(anchor)
+  local bat = gx.power.battery() or { percent = 0 }
+  local stats = gx.power.battery_stats and gx.power.battery_stats() or nil
+  local rows = {}
+  local function row(label, value) rows[#rows + 1] = { label, value } end
+  if stats then
+    if bat.charging or bat.usb then
+      row("Time left", "–")
+    elseif stats.ready then
+      row("Time left (learned)", hm(stats.minutes_left) or "–")
+      if stats.standby_days then row("Asleep, lasts about", string.format("%d days", stats.standby_days)) end
+    else
+      row("Time left", (hm(bat.minutes_left) and ("~" .. hm(bat.minutes_left) .. ", ") or "") ..
+          string.format("learning (%d%%)", stats.learn_progress or 0))
+    end
+    if stats.health then
+      row("Battery health", string.format("%d%%  (%d of %d mAh)", stats.health, stats.capacity_mah or 0,
+          stats.design_mah or 0))
+    else
+      row("Battery health", string.format("Calculating… (%d%%)", stats.health_progress or 0))
+    end
+    if stats.drain_pct_per_hour then
+      row("Use while reading", string.format("%.1f%% per hour", stats.drain_pct_per_hour))
+    end
+  end
+  local H0 = 270
+  local h = H0 + #rows * 74 + 20
+  ui.popover{
+    anchor = anchor, w = 700, h = h,
+    draw = function(r)
+      local fb = ui.font(64, true)
+      ui.draw_battery(r.x + 40, r.y + 44, 190, 92, bat.percent, bat.charging)
+      S.text(r.x + 270, r.y + 40 + (92 - fb:height()) // 2, bat.percent .. "%", fb)
+      S.text(r.x + 40, r.y + 168, "Battery", ui.font(28, true))
+      S.text_ellipsis(r.x + 40, r.y + 208, ui.battery_text(bat, stats), ui.font(28), r.w - 80, ui.DARK)
+      local fl, fv = ui.font(24, true), ui.font(26)
+      for i, rw in ipairs(rows) do
+        local y = r.y + H0 + (i - 1) * 74
+        S.fill(r.x + 40, y - 6, r.w - 80, 1, ui.LIGHT)
+        S.text(r.x + 40, y + 6, rw[1], fl, ui.DARK)
+        S.text_ellipsis(r.x + 40, y + 6 + fl:height() + 2, rw[2], fv, r.w - 80)
+      end
+    end,
+    on_tap = function() return true end,
+  }
+end
+
+-- ---------------------------------------------------------------- front light
+
+function ui.light_popover(anchor, on_change)
+  local L = gx.light.get()
+  ui.popover{
+    anchor = anchor, w = 700, h = 450,
+    draw = function(r)
+      local fb = ui.font(30, true)
+      S.text(r.x + 36, r.y + 40, "Front light", fb)
+      S.text(r.x + 36, r.y + 130, "Brightness", fb)
+      S.text(r.x + 36, r.y + 270, "Color temperature", fb)
+      local fs = ui.font(22, false)
+      S.text(r.x + 36, r.y + 386, "Cool", fs, ui.DARK)
+      S.text(r.x + r.w - 36 - fs:width("Warm"), r.y + 386, "Warm", fs, ui.DARK)
+    end,
+    views = function(r)
+      local toggle = ui.Toggle{ x = r.x + r.w - 36 - 96, y = r.y + 32, value = L.on }
+      toggle.on_change = function(_, v) gx.light.set{ on = v }; if on_change then on_change() end end
+      local b = ui.Slider{ x = r.x + 24, y = r.y + 176, w = r.w - 48, min = 1, max = 100, value = L.brightness }
+      b.on_preview = function(_, v) gx.light.preview(v) end
+      b.on_change = function(_, v)
+        gx.light.set{ brightness = v, on = true }
+        toggle.value = true; toggle:redraw("fast")
+        if on_change then on_change() end
+      end
+      local w = ui.Slider{ x = r.x + 24, y = r.y + 302, w = r.w - 48, min = 0, max = 100, step = 5, value = L.warmth }
+      w.on_preview = function(_, v) gx.light.preview(gx.light.get().brightness, v) end
+      w.on_change = function(_, v) gx.light.set{ warmth = v, on = true }; if on_change then on_change() end end
+      return { toggle, b, w }
+    end,
+    on_tap = function() return true end,
+  }
+end
+
+-- ---------------------------------------------------------------- StatusCluster
+
+--[[ StatusCluster{ x, y, w, h, items = {"clock","wifi","light","battery"}, font_size=28,
+                    show_percent=nil (setting ui.show_battery_percent), on_wifi=fn }
+     Right-aligned inside its rectangle. Redraw it on battery / setting / wifi
+     events and every minute (ui.every_minute). ]]
+local StatusCluster = ui.class(ui.View)
+ui.StatusCluster = StatusCluster
+
+function StatusCluster:init()
+  ui.View.init(self)
+  self.items = self.items or { "clock", "wifi", "light", "battery" }
+  self.font_size = self.font_size or 28
+  self.rects = {}
+end
+
+function StatusCluster:draw_self()
+  local h = self.h
+  S.fill(self.x, self.y, self.w, self.h, self.bg or ui.WHITE)
+  local x = self.x + self.w
+  local cy = self.y + h // 2
+  self.rects = {}
+  local icon = math.min(48, h - 24)
+  for i = #self.items, 1, -1 do
+    local it = self.items[i]
+    local x1 = x
+    if it == "battery" then
+      local bat = gx.power.battery()
+      local pct = bat and bat.percent or 0
+      local bw, bh = math.floor(icon * 1.33), icon * 2 // 3
+      x = x - bw
+      ui.draw_battery(x, cy - bh // 2, bw, bh, pct, bat and bat.charging)
+      local sp = self.show_percent
+      if sp == nil then sp = gx.settings.get("ui.show_battery_percent") ~= false end
+      if sp and bat then
+        local fp = ui.font(self.font_size, true)
+        local t = pct .. "%"
+        x = x - 10 - fp:width(t)
+        S.text(x, cy - fp:height() // 2, t, fp)
+      end
+    elseif it == "light" then
+      x = x - icon
+      local lit = gx.light.get()
+      local ic = ui.icon("sun", icon)
+      if ic then S.image(ic, x, cy - icon // 2, lit.on and ui.BLACK or ui.GRAY) end
+    elseif it == "wifi" then
+      x = x - icon
+      ui.draw_wifi(x, cy - icon // 2, icon)
+    elseif it == "clock" then
+      local fc = ui.font(self.font_size, false)
+      local c = gx.time.clock()
+      x = x - fc:width(c)
+      S.text(x, cy - fc:height() // 2, c, fc, ui.DARK)
+    end
+    self.rects[#self.rects + 1] = { id = it, x = x - 18, w = x1 - x + 36 }
+    x = x - 34
+  end
+  self.left = x
+end
+
+function StatusCluster:on_tap(x)
+  for _, r in ipairs(self.rects) do
+    if x >= r.x and x < r.x + r.w then
+      local a = { x = r.x, y = self.y, w = r.w, h = self.h }
+      if r.id == "wifi" then
+        if self.on_wifi then self.on_wifi() else ui.wifi_toggle() end
+        self:redraw("text")
+      elseif r.id == "light" then ui.light_popover(a, function() self:redraw("text") end)
+      elseif r.id == "battery" then ui.battery_popover(a)
+      elseif r.id == "clock" and self.on_clock then self.on_clock() end
+      return
+    end
+  end
+end
+
+-- Wi-Fi state changes: long-press the Wi-Fi icon opens the network list (if the
+-- owner set on_wifi_long).
+function StatusCluster:on_long_press(x)
+  for _, r in ipairs(self.rects) do
+    if r.id == "wifi" and x >= r.x and x < r.x + r.w and self.on_wifi_long then self.on_wifi_long() return end
+  end
+end
+
+--- ui.every_minute(fn): call fn at every change of minute (clocks).
+function ui.every_minute(fn)
+  local function arm()
+    local t = gx.time.localtime()
+    local ms = t and (60 - t.sec) * 1000 + 50 or 60000
+    ui.after(ms, function() fn(); arm() end)
+  end
+  arm()
+end

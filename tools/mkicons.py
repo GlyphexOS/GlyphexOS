@@ -228,5 +228,284 @@ def lectern_icon(c):
     c.d.rectangle(c.p(34, 84, 66, 90), fill=0)
 
 
+# ------------------------------------------------------------ system icons (ui.icon)
+# Shared by every package: /usr/share/glyphex/icons/<name>.png
+
+SYS = "rootfs/usr/share/glyphex/icons/"
+
+
+@icon(SYS + "wifi.png")
+def sys_wifi(c):
+    for r, w in ((44, 9), (30, 9), (16, 9)):
+        c.arc(50 - r, 74 - r, 50 + r, 74 + r, 225, 315, w)
+    c.ellipse(43, 67, 57, 81)
+
+
+@icon(SYS + "wifi_off.png")
+def sys_wifi_off(c):
+    for r, w in ((44, 7), (30, 7), (16, 7)):
+        c.arc(50 - r, 74 - r, 50 + r, 74 + r, 225, 315, w)
+    c.ellipse(44, 68, 56, 80)
+    c.line([(16, 16), (84, 84)], 14, value=0)
+    c.line([(16, 16), (84, 84)], 7)
+
+
+@icon(SYS + "wifi_noconn.png")
+def sys_wifi_noconn(c):
+    for r, w in ((44, 7), (30, 7), (16, 7)):
+        c.arc(50 - r, 74 - r, 50 + r, 74 + r, 225, 315, w)
+    c.ellipse(44, 68, 56, 80)
+    c.ellipse(60, 52, 98, 90, value=0)
+    c.line([(68, 60), (90, 82)], 7)
+    c.line([(90, 60), (68, 82)], 7)
+
+
+@icon("packages/atrium/icons/usb.png")
+def cat_usb(c):
+    c.line([(50, 92), (50, 14)], 7)
+    c.poly([(50, 4), (62, 20), (38, 20)])
+    c.line([(50, 70), (24, 52), (24, 38)], 6)
+    c.ellipse(16, 26, 32, 42)
+    c.line([(50, 58), (76, 42), (76, 30)], 6)
+    c.d.rectangle(c.p(68, 18, 84, 32), fill=255)
+    c.ellipse(40, 82, 60, 98)
+
+
+@icon(SYS + "sun.png")
+def sys_sun(c):
+    c.ellipse(32, 32, 68, 68)
+    for k in range(8):
+        a = k * math.pi / 4
+        c.line([(50 + 27 * math.cos(a), 50 + 27 * math.sin(a)), (50 + 42 * math.cos(a), 50 + 42 * math.sin(a))], 7)
+
+
+@icon(SYS + "back.png", 96)
+def sys_back(c):
+    c.line([(62, 18), (32, 50), (62, 82)], 10)
+
+
+@icon(SYS + "close.png", 96)
+def sys_close(c):
+    c.line([(24, 24), (76, 76)], 10)
+    c.line([(76, 24), (24, 76)], 10)
+
+
+@icon(SYS + "bookmark.png")
+def sys_bookmark(c):
+    c.poly([(24, 8), (76, 8), (76, 92), (50, 70), (24, 92)])
+
+
+@icon(SYS + "bookmark_outline.png")
+def sys_bookmark_outline(c):
+    c.poly([(24, 8), (76, 8), (76, 92), (50, 70), (24, 92)])
+    c.poly([(32, 16), (68, 16), (68, 76), (50, 60), (32, 76)], value=0)
+
+
+@icon(SYS + "note.png")
+def sys_note(c):
+    c.poly([(14, 10), (66, 10), (86, 30), (86, 90), (14, 90)])
+    c.poly([(22, 18), (62, 18), (62, 34), (78, 34), (78, 82), (22, 82)], value=0)
+    for y in (46, 58, 70):
+        c.d.rectangle(c.p(30, y - 2, 70, y + 2), fill=255)
+
+
+@icon(SYS + "highlight.png")
+def sys_highlight(c):
+    c.poly([(30, 62), (66, 18), (82, 32), (46, 76)])
+    c.poly([(30, 62), (46, 76), (34, 86), (22, 74)])
+    c.d.rectangle(c.p(10, 88, 90, 96), fill=255)
+
+
+@icon(SYS + "dictionary.png")
+def sys_dictionary(c):
+    c.rrect(16, 8, 84, 92, 6)
+    c.d.rectangle(c.p(24, 14, 78, 80), fill=0)
+    c.d.rectangle(c.p(24, 84, 78, 88), fill=0)
+    c.d.text(c.p(34, 20), "Aa", fill=255)
+    c.line([(34, 40), (50, 24), (66, 40)], 7)
+    c.line([(40, 34), (60, 34)], 6)
+    for y in (54, 66):
+        c.d.rectangle(c.p(32, y - 2, 70, y + 2), fill=255)
+
+
+@icon(SYS + "search.png")
+def sys_search(c):
+    c.ellipse(12, 12, 66, 66, fill=False, width=10)
+    c.line([(58, 58), (86, 86)], 13)
+
+
+
+@icon(SYS + "contents.png")
+def sys_contents2(c):
+    for y in (22, 50, 78):
+        c.ellipse(10, y - 6, 22, y + 6)
+        c.rrect(32, y - 5, 90, y + 5, 4)
+
+
+@icon(SYS + "text.png")
+def sys_text(c):
+    c.poly([(8, 86), (30, 20), (42, 20), (64, 86), (52, 86), (36, 36), (20, 86)])
+    c.d.rectangle(c.p(22, 60, 50, 68), fill=255)
+    c.poly([(60, 86), (74, 46), (82, 46), (96, 86), (88, 86), (78, 56), (68, 86)])
+
+
+@icon(SYS + "shift.png", 96)
+def sys_shift(c):
+    c.poly([(50, 12), (88, 52), (66, 52), (66, 86), (34, 86), (34, 52), (12, 52)])
+    c.poly([(50, 24), (75, 46), (60, 46), (60, 80), (40, 80), (40, 46), (25, 46)], value=0)
+
+
+@icon(SYS + "shift_on.png", 96)
+def sys_shift_on(c):
+    c.poly([(50, 12), (88, 52), (66, 52), (66, 86), (34, 86), (34, 52), (12, 52)])
+
+
+@icon(SYS + "backspace.png", 96)
+def sys_backspace(c):
+    c.poly([(30, 20), (92, 20), (92, 80), (30, 80), (6, 50)])
+    c.poly([(33, 27), (85, 27), (85, 73), (33, 73), (15, 50)], value=0)
+    c.line([(44, 36), (70, 64)], 7)
+    c.line([(70, 36), (44, 64)], 7)
+
+
+@icon(SYS + "enter.png", 96)
+def sys_enter(c):
+    c.line([(82, 18), (82, 60), (24, 60)], 8)
+    c.poly([(8, 60), (32, 40), (32, 80)])
+
+
+@icon(SYS + "keyboard_hide.png", 96)
+def sys_kb_hide(c):
+    c.rrect(8, 12, 92, 62, 8, fill=False, width=6)
+    for y in (24, 36):
+        for x in range(18, 86, 14):
+            c.d.rectangle(c.p(x, y, x + 8, y + 6), fill=255)
+    c.d.rectangle(c.p(30, 48, 70, 53), fill=255)
+    c.poly([(36, 72), (64, 72), (50, 88)])
+
+
+def star_points(cx, cy, r1, r2):
+    pts = []
+    for k in range(10):
+        a = -math.pi / 2 + k * math.pi / 5
+        r = r1 if k % 2 == 0 else r2
+        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return pts
+
+
+@icon(SYS + "star.png")
+def sys_star(c):
+    c.poly(star_points(50, 54, 46, 19))
+
+
+@icon(SYS + "star_outline.png")
+def sys_star_outline(c):
+    c.poly(star_points(50, 54, 46, 19))
+    c.poly(star_points(50, 54, 33, 12), value=0)
+
+
+@icon(SYS + "pen.png")
+def sys_pen(c):
+    c.poly([(22, 70), (66, 26), (78, 38), (34, 82)])
+    c.poly([(22, 70), (34, 82), (14, 88)])
+    c.poly([(70, 22), (76, 16), (88, 28), (82, 34)])
+
+
+@icon(SYS + "eraser.png")
+def sys_eraser(c):
+    c.poly([(12, 62), (52, 22), (88, 58), (60, 86), (36, 86)])
+    c.poly([(22, 62), (40, 44), (66, 70), (56, 80), (38, 80)], value=0)
+    c.d.rectangle(c.p(36, 88, 92, 93), fill=255)
+
+
+@icon(SYS + "undo.png")
+def sys_undo(c):
+    c.arc(20, 26, 88, 86, 200, 450, 9)
+    c.poly([(10, 26), (40, 22), (26, 50)])
+
+
+@icon(SYS + "redo.png")
+def sys_redo(c):
+    c.arc(12, 26, 80, 86, 90, 340, 9)
+    c.poly([(90, 26), (60, 22), (74, 50)])
+
+
+@icon(SYS + "save.png")
+def sys_save(c):
+    c.rrect(10, 10, 90, 90, 8)
+    c.d.rectangle(c.p(26, 10, 70, 36), fill=0)
+    c.d.rectangle(c.p(56, 15, 64, 31), fill=255)
+    c.d.rectangle(c.p(24, 50, 76, 82), fill=0)
+
+
+@icon(SYS + "trash.png")
+def sys_trash(c):
+    c.rrect(14, 16, 86, 26, 3)
+    c.rrect(38, 8, 62, 18, 3)
+    c.poly([(20, 30), (80, 30), (74, 92), (26, 92)])
+    for x in (38, 50, 62):
+        c.d.rectangle(c.p(x - 2, 40, x + 2, 82), fill=0)
+
+
+@icon(SYS + "plus.png")
+def sys_plus(c):
+    c.rrect(44, 12, 56, 88, 4)
+    c.rrect(12, 44, 88, 56, 4)
+
+
+@icon(SYS + "folder.png")
+def sys_folder(c):
+    c.poly([(8, 22), (38, 22), (46, 30), (92, 30), (92, 84), (8, 84)])
+
+
+@icon(SYS + "lock.png", 96)
+def sys_lock(c):
+    c.arc(28, 10, 72, 54, 180, 360, 9)
+    c.d.rectangle(c.p(28, 30, 33, 44), fill=255)
+    c.d.rectangle(c.p(67, 30, 72, 44), fill=255)
+    c.rrect(18, 42, 82, 90, 8)
+    c.ellipse(44, 56, 56, 68, value=0)
+    c.d.rectangle(c.p(47, 62, 53, 78), fill=0)
+
+
+@icon(SYS + "usb.png")
+def sys_usb(c):
+    c.line([(50, 92), (50, 14)], 7)
+    c.poly([(50, 4), (62, 20), (38, 20)])
+    c.line([(50, 70), (24, 52), (24, 38)], 6)
+    c.ellipse(16, 26, 32, 42)
+    c.line([(50, 58), (76, 42), (76, 30)], 6)
+    c.d.rectangle(c.p(68, 18, 84, 32), fill=255)
+    c.ellipse(40, 82, 60, 98)
+
+
+@icon(SYS + "computer.png")
+def sys_computer(c):
+    c.rrect(8, 12, 92, 70, 6)
+    c.d.rectangle(c.p(15, 19, 85, 63), fill=0)
+    c.poly([(40, 70), (60, 70), (64, 84), (36, 84)])
+    c.rrect(26, 84, 74, 92, 3)
+
+
+@icon("packages/notes/icon.png", 192)
+def notes_icon(c):
+    c.rrect(4, 4, 96, 96, 22, fill=False, width=6)
+    c.poly([(24, 18), (64, 18), (78, 32), (78, 82), (24, 82)])
+    c.poly([(30, 24), (60, 24), (60, 36), (72, 36), (72, 76), (30, 76)], value=0)
+    for y in (46, 56, 66):
+        c.d.rectangle(c.p(36, y - 2, 66, y + 2), fill=255)
+    c.poly([(56, 76), (86, 46), (94, 54), (64, 84)])
+    c.poly([(56, 76), (64, 84), (52, 88)])
+
+
+@icon("packages/sketchpad/icon.png", 192)
+def sketch_icon2(c):
+    c.rrect(4, 4, 96, 96, 22, fill=False, width=6)
+    c.poly([(28, 72), (68, 32), (78, 42), (38, 82)])
+    c.poly([(28, 72), (38, 82), (22, 88)])
+    c.d.line(c.p(62, 38, 72, 48), fill=0, width=int(3 * c.s))
+    c.line([(20, 30), (30, 22), (40, 32), (50, 22)], 5)
+
+
 if __name__ == "__main__":
     print("icons written")

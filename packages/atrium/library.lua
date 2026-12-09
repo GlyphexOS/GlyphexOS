@@ -279,6 +279,7 @@ local function load_covers(entries)
     covers[e.path .. "@" .. e.w] = gx.image.cover(e.path, e.w, e.h) or false
     if covers[e.path .. "@" .. e.w] and A.content.children[1] == M.view and e.redraw then
       e.redraw()
+      ui.repaint_overlays()
       ui.request_refresh("text")
     end
     if #todo > 0 then loading = ui.after(30, step) end

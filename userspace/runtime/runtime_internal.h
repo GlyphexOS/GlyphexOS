@@ -60,6 +60,7 @@ void lapi_open(lua_State *L, struct gx_proc *p);
 void lapi_gfx_open(lua_State *L);
 void lapi_sys_open(lua_State *L);
 void lapi_doc_open(lua_State *L);
+void lapi_net_open(lua_State *L);      /* gx.wifi, gx.usb, gx.dict, battery stats, tasks */
 
 /* System UI (touch test) borrows the screen: processes may not draw. */
 void runtime_set_system_ui(bool on);

@@ -80,7 +80,7 @@ static const char *const dirs[] = { "", "left", "right", "up", "down" };
 
 static const char *const event_names[GXE_COUNT] = {
     "none", "tap", "long_press", "swipe", "down", "move", "up", "resume", "pause", "timer",
-    "battery", "setting", "packages", "quit", "sleep", "wake",
+    "battery", "setting", "packages", "quit", "sleep", "wake", "wifi", "usb",
 };
 const char *gx_event_name(int t) { return (t >= 0 && t < GXE_COUNT) ? event_names[t] : "none"; }
 
@@ -103,6 +103,9 @@ static void push_event(lua_State *L, const struct gx_event *ev)
         break;
     case GXE_SETTING:
         SETF_S("key", ev->key);
+        break;
+    case GXE_WIFI: case GXE_USB:
+        SETF_S("what", ev->key);
         break;
     case GXE_RESUME:
         SETF_S("result", ev->key);
@@ -319,7 +322,7 @@ static int li_preview(lua_State *L)
 
 /* ------------------------------------------------------------ gx.settings */
 
-static const char *const types[] = { "bool", "int", "enum", "action", "info" };
+static const char *const types[] = { "bool", "int", "enum", "action", "info", "text", "page" };
 
 static void push_value(lua_State *L, const struct setting *s)
 {
@@ -346,6 +349,10 @@ static void push_setting(lua_State *L, const struct setting *s)
     SETF_B("restart", s->flags & SETTING_RESTART);
     SETF_B("advanced", s->flags & SETTING_ADVANCED);
     SETF_B("future", s->flags & SETTING_FUTURE);
+    if (s->section) SETF_S("section", s->section);
+    if (s->page) SETF_S("page", s->page);
+    if (s->owner) SETF_S("owner", s->owner);
+    if (s->type == SETTING_TEXT) { SETF_I("max", s->max > 0 ? s->max : 63); SETF_B("secret", s->flags & SETTING_SECRET); }
     if (s->type == SETTING_ENUM) {
         struct setting_option *opts = malloc(SETTINGS_MAX_OPTIONS * sizeof(*opts));
         int n = opts ? settings_options(s, opts, SETTINGS_MAX_OPTIONS) : 0;
@@ -379,27 +386,32 @@ static void push_setting(lua_State *L, const struct setting *s)
 static int st_categories(lua_State *L)
 {
     int n = settings_category_count();
+    bool all = lua_toboolean(L, 1);          /* gx.settings.categories(true): also hidden pages */
     lua_createtable(L, n, 0);
+    int k = 0;
     for (int i = 0; i < n; i++) {
         const struct setting_category *c = settings_category(i);
-        lua_createtable(L, 0, 4);
+        if (c->hidden && !all) continue;
+        lua_createtable(L, 0, 5);
+        SETF_B("hidden", c->hidden);
         SETF_S("id", c->id); SETF_S("label", c->label); SETF_S("icon", c->icon);
         SETF_S("description", c->description);
-        lua_rawseti(L, -2, i + 1);
+        lua_rawseti(L, -2, ++k);
     }
     return 1;
 }
 static int st_list(lua_State *L)
 {
     const char *cat = luaL_optstring(L, 1, NULL);
-    lua_newtable(L);
-    int k = 0;
-    for (int i = 0; i < settings_count(); i++) {
-        const struct setting *s = settings_at(i);
-        if (cat && strcmp(cat, s->category)) continue;
-        push_setting(L, s);
-        lua_rawseti(L, -2, ++k);
+    struct setting *list = malloc(160 * sizeof(*list));
+    if (!list) return fail(L, "out of memory");
+    int n = settings_list(cat, list, 160);
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) {
+        push_setting(L, &list[i]);
+        lua_rawseti(L, -2, i + 1);
     }
+    free(list);
     return 1;
 }
 static int st_describe(lua_State *L)
@@ -419,7 +431,7 @@ static int st_get(lua_State *L)
 static int st_set(lua_State *L)
 {
     const char *key = luaL_checkstring(L, 1);
-    char v[96], err[128];
+    char v[160], err[128];
     if (lua_isboolean(L, 2)) ksnprintf(v, sizeof(v), "%d", lua_toboolean(L, 2));
     else ksnprintf(v, sizeof(v), "%s", luaL_tolstring(L, 2, NULL));
     if (settings_set(key, v, err, sizeof(err)) < 0) return fail(L, err);
@@ -902,5 +914,6 @@ void lapi_open(lua_State *L, struct gx_proc *p)
 
     lapi_gfx_open(L);
     lapi_doc_open(L);
+    lapi_net_open(L);
     lua_setglobal(L, "gx");
 }

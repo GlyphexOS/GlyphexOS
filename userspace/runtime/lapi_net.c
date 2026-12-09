@@ -1,0 +1,314 @@
+/*
+ * GlyphexOS Lua API: gx.wifi, gx.usb, battery learning, live system load
+ * and package-declared settings (docs/sdk/lua-api.md).
+ */
+#define LOG_TAG "runtime"
+#include "runtime_internal.h"
+#include <glyphex/wifi.h>
+#include <glyphex/ftp.h>
+#include <glyphex/usbms.h>
+#include <glyphex/powermon.h>
+#include <glyphex/settings.h>
+#include <glyphex/kprintf.h>
+#include <glyphex/kernel.h>
+#include <glyphex/dict.h>
+
+#include "lauxlib.h"
+#include <stdlib.h>
+#include <string.h>
+
+#define SETF_S(k, v) (lua_pushstring(L, (v)), lua_setfield(L, -2, (k)))
+#define SETF_I(k, v) (lua_pushinteger(L, (lua_Integer)(v)), lua_setfield(L, -2, (k)))
+#define SETF_B(k, v) (lua_pushboolean(L, (v)), lua_setfield(L, -2, (k)))
+
+static int fail(lua_State *L, const char *msg)
+{
+    lua_pushnil(L);
+    lua_pushstring(L, msg);
+    return 2;
+}
+
+/* ------------------------------------------------------------ gx.wifi */
+
+static int wf_status(lua_State *L)
+{
+    struct wifi_status w;
+    wifi_status(&w);
+    char ip[20], b[24];
+    lua_createtable(L, 0, 16);
+    SETF_B("hardware", w.hardware);
+    SETF_B("enabled", w.enabled);
+    SETF_S("state", wifi_state_name(w.state));
+    SETF_B("connected", w.state == WIFI_CONNECTED);
+    if (w.ssid[0]) SETF_S("ssid", w.ssid);
+    SETF_I("signal", w.signal);
+    SETF_I("rssi", w.rssi);
+    SETF_I("channel", w.channel);
+    ksnprintf(b, sizeof(b), "%02x:%02x:%02x:%02x:%02x:%02x", w.mac[0], w.mac[1], w.mac[2], w.mac[3], w.mac[4], w.mac[5]);
+    SETF_S("mac", b);
+    if (w.ip) { wifi_format_ip(w.ip, ip, sizeof(ip)); SETF_S("ip", ip); }
+    if (w.netmask) { wifi_format_ip(w.netmask, ip, sizeof(ip)); SETF_S("netmask", ip); }
+    if (w.gateway) { wifi_format_ip(w.gateway, ip, sizeof(ip)); SETF_S("gateway", ip); }
+    if (w.dns) { wifi_format_ip(w.dns, ip, sizeof(ip)); SETF_S("dns", ip); }
+    if (w.error[0]) SETF_S("error", w.error);
+    if (w.state == WIFI_CONNECTED) SETF_I("connected_s", (uptime_ms() - w.connected_ms) / 1000);
+    SETF_I("rx_bytes", (lua_Integer)w.rx_bytes);
+    SETF_I("tx_bytes", (lua_Integer)w.tx_bytes);
+    SETF_B("ftp", ftp_running());
+    SETF_I("ftp_clients", ftp_clients());
+    return 1;
+}
+
+static int wf_set_enabled(lua_State *L)
+{
+    char err[128];
+    if (settings_set("wifi.enabled", lua_toboolean(L, 1) ? "1" : "0", err, sizeof(err)) < 0) return fail(L, err);
+    struct wifi_status w;
+    wifi_status(&w);
+    if (lua_toboolean(L, 1) && w.state == WIFI_UNAVAILABLE)
+        return fail(L, w.error[0] ? w.error : "No Wi-Fi hardware");
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int wf_scan(lua_State *L)
+{
+    if (wifi_scan() < 0) return fail(L, "Wi-Fi is off");
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int wf_networks(lua_State *L)
+{
+    struct wifi_network *nw = malloc(64 * sizeof(*nw));
+    if (!nw) return fail(L, "out of memory");
+    int n = wifi_networks(nw, 64);
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) {
+        char b[24];
+        lua_createtable(L, 0, 9);
+        SETF_S("ssid", nw[i].ssid);
+        ksnprintf(b, sizeof(b), "%02x:%02x:%02x:%02x:%02x:%02x", nw[i].bssid[0], nw[i].bssid[1], nw[i].bssid[2],
+                  nw[i].bssid[3], nw[i].bssid[4], nw[i].bssid[5]);
+        SETF_S("bssid", b);
+        SETF_I("rssi", nw[i].rssi);
+        SETF_I("signal", nw[i].signal);
+        SETF_I("channel", nw[i].channel);
+        SETF_S("security", wifi_security_name(nw[i].security));
+        SETF_B("secure", nw[i].security != WSEC_OPEN);
+        SETF_B("saved", nw[i].saved);
+        SETF_B("connected", nw[i].connected);
+        lua_rawseti(L, -2, i + 1);
+    }
+    free(nw);
+    return 1;
+}
+
+static int wf_connect(lua_State *L)
+{
+    const char *ssid = luaL_checkstring(L, 1);
+    const char *psk = luaL_optstring(L, 2, NULL);
+    bool save = lua_isnoneornil(L, 3) ? true : lua_toboolean(L, 3);
+    char err[128];
+    if (wifi_connect(ssid, psk, save, err, sizeof(err)) < 0) return fail(L, err);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int wf_disconnect(lua_State *L) { wifi_disconnect(); lua_pushboolean(L, 1); return 1; }
+static int wf_forget(lua_State *L)
+{
+    if (wifi_forget(luaL_checkstring(L, 1)) < 0) return fail(L, "not a saved network");
+    lua_pushboolean(L, 1);
+    return 1;
+}
+static int wf_saved(lua_State *L)
+{
+    int n = wifi_saved_count();
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) {
+        lua_pushstring(L, wifi_saved_ssid(i));
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 1;
+}
+
+/* ------------------------------------------------------------ gx.usb */
+
+static int usb_status(lua_State *L)
+{
+    enum usb_conn c = usbms_state();
+    lua_createtable(L, 0, 3);
+    SETF_S("state", usbms_state_name(c));
+    SETF_B("cable", c != USBC_NONE);
+    SETF_B("computer", c == USBC_HOST || c == USBC_SHARED);
+    SETF_B("shared", c == USBC_SHARED);
+    return 1;
+}
+static int usb_share(lua_State *L)
+{
+    if (usbms_share() < 0) return fail(L, "no computer connected");
+    lua_pushboolean(L, 1);
+    return 1;
+}
+static int usb_decline(lua_State *L) { usbms_decline(); lua_pushboolean(L, 1); return 1; }
+
+/* ------------------------------------------------------------ battery learning, load */
+
+static int pw_stats(lua_State *L)
+{
+    struct battery_stats bs;
+    powermon_stats(&bs);
+    lua_createtable(L, 0, 14);
+    SETF_I("design_mah", bs.design_mah);
+    if (bs.capacity_mah > 0) SETF_I("capacity_mah", bs.capacity_mah);
+    if (bs.health >= 0) SETF_I("health", bs.health);
+    SETF_I("health_progress", bs.health_progress);
+    if (bs.awake_mw > 0) SETF_I("awake_mw", bs.awake_mw);
+    if (bs.asleep_mw > 0) SETF_I("asleep_mw", bs.asleep_mw);
+    if (bs.minutes_left >= 0) SETF_I("minutes_left", bs.minutes_left);
+    SETF_I("learn_progress", bs.learn_progress);
+    if (bs.standby_days >= 0) SETF_I("standby_days", bs.standby_days);
+    if (bs.charge_minutes >= 0) SETF_I("charge_minutes", bs.charge_minutes);
+    lua_pushnumber(L, bs.cycles_x10 / 10.0); lua_setfield(L, -2, "cycles");
+    if (bs.drain_pct_per_hour_x10 >= 0) { lua_pushnumber(L, bs.drain_pct_per_hour_x10 / 10.0); lua_setfield(L, -2, "drain_pct_per_hour"); }
+    SETF_B("ready", bs.ready);
+    return 1;
+}
+
+static int sy_load(lua_State *L)
+{
+    static struct pm_live l;
+    powermon_live(&l);
+    lua_createtable(L, 0, 4);
+    lua_pushnumber(L, l.cpu_busy_pm / 10.0); lua_setfield(L, -2, "cpu");
+    SETF_I("irq_per_s", l.irq_per_s);
+    lua_createtable(L, l.ntasks, 0);
+    for (int i = 0; i < l.ntasks; i++) {
+        lua_createtable(L, 0, 3);
+        SETF_S("name", l.task[i].name);
+        lua_pushnumber(L, l.task[i].pm / 10.0); lua_setfield(L, -2, "cpu");
+        SETF_I("stack_free", l.task[i].stack_free);
+        lua_rawseti(L, -2, i + 1);
+    }
+    lua_setfield(L, -2, "tasks");
+    return 1;
+}
+
+/* ------------------------------------------------------------ package settings */
+
+static void own_key(lua_State *L, char *b, size_t n)
+{
+    struct gx_proc *p = proc_of(L);
+    ksnprintf(b, n, "pkg.%s.%s", p->pkg.id, luaL_checkstring(L, 1));
+}
+static int pk_setting(lua_State *L)
+{
+    char k[128], v[160];
+    own_key(L, k, sizeof(k));
+    const struct setting *s = settings_find(k);
+    if (!s) { lua_pushvalue(L, 2); return 1; }        /* undeclared: the caller's default */
+    settings_get(k, v, sizeof(v));
+    if (s->type == SETTING_BOOL) lua_pushboolean(L, atoi(v) != 0);
+    else if (s->type == SETTING_INT) lua_pushinteger(L, atoi(v));
+    else lua_pushstring(L, v);
+    return 1;
+}
+static int pk_set_setting(lua_State *L)
+{
+    char k[128], v[160], err[128];
+    own_key(L, k, sizeof(k));
+    if (lua_isboolean(L, 2)) ksnprintf(v, sizeof(v), "%d", lua_toboolean(L, 2));
+    else ksnprintf(v, sizeof(v), "%s", luaL_tolstring(L, 2, NULL));
+    if (settings_set(k, v, err, sizeof(err)) < 0) return fail(L, err);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+/* ------------------------------------------------------------ gx.dict */
+
+static int dc_list(lua_State *L)
+{
+    int n = dict_count();
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) {
+        const struct dict_info *d = dict_at(i);
+        lua_createtable(L, 0, 6);
+        SETF_S("id", d->id); SETF_S("name", d->name); SETF_I("words", d->words);
+        SETF_S("path", d->path); SETF_B("user", d->user); SETF_S("description", d->description);
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 1;
+}
+static int dict_index(lua_State *L, int arg)
+{
+    if (lua_isnoneornil(L, arg)) return -1;
+    const char *id = luaL_checkstring(L, arg);
+    for (int i = 0; i < dict_count(); i++) if (!strcmp(dict_at(i)->id, id)) return i;
+    return -2;
+}
+static int dc_lookup(lua_State *L)
+{
+    const char *w = luaL_checkstring(L, 1);
+    int which = dict_index(L, 2);
+    if (which == -2) return fail(L, "no such dictionary");
+    struct dict_result r[8];
+    int n = dict_lookup(w, which, r, 8);
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) {
+        lua_createtable(L, 0, 5);
+        SETF_S("dict", dict_at(r[i].dict)->name);
+        SETF_S("dict_id", dict_at(r[i].dict)->id);
+        SETF_S("word", r[i].word);
+        if (r[i].looked_up[0]) SETF_S("form_of", r[i].looked_up);
+        SETF_S("text", r[i].text);
+        free(r[i].text);
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 1;
+}
+static int dc_prefix(lua_State *L)
+{
+    const char *p = luaL_checkstring(L, 1);
+    int max = (int)luaL_optinteger(L, 2, 20);
+    if (max < 1) max = 1;
+    if (max > 50) max = 50;
+    int which = dict_index(L, 3);
+    char (*w)[64] = malloc((size_t)max * 64);
+    if (!w) return fail(L, "out of memory");
+    int n = which == -2 ? 0 : dict_prefix(which, p, w, max);
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) { lua_pushstring(L, w[i]); lua_rawseti(L, -2, i + 1); }
+    free(w);
+    return 1;
+}
+static int dc_rescan(lua_State *L) { lua_pushinteger(L, dict_scan()); return 1; }
+
+void lapi_net_open(lua_State *L)
+{
+    static const luaL_Reg dictf[] = {
+        { "list", dc_list }, { "lookup", dc_lookup }, { "prefix", dc_prefix }, { "rescan", dc_rescan },
+        { NULL, NULL } };
+    luaL_newlib(L, dictf);
+    lua_setfield(L, -2, "dict");
+    static const luaL_Reg wifi[] = {
+        { "status", wf_status }, { "set_enabled", wf_set_enabled }, { "scan", wf_scan },
+        { "networks", wf_networks }, { "connect", wf_connect }, { "disconnect", wf_disconnect },
+        { "forget", wf_forget }, { "saved", wf_saved }, { NULL, NULL } };
+    static const luaL_Reg usb[] = {
+        { "status", usb_status }, { "share", usb_share }, { "decline", usb_decline }, { NULL, NULL } };
+    luaL_newlib(L, wifi);
+    lua_setfield(L, -2, "wifi");
+    luaL_newlib(L, usb);
+    lua_setfield(L, -2, "usb");
+    lua_getfield(L, -1, "power");
+    lua_pushcfunction(L, pw_stats); lua_setfield(L, -2, "battery_stats");
+    lua_pop(L, 1);
+    lua_getfield(L, -1, "system");
+    lua_pushcfunction(L, sy_load); lua_setfield(L, -2, "load");
+    lua_pop(L, 1);
+    lua_getfield(L, -1, "package");
+    lua_pushcfunction(L, pk_setting); lua_setfield(L, -2, "setting");
+    lua_pushcfunction(L, pk_set_setting); lua_setfield(L, -2, "set_setting");
+    lua_pop(L, 1);
+}

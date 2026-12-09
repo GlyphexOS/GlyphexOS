@@ -8,6 +8,8 @@
  */
 #define LOG_TAG "rc5t619"
 #include <glyphex/power.h>
+#include <glyphex/gpio.h>
+#include <glyphex/kernel.h>
 #include <glyphex/i2c.h>
 #include <glyphex/klog.h>
 #include <glyphex/time.h>
@@ -31,7 +33,16 @@
 #define R_LDOEN2      0x45
 #define R_LDO1DAC     0x4C           /* LDOn DAC at 0x4C + (n-1) */
 #define R_LDORTC1DAC  0x56
+#define R_CHGCTL1     0xB3           /* bit0 adapter charging, bit1 USB charging enable */
+#define R_CHGCTL2     0xB4
+#define R_REGISET1    0xB6           /* adapter input current limit [4:0], 100 mA steps */
+#define R_REGISET2    0xB7           /* USB input current limit [4:0], 100 mA steps */
+#define R_CHGISET     0xB8           /* charge current [4:0] */
+#define R_BATSET1     0xBA
+#define R_BATSET2     0xBB           /* full / re-charge voltage */
+#define R_GCHGDET     0xDA           /* charger type detection (stock driver logs it) */
 #define R_CHGSTATE    0xBD
+#define PIN_CHG       PIN_RICOH_CHG  /* PMIC charge status, active low (stock DT gpio_chg) */
 #define R_CONTROL     0xE0
 #define R_SOC         0xE1
 #define R_RE_CAP_H    0xE2
@@ -146,6 +157,29 @@ int rc5t619_init(void)
         gauge_was_off = true;
     }
 
+    /* Charger. The stock firmware's ricoh619 driver keeps the OTP values
+     * (device tree "ch-* = 0xff") but enables charging and sets the USB input
+     * current after detecting the charger type ("set SDP 500mA charging").
+     * Without that the PMIC neither charges from USB nor reports USB power. */
+    uint8_t c1 = 0, c2 = 0, i1 = 0, i2 = 0, ic = 0, b1 = 0, b2 = 0, det = 0;
+    i2c_read_reg(bus, ADDR, R_CHGCTL1, &c1);
+    i2c_read_reg(bus, ADDR, R_CHGCTL2, &c2);
+    i2c_read_reg(bus, ADDR, R_REGISET1, &i1);
+    i2c_read_reg(bus, ADDR, R_REGISET2, &i2);
+    i2c_read_reg(bus, ADDR, R_CHGISET, &ic);
+    i2c_read_reg(bus, ADDR, R_BATSET1, &b1);
+    i2c_read_reg(bus, ADDR, R_BATSET2, &b2);
+    i2c_read_reg(bus, ADDR, R_GCHGDET, &det);
+    LOGI("charger: CHGCTL1=0x%02x CHGCTL2=0x%02x REGISET1=0x%02x (adapter %d mA) REGISET2=0x%02x (USB %d mA) "
+         "CHGISET=0x%02x BATSET1=0x%02x BATSET2=0x%02x GCHGDET=0x%02x", c1, c2, i1, ((i1 & 0x1F) + 1) * 100, i2,
+         ((i2 & 0x1F) + 1) * 100, ic, b1, b2, det);
+    if ((c1 & 0x03) != 0x03) {
+        i2c_write_reg(bus, ADDR, R_CHGCTL1, c1 | 0x03);
+        i2c_read_reg(bus, ADDR, R_CHGCTL1, &c1);
+        LOGI("charger: charging from adapter and USB enabled (CHGCTL1 now 0x%02x)", c1);
+    }
+    gpio_direction_input(PIN_CHG);
+
     struct battery_info bi;
     if (rc5t619_read_battery(&bi) == 0) {
         LOGI("battery: %d%%, %d mV, %d mA, %d.%d C, full %d mAh, remaining %d mAh, %s%s%s",
@@ -198,7 +232,31 @@ int rc5t619_read_battery(struct battery_info *bi)
     bi->charging = s == 2 || s == 3;
     bi->charge_full = s == 4;
     bi->present = !(s == 8 || s == 13);
+    /* The cable is in as soon as the SoC sees VBUS, even before the PMIC
+     * reports it; the charge-status line says "charging" directly. */
+    bool vbus = usb_vbus_present();
+    if (vbus && !bi->adapter_power) bi->usb_power = true;
+    if (vbus && !bi->charge_full && (gpio_get(PIN_CHG) == 0 || bi->current_ma > 20)) bi->charging = true;
+    if (bi->charging && bi->percent >= 100 && bi->current_ma < 20) bi->charge_full = true;
     return 0;
+}
+
+/* USB input current limit: 500 mA for a computer, more for a wall charger. */
+void rc5t619_set_usb_current(int ma)
+{
+    if (!present) return;
+    int n = CLAMP(ma / 100 - 1, 0, 0x1D);
+    uint8_t v = 0;
+    i2c_read_reg(bus, ADDR, R_REGISET2, &v);
+    uint8_t nv = (uint8_t)((v & 0xE0) | n);
+    if (nv != v) i2c_write_reg(bus, ADDR, R_REGISET2, nv);
+    uint8_t c1 = 0, st = 0, det = 0;
+    i2c_read_reg(bus, ADDR, R_CHGCTL1, &c1);
+    if ((c1 & 0x03) != 0x03) i2c_write_reg(bus, ADDR, R_CHGCTL1, c1 | 0x03);
+    i2c_read_reg(bus, ADDR, R_CHGSTATE, &st);
+    i2c_read_reg(bus, ADDR, R_GCHGDET, &det);
+    LOGI("charger: USB input limit %d mA (REGISET2 0x%02x -> 0x%02x), CHGSTATE 0x%02x (%s), GCHGDET 0x%02x", (n + 1) * 100,
+         v, nv, st, rc5t619_charge_state_name(st), det);
 }
 
 void rc5t619_count_enabled(int *dcdc, int *ldo)

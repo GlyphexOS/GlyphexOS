@@ -36,6 +36,8 @@ enum gx_event_type {
     GXE_QUIT,         /* the system asks the process to exit */
     GXE_SLEEP,        /* the device is going to sleep */
     GXE_WAKE,         /* the device woke up (followed by RESUME) */
+    GXE_WIFI,         /* Wi-Fi state changed or a scan finished (key = "state" / "scan") */
+    GXE_USB,          /* USB connection (key = "ask", "shared", "ejected", "plugged", "unplugged") */
     GXE_COUNT
 };
 

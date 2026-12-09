@@ -226,6 +226,31 @@ quarter-pixel precision, and characters missing from a font are taken
 from Noto Sans. `darken` makes thin strokes heavier on E Ink. At 300 dpi,
 1 pt = 4.17 px.
 
+### Your settings: `settings.ini`
+
+The Settings > Reading page belongs to the reading manager the user chose:
+it shows that manager's `settings.ini`, in its order, under a card with the
+manager's name. A section named after a system key (`[reading.font]`) means
+"I follow this system setting" (only `section` may be given); any other name
+is your own setting, stored as `pkg.<id>.<name>` and read with
+`gx.package.setting(name, default)`:
+
+```ini
+[reading.font]
+section = Text
+
+[status_left]
+section = Status bar
+label = Left
+type = enum                    ; bool, int (min, max, step, unit), enum, text
+options = none=Nothing | clock=Time | battery=Battery icon
+default = clock
+help = One sentence.
+```
+
+A manager without `settings.ini` gets the generic reading settings.
+Lectern's file is a complete example (`packages/lectern/settings.ini`).
+
 ### Respect the user's reading settings
 
 The **Reading** category of the settings registry holds the user's

@@ -24,7 +24,7 @@ TARGET  := $(BUILD)/glyphex
 
 CPUFLAGS := -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -mthumb -mno-unaligned-access
 INCLUDES := -Iinclude -Ikernel/freertos/include -Ikernel/freertos/portable/GCC/ARM_CA9 -I$(BUILD)/gen \
-            -Ithird_party/lua -Ithird_party/stb
+            -Ithird_party/lua -Ithird_party/stb -Iuserspace/net/port -Ithird_party/lwip/include
 CFLAGS   := $(CPUFLAGS) -std=gnu11 -O2 -g3 -ffunction-sections -fdata-sections \
             -fno-common -fno-strict-aliasing -Wall -Wextra -Wno-unused-parameter \
             -Wno-missing-field-initializers -Wshadow=local $(INCLUDES) $(EXTRA_CFLAGS) -MMD -MP
@@ -38,11 +38,16 @@ FREERTOS_SRC := $(addprefix kernel/freertos/, tasks.c queue.c list.c timers.c \
                 portable/MemMang/heap_3.c)
 FREERTOS_ASM := kernel/freertos/portable/GCC/ARM_CA9/portASM.S
 
+# lwIP (TCP/IP for Wi-Fi): IPv4 core, sockets API, Ethernet/ARP
+LWIP_SRC := $(wildcard third_party/lwip/core/*.c third_party/lwip/core/ipv4/*.c third_party/lwip/api/*.c) \
+            third_party/lwip/netif/ethernet.c
+
 C_SRC   := $(FREERTOS_SRC) \
            $(wildcard kernel/arch/*.c kernel/core/*.c kernel/vfs/*.c) \
            $(wildcard drivers/*/*.c) \
            $(wildcard userspace/*.c userspace/*/*.c userspace/doc/pdf/*.c) \
            $(wildcard third_party/lua/*.c) \
+           $(LWIP_SRC) \
            $(BUILD)/gen/buildinfo.c $(BUILD)/gen/font_data.c
 ASM_SRC := boot/start.S boot/vectors.S $(FREERTOS_ASM) $(BUILD)/gen/waveform_blob.S
 

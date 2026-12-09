@@ -109,8 +109,12 @@ static void ema_update(int current_ma)
     ema_ma16 += (current_ma * 16 - ema_ma16) / 8;
 }
 
+static float learned_awake_ma(void);
 static int minutes_left(const struct battery_info *b)
 {
+    float lma = learned_awake_ma();
+    if (lma > 1 && b->remain_mah > 0 && !b->charging && !b->usb_power)
+        return (int)((float)b->remain_mah * 60.0f / lma);
     int ma = ema_valid ? ema_ma16 / 16 : b->current_ma;
     if (ma >= -2 || b->remain_mah <= 0 || b->charging || b->usb_power) return -1;
     return b->remain_mah * 60 / -ma;
@@ -433,7 +437,7 @@ bool powermon_status(struct pm_status *st)
 
 static void csv_row(void)
 {
-    if (!csv_ok || !have_bat) return;
+    if (!have_bat) return;
     struct stat sb;
     if (vfs_stat(CSV_PATH, &sb) == 0 && sb.st_size > CSV_MAX_BYTES) {
         vfs_unlink(CSV_PATH ".1");
@@ -459,10 +463,298 @@ static void csv_row(void)
                      (unsigned long)iv->rails_ms, iv->fl_warm, iv->fl_cold, iv->wifi_on, iv->est_floor,
                      minutes_left(&bat));
     if (len >= (int)sizeof(line)) len = (int)sizeof(line) - 1;   /* never write past the buffer */
+    /* the card may be shared over USB for a while: keep trying, warn once */
     if (vfs_write_file(CSV_PATH, line, (size_t)len, true) < 0) {
-        LOGW("cannot write %s; CSV logging disabled", CSV_PATH);
+        if (csv_ok) LOGW("cannot write %s (will retry)", CSV_PATH);
         csv_ok = false;
+    } else csv_ok = true;
+}
+
+static bool read_battery(void);
+
+/* ------------------------------------------------------------ battery learning
+ *
+ * What the battery really does is learned over days and kept in a 96-byte
+ * file, /var/lib/glyphex/battery.dat (rewritten at most every 15 minutes, at
+ * sleep and at shutdown). One short line per awake or asleep period goes to
+ * /var/log/battery.log (rotated at 256 KB), so the history costs a few
+ * hundred bytes a day:
+ *   2026-12-08 19:23:14,awake,3600,83,79,-112,4.0
+ *   (start, kind, seconds, % at start, % at end, average mA, % per hour)
+ *
+ * Learned:
+ *   - average drain while awake and while asleep (mA, decaying so recent use
+ *     counts more): the time-left estimate uses these instead of the current
+ *     reading, once at least 3 hours awake have been seen;
+ *   - capacity: charge counted (mAh) over discharges of at least 15 % without
+ *     charging, divided by the drop of the fuel gauge; health = capacity /
+ *     1500 mAh (Clara HD battery), shown once 150 % of drops are measured;
+ *   - equivalent charge cycles (mAh out / capacity).
+ */
+#define LEARN_PATH     "/var/lib/glyphex/battery.dat"
+#define HIST_PATH      "/var/log/battery.log"
+#define HIST_MAX       (256 * 1024)
+#define DESIGN_MAH     1500
+#define LEARN_MAGIC    0x42415431u      /* "BAT1" */
+
+struct learn_state {
+    uint32_t magic, version;
+    float awake_mah, awake_h;           /* decayed totals while awake on battery */
+    float sleep_mah, sleep_h;           /* while asleep */
+    float cap_sum, cap_w;               /* capacity estimates weighted by % drop */
+    float drop_total;                   /* % of drop measured (health progress) */
+    float out_mah_total;                /* lifetime discharge (cycles) */
+    float charge_ma_avg;                /* charging current average */
+    uint32_t segments, sessions;
+    uint32_t saved_at;                  /* wall clock */
+    uint32_t seg_on;                    /* the open discharge segment survives power-offs */
+    int32_t  seg_p0;
+    float    seg_mah;
+    uint32_t reserved[3];
+};
+
+static struct learn_state ls;
+static bool ls_loaded, ls_dirty;
+static uint32_t ls_last_save_ms;
+/* the current discharge segment (for capacity) */
+static struct { bool on; int p0; float mah; } seg;
+/* the current awake period (for the history line) */
+static struct { uint64_t t0_us; uint32_t wall0; int p0; float mah; bool on; } sess;
+
+static void learn_load(void)
+{
+    struct learn_state t;
+    if (vfs_read_file(LEARN_PATH, &t, sizeof(t)) == (ssize_t)sizeof(t) && t.magic == LEARN_MAGIC && t.version == 1) {
+        ls = t;
+        LOGI("battery learning: %.1f h awake (%.0f mAh), %.1f h asleep (%.1f mAh), %lu capacity segments, "
+             "%.0f%% measured, %.1f cycles", (double)ls.awake_h, (double)ls.awake_mah, (double)ls.sleep_h,
+             (double)ls.sleep_mah, (unsigned long)ls.segments, (double)ls.drop_total,
+             (double)(ls.out_mah_total / DESIGN_MAH));
+    } else {
+        memset(&ls, 0, sizeof(ls));
+        ls.magic = LEARN_MAGIC;
+        ls.version = 1;
+        LOGI("battery learning: starting fresh (%s missing or old)", LEARN_PATH);
     }
+    ls_loaded = true;
+    if (ls.seg_on) { seg.on = true; seg.p0 = ls.seg_p0; seg.mah = ls.seg_mah; }
+}
+
+static void learn_save(bool force)
+{
+    if (!ls_loaded || (!ls_dirty && !force)) return;
+    uint32_t now = uptime_ms();
+    if (!force && now - ls_last_save_ms < 15 * 60000u) return;
+    ls.saved_at = (uint32_t)time_wallclock();
+    ls.seg_on = seg.on; ls.seg_p0 = seg.p0; ls.seg_mah = seg.mah;
+    vfs_mkdir_p("/var/lib/glyphex", 0755);
+    if (vfs_write_file(LEARN_PATH, &ls, sizeof(ls), false) < 0) LOGW("cannot write %s", LEARN_PATH);
+    ls_dirty = false;
+    ls_last_save_ms = now;
+}
+
+static void hist_line(const char *kind, uint32_t wall0, uint32_t secs, int p0, int p1, float mah)
+{
+    if (secs < 60) return;
+    struct stat sb;
+    if (vfs_stat(HIST_PATH, &sb) == 0 && sb.st_size > HIST_MAX) {
+        vfs_unlink(HIST_PATH ".1");
+        vfs_rename(HIST_PATH, HIST_PATH ".1");
+    }
+    char when[24] = "unknown";
+    if (wall0) { struct ktm t; unix_to_ktm(wall0, &t);
+        ksnprintf(when, sizeof(when), "%04d-%02d-%02d %02d:%02d:%02d", t.year, t.mon, t.mday, t.hour, t.min, t.sec); }
+    int ma = (int)(mah * 3600.0f / (float)secs);
+    int pph10 = (int)((float)(p0 - p1) * 36000.0f / (float)secs);
+    char line[96];
+    int n = ksnprintf(line, sizeof(line), "%s,%s,%lu,%d,%d,%d,%d.%d\n", when, kind, (unsigned long)secs, p0, p1, -ma,
+                      pph10 / 10, abs(pph10 % 10));
+    vfs_write_file(HIST_PATH, line, (size_t)n, true);
+}
+
+static void session_close(const char *why)
+{
+    if (!sess.on || !have_bat) return;
+    uint32_t secs = (uint32_t)((uptime_us() - sess.t0_us) / 1000000u);
+    hist_line("awake", sess.wall0, secs, sess.p0, bat.percent, sess.mah);
+    sess.on = false;
+    (void)why;
+}
+
+static void session_open(void)
+{
+    if (!have_bat) return;
+    sess.on = true;
+    sess.t0_us = uptime_us();
+    sess.wall0 = (uint32_t)time_wallclock();
+    sess.p0 = bat.percent;
+    sess.mah = 0;
+}
+
+static void segment_close(void)
+{
+    if (!seg.on) return;
+    int drop = seg.p0 - bat.percent;
+    if (drop >= 15 && seg.mah > 50) {
+        float cap = seg.mah * 100.0f / (float)drop;
+        if (cap > DESIGN_MAH * 0.4f && cap < DESIGN_MAH * 1.3f) {
+            ls.cap_sum += cap * (float)drop;
+            ls.cap_w += (float)drop;
+            ls.drop_total += (float)drop;
+            ls.segments++;
+            ls_dirty = true;
+            LOGI("battery learning: %d%% drop used %.0f mAh -> capacity %.0f mAh (average %.0f, %.0f%% measured)",
+                 drop, (double)seg.mah, (double)cap, (double)(ls.cap_sum / ls.cap_w), (double)ls.drop_total);
+        } else {
+            LOGW("battery learning: implausible capacity %.0f mAh from a %d%% drop, ignored", (double)cap, drop);
+        }
+    }
+    seg.on = false;
+}
+
+/* Called every poll (5 s) with the new reading and the time since the last one. */
+static void learn_step(const struct battery_info *old, const struct battery_info *bi, float dt_h)
+{
+    if (!ls_loaded) return;
+    bool ext = bi->usb_power || bi->adapter_power;
+    bool was_ext = old->usb_power || old->adapter_power;
+    if (ext) {
+        segment_close();
+        if (bi->charging && bi->current_ma > 20) {
+            ls.charge_ma_avg = ls.charge_ma_avg > 0 ? ls.charge_ma_avg * 0.98f + (float)bi->current_ma * 0.02f
+                                                    : (float)bi->current_ma;
+        }
+        if (!was_ext) session_close("charger");
+        return;
+    }
+    if (was_ext) session_open();                     /* unplugged: a new discharge starts */
+    if (seg.on && bi->percent > seg.p0 + 2) seg.on = false;   /* charged while we were off */
+    if (!seg.on) { seg.on = true; seg.p0 = bi->percent; seg.mah = 0; }
+    if (!sess.on) session_open();
+    if (bi->current_ma < 0 && dt_h > 0 && dt_h < 0.1f) {
+        float mah = (float)(-bi->current_ma) * dt_h;
+        seg.mah += mah;
+        sess.mah += mah;
+        ls.awake_mah += mah;
+        ls.awake_h += dt_h;
+        ls.out_mah_total += mah;
+        if (ls.awake_h > 30.0f) { ls.awake_mah *= 0.9f; ls.awake_h *= 0.9f; }   /* recent use counts more */
+        ls_dirty = true;
+    }
+    if (seg.on && seg.p0 - bi->percent >= 40) { segment_close(); seg.on = true; seg.p0 = bi->percent; seg.mah = 0; }
+}
+
+static float learned_awake_ma(void)
+{
+    return ls.awake_h >= 3.0f ? ls.awake_mah / ls.awake_h : 0;
+}
+
+void powermon_sleep_begin(void)
+{
+    read_battery();
+    session_close("sleep");
+    learn_save(true);
+}
+
+void powermon_sleep_end(uint32_t slept_ms)
+{
+    struct battery_info before = bat;
+    uint32_t wall_end = (uint32_t)time_wallclock();
+    read_battery();
+    float h = (float)slept_ms / 3600000.0f;
+    bool ext = bat.usb_power || bat.adapter_power || before.usb_power || before.adapter_power;
+    if (!ext && h > 0.05f) {
+        int dmah = before.remain_mah - bat.remain_mah;
+        if (dmah < 0) dmah = 0;
+        ls.sleep_mah += (float)dmah;
+        ls.sleep_h += h;
+        if (ls.sleep_h > 500.0f) { ls.sleep_mah *= 0.9f; ls.sleep_h *= 0.9f; }
+        ls.out_mah_total += (float)dmah;
+        if (seg.on) seg.mah += (float)dmah;
+        ls_dirty = true;
+        hist_line("asleep", wall_end - slept_ms / 1000, slept_ms / 1000, before.percent, bat.percent, (float)dmah);
+        LOGI("asleep %lu min: %d mAh (%d%% -> %d%%), average %.2f mA", (unsigned long)(slept_ms / 60000), dmah,
+             before.percent, bat.percent, (double)((float)dmah / h));
+    }
+    session_open();
+    learn_save(true);
+}
+
+void powermon_stats(struct battery_stats *bs)
+{
+    kmutex_lock(&pm_lock);
+    memset(bs, 0xff, sizeof(*bs));                    /* -1 everywhere */
+    bs->ready = false;
+    bs->design_mah = DESIGN_MAH;
+    bs->health_progress = (int)MIN(100.0f, ls.drop_total * 100.0f / 150.0f);
+    if (ls.cap_w > 0) bs->capacity_mah = (int)(ls.cap_sum / ls.cap_w);
+    if (ls.drop_total >= 150.0f && ls.segments >= 3 && bs->capacity_mah > 0)
+        bs->health = MIN(100, bs->capacity_mah * 100 / DESIGN_MAH);
+    else
+        bs->capacity_mah = bs->capacity_mah > 0 && ls.drop_total >= 150.0f ? bs->capacity_mah : -1;
+    int cap = bs->capacity_mah > 0 ? bs->capacity_mah : (bat.full_mah > 0 ? bat.full_mah : DESIGN_MAH);
+    bs->cycles_x10 = (int)(ls.out_mah_total * 10.0f / (float)cap);
+    bs->learn_progress = (int)MIN(100.0f, ls.awake_h * 100.0f / 3.0f);
+    float awake_ma = ls.awake_h > 0.05f ? ls.awake_mah / ls.awake_h : 0;
+    float sleep_ma = ls.sleep_h > 1.0f ? ls.sleep_mah / ls.sleep_h : 0;
+    if (awake_ma > 0) bs->awake_mw = (int)(awake_ma * 3.8f);
+    if (sleep_ma > 0) bs->asleep_mw = (int)(sleep_ma * 3.8f);
+    int remain = have_bat ? (bat.remain_mah > 0 ? bat.remain_mah : cap * bat.percent / 100) : -1;
+    if (ls.awake_h >= 3.0f && awake_ma > 1 && remain >= 0) {
+        bs->minutes_left = (int)((float)remain * 60.0f / awake_ma);
+        bs->ready = true;
+        bs->drain_pct_per_hour_x10 = (int)(awake_ma * 1000.0f / (float)cap);
+    }
+    if (ls.sleep_h >= 12.0f && remain >= 0) {
+        float ma = sleep_ma > 0.05f ? sleep_ma : 0.05f;
+        bs->standby_days = (int)((float)remain / ma / 24.0f);
+    }
+    if (have_bat && (bat.charging) && ls.charge_ma_avg > 20 && remain >= 0)
+        bs->charge_minutes = (int)((float)MAX(0, cap - remain) * 60.0f / ls.charge_ma_avg) + 10;
+    kmutex_unlock(&pm_lock);
+}
+
+/* ------------------------------------------------------------ live load (System Monitor) */
+
+void powermon_live(struct pm_live *l)
+{
+    static struct pm_live cached;
+    static uint64_t t_prev, idle_prev;
+    static uint32_t irq_prev;
+    static struct { UBaseType_t num; uint64_t rt; } prev[MAX_TASKS];
+    static int nprev;
+    kmutex_lock(&pm_lock);
+    uint64_t now = uptime_us();
+    if (t_prev && now - t_prev < 500000) { *l = cached; kmutex_unlock(&pm_lock); return; }
+    static TaskStatus_t ts[MAX_TASKS];
+    uint64_t total;
+    UBaseType_t n = uxTaskGetSystemState(ts, MAX_TASKS, &total);
+    uint64_t idle = ulTaskGetRunTimeCounter(xTaskGetIdleTaskHandle());
+    uint32_t irqs = 0;
+    unsigned ni = gic_num_irqs() < GIC_NUM_IRQS ? gic_num_irqs() : GIC_NUM_IRQS;
+    for (unsigned i = 0; i < ni; i++) irqs += irq_count(i);
+    memset(&cached, 0, sizeof(cached));
+    uint64_t dt = t_prev ? now - t_prev : 0;
+    if (dt) {
+        uint64_t di = idle - idle_prev;
+        cached.cpu_busy_pm = di >= dt ? 0 : (int)((dt - di) * 1000 / dt);
+        cached.irq_per_s = (int)((uint64_t)(irqs - irq_prev) * 1000000 / dt);
+    }
+    for (UBaseType_t i = 0; i < n && cached.ntasks < 16; i++) {
+        if (!strcmp(ts[i].pcTaskName, "IDLE")) continue;
+        uint64_t before = 0;
+        for (int k = 0; k < nprev; k++) if (prev[k].num == ts[i].xTaskNumber) { before = prev[k].rt; break; }
+        int c = cached.ntasks++;
+        ksnprintf(cached.task[c].name, sizeof(cached.task[c].name), "%s", ts[i].pcTaskName);
+        cached.task[c].pm = dt ? (int)((ts[i].ulRunTimeCounter - before) * 1000 / dt) : 0;
+        cached.task[c].stack_free = (int)ts[i].usStackHighWaterMark * 4;
+        cached.task[c].state = (int)ts[i].eCurrentState;
+    }
+    nprev = (int)(n < MAX_TASKS ? n : MAX_TASKS);
+    for (int k = 0; k < nprev; k++) { prev[k].num = ts[k].xTaskNumber; prev[k].rt = ts[k].ulRunTimeCounter; }
+    t_prev = now; idle_prev = idle; irq_prev = irqs;
+    *l = cached;
+    kmutex_unlock(&pm_lock);
 }
 
 /* ------------------------------------------------------------ task */
@@ -489,6 +781,7 @@ static bool read_battery(void)
         ema_valid = false;
     ema_update(bi.current_ma);
     if (first) { bat_first = bi; bat_first_us = now; }
+    if (!first && last_us) learn_step(&old, &bi, (float)(now - last_us) / 3.6e9f);
     /* Integrate battery energy (uWh = mW * s / 3.6). */
     if (last_us) {
         uint64_t ds = (now - last_us) / 1000000ull;
@@ -524,7 +817,11 @@ static void monitor_task(void *arg)
         read_battery();
         if (!boot_done_flag) continue;
         uint32_t now = uptime_ms();
-        if (now - last_sample >= SAMPLE_MS) {
+        /* one CSV row per minute for the first half hour of a boot (bring-up),
+         * then every 10 minutes: the battery history keeps the long view */
+        uint32_t every = now < 30 * 60000u ? SAMPLE_MS : 10 * SAMPLE_MS;
+        learn_save(false);
+        if (now - last_sample >= every) {
             last_sample = now;
             kmutex_lock(&pm_lock);
             measure(&last);
@@ -550,9 +847,13 @@ static void monitor_task(void *arg)
     }
 }
 
+/* Re-read the battery now (cable plugged / unplugged): the UI updates at once. */
+void powermon_poke(void) { read_battery(); }
+
 void powermon_init(void)
 {
     kmutex_init(&pm_lock);
+    learn_load();
     if (!read_battery())
         LOGW("fuel gauge not readable; battery monitoring limited");
     kmutex_lock(&pm_lock);
@@ -570,6 +871,7 @@ void powermon_boot_done(unsigned boot_number)
     measure(&last);
     kmutex_unlock(&pm_lock);
     boot_done_flag = true;
+    session_open();
     powermon_log_report("boot finished");
     csv_row();
 }
@@ -577,6 +879,8 @@ void powermon_boot_done(unsigned boot_number)
 void powermon_shutdown(void)
 {
     read_battery();
+    session_close("shutdown");
+    learn_save(true);
     kmutex_lock(&pm_lock);
     measure(&last);
     kmutex_unlock(&pm_lock);

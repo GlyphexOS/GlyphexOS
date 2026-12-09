@@ -45,13 +45,30 @@ def install_user_files(staging):
     sys.path.insert(0, str(REPO / "tools"))
     import gxpack
     home = staging / "home" / "reader"
-    for sub in ("Books", "Apps", "Homes", "Readers", "Fonts", ".config", ".local/share", ".cache"):
+    for sub in ("Books", "Apps", "Homes", "Readers", "Fonts", "Notes", "Notes/Books", "Sketches", "Dictionaries",
+                ".config", ".local/share", ".cache"):
         (home / sub).mkdir(parents=True, exist_ok=True)
     # Book fonts (SIL OFL, third_party/fonts) with their licenses.
     fonts = staging / "usr" / "share" / "fonts"
     fonts.mkdir(parents=True, exist_ok=True)
     for f in sorted((REPO / "third_party" / "fonts").iterdir()):
         shutil.copy(f, fonts / f.name)
+    # English dictionary (WordNet 3.1 as StarDict), built by tools/mkdict.py.
+    subprocess.run([sys.executable, str(REPO / "tools" / "mkdict.py")], check=True)
+    dict_src = REPO / "build" / "dict" / "wordnet"
+    dict_dst = staging / "usr" / "share" / "dict" / "wordnet"
+    dict_dst.mkdir(parents=True, exist_ok=True)
+    for f in sorted(dict_src.iterdir()):
+        shutil.copy(f, dict_dst / f.name)
+    print(f"  dictionary WordNet -> /usr/share/dict/wordnet")
+    # Wi-Fi firmware and init tables from the stock driver (tools/extract-wifi.py).
+    fw = REPO / "build" / "wifi" / "rtl8189fs.bin"
+    subprocess.run([sys.executable, str(REPO / "tools" / "extract-wifi.py"), str(REPO / "stock-firmware" / "rootfs" /
+                    "drivers" / "mx6sll-ntx" / "wifi" / "8189fs.ko"), str(fw)], check=False)
+    if fw.exists():
+        (staging / "lib" / "firmware").mkdir(parents=True, exist_ok=True)
+        shutil.copy(fw, staging / "lib" / "firmware" / "rtl8189fs.bin")
+        print("  Wi-Fi firmware -> /lib/firmware/rtl8189fs.bin")
     folder = {"home": "Homes", "reader": "Readers"}
     for d in sorted((REPO / "packages").iterdir()):
         if not (d / "manifest.ini").is_file():

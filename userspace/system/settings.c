@@ -26,6 +26,9 @@
 #include <glyphex/klog.h>
 #include <glyphex/kprintf.h>
 #include <glyphex/kernel.h>
+#include <glyphex/wifi.h>
+#include <glyphex/ftp.h>
+#include <glyphex/usbms.h>
 
 #include <stdlib.h>
 #include <string.h>
@@ -134,8 +137,148 @@ static int info_apps(char *b, size_t n)
 }
 static int info_wifi(char *b, size_t n)
 {
-    return ksnprintf(b, n, "Realtek RTL8189FS detected; Wi-Fi is not supported yet");
+    struct wifi_status w;
+    wifi_status(&w);
+    char ip[20];
+    wifi_format_ip(w.ip, ip, sizeof(ip));
+    switch (w.state) {
+    case WIFI_UNAVAILABLE: return ksnprintf(b, n, "Not available: %s", w.error[0] ? w.error : "no Wi-Fi hardware found");
+    case WIFI_OFF: return ksnprintf(b, n, "Off");
+    case WIFI_STARTING: return ksnprintf(b, n, "Starting…");
+    case WIFI_SCANNING: return ksnprintf(b, n, "Looking for networks…");
+    case WIFI_CONNECTING: return ksnprintf(b, n, "Connecting to %s…", w.ssid);
+    case WIFI_CONNECTED: return ksnprintf(b, n, "Connected to %s · %s · signal %d%%", w.ssid, ip, w.signal);
+    case WIFI_FAILED: return ksnprintf(b, n, "Not connected: %s", w.error[0] ? w.error : "connection failed");
+    default: return ksnprintf(b, n, wifi_saved_count() ? "On, no saved network in range" : "On, not connected. Choose a network.");
+    }
 }
+static int info_wifi_networks(char *b, size_t n)
+{
+    struct wifi_status w;
+    wifi_status(&w);
+    if (w.state == WIFI_CONNECTED) return ksnprintf(b, n, "%s", w.ssid);
+    return ksnprintf(b, n, "%d saved", wifi_saved_count());
+}
+static int info_ip(char *b, size_t n)
+{
+    struct wifi_status w;
+    wifi_status(&w);
+    if (w.state != WIFI_CONNECTED) return ksnprintf(b, n, "not connected");
+    char ip[20], mask[20];
+    wifi_format_ip(w.ip, ip, sizeof(ip));
+    wifi_format_ip(w.netmask, mask, sizeof(mask));
+    return ksnprintf(b, n, "%s (netmask %s)", ip, mask);
+}
+static int info_gateway(char *b, size_t n)
+{
+    struct wifi_status w;
+    wifi_status(&w);
+    char g[20], d[20];
+    wifi_format_ip(w.gateway, g, sizeof(g));
+    wifi_format_ip(w.dns, d, sizeof(d));
+    if (w.state != WIFI_CONNECTED) return ksnprintf(b, n, "–");
+    return ksnprintf(b, n, "router %s, DNS %s", g, d);
+}
+static int info_mac(char *b, size_t n)
+{
+    struct wifi_status w;
+    wifi_status(&w);
+    if (!w.hardware) return ksnprintf(b, n, "–");
+    return ksnprintf(b, n, "%02x:%02x:%02x:%02x:%02x:%02x", w.mac[0], w.mac[1], w.mac[2], w.mac[3], w.mac[4], w.mac[5]);
+}
+static int info_signal(char *b, size_t n)
+{
+    struct wifi_status w;
+    wifi_status(&w);
+    if (w.state != WIFI_CONNECTED) return ksnprintf(b, n, "–");
+    return ksnprintf(b, n, "%d%% (%d dBm), channel %d", w.signal, w.rssi, w.channel);
+}
+static int info_traffic(char *b, size_t n)
+{
+    struct wifi_status w;
+    wifi_status(&w);
+    uint32_t up = w.state == WIFI_CONNECTED ? (uptime_ms() - w.connected_ms) / 1000 : 0;
+    return ksnprintf(b, n, "received %llu KB, sent %llu KB; connected for %lu min",
+                     (unsigned long long)(w.rx_bytes >> 10), (unsigned long long)(w.tx_bytes >> 10),
+                     (unsigned long)(up / 60));
+}
+static int ftp_port(void) { return config_get_int("ftp.port", 21); }
+static int info_ftp_address(char *b, size_t n)
+{
+    struct wifi_status w;
+    wifi_status(&w);
+    char ip[20];
+    wifi_format_ip(w.ip, ip, sizeof(ip));
+    if (w.state != WIFI_CONNECTED) return ksnprintf(b, n, "Connect to Wi-Fi to see the address");
+    const char *pw = config_get("ftp.password", "");
+    if (ftp_port() == 21)
+        return ksnprintf(b, n, "ftp://%s\nUser: reader · Password: %s", ip, pw[0] ? "(the one you set)" : "none");
+    return ksnprintf(b, n, "ftp://%s:%d\nUser: reader · Password: %s", ip, ftp_port(), pw[0] ? "(the one you set)" : "none");
+}
+static int info_ftp_status(char *b, size_t n)
+{
+    if (!ftp_running()) {
+        struct wifi_status w;
+        wifi_status(&w);
+        if (!config_get_bool("ftp.enabled", true) || !strcmp(config_get("ftp.mode", "follow"), "never"))
+            return ksnprintf(b, n, "Stopped");
+        if (w.state != WIFI_CONNECTED) return ksnprintf(b, n, "Waiting for Wi-Fi");
+        return ksnprintf(b, n, "Starting…");
+    }
+    int c = ftp_clients();
+    return ksnprintf(b, n, "Running · %d computer%s connected · %lu files sent, %lu received", c, c == 1 ? "" : "s",
+                     ftp_files_sent(), ftp_files_received());
+}
+static int info_ftp_help(char *b, size_t n)
+{
+    return ksnprintf(b, n, "On your computer, open the address above in the file manager: Linux Files (Other "
+                     "Locations, Connect to Server), Windows File Explorer (address bar), macOS Finder (Go, "
+                     "Connect to Server) or FileZilla. You see the whole SD card: books go in /home/reader/Books, "
+                     "logs are in /var/log.");
+}
+static bool ftp_visible(void) { return strcmp(config_get("ftp.mode", "follow"), "never") != 0; }
+static void apply_wifi(const char *v) { wifi_set_enabled(atoi(v) != 0); }
+static void apply_ftp(const char *v) { (void)v; ftp_policy_update(); }
+
+static int info_usb(char *b, size_t n)
+{
+    switch (usbms_state()) {
+    case USBC_NONE: return ksnprintf(b, n, "Not connected");
+    case USBC_POWER: return ksnprintf(b, n, "Connected to a charger (or a computer that did not answer)");
+    case USBC_HOST: return ksnprintf(b, n, "Connected to a computer, card not shared");
+    case USBC_SHARED: return ksnprintf(b, n, "Shared with the computer");
+    }
+    return ksnprintf(b, n, "unknown");
+}
+
+static int info_usb_help(char *b, size_t n)
+{
+    return ksnprintf(b, n, "The SD card's GlyphexOS partition (ext2) appears on the computer. Linux reads and "
+                     "writes it directly; Windows and macOS need an ext2 driver (or use the FTP server). Eject "
+                     "it on the computer before unplugging.");
+}
+
+static int info_battery_health(char *b, size_t n)
+{
+    struct battery_stats bs;
+    powermon_stats(&bs);
+    if (bs.health < 0)
+        return ksnprintf(b, n, "Calculating (%d%%). Measured over a few discharges and charges.", bs.health_progress);
+    return ksnprintf(b, n, "%d%% (%d of %d mAh), about %d.%d charge cycles", bs.health, bs.capacity_mah, bs.design_mah,
+                     bs.cycles_x10 / 10, bs.cycles_x10 % 10);
+}
+static int info_battery_learned(char *b, size_t n)
+{
+    struct battery_stats bs;
+    powermon_stats(&bs);
+    if (!bs.ready) return ksnprintf(b, n, "Learning how long the battery lasts (%d%%)", bs.learn_progress);
+    size_t l = (size_t)ksnprintf(b, n, "In use: about %d h %02d min left (%d.%d%% per hour)",
+                                 bs.minutes_left / 60, bs.minutes_left % 60,
+                                 bs.drain_pct_per_hour_x10 / 10, bs.drain_pct_per_hour_x10 % 10);
+    if (bs.standby_days >= 0 && l < n) ksnprintf(b + l, n - l, "; asleep: about %d days", bs.standby_days);
+    return (int)strlen(b);
+}
+
 static int info_version(char *b, size_t n)
 {
     return ksnprintf(b, n, "%s %s \"%s\"", GLYPHEX_NAME, GLYPHEX_VERSION, GLYPHEX_CODENAME);
@@ -160,8 +303,12 @@ static int info_memory(char *b, size_t n)
 }
 static int info_uptime(char *b, size_t n)
 {
-    uint32_t s = uptime_ms() / 1000;
-    return ksnprintf(b, n, "%lu h %02lu min", (unsigned long)(s / 3600), (unsigned long)(s / 60 % 60));
+    uint64_t s = uptime_us() / 1000000u;
+    if (s >= 86400)
+        return ksnprintf(b, n, "%lu d %lu h %02lu min", (unsigned long)(s / 86400), (unsigned long)(s / 3600 % 24),
+                         (unsigned long)(s / 60 % 60));
+    return ksnprintf(b, n, "%lu h %02lu min %02lu s", (unsigned long)(s / 3600), (unsigned long)(s / 60 % 60),
+                     (unsigned long)(s % 60));
 }
 
 /* ------------------------------------------------------------ clock */
@@ -309,9 +456,8 @@ static int opts_default_reader(struct setting_option *out, int max) { return rea
 #define FMT_OPTS(f) static int opts_##f(struct setting_option *o, int m) { return reading_manager_options(#f, o, m); }
 FMT_OPTS(epub) FMT_OPTS(kepub) FMT_OPTS(mobi) FMT_OPTS(azw3) FMT_OPTS(fb2) FMT_OPTS(pdf) FMT_OPTS(cbz)
 FMT_OPTS(cbr) FMT_OPTS(txt) FMT_OPTS(html) FMT_OPTS(rtf) FMT_OPTS(image)
-#define FORMAT_ROW(f, lbl) S(.key = "reading.manager." #f, .category = "readers", .label = lbl,      \
-      .help = "Reading manager for these files.", .type = SETTING_ENUM, .options_fn = opts_##f,    \
-      .def = "auto", .flags = SETTING_ADVANCED * 0)
+#define FORMAT_ROW(f, lbl) S(.key = "reading.manager." #f, .category = "reading_formats", .label = lbl, \
+      .type = SETTING_ENUM, .options_fn = opts_##f, .def = "auto")
 
 static int info_readers(char *b, size_t n)
 {
@@ -334,14 +480,17 @@ static int info_readers(char *b, size_t n)
 
 static const struct setting_category categories[] = {
     { "display", "Display & light", "light", "Front light, screen refresh and orientation" },
-    { "reading", "Reading", "book", "Fonts, layout and page turning in books and comics" },
-    { "readers", "Reading managers", "book", "Which reading manager opens each kind of file" },
-    { "power", "Power & battery", "battery", "Sleep, power off and battery status" },
+    { "reading", "Reading", "book", "Reading manager and how books look: fonts, layout, status bar" },
+    { "network", "Wi-Fi & FTP", "wifi", "Wireless networks and file access from a computer" },
+    { "usb", "Computer connection", "usb", "Using the USB cable to copy books" },
+    { "power", "Power & battery", "battery", "Sleep, power off, battery life and health" },
     { "time", "Date & time", "clock", "Clock, time zone and format" },
     { "device", "Device", "device", "Home manager, touch screen, restart" },
     { "storage", "Storage", "storage", "Space used by books and apps" },
-    { "network", "Wi-Fi & sync", "wifi", "Wireless connections" },
     { "about", "About", "info", "Software and hardware information" },
+    /* pages reached from rows of the categories above */
+    { "reading_formats", "Reading manager per file type", "book", "", true },
+    { "wifi_details", "Connection details", "wifi", "", true },
 };
 
 static const struct setting_option o_refresh[] = {
@@ -373,6 +522,13 @@ static const struct setting_option o_off[] = {
 static const struct setting_option o_sleep_screen[] = {
     { "logo", "GlyphexOS logo and battery" }, { "current", "Keep the current page" },
     { "blank", "Blank" }, { 0, 0 } };
+static const struct setting_option o_ftp_mode[] = {
+    { "follow", "On and off together with Wi-Fi", NULL, "Recommended" },
+    { "always", "Always on when Wi-Fi is connected", NULL, "The switch below cannot turn it off" },
+    { "stay_off", "Off with Wi-Fi, on only by hand", NULL, "Turning Wi-Fi on again does not start it" },
+    { "never", "Always off", NULL, "No file access over Wi-Fi" }, { 0, 0 } };
+static const struct setting_option o_ftp_port[] = {
+    { "21", "21 (standard)" }, { "2121", "2121" }, { 0, 0 } };
 static const struct setting_option o_countdown[] = {
     { "0", "Start immediately" }, { "2", "2 seconds" }, { "3", "3 seconds" }, { "5", "5 seconds" },
     { "10", "10 seconds" }, { "-1", "Always wait" }, { 0, 0 } };
@@ -441,21 +597,71 @@ static const struct setting table[] = {
     S(.key = "reading.continue_series", .category = "reading", .label = "Continue the series",
       .help = "At the end of a chapter or book, offer the next one in the series (manga chapters open directly).",
       .type = SETTING_BOOL, .def = "1"),
-    /* Reading managers */
-    S(.key = "reading.managers", .category = "readers", .label = "Installed", .type = SETTING_INFO,
-      .info = info_readers),
-    S(.key = "reading.manager", .category = "readers", .label = "Default reading manager",
-      .help = "Opens every format it supports, unless a format below says otherwise.",
+    /* Reading managers (the rest of the "reading" category comes from the chosen manager) */
+    S(.key = "reading.manager", .category = "reading", .label = "Reading manager",
+      .help = "Opens your books. The settings below belong to it and change when you choose another one.",
       .type = SETTING_ENUM, .options_fn = opts_default_reader, .def = READING_BUNDLED),
+    S(.key = "reading.formats", .category = "reading", .label = "Reading manager per file type",
+      .help = "Open some kinds of files with a different reading manager.", .type = SETTING_PAGE,
+      .page = "reading_formats"),
+    S(.key = "reading.managers", .category = "reading_formats", .label = "Installed reading managers",
+      .type = SETTING_INFO, .info = info_readers),
     FORMAT_ROW(epub, "EPUB books"), FORMAT_ROW(kepub, "Kobo EPUB (KEPUB)"), FORMAT_ROW(mobi, "Kindle MOBI / AZW"),
     FORMAT_ROW(azw3, "Kindle AZW3 (KF8)"), FORMAT_ROW(fb2, "FictionBook (FB2)"), FORMAT_ROW(pdf, "PDF documents"),
     FORMAT_ROW(cbz, "Comics (CBZ)"), FORMAT_ROW(cbr, "Comics (CBR)"), FORMAT_ROW(txt, "Text files"),
     FORMAT_ROW(html, "Web pages (HTML)"), FORMAT_ROW(rtf, "Rich Text (RTF)"), FORMAT_ROW(image, "Pictures"),
+    /* Wi-Fi & FTP */
+    S(.key = "wifi.enabled", .category = "network", .label = "Wi-Fi",
+      .help = "The Wi-Fi icon in the top bar switches it on and off too. Off saves battery.",
+      .type = SETTING_BOOL, .def = "0", .apply = apply_wifi, .section = "Wi-Fi"),
+    S(.key = "wifi.status", .category = "network", .label = "Status", .type = SETTING_INFO, .info = info_wifi,
+      .section = "Wi-Fi"),
+    S(.key = "wifi.networks", .category = "network", .label = "Networks",
+      .help = "Choose a network, enter its password, forget saved networks.", .type = SETTING_PAGE,
+      .page = "@wifi", .info = info_wifi_networks, .section = "Wi-Fi"),
+    S(.key = "wifi.details", .category = "network", .label = "Connection details",
+      .help = "IP address, router, signal, MAC address.", .type = SETTING_PAGE, .page = "wifi_details",
+      .info = info_ip, .section = "Wi-Fi"),
+    S(.key = "wifi.ip", .category = "wifi_details", .label = "IP address", .type = SETTING_INFO, .info = info_ip),
+    S(.key = "wifi.gateway", .category = "wifi_details", .label = "Router", .type = SETTING_INFO, .info = info_gateway),
+    S(.key = "wifi.signal", .category = "wifi_details", .label = "Signal", .type = SETTING_INFO, .info = info_signal),
+    S(.key = "wifi.mac", .category = "wifi_details", .label = "MAC address", .type = SETTING_INFO, .info = info_mac),
+    S(.key = "wifi.traffic", .category = "wifi_details", .label = "Traffic", .type = SETTING_INFO, .info = info_traffic),
+    S(.key = "ftp.address", .category = "network", .label = "Address for your computer", .type = SETTING_INFO,
+      .info = info_ftp_address, .section = "FTP server (files over Wi-Fi)", .visible = ftp_visible),
+    S(.key = "ftp.enabled", .category = "network", .label = "FTP server",
+      .help = "Lets a computer on the same network read and change the files on the SD card.",
+      .type = SETTING_BOOL, .def = "1", .apply = apply_ftp, .section = "FTP server (files over Wi-Fi)",
+      .visible = ftp_visible),
+    S(.key = "ftp.status", .category = "network", .label = "Server status", .type = SETTING_INFO,
+      .info = info_ftp_status, .section = "FTP server (files over Wi-Fi)", .visible = ftp_visible),
+    S(.key = "ftp.mode", .category = "network", .label = "When Wi-Fi turns on or off",
+      .help = "What happens to the FTP server when you switch Wi-Fi on or off.", .type = SETTING_ENUM,
+      .options = o_ftp_mode, .def = "follow", .apply = apply_ftp, .section = "FTP server (files over Wi-Fi)"),
+    S(.key = "ftp.password", .category = "network", .label = "Password",
+      .help = "Empty: no password (anyone on your network can connect). Set one on shared networks.",
+      .type = SETTING_TEXT, .max = 63, .def = "", .flags = SETTING_SECRET, .section = "FTP server (files over Wi-Fi)",
+      .visible = ftp_visible),
+    S(.key = "ftp.port", .category = "network", .label = "Port", .type = SETTING_ENUM, .options = o_ftp_port,
+      .def = "21", .apply = apply_ftp, .flags = SETTING_ADVANCED, .section = "FTP server (files over Wi-Fi)",
+      .visible = ftp_visible),
+    S(.key = "ftp.help", .category = "network", .label = "How to connect", .type = SETTING_INFO,
+      .info = info_ftp_help, .section = "FTP server (files over Wi-Fi)", .visible = ftp_visible),
+    /* Computer connection (USB) */
+    S(.key = "usb.status", .category = "usb", .label = "USB", .type = SETTING_INFO, .info = info_usb),
+    S(.key = "usb.ask", .category = "usb", .label = "Ask before connecting",
+      .help = "When the cable is plugged into a computer, ask whether to share the SD card. Off: share it "
+              "automatically every time.", .type = SETTING_BOOL, .def = "1"),
+    S(.key = "usb.help", .category = "usb", .label = "About", .type = SETTING_INFO, .info = info_usb_help),
     /* Power & battery */
     S(.key = "battery.level", .category = "power", .label = "Battery", .type = SETTING_INFO,
       .info = info_battery_level),
     S(.key = "battery.status", .category = "power", .label = "Status", .type = SETTING_INFO,
       .info = info_battery_status),
+    S(.key = "battery.learned", .category = "power", .label = "Battery life", .type = SETTING_INFO,
+      .info = info_battery_learned),
+    S(.key = "battery.health", .category = "power", .label = "Battery health", .type = SETTING_INFO,
+      .info = info_battery_health),
     S(.key = "power.sleep_after", .category = "power", .label = "Go to sleep",
       .help = "Sleep after this long without use. Press the power button to wake.",
       .type = SETTING_ENUM, .options = o_sleep, .def = "10"),
@@ -470,9 +676,12 @@ static const struct setting table[] = {
       .def = "logo"),
     S(.key = "battery.details", .category = "power", .label = "Battery details", .type = SETTING_INFO,
       .info = info_battery_details, .flags = SETTING_ADVANCED),
+    S(.key = "power.deep_sleep", .category = "power", .label = "Deep sleep",
+      .help = "While sleeping, stop the processor and keep only the memory alive (weeks of standby). "
+              "Turn off only if waking up fails.", .type = SETTING_BOOL, .def = "1", .flags = SETTING_ADVANCED),
     S(.key = "led.heartbeat", .category = "power", .label = "Status LED heartbeat",
-      .help = "Blink the white LED every 3 s while running (diagnostics).", .type = SETTING_BOOL,
-      .def = "1", .flags = SETTING_ADVANCED, .apply = apply_led),
+      .help = "Blink the white LED every 3 s while running (diagnostics, costs a little battery).",
+      .type = SETTING_BOOL, .def = "0", .flags = SETTING_ADVANCED, .apply = apply_led),
     /* Date & time */
     S(.key = "time.now", .category = "time", .label = "Current time", .type = SETTING_INFO, .info = info_now),
     S(.key = "time.24h", .category = "time", .label = "24-hour clock", .help = "Show 13:00 instead of 1:00 PM.",
@@ -511,8 +720,6 @@ static const struct setting table[] = {
     S(.key = "storage.space", .category = "storage", .label = "Space", .type = SETTING_INFO, .info = info_storage),
     S(.key = "storage.books", .category = "storage", .label = "Books", .type = SETTING_INFO, .info = info_books),
     S(.key = "storage.apps", .category = "storage", .label = "Installed", .type = SETTING_INFO, .info = info_apps),
-    /* Wi-Fi */
-    S(.key = "network.wifi", .category = "network", .label = "Wi-Fi", .type = SETTING_INFO, .info = info_wifi),
     /* About */
     S(.key = "about.version", .category = "about", .label = "Software", .type = SETTING_INFO, .info = info_version),
     S(.key = "about.build", .category = "about", .label = "Build", .type = SETTING_INFO, .info = info_build),
@@ -529,14 +736,174 @@ const struct setting_category *settings_category(int i)
 {
     return (i >= 0 && i < (int)ARRAY_SIZE(categories)) ? &categories[i] : NULL;
 }
+const struct setting_category *settings_find_category(const char *id)
+{
+    for (unsigned i = 0; i < ARRAY_SIZE(categories); i++)
+        if (!strcmp(categories[i].id, id)) return &categories[i];
+    return NULL;
+}
+
+/* ------------------------------------------------------------ settings declared by packages */
+
+#define DYN_MAX 64
+struct dyn_setting {
+    struct setting s;
+    bool  used;
+    bool  system_ref;           /* a system key the package uses (only section/order are its own) */
+    char  key[80], label[64], help[192], section[48], unit[12], def[64], owner[64];
+    struct setting_option opts[16];
+    char  optbuf[512];
+};
+static struct dyn_setting *dyn;           /* DYN_MAX entries, allocated on first use */
+static struct { char owner[64]; char uses[512]; } uses_tab[8];
+
+void settings_unregister_package(const char *owner)
+{
+    for (int i = 0; dyn && i < DYN_MAX; i++)
+        if (dyn[i].used && !strcmp(dyn[i].owner, owner)) dyn[i].used = false;
+    for (unsigned i = 0; i < ARRAY_SIZE(uses_tab); i++)
+        if (!strcmp(uses_tab[i].owner, owner)) uses_tab[i].owner[0] = 0;
+}
+
+const char *settings_package_uses(const char *owner)
+{
+    for (unsigned i = 0; i < ARRAY_SIZE(uses_tab); i++)
+        if (uses_tab[i].owner[0] && !strcmp(uses_tab[i].owner, owner)) return uses_tab[i].uses;
+    return "";
+}
+
+static const struct setting *find_static(const char *key)
+{
+    for (unsigned i = 0; i < ARRAY_SIZE(table); i++)
+        if (!strcmp(table[i].key, key)) return &table[i];
+    return NULL;
+}
+
+void settings_register_package(const char *owner, const struct pkg_setting_decl *d, int n, const char *uses)
+{
+    settings_unregister_package(owner);
+    if (!dyn) dyn = calloc(DYN_MAX, sizeof(*dyn));
+    if (!dyn) return;
+    int added = 0, refs = 0;
+    for (int k = 0; k < n; k++) {
+        const struct setting *sys = find_static(d[k].key);
+        int i = 0;
+        while (i < DYN_MAX && dyn[i].used) i++;
+        if (i == DYN_MAX) { LOGW("%s: too many package settings, '%s' ignored", owner, d[k].key); break; }
+        struct dyn_setting *x = &dyn[i];
+        memset(x, 0, sizeof(*x));
+        x->used = true;
+        ksnprintf(x->owner, sizeof(x->owner), "%s", owner);
+        ksnprintf(x->section, sizeof(x->section), "%s", d[k].section);
+        if (sys) {                              /* a system setting this package uses */
+            x->system_ref = true;
+            x->s = *sys;
+            x->s.section = x->section[0] ? x->section : NULL;
+            x->s.owner = x->owner;
+            refs++;
+            continue;
+        }
+        if (strncmp(d[k].key, "reading.", 8) == 0 || strchr(d[k].key, ' ')) {
+            LOGW("%s: settings.ini names unknown system setting '%s'", owner, d[k].key);
+            x->used = false;
+            continue;
+        }
+        ksnprintf(x->key, sizeof(x->key), "pkg.%s.%s", owner, d[k].key);
+        ksnprintf(x->label, sizeof(x->label), "%s", d[k].label[0] ? d[k].label : d[k].key);
+        ksnprintf(x->help, sizeof(x->help), "%s", d[k].help);
+        ksnprintf(x->unit, sizeof(x->unit), "%s", d[k].unit);
+        ksnprintf(x->def, sizeof(x->def), "%s", d[k].def);
+        x->s = (struct setting){ .key = x->key, .category = "reading", .label = x->label, .help = x->help,
+                                 .type = d[k].type, .min = d[k].min, .max = d[k].max, .step = d[k].step ? d[k].step : 1,
+                                 .unit = x->unit, .def = x->def, .flags = SETTING_DYNAMIC,
+                                 .section = x->section[0] ? x->section : NULL, .owner = x->owner };
+        if (d[k].type == SETTING_ENUM) {          /* "value=Label|value=Label" */
+            ksnprintf(x->optbuf, sizeof(x->optbuf), "%s", d[k].options);
+            int no = 0;
+            char *save = NULL;
+            for (char *tok = strtok_r(x->optbuf, "|", &save); tok && no < 15; tok = strtok_r(NULL, "|", &save)) {
+                while (*tok == ' ') tok++;
+                char *eq = strchr(tok, '=');
+                char *lab = tok;
+                if (eq) { *eq = 0; lab = eq + 1; }
+                char *e = tok + strlen(tok);
+                while (e > tok && e[-1] == ' ') *--e = 0;
+                while (*lab == ' ') lab++;
+                x->opts[no++] = (struct setting_option){ tok, lab };
+            }
+            x->opts[no] = (struct setting_option){ 0 };
+            x->s.options = x->opts;
+            if (!no) { LOGW("%s: enum '%s' has no options", owner, d[k].key); x->used = false; continue; }
+            if (!x->def[0]) ksnprintf(x->def, sizeof(x->def), "%s", x->opts[0].value);
+        }
+        added++;
+    }
+    for (unsigned i = 0; i < ARRAY_SIZE(uses_tab); i++)
+        if (!uses_tab[i].owner[0]) {
+            ksnprintf(uses_tab[i].owner, sizeof(uses_tab[i].owner), "%s", owner);
+            ksnprintf(uses_tab[i].uses, sizeof(uses_tab[i].uses), "%s", uses ? uses : "");
+            break;
+        }
+    LOGI("%s: %d own settings, uses %d system reading settings", owner, added, refs);
+}
+
 int settings_count(void) { return (int)ARRAY_SIZE(table); }
 const struct setting *settings_at(int i) { return (i >= 0 && i < (int)ARRAY_SIZE(table)) ? &table[i] : NULL; }
 
 const struct setting *settings_find(const char *key)
 {
-    for (unsigned i = 0; i < ARRAY_SIZE(table); i++)
-        if (!strcmp(table[i].key, key)) return &table[i];
+    const struct setting *s = find_static(key);
+    if (s) return s;
+    for (int i = 0; dyn && i < DYN_MAX; i++)
+        if (dyn[i].used && !dyn[i].system_ref && !strcmp(dyn[i].key, key)) return &dyn[i].s;
     return NULL;
+}
+
+/* The reading manager whose settings the Reading page shows. */
+static const char *current_reader(void)
+{
+    const char *id = config_get("reading.manager", READING_BUNDLED);
+    const struct package *p = packages_find(id);
+    if (!p || p->type != PKG_READER || !p->valid) {
+        for (int i = 0; i < packages_count(); i++)
+            if (packages_at(i)->type == PKG_READER && packages_at(i)->valid) return packages_at(i)->id;
+    }
+    return id;
+}
+
+int settings_list(const char *category, struct setting *out, int max)
+{
+    int n = 0;
+    for (unsigned i = 0; i < ARRAY_SIZE(table) && n < max; i++) {
+        const struct setting *s = &table[i];
+        if (category && strcmp(s->category, category)) continue;
+        if (s->visible && !s->visible()) continue;
+        if (category && !strcmp(category, "reading") && strcmp(s->key, "reading.manager") &&
+            strcmp(s->key, "reading.formats"))
+            continue;                       /* the manager decides which reading settings appear */
+        out[n++] = *s;
+    }
+    if (category && !strcmp(category, "reading")) {
+        const char *rid = current_reader();
+        const struct package *p = packages_find(rid);
+        bool any = false;
+        for (int i = 0; dyn && i < DYN_MAX && n < max; i++) {
+            if (!dyn[i].used || strcmp(dyn[i].owner, rid)) continue;
+            out[n++] = dyn[i].s;
+            any = true;
+        }
+        if (!any) {
+            /* a reading manager without settings.ini: show the generic preferences */
+            for (unsigned i = 0; i < ARRAY_SIZE(table) && n < max; i++)
+                if (!strcmp(table[i].category, "reading") && strcmp(table[i].key, "reading.manager") &&
+                    strcmp(table[i].key, "reading.formats")) {
+                    out[n] = table[i];
+                    out[n].section = p ? p->name : "Reading";
+                    n++;
+                }
+        }
+    }
+    return n;
 }
 
 int settings_options(const struct setting *s, struct setting_option *out, int max)
@@ -558,6 +925,10 @@ bool settings_get(const char *key, char *buf, size_t n)
         return true;
     }
     if (s->type == SETTING_ACTION) { if (n) buf[0] = '\0'; return true; }
+    if (s->type == SETTING_PAGE) {
+        if (s->info) s->info(buf, n); else if (n) buf[0] = '\0';
+        return true;
+    }
     ksnprintf(buf, n, "%s", config_get(key, s->def ? s->def : ""));
     return true;
 }
@@ -574,7 +945,7 @@ int settings_set(const char *key, const char *value, char *err, size_t errlen)
 {
     const struct setting *s = settings_find(key);
     if (!s) ERR("unknown setting '%s'", key);
-    char norm[64];
+    char norm[160];
     switch (s->type) {
     case SETTING_BOOL:
         if (!strcasecmp(value, "1") || !strcasecmp(value, "true") || !strcasecmp(value, "on") ||
@@ -592,6 +963,15 @@ int settings_set(const char *key, const char *value, char *err, size_t errlen)
         if (v < s->min || v > s->max) ERR("%s: %ld is outside %d..%d", key, v, s->min, s->max);
         if (s->step > 1) v = s->min + (v - s->min + s->step / 2) / s->step * s->step;
         ksnprintf(norm, sizeof(norm), "%ld", v);
+        break;
+    }
+    case SETTING_TEXT: {
+        size_t len = strlen(value);
+        int maxc = s->max > 0 ? s->max : 63;
+        if (len > (size_t)maxc) ERR("%s: at most %d characters", key, maxc);
+        for (const char *c = value; *c; c++)
+            if (*c == '\n' || *c == '\r' || *c == '\t') ERR("%s: no line breaks or tabs", key);
+        ksnprintf(norm, sizeof(norm), "%s", value);
         break;
     }
     case SETTING_ENUM: {
@@ -613,7 +993,8 @@ int settings_set(const char *key, const char *value, char *err, size_t errlen)
         if (config_save(CONFIG_PATH) < 0) LOGW("could not save %s", CONFIG_PATH);
     }
     if (s->apply) s->apply(norm);
-    LOGI("%s = %s%s", key, norm, (s->flags & SETTING_RESTART) ? " (after restart)" : "");
+    LOGI("%s = %s%s", key, (s->flags & SETTING_SECRET) ? (norm[0] ? "(set)" : "(empty)") : norm,
+         (s->flags & SETTING_RESTART) ? " (after restart)" : "");
     for (unsigned i = 0; i < ARRAY_SIZE(listeners); i++)
         if (listeners[i]) listeners[i](key, norm);
     return 0;
