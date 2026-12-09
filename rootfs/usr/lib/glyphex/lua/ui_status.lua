@@ -46,19 +46,67 @@ function ui.draw_wifi(x, y, size, st)
   if st.enabled and BUSY[st.state] then S.circle(x + size - 6, y + 6, 6, ui.BLACK) end
 end
 
+--[[ ui.wifi_describe([st]) -> headline, detail, busy
+     Plain-language description of the Wi-Fi state shared by every screen:
+     what is happening right now (never an error-like sentence for a normal
+     in-between state) and, when not connected, what happens next. ]]
+local function lower_first(s) return s and (s:sub(1, 1):lower() .. s:sub(2)) or s end
+function ui.wifi_describe(st)
+  st = st or wifi_status()
+  local s = st.state
+  local retry = ""
+  if st.retry_in then
+    retry = st.retry_in <= 1 and " Trying your saved networks again…"
+      or st.retry_in < 90 and (" Next try in about " .. st.retry_in .. " s.")
+      or (" Next try in about " .. ((st.retry_in + 59) // 60) .. " min.")
+  end
+  if s == "unavailable" then return "Wi-Fi is not working", (st.error or "No Wi-Fi hardware was found.") .. " Restart the Kobo and try again.", false end
+  if not st.enabled or s == "off" then return "Wi-Fi is off", "Turn it on to connect. Off saves battery.", false end
+  if s == "starting" then return "Turning Wi-Fi on…", "This takes a few seconds.", true end
+  if s == "connecting" then
+    return "Connecting to " .. (st.ssid or "the network") .. "…",
+           st.step and st.step ~= "Starting" and (st.step .. "…") or "This takes a few seconds.", true
+  end
+  if s == "connected" then
+    local d = "Signal " .. (st.signal or 0) .. " %"
+    if st.ip then d = d .. " · address " .. st.ip end
+    return "Connected to " .. (st.ssid or "Wi-Fi"), d, false
+  end
+  if s == "scanning" then
+    return "Looking for networks…", #gx.wifi.saved() > 0 and "Your saved networks are connected automatically." or
+           "Choose one below when the list appears.", true
+  end
+  if s == "failed" then
+    return "Could not connect to " .. (st.ssid or "the network"), (st.error or "Something went wrong.") ..
+           (st.error and not st.error:find("[%.%)]$") and "." or "") .. retry, false
+  end
+  -- on, not connected
+  if st.scanning then return "Looking for networks…", "", true end
+  if st.error then return "Not connected", st.error .. "." .. retry, false end
+  if #gx.wifi.saved() == 0 then return "Not connected", "Choose a network below.", false end
+  return "Not connected", "None of your saved networks is in range." .. retry, false
+end
+
 --- Call from a package's on_wifi handler: short messages when the state
---- changes (could not start, connected, connection lost).
+--- changes (could not start, connected, connection lost). Failed attempts
+--- are only announced when the user started them (automatic retries are
+--- shown on the Networks page, not as a toast every 30 s).
 local last_state
+ui.wifi_quiet = false        -- set by a page that shows the state itself
 function ui.wifi_event(what)
   if what ~= "state" then return end
   local st = wifi_status()
   if st.state == last_state then return end
   local prev = last_state
   last_state = st.state
+  if ui.wifi_quiet then return end
   if st.state == "unavailable" and prev then ui.toast("Wi-Fi could not start: " .. (st.error or "unknown error"), 4000)
   elseif st.state == "connected" then ui.toast("Connected to " .. (st.ssid or "Wi-Fi"), 2000)
-  elseif st.state == "failed" then ui.toast("Wi-Fi: " .. (st.error or "could not connect"), 3000)
-  elseif st.state == "disconnected" and prev == "connected" then ui.toast("Wi-Fi connection lost", 2000) end
+  elseif st.state == "failed" and st.user_connect then
+    ui.toast("Could not connect to " .. (st.ssid or "Wi-Fi") .. ": " .. lower_first(st.error or "unknown error"), 4000)
+  elseif st.state == "disconnected" and prev == "connected" then
+    ui.toast(#gx.wifi.saved() > 0 and "Wi-Fi connection lost. Reconnecting…" or "Wi-Fi connection lost", 2500)
+  end
 end
 
 --- Set by a home manager: called when Wi-Fi is switched on and no network is
@@ -68,9 +116,11 @@ ui.on_wifi_needs_network = nil
 local function wifi_message(st)
   if not st.enabled then return "Wi-Fi off" end
   if st.state == "connected" then return "Wi-Fi: " .. (st.ssid or "connected") end
+  if st.state == "starting" then return "Wi-Fi: turning on…" end
+  if st.state == "scanning" then return "Wi-Fi: looking for networks…" end
   if st.state == "connecting" then return "Wi-Fi: connecting to " .. (st.ssid or "…") end
-  if st.state == "failed" then return "Wi-Fi: " .. (st.error or "could not connect") end
-  return "Wi-Fi on"
+  if st.state == "failed" then return "Wi-Fi: not connected" end
+  return "Wi-Fi on, not connected"
 end
 ui.wifi_message = wifi_message
 
@@ -84,10 +134,10 @@ function ui.wifi_toggle()
   last_state = nil
   if on and #gx.wifi.saved() == 0 then
     if ui.on_wifi_needs_network then ui.on_wifi_needs_network()
-    else ui.toast("Wi-Fi starting. Choose a network in Settings > Wi-Fi & FTP", 3000) end
+    else ui.toast("Wi-Fi is on. Choose a network in Settings > Wi-Fi & FTP", 3000) end
     return
   end
-  ui.toast(on and "Wi-Fi starting…" or "Wi-Fi off", 1500)
+  ui.toast(on and "Turning Wi-Fi on…" or "Wi-Fi off", 1500)
 end
 
 -- ---------------------------------------------------------------- battery

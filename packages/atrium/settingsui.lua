@@ -160,8 +160,14 @@ local function row_for(s, w)
       local b = row:add(ui.Button{ x = m, y = y + 30, w = w - 2 * m, h = 92, label = s.label })
       b.on_tap = function()
         local run = function()
+          if s.key == "storage.refresh_library" then ui.toast("Looking for new files…", 800); S.refresh_sync("fast") end
           local ok, err = gx.settings.action(s.key)
-          if not ok then ui.toast(err) end
+          if not ok then ui.toast(err)
+          elseif s.key == "storage.refresh_library" then
+            local n = #gx.books.list()
+            render("text")
+            ui.toast("Library refreshed: " .. n .. (n == 1 and " file" or " files"), 2500)
+          end
         end
         if s.key == "system.power_off" or s.key == "system.restart" or s.key == "system.boot_menu" then
           ui.dialog{ title = s.label, text = s.key == "system.boot_menu"
@@ -351,7 +357,7 @@ end
 function M.open_page(page, title)
   if page:sub(1, 1) == "@" then
     local mod = M.custom[page]
-    if mod then M.push(function() return mod.page(M, A) end, title, true) end
+    if mod then M.push(function() return mod.page(M, A) end, title, true); stack[#stack].custom = page end
     return
   end
   for _, c in ipairs(gx.settings.categories(true)) do
@@ -444,6 +450,7 @@ M.rerender = function(kind) render(kind) end
 
 render = function(kind)
   local top = stack[#stack]
+  ui.wifi_quiet = false                 -- the Networks page sets it again while it is shown
   local rows, header_h, title = top.build()
   cur_view, cur_pages, top.page = paged(rows, header_h, title, top.page)
   A.set_content(cur_view, "Settings", kind)
@@ -479,7 +486,10 @@ end
 
 function M.on_wifi(what)
   local top = stack[#stack]
-  if top and top.wifi_aware then render("text") end
+  if not (top and top.wifi_aware) then return end
+  local wifi = M.custom["@wifi"]
+  if top.custom == "@wifi" and wifi and wifi.on_wifi then wifi.on_wifi(what, M) end
+  render("text")
 end
 
 function M.on_reselect()

@@ -516,5 +516,17 @@ def sketch_icon2(c):
     c.line([(20, 30), (30, 22), (40, 32), (50, 22)], 5)
 
 
+@icon("packages/browser/icon.png", 192)
+def browser_icon(c):
+    # a globe: circle, equator, two latitudes, meridian ellipse
+    c.rrect(4, 4, 96, 96, 22, fill=False, width=6)
+    c.ellipse(20, 20, 80, 80, fill=False, width=6)
+    c.ellipse(36, 20, 64, 80, fill=False, width=5)
+    c.d.rectangle(c.p(20, 48, 80, 52), fill=255)
+    c.d.rectangle(c.p(27, 33, 73, 36), fill=255)
+    c.d.rectangle(c.p(27, 64, 73, 67), fill=255)
+    c.d.rectangle(c.p(48, 20, 52, 80), fill=255)
+
+
 if __name__ == "__main__":
     print("icons written")

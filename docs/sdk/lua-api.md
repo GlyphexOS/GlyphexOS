@@ -51,11 +51,12 @@ end
 
 | Function | Description |
 |---|---|
-| `status()` | `{ hardware, enabled, state, connected, ssid, signal (0–100), rssi, channel, mac, ip, netmask, gateway, dns, error, connected_s, rx_bytes, tx_bytes, ftp, ftp_clients }`; `state`: `unavailable`, `off`, `starting`, `disconnected`, `scanning`, `connecting`, `connected`, `failed` |
+| `status()` | `{ hardware, enabled, state, connected, ssid, signal (0–100), rssi, channel, mac, ip, netmask, gateway, dns, error, connected_s, rx_bytes, tx_bytes, ftp, ftp_clients, step, scanning, retry_in, user_connect }`; `state`: `unavailable`, `off`, `starting`, `disconnected`, `scanning`, `connecting`, `connected`, `failed`. `step`: what connecting is doing now ("Checking the password", ...); `scanning`: a scan is queued or running (also while connected); `retry_in`: seconds until saved networks are tried again; `user_connect`: the last attempt was started by the user |
 | `set_enabled(on)` | switch the radio (setting `wifi.enabled`; the FTP server follows `ftp.mode`) |
 | `scan()` | look for networks; a `wifi` event with `what = "scan"` follows |
 | `networks()` | last scan, strongest first: `{ {ssid, bssid, rssi, signal, channel, security, secure, saved, connected}, ... }` |
-| `connect(ssid, [password], [save=true])` | blocks until connected or failed (up to 30 s): `true` or `nil, err` |
+| `connect(ssid, [password], [save=true])` | blocks until connected or failed (up to 45 s): `true` or `nil, err` |
+| `join(ssid, [password], [save=true])` | starts connecting and returns at once; follow `wifi` events and `status()` (`step`, then `connected` or `failed` with `error`) |
 | `disconnect()`, `forget(ssid)`, `saved()` | |
 
 Event `wifi` (`ev.what`: `"state"` or `"scan"`).
@@ -236,6 +237,12 @@ See [settings.md](settings.md) for every key and how to render them.
 | `gx.package.setting(name, [default])` | one of your own settings (declared in `settings.ini`) |
 | `gx.package.set_setting(name, value)` | change it (validated, saved, `setting` event `pkg.<id>.<name>`) |
 
+## Native libraries
+
+A package can ship compiled C code as `lib/<name>.so`; `require("<name>")`
+loads it. See [native.md](native.md). The Browser's web engine is one:
+`require("web")`, see [web.md](web.md).
+
 ## gx.books — the library
 
 Every book, comic and document under `~/Books`, with series and reading
@@ -261,6 +268,11 @@ chapter, page, pages, reader, open_with, reading_seconds`.
 
 Covers: `gx.image.cover(path, w, h)` (EPUB/MOBI/FB2 covers, the first page
 of comics and PDFs; cached).
+
+`gx.books.changed()` tells the home manager that files were added to
+`~/Books` (a `library` event with `what = "files"`); it rescans when it is
+on screen. Apps that save books (the Browser) call it instead of scanning
+themselves.
 
 ## gx.reader — for reading managers
 

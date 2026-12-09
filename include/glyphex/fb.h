@@ -39,6 +39,10 @@ void fb_hline(int x, int y, int w, int thickness, uint8_t gray);
 void fb_fill_circle(int cx, int cy, int r, uint8_t gray);
 void fb_circle(int cx, int cy, int r, int thickness, uint8_t gray);
 void fb_pixel(int x, int y, uint8_t gray);
+/* Clip every drawing call to a rectangle (logical coordinates) until
+ * fb_clear_clip(). Used by the web engine for page areas and overflow. */
+void fb_set_clip(int x, int y, int w, int h);
+void fb_clear_clip(void);
 /* Raw pixel access in logical coordinates (no damage tracking; clipped). */
 uint8_t fb_peek(int x, int y);
 void    fb_poke(int x, int y, uint8_t gray);

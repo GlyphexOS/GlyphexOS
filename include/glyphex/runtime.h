@@ -38,6 +38,8 @@ enum gx_event_type {
     GXE_WAKE,         /* the device woke up (followed by RESUME) */
     GXE_WIFI,         /* Wi-Fi state changed or a scan finished (key = "state" / "scan") */
     GXE_USB,          /* USB connection (key = "ask", "shared", "ejected", "plugged", "unplugged") */
+    GXE_LIBRARY,      /* files in ~/Books changed (key = "files": not rescanned yet; "scanned": rescanned) */
+    GXE_WEB,          /* a web page loading in the background made progress (id = page id) */
     GXE_COUNT
 };
 

@@ -41,7 +41,9 @@ grep -q "runtime self-test: PASSED" build/qemu-boot1.log || {
     grep -E "runtime|E " build/qemu-boot1.log | tail -20
     fail "runtime self-test (Atrium headless on ARM) did not pass"
 }
-echo "runtime self-test OK"
+grep -q "native: loaded web.so" build/qemu-boot1.log || fail "the Browser's native library web.so was not loaded"
+grep -q "scripts not run" build/qemu-boot1.log || fail "the Browser did not lay out its self-test page"
+echo "runtime self-test OK (incl. Browser native library)"
 
 set_conf "debug.crash_test = 1"
 boot 30 2

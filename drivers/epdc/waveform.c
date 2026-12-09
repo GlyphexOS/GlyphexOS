@@ -9,6 +9,8 @@
  * the waveform tables that the EPDC reads directly via EPDC_WVADDR.
  */
 #define LOG_TAG "waveform"
+#include <glyphex/imx6sll.h>
+#include <glyphex/bootinfo.h>
 #include <glyphex/epdc.h>
 #include <glyphex/block.h>
 #include <glyphex/arch.h>
@@ -65,19 +67,32 @@ int waveform_load(struct blockdev *disk, uint32_t sector)
     return r;
 }
 
-/* Copy of this device's waveform linked into the kernel at build time
- * (build/gen/waveform_blob.S from waveforms/epdc.fw), used when the SD card
- * cannot be read so the display still works. */
-extern const uint8_t g_builtin_waveform[], g_builtin_waveform_end[];
+/* Fallback when the SD card cannot be read: the copy the stock U-Boot
+ * (load_ntxbins) already put in RAM and announces in the boot arguments
+ * ("waveform_p=0x9fd6f800 waveform_sz=2688328"). Up to 0.5.0-pre the kernel
+ * carried its own 2.7 MB copy, which pushed the image over the 4.5 MiB
+ * U-Boot loads. The copy sits at the top of RAM, inside our uncached DMA
+ * region: it is only used while the DMA allocator has not reached it. */
+static unsigned long bootarg_hex(const char *args, const char *key)
+{
+    const char *p = strstr(args, key);
+    return p ? strtoul(p + strlen(key), NULL, 0) : 0;
+}
 
 int waveform_load_builtin(void)
 {
-    size_t size = (size_t)(g_builtin_waveform_end - g_builtin_waveform);
-    if (size < 4096) {
-        LOGE("no built-in waveform in this kernel (build without waveforms/epdc.fw)");
+    const char *args = g_bootinfo.bootargs;
+    unsigned long addr = bootarg_hex(args, "waveform_p="), size = bootarg_hex(args, "waveform_sz=");
+    if (!addr || size < 4096 || size > (8u << 20)) {
+        LOGE("no waveform from U-Boot in the boot arguments");
         return -1;
     }
-    return waveform_parse(g_builtin_waveform, (uint32_t)size, "built-in copy");
+    if (addr < DMA_REGION_BASE + dma_used() || addr + size > DMA_REGION_BASE + DMA_REGION_SIZE) {
+        LOGE("U-Boot's waveform copy at 0x%08lx is no longer intact (device buffers use it)", addr);
+        return -1;
+    }
+    LOGI("using U-Boot's waveform copy at 0x%08lx (%lu bytes)", addr, size);
+    return waveform_parse((const uint8_t *)addr, (uint32_t)size, "U-Boot's copy in RAM");
 }
 
 /* ------------------------------------------------------------------ analysis

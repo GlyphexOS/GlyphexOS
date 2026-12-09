@@ -1,5 +1,47 @@
 # Known Issues & Hard Problems
 
+## 0.5.0 — the first 0.5.0 build did not boot (screen stayed off)
+
+U-Boot loads a fixed 9216 sectors (4.5 MiB) of the kernel. Since 0.3.0 the
+image builder wrote an NTX size header at sector 2047 believing U-Boot read it;
+the stock card has no such header and no kernel above 4.5 MiB had ever been
+booted. 0.4.7 was 4,716,200 bytes, 2.4 KB under the limit. The native library
+export table (+94 KB) pushed `.data` and `.init_array` past it: the early log
+showed a prefetch abort at a garbage address called from `__libc_init_array`.
+
+Fix: the kernel no longer embeds its 2.7 MB copy of the waveform (the
+fallback when the card cannot be read is now U-Boot's own copy in RAM,
+`waveform_p=`/`waveform_sz=` in the boot arguments), so it is 2.1 MB; `make`
+and `mksdimage.py` refuse kernels over 4.5 MiB; and kmain checks an end-of-image
+marker and stops with a clear message if the image arrived incomplete.
+
+## 0.5.0 — library refresh, Wi-Fi wording, the browser
+
+- **New books over FTP stayed invisible until a restart.** The FTP server
+  rescanned ~/Books itself, from its own task, only after the computer
+  disconnected (FileZilla stays connected), and nobody told the home
+  manager, whose list was a copy made at start-up. Worse, that scan could
+  replace the library arrays while Atrium was reading them. Now the FTP
+  server only sends a `library` event (2.5 s after the last upload, while
+  still connected) and the foreground home manager rescans in its own task.
+  Library header: a refresh button; Settings > Storage: Refresh library.
+- **Wi-Fi wording.** Between scanning and connecting the state briefly was
+  "disconnected" ("On, no saved network in range") and scans while connected
+  recorded no networks at all (frames were only parsed in the `scanning`
+  state), so the Networks list emptied right after connecting. Scans now keep
+  the old results until they finish, the status says what is happening
+  (`step`), and failed automatic retries no longer pop up a toast every 30 s.
+  A router that stays silent after message 2 of the handshake almost always
+  means a wrong password; it is now reported as such.
+- **The browser engine was first linked into the kernel** (there was no way
+  for a package to carry native code). Apps are files on the card, so 0.5.0
+  now has a native library loader: the engine is the Browser package's
+  `lib/web.so` (docs/sdk/native.md) and the kernel has no browser code.
+- **Browser limits**: no JavaScript, no Cloudflare challenge, no WebP/AVIF,
+  TLS 1.2 only. See docs/browser.md. Unverified on hardware when written:
+  entropy (timing jitter), lwIP select/non-blocking connect, the 64 KB loader
+  stack (layout recursion is bounded at 90 levels, ~500 B each).
+
 ## 0.4.7 — received frames were 4 bytes short
 
 0.4.6 showed the join working on the air: every authentication request left

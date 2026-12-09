@@ -27,6 +27,7 @@ SECTOR = 512
 BOOT_AREA_SECTORS = 49152
 KERNEL_SECTOR = 2048
 WAVEFORM_SECTOR = 14336
+UBOOT_LOAD_BYTES = 9216 * 512        # what the stock load_ntxkernel reads, whatever the header says
 NTX_MAGIC = bytes.fromhex("fff5afff78563412")
 EARLY_DESC_SECTOR = 2040          # raw sector, unused by the stock layout
 EARLY_LOG_BYTES = 256 * 1024
@@ -132,6 +133,9 @@ def main():
     max_kernel = (WAVEFORM_SECTOR - 1 - KERNEL_SECTOR) * SECTOR
     if len(kernel) > max_kernel:
         die(f"kernel too large ({len(kernel)} > {max_kernel} bytes)")
+    if len(kernel) > UBOOT_LOAD_BYTES:
+        die(f"kernel is {len(kernel)} bytes but U-Boot loads only {UBOOT_LOAD_BYTES} (9216 sectors): "
+            "it would boot cut off. Move code into packages.")
 
     boot = bytearray(Path(args.boot_area).read_bytes())
     if len(boot) != BOOT_AREA_SECTORS * SECTOR:
@@ -149,10 +153,10 @@ def main():
     boot[KERNEL_SECTOR * SECTOR:clear_to * SECTOR] = bytes((clear_to - KERNEL_SECTOR) * SECTOR)
     boot[KERNEL_SECTOR * SECTOR:KERNEL_SECTOR * SECTOR + len(kernel)] = kernel
     # NTX binary header in the last 16 bytes of the sector before the kernel
-    # (same format as the stock DTB header at sector 1285). The Netronix
-    # U-Boot (load_ntxkernel, board/freescale/common/ntx_comm.c) reads the
-    # kernel size from it; without it, it loads a fixed 9216 sectors
-    # (4.5 MiB) and a larger kernel would be cut off.
+    # (same format as the stock DTB header at sector 1285). The stock card
+    # has none, and the 0.5.0 test build proved the U-Boot does not use it:
+    # it reads a fixed 9216 sectors (4.5 MiB), so the kernel must fit in that
+    # (checked above). The header is kept as harmless information.
     hdr_off = (KERNEL_SECTOR - 1) * SECTOR + 0x1F0
     boot[hdr_off:hdr_off + 16] = NTX_MAGIC + struct.pack("<II", len(kernel), 0)
 

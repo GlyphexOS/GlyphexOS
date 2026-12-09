@@ -28,6 +28,12 @@
 #include "FreeRTOS.h"
 #include "task.h"
 
+/* the image's last 8 bytes (boot/linker.ld .image_tail) */
+#define IMAGE_TAIL_MAGIC0 0x4C584C47u   /* "GLXL" */
+#define IMAGE_TAIL_MAGIC1 0x444E4521u   /* "!END" */
+__attribute__((section(".image_tail"), used)) const uint32_t g_image_tail[2] = { IMAGE_TAIL_MAGIC0, IMAGE_TAIL_MAGIC1 };
+extern char _image_start, _image_end;
+
 extern void __libc_init_array(void);
 extern void init_main(void *arg);
 
@@ -99,6 +105,20 @@ void kmain(uint32_t r0, uint32_t machid, uint32_t dtb)
 
     /* U-Boot's device tree sits in what becomes our heap: read it first. */
     fdt_parse_bootinfo(dtb);
+
+    /* The stock U-Boot (load_ntxkernel) reads a fixed 9216 sectors (4.5 MiB)
+     * from sector 2048. A larger kernel arrives cut off: its .data and
+     * .init_array are then garbage (0.5.0 test build: prefetch abort in
+     * __libc_init_array). Say so instead of crashing somewhere. */
+    /* volatile: the compiler must read what is really in RAM, not the initialiser */
+    uint32_t tail0 = *(volatile const uint32_t *)&g_image_tail[0], tail1 = *(volatile const uint32_t *)&g_image_tail[1];
+    if (tail0 != IMAGE_TAIL_MAGIC0 || tail1 != IMAGE_TAIL_MAGIC1)
+        panic("kernel image incomplete: U-Boot loaded only the first 4.5 MiB of %lu bytes "
+              "(tail %08lx %08lx); the kernel must stay below 4718592 bytes",
+              (unsigned long)((uintptr_t)&_image_end - (uintptr_t)&_image_start),
+              (unsigned long)tail0, (unsigned long)tail1);
+    LOGI("kernel image: %lu bytes, loaded completely",
+         (unsigned long)((uintptr_t)&_image_end - (uintptr_t)&_image_start));
 
     __libc_init_array();
 

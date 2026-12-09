@@ -11,12 +11,14 @@ SRC  := sim.c net_sim.c $(REPO)/userspace/runtime/lapi_net.c $(REPO)/userspace/l
         $(REPO)/userspace/runtime/lapi_gfx.c $(REPO)/kernel/core/config.c \
         $(REPO)/kernel/core/hwstatus.c $(REPO)/kernel/core/kprintf.c $(REPO)/build/gen/font_data.c \
         $(REPO)/userspace/ui/bootmenu.c $(REPO)/userspace/ui/bootscreen.c \
-        $(REPO)/drivers/frontlight/fl_curve.c $(REPO)/userspace/system/timezone.c $(REPO)/userspace/system/reading.c $(REPO)/userspace/runtime/lapi_doc.c $(REPO)/userspace/lib/ttf.c $(wildcard $(REPO)/userspace/doc/*.c $(REPO)/userspace/doc/pdf/*.c)
+        $(REPO)/drivers/frontlight/fl_curve.c $(REPO)/userspace/system/timezone.c $(REPO)/userspace/system/reading.c $(REPO)/userspace/runtime/lapi_doc.c \
+        $(wildcard $(REPO)/packages/browser/native/*.c) $(wildcard $(REPO)/third_party/mbedtls/library/*.c) $(REPO)/userspace/lib/ttf.c $(wildcard $(REPO)/userspace/doc/*.c $(REPO)/userspace/doc/pdf/*.c)
 CFLAGS := -std=gnu11 -O1 -g -w -DGLYPHEX_SIM -Iinc -I$(REPO)/include -I$(REPO)/third_party/lua \
-          -I$(REPO)/third_party/stb -I$(REPO)/userspace/runtime -I$(REPO)/userspace/doc -DLUA_USE_POSIX
-LDFLAGS := -Wl,--wrap=open,--wrap=stat,--wrap=rename,--wrap=fopen -lm
+          -I$(REPO)/third_party/stb -I$(REPO)/userspace/runtime \
+          -I$(REPO)/third_party/mbedtls/include -I$(REPO)/packages/browser/native -DMBEDTLS_CONFIG_FILE='<mbedtls_config.h>' -I$(REPO)/userspace/doc -DLUA_USE_POSIX
+LDFLAGS := -Wl,--wrap=open,--wrap=stat,--wrap=rename,--wrap=fopen,--wrap=mkdir,--wrap=unlink -lm
 
-$(OUT)/gxsim: $(SRC) $(wildcard inc/*.h inc/glyphex/*.h $(REPO)/include/glyphex/*.h) Makefile
+$(OUT)/gxsim: $(SRC) $(wildcard inc/*.h inc/glyphex/*.h $(REPO)/include/glyphex/*.h $(REPO)/packages/browser/native/*.h) Makefile
 	@mkdir -p $(OUT)
 	$(CC) $(CFLAGS) $(SRC) -o $@ $(LDFLAGS)
 

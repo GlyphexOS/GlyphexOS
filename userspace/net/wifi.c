@@ -63,6 +63,11 @@ static struct saved saved[MAX_SAVED];
 static int nsaved;
 static struct wifi_network scan_res[MAX_SCAN];
 static int nscan;
+/* Scans keep the previous results on screen until they finish (0.4.7 cleared
+ * the list first, and while connected recorded nothing at all: the network
+ * list went empty as soon as Wi-Fi connected). */
+static bool scan_active;         /* channel hopping: record every beacon / probe response */
+static bool scan_seen[MAX_SCAN]; /* entries heard during the current scan */
 static void (*listeners[4])(const char *);
 static QueueHandle_t cmdq;
 static TaskHandle_t task;
@@ -111,13 +116,31 @@ static void set_state(enum wifi_state s, const char *err)
     bool changed = st.state != s;
     st.state = s;
     if (err) ksnprintf(st.error, sizeof(st.error), "%s", err);
-    else if (s == WIFI_CONNECTED || s == WIFI_OFF) st.error[0] = 0;
+    else if (s == WIFI_CONNECTED || s == WIFI_OFF || s == WIFI_CONNECTING || s == WIFI_STARTING) st.error[0] = 0;
+    if (s != WIFI_CONNECTING && s != WIFI_STARTING) st.step[0] = 0;
+    if (s == WIFI_CONNECTED || s == WIFI_OFF || s == WIFI_UNAVAILABLE || s == WIFI_CONNECTING) st.auto_retry = false;
     kmutex_unlock(&lock);
     if (changed) {
         LOGI("state: %s%s%s", wifi_state_name(s), err ? " - " : "", err ? err : "");
         announce("state");
         ftp_policy_update();
     }
+}
+
+/* A step inside "starting" / "connecting" (shown under the network name). */
+static void set_step(const char *step)
+{
+    kmutex_lock(&lock);
+    ksnprintf(st.step, sizeof(st.step), "%s", step);
+    kmutex_unlock(&lock);
+    announce("state");
+}
+
+static void set_scanning(bool on)
+{
+    if (st.scanning == on) return;
+    st.scanning = on;
+    announce("state");
 }
 
 void wifi_listen(void (*fn)(const char *)) { for (int i = 0; i < 4; i++) if (!listeners[i]) { listeners[i] = fn; return; } }
@@ -308,6 +331,7 @@ static void parse_bss(const uint8_t *f, int len, int rssi)
         memset(&scan_res[i], 0, sizeof(scan_res[i]));
         scan_res[i].rssi = -127;
     }
+    if (scan_active && !scan_seen[i]) { scan_seen[i] = true; scan_res[i].rssi = -127; }   /* fresh value this scan */
     if (rssi > scan_res[i].rssi) {                       /* keep the strongest access point of a network */
         snprintf(scan_res[i].ssid, sizeof(scan_res[i].ssid), "%s", ssid);
         memcpy(scan_res[i].bssid, bssid, 6);
@@ -516,7 +540,7 @@ static void handle_frame(uint8_t *f, int len, const struct wl_rxinfo *ri)
     }
     if (type == 0) {                                     /* management */
         if (sub == 8 || sub == 5) {
-            if (st.state == WIFI_SCANNING || join_step == 0) parse_bss(f, len, ri->rssi);
+            if (scan_active || join_step == 0) parse_bss(f, len, ri->rssi);
             if (!memcmp(f + 16, bss.bssid, 6)) {
                 bss.last_beacon = uptime_ms();
                 st.rssi = (st.rssi * 7 + ri->rssi) / 8;
@@ -585,13 +609,18 @@ static void pump(uint32_t ms)
 
 /* ------------------------------------------------------------ scan, join */
 
-static void do_scan(void)
+/* settle: when not connected, go back to "disconnected" afterwards (false
+ * when auto_connect continues straight into a connection attempt, so the UI
+ * never flashes "not connected" between looking and connecting). */
+static void do_scan_ex(bool settle)
 {
-    if (!wl_powered()) return;
+    if (!wl_powered()) { set_scanning(false); return; }
     enum wifi_state before = st.state;
+    set_scanning(true);
     if (before != WIFI_CONNECTED) set_state(WIFI_SCANNING, NULL);
     kmutex_lock(&lock);
-    nscan = 0;
+    memset(scan_seen, 0, sizeof(scan_seen));
+    scan_active = true;
     kmutex_unlock(&lock);
     wl_set_scan(true);
     int home = before == WIFI_CONNECTED ? bss.channel : 0;
@@ -603,8 +632,12 @@ static void do_scan(void)
     }
     if (home) wl_set_channel(home);
     wl_set_scan(home == 0);
-    /* sort by signal */
+    /* drop networks not heard this time, sort by signal */
     kmutex_lock(&lock);
+    scan_active = false;
+    int k = 0;
+    for (int i = 0; i < nscan; i++) if (scan_seen[i]) scan_res[k++] = scan_res[i];
+    nscan = k;
     for (int a = 1; a < nscan; a++)
         for (int b = a; b > 0 && scan_res[b].rssi > scan_res[b - 1].rssi; b--) {
             struct wifi_network t = scan_res[b]; scan_res[b] = scan_res[b - 1]; scan_res[b - 1] = t;
@@ -613,15 +646,18 @@ static void do_scan(void)
     kmutex_unlock(&lock);
     uint32_t tx, rx, te, rd;
     wl_stats(&tx, &rx, &te, &rd);
-    LOGI("scan: %d network(s); radio totals: %lu frames received, %lu dropped, %lu sent, %lu send errors", n,
-         (unsigned long)rx, (unsigned long)rd, (unsigned long)tx, (unsigned long)te);
+    LOGI("scan: %d network(s)%s; radio totals: %lu frames received, %lu dropped, %lu sent, %lu send errors", n,
+         home ? " (while connected)" : "", (unsigned long)rx, (unsigned long)rd, (unsigned long)tx, (unsigned long)te);
     if (n == 0) wl_debug_dump();
     for (int i = 0; i < n && i < 8; i++)
         LOGI("  %-24s ch %2d %4d dBm %s", scan_res[i].ssid, scan_res[i].channel, scan_res[i].rssi,
              wifi_security_name(scan_res[i].security));
-    if (before != WIFI_CONNECTED) set_state(WIFI_DISCONNECTED, NULL);
+    st.scanning = false;
+    if (before != WIFI_CONNECTED && settle) set_state(WIFI_DISCONNECTED, NULL);
     announce("scan");
 }
+
+static void do_scan(void) { do_scan_ex(true); }
 
 static void drop_link(void)
 {
@@ -647,7 +683,7 @@ static int join(const struct wifi_network *nw, const uint8_t *pmk, char *err, si
     LOGI("joining \"%s\" (%02x:%02x:%02x:%02x:%02x:%02x, channel %d, %s, %d dBm)", nw->ssid, nw->bssid[0], nw->bssid[1],
          nw->bssid[2], nw->bssid[3], nw->bssid[4], nw->bssid[5], nw->channel, wifi_security_name(nw->security), nw->rssi);
     if (nw->security == WSEC_WEP || nw->security == WSEC_WPA || nw->security == WSEC_WPA3) {
-        ksnprintf(err, errlen, "%s networks are not supported (use WPA2 or open)", wifi_security_name(nw->security));
+        ksnprintf(err, errlen, "%s networks are not supported yet (only WPA2 and open networks)", wifi_security_name(nw->security));
         return -1;
     }
     drop_link();
@@ -664,6 +700,7 @@ static int join(const struct wifi_network *nw, const uint8_t *pmk, char *err, si
     st.signal = nw->signal;
     kmutex_unlock(&lock);
     set_state(WIFI_CONNECTING, NULL);
+    set_step("Contacting the router");
     wl_set_channel(nw->channel);
     wl_set_bssid(nw->bssid);                             /* stock join start: MSR, filters, retry 0x0707 */
     wl_dm_watchdog(false, nw->rssi);
@@ -688,10 +725,12 @@ static int join(const struct wifi_network *nw, const uint8_t *pmk, char *err, si
     if (join_step != 10 || join_status) {
         wl_join_done(false);
         if (join_step != 10) wl_debug_dump();
-        ksnprintf(err, errlen, join_step != 10 ? "The access point does not answer" : "Authentication refused (%u)", join_status);
+        if (join_step != 10) ksnprintf(err, errlen, "The router did not answer (too far away?)");
+        else ksnprintf(err, errlen, "The router refused the connection (code %u)", join_status);
         return -1;
     }
     LOGI("authenticated");
+    set_step("Joining the network");
     /* association */
     size_t n = mgmt_hdr(f, 0x00, nw->bssid, nw->bssid);
     f[n++] = 0x31; f[n++] = 0x04;                        /* ESS, privacy?, short preamble, short slot */
@@ -715,7 +754,8 @@ static int join(const struct wifi_network *nw, const uint8_t *pmk, char *err, si
     }
     if (join_step != 20 || join_status) {
         wl_join_done(false);
-        ksnprintf(err, errlen, join_step != 20 ? "No answer to the association" : "Association refused (%u)", join_status);
+        if (join_step != 20) ksnprintf(err, errlen, "The router stopped answering while joining");
+        else ksnprintf(err, errlen, "The router did not let this Kobo join (code %u)", join_status);
         return -1;
     }
     LOGI("associated, AID %u", bss.aid);
@@ -724,11 +764,15 @@ static int join(const struct wifi_network *nw, const uint8_t *pmk, char *err, si
     join_step = 30;
     bss.last_beacon = uptime_ms();
     if (nw->security == WSEC_WPA2) {
+        set_step("Checking the password");
         for (int w = 0; w < 400 && !(bss.ptk_ok && bss.gtk_ok) && st.state != WIFI_FAILED && join_step >= 0; w++) pump(10);
         if (st.state == WIFI_FAILED) { ksnprintf(err, errlen, "Wrong password"); return -1; }
-        if (!bss.ptk_ok) { ksnprintf(err, errlen, "No key handshake from the access point"); return -1; }
+        /* a router that does not like message 2 (its MIC is made with our
+         * password) stays silent: by far the most common reason is a typo */
+        if (!bss.ptk_ok) { ksnprintf(err, errlen, "The password was not accepted (check it and try again)"); return -1; }
     }
     /* IP */
+    set_step("Getting an address from the router");
     LOCK_TCPIP_CORE();
     if (!nif_added) {
         netif_add(&nif, IP4_ADDR_ANY4, IP4_ADDR_ANY4, IP4_ADDR_ANY4, NULL, nif_init, tcpip_input);
@@ -743,9 +787,9 @@ static int join(const struct wifi_network *nw, const uint8_t *pmk, char *err, si
     for (int w = 0; w < 1500; w++) {                     /* up to 15 s */
         pump(10);
         if (dhcp_supplied_address(&nif)) break;
-        if (join_step < 0) { ksnprintf(err, errlen, "Disconnected by the access point"); return -1; }
+        if (join_step < 0) { ksnprintf(err, errlen, "The router ended the connection"); return -1; }
     }
-    if (!dhcp_supplied_address(&nif)) { ksnprintf(err, errlen, "No IP address from the router (DHCP)"); return -1; }
+    if (!dhcp_supplied_address(&nif)) { ksnprintf(err, errlen, "The router did not give this Kobo an address (DHCP)"); return -1; }
     kmutex_lock(&lock);
     st.ip = lwip_ntohl(ip4_addr_get_u32(netif_ip4_addr(&nif)));
     st.netmask = lwip_ntohl(ip4_addr_get_u32(netif_ip4_netmask(&nif)));
@@ -777,11 +821,18 @@ static int connect_to(const char *ssid, const uint8_t *pmk, bool save, enum wifi
     if (!find_in_scan(ssid, &nw)) {
         /* hidden network or not seen yet: directed probes */
         wl_set_scan(true);
+        set_step("Looking for the network");
+        scan_active = true;
         for (int ch = 1; ch <= 13 && !find_in_scan(ssid, &nw); ch++) { wl_set_channel(ch); send_probe(ch, ssid); pump(60); }
+        scan_active = false;
         wl_set_scan(false);
-        if (!find_in_scan(ssid, &nw)) { ksnprintf(err, n, "%s is out of range", ssid); return -1; }
+        if (!find_in_scan(ssid, &nw)) {
+            ksnprintf(err, n, "“%s” is not in range", ssid);
+            set_state(WIFI_FAILED, err);
+            return -1;
+        }
     }
-    if (nw.security == WSEC_WPA2 && !pmk) { ksnprintf(err, n, "%s needs a password", ssid); return -1; }
+    if (nw.security == WSEC_WPA2 && !pmk) { ksnprintf(err, n, "“%s” needs a password", ssid); set_state(WIFI_FAILED, err); return -1; }
     (void)sec_hint;
     int r = join(&nw, pmk, err, n);
     if (r < 0) {
@@ -810,15 +861,19 @@ static int connect_to(const char *ssid, const uint8_t *pmk, bool save, enum wifi
 static void auto_connect(void)
 {
     if (!nsaved) return;
-    do_scan();
+    st.user_connect = false;
+    do_scan_ex(false);
+    bool tried = false;
     for (int i = 0; i < nscan; i++) {
         struct saved *s = find_saved(scan_res[i].ssid);
         if (!s || (scan_res[i].security != WSEC_OPEN && !s->has_pmk)) continue;
         char err[96];
         uint8_t pmk[32];
         memcpy(pmk, s->pmk, 32);
+        tried = true;
         if (connect_to(s->ssid, s->has_pmk ? pmk : NULL, true, s->sec, err, sizeof(err)) == 0) return;
     }
+    if (!tried && st.state == WIFI_SCANNING) set_state(WIFI_DISCONNECTED, NULL);
 }
 
 /* ------------------------------------------------------------ the task */
@@ -839,6 +894,7 @@ static void radio_on(void)
 {
     if (wl_powered()) return;
     set_state(WIFI_STARTING, NULL);
+    set_step("Starting the Wi-Fi chip");
     char err[96];
     if (wl_power_on(mymac, err, sizeof(err)) < 0) {
         bool cancelled = wl_cancel;
@@ -888,10 +944,11 @@ static void wifi_task(void *arg)
             case C_OFF: radio_off(WIFI_OFF); break;
             case C_SUSPEND: radio_off(st.enabled ? WIFI_OFF : WIFI_OFF); break;
             case C_RESUME: if (st.enabled) { radio_on(); if (wl_powered()) auto_connect(); } break;
-            case C_SCAN: if (wl_powered()) do_scan(); break;
+            case C_SCAN: if (wl_powered()) do_scan(); else set_scanning(false); break;
             case C_DISCONNECT: drop_link(); kmutex_lock(&lock); st.ssid[0] = 0; kmutex_unlock(&lock);
                 set_state(WIFI_DISCONNECTED, NULL); next_autoscan = uptime_ms() + 600000; break;
             case C_CONNECT:
+                st.user_connect = true;
                 if (!wl_powered()) radio_on();
                 if (wl_powered()) {
                     if (!find_in_scan(c.ssid, &(struct wifi_network){ 0 })) do_scan();
@@ -913,7 +970,7 @@ static void wifi_task(void *arg)
         if (st.state == WIFI_CONNECTED && (now - bss.last_beacon > BEACON_LOSS_MS || join_step < 0)) {
             LOGW("lost the connection to \"%s\" (%s)", st.ssid, join_step < 0 ? "disconnected by the AP" : "no beacons");
             drop_link();
-            set_state(WIFI_DISCONNECTED, "Connection lost");
+            set_state(WIFI_DISCONNECTED, "The connection was lost");
             next_autoscan = now + 2000;
             autoscan_gap = 30000;
         }
@@ -922,6 +979,11 @@ static void wifi_task(void *arg)
             if (st.state != WIFI_CONNECTED) {
                 next_autoscan = uptime_ms() + autoscan_gap;
                 autoscan_gap = MIN(autoscan_gap * 2, 300000u);
+                kmutex_lock(&lock);
+                st.auto_retry = true;
+                st.retry_ms = next_autoscan;
+                kmutex_unlock(&lock);
+                announce("state");
             }
         }
     }
@@ -984,6 +1046,8 @@ void wifi_status(struct wifi_status *out)
 int wifi_scan(void)
 {
     if (!st.enabled) return -1;
+    if (st.scanning) return 0;                     /* one is queued or running */
+    set_scanning(true);                            /* the UI says "Looking…" at once */
     post(&(struct cmd){ .type = C_SCAN });
     return 0;
 }
@@ -1001,7 +1065,7 @@ int wifi_networks(struct wifi_network *out, int max)
     return n;
 }
 
-int wifi_connect(const char *ssid, const char *psk, bool save, char *err, size_t n)
+static int post_connect(const char *ssid, const char *psk, bool save, char *err, size_t n, uint32_t *seq)
 {
     if (!ssid || !*ssid || strlen(ssid) > 32) { ksnprintf(err, n, "Invalid network name"); return -1; }
     if (!st.enabled) wifi_set_enabled(true);
@@ -1020,7 +1084,32 @@ int wifi_connect(const char *ssid, const char *psk, bool save, char *err, size_t
         memcpy(c.pmk, s->pmk, 32);
         c.has_pmk = true;
     }
+    /* the UI shows the attempt at once, before the radio task picks it up */
+    kmutex_lock(&lock);
+    if (st.state != WIFI_CONNECTED || strcmp(st.ssid, ssid)) {
+        snprintf(st.ssid, sizeof(st.ssid), "%s", ssid);
+        ksnprintf(st.step, sizeof(st.step), "Starting");
+        st.error[0] = 0;
+        st.auto_retry = false;
+        st.user_connect = true;
+    }
+    kmutex_unlock(&lock);
     post(&c);
+    announce("state");
+    *seq = c.seq;
+    return 0;
+}
+
+int wifi_join(const char *ssid, const char *psk, bool save, char *err, size_t n)
+{
+    uint32_t seq;
+    return post_connect(ssid, psk, save, err, n, &seq);
+}
+
+int wifi_connect(const char *ssid, const char *psk, bool save, char *err, size_t n)
+{
+    struct cmd c;
+    if (post_connect(ssid, psk, save, err, n, &c.seq) < 0) return -1;
     /* wait for the outcome (the UI shows "Connecting…" meanwhile) */
     uint32_t t0 = uptime_ms();
     vTaskDelay(pdMS_TO_TICKS(300));

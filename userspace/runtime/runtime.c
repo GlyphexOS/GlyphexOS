@@ -5,6 +5,7 @@
  */
 #define LOG_TAG "runtime"
 #include "runtime_internal.h"
+#include <glyphex/native.h>
 #include <glyphex/reading.h>
 #include <glyphex/paths.h>
 #include <glyphex/settings.h>
@@ -209,6 +210,31 @@ static int l_searcher(lua_State *L)
     return 2;
 }
 
+/* package.searchers[3]: native libraries, lib/<name>.so in the package
+ * archive (docs/sdk/native.md). Returns the library's luaopen_<name>. */
+static int l_native_searcher(lua_State *L)
+{
+    struct gx_proc *p = proc_of(L);
+    const char *name = luaL_checkstring(L, 1);
+    char rel[128], fn[128];
+    ksnprintf(rel, sizeof(rel), "lib/%s.so", name);
+    size_t len = 0;
+    char *data = p->zip ? zip_read_name(p->zip, rel, &len) : NULL;
+    if (!data) { lua_pushfstring(L, "no '%s' in package %s", rel, p->pkg.id); return 1; }
+    char err[160];
+    runtime_keepalive();
+    struct native_lib *lib = native_load(p->pkg.id, rel + 4, data, len, err, sizeof(err));
+    free(data);
+    if (!lib) return luaL_error(L, "cannot load %s: %s", rel, err);
+    ksnprintf(fn, sizeof(fn), "luaopen_%s", name);
+    for (char *c = fn; *c; c++) if (*c == '.') *c = '_';
+    lua_CFunction open = (lua_CFunction)native_sym(lib, fn);
+    if (!open) return luaL_error(L, "%s has no %s()", rel, fn);
+    lua_pushcfunction(L, open);
+    lua_pushstring(L, rel);
+    return 2;
+}
+
 static int l_print(lua_State *L)
 {
     struct gx_proc *p = proc_of(L);
@@ -242,7 +268,8 @@ static void setup_state(struct gx_proc *p)
     lua_getfield(L, -1, "searchers");
     lua_pushcfunction(L, l_searcher);
     lua_rawseti(L, -2, 2);
-    lua_pushnil(L); lua_rawseti(L, -2, 3);
+    lua_pushcfunction(L, l_native_searcher);
+    lua_rawseti(L, -2, 3);
     lua_pushnil(L); lua_rawseti(L, -2, 4);
     lua_pop(L, 1);
     lua_pushstring(L, "");

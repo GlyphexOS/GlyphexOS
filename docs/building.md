@@ -79,8 +79,17 @@ LED step); then, repeating every 3 seconds:
 
 No light at all after pressing the power button means the GlyphexOS kernel never started.
 
-If the SD card fails, the display still works: the kernel carries a built-in copy of
-the waveform, and the boot screen lists the last error messages at the bottom.
+If the SD card fails, the display still works: the kernel uses the copy of the
+waveform the stock U-Boot already loaded into RAM, and the boot screen lists the
+last error messages at the bottom.
+
+**Kernel size limit.** The stock U-Boot (`load_ntxkernel`) reads exactly 9216
+sectors (4.5 MiB = 4718592 bytes) from sector 2048, whatever the NTX header at
+sector 2047 says. A bigger kernel boots cut off. `make` and `mksdimage.py` refuse
+such a kernel, and at boot the kernel checks a marker in its last 8 bytes
+(`kernel image: N bytes, loaded completely` in the log; otherwise it stops with
+"kernel image incomplete"). App code belongs in packages (docs/sdk/native.md),
+not in the kernel.
 
 If text never appears but a grid of squares does, the display's text path failed and
 GlyphexOS is showing status squares instead: black = OK, dark gray = warning,

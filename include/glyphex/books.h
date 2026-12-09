@@ -56,6 +56,12 @@ struct series {
 /* Scan ~/Books recursively (metadata cached by path + size + mtime in
  * ~/.cache/glyphex/library.tsv). Returns the number of books. */
 int  books_scan(void);
+/* Tell every running package that the library changed: what = "files" (files
+ * were added or removed, the home manager should call books_scan from its own
+ * task) or "scanned" (already rescanned). The scan itself only ever runs in
+ * the foreground package's task or with no package running, so readers of
+ * books_at() never see the arrays change under them. */
+void books_notify(const char *what);
 int  books_count(void);
 const struct book *books_at(int index);
 const struct book *books_find(const char *path);

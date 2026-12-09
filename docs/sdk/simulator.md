@@ -29,6 +29,13 @@ One command per line, `#` for comments:
 | `drag <x0> <y0> <x1> <y1>` | down, 8 moves, up (sliders, drawing) |
 | `battery` | toggle charging and send a `battery` event |
 | `shot <name>` | write `<dir>/<name>.pgm` |
+| `library files` | send a `library` event (what the FTP server sends after uploads) |
+| `sh <command>` | run a host shell command (e.g. copy a book into the sysroot) |
+
+Wi-Fi goes through the same states as on the device in simulated time:
+switching on takes ~0.8 s, a scan ~1.8 s, connecting ~2.5 s (with the
+`step` texts), so use `wait` to capture each screen. `GXSIM_WIFI_INSTANT=1`
+restores the old instant behaviour.
 
 When the script ends, the package gets `quit`. Exit status 1 means the
 package stopped with an error (printed with a traceback).

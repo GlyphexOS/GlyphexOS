@@ -10,8 +10,8 @@
 #include <glyphex/io.h>
 
 #define GLYPHEX_NAME     "GlyphexOS"
-#define GLYPHEX_VERSION  "0.4.7"
-#define GLYPHEX_CODENAME "atelier"
+#define GLYPHEX_VERSION  "0.5.0"
+#define GLYPHEX_CODENAME "wayfarer"
 
 extern const char g_build_info[];        /* set by the Makefile: date + git rev */
 

@@ -65,9 +65,19 @@ static inline uint8_t quant(uint8_t g)
     return (uint8_t)((g & 0xF0) | (g >> 4));
 }
 
+/* clip rectangle (logical coordinates); the whole screen when not set */
+static int clip_x0, clip_y0, clip_x1 = 1 << 30, clip_y1 = 1 << 30;
+
+void fb_set_clip(int x, int y, int w, int h)
+{
+    clip_x0 = x; clip_y0 = y; clip_x1 = x + w; clip_y1 = y + h;
+}
+void fb_clear_clip(void) { clip_x0 = clip_y0 = 0; clip_x1 = clip_y1 = 1 << 30; }
+
 static inline void put(int lx, int ly, uint8_t g)
 {
     if ((unsigned)lx >= (unsigned)lw || (unsigned)ly >= (unsigned)lh) return;
+    if (lx < clip_x0 || ly < clip_y0 || lx >= clip_x1 || ly >= clip_y1) return;
     int nx, ny;
     fb_to_native(lx, ly, &nx, &ny);
     fb[(size_t)ny * EPD_WIDTH + nx] = g;
@@ -414,6 +424,10 @@ void fb_pixel(int x, int y, uint8_t g)
 
 void fb_fill_rect(int x, int y, int w, int h, uint8_t g)
 {
+    if (x < clip_x0) { w -= clip_x0 - x; x = clip_x0; }
+    if (y < clip_y0) { h -= clip_y0 - y; y = clip_y0; }
+    if (x + w > clip_x1) w = clip_x1 - x;
+    if (y + h > clip_y1) h = clip_y1 - y;
     if (x < 0) { w += x; x = 0; }
     if (y < 0) { h += y; y = 0; }
     if (x + w > lw) w = lw - x;
