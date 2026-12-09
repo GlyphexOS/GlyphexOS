@@ -149,8 +149,22 @@ int rc5t619_init(void)
     LOGI("SLPCNT=0x%02x REPCNT=0x%02x WATCHDOG=0x%02x", slp, rep, wdt);
     uint8_t pts = 0;
     i2c_read_reg(bus, ADDR, R_PWRONTIMSET, &pts);
-    LOGI("PWRONTIMSET=0x%02x (hardware long-press power-off: %s, press time code %u; GlyphexOS restarts at a 7 s hold)",
-         pts, (pts & 0x08) ? "enabled" : "disabled", (pts >> 4) & 7);
+    /* PWRONTIMSET[6:4] is the hardware long-press power-off time (0,1,2,4,6,8,10,12 s),
+     * bit 3 enables it. The boot loader leaves 4 s (0x3b), which cut the power
+     * before GlyphexOS's 7 s restart could run (0.4.2: the hold powered the
+     * device off and on instead). Keep it as the emergency off for a frozen
+     * system, but at 10 s, after the software restart. */
+    static const uint8_t press_s[8] = { 0, 1, 2, 4, 6, 8, 10, 12 };
+    uint8_t want = (uint8_t)((pts & ~0x70u) | 0x60u | 0x08u);
+    if (want != pts && i2c_write_reg(bus, ADDR, R_PWRONTIMSET, want) == 0) {
+        uint8_t back = 0;
+        i2c_read_reg(bus, ADDR, R_PWRONTIMSET, &back);
+        LOGI("PWRONTIMSET 0x%02x -> 0x%02x: hardware power-off after a %u s hold (was %u s); GlyphexOS restarts at 7 s",
+             pts, back, press_s[(back >> 4) & 7], press_s[(pts >> 4) & 7]);
+    } else {
+        LOGI("PWRONTIMSET=0x%02x (hardware long-press power-off %s after %u s; GlyphexOS restarts at 7 s)", pts,
+             (pts & 0x08) ? "enabled" : "disabled", press_s[(pts >> 4) & 7]);
+    }
     rc5t619_log_regulators();
 
     /* Make sure the fuel gauge runs (the stock kernel enables it too). */

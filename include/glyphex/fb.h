@@ -33,6 +33,7 @@ uint8_t *fb_native(void);            /* native buffer, EPD_WIDTH x EPD_HEIGHT */
 
 void fb_clear(uint8_t gray);
 void fb_fill_rect(int x, int y, int w, int h, uint8_t gray);
+void fb_invert_rect(int x, int y, int w, int h);   /* 255 - gray in a rectangle (dark-mode menus) */
 void fb_rect(int x, int y, int w, int h, int thickness, uint8_t gray);
 void fb_hline(int x, int y, int w, int thickness, uint8_t gray);
 void fb_fill_circle(int cx, int cy, int r, uint8_t gray);

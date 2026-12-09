@@ -39,6 +39,7 @@ struct gx_proc {
     int              next_timer;
     uint32_t         started_ms;
     uint32_t         events, draws;
+    bool             invert_colors;   /* gx.screen.set_invert: dark-mode drawing */
 };
 
 /* The process a Lua state belongs to. */

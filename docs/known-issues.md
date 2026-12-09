@@ -1,5 +1,105 @@
 # Known Issues & Hard Problems
 
+## 0.4.7 — received frames were 4 bytes short
+
+0.4.6 showed the join working on the air: every authentication request left
+the chip (TX pages back at once) and the AP answered each one within
+milliseconds ("management frame subtype 11 to us"). The receive path cut 4
+bytes off every frame for an FCS that is not there (RCR has no APPFCS, as in
+the stock driver), so the 30-byte answer arrived as 26 bytes and failed the
+length check. Beacons only lost the end of their IEs, so scanning worked.
+
+## 0.4.6 — joining a network
+
+0.4.5 found networks (receive works) but "The access point does not answer"
+to authentication. From the stock driver (join path run in the emulator,
+phydm disassembled):
+
+- **Beacon function on as a station**: before authenticating we set
+  BCN_CTRL bit 3 (EN_BCN_FUNCTION), an AP/ad-hoc feature that starts the
+  chip's beacon/TBTT logic. The stock join (hw_var_set_mlme_join) never does:
+  join start = BSSID, MSR station, RXFLTMAP2, RCR, retry limit 0x0707; join
+  done = clear DIS_TSF_UDT, retry 0x3030.
+- **No dynamic gain control**: the stock ODM watchdog (every 2 s) reads the
+  false alarm counters and moves the initial gain (DIG, 0x1E..0x2A before a
+  link, RSSI-based when linked) and the CCK detection threshold (0xA0A: the
+  table leaves 0x03). Ours stayed at maximum sensitivity: false alarms keep
+  carrier sense busy and our frames wait. Ported (wl_dm_watchdog).
+- The log now shows, per authentication attempt, the TX queue before and
+  20 ms after sending (pages back = the frame left the chip) and how many
+  frames from the AP / to us were heard.
+
+## 0.4.5 — the real Wi-Fi bug: SD host PIO overrun
+
+The 0.4.4 log gave it away: after the first scan, register 0x800 read back
+0x0DF00140 and RCR 0x01807C0C - values we had written to the RF write port
+0x840, so writes were landing one transfer late in other registers.
+
+- `drivers/mmc/usdhc.c` moved PIO data in fixed 16-word chunks. A transfer
+  that was not a multiple of 16 words (every Wi-Fi TX frame, e.g. a 100-byte
+  probe request = 25 words) pushed 32 words; the extra 7 stayed in the
+  controller FIFO and went out at the start of the next SDIO write. From the
+  first probe request on, every register write was shifted into the next
+  register (baseband, RCR, RF), and block reads stalled ("CMD53 read ...
+  timed out" since 0.4.1). Init only uses 4-byte and 4 KB transfers, so it
+  always looked right. Chunks are now the largest divisor of the block <= 16
+  words. SD card blocks (512 bytes) are unchanged.
+- Baseband reads use CMD53 again, as in the stock driver.
+- The 0.4.2-0.4.4 baseband counters (CRC errors etc.) were read after the
+  corruption and meant nothing.
+
+## 0.4.4 — Wi-Fi checked register by register against the stock driver
+
+The 0.4.3 log showed the radio receiving (163 OFDM frames) but decoding none
+(all CRC errors), and transmit pages never coming back. Kobo's 8189fs.ko was
+run in a CPU emulator against a fake chip and its register writes diffed
+with ours (docs/wifi.md, "Checking the driver against the stock one"):
+
+- **RF filter at 40 MHz**: the RF table leaves RF 0x87 = 0x25 / 0xDF = 0x180;
+  the stock driver sets 0x87 = 0x65, 0x1C = 0, 0xDF = 0x140, 0x1B = 0xC6C for
+  20 MHz on every channel change. Ours never did.
+- **Wrong chip cut**: table conditions ignored the cut, so this cut-B chip got
+  the cut-A RF gain values (RF 0x35/0x36/0x51/0x53).
+- TX pages ran into the firmware's reserved pages (0xF5 instead of 0xF0);
+  CR lacked the calibration timer; RX aggregation, RRSR, rate masks,
+  beacon/TBTT, EDCCA/adaptivity (0x524, 0x908, 0x652) and NHM registers
+  differed; spur notch on channels 5-8, 11, 13, 14 and scan gain 0x1E added.
+- TX: free pages are 16-bit fields (0x20/0x24/0x26) plus OQT at 0x2A - we read
+  the wrong bytes; the descriptor now matches rtl8188f_update_txdesc.
+- Not ported: IQ calibration (the chip keeps its default IQ matrix).
+
+## 0.4.3 — fixes after the 0.4.2 hardware run
+
+- **Kernel panic at boot with Wi-Fi left on**: the boot applies saved
+  settings before the Wi-Fi manager exists; switching Wi-Fi on reset its
+  not-yet-created command queue (FreeRTOS assertion, queue.c:311). The switch
+  is now only remembered until the manager starts. (This is what the "restart
+  caused a panic" report was: the restart itself worked.)
+- **Restart by holding the power button**: the PMIC's own long-press power-off
+  was set to 4 s by the boot loader (PWRONTIMSET 0x3b), so it cut the power
+  before GlyphexOS's 7 s restart. It is now 10 s: still the emergency off for
+  a frozen system, but after the restart.
+- **Wi-Fi hears nothing**: compared with the stock 8189fs.ko (disassembled):
+  the BB/RF enable register was written 0xE3 (older Realtek chips) instead of
+  0x17, RF register 1 was not set, the RF 3-wire interface was not enabled
+  while the RF table was written, the crystal trim from the eFuse was never
+  applied and, most likely the main problem, the antenna / T-R switch pins
+  (rtl8188f_InitAntenna_Selection: 0x38, 0x40, 0x4C, 0x64, 0x930, 0x944) were
+  never routed. All are now done in the vendor order; RF registers are read
+  back, TX waits for free pages, and a scan that finds nothing logs the RF
+  state and the baseband CCA/CRC counters (did the radio hear energy at all).
+- **Reader**: the "Go back" button is gone; Back is at the top left; holding
+  a word while the menu is open selects it; drag after holding to select a
+  passage (Look up is greyed out for more than one word); the star and close
+  icons are centred (icon-only buttons were 7 px off); font size, darkness
+  and line spacing are sliders, the font a list, margins one tap; dark mode
+  covers the reader's menus, dialogs, lists and keyboard.
+- **Manga**: comics in a Manga folder read right to left on "Automatic";
+  the View panel has a "Read right to left (manga)" switch; the series page
+  shows the first page of the chapter to continue (its cover was never
+  loaded).
+- **Sketchpad**: a Refresh button (full refresh against eraser ghosts).
+
 ## 0.4.2 — fixes after the 0.4.1 hardware run
 
 - **Wi-Fi**: 0.4.1 got the chip running (firmware started, real MAC from the

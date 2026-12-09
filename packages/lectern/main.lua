@@ -242,7 +242,6 @@ function ReaderView:on_tap(x, y)
       if view:goto_href(link) then
         history[#history + 1] = before
         show_page("text")
-        ui.toast("Tap \"Back\" in the menu to return", 2000)
         return
       end
     end
@@ -304,6 +303,7 @@ local function apply_settings()
   for k, v in pairs(new) do if not same(opts[k], v) then changed = true end end
   opts = new
   night = opts.night
+  ui.dark = night                 -- menus, dialogs and lists of the reader too
   if not changed then return end
   if kind == "reflow" then
     view:relayout(opts)
@@ -330,22 +330,49 @@ local SPACING_NAMES = { ["100"] = "Tight", ["115"] = "Compact", ["130"] = "Norma
                         ["175"] = "Loose", ["200"] = "Double" }
 local MARGIN_LIST = { "narrow", "normal", "wide" }
 
+local WEIGHT_NAMES = { [0] = "Light", "Normal", "Dark", "Darker", "Darkest" }
+
+-- a list of choices under an anchor (the font picker)
+local function choice_popover(anchor, title, list, current, on_pick)
+  local RH = 84
+  local h = 24 + 50 + #list * RH + 16
+  ui.popover{
+    anchor = anchor, w = 600, h = h,
+    draw = function(r) S.text(r.x + 32, r.y + 24, title, ui.font(26, true), ui.DARK) end,
+    views = function(r)
+      local vs = {}
+      for i, v in ipairs(list) do
+        local b = ui.Button{ x = r.x + 24, y = r.y + 24 + 50 + (i - 1) * RH, w = r.w - 48, h = RH - 12, label = v,
+                             style = v == current and "filled" or "outline", font = ui.font(28, v == current) }
+        b.on_tap = function() ui.close_overlay(ui.top_overlay()); on_pick(v) end
+        vs[#vs + 1] = b
+      end
+      return vs
+    end,
+  }
+end
+
 local function text_popover(anchor)
   local families = {}
   for _, f in ipairs(gx.font.families()) do
     if not f.name:find("Mono") then families[#families + 1] = f.name end
   end
-  local rows = {
-    { label = "Font", get = function() return opts.family end,
-      step = function(d) gx.settings.set("reading.font", cycle(families, opts.family, d)) end },
-    { label = "Size", get = function() return opts.pt .. " pt" end,
-      step = function(d) gx.settings.set("reading.font_size", math.max(5, math.min(24, opts.pt + d))) end },
-    { label = "Line spacing", get = function() return SPACING_NAMES[tostring(math.floor(opts.spacing * 100 + 0.5))] or "Normal" end,
-      step = function(d) gx.settings.set("reading.line_spacing", cycle(SPACINGS, tostring(math.floor(opts.spacing * 100 + 0.5)), d)) end },
-    { label = "Margins", get = function() return (opts.margins:gsub("^%l", string.upper)) end,
-      step = function(d) gx.settings.set("reading.margins", cycle(MARGIN_LIST, opts.margins, d)) end },
-    { label = "Darkness", get = function() return tostring(opts.darken) end,
-      step = function(d) gx.settings.set("reading.font_weight", math.max(0, math.min(4, opts.darken + d))) end },
+  local function spacing_idx()
+    local cur = tostring(math.floor(opts.spacing * 100 + 0.5))
+    for i, v in ipairs(SPACINGS) do if v == cur then return i end end
+    return 3
+  end
+  -- sliders: drag (or tap anywhere on the track) instead of stepping with arrows
+  local sliders = {
+    { label = "Size", min = 5, max = 24, get = function() return opts.pt end,
+      text = function(v) return v .. " pt" end,
+      set = function(v) gx.settings.set("reading.font_size", v) end },
+    { label = "Darkness", min = 0, max = 4, get = function() return opts.darken end,
+      text = function(v) return WEIGHT_NAMES[v] or tostring(v) end,
+      set = function(v) gx.settings.set("reading.font_weight", v) end },
+    { label = "Line spacing", min = 1, max = #SPACINGS, get = spacing_idx,
+      text = function(v) return SPACING_NAMES[SPACINGS[v]] or "" end,
+      set = function(v) gx.settings.set("reading.line_spacing", SPACINGS[v]) end },
   }
   local toggles = {
     { label = "Justify", key = "reading.justify", get = function() return opts.justify end },
@@ -353,42 +380,65 @@ local function text_popover(anchor)
     { label = "Publisher styles", key = "reading.publisher_styles", get = function() return opts.publisher end },
     { label = "Dark mode", get = function() return night end, set = function(v) gx.settings.set("reading.night_mode", v) end },
   }
-  local RH, VW = 96, 250
-  local h = 24 + #rows * RH + #toggles * 84 + 16
+  local RH, LW = 104, 250                       -- row height, label column
+  local Y_FONT, Y_MARG = 24, 24 + RH
+  local Y_SL = 24 + 2 * RH
+  local Y_TG = Y_SL + #sliders * RH
+  local h = Y_TG + #toggles * 84 + 16
+  local preview = {}                            -- slider value while dragging
   local pop
   pop = ui.popover{
-    anchor = anchor, w = 760, h = h,
+    anchor = anchor, w = 800, h = h,
     draw = function(r)
-      local f, fv = ui.font(28, true), ui.font(28)
-      for i, row in ipairs(rows) do
-        local y = r.y + 24 + (i - 1) * RH
-        S.text(r.x + 32, y + 26, row.label, f)
-        local v = row.get()
-        local xr = r.x + r.w - 32 - 88            -- right arrow
-        local a0, a1 = xr - 16 - VW, xr - 16      -- value area
-        S.fill(a0, y + 16, VW, 56, ui.WHITE)
-        local tw = math.min(fv:width(v), VW)
-        S.text_ellipsis(a0 + (VW - tw) // 2, y + 26, v, fv, VW)
+      local f, fv = ui.font(28, true), ui.font(24)
+      S.text(r.x + 32, r.y + Y_FONT + 24, "Font", f)
+      S.text(r.x + 32, r.y + Y_MARG + 24, "Margins", f)
+      for i, sl in ipairs(sliders) do
+        local y = r.y + Y_SL + (i - 1) * RH
+        S.text(r.x + 32, y + 8, sl.label, f)
+        S.fill(r.x + 32, y + 48, LW - 40, fv:height() + 4, ui.WHITE)
+        S.text(r.x + 32, y + 48, sl.text(preview[i] or sl.get()), fv, ui.DARK)
       end
       for i, t in ipairs(toggles) do
-        local y = r.y + 24 + #rows * RH + (i - 1) * 84
-        S.text(r.x + 32, y + 22, t.label, f)
+        S.text(r.x + 32, r.y + Y_TG + (i - 1) * 84 + 22, t.label, f)
       end
     end,
     views = function(r)
       local vs = {}
-      for i, row in ipairs(rows) do
-        local y = r.y + 24 + (i - 1) * RH
-        local minus = ui.Button{ x = r.x + r.w - 32 - 88 - 16 - VW - 16 - 88, y = y + 8, w = 88, h = 72, label = "‹", style = "outline" }
-        local plus = ui.Button{ x = r.x + r.w - 32 - 88, y = y + 8, w = 88, h = 72, label = "›", style = "outline" }
-        minus.on_tap = function() row.step(-1) end
-        plus.on_tap = function() row.step(1) end
-        vs[#vs + 1] = minus
-        vs[#vs + 1] = plus
+      local cx, cw = r.x + LW, r.w - LW - 32
+      -- font: the current family; tap for the list
+      local fontb = ui.Button{ x = cx, y = r.y + Y_FONT + 8, w = cw, h = 76, label = opts.family .. "  ›",
+                               style = "outline", font = ui.font(28) }
+      fontb.on_tap = function()
+        choice_popover({ x = fontb.x, y = fontb.y, w = fontb.w, h = fontb.h }, "Font", families, opts.family,
+          function(v) gx.settings.set("reading.font", v) end)
+      end
+      vs[#vs + 1] = fontb
+      -- margins: three choices side by side
+      local mw = (cw - 2 * 12) // 3
+      for i, m in ipairs(MARGIN_LIST) do
+        local b = ui.Button{ x = cx + (i - 1) * (mw + 12), y = r.y + Y_MARG + 8, w = mw, h = 76,
+                             label = (m:gsub("^%l", string.upper)), style = opts.margins == m and "filled" or "outline",
+                             font = ui.font(26, true) }
+        b.on_tap = function()
+          gx.settings.set("reading.margins", m)
+          for j = 1, 3 do vs[1 + j].style = MARGIN_LIST[j] == m and "filled" or "outline" end
+          pop.draw(); ui.request_refresh("fast")
+        end
+        vs[#vs + 1] = b
+      end
+      for i, sl in ipairs(sliders) do
+        local y = r.y + Y_SL + (i - 1) * RH
+        local v = ui.Slider{ x = cx, y = y + 14, w = cw, min = sl.min, max = sl.max, value = sl.get() }
+        v.on_preview = function(_, val) preview[i] = val; pop.draw(); ui.request_refresh("fast") end
+        v.on_change = function(_, val)
+          preview[i] = nil
+          if val ~= sl.get() then sl.set(val) else pop.draw(); ui.request_refresh("fast") end
+        end
+        vs[#vs + 1] = v
       end
       for i, t in ipairs(toggles) do
-        local y = r.y + 24 + #rows * RH + (i - 1) * 84
-        local tg = ui.Toggle{ x = r.x + r.w - 32 - 96, y = y + 14, value = t.get() }
+        local tg = ui.Toggle{ x = r.x + r.w - 32 - 96, y = r.y + Y_TG + (i - 1) * 84 + 14, value = t.get() }
         tg.on_change = function(_, v) if t.set then t.set(v) else gx.settings.set(t.key, v) end end
         vs[#vs + 1] = tg
       end
@@ -399,44 +449,32 @@ local function text_popover(anchor)
 end
 
 local function view_popover(anchor)
-  local rows = {
-    { label = "Page size", get = function() return opts.fit == "width" and "Fit width" or "Whole page" end,
-      step = function() gx.settings.set("reading.comic_fit", opts.fit == "width" and "page" or "width") end },
-    { label = "Page order", get = function() return opts.rtl and "Right to left" or "Left to right" end,
-      step = function() gx.settings.set("reading.comic_direction", opts.rtl and "ltr" or "rtl") end },
-  }
   local toggles = {
+    { label = "Read right to left (manga)", get = function() return opts.rtl end,
+      set = function(v) gx.settings.set("reading.comic_direction", v and "rtl" or "ltr") end },
+    { label = "Fit page width (scroll down)", get = function() return opts.fit == "width" end,
+      set = function(v) gx.settings.set("reading.comic_fit", v and "width" or "page") end },
     { label = "Flash every page (no ghosting)", get = function() return prefs.flash_comics end,
       set = function(v) prefs.flash_comics = v; save_prefs() end },
     { label = "Dark mode", get = function() return night end, set = function(v) gx.settings.set("reading.night_mode", v) end },
   }
   if view.is_pdf then
-    table.insert(toggles, 1, { label = "Trim white margins", get = function() return prefs.crop end,
+    table.insert(toggles, 2, { label = "Trim white margins", get = function() return prefs.crop end,
       set = function(v) prefs.crop = v; save_prefs(); opts.crop = v; view:set_opts(opts); ui.redraw_all("full") end })
   end
-  local h = 24 + #rows * 96 + #toggles * 84 + 16
+  local h = 24 + #toggles * 88 + 16
   ui.popover{
-    anchor = anchor, w = 760, h = h,
+    anchor = anchor, w = 800, h = h,
     draw = function(r)
-      local f, fv = ui.font(28, true), ui.font(28)
-      for i, row in ipairs(rows) do
-        local y = r.y + 24 + (i - 1) * 96
-        S.text(r.x + 32, y + 26, row.label, f)
-        S.text(r.x + 300, y + 26, row.get(), fv, ui.DARK)
-      end
+      local f = ui.font(28, true)
       for i, t in ipairs(toggles) do
-        S.text(r.x + 32, r.y + 24 + #rows * 96 + (i - 1) * 84 + 22, t.label, f)
+        S.text(r.x + 32, r.y + 24 + (i - 1) * 88 + 24, t.label, f)
       end
     end,
     views = function(r)
       local vs = {}
-      for i, row in ipairs(rows) do
-        local b = ui.Button{ x = r.x + r.w - 32 - 180, y = r.y + 24 + (i - 1) * 96 + 8, w = 180, h = 72, label = "Change", style = "outline" }
-        b.on_tap = function() row.step() end
-        vs[#vs + 1] = b
-      end
       for i, t in ipairs(toggles) do
-        local tg = ui.Toggle{ x = r.x + r.w - 32 - 96, y = r.y + 24 + #rows * 96 + (i - 1) * 84 + 14, value = t.get() }
+        local tg = ui.Toggle{ x = r.x + r.w - 32 - 96, y = r.y + 24 + (i - 1) * 88 + 18, value = t.get() }
         tg.on_change = function(_, v) t.set(v) end
         vs[#vs + 1] = tg
       end
@@ -460,11 +498,12 @@ menu_open = function()
     return string.format("%d%% read", math.floor(view:progress() * 100 + 0.5))
   end
   local views = {}
-  -- row 1: title · clock, Wi-Fi, light, battery · Back
-  local back = ui.Button{ x = W - 24 - 168, y = 14, w = 168, h = TOP1 - 28, label = "Back", icon = ui.icon("back", 30),
+  -- row 1: Back · title · clock, Wi-Fi, light, battery
+  local BACK_W = 150
+  local back = ui.Button{ x = 20, y = 14, w = BACK_W, h = TOP1 - 28, label = "Back", icon = ui.icon("back", 30),
                           style = "filled", font = ui.font(28, true) }
   back.on_tap = function() ui.close_overlay(ov); save_now(); gx.exit() end
-  local status = ui.StatusCluster{ x = W // 2 - 60, y = 4, w = W // 2 + 60 - 24 - 168 - 24, h = TOP1 - 8,
+  local status = ui.StatusCluster{ x = W // 2 + 20, y = 4, w = W // 2 - 20 - 20, h = TOP1 - 8,
                                    items = { "clock", "wifi", "light", "battery" } }
   -- row 2: tools
   local tools = {}
@@ -497,7 +536,8 @@ menu_open = function()
     local title = book.title or ""
     if book.kind == "comic" and book.series then title = book.series .. (book.number and (" · " .. book.number) or "")
     elseif book.number then title = book.number .. " · " .. title end
-    S.text_ellipsis(28, (TOP1 - ft:height()) // 2, title, ft, status.x - 40)
+    local tx = 20 + BACK_W + 24
+    S.text_ellipsis(tx, (TOP1 - ft:height()) // 2, title, ft, status.x - tx - 16)
     -- bottom bar
     S.fill(0, H - BOT, W, BOT, ui.WHITE)
     S.fill(0, H - BOT, W, 3, ui.BLACK)
@@ -523,11 +563,10 @@ menu_open = function()
     draw_page(); ov.draw(); ui.request_refresh("text"); schedule_save()
   end
   views[#views + 1] = sl
-  -- bottom buttons: previous / next chapter (or series entry), back
-  local bw = (W - 48 - 2 * 16) // 3
-  local prevb = ui.Button{ x = 24, y = H - 112, w = bw, h = 88, label = "‹ Previous", style = "outline" }
-  local backb = ui.Button{ x = 24 + bw + 16, y = H - 112, w = bw, h = 88, label = "Go back", style = "outline" }
-  local nextb = ui.Button{ x = 24 + 2 * (bw + 16), y = H - 112, w = bw, h = 88, label = "Next ›", style = "outline" }
+  -- bottom buttons: previous / next chapter (or series entry)
+  local bw = (W - 48 - 24) // 2
+  local prevb = ui.Button{ x = 24, y = H - 112, w = bw, h = 88, label = "‹ Previous chapter", style = "outline" }
+  local nextb = ui.Button{ x = 24 + bw + 24, y = H - 112, w = bw, h = 88, label = "Next chapter ›", style = "outline" }
   local function jump_chapter(d)
     if kind == "reflow" then
       local k = view:toc_index() or 0
@@ -562,22 +601,23 @@ menu_open = function()
     if jump_chapter(1) then draw_page(); ov.draw(); ui.request_refresh("text"); schedule_save()
     elseif kind == "paged" and not gx.reader.next(1) then ui.toast(is_series and "This is the last chapter" or "No next chapter") end
   end
-  backb.on_tap = function()
-    local pos = table.remove(history)
-    if pos then view:goto_position(pos); draw_page(); ov.draw(); ui.request_refresh("text"); schedule_save()
-    else ui.toast("Nothing to go back to") end
-  end
-  if kind == "paged" then
-    prevb.label = book.kind == "comic" and "‹ Prev. chapter" or "‹ Previous"
-    nextb.label = book.kind == "comic" and "Next chapter ›" or "Next ›"
+  if kind == "paged" and book.kind ~= "comic" then
+    prevb.label, nextb.label = "‹ Previous", "Next ›"
   end
   views[#views + 1] = prevb
-  views[#views + 1] = backb
   views[#views + 1] = nextb
   ov.views = views
   function ov.on_tap(x, y)
     if y < TOP or y > H - BOT then return true end
     return false                  -- tap on the page: close the menu
+  end
+  -- holding a word while the menu is open: close the menu and select it,
+  -- as if the menu had not been there
+  function ov.on_long_press(x, y)
+    if y >= TOP and y <= H - BOT then
+      ui.close_overlay(ov)
+      root:on_long_press(x, y)
+    end
   end
   ov.on_close = function() end
   R.menu = ov
@@ -725,6 +765,7 @@ hash = str_hash(book.path)
 R.hash = hash
 opts = full_opts()
 night = opts.night
+ui.dark = night
 
 -- splash while the first chapter is laid out
 S.clear(ui.WHITE)
@@ -770,7 +811,7 @@ if book.kind == "comic" and book.series and book.number and not start_at then
   ui.after(50, function() ui.toast(book.number, 1400) end)
 end
 
-root = ReaderView{ x = 0, y = 0, w = W, h = H }
+root = ReaderView{ x = 0, y = 0, w = W, h = H, no_dark = true }   -- the page does its own night mode
 R.view, R.kind, R.opts, R.night, R.root = view, kind, opts, night, root
 marks.init(R)
 R.redraw_reader = function() ui.set_root(root) end

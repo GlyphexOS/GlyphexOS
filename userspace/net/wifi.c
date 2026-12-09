@@ -497,11 +497,23 @@ static void handle_eapol(uint8_t *b, int len)
 
 static int join_step;            /* 0 none, 1 waiting auth, 2 waiting assoc */
 static uint16_t join_status;
+static uint32_t heard_bss, heard_bss_beacons, heard_to_me, heard_mgmt_to_me;   /* join diagnostics */
 
 static void handle_frame(uint8_t *f, int len, const struct wl_rxinfo *ri)
 {
     if (len < 24) return;
     uint8_t type = (f[0] >> 2) & 3, sub = f[0] >> 4;
+    if (join_step > 0 && join_step < 30) {
+        if (!memcmp(f + 10, bss.bssid, 6)) { heard_bss++; if (type == 0 && sub == 8) heard_bss_beacons++; }
+        if (!memcmp(f + 4, mymac, 6)) {
+            heard_to_me++;
+            if (type == 0) {
+                heard_mgmt_to_me++;
+                LOGD("join: %s frame subtype %u to us from %02x:%02x:%02x:%02x:%02x:%02x", "management", sub, f[10],
+                     f[11], f[12], f[13], f[14], f[15]);
+            }
+        }
+    }
     if (type == 0) {                                     /* management */
         if (sub == 8 || sub == 5) {
             if (st.state == WIFI_SCANNING || join_step == 0) parse_bss(f, len, ri->rssi);
@@ -586,7 +598,7 @@ static void do_scan(void)
     for (int ch = 1; ch <= 13; ch++) {
         wl_set_channel(ch);
         send_probe(ch, NULL);
-        pump(ch == 1 || ch == 6 || ch == 11 ? 110 : 70);
+        pump(ch == 1 || ch == 6 || ch == 11 ? 160 : 110);   /* covers at least one beacon interval (102 ms) */
         if (home) { wl_set_channel(home); pump(20); }    /* stay reachable while connected */
     }
     if (home) wl_set_channel(home);
@@ -653,21 +665,33 @@ static int join(const struct wifi_network *nw, const uint8_t *pmk, char *err, si
     kmutex_unlock(&lock);
     set_state(WIFI_CONNECTING, NULL);
     wl_set_channel(nw->channel);
-    wl_set_bssid(nw->bssid);
-    wl_set_link(true);
+    wl_set_bssid(nw->bssid);                             /* stock join start: MSR, filters, retry 0x0707 */
+    wl_dm_watchdog(false, nw->rssi);
+    heard_bss = heard_bss_beacons = heard_to_me = heard_mgmt_to_me = 0;
     uint8_t f[256];
-    /* authentication (open system), 3 tries */
-    for (int t = 0; t < 3 && join_step != 10; t++) {
+    /* authentication (open system), 4 tries 300 ms apart like the stock REAUTH */
+    for (int t = 0; t < 4 && join_step != 10; t++) {
         size_t n = mgmt_hdr(f, 0xB0, nw->bssid, nw->bssid);
         f[n++] = 0; f[n++] = 0; f[n++] = 1; f[n++] = 0; f[n++] = 0; f[n++] = 0;
         join_step = 1;
-        wl_tx(f, n, WL_TX_MGMT, 0);
-        for (int w = 0; w < 30 && join_step == 1; w++) pump(10);
+        char txs[128];
+        wl_tx_state(txs, sizeof(txs));
+        int r = wl_tx(f, n, WL_TX_MGMT, 0);
+        pump(20);
+        char txa[128];
+        wl_tx_state(txa, sizeof(txa));
+        LOGI("auth %d: sent (%d); before: %s; 20 ms later: %s", t + 1, r, txs, txa);
+        for (int w = 0; w < 28 && join_step == 1; w++) pump(10);
     }
+    LOGI("join: heard %lu frames from the AP (%lu beacons), %lu to us (%lu management)", (unsigned long)heard_bss,
+         (unsigned long)heard_bss_beacons, (unsigned long)heard_to_me, (unsigned long)heard_mgmt_to_me);
     if (join_step != 10 || join_status) {
+        wl_join_done(false);
+        if (join_step != 10) wl_debug_dump();
         ksnprintf(err, errlen, join_step != 10 ? "The access point does not answer" : "Authentication refused (%u)", join_status);
         return -1;
     }
+    LOGI("authenticated");
     /* association */
     size_t n = mgmt_hdr(f, 0x00, nw->bssid, nw->bssid);
     f[n++] = 0x31; f[n++] = 0x04;                        /* ESS, privacy?, short preamble, short slot */
@@ -690,10 +714,13 @@ static int join(const struct wifi_network *nw, const uint8_t *pmk, char *err, si
         for (int w = 0; w < 30 && join_step == 2; w++) pump(10);
     }
     if (join_step != 20 || join_status) {
+        wl_join_done(false);
         ksnprintf(err, errlen, join_step != 20 ? "No answer to the association" : "Association refused (%u)", join_status);
         return -1;
     }
     LOGI("associated, AID %u", bss.aid);
+    wl_set_link(true);                                   /* BSSID filters for data */
+    wl_join_done(true);                                  /* stock "sta add": TSF follows the AP */
     join_step = 30;
     bss.last_beacon = uptime_ms();
     if (nw->security == WSEC_WPA2) {
@@ -878,6 +905,11 @@ static void wifi_task(void *arg)
         if (!wl_powered()) continue;
         pump(200);
         uint32_t now = uptime_ms();
+        static uint32_t next_dm;
+        if ((int32_t)(now - next_dm) >= 0) {                 /* ODM_DMWatchdog, every 2 s */
+            wl_dm_watchdog(st.state == WIFI_CONNECTED, st.rssi);
+            next_dm = now + 2000;
+        }
         if (st.state == WIFI_CONNECTED && (now - bss.last_beacon > BEACON_LOSS_MS || join_step < 0)) {
             LOGW("lost the connection to \"%s\" (%s)", st.ssid, join_step < 0 ? "disconnected by the AP" : "no beacons");
             drop_link();
@@ -924,6 +956,11 @@ void wifi_init(void)
 
 int wifi_set_enabled(bool on)
 {
+    /* Settings are applied at boot before wifi_init() has run: only remember
+     * the switch (wifi_init reads wifi.enabled itself). 0.4.2 reset the
+     * not-yet-created command queue here: assertion failure, kernel panic on
+     * every boot with Wi-Fi left on. */
+    if (!cmdq) { st.enabled = on; user_switch = on; return 0; }
     if (on == st.enabled && !(on && st.state == WIFI_UNAVAILABLE)) return 0;
     if (on && st.state == WIFI_STARTING) return 0;           /* already on its way */
     st.enabled = on;
