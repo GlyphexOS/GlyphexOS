@@ -14,6 +14,11 @@ every volume or chapter in reading order (chapter 4.5 between 4 and 5,
 Tap opens with the reading manager the system chooses (gx.books.open);
 long-press offers Open with..., mark as read/unread and details. Covers load
 progressively after the page is shown.
+
+Refreshing: the round-arrow button in the header (or tapping "Library" in
+the dock again) rescans ~/Books. Files copied over FTP or saved by the web
+browser arrive as a "library" event and are picked up by themselves, at
+once if the Library is on screen, otherwise the next time it is shown.
 ]]
 
 local ui = require("ui")
@@ -27,6 +32,7 @@ local filter = "all"
 local sort = "recent"
 local stack = {}                  -- { kind = "top" } | { kind = "series", name = ... }
 local view, pager
+local stale = false               -- files changed while we were not on screen: rescan when shown
 
 local FILTERS = { { id = "books", label = "Books" }, { id = "comics", label = "Comics" }, { id = "all", label = "All" } }
 local SORTS = { "recent", "title", "author", "series" }
@@ -415,6 +421,13 @@ function Header:draw_self()
   self.sort_x = self.w - A.M - sw - 40
   S.rrect_outline(self.sort_x, self.y + 14, sw + 40, self.h - 28, (self.h - 28) // 2, 2, ui.BLACK)
   S.text(self.w - A.M - sw - 20, self.y + (self.h - fb:height()) // 2, s, fb)
+  -- refresh: a round button left of the sort pill
+  local bh = self.h - 28
+  self.refresh_x = self.sort_x - 16 - bh
+  S.circle(self.refresh_x + bh // 2, self.y + 14 + bh // 2, bh // 2, self.busy and ui.BLACK or ui.WHITE)
+  S.circle(self.refresh_x + bh // 2, self.y + 14 + bh // 2, bh // 2, ui.BLACK, 2)
+  ui.draw_icon("refresh", self.refresh_x + 6, self.y + 20, bh - 12, bh - 12, bh - 18,
+               self.busy and ui.WHITE or ui.BLACK, false)
 end
 function Header:on_tap(x)
   for _, c in ipairs(self.chips or {}) do
@@ -422,6 +435,12 @@ function Header:on_tap(x)
       if filter ~= c.id then filter = c.id; M.render("text") end
       return
     end
+  end
+  if self.refresh_x and x >= self.refresh_x - 12 and x < self.sort_x - 4 then
+    self.busy = true
+    self:draw(); S.refresh_sync("fast")
+    M.rescan(true)
+    return
   end
   if self.sort_x and x >= self.sort_x then
     for i, m in ipairs(SORTS) do
@@ -616,21 +635,60 @@ end
 function M.show(a)
   A = a
   if #stack == 0 then stack = { { kind = "top" } } end
-  load_state()
+  if stale == true then
+    M.rescan(false, true)
+  else
+    load_state()
+  end
+  stale = false
   M.render("full")
+end
+
+local function count_files()
+  return #(M.books or {})
+end
+
+--- Rescan ~/Books and show the result. 'announce': say what changed (the
+--- user asked), otherwise only mention new or removed files.
+function M.rescan(announce, no_render)
+  local before = count_files()
+  local known = {}
+  for _, b in ipairs(M.books or {}) do known[b.path] = true end
+  gx.books.scan()
+  stale = false
+  covers = {}
+  load_state()
+  local added = 0
+  for _, b in ipairs(M.books) do if not known[b.path] then added = added + 1 end end
+  local removed = math.max(0, before + added - count_files())
+  if not no_render and A and A.current_module and A.current_module() == M then M.render("text") end
+  local msg
+  if added > 0 and removed > 0 then msg = string.format("%d new, %d removed", added, removed)
+  elseif added > 0 then msg = added == 1 and "1 new file in your library" or (added .. " new files in your library")
+  elseif removed > 0 then msg = removed == 1 and "1 file removed" or (removed .. " files removed")
+  elseif announce then msg = "Library is up to date (" .. count_files() .. (count_files() == 1 and " file)" or " files)") end
+  if msg then ui.toast(msg, 2500) end
 end
 
 function M.on_reselect()
   if #stack > 1 then stack = { { kind = "top" } }; M.render("full"); return end
-  gx.books.scan()
-  covers = {}
-  load_state()
-  M.render("full")
-  ui.toast("Library updated")
+  M.rescan(true)
+end
+
+--- "library" event: files changed (FTP upload, browser download) or the
+--- library was rescanned by someone else (Settings > Storage).
+function M.on_library(what, visible)
+  if what == "scanned" then
+    if visible then load_state(); M.render("text") else stale = "reload" end
+    return
+  end
+  if visible then M.rescan(false) else stale = true end
 end
 
 function M.on_resume()
-  -- back from a reading manager: progress changed
+  -- back from a reading manager (progress changed) or another app
+  if stale == true then M.rescan(false, true); M.render("full"); return end
+  stale = false
   load_state()
   M.render("full")
 end

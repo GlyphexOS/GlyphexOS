@@ -62,6 +62,12 @@ SECTIONS
         . = ALIGN(8);
     } > RAM
 
+    /* Last bytes of the image: kmain checks them to detect a kernel that
+     * U-Boot did not load completely (it reads a fixed 4.5 MiB). */
+    .image_tail : ALIGN(8) {
+        KEEP(*(.image_tail))
+    } > RAM
+
     _image_end = .;
     _image_size = _image_end - _image_start;
 

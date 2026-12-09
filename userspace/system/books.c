@@ -566,6 +566,14 @@ static int by_title(const void *a, const void *b)
     return doc_natcmp(x, y);
 }
 
+void books_notify(const char *what)
+{
+    struct gx_event ev = { .type = GXE_LIBRARY, .time = uptime_ms() };
+    ksnprintf(ev.key, sizeof(ev.key), "%s", what);
+    LOGI("library changed (%s): telling the packages", what);
+    session_broadcast(&ev);
+}
+
 int books_scan(void)
 {
     kmutex_lock(&lock);

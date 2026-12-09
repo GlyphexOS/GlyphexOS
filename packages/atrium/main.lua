@@ -113,8 +113,11 @@ function A.set_content(view, title, kind)
   ui.request_refresh(kind or "full")
 end
 
+function A.current_module() return tabs[current].module end
+
 function A.show_tab(i)
   current = i
+  ui.wifi_quiet = false
   A.title = tabs[i].label
   tabs[i].module.show(A)
   A.dock:draw()
@@ -151,10 +154,16 @@ ui.run{
     if m.on_wifi then m.on_wifi(ev.what) end
   end,
   on_resume = function(ev)
+    A.paused = false
     if ev.failed then ui.toast("The app stopped with an error") end
     local m = tabs[current].module
     if m.on_resume then m.on_resume(ev) end
   end,
+  -- files in ~/Books changed (FTP upload, browser download, Settings > Storage)
+  on_library = function(ev)
+    if library.on_library then library.on_library(ev.what, current == 1 and not A.paused) end
+  end,
+  on_pause = function() A.paused = true end,
   on_swipe = function(dir)
     local m = tabs[current].module
     if m.on_swipe then m.on_swipe(dir) end

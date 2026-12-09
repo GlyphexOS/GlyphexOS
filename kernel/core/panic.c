@@ -2,6 +2,7 @@
  * GlyphexOS - panic, assertions, CPU faults and FreeRTOS failure hooks.
  */
 #define LOG_TAG "panic"
+#include <glyphex/native.h>
 #include <glyphex/panic.h>
 #include <glyphex/kernel.h>
 #include <glyphex/klog.h>
@@ -128,6 +129,12 @@ void fault_handler(void)
     }
     LOGE("  sp=%08lx lr=%08lx pc=%08lx", (unsigned long)f->sp,
          (unsigned long)f->lr, (unsigned long)f->pc);
+    /* inside a package's native library? (userspace/runtime/native.c) */
+    uintptr_t off;
+    const char *lib = native_owner_of(f->pc, &off);
+    if (lib) LOGE("  pc is in native library %s at offset 0x%lx", lib, (unsigned long)off);
+    lib = native_owner_of(f->lr, &off);
+    if (lib) LOGE("  lr is in native library %s at offset 0x%lx", lib, (unsigned long)off);
     if (addr_in_ram(f->sp)) {
         const uint32_t *s = (const uint32_t *)(f->sp & ~3u);
         for (int i = 0; i < 32 && addr_in_ram((uint32_t)&s[i + 4]); i += 4)

@@ -45,6 +45,12 @@ struct wifi_status {
     char     error[96];
     uint32_t connected_ms;     /* uptime when the connection came up */
     uint64_t rx_bytes, tx_bytes;
+    /* What is happening right now, for the UI (0.4.8): */
+    char     step[48];         /* while starting / connecting: "Checking the password", ... ("" = idle) */
+    bool     scanning;         /* a scan is queued or running (also while connected) */
+    bool     auto_retry;       /* not connected; saved networks are tried again at retry_ms */
+    uint32_t retry_ms;         /* uptime of the next automatic attempt (valid if auto_retry) */
+    bool     user_connect;     /* the current/last attempt was asked for by the user (not automatic) */
 };
 
 struct wifi_network {
@@ -64,6 +70,9 @@ int  wifi_scan(void);                 /* start a scan; "scan" is announced when 
 int  wifi_networks(struct wifi_network *out, int max);   /* last scan, best first */
 /* Connect (psk NULL/"" for open networks). Saved on success if 'save'. */
 int  wifi_connect(const char *ssid, const char *psk, bool save, char *err, size_t errlen);
+/* Same, without waiting: progress and the result come as "state" events
+ * (status.step while connecting; state connected, or failed with error). */
+int  wifi_join(const char *ssid, const char *psk, bool save, char *err, size_t errlen);
 int  wifi_disconnect(void);
 int  wifi_forget(const char *ssid);
 int  wifi_saved_count(void);

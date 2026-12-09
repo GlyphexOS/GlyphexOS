@@ -69,8 +69,10 @@ def pack(d, out=None):
         raise SystemExit("gxpack: %s:\n  " % d + "\n  ".join(errors))
     out = Path(out) if out else Path(d.name + ".gxa")
     out.parent.mkdir(parents=True, exist_ok=True)
+    # native/ holds C sources of the package's native libraries (built into lib/*.so)
     files = sorted(p for p in d.rglob("*") if p.is_file() and not any(
-        part.startswith(".") for part in p.relative_to(d).parts) and p.suffix != ".gxa")
+        part.startswith(".") or part == "native" for part in p.relative_to(d).parts)
+        and p.suffix not in (".gxa", ".c", ".h", ".o", ".d", ".full"))
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         # manifest first, so it is quick to find
         z.write(d / "manifest.ini", "manifest.ini")

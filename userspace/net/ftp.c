@@ -90,6 +90,8 @@ static void spawn(void (*fn)(void *), void *arg, const char *name)
 static void real_path(const char *vpath, char *out, size_t n) { snprintf(out, n, "%s%s", host_root, vpath); }
 static const char *password(void) { return cfg_password; }
 static void library_changed(void) {}
+static void upload_begin(void) {}
+static void upload_end(void) {}
 #define closesocket close
 #else
 static void spawn(void (*fn)(void *), void *arg, const char *name)
@@ -99,8 +101,25 @@ static void spawn(void (*fn)(void *), void *arg, const char *name)
 }
 static void real_path(const char *vpath, char *out, size_t n) { ksnprintf(out, n, "%s", vpath); }
 static const char *password(void) { return config_get("ftp.password", ""); }
+/* Files in ~/Books changed. The home manager is told (books_notify) once no
+ * upload is running and nothing changed for LIB_QUIET_MS, so a batch of books
+ * copied with FileZilla gives one rescan while the computer stays connected.
+ * (Up to 0.4.7 the FTP task rescanned by itself only after the computer
+ * disconnected, and nobody told the Library, which kept showing the old list.) */
+#define LIB_QUIET_MS 2500
 static volatile bool lib_dirty;
-static void library_changed(void) { lib_dirty = true; }
+static volatile uint32_t lib_changed_at;
+static volatile int uploads;
+static void library_changed(void) { lib_changed_at = uptime_ms(); lib_dirty = true; }
+static void upload_begin(void) { taskENTER_CRITICAL(); uploads++; taskEXIT_CRITICAL(); }
+static void upload_end(void) { taskENTER_CRITICAL(); uploads--; taskEXIT_CRITICAL(); lib_changed_at = uptime_ms(); }
+static void library_check(bool now)
+{
+    if (!lib_dirty || uploads > 0) return;
+    if (!now && uptime_ms() - lib_changed_at < LIB_QUIET_MS) return;
+    lib_dirty = false;
+    books_notify("files");
+}
 #ifndef closesocket
 #define closesocket lwip_close
 #endif
@@ -326,6 +345,8 @@ static void do_stor(struct client *c, const char *arg, bool append)
     c->rest = 0;
     reply(c, "150 Ready for %s", vp);
     if (data_connect(c) < 0) { close(fd); reply(c, "425 Cannot open the data connection"); return; }
+    bool lib = in_library(vp);
+    if (lib) upload_begin();
     char *buf = malloc(XFER_BUF);
     bool ok = buf != NULL;
     long long total = 0;
@@ -339,6 +360,7 @@ static void do_stor(struct client *c, const char *arg, bool append)
     free(buf);
     if (close(fd) < 0) ok = false;
     close_data(c);
+    if (lib) upload_end();
     if (ok) {
         files_received++;
         reply(c, "226 Stored (%lld bytes)", total);
@@ -526,7 +548,7 @@ static void server_task(void *arg)
         socklen_t pl = sizeof(peer);
         int cfd = accept(fd, (struct sockaddr *)&peer, &pl);
 #ifndef GX_FTP_HOST
-        if (lib_dirty && nclients == 0) { lib_dirty = false; books_scan(); }
+        library_check(false);
 #endif
         if (cfd < 0) continue;
         uint32_t pip = ntohl(peer.sin_addr.s_addr);
@@ -548,6 +570,9 @@ static void server_task(void *arg)
     closesocket(fd);
     listen_fd = -1;
     running = false;
+#ifndef GX_FTP_HOST
+    library_check(true);
+#endif
     LOGI("stopped");
 #ifndef GX_FTP_HOST
     vTaskDelete(NULL);

@@ -30,6 +30,7 @@
 #include <glyphex/ftp.h>
 #include <glyphex/usbms.h>
 
+#include <ctype.h>
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
@@ -137,29 +138,54 @@ static int info_apps(char *b, size_t n)
     return ksnprintf(b, n, "%d apps, %d home managers", packages_count_type(PKG_APP),
                      packages_count_type(PKG_HOME));
 }
+/* Wording rules (0.4.8): say what is happening while it happens
+ * ("Looking for networks…", "Connecting to X: checking the password…"), never
+ * show an error-like sentence for a normal in-between state, and when not
+ * connected say what happens next. */
+static int retry_text(const struct wifi_status *w, char *b, size_t n)
+{
+    if (!w->auto_retry) return 0;
+    int32_t left = (int32_t)(w->retry_ms - uptime_ms());
+    if (left <= 1000) return ksnprintf(b, n, " Trying your saved networks again…");
+    left = (left + 999) / 1000;
+    if (left < 90) return ksnprintf(b, n, " Next try in about %ld s.", (long)left);
+    return ksnprintf(b, n, " Next try in about %ld min.", (long)((left + 59) / 60));
+}
 static int info_wifi(char *b, size_t n)
 {
     struct wifi_status w;
     wifi_status(&w);
-    char ip[20];
+    char ip[20], step[64] = "", retry[48] = "";
     wifi_format_ip(w.ip, ip, sizeof(ip));
+    if (w.step[0]) { ksnprintf(step, sizeof(step), "%s", w.step); step[0] = (char)tolower((unsigned char)step[0]); }
+    retry_text(&w, retry, sizeof(retry));
     switch (w.state) {
-    case WIFI_UNAVAILABLE: return ksnprintf(b, n, "Not available: %s", w.error[0] ? w.error : "no Wi-Fi hardware found");
+    case WIFI_UNAVAILABLE: return ksnprintf(b, n, "Wi-Fi is not working: %s", w.error[0] ? w.error : "no Wi-Fi hardware found");
     case WIFI_OFF: return ksnprintf(b, n, "Off");
-    case WIFI_STARTING: return ksnprintf(b, n, "Starting…");
+    case WIFI_STARTING: return ksnprintf(b, n, "Turning on…");
     case WIFI_SCANNING: return ksnprintf(b, n, "Looking for networks…");
-    case WIFI_CONNECTING: return ksnprintf(b, n, "Connecting to %s…", w.ssid);
-    case WIFI_CONNECTED: return ksnprintf(b, n, "Connected to %s · %s · signal %d%%", w.ssid, ip, w.signal);
-    case WIFI_FAILED: return ksnprintf(b, n, "Not connected: %s", w.error[0] ? w.error : "connection failed");
-    default: return ksnprintf(b, n, wifi_saved_count() ? "On, no saved network in range" : "On, not connected. Choose a network.");
+    case WIFI_CONNECTING:
+        return step[0] ? ksnprintf(b, n, "Connecting to %s: %s…", w.ssid, step) : ksnprintf(b, n, "Connecting to %s…", w.ssid);
+    case WIFI_CONNECTED: return ksnprintf(b, n, "Connected to %s (signal %d%%, address %s)", w.ssid, w.signal, ip);
+    case WIFI_FAILED:
+        return ksnprintf(b, n, "Could not connect to %s. %s.%s", w.ssid[0] ? w.ssid : "the network",
+                         w.error[0] ? w.error : "Something went wrong", retry);
+    default:
+        if (w.scanning) return ksnprintf(b, n, "Looking for networks…");
+        if (w.error[0]) return ksnprintf(b, n, "Not connected. %s.%s", w.error, retry);
+        if (!wifi_saved_count()) return ksnprintf(b, n, "On, not connected. Open Networks to choose one.");
+        return ksnprintf(b, n, "On, not connected: none of your saved networks is in range.%s", retry);
     }
 }
 static int info_wifi_networks(char *b, size_t n)
 {
     struct wifi_status w;
     wifi_status(&w);
-    if (w.state == WIFI_CONNECTED) return ksnprintf(b, n, "%s", w.ssid);
-    return ksnprintf(b, n, "%d saved", wifi_saved_count());
+    int k = wifi_saved_count();
+    if (w.state == WIFI_CONNECTED) return ksnprintf(b, n, "Connected to %s", w.ssid);
+    if (w.state == WIFI_CONNECTING) return ksnprintf(b, n, "Connecting to %s…", w.ssid);
+    if (w.state == WIFI_OFF) return ksnprintf(b, n, k ? "%d saved network%s" : "No saved networks", k, k == 1 ? "" : "s");
+    return ksnprintf(b, n, k ? "Not connected · %d saved network%s" : "Not connected · choose a network", k, k == 1 ? "" : "s");
 }
 static int info_ip(char *b, size_t n)
 {
@@ -224,7 +250,7 @@ static int info_ftp_status(char *b, size_t n)
         wifi_status(&w);
         if (!config_get_bool("ftp.enabled", true) || !strcmp(config_get("ftp.mode", "follow"), "never"))
             return ksnprintf(b, n, "Stopped");
-        if (w.state != WIFI_CONNECTED) return ksnprintf(b, n, "Waiting for Wi-Fi");
+        if (w.state != WIFI_CONNECTED) return ksnprintf(b, n, "Starts when Wi-Fi is connected");
         return ksnprintf(b, n, "Starting…");
     }
     int c = ftp_clients();
@@ -427,6 +453,9 @@ static int act_boot_menu(void) { if (!hooks.boot_menu) return -1; hooks.boot_men
 static int act_touch_test(void) { if (!hooks.touch_test) return -1; hooks.touch_test(); return 0; }
 static int act_restart(void) { if (!hooks.restart) return -1; hooks.restart(); return 0; }
 static int act_power_off(void) { if (!hooks.power_off) return -1; hooks.power_off(); return 0; }
+/* Runs in the task of the package that asked (the foreground one), like
+ * gx.books.scan(): see books_notify() in glyphex/books.h. */
+static int act_refresh_library(void) { books_scan(); books_notify("scanned"); return 0; }
 
 /* ------------------------------------------------------------ dynamic options */
 
@@ -618,12 +647,12 @@ static const struct setting table[] = {
     FORMAT_ROW(html, "Web pages (HTML)"), FORMAT_ROW(rtf, "Rich Text (RTF)"), FORMAT_ROW(image, "Pictures"),
     /* Wi-Fi & FTP */
     S(.key = "wifi.enabled", .category = "network", .label = "Wi-Fi",
-      .help = "The Wi-Fi icon in the top bar switches it on and off too. Off saves battery.",
+      .help = "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery.",
       .type = SETTING_BOOL, .def = "0", .apply = apply_wifi, .section = "Wi-Fi"),
     S(.key = "wifi.status", .category = "network", .label = "Status", .type = SETTING_INFO, .info = info_wifi,
       .section = "Wi-Fi"),
     S(.key = "wifi.networks", .category = "network", .label = "Networks",
-      .help = "Choose a network, enter its password, forget saved networks.", .type = SETTING_PAGE,
+      .help = "Connect to a network, add a hidden one, forget saved ones.", .type = SETTING_PAGE,
       .page = "@wifi", .info = info_wifi_networks, .section = "Wi-Fi"),
     S(.key = "wifi.details", .category = "network", .label = "Connection details",
       .help = "IP address, router, signal, MAC address.", .type = SETTING_PAGE, .page = "wifi_details",
@@ -729,6 +758,10 @@ static const struct setting table[] = {
     /* Storage */
     S(.key = "storage.space", .category = "storage", .label = "Space", .type = SETTING_INFO, .info = info_storage),
     S(.key = "storage.books", .category = "storage", .label = "Books", .type = SETTING_INFO, .info = info_books),
+    S(.key = "storage.refresh_library", .category = "storage", .label = "Refresh library",
+      .help = "Look for books, comics and documents added or removed over FTP, USB or the web browser. "
+              "This also happens by itself; use it if something is missing.",
+      .type = SETTING_ACTION, .action = act_refresh_library),
     S(.key = "storage.apps", .category = "storage", .label = "Installed", .type = SETTING_INFO, .info = info_apps),
     /* About */
     S(.key = "about.version", .category = "about", .label = "Software", .type = SETTING_INFO, .info = info_version),

@@ -14,3 +14,6 @@
 
 # Build output (the SD image contains the proprietary stock boot area).
 /build/
+
+# Native libraries of the bundled packages are built (make) into their lib/ folder.
+/packages/*/lib/*.so

@@ -3,7 +3,10 @@
  * so the network and battery screens can be tried on a PC.
  *
  * Networks: "Home Network" (WPA2, password "password1"), "Cafe Guest" (open),
- * "Neighbour 5G" (WPA2), "Office" (WPA2). Connecting takes effect at once.
+ * "Neighbour 5G" (WPA2), "Office" (WPA2). Switching on, scanning and
+ * connecting go through the same states and steps as on the device, in
+ * simulated time (about 2 s each), so the "Looking…" / "Connecting…" screens
+ * can be captured with `wait`.
  * Environment: GXSIM_WIFI=off simulates missing hardware.
  */
 #include <glyphex/kernel.h>
@@ -40,6 +43,76 @@ static void announce(const char *what)
     session_broadcast(&ev);
 }
 
+/* simulated time line: one pending step */
+enum { SIM_NONE, SIM_START, SIM_SCAN, SIM_JOIN };
+static int sim_op, sim_phase, sim_net = -1;
+static uint32_t sim_due;
+static bool sim_pw_ok, sim_save;
+static void go_connected(int i);
+static int sim_now(void) { return (int)uptime_ms(); }
+static void sim_at(int op, int phase, uint32_t in_ms) { sim_op = op; sim_phase = phase; sim_due = uptime_ms() + in_ms; }
+uint32_t net_sim_next_due(void) { return sim_op ? (sim_due ? sim_due : 1) : 0; }
+static void autoconnect_or_idle(void);
+
+void net_sim_tick(uint32_t now)
+{
+    (void)now; (void)sim_now;
+    if (!sim_op) return;
+    int op = sim_op, ph = sim_phase;
+    sim_op = SIM_NONE;
+    if (op == SIM_START) {
+        st.state = WIFI_SCANNING; st.step[0] = 0; st.scanning = true; announce("state");
+        sim_at(SIM_SCAN, 1, 1800);
+    } else if (op == SIM_SCAN) {
+        st.scanning = false;
+        announce("scan");
+        if (ph == 1) autoconnect_or_idle();
+        else if (st.state == WIFI_SCANNING) { st.state = WIFI_DISCONNECTED; announce("state"); }
+    } else if (op == SIM_JOIN) {
+        static const char *const steps[] = { "Contacting the router", "Joining the network", "Checking the password",
+                                             "Getting an address from the router" };
+        if (ph < 4) {
+            if (ph == 3 && !sim_pw_ok) {
+                st.state = WIFI_FAILED; st.step[0] = 0;
+                snprintf(st.error, sizeof(st.error), "The password was not accepted (check it and try again)");
+                if (!st.user_connect) { st.auto_retry = true; st.retry_ms = uptime_ms() + 30000; }
+                announce("state");
+                return;
+            }
+            snprintf(st.step, sizeof(st.step), "%s", steps[ph]);
+            announce("state");
+            sim_at(SIM_JOIN, ph + 1, ph == 3 ? 1500 : 500);
+        } else {
+            go_connected(sim_net);
+            if (sim_save && !wifi_is_saved(st.ssid) && nsaved < 8) {
+                snprintf(saved[nsaved++], 33, "%s", st.ssid);
+                config_set("wifi.sim_saved", st.ssid);
+            }
+            st.step[0] = 0;
+            announce("state");
+        }
+    }
+}
+
+static void begin_join(int i, bool pw_ok, bool save, bool user)
+{
+    sim_net = i; sim_pw_ok = pw_ok; sim_save = save;
+    st.state = WIFI_CONNECTING; st.user_connect = user; st.auto_retry = false; st.error[0] = 0;
+    snprintf(st.ssid, sizeof(st.ssid), "%s", air[i].ssid);
+    snprintf(st.step, sizeof(st.step), "Starting");
+    announce("state");
+    sim_at(SIM_JOIN, 0, 300);
+}
+
+static void autoconnect_or_idle(void)
+{
+    for (int k = 0; k < nsaved; k++)
+        for (unsigned i = 0; i < sizeof(air) / sizeof(air[0]); i++)
+            if (!strcmp(saved[k], air[i].ssid)) { begin_join((int)i, true, false, false); return; }
+    st.state = WIFI_DISCONNECTED;
+    announce("state");
+}
+
 void wifi_listen(void (*fn)(const char *)) { for (int i = 0; i < 4; i++) if (!listeners[i]) { listeners[i] = fn; return; } }
 
 void wifi_init(void)
@@ -72,22 +145,37 @@ int wifi_set_enabled(bool on)
     if (!st.hardware) return -1;
     if (on == st.enabled) return 0;
     st.enabled = on;
-    if (!on) { st.state = WIFI_OFF; st.ssid[0] = 0; st.ip = 0; ftp_wifi_switched(false); announce("state"); return 0; }
-    st.state = WIFI_DISCONNECTED;
-    for (int k = 0; k < nsaved; k++)
-        for (unsigned i = 0; i < sizeof(air) / sizeof(air[0]); i++)
-            if (!strcmp(saved[k], air[i].ssid)) go_connected((int)i);
+    if (!on) { st.state = WIFI_OFF; st.ssid[0] = 0; st.ip = 0; st.step[0] = 0; st.scanning = false; sim_op = 0;
+               ftp_wifi_switched(false); announce("state"); return 0; }
+    st.state = WIFI_STARTING;
+    snprintf(st.step, sizeof(st.step), "Starting the Wi-Fi chip");
+    sim_at(SIM_START, 0, getenv("GXSIM_WIFI_INSTANT") ? 0 : 800);
+    if (getenv("GXSIM_WIFI_INSTANT")) {                 /* old behaviour for scripts that need it */
+        sim_op = 0; st.state = WIFI_DISCONNECTED; st.step[0] = 0;
+        for (int k = 0; k < nsaved; k++)
+            for (unsigned i = 0; i < sizeof(air) / sizeof(air[0]); i++)
+                if (!strcmp(saved[k], air[i].ssid)) go_connected((int)i);
+    }
     ftp_wifi_switched(true);
     announce("state");
     return 0;
 }
 
 void wifi_status(struct wifi_status *s) { *s = st; s->enabled = st.enabled; }
-int wifi_scan(void) { if (!st.enabled) return -1; announce("scan"); return 0; }
+int wifi_scan(void)
+{
+    if (!st.enabled) return -1;
+    if (st.scanning || sim_op) return 0;
+    st.scanning = true;
+    if (st.state == WIFI_DISCONNECTED || st.state == WIFI_FAILED) st.state = WIFI_SCANNING;
+    announce("state");
+    sim_at(SIM_SCAN, 0, 1800);
+    return 0;
+}
 
 int wifi_networks(struct wifi_network *out, int max)
 {
-    if (!st.enabled) return 0;
+    if (!st.enabled || st.state == WIFI_STARTING || (st.state == WIFI_SCANNING && sim_phase == 1)) return 0;
     int n = 0;
     for (unsigned i = 0; i < sizeof(air) / sizeof(air[0]) && n < max; i++) {
         struct wifi_network *w = &out[n++];
@@ -121,6 +209,19 @@ int wifi_connect(const char *ssid, const char *psk, bool save, char *err, size_t
         return 0;
     }
     snprintf(err, n, "%s is out of range", ssid);
+    return -1;
+}
+
+int wifi_join(const char *ssid, const char *psk, bool save, char *err, size_t n)
+{
+    for (unsigned i = 0; i < sizeof(air) / sizeof(air[0]); i++) {
+        if (strcmp(air[i].ssid, ssid)) continue;
+        bool ok = air[i].sec == WSEC_OPEN || wifi_is_saved(ssid) || (psk && !strcmp(psk, air[i].pw));
+        if (!st.enabled) { st.enabled = true; config_set("wifi.enabled", "1"); }
+        begin_join((int)i, ok, save, true);
+        return 0;
+    }
+    snprintf(err, n, "“%s” is not in range", ssid);
     return -1;
 }
 

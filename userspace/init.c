@@ -36,6 +36,7 @@
 #include <glyphex/settings.h>
 #include <glyphex/packages.h>
 #include <glyphex/books.h>
+#include <glyphex/native.h>
 #include <glyphex/runtime.h>
 #include <glyphex/wifi.h>
 #include <glyphex/usbms.h>
@@ -426,15 +427,15 @@ static void step_waveform(void)
     int id = hwstatus_add("Waveform");
     bool from_sd = disk && waveform_load(disk, WAVEFORM_SECTOR) == 0;
     if (!from_sd) {
-        LOGW("waveform not readable from the SD card; using the copy built into the kernel");
+        LOGW("waveform not readable from the SD card; trying U-Boot's copy in RAM");
         if (waveform_load_builtin() < 0) {
-            hwstatus_set(id, HW_FAIL, "not on SD card and no built-in copy");
+            hwstatus_set(id, HW_FAIL, "not on SD card and no copy from U-Boot");
             return;
         }
     }
     const struct waveform_info *w = waveform_info();
     hwstatus_set(id, from_sd ? HW_OK : HW_WARN, "%s: %lu KB, %lu modes, %u temps",
-                 from_sd ? "SD card" : "built-in", (unsigned long)(w->file_size / 1024),
+                 from_sd ? "SD card" : "U-Boot copy", (unsigned long)(w->file_size / 1024),
                  (unsigned long)w->mode_count, w->trt_entries);
 }
 
@@ -937,6 +938,23 @@ static void qemu_runtime_selftest(void)
         ok = false;
     }
     run_for(1000);
+    /* An app with a native library: the Browser loads lib/web.so through the
+     * kernel's loader (userspace/runtime/native.c) and lays out a page
+     * given as its argument (a data: URL: no network in QEMU). */
+    if (ok && runtime_active()) {
+        static const char page[] = "data:text/html,<style>h1{font-size:2em}.x{color:%23666;float:right}</style>"
+            "<h1>Self-test</h1><p class=x>right</p><p>GlyphexOS <b>browser</b> on <i>ARM</i>.</p>"
+            "<ul><li>one<li>two</ul><table><tr><td>a<td>b</table>";
+        if (runtime_launch("org.glyphex.browser", page, err, sizeof(err)) < 0) {
+            LOGE("runtime self-test: browser launch failed: %s", err);
+            ok = false;
+        }
+        run_for(4000);
+        char libs[256];
+        native_list(libs, sizeof(libs));
+        LOGI("runtime self-test: native libraries loaded: %s", libs[0] ? libs : "none");
+        if (!strstr(libs, "web.so")) { LOGE("runtime self-test: the browser's web.so was not loaded"); ok = false; }
+    }
     ok = ok && runtime_active() && !runtime_home_failed();
     runtime_stop_all(5000);
     if (runtime_home_failed()) ok = false;

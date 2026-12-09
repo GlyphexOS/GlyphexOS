@@ -80,7 +80,7 @@ static const char *const dirs[] = { "", "left", "right", "up", "down" };
 
 static const char *const event_names[GXE_COUNT] = {
     "none", "tap", "long_press", "swipe", "down", "move", "up", "resume", "pause", "timer",
-    "battery", "setting", "packages", "quit", "sleep", "wake", "wifi", "usb",
+    "battery", "setting", "packages", "quit", "sleep", "wake", "wifi", "usb", "library", "web",
 };
 const char *gx_event_name(int t) { return (t >= 0 && t < GXE_COUNT) ? event_names[t] : "none"; }
 
@@ -104,7 +104,11 @@ static void push_event(lua_State *L, const struct gx_event *ev)
     case GXE_SETTING:
         SETF_S("key", ev->key);
         break;
-    case GXE_WIFI: case GXE_USB:
+    case GXE_WIFI: case GXE_USB: case GXE_LIBRARY:
+        SETF_S("what", ev->key);
+        break;
+    case GXE_WEB:
+        SETF_I("id", ev->id);
         SETF_S("what", ev->key);
         break;
     case GXE_RESUME:
@@ -624,6 +628,8 @@ static int bk_list(lua_State *L)
     return 1;
 }
 static int bk_scan(lua_State *L) { lua_pushinteger(L, books_scan()); return 1; }
+/* gx.books.changed(): files were added to ~/Books (the home manager rescans) */
+static int bk_changed(lua_State *L) { (void)L; books_notify("files"); return 0; }
 
 static int bk_get(lua_State *L)
 {
@@ -889,7 +895,7 @@ void lapi_open(lua_State *L, struct gx_proc *p)
     static const luaL_Reg tm[] = { { "now", tm_now }, { "valid", tm_valid }, { "localtime", tm_local },
                                    { "clock", tm_clock }, { NULL, NULL } };
     static const luaL_Reg books[] = {
-        { "list", bk_list }, { "scan", bk_scan }, { "get", bk_get }, { "open", bk_open }, { "series", bk_series },
+        { "list", bk_list }, { "scan", bk_scan }, { "changed", bk_changed }, { "get", bk_get }, { "open", bk_open }, { "series", bk_series },
         { "series_of", bk_series_of }, { "next", bk_next }, { "readers", bk_readers }, { "set_reader", bk_set_reader },
         { "mark", bk_mark }, { "forget", bk_forget }, { "formats", bk_formats }, { NULL, NULL } };
     static const luaL_Reg pkg[] = { { "read", pk_read }, { "files", pk_files }, { NULL, NULL } };

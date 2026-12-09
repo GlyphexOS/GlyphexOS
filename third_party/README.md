@@ -6,12 +6,17 @@
 | `stb/stb_image.h` | [stb_image](https://github.com/nothings/stb) | 2.34 | public domain / MIT | PNG/JPEG decoding, deflate (ZIP) |
 | `stb/stb_image_write.h` | [stb_image_write](https://github.com/nothings/stb) | 1.19 | public domain / MIT | PNG encoding (sketches, `gx.screen.save`) |
 | `lwip/` | [lwIP](https://savannah.nongnu.org/projects/lwip/) (`src/core` IPv4, `src/api`, `netif/ethernet.c`, headers) | 2.2.1 | BSD 3-clause (`lwip/COPYING`) | TCP/IP for Wi-Fi (DHCP, DNS, sockets for the FTP server) |
+| `mbedtls/` | [Mbed TLS](https://github.com/Mbed-TLS/mbedtls) (`library/`, `include/`) | 3.6.2 LTS | Apache-2.0 (`mbedtls/LICENSE`) | HTTPS in the Browser package's native library `lib/web.so` (configuration: `packages/browser/native/mbedtls_config.h`); not part of the kernel |
 | `stb/stb_truetype.h` | [stb_truetype](https://github.com/nothings/stb) | 1.28 | public domain / MIT | TrueType/OpenType text for books and PDFs |
 | `fonts/Noto*.ttf` | [Noto Serif / Noto Sans](https://notofonts.github.io) | Arch `noto-fonts` 2026 | SIL OFL 1.1 (`fonts/Noto-LICENSE`) | default book fonts, installed to `/usr/share/fonts` |
 | `fonts/Liberation*.ttf` | [Liberation](https://github.com/liberationfonts/liberation-fonts) 2.x | Arch `ttf-liberation` | SIL OFL 1.1 (`fonts/Liberation-LICENSE`) | metric-compatible stand-ins for the PDF standard fonts (Times, Helvetica, Courier) and a book font choice |
 
 The files are unmodified copies; GlyphexOS-specific behaviour lives in
 `userspace/runtime/` (Lua) and `userspace/lib/` (images, ZIP).
+
+`rootfs/etc/ssl/certs/ca-certificates.crt` is the Mozilla CA bundle (MPL 2.0)
+as shipped by Arch Linux's `ca-certificates`; refresh it from a current
+distribution now and then.
 
 Not stored here but fetched or extracted when the SD image is built:
 WordNet 3.1 (Princeton, `tools/mkdict.py`, free with notice) and the

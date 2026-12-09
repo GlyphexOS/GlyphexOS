@@ -93,6 +93,10 @@ int __real_stat(const char *path, struct stat *st);
 int __wrap_stat(const char *path, struct stat *st) { char b[1024]; return __real_stat(P(path, b, sizeof(b)), st); }
 FILE *__real_fopen(const char *path, const char *mode);
 FILE *__wrap_fopen(const char *path, const char *mode) { char b[1024]; return __real_fopen(P(path, b, sizeof(b)), mode); }
+int __real_mkdir(const char *path, mode_t mode);
+int __wrap_mkdir(const char *path, mode_t mode) { char b[1024]; return __real_mkdir(P(path, b, sizeof(b)), mode); }
+int __real_unlink(const char *path);
+int __wrap_unlink(const char *path) { char b[1024]; return __real_unlink(P(path, b, sizeof(b))); }
 int __real_rename(const char *a, const char *b);
 int __wrap_rename(const char *a, const char *b)
 {
@@ -330,6 +334,9 @@ static void screenshot(const char *name)
 }
 
 static uint32_t wait_until_ms;           /* pending 'wait' end */
+int luaopen_web(lua_State *L);           /* packages/browser/native/lapi_web.c */
+uint32_t net_sim_next_due(void);         /* net_sim.c: next simulated Wi-Fi step (0 = none) */
+void net_sim_tick(uint32_t now_ms);
 static int drag_step, drag_n = 8;
 static int drag[4];
 
@@ -365,6 +372,13 @@ bool proc_wait_event(struct gx_proc *p, struct gx_event *ev, int timeout_ms)
             return true;
         }
         if (wait_until_ms) {
+            uint32_t nd = net_sim_next_due(), td = UINT32_MAX;
+            for (int i = 0; i < PROC_TIMERS; i++) if (p->timers[i].id && p->timers[i].due < td) td = p->timers[i].due;
+            if (nd && nd <= wait_until_ms && nd <= td) {
+                if (nd > now_us / 1000) now_us = nd * 1000ull;
+                net_sim_tick(nd);
+                continue;
+            }
             if (next_timer(p, wait_until_ms, ev)) return true;
             now_us = wait_until_ms * 1000ull;
             wait_until_ms = 0;
@@ -412,6 +426,15 @@ bool proc_wait_event(struct gx_proc *p, struct gx_event *ev, int timeout_ms)
             if (bat.paused) { bat.charging = false; bat.note = "Charging paused at 80 % to protect the battery"; }
             else bat.note = "";
             *ev = (struct gx_event){ .type = GXE_BATTERY, .time = t };
+            return true;
+        } else if (!strcmp(cmd, "sh")) {
+            /* run a host shell command (e.g. copy a book into the sysroot to test the library refresh) */
+            int rc = system(line + 2);
+            if (rc) klog(KLOG_WARN, "gxsim", "sh exited with %d", rc);
+        } else if (!strcmp(cmd, "library") && sscanf(line, "%*s %63s", arg) == 1) {
+            /* "library files": what the FTP server sends after an upload */
+            *ev = (struct gx_event){ .type = GXE_LIBRARY, .time = t };
+            snprintf(ev->key, sizeof(ev->key), "%s", arg);
             return true;
         } else if (!strcmp(cmd, "shot") && sscanf(line, "%*s %63s", arg) == 1) {
             screenshot(arg);
@@ -526,6 +549,12 @@ int main(int argc, char **argv)
     lua_getfield(L, -1, "searchers");
     lua_pushcfunction(L, l_searcher);
     lua_rawseti(L, -2, 2);
+    lua_pop(L, 1);
+    /* native libraries are linked into gxsim: require("web") finds them in package.preload
+     * (on the device the kernel loads lib/web.so from the package, userspace/runtime/native.c) */
+    lua_getfield(L, -1, "preload");
+    lua_pushcfunction(L, luaopen_web);
+    lua_setfield(L, -2, "web");
     lua_pop(L, 2);
     size_t len;
     char *code = zip_read_name(z, proc.pkg.entry, &len);

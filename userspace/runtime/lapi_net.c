@@ -54,6 +54,13 @@ static int wf_status(lua_State *L)
     if (w.state == WIFI_CONNECTED) SETF_I("connected_s", (uptime_ms() - w.connected_ms) / 1000);
     SETF_I("rx_bytes", (lua_Integer)w.rx_bytes);
     SETF_I("tx_bytes", (lua_Integer)w.tx_bytes);
+    if (w.step[0]) SETF_S("step", w.step);
+    SETF_B("scanning", w.scanning);
+    SETF_B("user_connect", w.user_connect);
+    if (w.auto_retry) {
+        int32_t left = (int32_t)(w.retry_ms - uptime_ms());
+        SETF_I("retry_in", left > 0 ? (left + 999) / 1000 : 0);
+    }
     SETF_B("ftp", ftp_running());
     SETF_I("ftp_clients", ftp_clients());
     return 1;
@@ -111,6 +118,20 @@ static int wf_connect(lua_State *L)
     bool save = lua_isnoneornil(L, 3) ? true : lua_toboolean(L, 3);
     char err[128];
     if (wifi_connect(ssid, psk, save, err, sizeof(err)) < 0) return fail(L, err);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+/* gx.wifi.join(ssid, [password], [save=true]) -> true | nil, err
+ * Starts connecting and returns at once (after the ~1 s password hashing);
+ * follow it with on_wifi "state" events and gx.wifi.status(). */
+static int wf_join(lua_State *L)
+{
+    const char *ssid = luaL_checkstring(L, 1);
+    const char *psk = luaL_optstring(L, 2, NULL);
+    bool save = lua_isnoneornil(L, 3) ? true : lua_toboolean(L, 3);
+    char err[128];
+    if (wifi_join(ssid, psk, save, err, sizeof(err)) < 0) return fail(L, err);
     lua_pushboolean(L, 1);
     return 1;
 }
@@ -293,7 +314,7 @@ void lapi_net_open(lua_State *L)
     lua_setfield(L, -2, "dict");
     static const luaL_Reg wifi[] = {
         { "status", wf_status }, { "set_enabled", wf_set_enabled }, { "scan", wf_scan },
-        { "networks", wf_networks }, { "connect", wf_connect }, { "disconnect", wf_disconnect },
+        { "networks", wf_networks }, { "connect", wf_connect }, { "join", wf_join }, { "disconnect", wf_disconnect },
         { "forget", wf_forget }, { "saved", wf_saved }, { NULL, NULL } };
     static const luaL_Reg usb[] = {
         { "status", usb_status }, { "share", usb_share }, { "decline", usb_decline }, { NULL, NULL } };
