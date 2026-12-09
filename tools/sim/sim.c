@@ -40,6 +40,7 @@
 #include <glyphex/hwstatus.h>
 #include <glyphex/time.h>
 #include <glyphex/ui.h>
+#include <glyphex/wifi.h>
 
 #include "lualib.h"
 
@@ -268,7 +269,17 @@ bool session_sleeping(void) { return false; }
 void runtime_keepalive(void) {}
 void session_sleep(void) { klog(KLOG_INFO, "gxsim", "(sleep requested)"); }
 void session_request_boot_menu(void) { klog(KLOG_INFO, "gxsim", "(boot menu requested)"); }
-void session_broadcast(const struct gx_event *ev) { (void)ev; }
+/* events from the system (settings, Wi-Fi) are queued for the package */
+static struct gx_event evq[16];
+static int evq_n;
+void session_broadcast(const struct gx_event *ev) { if (evq_n < 16) evq[evq_n++] = *ev; }
+static void sim_setting_changed(const char *key, const char *value)
+{
+    (void)value;
+    struct gx_event ev = { .type = GXE_SETTING, .time = (uint32_t)(now_us / 1000) };
+    snprintf(ev.key, sizeof(ev.key), "%s", key);
+    session_broadcast(&ev);
+}
 int runtime_launch(const char *id, const char *arg, char *err, size_t n)
 {
     (void)arg; (void)err; (void)n;
@@ -339,6 +350,11 @@ bool proc_wait_event(struct gx_proc *p, struct gx_event *ev, int timeout_ms)
     (void)timeout_ms;
     now_us += 20000;                       /* drawing takes a moment */
     for (;;) {
+        if (evq_n > 0) {
+            *ev = evq[0];
+            memmove(evq, evq + 1, sizeof(evq[0]) * (size_t)--evq_n);
+            return true;
+        }
         if (drag_step > 0) {
             int i = drag_n - drag_step + 1;
             *ev = (struct gx_event){ .type = drag_step == 1 ? GXE_UP : GXE_MOVE,
@@ -450,6 +466,8 @@ int main(int argc, char **argv)
     hwstatus_set(hwstatus_add("Display"), HW_OK, "EPDC v3.0, 8 waveform modes OK");
     hwstatus_set(hwstatus_add("Wi-Fi"), HW_OK, "SDIO 024c:f179 Realtek, powered off");
     packages_scan();
+    settings_listen(sim_setting_changed);
+    wifi_init();
     if (!strcmp(argv[2], "--bootmenu")) {
         /* Preview the boot menu: script line 1 = countdown text, line 2 = error. */
         char cd[200] = "", er[400] = "";

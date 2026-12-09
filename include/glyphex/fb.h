@@ -69,7 +69,9 @@ void fb_damage_all(void);
  * fb_refresh() is asynchronous: a display task performs the update and
  * merges everything requested while the previous update was running.
  */
-enum fb_refresh_kind { FB_FAST = 0, FB_TEXT = 1, FB_FULL = 2 };
+/* FB_TYPING: 4-level fast update (DU4, ~260 ms) for keyboards and text being
+ * typed; the caller cleans up with FB_TEXT when typing pauses. */
+enum fb_refresh_kind { FB_FAST = 0, FB_TEXT = 1, FB_FULL = 2, FB_TYPING = 3 };
 void fb_refresh(enum fb_refresh_kind kind);
 int  fb_refresh_sync(enum fb_refresh_kind kind);      /* waits until it is on the panel */
 bool fb_wait_idle(uint32_t timeout_ms);

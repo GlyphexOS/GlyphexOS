@@ -14,6 +14,8 @@
 #include <glyphex/books.h>
 #include <glyphex/kernel.h>
 #include <glyphex/kprintf.h>
+#include <glyphex/vfs.h>
+#include <glyphex/paths.h>
 
 #include <stdlib.h>
 #include <string.h>
@@ -296,6 +298,66 @@ static int i_bounds(lua_State *L)
     return 4;
 }
 
+#define IARG(i) ((int)luaL_checkinteger(L, (i)))
+unsigned char *png_encode_gray(const unsigned char *pix, int w, int h, int stride, int comp, int *out_len);
+
+static int save_png(lua_State *L, const char *path, const uint8_t *gray, int w, int h)
+{
+    int len = 0;
+    unsigned char *png = png_encode_gray(gray, w, h, w, 1, &len);
+    if (!png) { lua_pushnil(L); lua_pushstring(L, "PNG encoding failed"); return 2; }
+    char full[256];
+    if (path[0] != '/') ksnprintf(full, sizeof(full), GX_DATA_DIR "/%s/%s", proc_of(L)->pkg.id, path);
+    else ksnprintf(full, sizeof(full), "%s", path);
+    int r = vfs_write_file(full, png, (size_t)len, false);
+    free(png);
+    if (r < 0) { lua_pushnil(L); lua_pushfstring(L, "cannot write %s", full); return 2; }
+    lua_pushinteger(L, len);
+    return 1;
+}
+
+/* img:save(path) -> bytes : PNG, 8-bit gray (transparent pixels become white) */
+static int i_save(lua_State *L)
+{
+    struct gfx_image *im = check_image(L, 1);
+    uint8_t *g = malloc((size_t)im->w * im->h);
+    if (!g) return luaL_error(L, "out of memory");
+    for (size_t i = 0; i < (size_t)im->w * im->h; i++)
+        g[i] = im->alpha ? (uint8_t)(255 - (255 - im->gray[i]) * im->alpha[i] / 255) : im->gray[i];
+    int r = save_png(L, luaL_checkstring(L, 2), g, im->w, im->h);
+    free(g);
+    return r;
+}
+
+/* gx.screen.capture(x, y, w, h) -> image of what is on screen */
+static int s_capture(lua_State *L)
+{
+    int x = IARG(1), y = IARG(2), w = IARG(3), h = IARG(4);
+    if (w <= 0 || h <= 0 || w > 2000 || h > 2000) return luaL_error(L, "bad size");
+    struct gfx_image *img = calloc(1, sizeof(*img));
+    if (img) img->gray = malloc((size_t)w * h);
+    if (!img || !img->gray) { free(img); return luaL_error(L, "out of memory"); }
+    img->w = w; img->h = h;
+    for (int r = 0; r < h; r++)
+        for (int c = 0; c < w; c++) img->gray[(size_t)r * w + c] = fb_peek(x + c, y + r);
+    return lapi_push_image(L, img);
+}
+
+/* gx.screen.save(path, x, y, w, h) -> bytes : a PNG of part of the screen */
+static int s_save(lua_State *L)
+{
+    const char *path = luaL_checkstring(L, 1);
+    int x = IARG(2), y = IARG(3), w = IARG(4), h = IARG(5);
+    if (w <= 0 || h <= 0 || w > 2000 || h > 2000) return luaL_error(L, "bad size");
+    uint8_t *g = malloc((size_t)w * h);
+    if (!g) return luaL_error(L, "out of memory");
+    for (int r = 0; r < h; r++)
+        for (int c = 0; c < w; c++) g[(size_t)r * w + c] = fb_peek(x + c, y + r);
+    int ret = save_png(L, path, g, w, h);
+    free(g);
+    return ret;
+}
+
 /* img:invert() in place (night mode) */
 static int i_invert(lua_State *L)
 {
@@ -306,7 +368,7 @@ static int i_invert(lua_State *L)
 
 static const luaL_Reg image_methods[] = {
     { "width", i_width }, { "height", i_height }, { "scale", i_scale }, { "fit", i_fit }, { "crop", i_crop },
-    { "bounds", i_bounds }, { "invert", i_invert }, { NULL, NULL },
+    { "bounds", i_bounds }, { "invert", i_invert }, { "save", i_save }, { NULL, NULL },
 };
 
 /* gx.image.load(path): "pkg:name" loads from the package archive. */
@@ -366,7 +428,6 @@ static int img_cover(lua_State *L)
 /* ------------------------------------------------------------ screen */
 
 #define DRAW_GUARD() do { if (!may_draw(L)) { lua_pushboolean(L, 0); return 1; } } while (0)
-#define IARG(i) ((int)luaL_checkinteger(L, (i)))
 
 static int s_width(lua_State *L) { lua_pushinteger(L, fb_width()); return 1; }
 static int s_height(lua_State *L) { lua_pushinteger(L, fb_height()); return 1; }
@@ -468,7 +529,7 @@ static int s_image(lua_State *L)
 
 static enum fb_refresh_kind kind_arg(lua_State *L, int i)
 {
-    static const char *const names[] = { "fast", "text", "full", NULL };
+    static const char *const names[] = { "fast", "text", "full", "typing", NULL };
     return (enum fb_refresh_kind)luaL_checkoption(L, i, "text", names);
 }
 static int s_refresh(lua_State *L)
@@ -496,7 +557,7 @@ static const luaL_Reg screen_funcs[] = {
     { "circle", s_circle }, { "triangle", s_triangle }, { "text", s_text },
     { "text_ellipsis", s_text_ellipsis }, { "text_wrap", s_text_wrap }, { "image", s_image },
     { "refresh", s_refresh }, { "refresh_sync", s_refresh_sync }, { "foreground", s_foreground },
-    { "peek", s_peek }, { NULL, NULL },
+    { "peek", s_peek }, { "capture", s_capture }, { "save", s_save }, { NULL, NULL },
 };
 
 static const luaL_Reg font_funcs[] = {

@@ -94,3 +94,42 @@ batt_temp_c, charger, usb, cpu_busy_pct, irq_per_s, epd_updates, epd_rails_ms,
 frontlight_warm, frontlight_cold, wifi, est_floor_mw, minutes_left`
 
 `current_ma` and `power_mw` are negative while discharging.
+
+
+## Deep sleep (0.4.0)
+
+Sleeping (power button, sleep cover or the auto-sleep timer) first draws the
+sleep screen, then after 3 s switches off the front light, the touch
+controller (HID SET_POWER sleep), Wi-Fi, the LED and the E Ink PMIC, and puts
+the SoC into STOP mode (`kernel/arch/suspend.c`): the ARM clock stops, DDR
+self-refreshes, only the 32 kHz domain, GPIO wake logic and GPC run. The CCM
+settings copy Linux's i.MX6SL standby (STOP_POWER_ON + the 6SL bypass bits +
+the ERR007265 workaround). Wake sources: power button, cover, and an SNVS RTC
+alarm for the automatic power off (`power.off_after`).
+
+The stock firmware's suspend-to-RAM also power-gates the ARM core (DSM); that
+needs a resume path through the boot ROM and is a later step. STOP mode
+already removes the ~290 mW idle floor; the expected draw is a few mW
+(weeks of standby). A marker file (`/var/lib/glyphex/sleeping`) reports a
+sleep that never woke up at the next boot; `power.deep_sleep = 0` falls back to
+light sleep. Not yet verified on the device.
+
+## Battery learning (0.4.0)
+
+`kernel/core/powermon.c` learns what the battery really does:
+
+- `/var/lib/glyphex/battery.dat` (96 bytes, rewritten at most every 15
+  minutes and at sleep/shutdown): decayed totals of mAh and hours while awake
+  and asleep, capacity estimates, lifetime discharge, charge current.
+- `/var/log/battery.log` (one line per awake or asleep period, rotated at
+  256 KB): `start,kind,seconds,%start,%end,avg mA,% per hour`.
+- `/var/log/power.log` now gets one row per minute only during the first 30
+  minutes of a boot, then one every 10 minutes.
+
+Time left uses the learned average drain once 3 hours awake have been seen
+(before that: the smoothed current, marked "learning"). Capacity comes from
+counting the charge (mAh) used over discharges of at least 15 % without
+charging, divided by the fuel gauge's drop; health = capacity / 1500 mAh
+(the Clara HD battery), shown only after 150 % of drops (several
+discharges) were measured — until then the battery panel says
+"Calculating… (n%)". Equivalent charge cycles = mAh out / capacity.

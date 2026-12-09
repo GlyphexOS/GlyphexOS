@@ -30,11 +30,44 @@ struct pm_status {
     const char *state;        /* charger state name */
 };
 
+/* What the battery monitor has learned over time (battery history, see
+ * docs/power.md "Battery learning"). Fields are -1 until enough data. */
+struct battery_stats {
+    int design_mah;           /* from the fuel gauge (FA_CAP) */
+    int capacity_mah;         /* learned full capacity (-1: calculating) */
+    int health;               /* capacity / design, % (-1: calculating) */
+    int health_progress;      /* 0..100: how much of the calculation is done */
+    int awake_mw;             /* learned average drain while in use */
+    int asleep_mw;            /* learned average drain while asleep */
+    int minutes_left;         /* learned estimate for the current level (-1: learning) */
+    int learn_progress;       /* 0..100 */
+    int standby_days;         /* asleep, from the current level (-1: unknown) */
+    int charge_minutes;       /* charging: minutes to full (-1: unknown) */
+    int cycles_x10;           /* equivalent full cycles * 10 */
+    int drain_pct_per_hour_x10;   /* in use, % per hour * 10 (-1: unknown) */
+    bool ready;               /* minutes_left is from learned data */
+};
+
 void powermon_init(void);            /* after the PMIC; starts the monitor task */
 void powermon_boot_done(unsigned boot_number);  /* full report now, then periodic */
 void powermon_shutdown(void);        /* final report + log row */
 bool powermon_status(struct pm_status *st);
 int  powermon_format(char *b, size_t n);
 void powermon_log_report(const char *why);
+void powermon_stats(struct battery_stats *bs);
+void powermon_poke(void);                 /* re-read the battery now */
+
+/* Live view for System Monitor: CPU use since the previous call (at least
+ * 0.5 s apart; shorter calls return the previous result). */
+struct pm_live {
+    int  cpu_busy_pm;                /* per mille */
+    int  irq_per_s;
+    int  ntasks;
+    struct { char name[16]; int pm; int stack_free; int state; } task[16];
+};
+void powermon_live(struct pm_live *l);
+/* The device sleeps / wakes (deep sleep accounting for the learning). */
+void powermon_sleep_begin(void);
+void powermon_sleep_end(uint32_t slept_ms);
 
 #endif

@@ -3,7 +3,7 @@
 REPO := ../..
 OUT  := $(REPO)/build/sim
 CC   ?= cc
-SRC  := sim.c \
+SRC  := sim.c net_sim.c $(REPO)/userspace/runtime/lapi_net.c $(REPO)/userspace/lib/dict.c $(REPO)/userspace/lib/pngwrite.c \
         $(wildcard $(REPO)/third_party/lua/*.c) \
         $(REPO)/userspace/lib/gfx.c $(REPO)/userspace/lib/zip.c $(REPO)/userspace/ui/fb.c \
         $(REPO)/userspace/system/settings.c $(REPO)/userspace/system/packages.c \
@@ -16,7 +16,7 @@ CFLAGS := -std=gnu11 -O1 -g -w -DGLYPHEX_SIM -Iinc -I$(REPO)/include -I$(REPO)/t
           -I$(REPO)/third_party/stb -I$(REPO)/userspace/runtime -I$(REPO)/userspace/doc -DLUA_USE_POSIX
 LDFLAGS := -Wl,--wrap=open,--wrap=stat,--wrap=rename,--wrap=fopen -lm
 
-$(OUT)/gxsim: $(SRC) $(wildcard inc/*.h inc/glyphex/*.h) Makefile
+$(OUT)/gxsim: $(SRC) $(wildcard inc/*.h inc/glyphex/*.h $(REPO)/include/glyphex/*.h) Makefile
 	@mkdir -p $(OUT)
 	$(CC) $(CFLAGS) $(SRC) -o $@ $(LDFLAGS)
 

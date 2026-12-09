@@ -12,6 +12,10 @@
 #define GX_READERS_DIR   GX_HOME "/Readers"        /* installed reading managers (*.gxa) */
 #define GX_FONTS_DIR     GX_HOME "/Fonts"          /* the user's own fonts (TTF/OTF) */
 #define GX_SYS_FONTS_DIR "/usr/share/fonts"        /* bundled fonts */
+#define GX_DICT_DIR      GX_HOME "/Dictionaries"   /* the user's StarDict dictionaries */
+#define GX_SYS_DICT_DIR  "/usr/share/dict"         /* bundled dictionaries (WordNet) */
+#define GX_NOTES_DIR     GX_HOME "/Notes"          /* notes; Books/ holds book annotations */
+#define GX_SKETCH_DIR    GX_HOME "/Sketches"       /* drawings from Sketchpad */
 #define GX_DATA_DIR      GX_HOME "/.local/share"   /* <package-id>/: private writable data */
 #define GX_CONFIG_DIR    GX_HOME "/.config"        /* <package-id>/: preferences */
 #define GX_CACHE_DIR     GX_HOME "/.cache"         /* <package-id>/: disposable cache */

@@ -1,5 +1,54 @@
 # Known Issues & Hard Problems
 
+## 0.4.1 — fixes after the first 0.4.0 hardware run
+
+- **Wi-Fi never started**: the driver sent a multi-byte SDIO transfer (CMD53)
+  before the chip's MAC was powered; the chip never delivered the data and
+  every later CMD53 timed out, so the firmware download failed dword by dword
+  (~150 s per try, 100 % CPU, 51 000 log lines). Now, like the Realtek driver:
+  byte transfers (CMD52) before power-on and below register 0x100, an SDIO
+  abort after a failed CMD53, the vendor's CMD52/CMD53 power-on check before
+  the firmware download, fail-fast downloads, rate-limited logging.
+- **Wi-Fi switch showed on while nothing worked**: the switch now turns itself
+  back off with the reason when the radio cannot start, extra taps no longer
+  queue up, and the icon distinguishes off / starting / on without a network /
+  connected. Switching on with no saved network opens the network list.
+- **No charging**: GlyphexOS never enabled the PMIC charger (the stock driver
+  enables it and sets the USB input current after detecting the charger
+  type). Charging is now enabled at boot, USB input is 500 mA for a computer
+  and 1 A for a wall charger, and the cable / charge-status line (GPIO5_15)
+  update the battery icon at once.
+- **USB drive not usable on the PC**: transfers were queued up to 64 KB in one
+  descriptor (the controller allows 16 KB, 15-bit count), so large reads were
+  corrupt and the PC reset the device every 0.4 s. Also the command endpoint
+  was flushed and re-primed every 200 ms. Both fixed.
+- Settings > Computer connection had no icon.
+
+## 0.4.0 (atelier) — what is new and what is unverified
+
+- **Verified in the simulator / on the PC**: one Reading settings page owned by
+  the chosen reading manager; reader menu with a Back button (top right),
+  clock, Wi-Fi, front light and battery; the always-visible status bar and its
+  six configurable slots; highlights, notes (text, page, chapter, book),
+  bookmarks and favourites; dictionary look-up (WordNet, real files); the
+  on-screen keyboard; the Notes app; the Sketchpad gallery; System Monitor
+  live view; Wi-Fi settings with simulated networks; the FTP server (curl);
+  WPA2 crypto (test vectors).
+- **Written but not yet run on the device**: RTL8189FS driver and 802.11
+  station (docs/wifi.md has the log lines to look for), lwIP, USB mass
+  storage, deep sleep (STOP mode), touch controller sleep, battery learning
+  on real discharges. Expect the first hardware run to need fixes from the logs.
+- **Wi-Fi limits**: WPA2-Personal (CCMP) and open networks; no WEP, WPA1/TKIP,
+  WPA3 or enterprise; 2.4 GHz channels 1–13; fixed 24 Mb/s data rate with
+  hardware fallback; no 802.11 power save while connected (switch Wi-Fi off
+  when not needed).
+- **USB**: exports the ext2 root partition: Linux reads it directly,
+  Windows/macOS need an ext2 driver (or use FTP). After the computer ejects
+  the card the home manager restarts.
+- **Deep sleep** is STOP mode, not the stock firmware's power-gated DSM yet.
+- **Highlights** work in reflowable books (EPUB, MOBI, FB2, TXT, …); in PDFs
+  and comics pages can be bookmarked and noted, not highlighted.
+
 ## 0.3.0 (reading) — limits to know
 
 - **Reading**: Lectern has no dictionary, highlights, notes or full-text

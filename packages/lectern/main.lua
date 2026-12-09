@@ -13,11 +13,15 @@ book it offers the next book in the series.
 
 Gestures: tap the right side (or swipe left) for the next page, the left
 side for the previous page, the middle for the menu. Comics read
-right-to-left swap the sides. Long-press the top-right corner to bookmark.
+right-to-left swap the sides. Hold a word to highlight it, add a note or
+look it up; hold the top-right corner to bookmark the page.
 See docs/sdk/lectern.md.
 ]]
 
 local ui = require("ui")
+local chrome = require("chrome")
+local marks = require("marks")
+local ann = require("annotations")
 local S = gx.screen
 local W, H = ui.W, ui.H
 
@@ -49,22 +53,29 @@ end
 local function read_file(p) return gx.fs.read(p) end
 local function write_file(p, s) return gx.fs.write(p, s) end
 
--- Lectern's own per-device preferences (not system settings)
-local prefs = { flash_comics = true, crop = true }
+-- Lectern's own settings (settings.ini; shown in Settings > Reading)
+local prefs = {}
 local function load_prefs()
-  local s = read_file(data .. "/prefs.lua")
-  if s then
-    local ok, t = pcall(load("return " .. s, "prefs", "t", {}))
-    if ok and type(t) == "table" then for k, v in pairs(t) do prefs[k] = v end end
+  -- 0.3.0 kept two switches in prefs.lua: carry them over once
+  local old = read_file(data .. "/prefs.lua")
+  if old then
+    local ok, t = pcall(load("return " .. old, "prefs", "t", {}))
+    if ok and type(t) == "table" then
+      if t.flash_comics ~= nil then gx.package.set_setting("flash_comics", t.flash_comics) end
+      if t.crop ~= nil then gx.package.set_setting("crop_pdf", t.crop) end
+    end
+    gx.fs.remove(data .. "/prefs.lua")
   end
+  prefs.flash_comics = gx.package.setting("flash_comics", true)
+  prefs.crop = gx.package.setting("crop_pdf", true)
 end
 local function save_prefs()
-  local parts = {}
-  for k, v in pairs(prefs) do parts[#parts + 1] = string.format("%s = %s", k, tostring(v)) end
-  write_file(data .. "/prefs.lua", "{ " .. table.concat(parts, ", ") .. " }")
+  gx.package.set_setting("flash_comics", prefs.flash_comics)
+  gx.package.set_setting("crop_pdf", prefs.crop)
 end
 
 local function read_opts()
+  load_prefs()
   local pt = tonumber(setting("reading.font_size", 9)) or 9
   local dir = setting("reading.comic_direction", "auto")
   local rtl
@@ -88,6 +99,12 @@ local function read_opts()
     crop = prefs.crop,
     night = setting("reading.night_mode", false),
   }
+end
+
+local function full_opts()
+  local o = read_opts()
+  chrome.read_opts(o)
+  return o
 end
 
 -- ---------------------------------------------------------------- progress
@@ -132,45 +149,23 @@ end
 
 -- ---------------------------------------------------------------- page chrome
 
-local function draw_chrome()
-  if kind ~= "reflow" then return end
-  local fg = night and 200 or ui.DARK
-  local f = ui.font(24)
-  local title = view:chapter_title()
-  if title and title ~= "" then
-    local tw = math.min(f:width(title), W - 200)
-    S.text_ellipsis((W - tw) // 2, 26, title, f, W - 200, fg)
-  end
-  if opts.show_progress then
-    local y = H - 52
-    local cp, cn = view:chapter_pages()
-    local left = cn - cp
-    local ltxt = left == 0 and "Last page in chapter" or left == 1 and "1 page left in chapter"
-                 or (left .. " pages left in chapter")
-    S.text(view.x0, y, ltxt, f, fg)
-    local bp, bn = view:book_pages()
-    local rtxt
-    if bp then rtxt = string.format("%d of %d", bp, bn)
-    else rtxt = string.format("%d%%", math.floor(view:progress() * 100 + 0.5)) end
-    S.text(W - view.x0 - f:width(rtxt), y, rtxt, f, fg)
-  end
-end
+-- R: the reader state shared with chrome.lua and marks.lua
+local R = { book = book, history = history, data = data }
 
-local function is_bookmarked()
-  if not view then return false end
-  local s = read_file(data .. "/bookmarks-" .. hash .. ".txt") or ""
-  return s:find(view:position(), 1, true) ~= nil
-end
-
-local function draw_page()
-  view:draw(night)
-  draw_chrome()
-  if is_bookmarked() then
+local function draw_page(extra_mark)
+  R.view, R.kind, R.opts, R.night = view, kind, opts, night
+  if kind == "reflow" then view:draw(night, marks.marks(extra_mark)) else view:draw(night) end
+  chrome.draw(R)
+  if marks.bookmark_here() then
     local x = W - 70
     S.fill(x, 0, 36, 56, night and 255 or 0)
     S.triangle(x, 56, x + 36, 56, x + 18, 40, night and 0 or 255)
   end
 end
+R.draw_page = draw_page
+R.chapter_label = chapter_label
+R.save_now = save_now
+R.schedule_save = schedule_save
 
 -- ---------------------------------------------------------------- views
 
@@ -238,6 +233,9 @@ end
 function ReaderView:on_tap(x, y)
   last_input = gx.uptime()
   if kind == "reflow" then
+    local wd = view:word_at(x, y, 0)
+    local hl = wd and marks.highlight_at(wd.word)
+    if hl then marks.open_highlight(hl); return end
     local link = view:link_at(x, y)
     if link then
       local before = view:position()
@@ -276,32 +274,34 @@ function ReaderView:on_swipe(dir)
 end
 
 function ReaderView:on_long_press(x, y)
+  last_input = gx.uptime()
   if x > W - 160 and y < 160 then
-    local path = data .. "/bookmarks-" .. hash .. ".txt"
-    local s = read_file(path) or ""
-    local pos = view:position()
-    if s:find(pos, 1, true) then
-      local out = {}
-      for line in s:gmatch("[^\n]+") do if not line:find(pos, 1, true) then out[#out + 1] = line end end
-      write_file(path, table.concat(out, "\n") .. (#out > 0 and "\n" or ""))
-      ui.toast("Bookmark removed")
-    else
-      local p = view:book_pages()
-      local label = (chapter_label() or "") .. (p and (" - page " .. p) or string.format(" - %d%%", math.floor(view:progress() * 100)))
-      write_file(path, s .. pos .. "\t" .. label .. "\n")
-      ui.toast("Bookmarked")
-    end
-    draw_page()
-    ui.request_refresh("fast")
+    marks.toggle_bookmark()
+    return
+  end
+  if kind == "reflow" and marks.start_selection(x, y) then return end
+  if kind == "paged" then
+    ui.dialog{ title = "This page", text = "Bookmark it or write a note about it.",
+      buttons = { { label = marks.bookmark_here() and "Remove bookmark" or "Bookmark", on_tap = marks.toggle_bookmark },
+                  { label = "Note", on_tap = function() marks.add_note("page") end }, { label = "Close" } } }
   end
 end
 
 -- ---------------------------------------------------------------- relayout
 
+local function same(a, b)
+  if type(a) == "table" and type(b) == "table" then
+    for k, v in pairs(a) do if b[k] ~= v then return false end end
+    for k, v in pairs(b) do if a[k] ~= v then return false end end
+    return true
+  end
+  return a == b
+end
+
 local function apply_settings()
-  local new = read_opts()
+  local new = full_opts()
   local changed = false
-  for k, v in pairs(new) do if opts[k] ~= v then changed = true end end
+  for k, v in pairs(new) do if not same(opts[k], v) then changed = true end end
   opts = new
   night = opts.night
   if not changed then return end
@@ -317,30 +317,6 @@ end
 -- ---------------------------------------------------------------- menu
 
 local Contents        -- forward
-
-local function light_popover(anchor)
-  local L = gx.light.get()
-  ui.popover{
-    anchor = anchor, w = 620, h = 400,
-    draw = function(r)
-      local f = ui.font(28, true)
-      S.text(r.x + 32, r.y + 28, "Brightness", f)
-      S.text(r.x + 32, r.y + 178, "Color temperature", f)
-      S.text(r.x + 32, r.y + 320, "Light", f)
-    end,
-    views = function(r)
-      local b = ui.Slider{ x = r.x + 20, y = r.y + 70, w = r.w - 40, min = 1, max = 100, value = L.brightness }
-      b.on_preview = function(_, v) gx.light.preview(v) end
-      b.on_change = function(_, v) gx.light.set{ brightness = v, on = true } end
-      local w = ui.Slider{ x = r.x + 20, y = r.y + 220, w = r.w - 40, min = 0, max = 100, value = L.warmth }
-      w.on_preview = function(_, v) gx.light.preview(gx.light.get().brightness, v) end
-      w.on_change = function(_, v) gx.light.set{ warmth = v, on = true } end
-      local t = ui.Toggle{ x = r.x + r.w - 130, y = r.y + 312, value = L.on }
-      t.on_change = function(_, v) gx.light.set{ on = v } end
-      return { b, w, t }
-    end,
-  }
-end
 
 local function cycle(list, cur, d)
   local idx = 1
@@ -470,9 +446,10 @@ local function view_popover(anchor)
 end
 
 menu_open = function()
-  local TOP, BOT = 120, 270
+  local TOP1, TOP2, BOT = 104, 112, 270
+  local TOP = TOP1 + TOP2
   local ov = { x = 0, y = 0, w = W, h = H, kind = "popover" }
-  local fa, ft, fs = ui.font(48, true), ui.font(30, true), ui.font(24)
+  local ft, fs = ui.font(30, true), ui.font(24)
   local slider_label
   local is_series = book.series ~= nil
   local function bottom_text()
@@ -482,45 +459,54 @@ menu_open = function()
     if p then return string.format("Page %d of %d  ·  %d%%", p, n, math.floor(view:progress() * 100 + 0.5)) end
     return string.format("%d%% read", math.floor(view:progress() * 100 + 0.5))
   end
+  local views = {}
+  -- row 1: title · clock, Wi-Fi, light, battery · Back
+  local back = ui.Button{ x = W - 24 - 168, y = 14, w = 168, h = TOP1 - 28, label = "Back", icon = ui.icon("back", 30),
+                          style = "filled", font = ui.font(28, true) }
+  back.on_tap = function() ui.close_overlay(ov); save_now(); gx.exit() end
+  local status = ui.StatusCluster{ x = W // 2 - 60, y = 4, w = W // 2 + 60 - 24 - 168 - 24, h = TOP1 - 8,
+                                   items = { "clock", "wifi", "light", "battery" } }
+  -- row 2: tools
+  local tools = {}
+  local function tool(label, icon, fn)
+    tools[#tools + 1] = { label = label, icon = icon, fn = fn }
+  end
+  tool("Contents", "contents", function() ui.close_overlay(ov); Contents() end)
+  tool("Notes", "note", function() ui.close_overlay(ov); marks.notes_screen() end)
+  local bm = marks.bookmark_here()
+  tool(bm and "Marked" or "Bookmark", bm and "bookmark" or "bookmark_outline", function()
+    marks.toggle_bookmark(); ui.close_overlay(ov) end)
+  tool(kind == "reflow" and "Text" or "View", "text", function(b)
+    if kind == "reflow" then text_popover({ x = b.x, y = b.y, w = b.w, h = b.h })
+    else view_popover({ x = b.x, y = b.y, w = b.w, h = b.h }) end
+  end)
+  tool("Look up", "dictionary", function() ui.close_overlay(ov); marks.search() end)
+  local tw = (W - 48 - (#tools - 1) * 12) // #tools
+  for i, t in ipairs(tools) do
+    local b = ui.Button{ x = 24 + (i - 1) * (tw + 12), y = TOP1 + 8, w = tw, h = TOP2 - 22, label = t.label,
+                         icon = ui.icon(t.icon, 34), font = ui.font(24, true), radius = 14 }
+    b.on_tap = function() t.fn(b) end
+    views[#views + 1] = b
+  end
+  views[#views + 1] = status
+  views[#views + 1] = back
   function ov.draw()
-    -- top bar
     S.fill(0, 0, W, TOP, ui.WHITE)
+    S.fill(0, TOP1, W, 1, ui.LIGHT)
     S.fill(0, TOP - 3, W, 3, ui.BLACK)
-    S.text(28, (TOP - fa:height()) // 2, "‹", fa)
     local title = book.title or ""
     if book.kind == "comic" and book.series then title = book.series .. (book.number and (" · " .. book.number) or "")
     elseif book.number then title = book.number .. " · " .. title end
-    S.text_ellipsis(84, (TOP - ft:height()) // 2, title, ft, W - 84 - 420)
+    S.text_ellipsis(28, (TOP1 - ft:height()) // 2, title, ft, status.x - 40)
     -- bottom bar
     S.fill(0, H - BOT, W, BOT, ui.WHITE)
     S.fill(0, H - BOT, W, 3, ui.BLACK)
     local ch = chapter_label()
-    S.text_ellipsis(40, H - BOT + 24, ch or (book.series or ""), fs, W - 80, ui.DARK)
+    S.text_ellipsis(40, H - BOT + 24, ch or (book.series or ""), fs, W - 80 - 300, ui.DARK)
     local bt = bottom_text()
     S.text(W - 40 - ft:width(bt), H - BOT + 22, bt, ft)
     for _, v in ipairs(ov.views) do v:draw() end
   end
-  local views = {}
-  local back = ui.Button{ x = 0, y = 0, w = 84, h = TOP - 4, label = "", style = "flat" }
-  back.on_tap = function() ui.close_overlay(ov); save_now(); gx.exit() end
-  views[#views + 1] = back
-  local bx = W - 24
-  local function topbtn(label, w)
-    bx = bx - w
-    local b = ui.Button{ x = bx, y = 14, w = w, h = TOP - 32, label = label, style = "outline" }
-    bx = bx - 12
-    views[#views + 1] = b
-    return b
-  end
-  local light = topbtn("Light", 120)
-  light.on_tap = function() light_popover({ x = light.x, y = light.y, w = light.w, h = light.h }) end
-  local aa = topbtn(kind == "reflow" and "Aa" or "View", kind == "reflow" and 96 or 120)
-  aa.on_tap = function()
-    if kind == "reflow" then text_popover({ x = aa.x, y = aa.y, w = aa.w, h = aa.h })
-    else view_popover({ x = aa.x, y = aa.y, w = aa.w, h = aa.h }) end
-  end
-  local toc = topbtn("Contents", 180)
-  toc.on_tap = function() ui.close_overlay(ov); Contents() end
   -- progress slider
   local smax = kind == "paged" and view.n or 1000
   local sval = kind == "paged" and view.cur or math.floor(view:progress() * 1000 + 0.5)
@@ -547,7 +533,6 @@ menu_open = function()
       local k = view:toc_index() or 0
       local target = view.toc[k + d]
       if d < 0 and k > 0 then
-        -- go to the start of the current chapter first, unless already there
         local cur = view.toc[k]
         local ch = view:chapter(view.cur.spine)
         local aw = cur.anchor and ch.flow.anchors[cur.anchor] or 0
@@ -559,9 +544,7 @@ menu_open = function()
         view:goto_spine(target.spine, target.anchor)
         return true
       end
-      -- no TOC: by spine item
-      local ok = view:goto_spine(view.cur.spine + d)
-      return ok
+      return view:goto_spine(view.cur.spine + d)
     else
       local entry = gx.reader.next(d)
       if entry then
@@ -597,6 +580,7 @@ menu_open = function()
     return false                  -- tap on the page: close the menu
   end
   ov.on_close = function() end
+  R.menu = ov
   ui.open_overlay(ov)
   ui.request_refresh("fast")
 end
@@ -626,18 +610,12 @@ Contents = function()
           (b.status == "reading" and string.format("%d%% read", math.floor(b.progress * 100)) or b.status == "finished" and "Finished" or "Unread"),
           level = 0, current = b.path == book.path, path = b.path }
       end
-    else
-      local s = read_file(data .. "/bookmarks-" .. hash .. ".txt") or ""
-      for line in s:gmatch("[^\n]+") do
-        local pos, label = line:match("^([^\t]*)\t?(.*)$")
-        items[#items + 1] = { title = label ~= "" and label or pos, level = 0, pos = pos }
-      end
     end
     return items
   end
   local tabs = { { id = "contents", label = "Contents" } }
   if book.series then tabs[#tabs + 1] = { id = "series", label = book.kind == "comic" and "Chapters" or "Series" } end
-  tabs[#tabs + 1] = { id = "bookmarks", label = "Bookmarks" }
+  tabs[#tabs + 1] = { id = "notes", label = "Notes" }
   local Header = ui.class(ui.View)
   function Header:draw_self()
     S.fill(0, 0, W, TOP, ui.WHITE)
@@ -656,6 +634,7 @@ Contents = function()
     if x < 100 then ui.set_root(root); return end
     local tw = (W - 120) // #tabs
     local i = math.floor((x - 100) / tw) + 1
+    if tabs[i] and tabs[i].id == "notes" then ui.set_root(root); marks.notes_screen(); return end
     if tabs[i] and tabs[i].id ~= tab then
       tab = tabs[i].id
       pager:set_items(items_for(tab))
@@ -695,6 +674,20 @@ Contents = function()
       ui.set_root(root)
     end,
   })
+  function pager:on_long_press(x, y)
+    local per = self:per_page()
+    local i = (self.page - 1) * per + (y - self.y) // self.item_h + 1
+    local it = self.items[i]
+    if not it or not it.toc then return end
+    ui.dialog{ title = it.title, text = "Favourite chapters and chapter notes appear in Notes (here and in the Notes app).",
+      buttons = { { label = "Favourite", on_tap = function() marks.favorite_chapter(it.toc) end },
+                  { label = "Add note", on_tap = function()
+                      history[#history + 1] = view:position()
+                      if it.toc.spine then view:goto_spine(it.toc.spine, it.toc.anchor) end
+                      ui.set_root(root)
+                      marks.add_note("chapter") end },
+                  { label = "Close" } } }
+  end
   -- start on the page with the current entry
   for i, it in ipairs(pager.items) do
     if it.current then
@@ -729,8 +722,8 @@ if not book or not book.path or book.path == "" then
 end
 
 hash = str_hash(book.path)
-load_prefs()
-opts = read_opts()
+R.hash = hash
+opts = full_opts()
 night = opts.night
 
 -- splash while the first chapter is laid out
@@ -763,8 +756,10 @@ if handoff then
   if p == book.path then start_at = where end
 end
 local state = gx.reader.state()
+local requested = ann.take_open_request(book.path)      -- from the Notes app ("Go to")
 local ok_pos = pcall(function()
-  if start_at == "end" then view:goto_end()
+  if requested then view:goto_position(requested)
+  elseif start_at == "end" then view:goto_end()
   elseif start_at == "start" then view:goto_start()
   elseif state and state.position ~= "" and state.status ~= "finished" then view:goto_position(state.position)
   else view:goto_start() end
@@ -776,6 +771,16 @@ if book.kind == "comic" and book.series and book.number and not start_at then
 end
 
 root = ReaderView{ x = 0, y = 0, w = W, h = H }
+R.view, R.kind, R.opts, R.night, R.root = view, kind, opts, night, root
+marks.init(R)
+R.redraw_reader = function() ui.set_root(root) end
+
+-- the status bar's clock and battery: redraw only that strip
+local function status_tick()
+  if ui.top_overlay() or ui.screen_depth() > 0 or ui.app.root ~= root then return end
+  if chrome.refresh_status(R) then ui.request_refresh("text") end
+end
+ui.every_minute(function() if chrome.has_live(opts) then status_tick() end end)
 
 -- background: count the pages of the whole book while the reader is idle
 local counter
@@ -786,20 +791,16 @@ counter = ui.every(700, function()
   if done then
     ui.cancel(counter)
     save_counts()
-    if kind == "reflow" and opts.show_progress then
-      -- update the footer only
-      local fy = H - 60
-      S.fill(0, fy, W, 60, night and 0 or 255)
-      draw_chrome()
-      ui.request_refresh("text")
-    end
+    if kind == "reflow" then status_tick() end
   end
 end)
 
 ui.run{
   root = root,
+  on_battery = function() status_tick() end,
+  on_wifi = function(ev) ui.wifi_event(ev.what); if R.menu and ui.top_overlay() == R.menu then R.menu.draw(); ui.request_refresh("text") end end,
   on_setting = function(ev)
-    if ev.key and (ev.key:find("^reading%.") or ev.key == "time.24h") then
+    if ev.key and (ev.key:find("^reading%.") or ev.key == "time.24h" or ev.key:find("^pkg%.org%.glyphex%.lectern%.")) then
       if relayout_timer then ui.cancel(relayout_timer) end
       relayout_timer = ui.after(150, function() relayout_timer = nil; apply_settings() end)
     end

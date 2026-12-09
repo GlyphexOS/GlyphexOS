@@ -46,7 +46,17 @@ local current = 1
 
 -- ---------------------------------------------------------------- top bar
 
+-- Title on the left; clock, Wi-Fi (tap: on/off, hold: networks), front light
+-- and battery on the right (ui.StatusCluster, shared with reading managers).
 local TopBar = ui.class(ui.View)
+
+function TopBar:init()
+  ui.View.init(self)
+  self.status = ui.StatusCluster{ x = A.W // 2, y = 0, w = A.W // 2 - A.M + 10, h = A.TOP_H - 4,
+                                  items = { "clock", "wifi", "light", "battery" } }
+  self.status.on_wifi_long = function() if A.open_wifi then A.open_wifi() end end
+  self:add(self.status)
+end
 
 function TopBar:draw_self()
   local h = A.TOP_H
@@ -54,101 +64,10 @@ function TopBar:draw_self()
   S.fill(0, h - 2, A.W, 2, ui.BLACK)
   local ft = ui.font(40, true)
   S.text_ellipsis(A.M, (h - ft:height()) // 2, A.title or "", ft, A.W // 2 - A.M, ui.BLACK)
-
-  -- right side, from the right edge: battery [+ percent], light, clock
-  local x = A.W - A.M
-  local bat = gx.power.battery()
-  local pct = bat and bat.percent or 0
-  local bw, bh = 64, 32
-  x = x - bw
-  ui.draw_battery(x, (h - bh) // 2, bw, bh, pct, bat and bat.charging)
-  local right = A.W - A.M
-  if gx.settings.get("ui.show_battery_percent") ~= false and bat then
-    local fp = ui.font(28, true)
-    local t = pct .. "%"
-    x = x - 12 - fp:width(t)
-    S.text(x, (h - fp:height()) // 2, t, fp)
-  end
-  self.battery_rect = { x = x - 12, y = 0, w = right - x + 24, h = h }
-  x = x - 36
-  local sun = A.icon("sun", 48)
-  x = x - 48
-  local lit = gx.light.get()
-  if sun then S.image(sun, x, (h - 48) // 2, lit.on and ui.BLACK or ui.GRAY) end
-  self.light_rect = { x = x - 30, y = 0, w = 108, h = h }
-  x = x - 36
-  local fc = ui.font(28, false)
-  local clock = gx.time.clock()
-  x = x - fc:width(clock)
-  S.text(x, (h - fc:height()) // 2, clock, fc, ui.DARK)
 end
 
-local function in_rect(r, x, y) return r and x >= r.x and x < r.x + r.w and y >= r.y and y < r.y + r.h end
-
-function TopBar:on_tap(x, y)
-  if in_rect(self.battery_rect, x, y) then A.battery_popover(self.battery_rect)
-  elseif in_rect(self.light_rect, x, y) then A.light_popover(self.light_rect) end
-end
-
---- The battery panel: big percentage, gauge and status, like the stock
---- Kobo firmware's battery drop-down.
-function A.battery_popover(anchor)
-  local bat = gx.power.battery() or { percent = 0 }
-  local status
-  if bat.full then status = "Fully charged"
-  elseif bat.charging then status = "Charging"
-  elseif bat.usb then status = "Connected to USB"
-  elseif bat.minutes_left and bat.minutes_left >= 0 then
-    status = string.format("About %d h %02d min left", bat.minutes_left // 60, bat.minutes_left % 60)
-  else status = "On battery" end
-  ui.popover{
-    anchor = anchor, w = 560, h = 300,
-    draw = function(r)
-      local fb = ui.font(64, true)
-      local t = bat.percent .. "%"
-      ui.draw_battery(r.x + 40, r.y + 44, 190, 92, bat.percent, bat.charging)
-      S.text(r.x + 270, r.y + 40 + (92 - fb:height()) // 2, t, fb)
-      local fs = ui.font(28, false)
-      S.text(r.x + 40, r.y + 162, "Battery level", ui.font(28, true))
-      S.text_ellipsis(r.x + 40, r.y + 204, status, fs, r.w - 80, ui.DARK)
-    end,
-    on_tap = function() return true end,
-  }
-end
-
---- Front light panel: on/off, brightness and colour temperature sliders.
-function A.light_popover(anchor)
-  local L = gx.light.get()
-  ui.popover{
-    anchor = anchor, w = 700, h = 450,
-    draw = function(r)
-      local fb = ui.font(30, true)
-      S.text(r.x + 36, r.y + 40, "Front light", fb)
-      S.text(r.x + 36, r.y + 130, "Brightness", fb)
-      S.text(r.x + 36, r.y + 270, "Color temperature", fb)
-      local fs = ui.font(22, false)
-      S.text(r.x + 36, r.y + 386, "Cool", fs, ui.DARK)
-      S.text(r.x + r.w - 36 - fs:width("Warm"), r.y + 386, "Warm", fs, ui.DARK)
-    end,
-    views = function(r)
-      local toggle = ui.Toggle{ x = r.x + r.w - 36 - 96, y = r.y + 32, value = L.on }
-      toggle.on_change = function(_, v) gx.light.set{ on = v }; A.topbar:redraw("text") end
-      local b = ui.Slider{ x = r.x + 24, y = r.y + 176, w = r.w - 48, min = 1, max = 100, value = L.brightness }
-      b.on_preview = function(_, v) gx.light.preview(v) end
-      b.on_change = function(_, v)
-        gx.light.set{ brightness = v, on = true }
-        toggle.value = true; toggle:redraw("fast")
-        A.topbar:redraw("text")
-      end
-      local w = ui.Slider{ x = r.x + 24, y = r.y + 302, w = r.w - 48, min = 0, max = 100, step = 5,
-                           value = L.warmth }
-      w.on_preview = function(_, v) gx.light.preview(gx.light.get().brightness, v) end
-      w.on_change = function(_, v) gx.light.set{ warmth = v, on = true } end
-      return { toggle, b, w }
-    end,
-    on_tap = function() return true end,
-  }
-end
+A.battery_popover = ui.battery_popover
+A.light_popover = function(anchor) ui.light_popover(anchor, function() A.topbar:redraw("text") end) end
 
 -- ---------------------------------------------------------------- dock
 
@@ -202,31 +121,35 @@ function A.show_tab(i)
   ui.request_refresh("full")
 end
 
--- Clock: redraw the top bar on every minute change.
-local function schedule_clock()
-  local t = gx.time.localtime()
-  local ms = t and (60 - t.sec) * 1000 + 50 or 60000
-  ui.after(ms, function()
-    A.topbar:redraw("text")
-    schedule_clock()
-  end)
+-- Settings > Wi-Fi & FTP > Networks (also: long-press the Wi-Fi icon)
+function A.open_wifi()
+  if current ~= 3 then A.show_tab(3) end
+  settings.open_page("@wifi", "Networks")
 end
 
 ui.set_root(root)
 A.show_tab(1)
-schedule_clock()
+ui.every_minute(function() A.topbar:redraw("text") end)
+ui.on_wifi_needs_network = function() A.open_wifi() end
 gx.log("Atrium started")
 
 ui.run{
   on_battery = function() A.topbar:redraw("text") end,
   on_setting = function(ev)
-    if ev.key:find("^light%.") or ev.key == "ui.show_battery_percent" or ev.key:find("^time%.") then
+    if ev.key:find("^light%.") or ev.key == "ui.show_battery_percent" or ev.key:find("^time%.") or
+       ev.key == "wifi.enabled" then
       A.topbar:redraw("text")
     end
     local m = tabs[current].module
     if m.on_setting then m.on_setting(ev.key) end
   end,
   on_packages = function() if apps.on_packages then apps.on_packages() end end,
+  on_wifi = function(ev)
+    ui.wifi_event(ev.what)
+    A.topbar:redraw("text")
+    local m = tabs[current].module
+    if m.on_wifi then m.on_wifi(ev.what) end
+  end,
   on_resume = function(ev)
     if ev.failed then ui.toast("The app stopped with an error") end
     local m = tabs[current].module

@@ -371,8 +371,10 @@ int usdhc_cmd(struct usdhc *h, struct mmc_cmd *cmd, struct mmc_data *data)
         else h->n_errors++;
         ksnprintf(h->last_err, sizeof(h->last_err), "CMD%u %s INT=%08lx", cmd->opcode,
                   (st & IS_CTOE) ? "timeout" : "error", (unsigned long)st);
-        LOGD("%s: CMD%u arg=0x%08lx failed: INT_STATUS=0x%08lx%s", h->name, cmd->opcode,
-             (unsigned long)cmd->arg, (unsigned long)st, (st & IS_CTOE) ? " (timeout)" : "");
+        uint32_t nerr = h->n_errors + h->n_timeouts;
+        if (nerr <= 20 || nerr % 1000 == 0)          /* a stuck card must not flood the log */
+            LOGD("%s: CMD%u arg=0x%08lx failed: INT_STATUS=0x%08lx%s (%lu failures)", h->name, cmd->opcode,
+                 (unsigned long)cmd->arg, (unsigned long)st, (st & IS_CTOE) ? " (timeout)" : "", (unsigned long)nerr);
         usdhc_reset_lines(h);
         return (st & IS_CTOE) ? -2 : -1;
     }

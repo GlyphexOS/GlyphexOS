@@ -146,7 +146,7 @@ static struct {
 } ghost;
 
 static struct {
-    uint32_t requests[3], promoted, upgraded, merged, updates, failures;
+    uint32_t requests[4], promoted, upgraded, merged, updates, failures;
     uint64_t latency_ms_total;
     uint32_t latency_ms_max;
 } fst;
@@ -215,6 +215,11 @@ static int do_refresh(int kind, int x0, int y0, int x1, int y1)
         why = "requested";
     } else {
         int w = x1 - x0 + 1, h = y1 - y0 + 1;
+        if (kind == FB_TYPING) {
+            role = pol.fast_allowed ? WF_DU4 : pol.text_role;
+            kind = FB_TEXT;
+            goto typed;
+        }
         if (kind == FB_FAST) {
             bool panel_bw = false;
             bool new_bw = epdc_region_is_bw(fb, x0, y0, w, h, &panel_bw);
@@ -242,6 +247,7 @@ static int do_refresh(int kind, int x0, int y0, int x1, int y1)
                 fst.promoted++;
             }
         }
+    typed:;
     }
     int w = x1 - x0 + 1, h = y1 - y0 + 1;
     uint32_t changed = epdc_count_changed(fb, x0, y0, w, h);
@@ -321,7 +327,9 @@ static uint32_t request(enum fb_refresh_kind kind)
     uint32_t f = irq_save();
     if (pending_kind >= 0) fst.merged++;
     else pending_since_us = uptime_us();
-    if ((int)kind > pending_kind) pending_kind = (int)kind;
+    /* strength when merging: fast < typing < text < full */
+    static const int8_t rank[] = { [FB_FAST] = 0, [FB_TYPING] = 1, [FB_TEXT] = 2, [FB_FULL] = 3 };
+    if (pending_kind < 0 || rank[kind] > rank[pending_kind]) pending_kind = (int)kind;
     uint32_t seq = ++req_seq;
     irq_restore(f);
     fst.requests[kind]++;

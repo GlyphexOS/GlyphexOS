@@ -90,7 +90,14 @@ end
 --- Redraw now and ask the run loop for a refresh of the given kind.
 function View:redraw(kind)
   self:draw()
+  ui.repaint_overlays()           -- a partial redraw must not cover an open panel
   ui.request_refresh(kind or "text")
+end
+
+--- Draw the open overlays again (after drawing something underneath them).
+function ui.repaint_overlays()
+  local a = ui.app
+  if a and a.overlays then for _, ov in ipairs(a.overlays) do ov.draw() end end
 end
 
 --- Deepest visible view at (x, y) that has the handler 'name'.
@@ -156,6 +163,7 @@ function Button:draw_self(pressed)
   local filled = (self.style == "filled") ~= (pressed == true)
   local bg, fg = filled and ui.BLACK or ui.WHITE, filled and ui.WHITE or ui.BLACK
   if self.style == "flat" and not pressed then
+    if self.label == "" and not self.icon then return end      -- invisible hit area
     S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
   else
     S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
@@ -483,7 +491,7 @@ end
 local app = { root = nil, overlays = {}, refresh = nil, timers = {}, drag = nil, running = false }
 ui.app = app
 
-local rank = { fast = 1, text = 2, full = 3 }
+local rank = { fast = 1, typing = 1.5, text = 2, full = 3 }
 --- Ask for a screen refresh at the end of the current event (strongest wins).
 function ui.request_refresh(kind)
   if not app.refresh or rank[kind] > rank[app.refresh] then app.refresh = kind end
@@ -548,12 +556,18 @@ local function find_in(views, x, y, name)
 end
 
 -- Tap a view: buttons show their pressed state first and are restored after.
-local function tap_view(v, x, y)
+local function overlay_open(ov)
+  for _, o in ipairs(app.overlays) do if o == ov then return true end end
+  return false
+end
+
+local function tap_view(v, x, y, ov)
   local root = app.root
   local is_button = getmetatable(v) == Button and v.feedback ~= false
   if is_button then ui.press_feedback(v) end
   v:on_tap(x, y)
-  if is_button and app.root == root then v:draw(); ui.request_refresh("text") end
+  -- restore the button, unless it went away with its screen or overlay
+  if is_button and app.root == root and (not ov or overlay_open(ov)) then v:draw(); ui.request_refresh("text") end
 end
 
 local function dispatch(ev, handlers)
@@ -563,7 +577,7 @@ local function dispatch(ev, handlers)
     if ov then
       if inside(ov, ev.x, ev.y) then
         local v = find_in(ov.views, ev.x, ev.y, "on_tap")
-        if v then tap_view(v, ev.x, ev.y)
+        if v then tap_view(v, ev.x, ev.y, ov)
         elseif ov.on_tap and not ov.on_tap(ev.x, ev.y) and ov.kind == "popover" then ui.close_overlay(ov) end
       elseif not ov.modal then
         ui.close_overlay(ov)
@@ -573,7 +587,9 @@ local function dispatch(ev, handlers)
     local v = app.root and app.root:find(ev.x, ev.y, "on_tap")
     if v then tap_view(v, ev.x, ev.y) end
   elseif t == "long_press" then
-    local v = not ov and app.root and app.root:find(ev.x, ev.y, "on_long_press")
+    local v
+    if ov then v = inside(ov, ev.x, ev.y) and find_in(ov.views, ev.x, ev.y, "on_long_press")
+    else v = app.root and app.root:find(ev.x, ev.y, "on_long_press") end
     if v then v:on_long_press(ev.x, ev.y) end
   elseif t == "swipe" then
     if ov then return end
@@ -630,7 +646,62 @@ end
 
 function ui.quit() app.running = false end
 
+-- ---------------------------------------------------------------- screen stack
+
+--[[ ui.push_screen(view): show another whole screen on top of the current one
+     (an editor, a picker). ui.pop_screen() returns to the screen below,
+     with its overlays, exactly as it was. ]]
+local screens = {}
+function ui.push_screen(view)
+  screens[#screens + 1] = { root = app.root, overlays = app.overlays }
+  app.root = view
+  app.overlays = {}
+  app.drag = nil
+  ui.redraw_all("full")
+end
+
+function ui.pop_screen()
+  local s = table.remove(screens)
+  if not s then return false end
+  app.root, app.overlays, app.drag = s.root, s.overlays, nil
+  ui.redraw_all("full")
+  return true
+end
+
+function ui.screen_depth() return #screens end
+
 -- ---------------------------------------------------------------- helpers
+
+local icon_cache = {}
+--- ui.icon(name, size): a system icon from /usr/share/glyphex/icons (monochrome,
+--- tint it with gx.screen.image(img, x, y, gray)). nil if missing.
+function ui.icon(name, size)
+  local k = name .. "@" .. size
+  local v = icon_cache[k]
+  if v == nil then
+    local img = gx.image.load("/usr/share/glyphex/icons/" .. name .. ".png")
+    v = img and img:fit(size, size) or false
+    icon_cache[k] = v
+  end
+  return v or nil
+end
+
+--- Draw a centred system icon in a rectangle (white background first).
+function ui.draw_icon(name, x, y, w, h, size, gray, bg)
+  if bg ~= false then S.fill(x, y, w, h, bg or ui.WHITE) end
+  local ic = ui.icon(name, size)
+  if ic then S.image(ic, x + (w - ic:width()) // 2, y + (h - ic:height()) // 2, gray or ui.BLACK) end
+end
+
+--- Format a duration in seconds: 3725 -> "1 h 02 min"
+function ui.duration_text(sec, with_seconds)
+  sec = math.max(0, math.floor(sec or 0))
+  local d, h, m, s = sec // 86400, sec // 3600 % 24, sec // 60 % 60, sec % 60
+  if d > 0 then return string.format("%d d %d h %02d min", d, h, m) end
+  if h > 0 then return with_seconds and string.format("%d h %02d min %02d s", h, m, s) or string.format("%d h %02d min", h, m) end
+  if m > 0 then return with_seconds and string.format("%d min %02d s", m, s) or string.format("%d min", m) end
+  return string.format("%d s", s)
+end
 
 --- Format a byte count: 1536 -> "1.5 KB"
 function ui.size_text(n)
@@ -656,4 +727,7 @@ function ui.draw_battery(x, y, w, h, p, charging)
   end
 end
 
+package.loaded.ui = ui
+require("ui_text")        -- ui.Keyboard, ui.TextEdit, ui.edit_text (on-screen keyboard)
+require("ui_status")      -- ui.wifi_state, status-bar helpers shared by home and reading managers
 return ui

@@ -96,6 +96,29 @@ launcher for apps).
 | `ui.after(ms, fn)`, `ui.every(ms, fn)`, `ui.cancel(id)` | timers |
 | `ui.press_feedback(view)` | show a view's pressed state now |
 
+## Text input (on-screen keyboard)
+
+| | |
+|---|---|
+| `ui.edit_text{title, text, placeholder, multiline=true, mask, done_label, hint, max_len, allow_empty, validate=fn(t)->msg, on_done=fn(text), on_cancel}` | a whole screen: Cancel · title · Done, the text, the keyboard |
+| `ui.ask_text{...}` | the same for one line (names, passwords: `mask = true` adds Show/Hide) |
+| `ui.Keyboard{y, on_text, on_backspace, on_delete_word, on_enter, on_move, enter_label}` | the keyboard alone (`ui.Keyboard.HEIGHT`); letters, `123`, `#+=` pages, shift (double tap: caps lock), hold a key for accents (é, ñ, ß …), hold backspace to delete a word, ‹ › move the cursor |
+| `ui.TextEdit{x, y, w, h, text, font, multiline, mask, placeholder, on_change}` | text with a cursor: tap to place it, swipe up/down to scroll; `:insert(s)`, `:backspace()`, `:move(d)`, `:set_text(s)` |
+
+Typing uses the 4-gray `"typing"` refresh; the text is redrawn crisply 1 s
+after the last key.
+
+## Screens and status
+
+| | |
+|---|---|
+| `ui.push_screen(view)` / `ui.pop_screen()` | a whole screen on top of the current one, which comes back exactly as it was |
+| `ui.StatusCluster{x, y, w, h, items={"clock","wifi","light","battery"}}` | right-aligned status icons; tap Wi-Fi = on/off, light/battery = panels |
+| `ui.wifi_toggle()`, `ui.battery_popover(r)`, `ui.light_popover(r)` | the same actions directly |
+| `ui.every_minute(fn)` | for clocks |
+| `ui.icon(name, size)`, `ui.draw_icon(name, x, y, w, h, size, gray)` | system icons from `/usr/share/glyphex/icons` (back, close, wifi, wifi_off, sun, bookmark, note, highlight, dictionary, search, star, pen, eraser, undo, redo, save, trash, plus, folder, lock, usb, computer, shift, backspace, enter …) |
+| `ui.duration_text(sec, with_seconds)`, `ui.hours_minutes(min)` | "1 h 02 min 33 s" |
+
 ## Helpers
 
 `ui.size_text(bytes)` → "1.5 MB" · `ui.draw_battery(x, y, w, h, percent, charging)`.

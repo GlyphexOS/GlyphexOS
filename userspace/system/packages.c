@@ -4,6 +4,7 @@
  */
 #define LOG_TAG "packages"
 #include <glyphex/packages.h>
+#include <glyphex/settings.h>
 #include <glyphex/paths.h>
 #include <glyphex/zip.h>
 #include <glyphex/vfs.h>
@@ -110,6 +111,64 @@ static void parse_manifest(struct package *p, char *text)
     }
 }
 
+/* settings.ini: the settings a package (reading manager) declares, in display
+ * order. A section named after a system key ("reading.font") means the
+ * package uses that system setting; any other name is its own setting
+ * (stored as pkg.<id>.<name>). See docs/sdk/reading-managers.md. */
+static void parse_settings(const struct package *p, char *text)
+{
+    struct pkg_setting_decl *d = calloc(48, sizeof(*d));
+    if (!d) return;
+    int n = -1;
+    char uses[512] = "";
+    for (char *line = text, *next; line; line = next) {
+        next = strchr(line, '\n');
+        if (next) *next++ = '\0';
+        char *l = trim(line);
+        if (!*l || *l == '#' || *l == ';') continue;
+        if (*l == '[') {
+            char *e = strchr(l, ']');
+            if (!e || n + 1 >= 48) { n = 48; continue; }
+            *e = 0;
+            n++;
+            memset(&d[n], 0, sizeof(d[n]));
+            setf(d[n].key, sizeof(d[n].key), trim(l + 1));
+            d[n].type = SETTING_BOOL;
+            d[n].step = 1;
+            if (!strncmp(d[n].key, "reading.", 8)) {
+                size_t ul = strlen(uses);
+                ksnprintf(uses + ul, sizeof(uses) - ul, "%s%s", ul ? "," : "", d[n].key);
+            }
+            continue;
+        }
+        if (n < 0 || n >= 48) continue;
+        char *eq = strchr(l, '=');
+        if (!eq) continue;
+        *eq = '\0';
+        char *k = trim(l), *v = trim(eq + 1);
+        struct pkg_setting_decl *x = &d[n];
+        if (!strcmp(k, "label")) setf(x->label, sizeof(x->label), v);
+        else if (!strcmp(k, "help")) setf(x->help, sizeof(x->help), v);
+        else if (!strcmp(k, "section")) setf(x->section, sizeof(x->section), v);
+        else if (!strcmp(k, "unit")) setf(x->unit, sizeof(x->unit), v);
+        else if (!strcmp(k, "default")) setf(x->def, sizeof(x->def), v);
+        else if (!strcmp(k, "options")) setf(x->options, sizeof(x->options), v);
+        else if (!strcmp(k, "min")) x->min = atoi(v);
+        else if (!strcmp(k, "max")) x->max = atoi(v);
+        else if (!strcmp(k, "step")) x->step = atoi(v);
+        else if (!strcmp(k, "type")) {
+            if (!strcasecmp(v, "bool")) x->type = SETTING_BOOL;
+            else if (!strcasecmp(v, "int")) x->type = SETTING_INT;
+            else if (!strcasecmp(v, "enum")) x->type = SETTING_ENUM;
+            else if (!strcasecmp(v, "text")) x->type = SETTING_TEXT;
+            else LOGW("%s: settings.ini: unknown type '%s' for %s", p->id, v, x->key);
+        }
+    }
+    if (n >= 48) n = 47;
+    settings_register_package(p->id, d, n + 1, uses);
+    free(d);
+}
+
 static void load_one(const char *path, enum pkg_type expect)
 {
     if (npkgs >= MAX_PACKAGES) return;
@@ -149,6 +208,11 @@ static void load_one(const char *path, enum pkg_type expect)
             else if (!p->error[0] && p->type != expect)
                 ksnprintf(p->error, sizeof(p->error), "is a %s but installed in the %s folder",
                           packages_type_name(p->type), packages_type_name(expect));
+        }
+        if (!p->error[0]) {
+            settings_unregister_package(p->id);
+            char *si = zip_read_name(z, "settings.ini", NULL);
+            if (si) { parse_settings(p, si); free(si); }
         }
         zip_close(z);
     }

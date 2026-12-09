@@ -57,16 +57,16 @@ function R:set_geometry()
   local o = self.opts
   local m = MARGINS[o.margins] or MARGINS.normal
   self.x0 = m
-  self.y0 = HEADER
+  self.y0 = o.header_h or HEADER
   self.tw = W - 2 * m
-  self.th = H - HEADER - FOOTER
+  self.th = H - self.y0 - (o.footer_h or FOOTER)
   self.ctx = {
     width = self.tw, height = self.th, px = o.px, spacing = o.spacing, family = o.family, darken = o.darken,
     justify = o.justify, hyphenate = o.hyphenate, publisher = o.publisher,
     image_size = function(href) return self:image_size(href) end,
   }
   self.signature = table.concat({ o.family, o.px, o.spacing, o.margins, tostring(o.justify), tostring(o.hyphenate),
-                                  tostring(o.publisher), o.darken }, "|")
+                                  tostring(o.publisher), o.darken, self.y0, self.th }, "|")
 end
 
 -- ---------------------------------------------------------------- resources
@@ -323,19 +323,46 @@ end
 
 -- ---------------------------------------------------------------- drawing
 
-function R:draw(night)
+-- marks: { {w0, w1, style = "gray"|"underline"|"box"|"select", note = bool}, ... } for this chapter
+function R:draw(night, marks)
   local fg, bg = night and 255 or 0, night and 0 or 255
   S.fill(0, 0, W, H, bg)
   local ch = self:chapter(self.cur.spine)
   local page = ch.pages[self.cur.page]
   self.hit = {}
+  self.words = {}               -- { x, y, w, h, word, text } for selection and look-up
+  marks = marks or {}
+  local function mark_of(word)
+    local found
+    for _, m in ipairs(marks) do
+      if word and word >= m.w0 and word <= m.w1 then
+        if m.style == "select" then return m end
+        found = found or m
+      end
+    end
+    return found
+  end
   if page then
     local boxes = ch.flow.boxes
     local y = self.y0
     for k = page.first, page.last do
       local b = boxes[k]
       if b.kind == "line" then
-        for _, f in ipairs(b.frags) do
+        -- backgrounds of highlighted words first (text is drawn over them)
+        local note_here = false
+        for i, f in ipairs(b.frags) do
+          local m = not f.invisible and mark_of(f.word)
+          if m then
+            local x0 = math.floor(self.x0 + f.x)
+            local nxt = b.frags[i + 1]
+            local x1 = math.floor(self.x0 + f.x + f.w + 0.5)
+            if nxt and nxt.word and nxt.word >= m.w0 and nxt.word <= m.w1 then x1 = math.floor(self.x0 + nxt.x + 0.5) end
+            if m.style == "gray" then S.fill(x0, y + 2, x1 - x0, b.h - 4, night and 0x55 or 0xCC)
+            elseif m.style == "select" then S.fill(x0, y + 2, x1 - x0, b.h - 4, night and 0x77 or 0xAA) end
+            if m.note and f.word == m.w1 then note_here = true end
+          end
+        end
+        for i, f in ipairs(b.frags) do
           if not f.invisible then
             local fy = math.floor(y + b.base - f.font:ascent() - f.rise + 0.5)
             S.text(self.x0 + f.x, fy, f.text, f.font, fg)
@@ -343,7 +370,31 @@ function R:draw(night)
               S.fill(math.floor(self.x0 + f.x), y + b.base + 3, math.floor(f.w + 0.5), 2, night and 200 or 90)
               self.hit[#self.hit + 1] = { x = self.x0 + f.x, y = y, w = f.w, h = b.h, link = f.link }
             end
+            local m = mark_of(f.word)
+            if m and (m.style == "underline" or m.style == "box" or m.style == "select") then
+              local x0 = math.floor(self.x0 + f.x)
+              local nxt = b.frags[i + 1]
+              local x1 = math.floor(self.x0 + f.x + f.w + 0.5)
+              if nxt and nxt.word and nxt.word >= m.w0 and nxt.word <= m.w1 then x1 = math.floor(self.x0 + nxt.x + 0.5) end
+              if m.style == "box" then
+                S.fill(x0, y + 1, x1 - x0, 2, fg); S.fill(x0, y + b.h - 3, x1 - x0, 2, fg)
+                if f.word == m.w0 and (i == 1 or b.frags[i - 1].word ~= f.word) then S.fill(x0, y + 1, 2, b.h - 2, fg) end
+                if f.word == m.w1 and (not nxt or nxt.word ~= f.word) then S.fill(x1 - 2, y + 1, 2, b.h - 2, fg) end
+              else
+                S.fill(x0, y + b.base + 4, x1 - x0, m.style == "select" and 4 or 3, fg)
+              end
+            end
+            if f.word then
+              self.words[#self.words + 1] = { x = self.x0 + f.x, y = y, w = f.w, h = b.h, word = f.word, text = f.text }
+            end
           end
+        end
+        if note_here then                          -- note sign in the right margin
+          local mx = W - math.max(10, self.x0 // 2) - 8
+          S.fill(mx, y + b.h // 2 - 9, 16, 18, fg)
+          S.fill(mx + 3, y + b.h // 2 - 5, 10, 2, bg)
+          S.fill(mx + 3, y + b.h // 2 - 1, 10, 2, bg)
+          S.fill(mx + 3, y + b.h // 2 + 3, 7, 2, bg)
         end
       elseif b.kind == "image" then
         local img = self:image(b.href, b.w, b.h)
@@ -358,6 +409,45 @@ function R:draw(night)
       y = y + b.h
     end
   end
+end
+
+-- the word under (x, y) (after draw): { word, text, x, y, w, h } or nil
+function R:word_at(x, y, slack)
+  slack = slack or 0
+  local best, bd
+  for _, wd in ipairs(self.words or {}) do
+    if y >= wd.y - slack and y < wd.y + wd.h + slack then
+      local d = x < wd.x and wd.x - x or (x > wd.x + wd.w and x - wd.x - wd.w or 0)
+      if d <= slack + 4 and (not bd or d < bd) then best, bd = wd, d end
+    end
+  end
+  return best
+end
+
+-- the text of words a..b on the current page (hyphenated words joined again)
+function R:words_text(a, b)
+  local parts, last_word = {}, nil
+  for _, wd in ipairs(self.words or {}) do
+    if wd.word >= a and wd.word <= b then
+      local t = wd.text
+      if last_word == wd.word then
+        if parts[#parts]:sub(-1) == "-" then parts[#parts] = parts[#parts]:sub(1, -2) end
+        parts[#parts] = parts[#parts] .. t
+      else
+        parts[#parts + 1] = t
+      end
+      last_word = wd.word
+    end
+  end
+  return (table.concat(parts, " "):gsub("%s+", " "))
+end
+
+-- first and last word of the current page
+function R:page_words()
+  local ch = self:chapter(self.cur.spine)
+  local p = ch.pages[self.cur.page]
+  local nxt = ch.pages[self.cur.page + 1]
+  return p and p.word or 0, nxt and (nxt.word - 1) or math.huge
 end
 
 -- the link under (x, y), with some slack for fingers
