@@ -8,6 +8,7 @@
  * power off. Drawn in C so it works even when every package is broken.
  */
 #define LOG_TAG "bootmenu"
+void system_restart(void) __attribute__((noreturn));
 #include <glyphex/ui.h>
 #include <glyphex/gfx.h>
 #include <glyphex/fb.h>
@@ -159,6 +160,7 @@ void hwstatus_screen(void)
         struct input_event ev;
         if (!input_wait(&ev, 1000)) continue;
         if (ev.type == EV_POWER_LONG) system_shutdown("power button held");
+        if (ev.type == EV_POWER_RESTART) system_restart();
         if (ev.type == EV_BATTERY) { bootscreen_update_battery(); continue; }
         if (ev.type != EV_TOUCH_DOWN) continue;
         const struct button *t = bootscreen_test_button(), *b = bootscreen_back_button();
@@ -222,6 +224,7 @@ const struct package *bootmenu_run(bool allow_autostart, const char *error)
         }
         if (!got) continue;
         if (ev.type == EV_POWER_LONG) system_shutdown("power button held");
+        if (ev.type == EV_POWER_RESTART) system_restart();
         if (ev.type == EV_BATTERY) { ui_draw_battery(fb_width() - M + 6, 30); fb_refresh(FB_TEXT); continue; }
         if (ev.type != EV_TOUCH_DOWN) continue;
         if (counting) {                               /* any tap stops the countdown */

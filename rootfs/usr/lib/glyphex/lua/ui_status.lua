@@ -99,15 +99,17 @@ local function hm(min)
 end
 ui.hours_minutes = hm
 
---- Text for the battery state ("About 9 h 40 min left").
+--- Text for the battery state ("Charging", "About 9 h 40 min left", the reason
+--- charging is paused, ...).
 function ui.battery_text(bat, stats)
   if not bat then return "Battery not readable" end
+  if bat.note and bat.note ~= "" then return bat.note end
   if bat.full then return "Fully charged" end
   if bat.charging then
     local m = stats and stats.charge_minutes
     return m and m > 0 and ("Charging, full in about " .. hm(m)) or "Charging"
   end
-  if bat.usb then return "Connected to USB" end
+  if bat.plugged or bat.usb then return "Plugged in" end
   local m = stats and stats.ready and stats.minutes_left or bat.minutes_left
   if m and m >= 0 then return "About " .. hm(m) .. " left" end
   return "On battery"
@@ -118,36 +120,45 @@ function ui.battery_popover(anchor)
   local stats = gx.power.battery_stats and gx.power.battery_stats() or nil
   local rows = {}
   local function row(label, value) rows[#rows + 1] = { label, value } end
+  local plugged = bat.plugged or bat.usb
+  -- time
+  if bat.charging then
+    local m = stats and stats.charge_minutes
+    row("Time to full", m and m > 0 and ("about " .. hm(m)) or "Calculating…")
+  elseif plugged then
+    row("Time left", bat.paused and "Not charging while paused (running on the cable)" or "Running on the cable")
+  elseif stats and stats.ready then
+    row("Time left", "about " .. (hm(stats.minutes_left) or "–") .. " (learned from your use)")
+    if stats.standby_days then row("Asleep, lasts about", string.format("%d days", stats.standby_days)) end
+  else
+    local m = bat.minutes_left
+    local p = stats and stats.learn_progress or 0
+    row("Time left", (m and m >= 0) and string.format("about %s right now · learning your use (%d%%)", hm(m), p)
+                     or string.format("Calculating… (learning your use: %d%%)", p))
+  end
   if stats then
-    if bat.charging or bat.usb then
-      row("Time left", "–")
-    elseif stats.ready then
-      row("Time left (learned)", hm(stats.minutes_left) or "–")
-      if stats.standby_days then row("Asleep, lasts about", string.format("%d days", stats.standby_days)) end
-    else
-      row("Time left", (hm(bat.minutes_left) and ("~" .. hm(bat.minutes_left) .. ", ") or "") ..
-          string.format("learning (%d%%)", stats.learn_progress or 0))
-    end
     if stats.health then
-      row("Battery health", string.format("%d%%  (%d of %d mAh)", stats.health, stats.capacity_mah or 0,
-          stats.design_mah or 0))
+      row("Battery health", string.format("%d%%  (%d of %d mAh)", stats.health, stats.capacity_mah or 0, stats.design_mah or 0))
     else
       row("Battery health", string.format("Calculating… (%d%%)", stats.health_progress or 0))
     end
-    if stats.drain_pct_per_hour then
+    if stats.drain_pct_per_hour and not plugged then
       row("Use while reading", string.format("%.1f%% per hour", stats.drain_pct_per_hour))
     end
+  end
+  if bat.charge_limit and bat.charge_limit < 100 then
+    row("Charging limit", string.format("Stops at %d %% (Settings > Power & battery)", bat.charge_limit))
   end
   local H0 = 270
   local h = H0 + #rows * 74 + 20
   ui.popover{
-    anchor = anchor, w = 700, h = h,
+    anchor = anchor, w = 720, h = h,
     draw = function(r)
       local fb = ui.font(64, true)
       ui.draw_battery(r.x + 40, r.y + 44, 190, 92, bat.percent, bat.charging)
       S.text(r.x + 270, r.y + 40 + (92 - fb:height()) // 2, bat.percent .. "%", fb)
       S.text(r.x + 40, r.y + 168, "Battery", ui.font(28, true))
-      S.text_ellipsis(r.x + 40, r.y + 208, ui.battery_text(bat, stats), ui.font(28), r.w - 80, ui.DARK)
+      S.text_wrap(r.x + 40, r.y + 208, ui.battery_text(bat, stats), ui.font(26), r.w - 80, 2, 2, bat.paused and ui.BLACK or ui.DARK)
       local fl, fv = ui.font(24, true), ui.font(26)
       for i, rw in ipairs(rows) do
         local y = r.y + H0 + (i - 1) * 74

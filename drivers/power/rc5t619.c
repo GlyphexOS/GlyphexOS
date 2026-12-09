@@ -147,6 +147,10 @@ int rc5t619_init(void)
     LOGI("power-on history 0x%02x (%s)", pon, bit_list(pon));
     LOGI("power-off history 0x%02x (%s)", poff, bit_list(poff));
     LOGI("SLPCNT=0x%02x REPCNT=0x%02x WATCHDOG=0x%02x", slp, rep, wdt);
+    uint8_t pts = 0;
+    i2c_read_reg(bus, ADDR, R_PWRONTIMSET, &pts);
+    LOGI("PWRONTIMSET=0x%02x (hardware long-press power-off: %s, press time code %u; GlyphexOS restarts at a 7 s hold)",
+         pts, (pts & 0x08) ? "enabled" : "disabled", (pts >> 4) & 7);
     rc5t619_log_regulators();
 
     /* Make sure the fuel gauge runs (the stock kernel enables it too). */
@@ -236,9 +240,27 @@ int rc5t619_read_battery(struct battery_info *bi)
      * reports it; the charge-status line says "charging" directly. */
     bool vbus = usb_vbus_present();
     if (vbus && !bi->adapter_power) bi->usb_power = true;
-    if (vbus && !bi->charge_full && (gpio_get(PIN_CHG) == 0 || bi->current_ma > 20)) bi->charging = true;
-    if (bi->charging && bi->percent >= 100 && bi->current_ma < 20) bi->charge_full = true;
+    if (!vbus && !bi->adapter_power) bi->usb_power = false;     /* PMIC flag can lag the cable */
+    /* Charging = the PMIC is in a charge phase, or current really flows in.
+     * (0.4.1 also trusted the cable alone and the status line, and kept
+     * showing "charging" after a computer stopped supplying power.) */
+    if (!bi->usb_power && !bi->adapter_power) bi->charging = false;
+    else if (!bi->charging && bi->current_ma > 30) bi->charging = true;
+    if (bi->charging && bi->percent >= 100 && bi->current_ma < 30) { bi->charging = false; bi->charge_full = true; }
     return 0;
+}
+
+/* Charging on/off (the system keeps running from USB either way). */
+void rc5t619_set_charging(bool on)
+{
+    if (!present) return;
+    uint8_t c1 = 0;
+    if (i2c_read_reg(bus, ADDR, R_CHGCTL1, &c1)) return;
+    uint8_t n = on ? (uint8_t)(c1 | 0x03) : (uint8_t)(c1 & ~0x03);
+    if (n != c1) {
+        i2c_write_reg(bus, ADDR, R_CHGCTL1, n);
+        LOGI("charger: charging %s (CHGCTL1 0x%02x -> 0x%02x)", on ? "enabled" : "paused", c1, n);
+    }
 }
 
 /* USB input current limit: 500 mA for a computer, more for a wall charger. */
@@ -252,7 +274,6 @@ void rc5t619_set_usb_current(int ma)
     if (nv != v) i2c_write_reg(bus, ADDR, R_REGISET2, nv);
     uint8_t c1 = 0, st = 0, det = 0;
     i2c_read_reg(bus, ADDR, R_CHGCTL1, &c1);
-    if ((c1 & 0x03) != 0x03) i2c_write_reg(bus, ADDR, R_CHGCTL1, c1 | 0x03);
     i2c_read_reg(bus, ADDR, R_CHGSTATE, &st);
     i2c_read_reg(bus, ADDR, R_GCHGDET, &det);
     LOGI("charger: USB input limit %d mA (REGISET2 0x%02x -> 0x%02x), CHGSTATE 0x%02x (%s), GCHGDET 0x%02x", (n + 1) * 100,

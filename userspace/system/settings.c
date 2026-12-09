@@ -84,6 +84,7 @@ void light_restore(void) { apply_light(NULL); }
 /* ------------------------------------------------------------ apply hooks */
 
 static void apply_refresh(const char *v) { (void)v; if (epdc_ready()) fb_load_policy_config(); }
+static void apply_charge_limit(const char *v) { (void)v; powermon_poke(); }
 static void apply_led(const char *v)
 {
     if (atoi(v)) led_heartbeat_start();
@@ -103,6 +104,7 @@ static int info_battery_status(char *b, size_t n)
 {
     struct pm_status s;
     if (!powermon_status(&s)) return ksnprintf(b, n, "fuel gauge not readable");
+    if (s.note && s.note[0]) return ksnprintf(b, n, "%s", s.note);
     if (s.full) return ksnprintf(b, n, "Fully charged");
     if (s.charging) return ksnprintf(b, n, "Charging (%d mA)", s.current_ma);
     if (s.usb) return ksnprintf(b, n, "Connected to USB, not charging");
@@ -529,6 +531,10 @@ static const struct setting_option o_ftp_mode[] = {
     { "never", "Always off", NULL, "No file access over Wi-Fi" }, { 0, 0 } };
 static const struct setting_option o_ftp_port[] = {
     { "21", "21 (standard)" }, { "2121", "2121" }, { 0, 0 } };
+static const struct setting_option o_charge_limit[] = {
+    { "100", "Charge to 100 %" },
+    { "80", "Stop at 80 %", NULL, "The battery lasts more years; about 20 % less reading time per charge" },
+    { 0, 0 } };
 static const struct setting_option o_countdown[] = {
     { "0", "Start immediately" }, { "2", "2 seconds" }, { "3", "3 seconds" }, { "5", "5 seconds" },
     { "10", "10 seconds" }, { "-1", "Always wait" }, { 0, 0 } };
@@ -662,6 +668,10 @@ static const struct setting table[] = {
       .info = info_battery_learned),
     S(.key = "battery.health", .category = "power", .label = "Battery health", .type = SETTING_INFO,
       .info = info_battery_health),
+    S(.key = "battery.charge_limit", .category = "power", .label = "Charging limit",
+      .help = "Charging always stops at 100 % and when the battery is too warm or cold. Stopping at 80 % "
+              "slows down battery wear.", .type = SETTING_ENUM, .options = o_charge_limit, .def = "100",
+      .apply = apply_charge_limit),
     S(.key = "power.sleep_after", .category = "power", .label = "Go to sleep",
       .help = "Sleep after this long without use. Press the power button to wake.",
       .type = SETTING_ENUM, .options = o_sleep, .def = "10"),

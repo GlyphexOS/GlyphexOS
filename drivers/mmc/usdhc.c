@@ -256,6 +256,7 @@ static int wait_buffer(struct usdhc *h, struct mmc_data *d, uint32_t b)
         }
         if (rd(h, PRES_STATE) & need)
             return 0;
+        if (uptime_us() - t0 > 2000) msleep(1);       /* a slow or stuck card must not spin the CPU */
         if (uptime_us() - t0 > DATA_TIMEOUT_US) {
             ksnprintf(h->last_err, sizeof(h->last_err), "data %s timeout PRES=%08lx",
                       d->write ? "write" : "read", (unsigned long)rd(h, PRES_STATE));
@@ -300,6 +301,7 @@ static int pio_transfer(struct usdhc *h, struct mmc_data *d)
                  (unsigned long)rd(h, INT_STATUS));
             return -1;
         }
+        if (uptime_us() - t0 > 2000) msleep(1);
         if (uptime_us() - t0 > BUSY_TIMEOUT_US) {
             ksnprintf(h->last_err, sizeof(h->last_err), "transfer-complete timeout");
             LOGE("%s: transfer-complete timeout (INT=0x%08lx PRES=0x%08lx)", h->name,

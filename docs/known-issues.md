@@ -1,5 +1,28 @@
 # Known Issues & Hard Problems
 
+## 0.4.2 — fixes after the 0.4.1 hardware run
+
+- **Wi-Fi**: 0.4.1 got the chip running (firmware started, real MAC from the
+  eFuse) but heard no networks and pegged the CPU. The receivers were never
+  switched on (the vendor's `BBTurnOnBlock_8188F` sets register 0x800 bits
+  24/25 after the baseband table); the 20 MHz setup, LC calibration of the RF
+  synthesizer, interrupt mask and other post-table steps were missing. Block
+  reads of baseband registers time out on this chip, so every channel change
+  waited 2 s in a busy loop: baseband reads now use byte transfers, and the SD
+  host driver sleeps instead of spinning while it waits. Scans log how many
+  frames arrived and dump the receive registers if none did.
+- **Charging display**: "charging" now comes from the PMIC charge phase or
+  current actually flowing in (not from the cable alone, which kept showing
+  charging after a computer stopped supplying power); the battery is read
+  every 2 s while plugged in and right away on plug/unplug; the first 8 s
+  after plugging in show charging while the PMIC starts.
+- **Charge safety and limit**: the PMIC stops at 100 % by itself; charging is
+  also paused above 45 C / below 0 C, and optionally at 80 % (Settings >
+  Power & battery > Charging limit). The battery panel says why it is paused,
+  shows "Time to full" while charging and "Calculating…" instead of a dash.
+- **Power button**: hold 2 s and release = power off; keep holding to 7 s =
+  restart (a banner explains it after 2 s).
+
 ## 0.4.1 — fixes after the first 0.4.0 hardware run
 
 - **Wi-Fi never started**: the driver sent a multi-byte SDIO transfer (CMD53)
