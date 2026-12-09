@@ -582,9 +582,13 @@ local function series_page(entry)
     return r
   end
   view:add(pager)
-  -- covers: the continue card and (for books) the visible rows
-  if head.card then
-    load_covers({ { path = head.card.book.path, w = 84, h = 120, redraw = function() head:draw() end } })
+  -- covers: the continue card (its first page for manga chapters) and, for
+  -- books, the visible rows. (head.card only exists once the header has been
+  -- drawn, so the book is looked up here: 0.4.2 never loaded this cover.)
+  local nxt
+  for _, b in ipairs(s.books) do if b.path == s.continue then nxt = b end end
+  if nxt and nxt.has_cover then
+    load_covers({ { path = nxt.path, w = 84, h = 120, redraw = function() head:draw() end } })
   end
   return view
 end

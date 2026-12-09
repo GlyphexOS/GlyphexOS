@@ -163,11 +163,12 @@ local function open_canvas(name)
   local function redraw_bar() screen.children[1]:draw(); ui.request_refresh("fast") end
 
   local items = {
-    { id = "back", icon = "back", w = 96 },
-    { id = "pen1", label = "S", w = 96 }, { id = "pen2", label = "M", w = 96 }, { id = "pen3", label = "L", w = 96 },
-    { id = "eraser", icon = "eraser", w = 110 },
-    { id = "undo", icon = "undo", w = 96 }, { id = "redo", icon = "redo", w = 96 },
-    { id = "clear", icon = "trash", w = 96 }, { id = "save", icon = "save", w = 120, filled = true },
+    { id = "back", icon = "back", w = 88 },
+    { id = "pen1", label = "S", w = 84 }, { id = "pen2", label = "M", w = 84 }, { id = "pen3", label = "L", w = 84 },
+    { id = "eraser", icon = "eraser", w = 96 },
+    { id = "undo", icon = "undo", w = 88 }, { id = "redo", icon = "redo", w = 88 },
+    { id = "refresh", icon = "refresh", w = 88 },
+    { id = "clear", icon = "trash", w = 88 }, { id = "save", icon = "save", w = 104, filled = true },
   }
   function Bar:draw_self()
     S.fill(0, 0, W, BAR, ui.WHITE)
@@ -206,6 +207,10 @@ local function open_canvas(name)
         elseif id == "redo" and #redo > 0 then
           strokes[#strokes + 1] = table.remove(redo); dirty = true
           draw_canvas(); self:draw(); ui.request_refresh("text")
+        elseif id == "refresh" then
+          -- a full flashing refresh clears the e-ink ghosts erased lines leave behind;
+          -- only on request, never automatically while drawing
+          draw_canvas(); self:draw(); ui.request_refresh("full")
         elseif id == "clear" then
           ui.dialog{ title = "Clear the page?", text = "Undo brings the drawing back.",
             buttons = { { label = "Cancel" }, { label = "Clear", on_tap = function()

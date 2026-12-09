@@ -18,6 +18,13 @@ ui.W, ui.H = gx.screen.width(), gx.screen.height()
 ui.BLACK, ui.DARK, ui.GRAY, ui.LIGHT, ui.WHITE = gx.BLACK, gx.DARK, gx.GRAY, gx.LIGHT, gx.WHITE
 ui.MID = 0x77
 
+--[[ Dark mode for menus, dialogs and screens: while ui.dark is true, overlays
+     and screens draw with inverted colours (gx.screen.set_invert), so code
+     written for black on white needs no changes. A view or overlay with
+     no_dark = true (e.g. a book page that does its own night mode) is left
+     alone. Pictures (covers) are not inverted. ]]
+ui.dark = false
+
 ui.theme = {
   margin = 40,        -- outer page margin
   pad = 20,           -- inner padding
@@ -79,12 +86,36 @@ function View:contains(x, y)
   return not self.hidden and x >= self.x and y >= self.y and x < self.x + self.w and y < self.y + self.h
 end
 
+-- is this view drawn dark? (inside a themed screen or overlay, while ui.dark)
+local function themed(v)
+  if not ui.dark then return false end
+  while v do
+    if v.no_dark then return false end
+    if v._themed or v._ov then return true end
+    v = v.parent
+  end
+  return false
+end
+ui.themed = themed
+
+--- Run fn with inverted colours when ui.dark is on (for drawing outside views).
+function ui.paint_dark(fn, ...)
+  if not ui.dark then return fn(...) end
+  local old = S.set_invert(true)
+  local ok, err = pcall(fn, ...)
+  S.set_invert(old)
+  if not ok then error(err, 0) end
+end
+
 --- Draw this view and its children (does not refresh the screen).
 function View:draw()
   if self.hidden then return end
+  local old
+  if themed(self) then old = S.set_invert(true) end
   if self.bg then S.fill(self.x, self.y, self.w, self.h, self.bg) end
   if self.draw_self then self:draw_self() end
   for _, c in ipairs(self.children) do c:draw() end
+  if old ~= nil then S.set_invert(old) end
 end
 
 --- Redraw now and ask the run loop for a refresh of the given kind.
@@ -160,19 +191,23 @@ function Button:init()
 end
 
 function Button:draw_self(pressed)
-  local filled = (self.style == "filled") ~= (pressed == true)
+  if self.disabled then pressed = false end
+  local filled = (self.style == "filled") ~= (pressed == true) and not self.disabled
   local bg, fg = filled and ui.BLACK or ui.WHITE, filled and ui.WHITE or ui.BLACK
+  if self.disabled then fg = ui.LIGHT end
   if self.style == "flat" and not pressed then
     if self.label == "" and not self.icon then return end      -- invisible hit area
     S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
   else
     S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
     S.rrect(self.x, self.y, self.w, self.h, self.radius, bg)
-    if not filled then S.rrect_outline(self.x, self.y, self.w, self.h, self.radius, 3, ui.BLACK) end
+    if not filled then S.rrect_outline(self.x, self.y, self.w, self.h, self.radius, 3, self.disabled and ui.LIGHT or ui.BLACK) end
   end
   local tw = self.font:width(self.label or "")
   local ix = 0
-  if self.icon then ix = self.icon:width() + 14 end
+  -- the gap between icon and label only when there is a label (icon-only
+  -- buttons were 7 px left of centre)
+  if self.icon then ix = self.icon:width() + (tw > 0 and 14 or 0) end
   local x = self.x + (self.w - tw - ix) // 2
   if self.icon then
     S.image(self.icon, x, self.y + (self.h - self.icon:height()) // 2, fg)
@@ -184,8 +219,11 @@ end
 
 --- Show the pressed state at once (fast black/white update).
 function ui.press_feedback(v)
-  if v.draw_self then
+  if v.draw_self and not v.disabled then
+    local old
+    if themed(v) then old = S.set_invert(true) end
     v:draw_self(true)
+    if old ~= nil then S.set_invert(old) end
     S.refresh_sync("fast")
   end
 end
@@ -499,6 +537,7 @@ end
 
 --- Set the root view (a whole screen) and redraw it with a full refresh.
 function ui.set_root(view)
+  if view then view._themed = true end
   app.root = view
   app.overlays = {}
   ui.redraw_all("full")
@@ -507,13 +546,31 @@ end
 --- Redraw root and overlays.
 function ui.redraw_all(kind)
   if not app.root then return end
-  S.clear(ui.WHITE)
+  S.clear(themed(app.root) and ui.BLACK or ui.WHITE)
   app.root:draw()
   for _, ov in ipairs(app.overlays) do ov.draw() end
   ui.request_refresh(kind or "text")
 end
 
+-- Overlays draw dark while ui.dark is on: their draw function runs with
+-- inverted colours and their views know which overlay they belong to.
+local function theme_overlay(ov)
+  if ov._wrapped then return end
+  ov._wrapped = true
+  local inner = ov.draw
+  ov.draw = function(...)
+    for _, v in ipairs(ov.views or {}) do v._ov = ov end
+    for _, v in ipairs(ov.buttons or {}) do v._ov = ov end
+    if not ui.dark or ov.no_dark then return inner(...) end
+    local old = S.set_invert(true)
+    local ok, err = pcall(inner, ...)
+    S.set_invert(old)
+    if not ok then error(err, 0) end
+  end
+end
+
 function ui.open_overlay(ov)
+  theme_overlay(ov)
   app.overlays[#app.overlays + 1] = ov
   ov.draw()
   ui.request_refresh("text")
@@ -562,6 +619,7 @@ local function overlay_open(ov)
 end
 
 local function tap_view(v, x, y, ov)
+  if v.disabled then return end
   local root = app.root
   local is_button = getmetatable(v) == Button and v.feedback ~= false
   if is_button then ui.press_feedback(v) end
@@ -590,7 +648,14 @@ local function dispatch(ev, handlers)
     local v
     if ov then v = inside(ov, ev.x, ev.y) and find_in(ov.views, ev.x, ev.y, "on_long_press")
     else v = app.root and app.root:find(ev.x, ev.y, "on_long_press") end
-    if v then v:on_long_press(ev.x, ev.y) end
+    if v then v:on_long_press(ev.x, ev.y)
+    elseif ov and ov.on_long_press then ov.on_long_press(ev.x, ev.y) end
+    -- an overlay opened by the hold (a text selection) may follow the finger
+    -- until it is lifted: on_hold_drag(phase, x, y), phase "move" | "up"
+    local now = ui.top_overlay()
+    if now and now ~= ov and now.on_hold_drag then
+      app.drag = { on_drag = function(_, phase, x, y) if phase ~= "down" then now.on_hold_drag(phase, x, y) end end }
+    end
   elseif t == "swipe" then
     if ov then return end
     local v = app.root and app.root:find(ev.x0, ev.y0, "on_swipe")
@@ -653,6 +718,7 @@ function ui.quit() app.running = false end
      with its overlays, exactly as it was. ]]
 local screens = {}
 function ui.push_screen(view)
+  if view then view._themed = true end
   screens[#screens + 1] = { root = app.root, overlays = app.overlays }
   app.root = view
   app.overlays = {}

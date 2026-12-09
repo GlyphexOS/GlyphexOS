@@ -32,9 +32,13 @@ static bool may_draw(lua_State *L)
     return true;
 }
 
+/* Colours of drawing calls. With gx.screen.set_invert(true) every colour is
+ * mapped to 255 - gray, so menus written for black on white draw dark. */
 static int gray_arg(lua_State *L, int i, int def)
 {
-    return (int)CLAMP(luaL_optinteger(L, i, def), 0, 255);
+    int g = (int)CLAMP(luaL_optinteger(L, i, def), 0, 255);
+    struct gx_proc *p = proc_of(L);
+    return p && p->invert_colors ? 255 - g : g;
 }
 
 /* ------------------------------------------------------------ fonts */
@@ -440,6 +444,21 @@ static int s_fill(lua_State *L)
     lua_pushboolean(L, 1);
     return 1;
 }
+static int s_invert(lua_State *L)
+{
+    DRAW_GUARD();
+    fb_invert_rect(IARG(1), IARG(2), IARG(3), IARG(4));
+    lua_pushboolean(L, 1);
+    return 1;
+}
+static int s_set_invert(lua_State *L)
+{
+    struct gx_proc *p = proc_of(L);
+    bool old = p && p->invert_colors;
+    if (p) p->invert_colors = lua_toboolean(L, 1);
+    lua_pushboolean(L, old);
+    return 1;
+}
 static int s_rect(lua_State *L)
 {
     DRAW_GUARD();
@@ -553,7 +572,7 @@ static int s_peek(lua_State *L) { lua_pushinteger(L, fb_peek(IARG(1), IARG(2)));
 
 static const luaL_Reg screen_funcs[] = {
     { "width", s_width }, { "height", s_height }, { "clear", s_clear }, { "fill", s_fill },
-    { "rect", s_rect }, { "rrect", s_rrect }, { "rrect_outline", s_rrect_outline }, { "line", s_line },
+    { "invert", s_invert }, { "set_invert", s_set_invert }, { "rect", s_rect }, { "rrect", s_rrect }, { "rrect_outline", s_rrect_outline }, { "line", s_line },
     { "circle", s_circle }, { "triangle", s_triangle }, { "text", s_text },
     { "text_ellipsis", s_text_ellipsis }, { "text_wrap", s_text_wrap }, { "image", s_image },
     { "refresh", s_refresh }, { "refresh_sync", s_refresh_sync }, { "foreground", s_foreground },

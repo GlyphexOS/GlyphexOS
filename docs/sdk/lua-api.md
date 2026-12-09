@@ -98,6 +98,8 @@ Drawing goes into the framebuffer. Nothing appears until you call
 | `width()`, `height()` | 1072, 1448 |
 | `clear([gray=255])` | fill the screen |
 | `fill(x, y, w, h, [gray=0])` | filled rectangle |
+| `invert(x, y, w, h)` | invert a rectangle (white becomes black): dark mode for menus drawn black on white |
+| `set_invert(on) -> previous` | while on, every colour given to the drawing calls is mapped to 255 - gray (tinted icons too, pictures are not): draw a black-on-white menu in dark mode. Returns the previous state |
 | `rect(x, y, w, h, [thickness=1], [gray=0])` | rectangle outline |
 | `rrect(x, y, w, h, radius, [gray=0])` | filled rounded rectangle |
 | `rrect_outline(x, y, w, h, radius, [thickness=1], [gray=0])` | rounded outline |

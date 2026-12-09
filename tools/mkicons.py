@@ -487,6 +487,15 @@ def sys_computer(c):
     c.rrect(26, 84, 74, 92, 3)
 
 
+@icon(SYS + "refresh.png")
+def sys_refresh(c):
+    # two arcs chasing each other: "redraw the whole screen"
+    c.arc(16, 16, 84, 84, 200, 330, 9)
+    c.poly([(86, 22), (88, 52), (62, 40)])
+    c.arc(16, 16, 84, 84, 20, 150, 9)
+    c.poly([(14, 78), (12, 48), (38, 60)])
+
+
 @icon("packages/notes/icon.png", 192)
 def notes_icon(c):
     c.rrect(4, 4, 96, 96, 22, fill=False, width=6)

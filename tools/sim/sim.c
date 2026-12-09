@@ -397,6 +397,13 @@ bool proc_wait_event(struct gx_proc *p, struct gx_event *ev, int timeout_ms)
             drag_step = drag_n;
             *ev = (struct gx_event){ .type = GXE_DOWN, .x = (int16_t)a, .y = (int16_t)b, .time = t };
             return true;
+        } else if (!strcmp(cmd, "holddrag") && sscanf(line, "%*s %d %d %d %d", &a, &b, &c, &d) == 4) {
+            /* finger down, held (long press), then dragged and lifted */
+            drag[0] = a; drag[1] = b; drag[2] = c; drag[3] = d;
+            drag_step = drag_n;
+            evq[evq_n++] = (struct gx_event){ .type = GXE_LONG_PRESS, .x = (int16_t)a, .y = (int16_t)b, .time = t };
+            *ev = (struct gx_event){ .type = GXE_DOWN, .x = (int16_t)a, .y = (int16_t)b, .time = t };
+            return true;
         } else if (!strcmp(cmd, "battery")) {
             bat.charging = !bat.charging;
             bat.usb = bat.charging;

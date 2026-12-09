@@ -574,6 +574,13 @@ static void push_state_fields(lua_State *L, const char *path)
     if (r) SETF_I("reading_seconds", r->seconds);
 }
 
+static bool in_manga_folder(const char *path)
+{
+    for (const char *p = path; *p; p++)
+        if (*p == '/' && !strncasecmp(p + 1, "manga/", 6)) return true;
+    return false;
+}
+
 static void push_book(lua_State *L, const struct book *b)
 {
     lua_createtable(L, 0, 24);
@@ -581,7 +588,11 @@ static void push_book(lua_State *L, const struct book *b)
     SETF_S("format", b->format); SETF_S("kind", b->kind); SETF_I("size", b->size); SETF_I("mtime", b->mtime);
     SETF_B("has_cover", b->has_cover); SETF_S("language", b->language); SETF_S("folder", b->folder);
     if (b->year) SETF_I("year", b->year);
-    SETF_B("rtl", b->rtl); SETF_B("manga", b->manga);
+    /* Comics kept in a "Manga" folder are manga even when the file says
+     * nothing (KCC files often have no ComicInfo Manga field): with the page
+     * order on "Automatic" they read right to left. */
+    bool manga = b->manga || (!strcmp(b->kind, "comic") && in_manga_folder(b->path));
+    SETF_B("rtl", b->rtl); SETF_B("manga", manga);
     if (b->series[0]) {
         SETF_S("series", b->series);
         if (b->idx_major >= 0) {

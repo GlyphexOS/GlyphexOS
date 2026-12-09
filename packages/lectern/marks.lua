@@ -1,8 +1,9 @@
 --[[
 Lectern: highlights, notes, bookmarks, favourites and the dictionary.
 
-  Hold a word            select it; tap another word to extend the selection;
-                         then Highlight, Note, Look up or ★ Favourite
+  Hold a word            select it; keep the finger down and drag to select
+                         more, or tap another word to extend the selection;
+                         then Highlight, Note, Look up (one word) or ★ Favourite
   Tap a highlight        its note, look up, favourite, change, remove
   Menu > Notes           everything saved in this book; add a note to the
                          page, the chapter or the whole book
@@ -175,11 +176,11 @@ function M.card(o)
     return b
   end
   if pages > 1 then
-    btn("‹", function() if page > 1 then page = page - 1; draw(); ui.request_refresh("text") end end)
+    btn("‹", function() if page > 1 then page = page - 1; ov.draw(); ui.request_refresh("text") end end)
   end
   for _, b in ipairs(o.buttons) do btn(b.label, function() if b.keep ~= true then ui.close_overlay(ov) end; if b.on_tap then b.on_tap(ov) end end) end
   if pages > 1 then
-    btn("›", function() if page < pages then page = page + 1; draw(); ui.request_refresh("text") end end)
+    btn("›", function() if page < pages then page = page + 1; ov.draw(); ui.request_refresh("text") end end)
   end
   ov.on_tap = function() return true end
   ui.open_overlay(ov)
@@ -326,11 +327,14 @@ function M.start_selection(x, y)
     local t = R.view:words_text(a, b)
     local f = ui.font(24)
     S.text_ellipsis(44, by + 20, "“" .. t .. "”", ui.font(26, true), W - 88)
-    S.text_ellipsis(44, by + 20 + 40, a == b and "Tap another word to select more" or
-                    string.format("%d words · tap a word to change the end", b - a + 1), f, W - 88, ui.DARK)
+    S.text_ellipsis(44, by + 20 + 40, a == b and "Drag, or tap another word, to select more" or
+                    string.format("%d words · drag or tap a word to change the end", b - a + 1), f, W - 88, ui.DARK)
+    -- the dictionary looks up single words: greyed out for a passage
+    if ov.lookup then ov.lookup.disabled = a ~= b end
     for _, v in ipairs(ov.views) do v:draw() end
   end
   ov.draw = draw_bar
+  local function redraw() show_selection(function() ov.draw() end) end
   local labels = {
     { "Highlight", function()
         local it = R.store:add(save_highlight())
@@ -344,7 +348,8 @@ function M.start_selection(x, y)
         edit_note(it, "Note on this passage", function() R.draw_page(); ui.request_refresh("text") end)
       end },
     { "Look up", function()
-        local a = sel_range()
+        local a, b = sel_range()
+        if a ~= b then return end
         local word = R.view:words_text(a, a)
         M.cancel_selection(ov)
         M.define(word, not bar_top)
@@ -368,6 +373,7 @@ function M.start_selection(x, y)
                          font = ui.font(28, true) }
     b.on_tap = l[2]
     ov.views[#ov.views + 1] = b
+    if i == 3 then ov.lookup = b end
     bx = bx + widths[i] + gap
   end
   function ov.on_tap(tx, ty)
@@ -375,11 +381,20 @@ function M.start_selection(x, y)
     local wd2 = R.view:word_at(tx, ty, 10)
     if not wd2 then M.cancel_selection(ov); return true end
     sel.b = wd2.word
-    show_selection(draw_bar)
+    redraw()
     return true
   end
+  -- the finger that started the selection can drag it further before lifting
+  function ov.on_hold_drag(phase, tx, ty)
+    if not sel then return end
+    if ty < by or ty >= by + BH then
+      local wd2 = R.view:word_at(tx, ty, 10)
+      if wd2 and wd2.word ~= sel.b then sel.b = wd2.word; redraw(); return end
+    end
+    if phase == "up" then ui.request_refresh("text") end
+  end
   ui.open_overlay(ov)
-  show_selection(draw_bar)
+  redraw()
   return true
 end
 

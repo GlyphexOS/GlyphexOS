@@ -94,6 +94,21 @@
  * BREN/BWEN then means "16 words can be moved", whatever the block size. */
 #define PIO_WML 16u
 
+/* Words moved per BREN/BWEN for a block of 'words' words: the largest
+ * divisor of the block that fits the watermark. The chunks must add up to
+ * the block exactly. (Until 0.4.4 the last chunk of a block that was not a
+ * multiple of 16 words was a full 16: a 100-byte SDIO write pushed 128
+ * bytes, the extra words stayed in the FIFO and went out as the start of the
+ * next transfer - every later Wi-Fi register write landed one transfer late,
+ * and reads of such sizes stalled. SD card blocks are 512 bytes, unaffected.) */
+static uint32_t pio_wml(uint32_t words)
+{
+    if (words <= PIO_WML) return words ? words : 1;
+    for (uint32_t w = PIO_WML; w > 1; w--)
+        if (words % w == 0) return w;
+    return 1;
+}
+
 #define CMD_TIMEOUT_US   100000
 #define DATA_TIMEOUT_US  1000000
 #define BUSY_TIMEOUT_US  2000000
@@ -272,7 +287,7 @@ static int wait_buffer(struct usdhc *h, struct mmc_data *d, uint32_t b)
 static int pio_transfer(struct usdhc *h, struct mmc_data *d)
 {
     uint32_t words = d->blksz / 4;
-    uint32_t chunk = words < PIO_WML ? words : PIO_WML;
+    uint32_t chunk = pio_wml(words);
     uint8_t *p = d->buf;
     for (uint32_t b = 0; b < d->blocks; b++) {
         for (uint32_t done = 0; done < words; done += chunk) {
@@ -343,8 +358,7 @@ int usdhc_cmd(struct usdhc *h, struct mmc_cmd *cmd, struct mmc_data *data)
     if (data) {
         xfr |= XT_DPSEL;
         wr(h, BLK_ATT, (data->blocks << 16) | data->blksz);
-        uint32_t wml = data->blksz / 4;
-        if (wml > PIO_WML) wml = PIO_WML;
+        uint32_t wml = pio_wml(data->blksz / 4);
         wr(h, WTMK_LVL, (8u << 24) | (wml << 16) | (8u << 8) | wml);
         if (!data->write) mix |= MC_DTDSEL;
         if (data->blocks > 1) {

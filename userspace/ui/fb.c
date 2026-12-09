@@ -431,6 +431,27 @@ void fb_fill_rect(int x, int y, int w, int h, uint8_t g)
     fb_damage(x, y, w, h);
 }
 
+/* Invert a rectangle (dark mode for menus and dialogs drawn black on white). */
+void fb_invert_rect(int x, int y, int w, int h)
+{
+    if (x < 0) { w += x; x = 0; }
+    if (y < 0) { h += y; y = 0; }
+    if (x + w > lw) w = lw - x;
+    if (y + h > lh) h = lh - y;
+    if (w <= 0 || h <= 0) return;
+    if (rot == FB_ROT_0) {
+        for (int j = 0; j < h; j++) {
+            uint8_t *p = fb + (size_t)(y + j) * EPD_WIDTH + x;
+            for (int i = 0; i < w; i++) p[i] = (uint8_t)(0xFF - p[i]);
+        }
+    } else {
+        for (int j = 0; j < h; j++)
+            for (int i = 0; i < w; i++)
+                put(x + i, y + j, (uint8_t)(0xFF - get(x + i, y + j)));
+    }
+    fb_damage(x, y, w, h);
+}
+
 void fb_clear(uint8_t g)
 {
     memset(fb, quant(g), (size_t)EPD_WIDTH * EPD_HEIGHT);

@@ -33,6 +33,9 @@ int  wl_rx(uint8_t *buf, size_t max, struct wl_rxinfo *ri, uint32_t timeout_ms);
 void wl_set_scan(bool scanning);                       /* receive every beacon */
 void wl_set_bssid(const uint8_t bssid[6]);             /* NULL: no link */
 void wl_set_link(bool associated);
+void wl_join_done(bool ok);                            /* after a join: TSF follows the AP, retry limit */
+void wl_dm_watchdog(bool linked, int rssi_dbm);        /* every 2 s: false alarms -> gain (DIG), CCK threshold */
+void wl_tx_state(char *out, size_t n);                 /* TX queue state for the log */
 int  wl_set_key(int keyid, bool pairwise, int cipher, const uint8_t *key, const uint8_t mac[6]);
 void wl_clear_keys(void);
 void wl_debug_dump(void);

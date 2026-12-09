@@ -5,7 +5,7 @@ CFLAGS := -std=gnu11 -O1 -g -Wall -Wextra -Wno-unused-parameter -fsanitize=addre
           -Ihostinc -I$(REPO)/include
 OUT    := $(REPO)/build/tests
 
-.PHONY: all ext2 qemu render policy tz wpa ftp
+.PHONY: all ext2 qemu render policy tz wpa ftp wl_trace
 all: ext2 render policy tz wpa ftp
 
 $(OUT)/ext2_test: ext2_test.c $(REPO)/kernel/vfs/ext2.c $(REPO)/kernel/vfs/vfs.c hostinc/glyphex/*.h
@@ -61,3 +61,10 @@ $(OUT)/ftp_host: $(REPO)/userspace/net/ftp.c
 	$(CC) -std=gnu11 -O1 -g -Wall -DGX_FTP_HOST $(REPO)/userspace/net/ftp.c -o $@ -lpthread
 ftp: $(OUT)/ftp_host
 	./ftp_test.sh $(OUT)
+
+# Our RTL8189FS bring-up against a fake chip: every register / RF write, to
+# diff with the stock driver's (tools/wifi-emulate.py, tools/wifi-compare.py)
+$(OUT)/wl_trace: wl_trace.c $(REPO)/drivers/wifi/rtl8189.c
+	@mkdir -p $(OUT)
+	$(CC) -std=gnu11 -O1 -g -w -Ihostinc -I$(REPO)/include wl_trace.c -o $@
+wl_trace: $(OUT)/wl_trace
