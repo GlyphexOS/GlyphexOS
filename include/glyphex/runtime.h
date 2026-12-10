@@ -40,6 +40,8 @@ enum gx_event_type {
     GXE_USB,          /* USB connection (key = "ask", "shared", "ejected", "plugged", "unplugged") */
     GXE_LIBRARY,      /* files in ~/Books changed (key = "files": not rescanned yet; "scanned": rescanned) */
     GXE_WEB,          /* a web page loading in the background made progress (id = page id) */
+    GXE_NOTIFY,       /* notifications changed (key = "new" with id, "read", "cleared") */
+    GXE_ASYNC,        /* a native library finished background work (id, key = its tag) */
     GXE_COUNT
 };
 
@@ -59,6 +61,9 @@ void runtime_init(void);
 
 /* Start the home manager (bottom of the stack). */
 int  runtime_start_home(const struct package *p, char *err, size_t errlen);
+/* Move the calling app (on top) behind the home manager, still running.
+ * Launching it again brings it back (resume event key "launch:<arg>"). */
+int  runtime_background(struct gx_proc *p);
 /* Start an app on top of the stack. */
 int  runtime_launch(const char *id, const char *arg, char *err, size_t errlen);
 bool runtime_active(void);                  /* a home manager is running */

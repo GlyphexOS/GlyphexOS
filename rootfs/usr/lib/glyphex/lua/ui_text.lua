@@ -8,7 +8,10 @@ GlyphexOS UI toolkit: text input (loaded by ui.lua; use it through `ui`).
 
 E Ink notes: keys and typed text are shown with the 4-level "typing"
 refresh (~260 ms); when typing pauses for a moment the text area is
-redrawn with the normal 16-level refresh so it is crisp again.
+redrawn with the normal 16-level refresh so it is crisp again, and after a
+burst of typing the keyboard gets a short flashing clean-up ("clean") so
+fast updates never build up into unreadable keys. Keys are pure black and
+white (no gray), which the fast waveforms show cleanly.
 Full reference: docs/sdk/ui-toolkit.md.
 ]]
 
@@ -58,7 +61,8 @@ local ACCENTS = {
 }
 
 --[[ Keyboard{ x=0, y=H-height, w=W, on_text=fn(str), on_backspace=fn(), on_enter=fn(),
-               on_move=fn(dir) (cursor ‹ ›), enter_label="Done", multiline }
+               on_move=fn(dir) (cursor ‹ ›), enter_label="Done", multiline,
+               on_hide=fn() (adds a "hide keyboard" key) }
      Height: ui.Keyboard.HEIGHT. ]]
 local Keyboard = ui.class(ui.View)
 ui.Keyboard = Keyboard
@@ -91,11 +95,16 @@ function Keyboard:layout()
       x = x + wu * unit
     end
   end
-  -- bottom row: layer | ‹ | , | space | . | › | enter
+  -- bottom row: layer | [hide] | ‹ | , | space | . | › | enter
   local y = self.y + 12 + 3 * (kh + gap)
   local x = self.x + pad
-  for _, k in ipairs({ { self.layer == "abc" and "123" or "abc", 1.5 }, { "left", 1 }, { ",", 1 },
-                       { "space", 3 }, { ".", 1 }, { "right", 1 }, { "enter", 1.5 } }) do
+  local bottom = { { self.layer == "abc" and "123" or "abc", 1.5 }, { "left", 1 }, { ",", 1 },
+                   { "space", 3 }, { ".", 1 }, { "right", 1 }, { "enter", 1.5 } }
+  if self.on_hide then
+    table.insert(bottom, 2, { "hide", 1 })
+    bottom[5][2] = 2                                    -- a shorter space bar
+  end
+  for _, k in ipairs(bottom) do
     keys[#keys + 1] = { id = k[1], x = math.floor(x + gap / 2), y = y, w = math.floor(k[2] * unit - gap), h = kh }
     x = x + k[2] * unit
   end
@@ -111,13 +120,16 @@ function Keyboard:draw_key(k, pressed)
   local special = not (utf8.len(k.id) == 1 or k.id == "space")
   local filled = pressed or (k.id == "shift" and (self.shift or self.caps))
   S.fill(k.x - 3, k.y - 3, k.w + 6, k.h + 6, ui.WHITE)
+  -- black and white only: gray key backgrounds turned into noise under the
+  -- fast (DU4) updates, special keys get a thicker frame instead
   if filled then S.rrect(k.x, k.y, k.w, k.h, 14, ui.BLACK)
   else
-    S.rrect(k.x, k.y, k.w, k.h, 14, special and ui.LIGHT or ui.WHITE)
-    S.rrect_outline(k.x, k.y, k.w, k.h, 14, 2, ui.BLACK)
+    S.rrect(k.x, k.y, k.w, k.h, 14, ui.WHITE)
+    S.rrect_outline(k.x, k.y, k.w, k.h, 14, special and 4 or 2, ui.BLACK)
   end
   local fg = filled and ui.WHITE or ui.BLACK
-  local icons = { shift = self.caps and "shift_on" or "shift", back = "backspace", enter = "enter" }
+  local icons = { shift = self.caps and "shift_on" or "shift", back = "backspace", enter = "enter",
+                  hide = "keyboard_hide" }
   if icons[k.id] and not (k.id == "enter" and self.enter_label) then
     local ic = ui.icon(icons[k.id], 52)
     if ic then S.image(ic, k.x + (k.w - ic:width()) // 2, k.y + (k.h - ic:height()) // 2, fg) end
@@ -132,13 +144,34 @@ function Keyboard:draw_key(k, pressed)
   local f = (special or k.id == "space") and ui.font(28, true) or ui.font(40, false)
   if k.id == "left" or k.id == "right" then f = ui.font(48, true) end
   S.text(k.x + (k.w - f:width(label)) // 2, k.y + (k.h - f:height()) // 2, label, f, fg)
-  if ACCENTS[k.id] and not special then S.fill(k.x + k.w - 16, k.y + 10, 6, 6, filled and ui.WHITE or ui.MID) end
+  if ACCENTS[k.id] and not special then S.fill(k.x + k.w - 16, k.y + 10, 6, 6, filled and ui.WHITE or ui.BLACK) end
 end
 
 function Keyboard:draw_self()
   S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
   S.fill(self.x, self.y, self.w, 2, ui.BLACK)
   for _, k in ipairs(self.keys) do self:draw_key(k) end
+end
+
+-- After a pause in typing: draw the keys again; after a burst of key presses
+-- clean the keyboard area with one short flash (fast updates leave ghosts
+-- that build up until the keys cannot be read).
+Keyboard.CLEAN_AFTER = 20          -- key presses
+function Keyboard:typed()
+  self.presses = (self.presses or 0) + 1
+  if self.pause_timer then ui.cancel(self.pause_timer) end
+  local root = ui.app.root
+  self.pause_timer = ui.after(1400, function()
+    self.pause_timer = nil
+    if ui.app.root ~= root or self.hidden or ui.top_overlay() then return end
+    self:draw()
+    if self.presses >= Keyboard.CLEAN_AFTER then
+      self.presses = 0
+      ui.request_refresh("clean")
+    else
+      ui.request_refresh("text")
+    end
+  end)
 end
 
 function Keyboard:key_at(x, y)
@@ -152,17 +185,19 @@ function Keyboard:emit(text)
   if self.shift and not self.caps then
     self.shift = false
     self:draw_self()
+    ui.request_refresh("text")
   end
 end
 
 function Keyboard:press(k)
   self:draw_key(k, true)
   ui.request_refresh("typing")
+  self:typed()
   local id = k.id
   -- the key is restored when the typed text is shown (same refresh) or shortly after
   local root = ui.app.root
   ui.after(180, function()
-    if ui.app.root == root and not ui.top_overlay() then
+    if ui.app.root == root and not ui.top_overlay() and not self.hidden then
       self:draw_key(self:key_at(k.x + 2, k.y + 2) or k); ui.request_refresh("typing")
     end
   end)
@@ -173,6 +208,8 @@ function Keyboard:press(k)
     else self.shift = not self.shift end
     self.last_shift = now
     self:draw_self()
+    ui.request_refresh("text")             -- all letters change: 16 levels, readable at once
+  elseif id == "hide" then if self.on_hide then self.on_hide() end
   elseif id == "back" then if self.on_backspace then self.on_backspace() end
   elseif id == "enter" then if self.on_enter then self.on_enter() end
   elseif id == "space" then self:emit(" ")
@@ -181,6 +218,7 @@ function Keyboard:press(k)
     self.layer = id
     self:layout()
     self:draw_self()
+    ui.request_refresh("text")             -- a whole new layout: not with the fast waveform
   else
     self:emit(self:char_of(id))
   end
@@ -459,8 +497,11 @@ end
 
 --[[ ui.edit_text{ title, text, placeholder, multiline=true, mask=false, done_label="Done",
                    on_done=fn(text), on_cancel=fn(), extra=fn(screen, rect) (add views above the
-                   text), allow_empty=true, hint="..." }
-     Pushes a screen with a title bar (Cancel · title · Done), the text and the keyboard. ]]
+                   text), allow_empty=true, hint="...", enter_sends=false }
+     Pushes a screen with a title bar (Cancel · title · Done), the text and the keyboard.
+     The keyboard's hide key (multi-line) gives the text the whole screen; a tap
+     on the text brings the keyboard back. enter_sends = true: the Enter key is
+     the Done/Send button (chat messages), not a new line. ]]
 function ui.edit_text(o)
   local W, H = ui.W, ui.H
   local BAR = 112
@@ -522,13 +563,30 @@ function ui.edit_text(o)
   end
   cancel.on_tap = function() finish(false) end
   done.on_tap = try_done
-  screen:add(ui.Keyboard{ y = kb_y, enter_label = not multiline and (o.done_label or "Done") or nil,
+  local enter_done = not multiline or o.enter_sends
+  local kb
+  -- hide / show the keyboard (multi-line: read back a long text)
+  local function set_keyboard(shown)
+    if kb.hidden == not shown then return end
+    kb.hidden = not shown
+    edit.h = shown and eh or (H - top - 24)
+    edit:keep_cursor_visible()
+    screen:draw()
+    ui.request_refresh("text")
+  end
+  kb = screen:add(ui.Keyboard{ y = kb_y, enter_label = enter_done and (o.done_label or "Done") or nil,
     on_text = function(t) edit:insert(t) end,
     on_backspace = function() edit:backspace() end,
     on_delete_word = function() edit:delete_word() end,
     on_move = function(d) edit:move(d) end,
-    on_enter = function() if multiline then edit:insert("\n") else try_done() end end,
+    on_enter = function() if enter_done then try_done() else edit:insert("\n") end end,
+    on_hide = multiline and function() set_keyboard(false) end or nil,
   })
+  local edit_tap = edit.on_tap
+  edit.on_tap = function(self, x, y)
+    if kb.hidden then set_keyboard(true) end
+    edit_tap(self, x, y)
+  end
   ui.push_screen(screen)
   return edit
 end

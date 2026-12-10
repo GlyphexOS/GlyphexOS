@@ -13,7 +13,7 @@
 #include <stdint.h>
 #include <glyphex/gfx.h>
 
-enum pkg_type { PKG_APP = 0, PKG_HOME = 1, PKG_READER = 2 };
+enum pkg_type { PKG_APP = 0, PKG_HOME = 1, PKG_READER = 2, PKG_FILES = 3 };   /* files: a file manager (in ~/Apps) */
 
 struct package {
     char id[64];             /* reverse-DNS, unique: org.glyphex.atrium */
@@ -25,12 +25,14 @@ struct package {
     char icon[64];           /* image inside the archive, default icon.png */
     char permissions[128];   /* declared, comma separated (informational in API 1) */
     char formats[160];       /* reading managers: file formats they open, "epub, pdf, cbz" */
+    char opens[256];         /* any app: file types it opens ("text, image, json"), see docs/sdk/files.md */
     char path[192];          /* archive on disk */
     enum pkg_type type;
     int  api;                /* minimum API level */
     bool valid;
     char error[128];         /* why it cannot be used, if !valid */
     uint32_t size;           /* archive size in bytes */
+    bool topbar;             /* show the system top bar above the app (manifest 'topbar', default yes for apps) */
 };
 
 int  packages_scan(void);                          /* (re)read ~/Apps and ~/Homes; returns count */
@@ -43,5 +45,10 @@ const struct gfx_image *packages_icon(const char *id, int size);
 const char *packages_type_name(enum pkg_type type);
 /* Whether a reading manager declares a format ("epub"); case-insensitive. */
 bool packages_reader_supports(const struct package *p, const char *format);
+/* Does the package open files with this extension (lowercase, no dot)? Via its
+ * 'opens' list: extensions and the groups "text", "image", "*". */
+bool packages_opens(const struct package *p, const char *ext);
+/* "text", "image" or NULL: the group an extension belongs to. */
+const char *packages_ext_group(const char *ext);
 
 #endif

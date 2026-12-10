@@ -264,11 +264,13 @@ function L.draw_notice(B, view, st, e, y0)
   local title, text
   if st.cf_challenge then
     title = "The site is checking for a full browser"
-    text = "This site sits behind a bot check (Cloudflare) that needs JavaScript, which this browser does not run. " ..
-           "Try an archived copy, or search for the page elsewhere."
+    text = st.js and "This site checks the browser before it opens. The check runs here and usually takes a few seconds; " ..
+           "if it keeps coming back, the site does not accept this browser." or
+           "This site checks the browser with JavaScript, which is turned off in the browser settings."
   else
-    title = "This page may need JavaScript"
-    text = "Little content arrived without scripts. Reader view or an archived copy often show it."
+    title = st.js and "This page is still building itself" or "This page may need JavaScript"
+    text = st.js and "Its scripts are running. If nothing appears, try Reader view or an archived copy." or
+           "Little content arrived without scripts. Turn JavaScript on in the browser settings, or try Reader view."
   end
   local bh = 100
   local th = fb:height() + 10 + f:lines(text, W - 2 * M - 60, 4) * (f:height() + 2) + 30 + bh + 20
@@ -294,6 +296,10 @@ function L.link_menu(B, h, anchor)
     acts[#acts + 1] = { label = "Open in a new tab", fn = function() B.go(h.url, { new_tab = true }) end }
     acts[#acts + 1] = { label = "Bookmark link", fn = function() B.St.toggle_bookmark(h.url, h.text); ui.toast("Bookmarked") end }
     acts[#acts + 1] = { label = "Archived copy", fn = function() B.go(archive_url(h.url)) end }
+    if h.url:match("^https?://") and gx.packages.get("org.glyphex.downloads") then
+      acts[#acts + 1] = { label = "Download with Downloads", fn = function()
+        gx.packages.launch("org.glyphex.downloads", "add:" .. h.url) end }
+    end
   else
     acts[#acts + 1] = { label = "Open picture", fn = function() B.go(h.url) end }
   end
@@ -321,11 +327,20 @@ function L.download(B, e)
   local to_books = BOOK_EXT[ext]
   local dir = to_books and (gx.paths.books .. "/Downloads") or (gx.paths.home .. "/Downloads")
   local where = to_books and "Books/Downloads (it appears in your library)" or "the Downloads folder"
+  local url = st.url or (e.url ~= "" and e.url) or nil
+  local use_app = url and url:match("^https?://") and gx.packages.get("org.glyphex.downloads")
   ui.dialog{ title = "Save this file?", text = name .. "\n" .. ui.size_text(st.size) ..
-      "\n\nIt is saved to " .. where .. ".",
-    buttons = {
-      { label = "Cancel", on_tap = function() B.back() end },
-      { label = "Save", on_tap = function()
+      "\n\nIt is saved to " .. where .. "." ..
+      (use_app and "\n\n“Downloads” fetches it in the background and can resume it (links that need you to be signed in only work with Save)." or ""),
+    buttons = (function()
+      local b = { { label = "Cancel", on_tap = function() B.back() end } }
+      if use_app then
+        b[#b + 1] = { label = "Downloads", on_tap = function()
+          gx.packages.launch("org.glyphex.downloads", "add:" .. url)
+          B.back()
+        end }
+      end
+      b[#b + 1] = { label = "Save", on_tap = function()
           local path = dir .. "/" .. name
           if gx.fs.stat(path) then
             local base, x = name:match("^(.*)(%.[^.]+)$")
@@ -334,13 +349,22 @@ function L.download(B, e)
               if not gx.fs.stat(path) then break end
             end
           end
+          gx.fs.mkdir(dir)
           local ok, err = e.page:save(path)
           if ok then
             if to_books then gx.books.changed() end
-            ui.toast("Saved: " .. path:gsub("^.*/", ""), 3000)
+            local fname = path:gsub("^.*/", "")
+            -- a notification (falls back to a toast when notifications are off)
+            if not (gx.notify and gx.notify.send{ title = "Download complete",
+                body = fname .. " (" .. ui.size_text(st.size) .. ") is in " .. (to_books and "Books/Downloads" or "Downloads"),
+                action = "app:" .. (gx.files and gx.files.manager() or "org.glyphex.files") .. " " .. path }) then
+              ui.toast("Saved: " .. fname, 3000)
+            end
           else ui.toast(err or "Could not save the file", 3000) end
           B.back()
-        end } } }
+        end }
+      return b
+    end)() }
 end
 
 function L.choose_option(B, ctl)
@@ -483,6 +507,8 @@ function L.settings(B)
     { title = "Ask sites not to track (DNT, GPC)", right = onoff(p.dnt), fn = toggle("dnt") },
     { title = "Block third-party cookies", sub = "Stops most cross-site tracking", right = onoff(p.third_party), fn = toggle("third_party") },
     { title = "Accept cookies", sub = "Needed to stay logged in", right = onoff(p.cookies), fn = toggle("cookies") },
+    { title = "JavaScript", sub = "Needed by many sites and browser checks; off: faster, quieter pages", right = onoff(p.javascript ~= false),
+      fn = function() p.javascript = p.javascript == false; St.save_prefs(); St.apply(); ui.pop_screen(); L.settings(B) end },
     { title = "Use secure connections first (HTTPS)", right = onoff(p.https), fn = toggle("https") },
     { title = "Light mode for every site", sub = "Text only: no page styles or pictures, much faster", right = onoff(p.light), fn = toggle("light") },
     { title = "Load pictures", right = onoff(p.images), fn = toggle("images") },
@@ -500,8 +526,9 @@ function L.settings(B)
     { title = "About this browser", sub = "What works and what does not", fn = function()
         ui.dialog{ title = "About the browser", text = "GlyphexOS's own web engine: HTML, CSS (including flexbox, media queries and " ..
           "variables), pictures (JPEG, PNG, GIF), secure connections (TLS 1.2), cookies, forms, ad blocking and a reader view.\n\n" ..
-          "It does not run JavaScript, so apps such as maps, video and some shops or social networks will not work, and sites " ..
-          "behind Cloudflare's browser check cannot be opened. Reading, news, search, Wikipedia and book sites work well.",
+          "It runs JavaScript (QuickJS: modern JavaScript, the DOM, fetch, WebSockets, canvas, storage), so most sites and " ..
+          "browser checks work. There is no WebGL, video or audio, and pages redraw at most twice a second on E Ink. " ..
+          "Turn JavaScript off in these settings for faster, quieter reading.",
           buttons = { { label = "Close" } } } end },
   }
   L.list_screen("Browser settings", items)

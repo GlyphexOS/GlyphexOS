@@ -152,12 +152,23 @@ local function open_canvas(name)
       end }
   end
 
-  local function leave()
-    if not dirty then ui.pop_screen(); refresh_gallery(); return end
+  -- Back in the system top bar while drawing: ask about unsaved changes, then close
+  ui.on_exit = function()
+    if not dirty then return true end
     ui.dialog{ title = "Save your changes?", text = name and ("“" .. name .. "” was changed.") or "This sketch has not been saved.",
-      buttons = { { label = "Discard", on_tap = function() ui.pop_screen(); refresh_gallery() end },
+      buttons = { { label = "Discard", on_tap = function() gx.exit() end },
                   { label = "Cancel" },
-                  { label = "Save", on_tap = function() save(function() ui.pop_screen(); refresh_gallery() end) end } } }
+                  { label = "Save", on_tap = function() save(function() gx.exit() end) end } } }
+    return false
+  end
+
+  local function leave()
+    local function back() ui.on_exit = nil; ui.pop_screen(); refresh_gallery() end
+    if not dirty then back(); return end
+    ui.dialog{ title = "Save your changes?", text = name and ("“" .. name .. "” was changed.") or "This sketch has not been saved.",
+      buttons = { { label = "Discard", on_tap = back },
+                  { label = "Cancel" },
+                  { label = "Save", on_tap = function() save(back) end } } }
   end
 
   local function redraw_bar() screen.children[1]:draw(); ui.request_refresh("fast") end
@@ -290,9 +301,7 @@ end
 
 gallery_root = ui.View{ x = 0, y = 0, w = W, h = H, bg = ui.WHITE }
 gallery_root:add(Top{ x = 0, y = 0, w = W, h = BAR })
-local close = gallery_root:add(ui.Button{ x = W - 24 - 170, y = 22, w = 170, h = BAR - 44, label = "Back",
-                                          icon = ui.icon("back", 30), style = "filled" })
-close.on_tap = function() gx.exit() end
+-- closing: Back in the system top bar
 grid = gallery_root:add(ui.Pager{ x = 16, y = BAR + 16, w = W - 32, h = H - BAR - 16, cols = COLS, item_h = CELL_H,
   items = {},
   draw_item = function(_, it, x, y, w, h)

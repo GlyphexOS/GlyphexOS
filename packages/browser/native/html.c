@@ -397,34 +397,9 @@ static bool rcdata_tag(const char *t) { return !strcmp(t, "title") || !strcmp(t,
 
 int g_html_scripts;              /* scripts seen by the last parse (page.c reads it) */
 
-struct dom *html_parse(const char *s, size_t n, const char *url)
+static void parse_into(struct parser *P, const char *s, size_t n, const char *url)
 {
-    struct dom *d = calloc(1, sizeof(*d));
-    if (!d) return NULL;
-    d->atoms.ar = &d->ar;
-    d->a_class = atom(&d->atoms, "class", 5);
-    d->a_id = atom(&d->atoms, "id", 2);
-    d->a_style = atom(&d->atoms, "style", 5);
-    d->a_href = atom(&d->atoms, "href", 4);
-    d->a_src = atom(&d->atoms, "src", 3);
-    atom(&d->atoms, "p", 1); atom(&d->atoms, "li", 2); atom(&d->atoms, "dt", 2); atom(&d->atoms, "dd", 2);
-    atom(&d->atoms, "td", 2); atom(&d->atoms, "th", 2); atom(&d->atoms, "tr", 2); atom(&d->atoms, "option", 6);
-    atom(&d->atoms, "thead", 5); atom(&d->atoms, "tbody", 5); atom(&d->atoms, "tfoot", 5);
-    snprintf(d->base, sizeof(d->base), "%s", url);
-    d->doc = ar_alloc(&d->ar, sizeof(*d->doc));
-    d->doc->type = N_DOC;
-    d->doc->form = -1;
-    d->html = new_elem(d, atom(&d->atoms, "html", 4));
-    d->head = new_elem(d, atom(&d->atoms, "head", 4));
-    d->body = new_elem(d, atom(&d->atoms, "body", 4));
-    append(d->doc, d->html);
-    append(d->html, d->head);
-    append(d->html, d->body);
-    struct parser p = { .d = d };
-    p.stack[0] = d->html;
-    p.stack[1] = d->head;
-    p.sp = 2;
-    g_html_scripts = 0;
+    struct dom *d = P->d;
     const char *e = s + n;
     const char *text = s;
     const char *q = s;
@@ -435,7 +410,7 @@ struct dom *html_parse(const char *s, size_t n, const char *url)
         if (q + 1 < e && (q[1] == '!' || q[1] == '?')) {
             if (text < lt) {
                 char *t = ar_strndup(&d->ar, text, (size_t)(lt - text));
-                add_text(&p, t, decode_entities(t, (size_t)(lt - text), t, false));
+                add_text(P, t, decode_entities(t, (size_t)(lt - text), t, false));
             }
             const char *end;
             if (q + 3 < e && q[2] == '-' && q[3] == '-') {
@@ -445,7 +420,7 @@ struct dom *html_parse(const char *s, size_t n, const char *url)
             } else if (q + 8 < e && !strncmp(q, "<![CDATA[", 9)) {
                 end = q + 9;
                 while (end + 2 < e && strncmp(end, "]]>", 3)) end++;
-                add_text(&p, q + 9, (size_t)(end - q - 9));
+                add_text(P, q + 9, (size_t)(end - q - 9));
                 end = end + 2 < e ? end + 3 : e;
             } else {
                 end = memchr(q, '>', (size_t)(e - q));
@@ -459,7 +434,7 @@ struct dom *html_parse(const char *s, size_t n, const char *url)
         if (t0 >= e || !isalpha((unsigned char)*t0)) { q++; continue; }     /* "a < b" */
         if (text < lt) {
             char *t = ar_strndup(&d->ar, text, (size_t)(lt - text));
-            add_text(&p, t, decode_entities(t, (size_t)(lt - text), t, false));
+            add_text(P, t, decode_entities(t, (size_t)(lt - text), t, false));
         }
         const char *t1 = t0;
         while (t1 < e && !isspace((unsigned char)*t1) && *t1 != '>' && *t1 != '/') t1++;
@@ -509,7 +484,7 @@ struct dom *html_parse(const char *s, size_t n, const char *url)
         }
         q = a < e ? a + 1 : e;
         text = q;
-        if (closing) { close_tag(&p, tag); continue; }
+        if (closing) { close_tag(P, tag); continue; }
         if (!strcmp(tag, "script")) g_html_scripts++;
         struct node *el = new_elem(d, tag);
         if (na) {
@@ -538,10 +513,12 @@ struct dom *html_parse(const char *s, size_t n, const char *url)
             q = text = gt ? gt + 1 : e;
             if (!strcmp(tag, "script") || !strcmp(tag, "iframe") || !strcmp(tag, "noembed") || !strcmp(tag, "noframes")) {
                 /* keep the element (for counting / iframes' src) without content */
-                if (strcmp(tag, "script")) open_tag(&p, el, true);
+                if (strcmp(tag, "script")) open_tag(P, el, true);
                 else {
-                    const char *ty = node_attr(el, "type");
-                    if (ty && (strstr(ty, "ld+json"))) { open_tag(&p, el, true); el->text = ar_strndup(&d->ar, body, bl); el->tlen = (uint32_t)bl; }
+                    /* the source stays with the element: the script engine runs it (js.c) */
+                    open_tag(P, el, true);
+                    el->text = ar_strndup(&d->ar, body, bl);
+                    el->tlen = (uint32_t)bl;
                 }
                 continue;
             }
@@ -561,7 +538,7 @@ struct dom *html_parse(const char *s, size_t n, const char *url)
                 }
                 continue;
             }
-            open_tag(&p, el, true);
+            open_tag(P, el, true);
             char *t = ar_strndup(&d->ar, body, bl);
             size_t tlen = rcdata_tag(tag) ? decode_entities(t, bl, t, false) : bl;
             t[tlen] = 0;
@@ -590,7 +567,7 @@ struct dom *html_parse(const char *s, size_t n, const char *url)
                 if (x) { snprintf(d->charset, sizeof(d->charset), "%s", x + 8); d->charset[strcspn(d->charset, "; \"")] = 0; }
             }
         }
-        open_tag(&p, el, self);
+        open_tag(P, el, self);
         if (!strcmp(tag, "pre") || !strcmp(tag, "listing")) {     /* a newline right after <pre> is ignored */
             if (q < e && *q == '\n') q = text = q + 1;
             else if (q + 1 < e && q[0] == '\r' && q[1] == '\n') q = text = q + 2;
@@ -598,10 +575,52 @@ struct dom *html_parse(const char *s, size_t n, const char *url)
     }
     if (text < e) {
         char *t = ar_strndup(&d->ar, text, (size_t)(e - text));
-        add_text(&p, t, decode_entities(t, (size_t)(e - text), t, false));
+        add_text(P, t, decode_entities(t, (size_t)(e - text), t, false));
     }
+}
+
+struct dom *html_parse(const char *s, size_t n, const char *url)
+{
+    struct dom *d = calloc(1, sizeof(*d));
+    if (!d) return NULL;
+    d->atoms.ar = &d->ar;
+    d->a_class = atom(&d->atoms, "class", 5);
+    d->a_id = atom(&d->atoms, "id", 2);
+    d->a_style = atom(&d->atoms, "style", 5);
+    d->a_href = atom(&d->atoms, "href", 4);
+    d->a_src = atom(&d->atoms, "src", 3);
+    atom(&d->atoms, "p", 1); atom(&d->atoms, "li", 2); atom(&d->atoms, "dt", 2); atom(&d->atoms, "dd", 2);
+    atom(&d->atoms, "td", 2); atom(&d->atoms, "th", 2); atom(&d->atoms, "tr", 2); atom(&d->atoms, "option", 6);
+    atom(&d->atoms, "thead", 5); atom(&d->atoms, "tbody", 5); atom(&d->atoms, "tfoot", 5);
+    snprintf(d->base, sizeof(d->base), "%s", url);
+    d->doc = ar_alloc(&d->ar, sizeof(*d->doc));
+    d->doc->type = N_DOC;
+    d->doc->form = -1;
+    d->html = new_elem(d, atom(&d->atoms, "html", 4));
+    d->head = new_elem(d, atom(&d->atoms, "head", 4));
+    d->body = new_elem(d, atom(&d->atoms, "body", 4));
+    append(d->doc, d->html);
+    append(d->html, d->head);
+    append(d->html, d->body);
+    struct parser p = { .d = d };
+    p.stack[0] = d->html;
+    p.stack[1] = d->head;
+    p.sp = 2;
+    g_html_scripts = 0;
+    parse_into(&p, s, n, url);
     dom_index_siblings(d->doc);
     return d;
+}
+
+/* innerHTML / insertAdjacentHTML / document.write: parse into an existing
+ * element of the same document (same atoms and arena). */
+void html_parse_fragment(struct dom *d, struct node *parent, const char *s, size_t n)
+{
+    struct parser p = { .d = d, .in_body = true };
+    p.stack[0] = parent;
+    p.sp = 1;
+    parse_into(&p, s, n, d->base);
+    dom_index_siblings(parent);
 }
 
 struct node *dom_new_elem(struct dom *d, const char *tag)

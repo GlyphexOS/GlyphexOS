@@ -320,3 +320,42 @@ with ours (docs/wifi.md, "Checking the driver against the stock one"):
 - USB gadget + charging while suspended requires careful PMIC coordination.
 - Early documentation mentioned an MSP430 front-light controller: the Clara HD has none
   (the LM3630A is driven directly over I2C).
+
+## 0.6.0
+
+- **Matrix**: tested against a local Synapse (sign-in, encrypted direct
+  messages both ways, repair of a broken Olm session, emoji verification
+  between two devices). Not yet tested against Element on the device;
+  this device's new room keys are not uploaded to the server's key backup
+  (other devices get them by key sharing).
+- **Downloads**: no µTP, no IPv6 peers, no protocol encryption; files over
+  2 GB are refused. The device must stay awake to download (on by default).
+- **Browser**: DDoS-Guard's check passed against a local copy of its
+  script; not tested against the live service. Fingerprint-heavy checks may
+  still refuse it.
+- **Bible**: whole Bibles in Hebrew or Arabic are laid out left to right.
+- **Reading statistics** start with this version: sessions before it are
+  unknown; books already marked finished count on the day they were last read.
+
+## 0.6.1
+
+First device run of 0.6.0 (2026-12-10) and what changed:
+
+- **Bible did not open**: its native library was built as `lib/bible.so`
+  but loaded as `require("biblecore")`. Now `lib/biblecore.so`.
+- **Fuel gauge lost for the rest of the boot** (boots 2 and 4, ~2 min in,
+  while charging): one timed-out I2C3 read left the PMIC holding SDA, and
+  every later read failed - the battery level froze and the log got 1200
+  warnings. The I2C driver now frees a stuck bus (9 SCL pulses + STOP on
+  the pads as GPIO3_IO21/22, then the I2C mux again) and logs what it
+  found; the gauge warning is logged once per streak. Not yet verified on
+  the device: check the log for "bus recovery".
+- **Apps**: the system top bar (Back, clock, notifications, Wi-Fi, light,
+  battery) is now shown above every app; Back closes the app.
+- **Keyboard**: no gray keys, readable shift/123 at once, flash clean-up
+  after bursts of typing, a hide key; screens under the editor (web page,
+  chat) can no longer draw over it.
+- **Sleep screen** no longer shows the battery level: it was the level at
+  the moment of falling asleep and could not be kept up to date without
+  waking from deep sleep.
+

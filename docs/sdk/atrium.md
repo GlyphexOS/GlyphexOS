@@ -58,3 +58,25 @@ Source: `packages/atrium/` (installed as `/home/reader/Homes/atrium.gxa`).
 
 Atrium keeps no state of its own yet. Everything comes from the system each
 time it is shown.
+
+## The Reading tab (0.6.0)
+
+Between Library and Apps: the reading calendar, goals and statistics
+(`packages/atrium/reading.lua`, numbers from the shared library
+`/usr/lib/glyphex/lua/reading_stats.lua` over `gx.books.journal`).
+
+- **Overview**: today (with a minutes-a-day goal), the streak, this week by
+  day, the main goal with its pace, totals for the week, month, year and all
+  time (hours, pages, books), the books being read with the time left.
+- **Calendar**: the whole year, a square per day shaded by reading time, a
+  ring on the days a book was finished; tap a day for its sessions, a month
+  for its own page.
+- **Goals**: books, pages or hours in a year, books a month, minutes a day.
+  Each shows where you should be today on a straight line, ahead/behind by
+  how much, what is needed from now on (a book every n days, minutes a day
+  from your own time per book), and where your pace so far would end.
+- **Stats**: the last 30 days, hours and books by month, time of day,
+  weekdays, speed, sessions; the library (finished, reading, unread), kinds,
+  authors, series; records.
+- **Books**: every book read, with time, days taken and time left.
+

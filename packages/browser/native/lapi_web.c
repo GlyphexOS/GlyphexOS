@@ -11,7 +11,9 @@
  *                                 referer = "https://..." })
  * The page loads in the background; "web" events (ev.id = pg:id(),
  * ev.what = "progress" | "ready" | "images" | "layout" | "done" | "error" |
- * "download") say when to redraw.
+ * "download") say when to redraw; with scripts also "navigate" (a script
+ * changed location: status().nav_url), "clicked" (after pg:click(): status().click_result
+ * 1 = do the default action, 2 = the page handled it) and "title". 
  */
 #include "web.h"
 #include <glyphex/native.h>
@@ -128,6 +130,9 @@ static int p_status(lua_State *L)
     SETF_B("fixed_hidden", s->fixed_hidden);
     SETF_B("cert_error", s->cert_error);
     SETF_I("load_ms", s->load_ms);
+    if (s->nav_url[0]) { SETF_S("nav_url", s->nav_url); SETF_S("nav_method", s->nav_method); SETF_B("nav_replace", s->nav_replace); }
+    SETF_B("js", s->js);
+    SETF_I("click_result", s->click_result);
     free(s);
     return 1;
 }
@@ -212,6 +217,24 @@ static int p_relayout(lua_State *L)
     web_relayout(pg(L), (float)luaL_optnumber(L, 2, 0), (int)luaL_optinteger(L, 3, 0), (int)luaL_optinteger(L, 4, 0));
     return 0;
 }
+static int p_click(lua_State *L)
+{
+    lua_pushboolean(L, web_click(pg(L), (int)luaL_checkinteger(L, 2), (int)luaL_checkinteger(L, 3)));
+    return 1;
+}
+static int p_form_changed(lua_State *L) { web_form_changed(pg(L), (int)luaL_checkinteger(L, 2)); return 0; }
+static int p_submit_js(lua_State *L) { lua_pushboolean(L, web_form_submit_js(pg(L), (int)luaL_checkinteger(L, 2))); return 1; }
+static int p_nav_body(lua_State *L)
+{
+    size_t n;
+    char ct[96];
+    char *b = web_nav_body(pg(L), &n, ct, sizeof(ct));
+    if (!b) return 0;
+    lua_pushlstring(L, b, n);
+    lua_pushstring(L, ct);
+    free(b);
+    return 2;
+}
 static int p_stop(lua_State *L) { web_stop(pg(L)); return 0; }
 static int p_close(lua_State *L)
 {
@@ -235,6 +258,7 @@ static int w_prefs(lua_State *L)
         p.https_upgrade = optb(L, 1, "https_upgrade", p.https_upgrade);
         p.private_mode = optb(L, 1, "private_mode", p.private_mode);
         p.cookies = optb(L, 1, "cookies", p.cookies);
+        p.javascript = optb(L, 1, "javascript", p.javascript);
         web_set_prefs(&p);
     }
     lua_createtable(L, 0, 6);
@@ -244,6 +268,7 @@ static int w_prefs(lua_State *L)
     SETF_B("https_upgrade", p.https_upgrade);
     SETF_B("private_mode", p.private_mode);
     SETF_B("cookies", p.cookies);
+    SETF_B("javascript", p.javascript);
     SETF_I("cookie_count", cookies_count());
     return 1;
 }
@@ -283,6 +308,7 @@ GX_EXPORT int luaopen_web(lua_State *L)
         { "form_checked", p_form_checked }, { "form_placeholder", p_form_placeholder }, { "form_set", p_form_set },
         { "form_toggle", p_form_toggle }, { "form_select", p_form_select }, { "form_options", p_form_options },
         { "submit", p_submit }, { "save", p_save }, { "relayout", p_relayout }, { "stop", p_stop }, { "close", p_close },
+        { "click", p_click }, { "form_changed", p_form_changed }, { "submit_js", p_submit_js }, { "nav_body", p_nav_body },
         { NULL, NULL } };
     luaL_newmetatable(L, PAGE_MT);
     lua_newtable(L);

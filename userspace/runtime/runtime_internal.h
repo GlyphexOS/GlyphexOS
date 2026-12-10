@@ -40,6 +40,7 @@ struct gx_proc {
     uint32_t         started_ms;
     uint32_t         events, draws;
     bool             invert_colors;   /* gx.screen.set_invert: dark-mode drawing */
+    int              touch_dy;        /* gx.screen.set_viewport: touches are moved up by this */
 };
 
 /* The process a Lua state belongs to. */
@@ -59,6 +60,7 @@ extern int gx_exit_sentinel;
 /* Lua API registration (lapi_*.c). */
 void lapi_open(lua_State *L, struct gx_proc *p);
 void lapi_gfx_open(lua_State *L);
+void lapi_files_open(lua_State *L);
 void lapi_sys_open(lua_State *L);
 void lapi_doc_open(lua_State *L);
 void lapi_net_open(lua_State *L);      /* gx.wifi, gx.usb, gx.dict, battery stats, tasks */

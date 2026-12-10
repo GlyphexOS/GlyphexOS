@@ -27,7 +27,7 @@ TARGET  := $(BUILD)/glyphex
 
 CPUFLAGS := -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -mthumb -mno-unaligned-access
 INCLUDES := -Iinclude -Ikernel/freertos/include -Ikernel/freertos/portable/GCC/ARM_CA9 -I$(BUILD)/gen \
-            -Ithird_party/lua -Ithird_party/stb -Iuserspace/net/port -Ithird_party/lwip/include
+            -Ithird_party/lua -Ithird_party/stb -Iuserspace/net/port -Ithird_party/lwip/include -Ithird_party/libwebp
 CFLAGS   := $(CPUFLAGS) -std=gnu11 -O2 -g3 -ffunction-sections -fdata-sections \
             -fno-common -fno-strict-aliasing -Wall -Wextra -Wno-unused-parameter \
             -Wno-missing-field-initializers -Wshadow=local $(INCLUDES) $(EXTRA_CFLAGS) -MMD -MP
@@ -51,6 +51,7 @@ C_SRC   := $(FREERTOS_SRC) \
            $(wildcard userspace/*.c userspace/*/*.c userspace/doc/pdf/*.c) \
            $(wildcard third_party/lua/*.c) \
            $(LWIP_SRC) \
+           $(wildcard third_party/libwebp/src/dec/*.c third_party/libwebp/src/dsp/*.c third_party/libwebp/src/utils/*.c) \
            $(BUILD)/gen/buildinfo.c $(BUILD)/gen/font_data.c
 ASM_SRC := boot/start.S boot/vectors.S $(FREERTOS_ASM)
 
@@ -69,10 +70,73 @@ NATIVE_LDFLAGS := $(CPUFLAGS) -shared -nostdlib -Wl,--gc-sections -Wl,-z,max-pag
                   -Wl,--hash-style=sysv -Wl,-z,noexecstack
 
 # Browser: the web engine + mbedTLS -> packages/browser/lib/web.so
-WEB_CFLAGS := -Ipackages/browser/native -Ithird_party/mbedtls/include -DMBEDTLS_CONFIG_FILE='<mbedtls_config.h>'
+WEB_CFLAGS := -Ipackages/browser/native -Ipackages/matrix/native -Ipackages/downloads/native -Ithird_party/mbedtls/include -Ithird_party/quickjs -Ithird_party/olm/include -DMBEDTLS_CONFIG_FILE='<mbedtls_config.h>'
+QJS_SRC    := $(addprefix third_party/quickjs/, quickjs.c libregexp.c libunicode.c cutils.c dtoa.c)
+QJS_CFLAGS := -DGLYPHEX -D_GNU_SOURCE -Ipackages/browser/native/qjsport -include malloc.h \
+              -DCONFIG_VERSION=\"$(shell cat third_party/quickjs/VERSION)\" -Wno-error=incompatible-pointer-types
 WEB_OBJS   := $(patsubst %.c,$(BUILD)/native/%.o,$(wildcard packages/browser/native/*.c)) \
+              $(patsubst %.c,$(BUILD)/native/%.o,$(wildcard third_party/mbedtls/library/*.c)) \
+              $(patsubst %.c,$(BUILD)/native/%.o,$(QJS_SRC)) $(BUILD)/native/gen/js_prelude.o
+NATIVE_LIBS := $(BUILD)/native/web.so $(BUILD)/native/matrix.so $(BUILD)/native/dl.so $(BUILD)/native/biblecore.so
+
+# Matrix: the client's native part + libolm (C and C++) + mbedTLS -> packages/matrix/lib/matrix.so
+OLM_DEFS   := -DOLMLIB_VERSION_MAJOR=3 -DOLMLIB_VERSION_MINOR=2 -DOLMLIB_VERSION_PATCH=16
+OLM_INC    := -Ithird_party/olm/include -Ithird_party/olm/lib
+OLM_C      := $(wildcard third_party/olm/src/*.c) third_party/olm/lib/crypto-algorithms/aes.c \
+              third_party/olm/lib/crypto-algorithms/sha256.c third_party/olm/lib/curve25519-donna/curve25519-donna.c
+OLM_CPP    := $(wildcard third_party/olm/src/*.cpp)
+MX_OBJS    := $(patsubst %.c,$(BUILD)/native/%.o,$(wildcard packages/matrix/native/*.c)) \
+              $(patsubst %.c,$(BUILD)/native/%.o,$(OLM_C)) $(patsubst %.cpp,$(BUILD)/native/%.o,$(OLM_CPP)) \
               $(patsubst %.c,$(BUILD)/native/%.o,$(wildcard third_party/mbedtls/library/*.c))
-NATIVE_LIBS := $(BUILD)/native/web.so
+CXX        := $(CROSS)g++
+
+$(BUILD)/native/third_party/olm/%.o: third_party/olm/%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CPUFLAGS) -O2 -fPIC -fvisibility=hidden -ffunction-sections -fdata-sections -std=c99 $(OLM_INC) $(OLM_DEFS) -w -c $< -o $@
+
+$(BUILD)/native/third_party/olm/%.o: third_party/olm/%.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CPUFLAGS) -O2 -fPIC -fvisibility=hidden -ffunction-sections -fdata-sections -std=c++11 -fno-exceptions -fno-rtti \
+	    -fno-threadsafe-statics -fno-asynchronous-unwind-tables -fpermissive $(OLM_INC) $(OLM_DEFS) -w -c $< -o $@
+
+$(BUILD)/native/matrix.so: $(MX_OBJS)
+	$(CC) $(NATIVE_LDFLAGS) -Wl,-soname,matrix.so $(MX_OBJS) -o $@.full
+	$(STRIP) --strip-unneeded $@.full -o $@
+	@mkdir -p packages/matrix/lib && cp $@ packages/matrix/lib/matrix.so
+	@echo "native library: $@ -> packages/matrix/lib/matrix.so"
+
+# Downloads: the download engine (HTTP, BitTorrent, DHT) + mbedTLS -> packages/downloads/lib/dl.so
+DL_OBJS    := $(patsubst %.c,$(BUILD)/native/%.o,$(wildcard packages/downloads/native/*.c)) \
+              $(patsubst %.c,$(BUILD)/native/%.o,$(wildcard third_party/mbedtls/library/*.c))
+
+$(BUILD)/native/dl.so: $(DL_OBJS)
+	$(CC) $(NATIVE_LDFLAGS) -Wl,-soname,dl.so $(DL_OBJS) -o $@.full
+	$(STRIP) --strip-unneeded $@.full -o $@
+	@mkdir -p packages/downloads/lib && cp $@ packages/downloads/lib/dl.so
+	@echo "native library: $@ -> packages/downloads/lib/dl.so"
+
+# Bible: reading, search and study data (+ the Downloads engine's HTTPS code) -> packages/bible/lib/biblecore.so
+BIBLE_OBJS := $(patsubst %.c,$(BUILD)/native/%.o,$(wildcard packages/bible/native/*.c)) \
+              $(BUILD)/native/packages/downloads/native/dl_sys.o $(BUILD)/native/packages/downloads/native/dl_bencode.o \
+              $(patsubst %.c,$(BUILD)/native/%.o,$(wildcard third_party/mbedtls/library/*.c))
+
+$(BUILD)/native/biblecore.so: $(BIBLE_OBJS)
+	$(CC) $(NATIVE_LDFLAGS) -Wl,-soname,biblecore.so $(BIBLE_OBJS) -o $@.full
+	$(STRIP) --strip-unneeded $@.full -o $@
+	@mkdir -p packages/bible/lib && cp $@ packages/bible/lib/biblecore.so
+	@echo "native library: $@ -> packages/bible/lib/biblecore.so"
+
+$(BUILD)/gen/js_prelude.c: packages/browser/native/js_prelude.js tools/js2c.py
+	@mkdir -p $(dir $@)
+	$(PYTHON) -I tools/js2c.py $< $@ g_js_prelude
+
+$(BUILD)/native/gen/js_prelude.o: $(BUILD)/gen/js_prelude.c
+	@mkdir -p $(dir $@)
+	$(CC) $(NATIVE_CFLAGS) -c $< -o $@
+
+$(BUILD)/native/third_party/quickjs/%.o: third_party/quickjs/%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(NATIVE_CFLAGS) $(QJS_CFLAGS) -w -c $< -o $@
 
 $(BUILD)/native/packages/%.o: packages/%.c
 	@mkdir -p $(dir $@)

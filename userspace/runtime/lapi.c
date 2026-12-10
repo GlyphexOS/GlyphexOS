@@ -80,22 +80,24 @@ static const char *const dirs[] = { "", "left", "right", "up", "down" };
 
 static const char *const event_names[GXE_COUNT] = {
     "none", "tap", "long_press", "swipe", "down", "move", "up", "resume", "pause", "timer",
-    "battery", "setting", "packages", "quit", "sleep", "wake", "wifi", "usb", "library", "web",
+    "battery", "setting", "packages", "quit", "sleep", "wake", "wifi", "usb", "library", "web", "notify", "async",
 };
 const char *gx_event_name(int t) { return (t >= 0 && t < GXE_COUNT) ? event_names[t] : "none"; }
 
 static void push_event(lua_State *L, const struct gx_event *ev)
 {
+    struct gx_proc *pr = proc_of(L);
+    int dy = pr ? pr->touch_dy : 0;                    /* gx.screen.set_viewport */
     lua_createtable(L, 0, 8);
     SETF_S("type", gx_event_name(ev->type));
     SETF_I("time", ev->time);
     switch (ev->type) {
     case GXE_TAP: case GXE_LONG_PRESS: case GXE_DOWN: case GXE_MOVE: case GXE_UP:
         SETF_I("x", ev->x);
-        SETF_I("y", ev->y);
+        SETF_I("y", ev->y - dy);
         break;
     case GXE_SWIPE:
-        SETF_I("x", ev->x); SETF_I("y", ev->y); SETF_I("x0", ev->x0); SETF_I("y0", ev->y0);
+        SETF_I("x", ev->x); SETF_I("y", ev->y - dy); SETF_I("x0", ev->x0); SETF_I("y0", ev->y0 - dy);
         SETF_S("dir", dirs[ev->dir < 5 ? ev->dir : 0]);
         break;
     case GXE_TIMER:
@@ -110,6 +112,10 @@ static void push_event(lua_State *L, const struct gx_event *ev)
     case GXE_WEB:
         SETF_I("id", ev->id);
         SETF_S("what", ev->key);
+        break;
+    case GXE_NOTIFY: case GXE_ASYNC:
+        SETF_I("id", ev->id);
+        SETF_S("key", ev->key);
         break;
     case GXE_RESUME:
         SETF_S("result", ev->key);
@@ -183,9 +189,11 @@ static void push_package(lua_State *L, const struct package *p)
 {
     lua_createtable(L, 0, 12);
     SETF_S("id", p->id); SETF_S("name", p->name); SETF_S("type", packages_type_name(p->type));
+    SETF_B("topbar", p->topbar);
     SETF_S("version", p->version); SETF_S("author", p->author); SETF_S("description", p->description);
     SETF_S("path", p->path); SETF_S("permissions", p->permissions); SETF_I("api", p->api);
     SETF_I("size", p->size); SETF_B("valid", p->valid);
+    if (p->opens[0]) SETF_S("opens", p->opens);
     if (!p->valid) SETF_S("error", p->error);
 }
 
@@ -462,7 +470,8 @@ static int pg_list(lua_State *L)
     int k = 0;
     for (int i = 0; i < packages_count(); i++) {
         const struct package *p = packages_at(i);
-        if (type && strcmp(type, packages_type_name(p->type))) continue;
+        /* file managers are apps too (launchers list them with "app") */
+        if (type && strcmp(type, packages_type_name(p->type)) && !(p->type == PKG_FILES && !strcmp(type, "app"))) continue;
         push_package(L, p);
         lua_rawseti(L, -2, ++k);
     }
@@ -522,6 +531,12 @@ static int sy_hardware(lua_State *L)
     return 1;
 }
 static int sy_boot_menu(lua_State *L) { (void)L; session_request_boot_menu(); return 0; }
+static int sy_background(lua_State *L)
+{
+    if (runtime_background(proc_of(L)) < 0) return fail(L, "only an app in front can go to the background");
+    lua_pushboolean(L, 1);
+    return 1;
+}
 static int sy_home(lua_State *L)
 {
     char v[96];
@@ -539,11 +554,16 @@ static int sy_set_home(lua_State *L)
 
 static int tm_now(lua_State *L) { lua_pushinteger(L, (lua_Integer)time_wallclock()); return 1; }
 static int tm_valid(lua_State *L) { lua_pushboolean(L, time_wallclock_valid()); return 1; }
+/* gx.time.localtime([utc]) -> {year, month, day, hour, min, sec, wday, yday?} in the local time zone */
 static int tm_local(lua_State *L)
 {
-    if (!time_wallclock_valid()) return 0;
+    int64_t utc;
+    if (lua_isnoneornil(L, 1)) {
+        if (!time_wallclock_valid()) return 0;
+        utc = (int64_t)time_wallclock();
+    } else utc = (int64_t)luaL_checkinteger(L, 1);
     struct ktm t;
-    unix_to_ktm((uint64_t)tz_local((int64_t)time_wallclock()), &t);
+    unix_to_ktm((uint64_t)tz_local(utc), &t);
     lua_createtable(L, 0, 7);
     SETF_I("year", t.year); SETF_I("month", t.mon); SETF_I("day", t.mday); SETF_I("hour", t.hour);
     SETF_I("min", t.min); SETF_I("sec", t.sec); SETF_I("wday", t.wday);
@@ -612,6 +632,29 @@ static void push_book(lua_State *L, const struct book *b)
 }
 
 static void need_scan(void) { if (books_count() == 0) books_scan(); }
+
+/* gx.books.journal([since]) -> { {kind="session"|"finished", start, finish, seconds, pages,
+ * from, to, path}, ... } oldest first: the reading journal (calendar, statistics) */
+static void journal_push(const struct reading_journal_entry *e, void *ctx)
+{
+    lua_State *L = ctx;
+    lua_createtable(L, 0, 8);
+    SETF_S("kind", e->finished ? "finished" : "session");
+    SETF_I("start", e->start); SETF_I("finish", e->end);
+    if (!e->finished) {
+        SETF_I("seconds", e->seconds); SETF_I("pages", e->pages);
+        SETF_I("from", e->progress_from); SETF_I("to", e->progress_to);
+    }
+    SETF_S("path", e->path);
+    lua_rawseti(L, -2, (int)lua_rawlen(L, -2) + 1);
+}
+static int bk_journal(lua_State *L)
+{
+    uint32_t since = (uint32_t)luaL_optinteger(L, 1, 0);
+    lua_newtable(L);
+    if (reading_journal(since, journal_push, L) < 0) return fail(L, "cannot read the reading log");
+    return 1;
+}
 
 /* gx.books.list([kind]) */
 static int bk_list(lua_State *L)
@@ -891,13 +934,13 @@ void lapi_open(lua_State *L, struct gx_proc *p)
         { NULL, NULL } };
     static const luaL_Reg system[] = {
         { "info", sy_info }, { "hardware", sy_hardware }, { "boot_menu", sy_boot_menu },
-        { "home", sy_home }, { "set_home", sy_set_home }, { NULL, NULL } };
+        { "home", sy_home }, { "set_home", sy_set_home }, { "background", sy_background }, { NULL, NULL } };
     static const luaL_Reg tm[] = { { "now", tm_now }, { "valid", tm_valid }, { "localtime", tm_local },
                                    { "clock", tm_clock }, { NULL, NULL } };
     static const luaL_Reg books[] = {
         { "list", bk_list }, { "scan", bk_scan }, { "changed", bk_changed }, { "get", bk_get }, { "open", bk_open }, { "series", bk_series },
         { "series_of", bk_series_of }, { "next", bk_next }, { "readers", bk_readers }, { "set_reader", bk_set_reader },
-        { "mark", bk_mark }, { "forget", bk_forget }, { "formats", bk_formats }, { NULL, NULL } };
+        { "mark", bk_mark }, { "forget", bk_forget }, { "formats", bk_formats }, { "journal", bk_journal }, { NULL, NULL } };
     static const luaL_Reg pkg[] = { { "read", pk_read }, { "files", pk_files }, { NULL, NULL } };
 
     luaL_newlib(L, base);
@@ -935,5 +978,6 @@ void lapi_open(lua_State *L, struct gx_proc *p)
     lapi_gfx_open(L);
     lapi_doc_open(L);
     lapi_net_open(L);
+    lapi_files_open(L);
     lua_setglobal(L, "gx");
 }

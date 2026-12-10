@@ -17,7 +17,8 @@ designed for E Ink:
 
 ## Constants
 
-`ui.W`, `ui.H` (1072, 1448) · `ui.BLACK`, `ui.DARK`, `ui.MID`, `ui.GRAY`,
+`ui.W`, `ui.H` (1072 × 1448, or 1072 × 1344 below the app top bar) ·
+`ui.BAR_H` (104 with the top bar, else 0) · `ui.SCREEN_W`, `ui.SCREEN_H` · `ui.BLACK`, `ui.DARK`, `ui.MID`, `ui.GRAY`,
 `ui.LIGHT`, `ui.WHITE` · `ui.theme = { margin, pad, radius, line, row }` ·
 `ui.font(size, bold)` (cached `gx.font.get`).
 
@@ -96,17 +97,47 @@ launcher for apps).
 | `ui.after(ms, fn)`, `ui.every(ms, fn)`, `ui.cancel(id)` | timers |
 | `ui.press_feedback(view)` | show a view's pressed state now |
 
+## The top bar (apps)
+
+Apps get the system top bar (see packages.md, `topbar`): Back on the left,
+then the app's name; clock, notifications, Wi-Fi, front light and battery
+on the right, working exactly as on the home screen (tap Wi-Fi: on/off;
+light, battery, bell: their panels). The toolkit draws it and keeps it up to
+date (each minute, `battery`, `setting`, `wifi`, `notify`, `resume`); the
+app's own drawing starts below it (`gx.screen.set_viewport`).
+
+| | |
+|---|---|
+| `ui.on_exit = fn()` | called when Back is tapped. Return `false` to stay (ask about unsaved work and call `gx.exit()` yourself, or keep running with `gx.system.background()`) |
+| `ui.exit_app()` | what Back does: `ui.on_exit`, then the run loop's `on_quit`, then `gx.exit()` |
+| `ui.set_topbar_title(text)` | text next to Back (default: the app's name) |
+| `ui.topbar` | the bar view (screen coordinates), nil without one |
+| `ui.draw_unclipped(fn)` | run drawing code on the whole screen (outside the app's area) |
+
+A `ui.Header` back arrow on the app's first screen (nothing left to pop)
+also closes the app.
+
 ## Text input (on-screen keyboard)
 
 | | |
 |---|---|
-| `ui.edit_text{title, text, placeholder, multiline=true, mask, done_label, hint, max_len, allow_empty, validate=fn(t)->msg, on_done=fn(text), on_cancel}` | a whole screen: Cancel · title · Done, the text, the keyboard |
+| `ui.edit_text{title, text, placeholder, multiline=true, mask, done_label, hint, max_len, allow_empty, validate=fn(t)->msg, on_done=fn(text), on_cancel, enter_sends}` | a whole screen: Cancel · title · Done, the text, the keyboard. Multi-line: the keyboard's hide key gives the text the whole screen, a tap on the text brings it back. `enter_sends = true`: Enter is Done/Send (chat messages) |
 | `ui.ask_text{...}` | the same for one line (names, passwords: `mask = true` adds Show/Hide) |
-| `ui.Keyboard{y, on_text, on_backspace, on_delete_word, on_enter, on_move, enter_label}` | the keyboard alone (`ui.Keyboard.HEIGHT`); letters, `123`, `#+=` pages, shift (double tap: caps lock), hold a key for accents (é, ñ, ß …), hold backspace to delete a word, ‹ › move the cursor |
+| `ui.Keyboard{y, on_text, on_backspace, on_delete_word, on_enter, on_move, enter_label, on_hide}` | the keyboard alone (`ui.Keyboard.HEIGHT`); letters, `123`, `#+=` pages, shift (double tap: caps lock), hold a key for accents (é, ñ, ß …), hold backspace to delete a word, ‹ › move the cursor |
 | `ui.TextEdit{x, y, w, h, text, font, multiline, mask, placeholder, on_change}` | text with a cursor: tap to place it, swipe up/down to scroll; `:insert(s)`, `:backspace()`, `:move(d)`, `:set_text(s)` |
 
 Typing uses the 4-gray `"typing"` refresh; the text is redrawn crisply 1 s
-after the last key.
+after the last key. Keys are pure black and white (no gray backgrounds:
+the fast waveforms turned them into noise). Shift and the `123`/`abc`
+pages redraw with `"text"` so all labels are readable at once, and after
+`ui.Keyboard.CLEAN_AFTER` (20) key presses the next pause in typing cleans
+the keyboard area with one short `"clean"` flash, so ghosting never builds
+up however long you type.
+
+A screen covered by another (`ui.push_screen`, e.g. the editor) does not
+draw: a web page or chat timeline that updates itself on network events can
+no longer paint over the editor and keyboard. `ui.toast` replaces the
+message on screen instead of drawing over it.
 
 ## Screens and status
 

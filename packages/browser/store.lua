@@ -35,7 +35,7 @@ St.ZOOMS = { 1.8, 2.1, 2.5, 2.9, 3.3, 3.8 }
 
 local DEFAULTS = {
   engine = "duckduckgo", agent = "mobile", zoom = 3, images = true, adblock = true, hide_fixed = true,
-  font = 0, private = false, dnt = true, third_party = true, cookies = true, https = true, light = false,
+  font = 0, private = false, dnt = true, third_party = true, cookies = true, https = true, light = false, javascript = true,
   reader_auto = false,
 }
 
@@ -151,7 +151,8 @@ end
 --- Push the privacy preferences into the engine.
 function St.apply()
   web.prefs{ user_agent = St.agent().ua, do_not_track = St.prefs.dnt, block_third_party_cookies = St.prefs.third_party,
-                https_upgrade = St.prefs.https, private_mode = St.prefs.private, cookies = St.prefs.cookies }
+                https_upgrade = St.prefs.https, private_mode = St.prefs.private, cookies = St.prefs.cookies,
+                javascript = St.prefs.javascript ~= false }
 end
 
 local function urlencode(s)

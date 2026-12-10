@@ -2,14 +2,14 @@
  * GlyphexOS - mbedTLS 3.6 configuration (third_party/mbedtls) for the web
  * browser's HTTPS client (net.c). Part of the Browser package's lib/web.so.
  *
- * TLS 1.2 client only, with what today's servers (including Cloudflare,
- * Google, Akamai, Let's Encrypt sites) negotiate: ECDHE key exchange
+ * TLS 1.3 and 1.2 client, with what today's servers (including Cloudflare,
+ * Google, Akamai, DDoS-Guard, Let's Encrypt sites) negotiate: ECDHE key exchange
  * (X25519, P-256, P-384) with RSA or ECDSA certificates, AES-GCM and
  * ChaCha20-Poly1305, SNI, ALPN ("http/1.1"), session tickets. Certificates
  * are checked against /etc/ssl/certs/ca-certificates.crt (Mozilla roots).
- * TLS 1.3 needs the PSA crypto core (+200 KB); the kernel image has to stay
- * below 6 MiB (it ends where the E Ink waveform starts on the card), so it
- * is left out for now: every public site still offers TLS 1.2.
+ * TLS 1.3 (0.5.1) uses the PSA crypto core; it lives in the Browser's own
+ * lib/web.so, so the kernel's size limit does not apply. Some sites (e.g.
+ * behind DDoS-Guard) accept only TLS 1.3.
  */
 #ifndef GLYPHEX_MBEDTLS_CONFIG_H
 #define GLYPHEX_MBEDTLS_CONFIG_H
@@ -28,6 +28,12 @@
 #define MBEDTLS_SSL_TLS_C
 #define MBEDTLS_SSL_CLI_C
 #define MBEDTLS_SSL_PROTO_TLS1_2
+#define MBEDTLS_SSL_PROTO_TLS1_3
+#define MBEDTLS_SSL_TLS1_3_COMPATIBILITY_MODE
+#define MBEDTLS_SSL_TLS1_3_KEY_EXCHANGE_MODE_EPHEMERAL_ENABLED
+#define MBEDTLS_SSL_TLS1_3_KEY_EXCHANGE_MODE_PSK_EPHEMERAL_ENABLED
+#define MBEDTLS_PSA_CRYPTO_C
+#define MBEDTLS_HKDF_C
 #define MBEDTLS_SSL_SERVER_NAME_INDICATION
 #define MBEDTLS_SSL_ALPN
 #define MBEDTLS_SSL_SESSION_TICKETS
@@ -80,6 +86,8 @@
 #define MBEDTLS_POLY1305_C
 #define MBEDTLS_CHACHAPOLY_C
 #define MBEDTLS_CIPHER_MODE_CBC
+#define MBEDTLS_CIPHER_MODE_CTR                /* Matrix: encrypted attachments, secret storage */
+#define MBEDTLS_PKCS5_C                        /* Matrix: PBKDF2 for passphrase-protected keys */
 #define MBEDTLS_MD_C
 #define MBEDTLS_MD5_C                          /* some old certificate chains */
 #define MBEDTLS_SHA1_C

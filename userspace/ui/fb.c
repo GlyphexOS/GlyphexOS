@@ -45,8 +45,6 @@ int fb_init(enum fb_rotation r)
 
 void fb_set_rotation(enum fb_rotation r) { rot = r; set_dims(); }
 enum fb_rotation fb_rotation(void) { return rot; }
-int fb_width(void) { return lw; }
-int fb_height(void) { return lh; }
 uint8_t *fb_native(void) { return fb; }
 
 void fb_to_native(int lx, int ly, int *nx, int *ny)
@@ -74,26 +72,102 @@ void fb_set_clip(int x, int y, int w, int h)
 }
 void fb_clear_clip(void) { clip_x0 = clip_y0 = 0; clip_x1 = clip_y1 = 1 << 30; }
 
-static inline void put(int lx, int ly, uint8_t g)
+/* ------------------------------------------------------------ viewports
+ *
+ * A task may draw into a rectangle of the screen only (an app below the
+ * system top bar): its coordinates start at the rectangle's corner,
+ * fb_width()/fb_height() are the rectangle's size and nothing outside it is
+ * touched. Other tasks (sleep screen, power-button banner, display task) keep
+ * drawing on the whole screen. Native libraries of a package draw from the
+ * package's task, so they get the same viewport. */
+#define FB_VIEWPORTS 8
+struct vp { const void *owner; int x, y, w, h; };
+static struct vp vps[FB_VIEWPORTS];
+static volatile int nvp;
+
+#ifdef GLYPHEX_SIM
+#include <pthread.h>
+static inline const void *cur_owner(void) { return (const void *)pthread_self(); }
+#else
+static inline const void *cur_owner(void) { return (const void *)xTaskGetCurrentTaskHandle(); }
+#endif
+
+static inline const struct vp *my_vp(void)
+{
+    if (!nvp) return NULL;
+    const void *o = cur_owner();
+    for (int i = 0; i < FB_VIEWPORTS; i++)
+        if (vps[i].owner == o) return &vps[i];
+    return NULL;
+}
+
+void fb_set_viewport(int x, int y, int w, int h)
+{
+    const void *o = cur_owner();
+    struct vp *v = NULL, *free_slot = NULL;
+    uint32_t f = irq_save();
+    for (int i = 0; i < FB_VIEWPORTS; i++) {
+        if (vps[i].owner == o) v = &vps[i];
+        else if (!vps[i].owner && !free_slot) free_slot = &vps[i];
+    }
+    bool off = w <= 0 || h <= 0 || (x == 0 && y == 0 && w >= lw && h >= lh);
+    if (off) {
+        if (v) { v->owner = NULL; nvp--; }
+    } else {
+        if (!v && free_slot) { v = free_slot; v->owner = o; nvp++; }
+        if (v) { v->x = x; v->y = y; v->w = MIN(w, lw - x); v->h = MIN(h, lh - y); }
+    }
+    irq_restore(f);
+}
+
+int fb_width(void) { const struct vp *v = my_vp(); return v ? v->w : lw; }
+int fb_height(void) { const struct vp *v = my_vp(); return v ? v->h : lh; }
+
+bool fb_get_viewport(struct rect *r)
+{
+    const struct vp *v = my_vp();
+    if (!v) { if (r) *r = (struct rect){ 0, 0, lw, lh }; return false; }
+    if (r) *r = (struct rect){ v->x, v->y, v->w, v->h };
+    return true;
+}
+
+/* screen coordinates, no clip */
+static inline void put_raw(int lx, int ly, uint8_t g)
 {
     if ((unsigned)lx >= (unsigned)lw || (unsigned)ly >= (unsigned)lh) return;
-    if (lx < clip_x0 || ly < clip_y0 || lx >= clip_x1 || ly >= clip_y1) return;
     int nx, ny;
     fb_to_native(lx, ly, &nx, &ny);
     fb[(size_t)ny * EPD_WIDTH + nx] = g;
 }
 
-static inline uint8_t get(int lx, int ly)
+static inline uint8_t get_raw(int lx, int ly)
 {
     int nx, ny;
     fb_to_native(lx, ly, &nx, &ny);
     return fb[(size_t)ny * EPD_WIDTH + nx];
 }
 
+/* the calling task's coordinates: clip rectangle, then its viewport */
+static inline void put(int lx, int ly, uint8_t g)
+{
+    if (lx < clip_x0 || ly < clip_y0 || lx >= clip_x1 || ly >= clip_y1) return;
+    const struct vp *v = my_vp();
+    if (v) {
+        if ((unsigned)lx >= (unsigned)v->w || (unsigned)ly >= (unsigned)v->h) return;
+        lx += v->x; ly += v->y;
+    }
+    put_raw(lx, ly, g);
+}
+
 uint8_t fb_peek(int lx, int ly)
 {
+    const struct vp *v = my_vp();
+    if (v) {
+        if ((unsigned)lx >= (unsigned)v->w || (unsigned)ly >= (unsigned)v->h) return 0xFF;
+        lx += v->x; ly += v->y;
+    }
     if ((unsigned)lx >= (unsigned)lw || (unsigned)ly >= (unsigned)lh) return 0xFF;
-    return get(lx, ly);
+    return get_raw(lx, ly);
 }
 
 void fb_poke(int lx, int ly, uint8_t g)
@@ -101,7 +175,21 @@ void fb_poke(int lx, int ly, uint8_t g)
     put(lx, ly, quant(g));
 }
 
+static void damage_raw(int x, int y, int w, int h);
 void fb_damage(int x, int y, int w, int h)
+{
+    const struct vp *v = my_vp();
+    if (v) {
+        if (x < 0) { w += x; x = 0; }
+        if (y < 0) { h += y; y = 0; }
+        if (x + w > v->w) w = v->w - x;
+        if (y + h > v->h) h = v->h - y;
+        x += v->x; y += v->y;
+    }
+    damage_raw(x, y, w, h);
+}
+
+static void damage_raw(int x, int y, int w, int h)
 {
     if (w <= 0 || h <= 0) return;
     int ax, ay, bx, by;
@@ -156,7 +244,7 @@ static struct {
 } ghost;
 
 static struct {
-    uint32_t requests[4], promoted, upgraded, merged, updates, failures;
+    uint32_t requests[5], promoted, upgraded, merged, updates, failures;
     uint64_t latency_ms_total;
     uint32_t latency_ms_max;
 } fst;
@@ -228,6 +316,12 @@ static int do_refresh(int kind, int x0, int y0, int x1, int y1)
         if (kind == FB_TYPING) {
             role = pol.fast_allowed ? WF_DU4 : pol.text_role;
             kind = FB_TEXT;
+            goto typed;
+        }
+        if (kind == FB_CLEAN) {
+            role = WF_GC16;
+            full = true;
+            why = "clean-up of an area";
             goto typed;
         }
         if (kind == FB_FAST) {
@@ -337,8 +431,8 @@ static uint32_t request(enum fb_refresh_kind kind)
     uint32_t f = irq_save();
     if (pending_kind >= 0) fst.merged++;
     else pending_since_us = uptime_us();
-    /* strength when merging: fast < typing < text < full */
-    static const int8_t rank[] = { [FB_FAST] = 0, [FB_TYPING] = 1, [FB_TEXT] = 2, [FB_FULL] = 3 };
+    /* strength when merging: fast < typing < text < clean < full */
+    static const int8_t rank[] = { [FB_FAST] = 0, [FB_TYPING] = 1, [FB_TEXT] = 2, [FB_CLEAN] = 3, [FB_FULL] = 4 };
     if (pending_kind < 0 || rank[kind] > rank[pending_kind]) pending_kind = (int)kind;
     uint32_t seq = ++req_seq;
     irq_restore(f);
@@ -422,17 +516,28 @@ void fb_pixel(int x, int y, uint8_t g)
     fb_damage(x, y, 1, 1);
 }
 
+/* Clip a rectangle in the caller's coordinates to its viewport (or the
+ * screen) and turn it into screen coordinates. False if nothing is left. */
+static bool vp_rect(int *x, int *y, int *w, int *h)
+{
+    const struct vp *v = my_vp();
+    int vw = v ? v->w : lw, vh = v ? v->h : lh;
+    if (*x < 0) { *w += *x; *x = 0; }
+    if (*y < 0) { *h += *y; *y = 0; }
+    if (*x + *w > vw) *w = vw - *x;
+    if (*y + *h > vh) *h = vh - *y;
+    if (*w <= 0 || *h <= 0) return false;
+    if (v) { *x += v->x; *y += v->y; }
+    return true;
+}
+
 void fb_fill_rect(int x, int y, int w, int h, uint8_t g)
 {
     if (x < clip_x0) { w -= clip_x0 - x; x = clip_x0; }
     if (y < clip_y0) { h -= clip_y0 - y; y = clip_y0; }
     if (x + w > clip_x1) w = clip_x1 - x;
     if (y + h > clip_y1) h = clip_y1 - y;
-    if (x < 0) { w += x; x = 0; }
-    if (y < 0) { h += y; y = 0; }
-    if (x + w > lw) w = lw - x;
-    if (y + h > lh) h = lh - y;
-    if (w <= 0 || h <= 0) return;
+    if (!vp_rect(&x, &y, &w, &h)) return;
     g = quant(g);
     if (rot == FB_ROT_0) {
         for (int j = 0; j < h; j++)
@@ -440,19 +545,15 @@ void fb_fill_rect(int x, int y, int w, int h, uint8_t g)
     } else {
         for (int j = 0; j < h; j++)
             for (int i = 0; i < w; i++)
-                put(x + i, y + j, g);
+                put_raw(x + i, y + j, g);
     }
-    fb_damage(x, y, w, h);
+    damage_raw(x, y, w, h);
 }
 
 /* Invert a rectangle (dark mode for menus and dialogs drawn black on white). */
 void fb_invert_rect(int x, int y, int w, int h)
 {
-    if (x < 0) { w += x; x = 0; }
-    if (y < 0) { h += y; y = 0; }
-    if (x + w > lw) w = lw - x;
-    if (y + h > lh) h = lh - y;
-    if (w <= 0 || h <= 0) return;
+    if (!vp_rect(&x, &y, &w, &h)) return;
     if (rot == FB_ROT_0) {
         for (int j = 0; j < h; j++) {
             uint8_t *p = fb + (size_t)(y + j) * EPD_WIDTH + x;
@@ -461,13 +562,21 @@ void fb_invert_rect(int x, int y, int w, int h)
     } else {
         for (int j = 0; j < h; j++)
             for (int i = 0; i < w; i++)
-                put(x + i, y + j, (uint8_t)(0xFF - get(x + i, y + j)));
+                put_raw(x + i, y + j, (uint8_t)(0xFF - get_raw(x + i, y + j)));
     }
-    fb_damage(x, y, w, h);
+    damage_raw(x, y, w, h);
 }
 
 void fb_clear(uint8_t g)
 {
+    const struct vp *v = my_vp();
+    if (v) {                                  /* a viewport: only its rectangle */
+        int c0 = clip_x0, c1 = clip_y0, c2 = clip_x1, c3 = clip_y1;
+        fb_clear_clip();
+        fb_fill_rect(0, 0, v->w, v->h, g);
+        clip_x0 = c0; clip_y0 = c1; clip_x1 = c2; clip_y1 = c3;
+        return;
+    }
     memset(fb, quant(g), (size_t)EPD_WIDTH * EPD_HEIGHT);
     fb_damage_all();
 }

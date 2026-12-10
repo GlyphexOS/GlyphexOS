@@ -103,6 +103,9 @@ struct http_req {
     bool        no_cookies;
     volatile bool *cancel;
     size_t      max_bytes;       /* 0 = 64 MB */
+    const char *headers;         /* extra request headers ("Name: value\r\n"...), scripts' fetch/XHR */
+    bool        script;          /* made by a page script (fetch/XHR): CORS-mode Sec-Fetch headers */
+    bool        no_redirect;     /* fetch(..., {redirect: "manual"}) */
     void (*progress)(void *ctx, size_t got, size_t total);
     void *ctx;
 };
@@ -118,6 +121,7 @@ struct http_resp {
     bool   https, cf_challenge;  /* Cloudflare "Just a moment..." page */
     int    redirects;
     char   error[192];
+    char  *headers;              /* malloc'd "name: value\n" lines, names lowercased (scripts) */
 };
 
 void net_init(void);
@@ -127,6 +131,22 @@ void http_resp_free(struct http_resp *rs);
 int  data_url_decode(const char *url, struct http_resp *rs);
 
 extern struct web_prefs g_prefs;
+
+/* document.cookie: the cookies a script on 'url' may see (no HttpOnly), malloc'd */
+char *cookies_for_script(const char *url);
+/* every cookie for a request to 'url' (WebSocket handshakes), malloc'd */
+char *cookies_for_request(const char *url);
+void cookie_store_header(const char *url, const char *set_cookie);
+/* document.cookie = "..." on 'url' */
+void cookie_set_from_script(const char *url, const char *line);
+
+/* Raw connections (WebSocket): TLS or not, blocking writes, polled reads. */
+struct conn;
+struct conn *net_connect(const char *host, int port, bool tls, volatile bool *cancel, char *err, size_t errlen);
+int  net_send(struct conn *c, const void *b, size_t n);                 /* 0 or -1 */
+/* Up to n bytes within ms (0 = only what is already there): >0 bytes, 0 nothing yet, -1 closed/error */
+int  net_recv(struct conn *c, void *b, size_t n, int ms);
+void net_close(struct conn *c);
 
 void cookies_load(void);
 void cookies_save(void);
@@ -144,6 +164,9 @@ struct attr { const char *name; char *value; };
 #define NF_ARTICLE     0x02      /* reader view: kept */
 #define NF_CHECKED     0x04      /* checkbox / radio state */
 #define NF_FIXED_HIDE  0x08
+#define NF_COMMENT     0x10      /* a comment made by a script (text kept, never shown) */
+#define NF_SCRIPT_RAN  0x20      /* <script> already executed (or never to be) */
+#define NF_FRAGMENT    0x40      /* DocumentFragment (an element that is never shown) */
 
 struct style;
 
@@ -165,6 +188,7 @@ struct node {
     const char *before, *after;  /* ::before / ::after content */
     int      form;               /* index of the form control, -1 = none */
     int      y_anchor;           /* top of its first box after layout (-1 = none) */
+    uint32_t jsidx;              /* script wrapper (js_page.wrap[jsidx - 1]), 0 = none */
 };
 
 struct dom {
@@ -180,6 +204,7 @@ struct dom {
 };
 
 struct dom *html_parse(const char *s, size_t n, const char *url);
+void html_parse_fragment(struct dom *d, struct node *parent, const char *s, size_t n);
 void dom_free(struct dom *d);
 const char *node_attr(const struct node *n, const char *name);   /* name: atom or plain lowercase */
 void node_set_attr(struct dom *d, struct node *n, const char *name, const char *value);
@@ -240,6 +265,12 @@ void css_sheet_free(struct sheet *s);
 /* Cascade over the whole DOM. author: use the page's styles (false = light mode). */
 void css_compute(struct dom *d, struct sheet **sheets, int nsheets, float vw, float vh, bool author);
 bool css_media_matches(const char *media, float vw, float vh);
+/* Selectors for scripts (querySelector / matches / closest). NULL = syntax error. */
+struct css_selector_list;
+struct css_selector_list *css_selector_parse(struct dom *d, const char *text);
+bool css_selector_match(const struct css_selector_list *l, const struct node *n);
+void css_selector_free(struct css_selector_list *l);
+
 uint8_t css_color_gray(const char *s, uint8_t *alpha);
 enum { ORIGIN_UA, ORIGIN_USER, ORIGIN_AUTHOR };
 extern const char g_ua_css[];
@@ -276,7 +307,10 @@ struct ditem {
         struct { int t; uint8_t style; } border;
     } u;
     struct node *link;           /* <a> (or form control) this item belongs to */
+    struct node *src;            /* element (or text node) that produced it: scripts' hit tests, geometry */
 };
+
+struct lbox { struct node *n; int x, y, w, h; };   /* a laid-out block box (getBoundingClientRect, clicks) */
 
 struct clip { int x, y, w, h; };
 
@@ -301,9 +335,15 @@ struct layout {
     int nclips;
     int width, height;           /* device px */
     float zoom;                  /* device px per CSS px */
+    struct lbox *boxes;
+    int nboxes, bcap;
 };
 
 struct layout *layout_page(struct web_page *p);
+/* Geometry of a node after layout (device px, document coordinates); false if it has no box. */
+bool layout_node_rect(struct layout *l, const struct node *n, int *x, int *y, int *w, int *h);
+/* Innermost node at document point (x, y), or NULL. */
+struct node *layout_node_at(struct layout *l, int x, int y);
 const char *select_option_text(struct node *sel, int idx, const char **value);
 int select_option_count(struct node *sel);
 void layout_free(struct layout *l);
@@ -342,7 +382,32 @@ struct web_page {
     char refresh[2048];
     bool cert_error, running, closing;
     float css_vw, css_vh;
+    /* scripts (js*.c) */
+    struct js_page *js;
+    bool js_on;                  /* scripts allowed on this page */
+    struct sheet_ctx *sc;
+    /* navigation requested by a script (location, form.submit()): the UI follows it */
+    char nav_url[2048];
+    char nav_method[8];
+    char nav_ctype[96];
+    char *nav_body;
+    size_t nav_body_len;
+    bool nav_replace;
+    int  click_result;           /* last queued click: 0 pending, 1 default action, 2 prevented */
 };
+
+struct js_page;
+/* page.c helpers for scripts */
+void page_restyle_layout(struct web_page *p);                 /* after DOM changes */
+void page_add_style_text(struct web_page *p, const char *css, size_t n);
+void page_add_style_url(struct web_page *p, const char *url);
+int  page_form_request(struct web_page *p, struct node *form, int submit_ctl, char *url, size_t n,
+                       const char **method, char **body);
+/* js.c */
+void js_page_start(struct web_page *p);                       /* run the page's scripts (loader task) */
+void js_page_loop(struct web_page *p, uint32_t max_ms);       /* event loop until idle / closed / max_ms */
+void js_page_free(struct web_page *p);
+bool js_post_ui(struct web_page *p, int type, int x, int y, int ctl, const char *value);
 
 void page_notify(struct web_page *p, const char *what);
 struct web_image *page_image(struct web_page *p, const char *url);

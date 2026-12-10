@@ -38,8 +38,12 @@ static int wf_status(lua_State *L)
     lua_createtable(L, 0, 16);
     SETF_B("hardware", w.hardware);
     SETF_B("enabled", w.enabled);
-    SETF_S("state", wifi_state_name(w.state));
-    SETF_B("connected", w.state == WIFI_CONNECTED);
+    /* Switched off but the radio is still going down: say so. 0.5.0 kept
+     * reporting "connected" here, and the status bar announced "Connected
+     * to ..." right after the user had switched Wi-Fi off. */
+    bool stopping = !w.enabled && w.state != WIFI_OFF && w.state != WIFI_UNAVAILABLE;
+    SETF_S("state", stopping ? "stopping" : wifi_state_name(w.state));
+    SETF_B("connected", !stopping && w.state == WIFI_CONNECTED);
     if (w.ssid[0]) SETF_S("ssid", w.ssid);
     SETF_I("signal", w.signal);
     SETF_I("rssi", w.rssi);
@@ -304,11 +308,38 @@ static int dc_prefix(lua_State *L)
     return 1;
 }
 static int dc_rescan(lua_State *L) { lua_pushinteger(L, dict_scan()); return 1; }
+/* gx.dict.browse(from, n [, dict_id]) -> { word, ... } alphabetically from `from` */
+static int dc_browse(lua_State *L)
+{
+    const char *from = luaL_checkstring(L, 1);
+    int max = (int)luaL_optinteger(L, 2, 20);
+    if (max < 1) max = 1;
+    if (max > 100) max = 100;
+    int which = dict_index(L, 3);
+    char (*w)[64] = malloc((size_t)max * 64);
+    if (!w) return fail(L, "out of memory");
+    int n = which == -2 ? 0 : dict_browse(which, from, w, max);
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) { lua_pushstring(L, w[i]); lua_rawseti(L, -2, i + 1); }
+    free(w);
+    return 1;
+}
+/* gx.dict.word(seed [, dict_id]) -> a headword picked by the number (day number: word of the day) */
+static int dc_word(lua_State *L)
+{
+    uint32_t seed = (uint32_t)luaL_checkinteger(L, 1);
+    int which = dict_index(L, 2);
+    char w[64];
+    if (which == -2 || dict_word_at_seed(which, seed, w) < 0) return fail(L, "no dictionary");
+    lua_pushstring(L, w);
+    return 1;
+}
 
 void lapi_net_open(lua_State *L)
 {
     static const luaL_Reg dictf[] = {
         { "list", dc_list }, { "lookup", dc_lookup }, { "prefix", dc_prefix }, { "rescan", dc_rescan },
+        { "browse", dc_browse }, { "word", dc_word },
         { NULL, NULL } };
     luaL_newlib(L, dictf);
     lua_setfield(L, -2, "dict");

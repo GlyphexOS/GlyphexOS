@@ -62,6 +62,22 @@ int  reading_open(const char *path, const char *requested, char *err, size_t err
 /* Called by the runtime when a reading manager process ends. */
 void reading_session_end(const char *path);
 
+/* The reading journal (reading-log.tsv): sessions and finished books, for the
+ * reading calendar and statistics. The init task calls pause/resume around sleep. */
+void reading_pause(void);
+void reading_resume(void);
+struct reading_journal_entry {
+    bool        finished;           /* a "book finished" mark (start = end = when) */
+    uint32_t    start, end;         /* UTC seconds */
+    uint32_t    seconds;            /* active reading time */
+    int         pages;              /* pages turned */
+    int         progress_from, progress_to;   /* 0..10000 */
+    const char *path;
+};
+typedef void (*reading_journal_fn)(const struct reading_journal_entry *e, void *ctx);
+/* Every entry that ended at or after `since`, oldest first. Returns the count or -1. */
+int  reading_journal(uint32_t since, reading_journal_fn fn, void *ctx);
+
 /* Settings registry glue: options for reading.manager and reading.manager.<fmt>. */
 struct setting_option;
 int  reading_manager_options(const char *format, struct setting_option *out, int max);

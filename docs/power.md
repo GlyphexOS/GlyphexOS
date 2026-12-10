@@ -133,3 +133,29 @@ charging, divided by the fuel gauge's drop; health = capacity / 1500 mAh
 (the Clara HD battery), shown only after 150 % of drops (several
 discharges) were measured — until then the battery panel says
 "Calculating… (n%)". Equivalent charge cycles = mAh out / capacity.
+
+## Sleep, power-off and the power button (0.6.0)
+
+- **Sleep depth** (Settings > Power > Deep sleep mode): *stop* (the default:
+  clocks stopped, lowest draw) or *wait* (the core waits, clocks run: more
+  draw, for boards where STOP does not wake). If a STOP sleep ever fails to
+  wake (the next boot sees it), GlyphexOS switches to *wait* by itself and
+  logs it.
+- **Breadcrumbs**: every step of going to sleep and waking is written to the
+  SNVS general-purpose register, which survives a reset; the next boot logs
+  where a failed sleep stopped. The register values before STOP are dumped
+  once per boot (`before STOP`).
+- **Watchdog guard**: while asleep, WDOG1 is armed (90 s) and the SNVS alarm
+  wakes the CPU every 40 s to service it, so a hang in sleep resets the
+  device instead of leaving it dead.
+- **Power button while asleep**: a short press wakes. Holding it while
+  asleep also wakes (it never powers off from sleep - too easy by accident);
+  the restart hold (7 s) and the PMIC's emergency power-off (10 s) are
+  unchanged.
+- **Power-off**: interrupts are cleared and the RC5T619 is told to switch off
+  three times; every attempt is logged. If it is still on, the power button
+  restarts it.
+- **The reading journal**: going to sleep ends the current reading session
+  (`reading_pause`), waking starts a new one, so the time asleep never counts
+  as reading (see docs/sdk/reading-managers.md).
+

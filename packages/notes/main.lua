@@ -328,9 +328,7 @@ end
 
 root = ui.View{ x = 0, y = 0, w = W, h = H, bg = ui.WHITE }
 root:add(Top{ x = 0, y = 0, w = W, h = TOP + TABS })
-local close = root:add(ui.Button{ x = W - 24 - 170, y = 18, w = 170, h = TOP - 36, label = "Back",
-                                  icon = ui.icon("back", 30), style = "filled" })
-close.on_tap = function() gx.exit() end
+-- closing: Back in the system top bar
 
 list = root:add(ui.Pager{ x = 0, y = TOP + TABS, w = W, h = H - TOP - TABS, item_h = 150, items = items_for_tab(),
   draw_item = function(_, it, x, y, w, h)

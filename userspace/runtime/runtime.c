@@ -41,6 +41,11 @@
 int gx_exit_sentinel;
 
 static struct gx_proc *stack[MAX_STACK];
+/* Apps that keep running behind the home manager (gx.system.background):
+ * no screen, no input, but timers, network and events (chat apps). */
+#define MAX_BG 3
+static struct gx_proc *bg[MAX_BG];
+static int nbg;
 static int nstack;
 static kmutex_t stack_lock;
 static char home_error[640];
@@ -315,6 +320,7 @@ static void proc_main(void *arg)
     }
     if (p->L) lua_close(p->L);
     p->L = NULL;
+    fb_set_viewport(0, 0, 0, 0);                      /* free this task's viewport slot */
     zip_close(p->zip);
     p->zip = NULL;
     if (p->error[0]) {
@@ -392,6 +398,22 @@ int runtime_launch(const char *id, const char *arg, char *err, size_t errlen)
     const struct package *pkg = packages_find(id);
     if (!pkg) { ksnprintf(err, errlen, "no package '%s'", id); return -1; }
     kmutex_lock(&stack_lock);
+    /* running in the background: bring it back instead of starting it again */
+    for (int i = 0; i < nbg; i++) {
+        if (strcmp(bg[i]->pkg.id, id) || nstack >= MAX_STACK) continue;
+        struct gx_proc *p = bg[i];
+        memmove(&bg[i], &bg[i + 1], sizeof(bg[0]) * (size_t)(nbg - i - 1));
+        nbg--;
+        struct gx_proc *prev = top();
+        stack[nstack++] = p;
+        if (prev) post_type(prev, GXE_PAUSE, pkg->id);
+        struct gx_event ev = { .type = GXE_RESUME, .time = uptime_ms() };
+        ksnprintf(ev.key, sizeof(ev.key), "launch:%s", arg ? arg : "");
+        post(p, &ev);
+        kmutex_unlock(&stack_lock);
+        LOGI("%s back from the background", id);
+        return 0;
+    }
     if (nstack >= MAX_STACK) {
         kmutex_unlock(&stack_lock);
         ksnprintf(err, errlen, "too many apps open");
@@ -408,6 +430,23 @@ int runtime_launch(const char *id, const char *arg, char *err, size_t errlen)
 }
 
 bool runtime_active(void) { return nstack > 0; }
+
+int runtime_background(struct gx_proc *p)
+{
+    kmutex_lock(&stack_lock);
+    int r = -1;
+    if (nstack > 1 && stack[nstack - 1] == p && nbg < MAX_BG && p->pkg.type == PKG_APP) {
+        nstack--;
+        bg[nbg++] = p;
+        post_type(p, GXE_PAUSE, "background");
+        struct gx_event ev = { .type = GXE_RESUME, .time = uptime_ms() };
+        post(top(), &ev);
+        r = 0;
+        LOGI("%s keeps running in the background", p->pkg.id);
+    }
+    kmutex_unlock(&stack_lock);
+    return r;
+}
 
 /* Long system work done on behalf of a process (indexing the library,
  * opening a large PDF) tells the hang detector that progress is being made. */
@@ -434,6 +473,16 @@ static bool reap(void)
 {
     bool changed = false;
     kmutex_lock(&stack_lock);
+    for (int i = 0; i < nbg; i++) {                  /* background apps that ended */
+        struct gx_proc *p = bg[i];
+        if (p->state != PS_EXITED && p->state != PS_FAILED) continue;
+        vQueueDelete(p->q);
+        free(p);
+        memmove(&bg[i], &bg[i + 1], sizeof(bg[0]) * (size_t)(nbg - i - 1));
+        nbg--;
+        i--;
+        changed = true;
+    }
     for (int i = 0; i < nstack; i++) {
         struct gx_proc *p = stack[i];
         if (p->state != PS_EXITED && p->state != PS_FAILED) continue;
@@ -444,6 +493,7 @@ static bool reap(void)
             home_failed = p->state == PS_FAILED;
             ksnprintf(home_error, sizeof(home_error), "%s", p->error);
             for (int j = 1; j < nstack; j++) kill_proc(stack[j], "the home manager stopped");
+            for (int j = 0; j < nbg; j++) kill_proc(bg[j], "the home manager stopped");
         }
         char result[48];
         ksnprintf(result, sizeof(result), "%s", p->state == PS_FAILED ? "error" : p->result);
@@ -483,9 +533,10 @@ void runtime_stop_all(uint32_t timeout_ms)
 {
     kmutex_lock(&stack_lock);
     for (int i = nstack - 1; i >= 0; i--) kill_proc(stack[i], "the system is stopping it");
+    for (int i = 0; i < nbg; i++) kill_proc(bg[i], "the system is stopping it");
     kmutex_unlock(&stack_lock);
     uint32_t t0 = uptime_ms();
-    while (nstack && uptime_ms() - t0 < timeout_ms) {
+    while ((nstack || nbg) && uptime_ms() - t0 < timeout_ms) {
         reap();
         vTaskDelay(pdMS_TO_TICKS(20));
     }
@@ -499,6 +550,12 @@ void runtime_stop_all(uint32_t timeout_ms)
             free(stack[i]);
         }
         nstack = 0;
+        kmutex_unlock(&stack_lock);
+    }
+    if (nbg) {
+        kmutex_lock(&stack_lock);
+        for (int i = 0; i < nbg; i++) { vTaskDelete(bg[i]->task); vQueueDelete(bg[i]->q); free(bg[i]); }
+        nbg = 0;
         kmutex_unlock(&stack_lock);
     }
     home_failed = false;
@@ -533,6 +590,7 @@ void session_broadcast(const struct gx_event *ev)
 {
     kmutex_lock(&stack_lock);
     for (int i = 0; i < nstack; i++) post(stack[i], ev);
+    for (int i = 0; i < nbg; i++) post(bg[i], ev);
     kmutex_unlock(&stack_lock);
 }
 
@@ -549,8 +607,10 @@ static void sleep_screen(void)
     char mode[16];
     settings_get("power.sleep_screen", mode, sizeof(mode));
     int w = fb_width(), h = fb_height();
-    struct pm_status st;
-    bool bat = powermon_status(&st);
+    /* No battery level here: it was the level at the moment of falling
+     * asleep and never changed (charging included). Updating it would mean
+     * waking the SoC and powering the panel - deep sleep wakes only for the
+     * power button, the cover and the watchdog guard - so it is left out. */
     if (!strcmp(mode, "current")) {
         const struct pfont *f = gfx_font("sans", 28, true);
         int bh = 76;
@@ -566,11 +626,6 @@ static void sleep_screen(void)
             gfx_text((w - gfx_text_width(mid, "Sleeping")) / 2, y + 110, mid, "Sleeping", GRAY_BLACK);
             gfx_text((w - gfx_text_width(mid, "Press the power button to wake")) / 2, y + 170, mid,
                      "Press the power button to wake", 0x55);
-            if (bat) {
-                char b[32];
-                ksnprintf(b, sizeof(b), "Battery %d%%", st.percent);
-                gfx_text((w - gfx_text_width(mid, b)) / 2, h - 140, mid, b, GRAY_BLACK);
-            }
         }
     }
     fb_refresh_sync(FB_FULL);
@@ -583,6 +638,7 @@ void session_sleep(void)
     struct gx_event ev = { .type = GXE_SLEEP, .time = uptime_ms() };
     deliver(&ev);
     vTaskDelay(pdMS_TO_TICKS(100));                  /* let the app save its state */
+    reading_pause();                                 /* asleep is not reading (journal) */
     sleeping = true;
     int b, w;
     light_get_percent(&b, &w);
@@ -596,6 +652,7 @@ void session_wake(void)
 {
     if (!sleeping) return;
     sleeping = false;
+    reading_resume();
     light_restore();
     LOGI("woke up after %lu s", (unsigned long)((uptime_ms() - sleep_since) / 1000));
     session_note_activity();

@@ -2,7 +2,7 @@
 GlyphexOS UI toolkit: status items shared by home and reading managers
 (loaded by ui.lua; use it through `ui`).
 
-  ui.StatusCluster{...}   clock · Wi-Fi · front light · battery, right-aligned;
+  ui.StatusCluster{...}   clock · bell · Wi-Fi · front light · battery, right-aligned;
                           tapping Wi-Fi turns it on/off, the others open panels
   ui.wifi_toggle()        quick Wi-Fi on/off with a short message
   ui.battery_popover(r)   battery panel (level, time left, learned health)
@@ -61,6 +61,7 @@ function ui.wifi_describe(st)
       or (" Next try in about " .. ((st.retry_in + 59) // 60) .. " min.")
   end
   if s == "unavailable" then return "Wi-Fi is not working", (st.error or "No Wi-Fi hardware was found.") .. " Restart the Kobo and try again.", false end
+  if s == "stopping" then return "Turning Wi-Fi off…", "", true end
   if not st.enabled or s == "off" then return "Wi-Fi is off", "Turn it on to connect. Off saves battery.", false end
   if s == "starting" then return "Turning Wi-Fi on…", "This takes a few seconds.", true end
   if s == "connecting" then
@@ -92,6 +93,7 @@ end
 --- are only announced when the user started them (automatic retries are
 --- shown on the Networks page, not as a toast every 30 s).
 local last_state
+local switching_off = false  -- the user switched Wi-Fi off; announce "off" once it is
 ui.wifi_quiet = false        -- set by a page that shows the state itself
 function ui.wifi_event(what)
   if what ~= "state" then return end
@@ -99,9 +101,18 @@ function ui.wifi_event(what)
   if st.state == last_state then return end
   local prev = last_state
   last_state = st.state
+  if prev == nil then return end          -- the first event only tells us where we are
+  -- Switching off: the "Disconnecting…" / "Turning Wi-Fi off…" message
+  -- shown by the switch is enough; a second "Wi-Fi is off" message only
+  -- covered the first one.
+  if not st.enabled or st.state == "stopping" then
+    if st.state == "off" then switching_off = false end
+    return
+  end
+  switching_off = false
   if ui.wifi_quiet then return end
   if st.state == "unavailable" and prev then ui.toast("Wi-Fi could not start: " .. (st.error or "unknown error"), 4000)
-  elseif st.state == "connected" then ui.toast("Connected to " .. (st.ssid or "Wi-Fi"), 2000)
+  elseif st.state == "connected" and prev ~= "connected" then ui.toast("Connected to " .. (st.ssid or "Wi-Fi"), 2000)
   elseif st.state == "failed" and st.user_connect then
     ui.toast("Could not connect to " .. (st.ssid or "Wi-Fi") .. ": " .. lower_first(st.error or "unknown error"), 4000)
   elseif st.state == "disconnected" and prev == "connected" then
@@ -114,6 +125,7 @@ end
 ui.on_wifi_needs_network = nil
 
 local function wifi_message(st)
+  if st.state == "stopping" then return "Wi-Fi: turning off…" end
   if not st.enabled then return "Wi-Fi off" end
   if st.state == "connected" then return "Wi-Fi: " .. (st.ssid or "connected") end
   if st.state == "starting" then return "Wi-Fi: turning on…" end
@@ -129,15 +141,29 @@ function ui.wifi_toggle()
   local st = wifi_status()
   if st.state == "unavailable" then ui.toast(st.error or "No Wi-Fi hardware found"); return end
   local on = not st.enabled
+  local was = st.state
   local ok, err = gx.wifi.set_enabled(on)
   if not ok then ui.toast(err or "Wi-Fi could not be switched"); return end
-  last_state = nil
-  if on and #gx.wifi.saved() == 0 then
-    if ui.on_wifi_needs_network then ui.on_wifi_needs_network()
-    else ui.toast("Wi-Fi is on. Choose a network in Settings > Wi-Fi & FTP", 3000) end
-    return
+  if on then
+    last_state = "off"            -- the next real state (connected, ...) is news
+    switching_off = false
+    if #gx.wifi.saved() == 0 then
+      if ui.on_wifi_needs_network then ui.on_wifi_needs_network()
+      else ui.toast("Wi-Fi is on. Choose a network in Settings > Wi-Fi & FTP", 3000) end
+      return
+    end
+    ui.toast("Turning Wi-Fi on…", 1500)
+  else
+    last_state = "stopping"
+    local now = wifi_status().state
+    if now == "off" or was == "off" then
+      switching_off = false
+      ui.toast("Wi-Fi is off", 1500)
+    else
+      switching_off = true
+      ui.toast(was == "connected" and ("Disconnecting from " .. (st.ssid or "Wi-Fi") .. "…") or "Turning Wi-Fi off…", 1500)
+    end
   end
-  ui.toast(on and "Turning Wi-Fi on…" or "Wi-Fi off", 1500)
 end
 
 -- ---------------------------------------------------------------- battery
@@ -303,6 +329,22 @@ function StatusCluster:draw_self()
     elseif it == "wifi" then
       x = x - icon
       ui.draw_wifi(x, cy - icon // 2, icon)
+    elseif it == "bell" then
+      ui.register_bell(self)
+      local n = gx.notify and gx.notify.unread() or 0
+      local on = gx.notify and gx.notify.enabled()
+      x = x - icon
+      local ic = ui.icon("bell", icon)
+      if ic then S.image(ic, x, cy - icon // 2, (n > 0 and ui.BLACK) or (on and ui.DARK) or ui.LIGHT) end
+      if n > 0 then
+        local t = n > 99 and "99+" or tostring(n)
+        local fb = ui.font(20, true)
+        local bw = math.max(30, fb:width(t) + 14)
+        local bx, by = x + icon - bw // 2, cy - icon // 2 - 10
+        S.rrect(bx - 2, by - 2, bw + 4, 34, 17, ui.WHITE)
+        S.rrect(bx, by, bw, 30, 15, ui.BLACK)
+        S.text(bx + (bw - fb:width(t)) // 2, by + (30 - fb:height()) // 2, t, fb, ui.WHITE)
+      end
     elseif it == "clock" then
       local fc = ui.font(self.font_size, false)
       local c = gx.time.clock()
@@ -318,12 +360,15 @@ end
 function StatusCluster:on_tap(x)
   for _, r in ipairs(self.rects) do
     if x >= r.x and x < r.x + r.w then
-      local a = { x = r.x, y = self.y, w = r.w, h = self.h }
+      local a = { x = r.x, y = self.y + (self.anchor_dy or 0), w = r.w, h = self.h }
       if r.id == "wifi" then
         if self.on_wifi then self.on_wifi() else ui.wifi_toggle() end
         self:redraw("text")
       elseif r.id == "light" then ui.light_popover(a, function() self:redraw("text") end)
       elseif r.id == "battery" then ui.battery_popover(a)
+      elseif r.id == "bell" then
+        ui.notifications_panel(a)
+        self:redraw("text")
       elseif r.id == "clock" and self.on_clock then self.on_clock() end
       return
     end

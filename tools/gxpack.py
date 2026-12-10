@@ -38,8 +38,8 @@ def check(d, m):
     errors = []
     if not re.fullmatch(r"[A-Za-z0-9_.-]+", m.get("id", "")) or "." not in m.get("id", ""):
         errors.append("id must be reverse-DNS like com.example.myapp")
-    if m.get("type", "app") not in ("app", "home", "reader"):
-        errors.append("type must be 'app', 'home' or 'reader'")
+    if m.get("type", "app") not in ("app", "home", "reader", "files"):
+        errors.append("type must be 'app', 'home', 'reader' or 'files'")
     if m.get("type") == "reader" and not m.get("formats"):
         errors.append("a reading manager must list the file formats it opens: formats = epub, pdf, ...")
     if not m.get("name"):

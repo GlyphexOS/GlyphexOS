@@ -14,6 +14,19 @@ public gx API, so you can copy and change any widget for your own package.
 
 local ui = {}
 
+--[[ The system top bar. Apps (manifest type app/files, unless 'topbar = no')
+     get the same bar as the home manager above their screen: Back (closes
+     the app), the app's name, clock, notifications, Wi-Fi, front light and
+     battery. The screen below it is the app's: gx.screen draws from its top
+     (y = 0 is just below the bar), ui.H is the height that is left, and
+     touches arrive in the same coordinates. Home and reading managers draw
+     their own bars. See docs/sdk/ui-toolkit.md "The top bar". ]]
+ui.BAR_H = 0
+ui.SCREEN_W, ui.SCREEN_H = gx.screen.width(), gx.screen.height()
+if gx.package and gx.package.topbar and gx.screen.set_viewport then
+  ui.BAR_H = 104
+  gx.screen.set_viewport(ui.BAR_H)
+end
 ui.W, ui.H = gx.screen.width(), gx.screen.height()
 ui.BLACK, ui.DARK, ui.GRAY, ui.LIGHT, ui.WHITE = gx.BLACK, gx.DARK, gx.GRAY, gx.LIGHT, gx.WHITE
 ui.MID = 0x77
@@ -107,15 +120,24 @@ function ui.paint_dark(fn, ...)
   if not ok then error(err, 0) end
 end
 
+-- A view whose screen is covered by another one (ui.push_screen) must not
+-- draw: a web page or chat timeline that updates itself on network events
+-- would paint over the editor and keyboard on top of it.
+local covered_screen                    -- set below (screen stack)
+local draw_depth = 0
+
 --- Draw this view and its children (does not refresh the screen).
 function View:draw()
   if self.hidden then return end
+  if draw_depth == 0 and covered_screen(self) then return end
+  draw_depth = draw_depth + 1
   local old
   if themed(self) then old = S.set_invert(true) end
   if self.bg then S.fill(self.x, self.y, self.w, self.h, self.bg) end
   if self.draw_self then self:draw_self() end
   for _, c in ipairs(self.children) do c:draw() end
   if old ~= nil then S.set_invert(old) end
+  draw_depth = draw_depth - 1
 end
 
 --- Redraw now and ask the run loop for a refresh of the given kind.
@@ -510,7 +532,15 @@ function ui.dialog(o)
 end
 
 --- ui.toast(text, ms=2500): a short message at the bottom, closes itself.
+--- A new toast replaces the one on screen (they never overlap).
+local current_toast
 function ui.toast(text, ms)
+  if current_toast then
+    local old = current_toast
+    current_toast = nil
+    ui.cancel(old.timer)
+    ui.close_overlay(old)
+  end
   local f = ui.font(28, true)
   local w = math.min(ui.W - 80, f:width(text) + 64)
   local h = f:height() + 40
@@ -520,7 +550,11 @@ function ui.toast(text, ms)
     S.text_ellipsis(ov.x + 32, ov.y + 20, text, f, w - 64, ui.WHITE)
   end
   ui.open_overlay(ov)
-  ui.after(ms or 2500, function() ui.close_overlay(ov) end)
+  current_toast = ov
+  ov.timer = ui.after(ms or 2500, function()
+    if current_toast == ov then current_toast = nil end
+    ui.close_overlay(ov)
+  end)
   return ov
 end
 
@@ -529,7 +563,7 @@ end
 local app = { root = nil, overlays = {}, refresh = nil, timers = {}, drag = nil, running = false }
 ui.app = app
 
-local rank = { fast = 1, typing = 1.5, text = 2, full = 3 }
+local rank = { fast = 1, typing = 1.5, text = 2, clean = 2.5, full = 3 }
 --- Ask for a screen refresh at the end of the current event (strongest wins).
 function ui.request_refresh(kind)
   if not app.refresh or rank[kind] > rank[app.refresh] then app.refresh = kind end
@@ -547,6 +581,7 @@ end
 function ui.redraw_all(kind)
   if not app.root then return end
   S.clear(themed(app.root) and ui.BLACK or ui.WHITE)
+  if ui.topbar then ui.topbar:draw() end
   app.root:draw()
   for _, ov in ipairs(app.overlays) do ov.draw() end
   ui.request_refresh(kind or "text")
@@ -630,6 +665,10 @@ end
 
 local function dispatch(ev, handlers)
   local t = ev.type
+  draw_depth = 0
+  if ui.topbar_event and ui.topbar_event(ev, handlers) then return end
+  if t == "notify" and ui.on_notify_event then ui.on_notify_event(ev) end
+  if t == "tap" and ui.banner_tap and ui.banner_tap(ev.x, ev.y) then return end
   local ov = ui.top_overlay()
   if t == "tap" then
     if ov then
@@ -688,6 +727,8 @@ end
      ui.quit() is called. ]]
 function ui.run(handlers)
   handlers = handlers or {}
+  ui.handlers = handlers
+  if ui.topbar_start then ui.topbar_start() end
   if handlers.root then ui.set_root(handlers.root) end
   app.running = true
   while app.running do
@@ -717,6 +758,14 @@ function ui.quit() app.running = false end
      (an editor, a picker). ui.pop_screen() returns to the screen below,
      with its overlays, exactly as it was. ]]
 local screens = {}
+covered_screen = function(v)
+  if #screens == 0 then return false end
+  while v.parent do v = v.parent end
+  if v == app.root then return false end
+  for _, s in ipairs(screens) do if s.root == v then return true end end
+  return false
+end
+
 function ui.push_screen(view)
   if view then view._themed = true end
   screens[#screens + 1] = { root = app.root, overlays = app.overlays }
@@ -796,4 +845,7 @@ end
 package.loaded.ui = ui
 require("ui_text")        -- ui.Keyboard, ui.TextEdit, ui.edit_text (on-screen keyboard)
 require("ui_status")      -- ui.wifi_state, status-bar helpers shared by home and reading managers
+require("ui_list")        -- ui.Header, ui.list_screen, ui.menu, ui.choose (app screens)
+require("ui_notify")      -- notification banners, the bell, the notification list
+require("ui_appbar")      -- the system top bar above apps (ui.BAR_H, ui.exit_app)
 return ui

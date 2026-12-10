@@ -3,7 +3,7 @@ Browser - the GlyphexOS web browser.
 
 The pages come from this package's own web engine (lib/web.so, a native library
 loaded with require("web"): HTML, CSS, images, HTTPS,
-cookies, ad blocking, reader view; no JavaScript). This file is the UI:
+cookies, ad blocking, reader view, JavaScript (QuickJS)). This file is the UI:
 
   toolbar     back, forward, address (tap to search or type), reload / stop, menu
   page        read page by page like a book: tap the right side or swipe left
@@ -83,7 +83,7 @@ function load_entry(e, keep_scroll)
     images = St.prefs.images and not light, adblock = St.prefs.adblock, hide_fixed = St.prefs.hide_fixed,
     font = St.prefs.font, referer = e.referer,
   }
-  if e.post then opts.method = "POST"; opts.body = e.post; opts.content_type = "application/x-www-form-urlencoded" end
+  if e.post then opts.method = e.method or "POST"; opts.body = e.post; opts.content_type = e.content_type or "application/x-www-form-urlencoded" end
   e.loaded_at = gx.uptime()
   e.page = web.open(e.url, opts)
   e.state = "loading"
@@ -96,8 +96,18 @@ end
 function B.go(url, opts)
   opts = opts or {}
   if not url or url == "" then return end
-  if url:match("^javascript:") then ui.toast("This link needs JavaScript"); return end
+  if url:match("^javascript:") then
+    local p = page()
+    if not (p and p:status().js) then ui.toast("This link needs JavaScript (turned off in the browser settings)") end
+    return
+  end
   if url:match("^mailto:") or url:match("^tel:") then ui.toast("Email and phone links cannot be opened here"); return end
+  -- torrents: the Downloads app
+  if url:match("^magnet:") then
+    if gx.packages.get("org.glyphex.downloads") then gx.packages.launch("org.glyphex.downloads", "add:" .. url)
+    else ui.toast("Install the Downloads app to open magnet links") end
+    return
+  end
   if opts.new_tab then
     if #tabs >= 8 then ui.toast("Close a tab first (8 at most)"); return end
     cur = new_tab()
@@ -114,7 +124,11 @@ function B.go(url, opts)
   end
   if e then e.scroll = cur.scroll end
   for i = #cur.hist, cur.idx + 1, -1 do close_page(cur.hist[i]); table.remove(cur.hist, i) end
-  local ne = { url = url, post = opts.post, referer = opts.referer, reader = opts.reader, auto_https = opts.auto_https }
+  local ne = { url = url, post = opts.post, referer = opts.referer, reader = opts.reader, auto_https = opts.auto_https,
+               method = opts.method, content_type = opts.content_type }
+  if opts.replace and cur.idx >= 1 and cur.hist[cur.idx] then
+    close_page(cur.hist[cur.idx]); table.remove(cur.hist, cur.idx)
+  end
   cur.hist[#cur.hist + 1] = ne
   cur.idx = #cur.hist
   load_entry(ne)
@@ -346,6 +360,7 @@ end
 
 local function submit(ctl)
   local p = page()
+  if p:submit_js(ctl) then return end          -- the page's scripts get the submit event; "navigate" follows
   local url, method, body = p:submit(ctl)
   if not url then return end
   local e = entry()
@@ -364,7 +379,7 @@ local function edit_control(h)
   elseif t == "submit" or t == "image" then
     submit(h.ctl)
   elseif t == "button" or t == "reset" or t == "file" then
-    ui.toast(t == "file" and "Uploading files is not supported" or "This button needs JavaScript")
+    ui.toast(t == "file" and "Uploading files is not supported yet" or (p:status().js and "This button does nothing here" or "This button needs JavaScript (turned off in the browser settings)"))
   else
     local value = p:form_value(h.ctl)
     local search = t == "search" or (h.name or ""):match("^q$") or (h.name or ""):match("search") or (h.name or ""):match("query")
@@ -376,6 +391,7 @@ local function edit_control(h)
       done_label = auto and "Go" or "Done", allow_empty = true, multiline = multi,
       on_done = function(v)
         p:form_set(h.ctl, v)
+        p:form_changed(h.ctl)
         if auto then submit(h.ctl) else content:draw(); ui.request_refresh("text") end
       end }
   end
@@ -392,14 +408,26 @@ function Content:on_tap(x, y)
   local st = p:status()
   if st.state ~= "ready" and st.state ~= "done" then return end
   local h = p:hit(x, y - CONTENT_Y + cur.scroll, 22)
-  if h and h.kind == "link" then
-    S.rect(x - 30, y - 30, 60, 60, 3, ui.BLACK)       -- feedback where the finger is
-    S.refresh_sync("fast")
-    open_hit(h)
+  local function default_action()
+    if h and h.kind == "link" then
+      S.rect(x - 30, y - 30, 60, 60, 3, ui.BLACK)     -- feedback where the finger is
+      S.refresh_sync("fast")
+      open_hit(h)
+      return
+    end
+    if h and h.kind == "control" then edit_control(h); return end
+    if x < W // 3 then B.page_turn(-1) else B.page_turn(1) end
+  end
+  -- scripts first: the page may handle the tap (menus, buttons); taps on plain
+  -- text keep turning pages at once
+  if st.js and (h or not e.page_turn_only) and p:click(x, y - CONTENT_Y + cur.scroll) then
+    e.pending_tap = { fn = default_action, page = p, at = gx.uptime() }
+    ui.after(1500, function()                       -- the page did not answer: act anyway
+      if e.pending_tap and e.pending_tap.page == p then local t = e.pending_tap; e.pending_tap = nil; t.fn() end
+    end)
     return
   end
-  if h and h.kind == "control" then edit_control(h); return end
-  if x < W // 3 then B.page_turn(-1) else B.page_turn(1) end
+  default_action()
 end
 
 function Content:on_long_press(x, y)
@@ -517,6 +545,22 @@ local function on_web(ev)
     end
     if visible then redraw("full") end
     if ev.what == "download" and visible then Lists.download(B, te) end
+  elseif ev.what == "navigate" then
+    if visible and st.nav_url then
+      local body, ctype = nil, nil
+      if st.nav_method == "POST" then body, ctype = te.page:nav_body() end
+      ui.after(10, function() B.go(st.nav_url, { referer = te.url, post = body, content_type = ctype, replace = st.nav_replace }) end)
+    end
+  elseif ev.what == "clicked" then
+    local t = te.pending_tap
+    if t and t.page == te.page then
+      te.pending_tap = nil
+      if st.click_result == 1 and visible then t.fn() end
+    end
+    if visible then content:draw(); ui.request_refresh("text") end
+  elseif ev.what == "title" then
+    te.title = st.title
+    if visible then toolbar:draw(); ui.request_refresh("text") end
   elseif ev.what == "images" or ev.what == "layout" then
     if visible then content:draw(); statusbar:draw(); ui.repaint_overlays(); ui.request_refresh("text") end
   elseif ev.what == "done" then

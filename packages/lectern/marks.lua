@@ -198,9 +198,20 @@ function M.define(word, top, after)
   end
   local results = gx.dict.lookup(word) or {}
   local idx = 1
+  -- remember it for the Dictionary app ("Words from your books", flashcards)
+  if results[1] then
+    local line = string.format("%d\t%s\t%s\n", gx.time.now(), (results[1].word or word):gsub("[\t\n]", " "),
+                               (R.book.title or ""):gsub("[\t\n]", " "))
+    gx.fs.mkdir("/home/reader/.local/share/glyphex")
+    gx.fs.write("/home/reader/.local/share/glyphex/lookups.tsv", line, true)
+  end
+  local dict_app = gx.packages.get and gx.packages.get("org.glyphex.dictionary")
   local function show()
     local r = results[idx]
     local buttons = { { label = "Close", on_tap = after } }
+    if r and dict_app then
+      table.insert(buttons, 1, { label = "More", on_tap = function() gx.packages.launch("org.glyphex.dictionary", "word:" .. r.word) end })
+    end
     if #results > 1 then
       table.insert(buttons, 1, { label = "Next (" .. idx .. "/" .. #results .. ")", on_tap = function()
         idx = idx % #results + 1; show() end })

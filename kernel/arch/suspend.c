@@ -1,20 +1,33 @@
 /*
  * GlyphexOS - deep sleep (include/glyphex/suspend.h, docs/power.md).
  *
- * While the device sleeps, the i.MX6SLL is put into STOP mode: the ARM core
- * and almost every clock stop, the DDR goes to self-refresh, only the 32 kHz
- * domain (SNVS), the GPIO wake logic and the GPC stay alive. The CCM settings
- * are the ones Linux uses for this SoC family's "standby" (imx6_set_lpm,
- * STOP_POWER_ON, with the i.MX6SL bypass bits and the ERR007265 workaround).
- * The display, front light, touch controller, Wi-Fi and LED are switched off
- * by the caller first.
+ * Two depths:
+ *
+ *   STOP  the ARM core and almost every clock stop, the DDR goes to
+ *         self-refresh, only the 32 kHz domain (SNVS), the GPIO wake logic and
+ *         the GPC stay alive. CCM settings as Linux's "standby" for this SoC
+ *         family (imx6_set_lpm STOP_POWER_ON, i.MX6SL bypass bits, ERR007265).
+ *   WAIT  only the ARM clock stops; buses, PLLs and peripherals keep running,
+ *         DDR idles in automatic self-refresh. Every interrupt except the wake
+ *         sources is masked, so the 1 kHz tick does not wake the CPU. Uses more
+ *         power than STOP but cannot lose any state: the fallback if STOP ever
+ *         fails on a board.
  *
  * Wake sources: power button (GPIO5_IO08), sleep cover (GPIO5_IO12), and an
- * SNVS RTC alarm (timed power-off / periodic battery check).
+ * SNVS RTC alarm (timed power-off).
  *
- * Safety: a marker file says a deep sleep is in progress; if the next boot
- * finds it, the device never woke up and the log says so. power.deep_sleep = 0
- * falls back to the light sleep (everything off, CPU idling).
+ * Safety net (0.5.1, after the first device run of 0.5.0 never woke from STOP):
+ *  - breadcrumbs in SNVS_LPGPR, which survives a reset: the next boot logs
+ *    the last step reached (pm_check_last_sleep);
+ *  - the WDOG1 watchdog keeps counting while asleep (WDZST = 0, 32 kHz clock)
+ *    and is serviced from a guard alarm every GUARD_S seconds, which wakes the
+ *    CPU for well under a millisecond without leaving the sleep loop. If the
+ *    SoC cannot wake, the watchdog resets it after WDOG_S seconds, so the
+ *    device restarts by itself instead of needing a 10 s button hold;
+ *  - init switches power.sleep_depth to "wait" after a failed STOP sleep.
+ *
+ * The display, front light, touch controller, Wi-Fi and LED are switched off
+ * by the caller first.
  */
 #define LOG_TAG "sleep"
 #include <glyphex/suspend.h>
@@ -23,6 +36,7 @@
 #include <glyphex/imx6sll.h>
 #include <glyphex/gpio.h>
 #include <glyphex/power.h>
+#include <glyphex/soc.h>
 #include <glyphex/klog.h>
 #include <glyphex/kprintf.h>
 #include <glyphex/time.h>
@@ -30,11 +44,17 @@
 #include <glyphex/kernel.h>
 
 #include <string.h>
+#include <stdlib.h>
 
 #define CCM_CLPCR   (CCM_BASE + 0x54)
 #define CCM_CGPR    (CCM_BASE + 0x64)
 #define CCM_CCDR    (CCM_BASE + 0x04)
+#define GPC_CNTR    (GPC_BASE + 0x00)
 #define GPC_IMR(n)  (GPC_BASE + 0x08 + 4 * (n))     /* n = 0..3 */
+#define GPC_PGC_DISP_CTRL (GPC_BASE + 0x240)
+#define GPC_PGC_PU_CTRL   (GPC_BASE + 0x260)
+#define GPC_PGC_CPU_CTRL  (GPC_BASE + 0x2A0)
+#define ANADIG_MISC0 (ANATOP_BASE + 0x150)
 #define IOMUXC_GPR1 (IOMUXC_GPR_BASE + 0x04)
 #define MMDC_MAPSR  (MMDC_BASE + 0x404)
 #define SNVS_HPCOMR (SNVS_BASE + 0x04)
@@ -43,13 +63,49 @@
 #define SNVS_LPSRTCMR (SNVS_BASE + 0x50)
 #define SNVS_LPSRTCLR (SNVS_BASE + 0x54)
 #define SNVS_LPTAR  (SNVS_BASE + 0x58)
+#define SNVS_LPGPR  (SNVS_BASE + 0x68)
 #define GICD_ISENABLER (GICD_BASE + 0x100)
 #define GICD_ICENABLER (GICD_BASE + 0x180)
+#define GPIO5_ISR   (GPIO_BASE(5) + 0x18)
 
 #define MARKER "/var/lib/glyphex/sleeping"
 
 #define IRQ_GPIO5_LO   IRQ_GPIO_LO(5)
 #define IRQ_SNVS_LP    IRQ_SPI(4)
+
+#define GUARD_S  40u            /* guard alarm: service the watchdog */
+#define WDOG_S   90u            /* reset if the SoC could not wake for this long */
+
+/* Breadcrumb format in SNVS_LPGPR: 0x5Ldsssss, d = depth, s = step. */
+#define CRUMB_MAGIC 0x5C000000u
+#define CRUMB_MASK  0xFF000000u
+enum {
+    STEP_MARKER = 1, STEP_WAKE_SOURCES, STEP_GIC_GPC, STEP_CLPCR, STEP_WFI, STEP_AFTER_WFI,
+    STEP_GUARD_TICK, STEP_RUN, STEP_RESTORED, STEP_RTC, STEP_DONE, STEP_POWEROFF = 0x40,
+};
+static const char *step_name(unsigned s)
+{
+    switch (s) {
+    case STEP_MARKER: return "marker written";
+    case STEP_WAKE_SOURCES: return "wake sources armed";
+    case STEP_GIC_GPC: return "interrupt controllers set";
+    case STEP_CLPCR: return "low-power mode written";
+    case STEP_WFI: return "executing WFI (asleep)";
+    case STEP_AFTER_WFI: return "returned from WFI";
+    case STEP_GUARD_TICK: return "asleep, serviced the watchdog on a guard alarm";
+    case STEP_RUN: return "back in RUN mode";
+    case STEP_RESTORED: return "interrupts restored";
+    case STEP_RTC: return "PMIC clock read";
+    case STEP_DONE: return "done";
+    case STEP_POWEROFF: return "power-off requested from the PMIC";
+    default: return "unknown";
+    }
+}
+
+static void crumb(int depth, unsigned step)
+{
+    writel(CRUMB_MAGIC | ((uint32_t)(depth & 0xF) << 20) | (step & 0xFFFFF), SNVS_LPGPR);
+}
 
 static volatile uint32_t wake_gpio;
 
@@ -76,34 +132,92 @@ static bool srtc_ready(void)
     return readl(SNVS_LPCR) & 1;
 }
 
-void pm_check_last_sleep(void)
+static void alarm_at(uint32_t when)
 {
+    writel(readl(SNVS_LPCR) & ~2u, SNVS_LPCR);
+    for (int i = 0; i < 100 && (readl(SNVS_LPCR) & 2u); i++) udelay(10);
+    writel(1, SNVS_LPSR);                                       /* clear LPTA */
+    writel(when, SNVS_LPTAR);
+    writel(readl(SNVS_LPCR) | 2u, SNVS_LPCR);                   /* alarm enable */
+}
+
+const char *pm_depth_name(int depth) { return depth == PM_DEPTH_WAIT ? "WAIT" : "STOP"; }
+
+void pm_note_poweroff(void) { crumb(0, STEP_POWEROFF); }
+
+int pm_check_last_sleep(void)
+{
+    int failed = -1;
+    uint32_t g = srtc_ready() ? readl(SNVS_LPGPR) : 0;
+    bool crumb_ok = (g & CRUMB_MASK) == CRUMB_MAGIC;
+    unsigned step = g & 0xFFFFF;
+    int depth = (int)((g >> 20) & 0xF);
+    const struct soc_info *si = soc_info();
+    bool wdog_reset = si && (si->reset_status & 0x10);
+
+    if (crumb_ok && step == STEP_POWEROFF) {
+        /* The PMIC was told to cut the power; if we are here through a reset
+         * instead of a power-on, the power-off did not happen. */
+        if (wdog_reset)
+            LOGE("the last power-off did not cut the power: the watchdog restarted the device instead "
+                 "(SRC_SRSR 0x%08lx)", (unsigned long)si->reset_status);
+        else
+            LOGI("last shutdown: powered off normally");
+    }
+
     char b[64];
     ssize_t n = vfs_read_file(MARKER, b, sizeof(b) - 1);
     if (n > 0) {
         b[n] = 0;
-        LOGE("the last deep sleep (started %s) never woke up: the device was reset. If this repeats, set "
-             "Settings > Power > Deep sleep off (advanced) and send /var/log to the developers.", b);
+        int mdepth = PM_DEPTH_STOP;
+        if (!strncmp(b, "WAIT ", 5)) mdepth = PM_DEPTH_WAIT;
+        failed = mdepth;
+        LOGE("the last deep sleep (%s) never woke up: the device was reset%s.", b,
+             wdog_reset ? " by the sleep watchdog" : " (power button held 10 s, or power lost)");
+        if (crumb_ok && step < STEP_POWEROFF)
+            LOGE("last step reached: %u = %s (depth %s, SNVS_LPGPR 0x%08lx)", step, step_name(step),
+                 pm_depth_name(depth), (unsigned long)g);
+        else
+            LOGE("no step record survived (SNVS_LPGPR 0x%08lx)", (unsigned long)g);
         vfs_unlink(MARKER);
     }
+    if (srtc_ready()) writel(0, SNVS_LPGPR);
+    return failed;
 }
 
-int pm_deep_sleep(uint32_t max_seconds, uint32_t *slept_ms, char *why, size_t whylen)
+int pm_deep_sleep(int depth, uint32_t max_seconds, uint32_t *slept_ms, char *why, size_t whylen)
 {
     *slept_ms = 0;
+    bool stop = depth != PM_DEPTH_WAIT;
     bool srtc = srtc_ready();
     uint32_t t0 = srtc ? srtc_seconds() : 0;
     struct ktm rtc0;
     bool rtc_ok = rc5t619_rtc_read(&rtc0) == 0;
 
     /* marker for the next boot, flushed before anything is switched off */
-    char when[40];
-    ksnprintf(when, sizeof(when), "%04d-%02d-%02d %02d:%02d:%02d UTC", rtc0.year, rtc0.mon, rtc0.mday, rtc0.hour,
-              rtc0.min, rtc0.sec);
+    char when[48];
+    ksnprintf(when, sizeof(when), "%s %04d-%02d-%02d %02d:%02d:%02d UTC", pm_depth_name(depth), rtc0.year,
+              rtc0.mon, rtc0.mday, rtc0.hour, rtc0.min, rtc0.sec);
     vfs_write_file(MARKER, when, strlen(when), false);
     vfs_sync_all();
-    LOGI("entering deep sleep (wake: power button, cover%s; MAPSR 0x%08lx, CCDR 0x%08lx)",
-         srtc && max_seconds ? ", alarm" : "", (unsigned long)readl(MMDC_MAPSR), (unsigned long)readl(CCM_CCDR));
+    crumb(depth, STEP_MARKER);
+
+    /* What decides whether the SoC comes back (logged once per boot in full). */
+    static bool dumped;
+    uint32_t clpcr = readl(CCM_CLPCR);
+    if (!dumped) {
+        dumped = true;
+        LOGI("before %s: CLPCR 0x%08lx CGPR 0x%08lx GPC_CNTR 0x%08lx PGC cpu 0x%lx pu 0x%lx disp 0x%lx "
+             "MISC0 0x%08lx GPR1 0x%08lx MAPSR 0x%08lx CCDR 0x%08lx",
+             pm_depth_name(depth), (unsigned long)clpcr, (unsigned long)readl(CCM_CGPR),
+             (unsigned long)readl(GPC_CNTR), (unsigned long)readl(GPC_PGC_CPU_CTRL),
+             (unsigned long)readl(GPC_PGC_PU_CTRL), (unsigned long)readl(GPC_PGC_DISP_CTRL),
+             (unsigned long)readl(ANADIG_MISC0), (unsigned long)readl(IOMUXC_GPR1),
+             (unsigned long)readl(MMDC_MAPSR), (unsigned long)readl(CCM_CCDR));
+    }
+    bool guard = srtc;
+    LOGI("entering deep sleep, %s mode (wake: power button, cover%s%s)", pm_depth_name(depth),
+         srtc && max_seconds ? ", alarm" : "", guard ? "; watchdog guard on" : "; NO watchdog guard (SNVS clock off)");
     klog_sync();
 
     /* wake sources */
@@ -111,12 +225,13 @@ int pm_deep_sleep(uint32_t max_seconds, uint32_t *slept_ms, char *why, size_t wh
     gpio_irq_request(PIN_POWER_KEY, GPIO_IRQ_FALLING, wake_irq, NULL);
     gpio_irq_request(PIN_HALL, GPIO_IRQ_BOTH, wake_irq, NULL);
     gpio_irq_enable(PIN_TOUCH_IRQ, false);
-    if (srtc && max_seconds) {
-        writel(readl(SNVS_LPCR) & ~2u, SNVS_LPCR);
-        writel(1, SNVS_LPSR);
-        writel(t0 + max_seconds, SNVS_LPTAR);
-        writel(readl(SNVS_LPCR) | 2u, SNVS_LPCR);              /* alarm enable */
+    uint32_t deadline = srtc && max_seconds ? t0 + max_seconds : 0;
+    if (guard) {
+        wdog_guard_start(WDOG_S);
+        uint32_t next = t0 + GUARD_S;
+        alarm_at(deadline && deadline < next ? deadline : next);
     }
+    crumb(depth, STEP_WAKE_SOURCES);
 
     uint32_t flags = irq_save();
     /* GIC: only the wake interrupts stay enabled */
@@ -135,29 +250,69 @@ int pm_deep_sleep(uint32_t max_seconds, uint32_t *slept_ms, char *why, size_t wh
     writel(readl(GPC_IMR(g / 32)) & ~(1u << (g % 32)), GPC_IMR(g / 32));
     writel(readl(GPC_IMR(s1 / 32)) & ~(1u << (s1 % 32)), GPC_IMR(s1 / 32));
     writel(readl(GPC_IMR(s2 / 32)) & ~(1u << (s2 % 32)), GPC_IMR(s2 / 32));
+    /* Power gating stays off in STOP: a powered-down CPU needs the boot ROM's
+     * resume path (not implemented), a powered-down display domain would lose
+     * the EPDC/PXP setup. */
+    uint32_t pgc_cpu = readl(GPC_PGC_CPU_CTRL), pgc_pu = readl(GPC_PGC_PU_CTRL), pgc_disp = readl(GPC_PGC_DISP_CTRL);
+    writel(pgc_cpu & ~1u, GPC_PGC_CPU_CTRL);
+    writel(pgc_pu & ~1u, GPC_PGC_PU_CTRL);
+    writel(pgc_disp & ~1u, GPC_PGC_DISP_CTRL);
     /* DDR: automatic self-refresh when idle */
     uint32_t mapsr = readl(MMDC_MAPSR);
     writel((mapsr & ~1u & ~0xFF00u) | (0x10u << 8), MMDC_MAPSR);
-    /* CCM: STOP on WFI */
-    writel(readl(CCM_CGPR) | (1u << 17), CCM_CGPR);           /* INT_MEM_CLK_LPM */
-    uint32_t clpcr = readl(CCM_CLPCR);
-    uint32_t v = clpcr & ~(3u | (1u << 6) | (1u << 8));        /* LPM, SBYOS, VSTBY */
-    v |= 2u | (1u << 5) | (1u << 18) | (1u << 19);             /* STOP, ARM clock off, bypass PMIC ready + MMDC ch0 handshake */
+    crumb(depth, STEP_GIC_GPC);
+    /* CCM: STOP (or WAIT) on WFI */
+    uint32_t cgpr = readl(CCM_CGPR);
+    if (stop) writel(cgpr | (1u << 17), CCM_CGPR);             /* INT_MEM_CLK_LPM */
+    uint32_t v = clpcr & ~(3u | (1u << 5) | (1u << 6) | (1u << 8) | (1u << 18) | (1u << 19));
+    if (stop)
+        v |= 2u | (1u << 18) | (1u << 19);                     /* STOP, bypass PMIC ready + MMDC ch0 handshake */
+    else
+        v |= 1u | (1u << 5);                                   /* WAIT, ARM clock off */
     writel(readl(IOMUXC_GPR1) | (1u << 12), IOMUXC_GPR1);     /* ERR007265: IRQ 32 always pending ... */
     writel(readl(GPC_IMR(0)) & ~1u, GPC_IMR(0));              /* ... unmasked while LPM is written ... */
     writel(v, CCM_CLPCR);
     writel(readl(GPC_IMR(0)) | 1u, GPC_IMR(0));               /* ... and masked again */
-    dsb();
-    __asm__ volatile("wfi" ::: "memory");
-    __asm__ volatile("isb" ::: "memory");
+    crumb(depth, STEP_CLPCR);
+
+    bool alarm = false;
+    uint32_t guard_ticks = 0;
+    for (;;) {
+        crumb(depth, STEP_WFI);
+        dsb();
+        __asm__ volatile("wfi" ::: "memory");
+        __asm__ volatile("isb" ::: "memory");
+        crumb(depth, STEP_AFTER_WFI);
+        uint32_t gisr = readl(GPIO5_ISR) & ((1u << 8) | (1u << 12));
+        bool lpta = srtc && (readl(SNVS_LPSR) & 1);
+        if (gisr || power_button_pressed() || !lpta) break;    /* button, cover, or anything else */
+        uint32_t now = srtc_seconds();
+        if (deadline && (int32_t)(now - deadline) >= 0) { alarm = true; break; }
+        /* guard alarm: service the watchdog, sleep on */
+        wdog_service();
+        guard_ticks++;
+        uint32_t next = now + GUARD_S;
+        alarm_at(deadline && deadline < next ? deadline : next);
+        crumb(depth, STEP_GUARD_TICK);
+    }
+    wdog_service();
     /* awake */
     writel(clpcr & ~3u, CCM_CLPCR);                           /* back to RUN */
+    writel(cgpr, CCM_CGPR);
+    crumb(depth, STEP_RUN);
     writel(mapsr, MMDC_MAPSR);
+    writel(pgc_cpu, GPC_PGC_CPU_CTRL);
+    writel(pgc_pu, GPC_PGC_PU_CTRL);
+    writel(pgc_disp, GPC_PGC_DISP_CTRL);
     for (int i = 0; i < 4; i++) writel(imr_saved[i], GPC_IMR(i));
     for (int i = 0; i < 5; i++) { writel(0xFFFFFFFFu, GICD_ICENABLER + 4 * i); writel(gic_saved[i], GICD_ISENABLER + 4 * i); }
     writel(1u << (IRQ_GPIO5_LO % 32), GICD_ISENABLER + 4 * (IRQ_GPIO5_LO / 32));
-    bool alarm = srtc && (readl(SNVS_LPSR) & 1);
-    if (srtc) { writel(readl(SNVS_LPCR) & ~2u, SNVS_LPCR); writel(1, SNVS_LPSR); }
+    if (srtc) {
+        if (deadline && !alarm && (int32_t)(srtc_seconds() - deadline) >= 0) alarm = true;
+        writel(readl(SNVS_LPCR) & ~2u, SNVS_LPCR);
+        writel(1, SNVS_LPSR);
+    }
+    crumb(depth, STEP_RESTORED);
     irq_restore(flags);
 
     /* how long: SNVS counter, else the PMIC clock */
@@ -169,6 +324,7 @@ int pm_deep_sleep(uint32_t max_seconds, uint32_t *slept_ms, char *why, size_t wh
         if (!srtc && rtc_ok) secs = (uint32_t)(now - ktm_to_unix(&rtc0));
         time_set_wallclock(now);                              /* the CPU's clocks stopped meanwhile */
     }
+    crumb(depth, STEP_RTC);
     *slept_ms = secs * 1000u;
     msleep(5);                                                /* let the GPIO interrupt run */
     gpio_irq_enable(PIN_TOUCH_IRQ, true);
@@ -179,6 +335,9 @@ int pm_deep_sleep(uint32_t max_seconds, uint32_t *slept_ms, char *why, size_t wh
     else if (alarm) reason = PM_WAKE_ALARM;
     static const char *const names[] = { "other", "power button", "cover", "alarm" };
     ksnprintf(why, whylen, "%s", names[reason]);
-    LOGI("woke up after %lu s (%s)", (unsigned long)secs, names[reason]);
+    LOGI("woke up after %lu s from %s mode (%s; %lu watchdog guard alarm(s) while asleep)", (unsigned long)secs,
+         pm_depth_name(depth), names[reason], (unsigned long)guard_ticks);
+    crumb(depth, STEP_DONE);
+    klog_sync();                                              /* a hang after waking must still leave this line */
     return reason;
 }

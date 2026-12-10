@@ -21,6 +21,7 @@ See docs/sdk/lectern.md.
 local ui = require("ui")
 local chrome = require("chrome")
 local marks = require("marks")
+local timer = require("timer")
 local ann = require("annotations")
 local S = gx.screen
 local W, H = ui.W, ui.H
@@ -225,7 +226,7 @@ local function turn(dir)
   last_input = gx.uptime()
   local moved
   if dir > 0 then moved = view:next() else moved = view:prev() end
-  if moved then show_page()
+  if moved then show_page(); timer.on_page_turn()
   elseif dir > 0 then at_end()
   else at_start() end
 end
@@ -504,7 +505,7 @@ menu_open = function()
                           style = "filled", font = ui.font(28, true) }
   back.on_tap = function() ui.close_overlay(ov); save_now(); gx.exit() end
   local status = ui.StatusCluster{ x = W // 2 + 20, y = 4, w = W // 2 - 20 - 20, h = TOP1 - 8,
-                                   items = { "clock", "wifi", "light", "battery" } }
+                                   items = { "clock", "bell", "wifi", "light", "battery" } }
   -- row 2: tools
   local tools = {}
   local function tool(label, icon, fn)
@@ -513,13 +514,14 @@ menu_open = function()
   tool("Contents", "contents", function() ui.close_overlay(ov); Contents() end)
   tool("Notes", "note", function() ui.close_overlay(ov); marks.notes_screen() end)
   local bm = marks.bookmark_here()
-  tool(bm and "Marked" or "Bookmark", bm and "bookmark" or "bookmark_outline", function()
+  tool(bm and "Marked" or "Mark", bm and "bookmark" or "bookmark_outline", function()
     marks.toggle_bookmark(); ui.close_overlay(ov) end)
   tool(kind == "reflow" and "Text" or "View", "text", function(b)
     if kind == "reflow" then text_popover({ x = b.x, y = b.y, w = b.w, h = b.h })
     else view_popover({ x = b.x, y = b.y, w = b.w, h = b.h }) end
   end)
   tool("Look up", "dictionary", function() ui.close_overlay(ov); marks.search() end)
+  tool(timer.label() or "Timer", "timer", function() ui.close_overlay(ov); timer.open() end)
   local tw = (W - 48 - (#tools - 1) * 12) // #tools
   for i, t in ipairs(tools) do
     local b = ui.Button{ x = 24 + (i - 1) * (tw + 12), y = TOP1 + 8, w = tw, h = TOP2 - 22, label = t.label,
@@ -814,6 +816,7 @@ end
 root = ReaderView{ x = 0, y = 0, w = W, h = H, no_dark = true }   -- the page does its own night mode
 R.view, R.kind, R.opts, R.night, R.root = view, kind, opts, night, root
 marks.init(R)
+timer.init(R)
 R.redraw_reader = function() ui.set_root(root) end
 
 -- the status bar's clock and battery: redraw only that strip
@@ -848,6 +851,6 @@ ui.run{
   end,
   on_quit = function() save_now() end,
   on_pause = function() save_now() end,
-  on_sleep = function() save_now() end,
+  on_sleep = function() save_now(); timer.on_sleep() end,
 }
 save_now()

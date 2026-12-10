@@ -528,5 +528,317 @@ def browser_icon(c):
     c.d.rectangle(c.p(48, 20, 52, 80), fill=255)
 
 
+# ------------------------------------------------------------ 0.5.1: files, editor, gallery, notifications, Matrix
+
+@icon(SYS + "file.png")
+def sys_file(c):
+    c.poly([(20, 8), (62, 8), (82, 28), (82, 92), (20, 92)])
+    c.poly([(62, 8), (62, 28), (82, 28)], value=0)
+    c.poly([(66, 10), (66, 24), (80, 24)], value=0)
+
+
+@icon(SYS + "file_text.png")
+def sys_file_text(c):
+    sys_file(c)
+    for y in (42, 56, 70):
+        c.d.rectangle(c.p(30, y, 72, y + 5), fill=0)
+
+
+@icon(SYS + "image.png")
+def sys_image(c):
+    c.rrect(8, 16, 92, 84, 8)
+    c.clear_rrect(15, 23, 85, 77, 4)
+    c.poly([(18, 74), (40, 46), (56, 64), (66, 54), (82, 74)])
+    c.ellipse(62, 28, 76, 42)
+
+
+@icon(SYS + "book.png")
+def sys_book(c):
+    c.rrect(16, 8, 84, 92, 6)
+    c.d.rectangle(c.p(24, 8, 28, 92), fill=0)
+    c.d.rectangle(c.p(36, 24, 74, 30), fill=0)
+
+
+@icon(SYS + "archive.png")
+def sys_archive(c):
+    c.rrect(14, 8, 86, 92, 6)
+    for i, y in enumerate(range(12, 60, 8)):
+        x = 46 if i % 2 == 0 else 54
+        c.d.rectangle(c.p(x - 4, y, x + 4, y + 6), fill=0)
+    c.rrect(40, 62, 60, 80, 3, fill=False, width=4)
+
+
+@icon(SYS + "bell.png")
+def sys_bell(c):
+    c.d.pieslice(c.p(20, 12, 80, 72), 180, 360, fill=255)
+    c.poly([(20, 42), (80, 42), (88, 76), (12, 76)])
+    c.ellipse(40, 74, 60, 94)
+    c.ellipse(44, 4, 56, 16)
+
+
+@icon(SYS + "more.png")
+def sys_more(c):
+    for x in (20, 50, 80):
+        c.ellipse(x - 9, 41, x + 9, 59)
+
+
+@icon(SYS + "copy.png")
+def sys_copy(c):
+    c.rrect(30, 8, 88, 70, 6, fill=False, width=7)
+    c.rrect(12, 30, 70, 92, 6)
+
+
+@icon(SYS + "cut.png")
+def sys_cut(c):
+    c.ellipse(12, 60, 40, 88, fill=False, width=7)
+    c.ellipse(60, 60, 88, 88, fill=False, width=7)
+    c.line([(34, 64), (74, 10)], 7)
+    c.line([(66, 64), (26, 10)], 7)
+
+
+@icon(SYS + "paste.png")
+def sys_paste(c):
+    c.rrect(16, 14, 84, 94, 6, fill=False, width=7)
+    c.rrect(34, 6, 66, 24, 4)
+    for y in (44, 58, 72):
+        c.d.rectangle(c.p(30, y, 70, y + 5), fill=255)
+
+
+@icon(SYS + "up.png")
+def sys_up(c):
+    c.line([(50, 86), (50, 18)], 9)
+    c.line([(22, 46), (50, 18), (78, 46)], 9)
+
+
+@icon(SYS + "home.png")
+def sys_home(c):
+    c.poly([(50, 8), (94, 48), (82, 48), (82, 90), (18, 90), (18, 48), (6, 48)])
+    c.d.rectangle(c.p(42, 62, 58, 90), fill=0)
+
+
+@icon(SYS + "sort.png")
+def sys_sort(c):
+    c.line([(30, 86), (30, 14)], 7)
+    c.line([(14, 32), (30, 14), (46, 32)], 7)
+    c.line([(70, 14), (70, 86)], 7)
+    c.line([(54, 68), (70, 86), (86, 68)], 7)
+
+
+@icon(SYS + "check.png")
+def sys_check(c):
+    c.line([(14, 52), (40, 78), (88, 24)], 10)
+
+
+@icon(SYS + "select.png")
+def sys_select(c):
+    c.rrect(10, 10, 90, 90, 10, fill=False, width=7)
+    c.line([(28, 52), (44, 68), (74, 34)], 9)
+
+
+@icon(SYS + "rotate.png")
+def sys_rotate(c):
+    c.arc(14, 14, 86, 86, 300, 200, 8)
+    c.poly([(8, 28), (34, 34), (20, 56)])
+
+
+@icon(SYS + "zoom.png")
+def sys_zoom(c):
+    sys_search(c)
+
+
+@icon(SYS + "info.png")
+def sys_info(c):
+    c.ellipse(8, 8, 92, 92, fill=False, width=8)
+    c.ellipse(44, 22, 56, 34)
+    c.rrect(44, 42, 56, 78, 3)
+
+
+@icon(SYS + "chat.png")
+def sys_chat(c):
+    c.rrect(8, 12, 92, 72, 14)
+    c.poly([(22, 70), (22, 92), (44, 70)])
+
+
+@icon(SYS + "send.png")
+def sys_send(c):
+    c.poly([(8, 12), (92, 50), (8, 88), (18, 54), (56, 50), (18, 46)])
+
+
+@icon(SYS + "attach.png")
+def sys_attach(c):
+    c.arc(30, 6, 70, 46, 180, 360, 7)
+    c.line([(30, 26), (30, 70)], 7)
+    c.line([(70, 26), (70, 66)], 7)
+    c.arc(36, 52, 70, 88, 0, 180, 7)
+    c.line([(50, 26), (50, 64)], 7)
+
+
+@icon(SYS + "settings.png")
+def sys_settings(c):
+    for i in range(8):
+        a = math.radians(i * 45)
+        x, y = 50 + 36 * math.cos(a), 50 + 36 * math.sin(a)
+        c.ellipse(x - 10, y - 10, x + 10, y + 10)
+    c.ellipse(16, 16, 84, 84)
+    c.ellipse(36, 36, 64, 64, value=0)
+
+
+@icon(SYS + "person.png")
+def sys_person(c):
+    c.ellipse(30, 8, 70, 48)
+    c.d.pieslice(c.p(12, 54, 88, 130), 180, 360, fill=255)
+
+
+@icon(SYS + "shield.png")
+def sys_shield(c):
+    c.poly([(50, 6), (88, 20), (84, 58), (50, 94), (16, 58), (12, 20)])
+    c.line([(32, 50), (46, 64), (70, 36)], 8, value=0)
+
+
+@icon(SYS + "edit.png")
+def sys_edit(c):
+    sys_pen(c)
+
+
+@icon("packages/files/icon.png", 192)
+def files_icon(c):
+    c.poly([(6, 20), (38, 20), (46, 28), (94, 28), (94, 86), (6, 86)])
+    c.poly([(6, 38), (94, 38), (94, 86), (6, 86)], value=0)
+    c.rrect(10, 42, 90, 82, 4)
+
+
+@icon("packages/texteditor/icon.png", 192)
+def editor_icon(c):
+    c.rrect(14, 6, 78, 94, 8)
+    for y in (22, 36, 50, 64):
+        c.d.rectangle(c.p(24, y, 66, y + 6), fill=0)
+    c.poly([(60, 84), (90, 30), (98, 36), (68, 90), (58, 94)])
+    c.line([(60, 84), (90, 30)], 3, value=0)
+
+
+@icon("packages/gallery/icon.png", 192)
+def gallery_icon(c):
+    c.rrect(4, 12, 96, 88, 10)
+    c.clear_rrect(12, 20, 88, 80, 5)
+    c.poly([(16, 76), (38, 44), (56, 66), (68, 54), (84, 76)])
+    c.ellipse(62, 26, 78, 42)
+
+
+@icon("packages/matrix/icon.png", 192)
+def matrix_icon(c):
+    c.rrect(6, 10, 94, 72, 16)
+    c.poly([(22, 70), (22, 94), (46, 70)])
+    for x in (30, 50, 70):
+        c.ellipse(x - 7, 34, x + 7, 48, value=0)
+
+
+# ------------------------------------------------------------ 0.6.x: dictionary, reading calendar, timer, downloads, Bible
+
+@icon(SYS + "calendar.png")
+def sys_calendar(c):
+    c.rrect(10, 16, 90, 90, 8)
+    c.d.rectangle(c.p(16, 34, 84, 84), fill=0)
+    c.d.rectangle(c.p(26, 8, 34, 24), fill=255)
+    c.d.rectangle(c.p(66, 8, 74, 24), fill=255)
+    for r in range(3):
+        for k in range(4):
+            x, y = 22 + k * 16, 42 + r * 14
+            c.d.rectangle(c.p(x, y, x + 9, y + 8), fill=255)
+
+
+@icon(SYS + "stats.png")
+def sys_stats(c):
+    c.d.rectangle(c.p(10, 88, 90, 94), fill=255)
+    for x, h in ((16, 30), (36, 56), (56, 42), (76, 74)):
+        c.d.rectangle(c.p(x, 86 - h, x + 12, 86), fill=255)
+
+
+@icon(SYS + "timer.png")
+def sys_timer(c):
+    c.ellipse(14, 18, 86, 90, fill=False, width=8)
+    c.d.rectangle(c.p(42, 4, 58, 11), fill=255)
+    c.d.rectangle(c.p(47, 8, 53, 18), fill=255)
+    c.line([(50, 54), (50, 32)], 7)
+    c.line([(50, 54), (66, 62)], 7)
+
+
+@icon(SYS + "target.png")
+def sys_target(c):
+    c.ellipse(8, 8, 92, 92, fill=False, width=7)
+    c.ellipse(26, 26, 74, 74, fill=False, width=7)
+    c.ellipse(42, 42, 58, 58)
+
+
+@icon(SYS + "download.png")
+def sys_download(c):
+    c.d.rectangle(c.p(44, 8, 56, 52), fill=255)
+    c.poly([(24, 44), (76, 44), (50, 72)])
+    c.d.rectangle(c.p(12, 80, 88, 90), fill=255)
+
+
+@icon(SYS + "pause.png")
+def sys_pause(c):
+    c.rrect(22, 14, 42, 86, 4)
+    c.rrect(58, 14, 78, 86, 4)
+
+
+@icon(SYS + "play.png")
+def sys_play(c):
+    c.poly([(26, 12), (84, 50), (26, 88)])
+
+
+@icon(SYS + "link.png")
+def sys_link(c):
+    c.rrect(6, 34, 56, 66, 16, fill=False, width=8)
+    c.rrect(44, 34, 94, 66, 16, fill=False, width=8)
+    c.d.rectangle(c.p(30, 46, 70, 54), fill=255)
+
+
+@icon(SYS + "magnet.png")
+def sys_magnet(c):
+    c.arc(14, 10, 86, 82, 180, 360, width=18)
+    c.d.rectangle(c.p(14, 44, 31, 76), fill=255)
+    c.d.rectangle(c.p(69, 44, 86, 76), fill=255)
+    c.d.rectangle(c.p(14, 78, 31, 92), fill=255)
+    c.d.rectangle(c.p(69, 78, 86, 92), fill=255)
+
+
+@icon(SYS + "highlighter.png")
+def sys_highlighter(c):
+    c.poly([(60, 10), (90, 40), (46, 84), (16, 54)])
+    c.poly([(16, 58), (42, 84), (30, 92), (8, 92), (8, 70)])
+
+
+@icon("packages/atrium/icons/reading.png")
+def atrium_reading(c):
+    sys_calendar(c)
+
+
+@icon("packages/dictionary/icon.png", 192)
+def dictionary_icon(c):
+    c.rrect(12, 6, 88, 94, 8)
+    c.d.rectangle(c.p(20, 6, 26, 94), fill=0)
+    f = None
+    c.poly([(44, 70), (56, 26), (64, 26), (76, 70), (68, 70), (65, 58), (55, 58), (52, 70)], value=0)
+    c.poly([(57, 50), (63, 50), (60, 38)])
+
+
+@icon("packages/downloads/icon.png", 192)
+def downloads_icon(c):
+    c.ellipse(6, 6, 94, 94)
+    c.d.rectangle(c.p(43, 18, 57, 56), fill=0)
+    c.poly([(24, 48), (76, 48), (50, 76)], value=0)
+    c.d.rectangle(c.p(26, 80, 74, 86), fill=0)
+
+
+@icon("packages/bible/icon.png", 192)
+def bible_icon(c):
+    c.rrect(14, 4, 86, 96, 8)
+    c.d.rectangle(c.p(20, 4, 25, 96), fill=0)
+    c.d.rectangle(c.p(50, 18, 60, 74), fill=0)
+    c.d.rectangle(c.p(36, 32, 74, 42), fill=0)
+    c.d.rectangle(c.p(26, 84, 86, 88), fill=0)
+
+
 if __name__ == "__main__":
     print("icons written")

@@ -13,6 +13,7 @@
 #include <glyphex/time.h>
 #include <glyphex/vfs.h>
 #include <glyphex/klog.h>
+#include <glyphex/timezone.h>
 #include <glyphex/kprintf.h>
 #include <glyphex/kernel.h>
 
@@ -22,6 +23,7 @@
 #include <string.h>
 #include <strings.h>
 #include <unistd.h>
+#include <sys/stat.h>
 
 #define STATE_DIR  GX_DATA_DIR "/glyphex"
 #define STATE_FILE STATE_DIR "/reading.tsv"
@@ -32,10 +34,119 @@ static int nst, cap;
 static bool loaded;
 static kmutex_t lock;
 
-/* reading sessions: path -> start time, for the reading-time total */
+/* reading sessions: path -> start time (still used when no page was turned) */
 static struct { char path[320]; uint32_t start; } session[4];
 
+/* ------------------------------------------------------------ the reading journal
+ *
+ * ~/.local/share/glyphex/reading-log.tsv, one line per reading session (for the
+ * reading calendar and statistics):
+ *   S <start> <end> <active seconds> <pages turned> <progress before> <progress after> <path>
+ *   F <time> <path>                         a book was finished
+ * Times are UTC seconds, progress 0..10000. Active time counts the gaps between
+ * page turns (each at most JR_GAP_MAX: a book left open does not count for hours)
+ * and stops while the device sleeps; a session is split at local midnight.
+ */
+#define JOURNAL_FILE STATE_DIR "/reading-log.tsv"
+#define JR_GAP_MAX   300
+#define JR_MIN       10          /* shorter sessions are not logged */
+
+static struct {
+    char     path[320];
+    uint32_t start, last, active;
+    int      pages, last_page, prog0, prog1;
+    bool     on, paused;
+} jr;
+
 static uint32_t now(void) { return time_wallclock_valid() ? (uint32_t)time_wallclock() : 0; }
+
+static int local_day(uint32_t t) { return (int)(tz_local((int64_t)t) / 86400); }
+
+static void journal_append(const char *line, int len)
+{
+    vfs_mkdir_p(STATE_DIR, 0755);
+    if (vfs_write_file(JOURNAL_FILE, line, (size_t)len, true) < 0) LOGW("cannot write %s", JOURNAL_FILE);
+}
+
+static struct reading_state *find(const char *path, bool create);
+
+/* write the running session (if long enough) and start counting afresh */
+static void jr_flush(uint32_t t)
+{
+    if (!jr.on) return;
+    if (jr.active >= JR_MIN) {
+        char line[512];
+        int l = ksnprintf(line, sizeof(line), "S\t%lu\t%lu\t%lu\t%d\t%d\t%d\t%s\n", (unsigned long)jr.start,
+                          (unsigned long)(t ? t : jr.last), (unsigned long)jr.active, jr.pages, jr.prog0, jr.prog1, jr.path);
+        if (l > 0 && l < (int)sizeof(line)) journal_append(line, l);
+        struct reading_state *r = find(jr.path, false);
+        if (r) r->seconds += jr.active;
+    }
+    jr.start = jr.last = t;
+    jr.active = 0;
+    jr.pages = 0;
+    jr.prog0 = jr.prog1;
+}
+
+static void jr_begin(const char *path, uint32_t t, int progress)
+{
+    if (jr.on && strcmp(jr.path, path)) jr_flush(t);
+    if (!jr.on || strcmp(jr.path, path)) {
+        memset(&jr, 0, sizeof(jr));
+        doc_set(jr.path, sizeof(jr.path), path);
+        jr.on = true;
+        jr.start = jr.last = t;
+        jr.prog0 = jr.prog1 = progress;
+        jr.last_page = -1;
+    }
+}
+
+/* a sign of life from the reading manager (page turn, position saved) */
+static void jr_tick(const char *path, uint32_t t, int progress, int page)
+{
+    if (!t) return;
+    if (!jr.on || strcmp(jr.path, path)) jr_begin(path, t, progress >= 0 ? progress : 0);
+    if (jr.paused) { jr.paused = false; jr.start = jr.last = t; }
+    if (local_day(t) != local_day(jr.start)) jr_flush(t);       /* past midnight: a new day's session */
+    if (t > jr.last) jr.active += (t - jr.last) > JR_GAP_MAX ? JR_GAP_MAX : (t - jr.last);
+    jr.last = t;
+    if (page > 0 && page != jr.last_page) {
+        /* saves are debounced (several quick turns arrive as one); jumps (contents, links) count little */
+        int d = page - jr.last_page;
+        if (jr.last_page > 0 && d > 0) jr.pages += d > 5 ? 1 : d;
+        jr.last_page = page;
+    }
+    if (progress >= 0) jr.prog1 = progress;
+}
+
+static void journal_finished(const char *path, uint32_t t)
+{
+    if (!t) return;
+    char line[400];
+    int l = ksnprintf(line, sizeof(line), "F\t%lu\t%s\n", (unsigned long)t, path);
+    if (l > 0 && l < (int)sizeof(line)) journal_append(line, l);
+}
+
+/* the device goes to sleep: the time asleep is not reading */
+void reading_pause(void)
+{
+    kmutex_lock(&lock);
+    if (jr.on && !jr.paused) {
+        uint32_t t = now();
+        if (t > jr.last) jr.active += (t - jr.last) > JR_GAP_MAX ? JR_GAP_MAX : (t - jr.last);
+        jr_flush(t);
+        jr.paused = true;
+    }
+    kmutex_unlock(&lock);
+}
+
+/* awake again: count from now (the book is still open) */
+void reading_resume(void)
+{
+    kmutex_lock(&lock);
+    if (jr.on && jr.paused) { uint32_t t = now(); jr.paused = false; jr.start = jr.last = t; }
+    kmutex_unlock(&lock);
+}
 
 static void esc(char *o, size_t n, const char *s)
 {
@@ -141,6 +252,9 @@ void reading_update(const char *path, const char *reader, int progress, const ch
     load();
     struct reading_state *r = find(path, true);
     if (r) {
+        uint32_t tt = now();
+        jr_tick(path, tt, finished ? 10000 : progress, page);
+        if (finished && r->status != RS_FINISHED) journal_finished(path, tt);
         if (reader && *reader) doc_set(r->reader, sizeof(r->reader), reader);
         if (progress >= 0) r->progress = (uint16_t)(progress > 10000 ? 10000 : progress);
         if (position) doc_set(r->position, sizeof(r->position), position);
@@ -163,6 +277,7 @@ void reading_set_status(const char *path, enum reading_status s)
     load();
     struct reading_state *r = find(path, true);
     if (r) {
+        if (s == RS_FINISHED && r->status != RS_FINISHED) journal_finished(path, now());
         r->status = (uint8_t)s;
         if (s == RS_FINISHED) r->progress = 10000;
         if (s == RS_NEW) { r->progress = 0; r->position[0] = 0; r->chapter[0] = 0; r->page = 0; }
@@ -238,6 +353,9 @@ int reading_open(const char *path, const char *requested, char *err, size_t errl
     for (unsigned i = 0; i < ARRAY_SIZE(session); i++) if (!session[i].path[0]) { slot = i; break; }
     doc_set(session[slot].path, sizeof(session[slot].path), path);
     session[slot].start = now();
+    load();
+    const struct reading_state *rs = find(path, false);
+    if (session[slot].start) jr_begin(path, session[slot].start, rs ? rs->progress : 0);
     kmutex_unlock(&lock);
     return 0;
 }
@@ -246,16 +364,17 @@ void reading_session_end(const char *path)
 {
     kmutex_lock(&lock);
     load();
-    for (unsigned i = 0; i < ARRAY_SIZE(session); i++) {
-        if (strcmp(session[i].path, path)) continue;
-        uint32_t t = now();
-        struct reading_state *r = find(path, false);
-        if (r && t && session[i].start && t > session[i].start && t - session[i].start < 24 * 3600) {
-            r->seconds += t - session[i].start;
-            save();
-        }
-        session[i].path[0] = 0;
+    uint32_t t = now();
+    if (jr.on && !strcmp(jr.path, path)) {
+        /* the last page was read too (up to a minute of it) */
+        if (!jr.paused && t > jr.last) jr.active += (t - jr.last) > 60 ? 60 : (t - jr.last);
+        LOGI("session with %s: %lu s active, %d pages", path, (unsigned long)jr.active, jr.pages);
+        jr_flush(t);
+        jr.on = false;
+        save();
     }
+    for (unsigned i = 0; i < ARRAY_SIZE(session); i++)
+        if (!strcmp(session[i].path, path)) session[i].path[0] = 0;
     kmutex_unlock(&lock);
 }
 
@@ -282,4 +401,41 @@ int reading_manager_options(const char *format, struct setting_option *out, int 
         nl++;
     }
     return n;
+}
+
+/* ------------------------------------------------------------ reading the journal */
+
+int reading_journal(uint32_t since, reading_journal_fn fn, void *ctx)
+{
+    struct stat sb;
+    if (stat(JOURNAL_FILE, &sb) < 0 || sb.st_size <= 0) return 0;
+    if (sb.st_size > 16 * 1024 * 1024) { LOGW("reading log too large (%ld bytes)", (long)sb.st_size); return -1; }
+    char *data = malloc((size_t)sb.st_size + 1);
+    if (!data) return -1;
+    ssize_t n = vfs_read_file(JOURNAL_FILE, data, (size_t)sb.st_size);
+    data[n > 0 ? n : 0] = 0;
+    int count = 0;
+    for (char *line = data, *next; line && *line; line = next) {
+        next = strchr(line, '\n');
+        if (next) *next++ = 0;
+        char *f[8];
+        int k = 0;
+        f[k++] = line;
+        for (char *p = line; *p && k < 8; p++) if (*p == '\t') { *p = 0; f[k++] = p + 1; }
+        struct reading_journal_entry e = { 0 };
+        if (f[0][0] == 'S' && k == 8) {
+            e.finished = false;
+            e.start = (uint32_t)strtoul(f[1], NULL, 10); e.end = (uint32_t)strtoul(f[2], NULL, 10);
+            e.seconds = (uint32_t)strtoul(f[3], NULL, 10); e.pages = atoi(f[4]);
+            e.progress_from = atoi(f[5]); e.progress_to = atoi(f[6]); e.path = f[7];
+        } else if (f[0][0] == 'F' && k == 3) {
+            e.finished = true;
+            e.start = e.end = (uint32_t)strtoul(f[1], NULL, 10); e.path = f[2];
+        } else continue;
+        if (e.end < since) continue;
+        fn(&e, ctx);
+        count++;
+    }
+    free(data);
+    return count;
 }

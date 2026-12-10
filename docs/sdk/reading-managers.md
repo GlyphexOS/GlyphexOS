@@ -323,6 +323,9 @@ read, or the first unfinished one after the last finished one.
 | File | Content |
 |---|---|
 | `~/.local/share/glyphex/reading.tsv` | every book's reading state (system) |
+| `~/.local/share/glyphex/reading-log.tsv` | the reading journal: a line per reading session (start, end, active seconds, pages turned, progress) and per finished book. Active time is the time between your `gx.reader.save` calls (each gap counts up to 5 minutes), split at midnight and paused while the device sleeps, so **call `gx.reader.save` on every page turn** (debounced is fine) for accurate statistics |
+| `~/.local/share/glyphex/goals.tsv` | reading goals (Atrium's Reading tab, `reading_stats.lua`) |
+| `~/.local/share/glyphex/lookups.tsv` | words looked up in the dictionary while reading (the Dictionary app's "Words from your books") |
 | `~/.cache/glyphex/library.tsv`, `covers/` | library metadata and cover thumbnails (safe to delete) |
 | `/etc/glyphex.conf` | `reading.*` settings, the chosen managers |
 | `~/.local/share/<your id>/` | your bookmarks, per-book preferences, caches |

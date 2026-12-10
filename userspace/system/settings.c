@@ -25,6 +25,7 @@
 #include <glyphex/ttf.h>
 #include <glyphex/klog.h>
 #include <glyphex/kprintf.h>
+#include <glyphex/notify.h>
 #include <glyphex/kernel.h>
 #include <glyphex/wifi.h>
 #include <glyphex/ftp.h>
@@ -455,9 +456,50 @@ static int act_restart(void) { if (!hooks.restart) return -1; hooks.restart(); r
 static int act_power_off(void) { if (!hooks.power_off) return -1; hooks.power_off(); return 0; }
 /* Runs in the task of the package that asked (the foreground one), like
  * gx.books.scan(): see books_notify() in glyphex/books.h. */
+static int act_test_notification(void)
+{
+    if (!notify_enabled()) return -1;
+    notify_post("org.glyphex.settings", "Settings", "Test notification",
+                "Notifications work. They appear here, and the bell in the top bar counts the ones you have not seen.", "");
+    return 0;
+}
+static int info_notifications(char *b, size_t n)
+{
+    int u = notify_unread();
+    return ksnprintf(b, n, notify_enabled() ? (u ? "%d unread" : "Nothing new") : "Turned off", u);
+}
 static int act_refresh_library(void) { books_scan(); books_notify("scanned"); return 0; }
 
 /* ------------------------------------------------------------ dynamic options */
+
+static int files_options(struct setting_option *out, int max)
+{
+    int n = 0;
+    for (int i = 0; i < packages_count() && n < max; i++) {
+        const struct package *p = packages_at(i);
+        if (p->type == PKG_FILES && p->valid) out[n++] = (struct setting_option){ p->id, p->name };
+    }
+    if (!n && max) out[n++] = (struct setting_option){ "org.glyphex.files", "Files" };
+    return n;
+}
+
+static int opener_options(const char *group, struct setting_option *out, int max)
+{
+    int n = 0;
+    static char labels[16][80];
+    if (n < max) out[n++] = (struct setting_option){ "auto", !strcmp(group, "text") ?
+        "Automatic (books in the reading manager, other text in the first text app)" : "Automatic (the first app that opens pictures)" };
+    for (int i = 0; i < packages_count() && n < max && n < 16; i++) {
+        const struct package *p = packages_at(i);
+        if (!p->valid || !p->opens[0] || p->type == PKG_READER) continue;
+        if (!packages_opens(p, !strcmp(group, "text") ? "txt" : "png")) continue;
+        ksnprintf(labels[n], sizeof(labels[n]), "%s", p->name);
+        out[n++] = (struct setting_option){ p->id, labels[n - 1] };
+    }
+    return n;
+}
+static int text_openers(struct setting_option *out, int max) { return opener_options("text", out, max); }
+static int image_openers(struct setting_option *out, int max) { return opener_options("image", out, max); }
 
 static int home_options(struct setting_option *out, int max)
 {
@@ -517,6 +559,7 @@ static const struct setting_category categories[] = {
     { "power", "Power & battery", "battery", "Sleep, power off, battery life and health" },
     { "time", "Date & time", "clock", "Clock, time zone and format" },
     { "device", "Device", "device", "Home manager, touch screen, restart" },
+    { "files", "Files & apps", "folder", "File manager, the apps that open each kind of file, notifications" },
     { "storage", "Storage", "storage", "Space used by books and apps" },
     { "about", "About", "info", "Software and hardware information" },
     /* pages reached from rows of the categories above */
@@ -551,8 +594,11 @@ static const struct setting_option o_off[] = {
     { "24", "After 1 day asleep" }, { "72", "After 3 days asleep" }, { "168", "After 1 week asleep" },
     { 0, 0 } };
 static const struct setting_option o_sleep_screen[] = {
-    { "logo", "GlyphexOS logo and battery" }, { "current", "Keep the current page" },
+    { "logo", "GlyphexOS logo" }, { "current", "Keep the current page" },
     { "blank", "Blank" }, { 0, 0 } };
+static const struct setting_option o_sleep_depth[] = {
+    { "stop", "Deepest (STOP: weeks of standby)" },
+    { "wait", "Safe (WAIT: days of standby, cannot fail to wake)" }, { 0, 0 } };
 static const struct setting_option o_ftp_mode[] = {
     { "follow", "On and off together with Wi-Fi", NULL, "Recommended" },
     { "always", "Always on when Wi-Fi is connected", NULL, "The switch below cannot turn it off" },
@@ -718,6 +764,10 @@ static const struct setting table[] = {
     S(.key = "power.deep_sleep", .category = "power", .label = "Deep sleep",
       .help = "While sleeping, stop the processor and keep only the memory alive (weeks of standby). "
               "Turn off only if waking up fails.", .type = SETTING_BOOL, .def = "1", .flags = SETTING_ADVANCED),
+    S(.key = "power.sleep_depth", .category = "power", .label = "Deep sleep depth",
+      .help = "If the device ever fails to wake from the deepest sleep, GlyphexOS restarts it by itself and "
+              "switches to the safe depth.", .type = SETTING_ENUM, .options = o_sleep_depth, .def = "stop",
+      .flags = SETTING_ADVANCED),
     S(.key = "led.heartbeat", .category = "power", .label = "Status LED heartbeat",
       .help = "Blink the white LED every 3 s while running (diagnostics, costs a little battery).",
       .type = SETTING_BOOL, .def = "0", .flags = SETTING_ADVANCED, .apply = apply_led),
@@ -755,6 +805,24 @@ static const struct setting table[] = {
       .action = act_restart),
     S(.key = "system.power_off", .category = "device", .label = "Power off", .type = SETTING_ACTION,
       .action = act_power_off),
+    /* Files & apps */
+    S(.key = "system.file_manager", .category = "files", .label = "File manager",
+      .help = "Browses, moves and opens your files, and picks files for other apps (attachments).",
+      .type = SETTING_ENUM, .options_fn = files_options, .def = "org.glyphex.files"),
+    S(.key = "files.open_text", .category = "files", .label = "Open text files with",
+      .help = "JSON, code, notes, logs and other text. In the file manager, \"Open with\" can remember another app per file type.",
+      .type = SETTING_ENUM, .options_fn = text_openers, .def = "auto", .section = "Default apps"),
+    S(.key = "files.open_image", .category = "files", .label = "Open pictures with",
+      .type = SETTING_ENUM, .options_fn = image_openers, .def = "org.glyphex.gallery", .section = "Default apps"),
+    S(.key = "notify.enabled", .category = "files", .label = "Notifications",
+      .help = "Messages from apps (downloads finished, chat messages). They appear briefly below the top bar and stay in "
+              "the list behind the bell. Off: apps cannot send any.", .type = SETTING_BOOL, .def = "1",
+      .section = "Notifications"),
+    S(.key = "notify.status", .category = "files", .label = "Status", .type = SETTING_INFO, .info = info_notifications,
+      .section = "Notifications"),
+    S(.key = "notify.test", .category = "files", .label = "Send a test notification",
+      .help = "Shows how notifications look.", .type = SETTING_ACTION, .action = act_test_notification,
+      .section = "Notifications"),
     /* Storage */
     S(.key = "storage.space", .category = "storage", .label = "Space", .type = SETTING_INFO, .info = info_storage),
     S(.key = "storage.books", .category = "storage", .label = "Books", .type = SETTING_INFO, .info = info_books),
