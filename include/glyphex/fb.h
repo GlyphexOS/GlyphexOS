@@ -43,6 +43,12 @@ void fb_pixel(int x, int y, uint8_t gray);
  * fb_clear_clip(). Used by the web engine for page areas and overflow. */
 void fb_set_clip(int x, int y, int w, int h);
 void fb_clear_clip(void);
+/* Viewport of the calling task: from now on its drawing starts at (x, y),
+ * fb_width()/fb_height() return w x h and nothing outside is drawn. Other
+ * tasks are not affected. w <= 0 (or the whole screen) switches it off.
+ * Apps below the system top bar use it (gx.screen.set_viewport). */
+void fb_set_viewport(int x, int y, int w, int h);
+bool fb_get_viewport(struct rect *r);   /* false (and the screen) if none */
 /* Raw pixel access in logical coordinates (no damage tracking; clipped). */
 uint8_t fb_peek(int x, int y);
 void    fb_poke(int x, int y, uint8_t gray);
@@ -76,7 +82,10 @@ void fb_damage_all(void);
  */
 /* FB_TYPING: 4-level fast update (DU4, ~260 ms) for keyboards and text being
  * typed; the caller cleans up with FB_TEXT when typing pauses. */
-enum fb_refresh_kind { FB_FAST = 0, FB_TEXT = 1, FB_FULL = 2, FB_TYPING = 3 };
+/* FB_CLEAN: flashing GC16 refresh of the changed area only (an on-screen
+ * keyboard after a burst of typing): removes the ghosting of fast updates
+ * without flashing the whole screen. */
+enum fb_refresh_kind { FB_FAST = 0, FB_TEXT = 1, FB_FULL = 2, FB_TYPING = 3, FB_CLEAN = 4 };
 void fb_refresh(enum fb_refresh_kind kind);
 int  fb_refresh_sync(enum fb_refresh_kind kind);      /* waits until it is on the panel */
 bool fb_wait_idle(uint32_t timeout_ms);

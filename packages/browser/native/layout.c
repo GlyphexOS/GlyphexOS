@@ -697,7 +697,7 @@ __attribute__((noinline)) static bool image_atom(struct lctx *c, struct iline *l
         if (im) {
             if (w > im->want_w) im->want_w = w;
             struct ditem *d = emit(c, DI_IMAGE);
-            if (d) { d->x = 0; d->y = 0; d->w = w; d->h = h; d->u.image.im = im; }
+            if (d) { d->x = 0; d->y = 0; d->w = w; d->h = h; d->u.image.im = im; d->src = n; }
         }
     }
     *pw = w;
@@ -886,6 +886,7 @@ static int emit_line(struct lctx *c, struct iline *l, int a, int b, int x, int y
                 d->gray = it->gray;
                 d->deco = it->deco;
                 d->link = it->link;
+                d->src = it->owner;
                 d->clip = it->clip;
                 d->y_lo = 1;
             }
@@ -1118,6 +1119,7 @@ static void control_atom(struct lctx *c, struct iline *l, struct node *n, const 
     d->x = 0; d->y = 0; d->w = w; d->h = h;
     d->u.control.ctl = ctl;
     d->link = n;                    /* hit testing: the control itself */
+    d->src = n;
     d->gray = text_gray(c, st->color);
     struct iitem *it = iadd(l);
     if (!it) return;
@@ -1699,6 +1701,15 @@ static int block_box(struct lctx *c, struct node *n, int x, int y, int cw, int f
     /* borders on top */
     draw_box_decor(c, st, bx, y, bw, bh, true);
     c->link = ol;
+    {
+        struct layout *Lb = c->L;
+        if (Lb->nboxes == Lb->bcap) {
+            int nc = Lb->bcap ? Lb->bcap * 2 : 256;
+            struct lbox *nb2 = realloc(Lb->boxes, sizeof(*nb2) * (size_t)nc);
+            if (nb2) { Lb->boxes = nb2; Lb->bcap = nc; }
+        }
+        if (Lb->nboxes < Lb->bcap) Lb->boxes[Lb->nboxes++] = (struct lbox){ n, bx, y, bw, bh };
+    }
     if (mycb) {
         mycb->h = bh;
         run_abs(c, mycb);
@@ -1843,9 +1854,56 @@ struct layout *layout_page(struct web_page *p)
     return Lt;
 }
 
+static bool is_inside(const struct node *n, const struct node *anc)
+{
+    for (; n; n = n->parent) if (n == anc) return true;
+    return false;
+}
+
+bool layout_node_rect(struct layout *Lt, const struct node *n, int *x, int *y, int *w, int *h)
+{
+    if (!Lt || !n) return false;
+    for (int i = 0; i < Lt->nboxes; i++)
+        if (Lt->boxes[i].n == n) { *x = Lt->boxes[i].x; *y = Lt->boxes[i].y; *w = Lt->boxes[i].w; *h = Lt->boxes[i].h; return true; }
+    /* inline: the union of what it produced */
+    int x0 = 1 << 30, y0 = 1 << 30, x1 = -(1 << 30), y1 = -(1 << 30);
+    for (int i = 0; i < Lt->nitems; i++) {
+        const struct ditem *d = &Lt->items[i];
+        if (!d->src || !is_inside(d->src, n)) continue;
+        if (d->x < x0) x0 = d->x;
+        if (d->y < y0) y0 = d->y;
+        if (d->x + d->w > x1) x1 = d->x + d->w;
+        if (d->y + d->h > y1) y1 = d->y + d->h;
+    }
+    if (x1 < x0) return false;
+    *x = x0; *y = y0; *w = x1 - x0; *h = y1 - y0;
+    return true;
+}
+
+struct node *layout_node_at(struct layout *Lt, int x, int y)
+{
+    if (!Lt) return NULL;
+    for (int i = Lt->nitems - 1; i >= 0; i--) {
+        const struct ditem *d = &Lt->items[i];
+        if (d->src && x >= d->x && x < d->x + d->w && y >= d->y && y < d->y + d->h)
+            return d->src->type == N_TEXT ? d->src->parent : d->src;
+    }
+    struct node *best = NULL;
+    long long area = 1LL << 62;
+    for (int i = 0; i < Lt->nboxes; i++) {
+        const struct lbox *b = &Lt->boxes[i];
+        if (x >= b->x && x < b->x + b->w && y >= b->y && y < b->y + b->h && (long long)b->w * b->h <= area) {
+            area = (long long)b->w * b->h;
+            best = b->n;
+        }
+    }
+    return best;
+}
+
 void layout_free(struct layout *Lt)
 {
     if (!Lt) return;
+    free(Lt->boxes);
     free(Lt->items);
     free(Lt->line_tops);
     free(Lt->line_bottoms);

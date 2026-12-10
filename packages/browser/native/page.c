@@ -14,6 +14,7 @@
  */
 #define LOG_TAG "web"
 #include "web_internal.h"
+#include "js_internal.h"
 #include <glyphex/gfx.h>
 #include <glyphex/paths.h>
 #include <glyphex/runtime.h>
@@ -165,6 +166,48 @@ static void collect_styles(struct web_page *p, struct node *n, struct sheet_ctx 
         }
         if (node_is(k, "template") || node_is(k, "svg")) continue;
         collect_styles(p, k, sc);
+    }
+}
+
+/* ---- for scripts (js*.c) */
+
+void page_add_style_text(struct web_page *p, const char *css, size_t n)
+{
+    if (!p->dom) return;
+    struct sheet_ctx sc = { .p = p };
+    url_host(p->url, sc.host, sizeof(sc.host));
+    add_sheet(p, css_parse(p->dom, css, n, p->dom->base, ORIGIN_AUTHOR, p->css_vw, p->css_vh, import_cb, &sc));
+}
+
+void page_add_style_url(struct web_page *p, const char *url)
+{
+    if (!p->dom) return;
+    struct sheet_ctx sc = { .p = p };
+    url_host(p->url, sc.host, sizeof(sc.host));
+    fetch_css(&sc, url);
+}
+
+static void load_images(struct web_page *p, const char *host);
+static void do_layout(struct web_page *p);
+
+void page_restyle_layout(struct web_page *p)
+{
+    if (!p->dom || p->cancel) return;
+    uint32_t t0 = now_ms();
+    web_lock();
+    dom_index_siblings(p->dom->doc);
+    css_compute(p->dom, p->sheets, p->nsheets, p->css_vw, p->css_vh, !p->opt.light && !p->opt.reader);
+    snprintf(p->title, sizeof(p->title), "%s", p->dom->title);
+    web_unlock();
+    uint32_t t1 = now_ms();
+    do_layout(p);
+    if (now_ms() - t0 > 500)
+        LOGI("restyle after script changes: styles %lu ms, layout %lu ms", (unsigned long)(t1 - t0), (unsigned long)(now_ms() - t1));
+    page_notify(p, "layout");
+    if (p->state >= WEB_READY && p->opt.images) {
+        char host[256];
+        url_host(p->url, host, sizeof(host));
+        load_images(p, host);
     }
 }
 
@@ -478,10 +521,20 @@ static void load(struct web_page *p)
     web_unlock();
     uint32_t t2 = now_ms();
     do_layout(p);
+    /* scripts: run them before the page is shown (they may build it) */
+    p->js_on = g_prefs.javascript && !p->opt.light && !p->opt.reader && strncmp(p->doc.content_type, "image/", 6) &&
+               strcmp(p->doc.content_type, "text/plain");
+    if (p->js_on && p->nscripts > 0 && !p->cancel) {
+        js_page_start(p);
+        if (p->js) {
+            js_page_loop(p, 1500);
+            if (p->js && p->js->dirty) { p->js->dirty = false; page_restyle_layout(p); }
+        }
+    }
     p->ready_ms = now_ms();
     p->state = WEB_READY;
-    LOGI("%s: %lu bytes, %d elements, %d style sheets, %d scripts not run; styles %lu ms, layout %lu ms, ready after %lu ms",
-         p->url, (unsigned long)p->doc.len, d->nelems, p->nsheets, p->nscripts, (unsigned long)(t2 - t1),
+    LOGI("%s: %lu bytes, %d elements, %d style sheets, %d scripts %s; styles %lu ms, layout %lu ms, ready after %lu ms",
+         p->url, (unsigned long)p->doc.len, d->nelems, p->nsheets, p->nscripts, p->js ? "running" : "not run", (unsigned long)(t2 - t1),
          (unsigned long)(p->ready_ms - t2), (unsigned long)(p->ready_ms - t0));
     page_notify(p, "ready");
     load_images(p, host);
@@ -492,6 +545,8 @@ static void load(struct web_page *p)
 
 static void page_free(struct web_page *p)
 {
+    js_page_free(p);
+    free(p->nav_body);
     layout_free(p->lay);
     for (int i = 0; i < p->nsheets; i++) css_sheet_free(p->sheets[i]);
     free(p->sheets);
@@ -519,6 +574,8 @@ static void loader_task(void *arg)
 {
     struct web_page *p = arg;
     load(p);
+    if (p->js && !p->cancel) js_page_loop(p, 0);      /* scripts keep running until the page closes */
+    js_page_free(p);
     web_lock();
     p->running = false;
     bool closing = p->closing;
@@ -546,9 +603,11 @@ struct web_page *web_open(const char *url, const struct web_open_opts *o, void *
     p->running = true;
 #ifdef GLYPHEX_SIM
     load(p);
+    if (p->js) js_page_loop(p, getenv("GXWEB_JS_MS") ? (uint32_t)atoi(getenv("GXWEB_JS_MS")) : 6000);
     p->running = false;
 #else
-    if (xTaskCreate(loader_task, "web", 16384, p, tskIDLE_PRIORITY + 2, NULL) != pdPASS) {
+    /* 256 KB: QuickJS recurses on the C stack (JS_SetMaxStackSize 200 KB) */
+    if (xTaskCreate(loader_task, "web", 65536, p, tskIDLE_PRIORITY + 2, NULL) != pdPASS) {
         snprintf(p->error, sizeof(p->error), "Cannot start loading (out of memory)");
         p->state = WEB_ERROR;
         p->running = false;
@@ -598,6 +657,11 @@ void web_status(struct web_page *p, struct web_status *st)
     st->fixed_hidden = p->fixed_hidden;
     st->cert_error = p->cert_error;
     st->load_ms = p->ready_ms ? p->ready_ms - p->started_ms : 0;
+    snprintf(st->nav_url, sizeof(st->nav_url), "%s", p->nav_url);
+    snprintf(st->nav_method, sizeof(st->nav_method), "%s", p->nav_method);
+    st->nav_replace = p->nav_replace;
+    st->js = p->js != NULL;
+    st->click_result = p->click_result;
     web_unlock();
 }
 
@@ -669,9 +733,14 @@ int web_form_submit(struct web_page *p, int i, char *url, size_t n, const char *
 {
     struct form_ctl *sub = ctl(p, i);
     if (!sub) return -1;
-    struct node *form = sub->form;
+    return page_form_request(p, sub->form, i, url, n, method, body);
+}
+
+int page_form_request(struct web_page *p, struct node *form, int i, char *url, size_t n, const char **method, char **body)
+{
+    struct form_ctl *sub = ctl(p, i);
     const char *action = form ? node_attr(form, "action") : NULL;
-    if (sub->node && node_attr(sub->node, "formaction")) action = node_attr(sub->node, "formaction");
+    if (sub && sub->node && node_attr(sub->node, "formaction")) action = node_attr(sub->node, "formaction");
     const char *m = form ? node_attr(form, "method") : NULL;
     bool post = m && ci_eq(m, "post");
     struct buf q = { 0 };
@@ -711,6 +780,50 @@ int web_form_submit(struct web_page *p, int i, char *url, size_t n, const char *
         buf_free(&q);
     }
     return 0;
+}
+
+/* ---- scripts and the UI */
+
+bool web_click(struct web_page *p, int x, int y)
+{
+    if (!p || !p->js) return false;
+    p->click_result = 0;
+    p->nav_url[0] = 0;
+    if (!js_post_ui(p, JUI_CLICK, x, y, -1, NULL)) return false;
+#ifdef GLYPHEX_SIM
+    js_page_loop(p, 1500);
+#endif
+    return true;
+}
+
+void web_form_changed(struct web_page *p, int ctl_i)
+{
+    if (p && p->js) js_post_ui(p, JUI_CHANGE, 0, 0, ctl_i, NULL);
+#ifdef GLYPHEX_SIM
+    if (p && p->js) js_page_loop(p, 500);
+#endif
+}
+
+bool web_form_submit_js(struct web_page *p, int ctl_i)
+{
+    if (!p || !p->js) return false;
+    p->nav_url[0] = 0;
+    bool ok = js_post_ui(p, JUI_SUBMIT, 0, 0, ctl_i, NULL);
+#ifdef GLYPHEX_SIM
+    if (ok) js_page_loop(p, 1500);
+#endif
+    return ok;
+}
+
+char *web_nav_body(struct web_page *p, size_t *len, char *ctype, size_t ctn)
+{
+    web_lock();
+    char *b = NULL;
+    *len = 0;
+    if (p->nav_body) { b = malloc(p->nav_body_len + 1); if (b) { memcpy(b, p->nav_body, p->nav_body_len + 1); *len = p->nav_body_len; } }
+    if (ctype) snprintf(ctype, ctn, "%s", p->nav_ctype);
+    web_unlock();
+    return b;
 }
 
 int web_save(struct web_page *p, const char *path)

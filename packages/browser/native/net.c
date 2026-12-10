@@ -24,6 +24,7 @@
 #include "mbedtls/error.h"
 #include "mbedtls/net_sockets.h"
 #include "mbedtls/platform_time.h"
+#include "psa/crypto.h"
 
 #include <ctype.h>
 #include <errno.h>
@@ -76,6 +77,7 @@ struct web_prefs g_prefs = {
     .block_third_party_cookies = true,
     .https_upgrade = true,
     .cookies = true,
+    .javascript = true,
 };
 
 #define CA_PATH      "/etc/ssl/certs/ca-certificates.crt"
@@ -140,6 +142,20 @@ static int rng(void *ctx, unsigned char *out, size_t n)
     return r;
 }
 
+int net_random(void *buf, size_t n)
+{
+    net_init();
+    if (!tls_ready) {                          /* no DRBG: timing jitter (never for keys) */
+        unsigned char *b = buf;
+        for (size_t i = 0; i < n; i++) b[i] = (unsigned char)(rand() ^ (int)now_ms());
+        return -1;
+    }
+    NLOCK();
+    int r = mbedtls_ctr_drbg_random(&drbg, buf, n);
+    NUNLOCK();
+    return r ? -1 : 0;
+}
+
 static bool clock_valid(void)
 {
     time_t t = time(NULL);
@@ -183,6 +199,10 @@ void net_init(void)
     mbedtls_ctr_drbg_init(&drbg);
     mbedtls_x509_crt_init(&cacert);
     mbedtls_ssl_config_init(&tls_conf);
+    {
+        psa_status_t ps = psa_crypto_init();            /* TLS 1.3 runs on PSA crypto */
+        if (ps != PSA_SUCCESS) LOGW("PSA crypto init failed (%d): TLS 1.3 unavailable", (int)ps);
+    }
     static const char pers[] = "glyphex-web";
     int r = mbedtls_ctr_drbg_seed(&drbg, mbedtls_entropy_func, &entropy, (const unsigned char *)pers, sizeof(pers));
     if (r) { LOGE("random generator: seed failed (-0x%04x)", -r); return; }
@@ -510,7 +530,7 @@ static int rd_bytes(struct rd *r, struct buf *out, size_t n, const struct http_r
 struct cookie {
     char *name, *value, *domain, *path;
     long long expires;            /* 0 = session */
-    bool secure, host_only;
+    bool secure, host_only, http_only;
 };
 static struct cookie *jar;
 static int njar, jar_cap;
@@ -526,7 +546,7 @@ static bool domain_match(const char *host, const char *dom, bool host_only)
     return hl > dl && !strcasecmp(host + hl - dl, dom) && host[hl - dl - 1] == '.';
 }
 
-static void cookie_store(const char *host, const char *path, const char *hdr, bool third_party)
+static void cookie_store_ex(const char *host, const char *path, const char *hdr, bool third_party, bool from_script)
 {
     if (!g_prefs.cookies) return;
     if (third_party && g_prefs.block_third_party_cookies) return;
@@ -543,7 +563,7 @@ static void cookie_store(const char *host, const char *path, const char *hdr, bo
     val = strndup(eq + 1, vl);
     char domain[256], cpath[512];
     snprintf(domain, sizeof(domain), "%s", host);
-    bool host_only = true, secure = false;
+    bool host_only = true, secure = false, http_only = false;
     long long expires = 0;
     bool del = false;
     /* default path: the directory of the request path */
@@ -572,6 +592,7 @@ static void cookie_store(const char *host, const char *path, const char *hdr, bo
             } else { free(val); return; }
         } else if (ci_eq(at, "path") && v && *v == '/') snprintf(cpath, sizeof(cpath), "%s", v);
         else if (ci_eq(at, "secure")) secure = true;
+        else if (ci_eq(at, "httponly")) http_only = true;
         else if (ci_eq(at, "max-age") && v) {
             long long ma = atoll(v);
             if (ma <= 0) del = true; else expires = (long long)time(NULL) + ma;
@@ -602,6 +623,7 @@ static void cookie_store(const char *host, const char *path, const char *hdr, bo
     for (int i = 0; i < njar; i++) {
         struct cookie *c = &jar[i];
         if (!strcmp(c->name, name) && !strcasecmp(c->domain, domain) && !strcmp(c->path, cpath)) {
+            if (from_script && c->http_only) { NUNLOCK(); free(val); return; }   /* scripts cannot replace them */
             cookie_free(c);
             jar[i] = jar[--njar];
             break;
@@ -619,7 +641,8 @@ static void cookie_store(const char *host, const char *path, const char *hdr, bo
             }
         }
         if (njar < jar_cap) {
-            jar[njar++] = (struct cookie){ strdup(name), val, strdup(domain), strdup(cpath), expires, secure, host_only };
+            jar[njar++] = (struct cookie){ strdup(name), val, strdup(domain), strdup(cpath), expires, secure, host_only,
+                                           http_only && !from_script };
             val = NULL;
         }
     }
@@ -628,7 +651,50 @@ static void cookie_store(const char *host, const char *path, const char *hdr, bo
     free(val);
 }
 
+static void cookie_store(const char *host, const char *path, const char *hdr, bool third_party)
+{
+    cookie_store_ex(host, path, hdr, third_party, false);
+}
+
+static void cookie_header_ex(const char *host, const char *path, bool https, struct buf *out, bool script);
 static void cookie_header(const char *host, const char *path, bool https, struct buf *out)
+{
+    cookie_header_ex(host, path, https, out, false);
+}
+
+char *cookies_for_script(const char *url)
+{
+    struct url u;
+    if (url_parse(url, &u) < 0 || !g_prefs.cookies) return strdup("");
+    struct buf b = { 0 };
+    cookie_header_ex(u.host, u.path, !strcmp(u.scheme, "https"), &b, true);
+    return b.p ? b.p : strdup("");
+}
+
+char *cookies_for_request(const char *url)
+{
+    struct url u;
+    if (url_parse(url, &u) < 0 || !g_prefs.cookies) return strdup("");
+    struct buf b = { 0 };
+    cookie_header_ex(u.host, u.path, !strcmp(u.scheme, "https"), &b, false);
+    return b.p ? b.p : strdup("");
+}
+
+void cookie_store_header(const char *url, const char *set_cookie)
+{
+    struct url u;
+    if (url_parse(url, &u) < 0) return;
+    cookie_store_ex(u.host, u.path, set_cookie, false, false);
+}
+
+void cookie_set_from_script(const char *url, const char *line)
+{
+    struct url u;
+    if (url_parse(url, &u) < 0) return;
+    cookie_store_ex(u.host, u.path, line, false, true);
+}
+
+static void cookie_header_ex(const char *host, const char *path, bool https, struct buf *out, bool script)
 {
     long long now = (long long)time(NULL);
     NLOCK();
@@ -636,6 +702,7 @@ static void cookie_header(const char *host, const char *path, bool https, struct
         struct cookie *c = &jar[i];
         if (c->expires && c->expires < now && clock_valid()) continue;
         if (c->secure && !https) continue;
+        if (script && c->http_only) continue;
         if (!domain_match(host, c->domain, c->host_only)) continue;
         size_t pl = strlen(c->path);
         if (strncmp(path, c->path, pl) || (path[pl] && path[pl] != '/' && path[pl] != '?' && c->path[pl - 1] != '/'))
@@ -670,8 +737,9 @@ void cookies_load(void)
             if (!nj) break;
             jar = nj; jar_cap = nc;
         }
+        int fl = atoi(fld[4]);                        /* bit 0 secure, bit 1 HttpOnly */
         jar[njar++] = (struct cookie){ strdup(fld[5]), strdup(fld[6]), strdup(fld[0]), strdup(fld[2]), ex,
-                                       fld[4][0] == '1', fld[1][0] == '1' };
+                                       (fl & 1) != 0, fld[1][0] == '1', (fl & 2) != 0 };
         n++;
     }
     fclose(f);
@@ -689,7 +757,8 @@ void cookies_save(void)
     for (int i = 0; i < njar; i++) {
         struct cookie *c = &jar[i];
         if (!c->expires) continue;                      /* session cookies stay in memory */
-        fprintf(f, "%s\t%d\t%s\t%lld\t%d\t%s\t%s\n", c->domain, c->host_only, c->path, c->expires, c->secure, c->name,
+        fprintf(f, "%s\t%d\t%s\t%lld\t%d\t%s\t%s\n", c->domain, c->host_only, c->path, c->expires,
+                (c->secure ? 1 : 0) | (c->http_only ? 2 : 0), c->name,
                 c->value);
     }
     jar_dirty = false;
@@ -820,15 +889,17 @@ static void add_header_block(struct buf *h, const struct http_req *rq, const str
     }
     if (navigate) buf_adds(h, "Upgrade-Insecure-Requests: 1\r\n");
     buf_printf(h, "User-Agent: %s\r\n", ua);
-    buf_printf(h, "Accept: %s\r\n", rq->accept ? rq->accept
-               : "text/html,application/xhtml+xml,application/xml;q=0.9,image/apng,*/*;q=0.8");
+    if (!(rq->headers && ci_str(rq->headers, "\naccept:")) && !(rq->headers && !strncasecmp(rq->headers, "accept:", 7)))
+        buf_printf(h, "Accept: %s\r\n", rq->accept ? rq->accept
+                   : "text/html,application/xhtml+xml,application/xml;q=0.9,image/apng,*/*;q=0.8");
     if (chrome && https) {
         buf_printf(h, "Sec-Fetch-Site: %s\r\n", !rq->referer ? "none" : third ? "cross-site" : "same-origin");
-        buf_printf(h, "Sec-Fetch-Mode: %s\r\n", navigate ? "navigate" : "no-cors");
+        buf_printf(h, "Sec-Fetch-Mode: %s\r\n", navigate ? "navigate" : rq->script ? (third ? "cors" : "same-origin") : "no-cors");
         if (navigate) buf_adds(h, "Sec-Fetch-User: ?1\r\n");
         buf_printf(h, "Sec-Fetch-Dest: %s\r\n", navigate ? "document" : rq->accept && strstr(rq->accept, "image")
                    ? "image" : rq->accept && strstr(rq->accept, "css") ? "style" : "empty");
     }
+    if (rq->headers) buf_adds(h, rq->headers);
     if (rq->referer) {
         struct url r;
         if (url_parse(rq->referer, &r) == 0 && (!strcmp(r.scheme, "https") || !https)) {
@@ -870,9 +941,11 @@ static int fetch_once(const struct http_req *rq, const char *url, const char *me
         if (ck.len) buf_printf(&h, "Cookie: %s\r\n", ck.p);
         buf_free(&ck);
     }
-    bool has_body = !strcmp(method, "POST");
+    bool has_body = !strcmp(method, "POST") || !strcmp(method, "PUT") || !strcmp(method, "PATCH") ||
+                    (rq->body && rq->body_len && strcmp(method, "GET") && strcmp(method, "HEAD"));
     if (has_body) {
-        buf_printf(&h, "Content-Type: %s\r\n", rq->content_type ? rq->content_type : "application/x-www-form-urlencoded");
+        if (rq->content_type || !rq->script)
+            buf_printf(&h, "Content-Type: %s\r\n", rq->content_type ? rq->content_type : "application/x-www-form-urlencoded");
         buf_printf(&h, "Content-Length: %lu\r\n", (unsigned long)rq->body_len);
         struct url o;
         if (rq->referer && url_parse(rq->referer, &o) == 0) buf_printf(&h, "Origin: %s://%s\r\n", o.scheme, o.host);
@@ -908,18 +981,27 @@ static int fetch_once(const struct http_req *rq, const char *url, const char *me
     }
     long long clen = -1;
     bool chunked = false, close_after = false;
+    bool http10 = !strncmp(line, "HTTP/1.0", 8), keep_alive = false;   /* HTTP/1.0: closes unless keep-alive */
     char enc[32] = "";
     location[0] = 0;
     rs->content_type[0] = rs->charset[0] = 0;
     bool cf = false;
+    struct buf hdrs = { 0 };
+    free(rs->headers);
+    rs->headers = NULL;
     while ((ll = rd_line(rd, line, sizeof(line))) > 0) {
         char *colon = strchr(line, ':');
         if (!colon) continue;
         *colon = 0;
         char *v = trim_inplace(colon + 1);
+        if (rq->script) {
+            for (char *k = line; *k; k++) *k = (char)tolower((unsigned char)*k);
+            buf_printf(&hdrs, "%s: %s\n", trim_inplace(line), v);
+        }
         if (ci_eq(line, "content-length")) clen = atoll(v);
         else if (ci_eq(line, "transfer-encoding") && ci_str(v, "chunked")) chunked = true;
         else if (ci_eq(line, "connection") && ci_str(v, "close")) close_after = true;
+        else if (ci_eq(line, "connection") && ci_str(v, "keep-alive")) keep_alive = true;
         else if (ci_eq(line, "content-encoding")) snprintf(enc, sizeof(enc), "%s", v);
         else if (ci_eq(line, "location")) snprintf(location, locn, "%s", v);
         else if (ci_eq(line, "set-cookie")) cookie_store(u.host, u.path, v, third);
@@ -947,8 +1029,10 @@ static int fetch_once(const struct http_req *rq, const char *url, const char *me
             }
         }
     }
+    if (http10 && !keep_alive) close_after = true;
     rs->status = status;
     rs->https = https;
+    rs->headers = hdrs.p;
     bool head_only = !strcmp(method, "HEAD") || status == 204 || status == 304;
     struct buf body = { 0 };
     int err = 0;
@@ -1016,7 +1100,7 @@ int http_fetch(const struct http_req *rq, struct http_resp *rs)
             return -1;
         }
         snprintf(rs->url, sizeof(rs->url), "%s", url);
-        if (rs->status >= 300 && rs->status < 400 && rs->status != 304 && loc[0]) {
+        if (rs->status >= 300 && rs->status < 400 && rs->status != 304 && loc[0] && !rq->no_redirect) {
             char next[2048];
             url_resolve(url, loc, next, sizeof(next));
             free(rs->body);
@@ -1042,4 +1126,35 @@ void http_resp_free(struct http_resp *rs)
     free(rs->body);
     rs->body = NULL;
     rs->len = 0;
+    free(rs->headers);
+    rs->headers = NULL;
 }
+
+/* ------------------------------------------------------------ raw connections (WebSocket) */
+
+struct conn *net_connect(const char *host, int port, bool tls, volatile bool *cancel, char *err, size_t errlen)
+{
+    net_init();
+    struct conn *c = conn_open(host, port, tls, cancel, err, errlen);
+    if (c) c->used = true;
+    return c;
+}
+
+int net_send(struct conn *c, const void *b, size_t n) { return conn_write(c, b, n) < 0 ? -1 : 0; }
+
+int net_recv(struct conn *c, void *b, size_t n, int ms)
+{
+    if (c->tls && mbedtls_ssl_get_bytes_avail(&c->ssl) == 0) {
+        int w = wait_fd(c->fd, false, ms);
+        if (w == 0) return 0;
+        if (w < 0) return -1;
+    } else if (!c->tls) {
+        int w = wait_fd(c->fd, false, ms);
+        if (w == 0) return 0;
+        if (w < 0) return -1;
+    }
+    int r = conn_read(c, b, n);
+    return r > 0 ? r : -1;
+}
+
+void net_close(struct conn *c) { conn_close(c); }

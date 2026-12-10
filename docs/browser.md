@@ -1,6 +1,6 @@
 # The web browser
 
-GlyphexOS 0.5.0 ships **Browser** (`packages/browser`), an ordinary app: a
+GlyphexOS 0.5.0 introduced **Browser** (`packages/browser`), an ordinary app: a
 file in `/home/reader/Apps` like any other. Its web engine is the package's
 own native library `lib/web.so` (sources in `packages/browser/native/`,
 loaded by the kernel's native library loader on `require("web")`, see
@@ -25,13 +25,14 @@ the missing operating-system layer is. Chromium and Gecko need even more.
 NetSurf (small, C) was the closest fit, but it needs a curl-style fetcher
 and a POSIX layer of its own and still has no usable JavaScript.
 
-So the engine is written for this device: about 7,000 lines of C plus
-mbedTLS, built as `lib/web.so` (≈270 KB) inside the Browser package.
+So the engine is written for this device: about 12,000 lines of C plus
+mbedTLS and QuickJS, built as `lib/web.so` (≈1 MB) inside the Browser
+package. Since 0.6.0 it runs JavaScript (below).
 
 ## What works
 
-- **HTTP/1.1 and HTTPS** (TLS 1.2: ECDHE with X25519/P-256/P-384, RSA and
-  ECDSA certificates, AES-GCM, ChaCha20-Poly1305), checked against the
+- **HTTP/1.1 and HTTPS** (TLS 1.3 and 1.2: ECDHE with X25519/P-256/P-384,
+  RSA and ECDSA certificates, AES-GCM, ChaCha20-Poly1305), checked against the
   Mozilla CA list in `/etc/ssl/certs/ca-certificates.crt`. Keep-alive,
   session resumption, gzip/deflate, redirects, cookies.
 - **HTML**: a tolerant HTML5-style parser (implied tags, entities, legacy
@@ -49,7 +50,7 @@ mbedTLS, built as `lib/web.so` (≈270 KB) inside the Browser package.
   column counts on this screen), absolute positioning, overflow clipping,
   `::before/::after` text. Fixed and sticky bars (cookie banners, app
   headers) are hidden by default.
-- **Images**: JPEG, PNG, GIF and BMP, including `srcset`, `<picture>` and the
+- **Images**: JPEG, PNG, GIF, BMP and WebP, including `srcset`, `<picture>` and the
   usual lazy-loading attributes (`data-src`, ...). They load after the text,
   nearest-to-the-top first.
 - **Forms**: text fields, passwords, search boxes, text areas, checkboxes,
@@ -57,7 +58,21 @@ mbedTLS, built as `lib/web.so` (≈270 KB) inside the Browser package.
   password fields submit when you press Go.
 - **Downloads**: EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT and RTF
   files are saved to `Books/Downloads` and appear in the library at once.
-  Other files go to `/home/reader/Downloads`.
+  Other files go to `/home/reader/Downloads`. A notification says when a
+  file is saved. With the **Downloads** app installed, the save dialog can
+  hand the link over (resumable, in the background), links have "Download
+  with Downloads", and `magnet:` links open there.
+- **JavaScript** (0.6.0): QuickJS (ES2023) with a DOM over the engine's own
+  document tree: elements, events (click, input, submit, load,
+  DOMContentLoaded), `innerHTML`, `querySelector`, styles and geometry,
+  timers, `fetch` and `XMLHttpRequest` (with cookies, HttpOnly kept from
+  scripts), `WebSocket`, `localStorage`/`sessionStorage`, `crypto.subtle.digest`,
+  `TextEncoder`, `URL`, `DOMParser`, `MutationObserver`, a 2D `<canvas>`
+  (drawn in software, `toDataURL`), `new Image()`. Scripts run in the page's
+  loader task with a time budget, so a busy page never blocks the reader.
+  Settings > JavaScript turns it off. The browser identifies itself truthfully
+  (one CPU core, 0.5 GB, a touch screen, not automated) and does not spoof a
+  fingerprint.
 
 ## Reading features
 
@@ -102,19 +117,16 @@ HTML) and Bing.
 
 ## What does not work, honestly
 
-- **JavaScript is not run.** Single-page apps (maps, web mail, video, many
-  shops and social networks) show little or nothing. When a page looks
-  script-only, the browser says so and offers reader view or an archived copy
-  from the Wayback Machine.
-- **Cloudflare's browser check ("Just a moment…") and Turnstile cannot be
-  passed.** They are JavaScript programs that also fingerprint graphics and
-  timing, and only full browser engines pass them. Even WPE fails some of
-  them. The browser detects the check page and offers an archived copy. Sites
-  that only check headers (the passive part of most bot filters) do work.
-- **WebP and AVIF images** are not decoded yet; many big news sites serve
-  only those, so their pictures stay blank. SVG is not drawn.
-- **TLS 1.3** needs mbedTLS's PSA core (+200 KB). Every public site still
-  offers TLS 1.2.
+- **Heavy web apps** (maps, web mail, video, large single-page apps) are
+  still beyond it: no WebGL, no workers, no IndexedDB, layout is not a full
+  CSS engine. When a page looks script-only and shows nothing, the browser
+  offers reader view or an archived copy from the Wayback Machine.
+- **Browser checks** ("checking your browser"): simple JavaScript challenges
+  (a computed answer, a cookie, a reload) can pass now; DDoS-Guard's check
+  script ran without errors in tests against a local copy. Checks that rely
+  on deep fingerprinting (Cloudflare Turnstile, some others) may still refuse
+  it. This was not tested against the live services.
+- **AVIF images** are not decoded; SVG is not drawn.
 - No video, audio, web fonts, CSS transforms, animations or `position:
   sticky` behaviour.
 

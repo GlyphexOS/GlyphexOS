@@ -139,6 +139,39 @@ int kvsnprintf(char *buf, size_t size, const char *fmt, va_list ap)
             if (left) while (pad-- > 0) put(&o, ' ');
             break;
         }
+        case 'f': case 'F': case 'g': case 'e': {
+            /* Fixed-point only (g/e print like f): enough for log lines.
+             * Before 0.5.1 these fell into "default" without consuming the
+             * argument, so every later value in the line was wrong. */
+            double v = va_arg(ap, double);
+            if (prec < 0) prec = 6;
+            if (prec > 9) prec = 9;
+            if (v != v) { put(&o, 'n'); put(&o, 'a'); put(&o, 'n'); break; }
+            bool neg = v < 0;
+            if (neg) v = -v;
+            if (v > 1.8e19) { if (neg) put(&o, '-'); put(&o, 'i'); put(&o, 'n'); put(&o, 'f'); break; }
+            unsigned long long scale = 1;
+            for (int i = 0; i < prec; i++) scale *= 10;
+            double r = v * (double)scale + 0.5;
+            unsigned long long whole, frac;
+            if (r < 1.8e19) {
+                unsigned long long all = (unsigned long long)r;
+                whole = all / scale;
+                frac = all % scale;
+            } else {
+                whole = (unsigned long long)v;
+                frac = 0;
+            }
+            int fw = width - (prec ? prec + 1 : 0);
+            put_num(&o, whole, 10, false, neg, sign_char, fw > 0 ? fw : 0, left && !prec, zero);
+            if (prec) {
+                put(&o, '.');
+                char t[10];
+                for (int i = prec - 1; i >= 0; i--) { t[i] = (char)('0' + frac % 10); frac /= 10; }
+                for (int i = 0; i < prec; i++) put(&o, t[i]);
+            }
+            break;
+        }
         case '%':
             put(&o, '%');
             break;

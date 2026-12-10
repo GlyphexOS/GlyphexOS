@@ -67,9 +67,7 @@ end
 
 local root = ui.View{ x = 0, y = 0, w = W, h = H, bg = ui.WHITE }
 root:add(Top{ x = 0, y = 0, w = W, h = TOP })
-local close = root:add(ui.Button{ x = W - 24 - 170, y = 20, w = 170, h = TOP - 40, label = "Back",
-                                  icon = ui.icon("back", 30), style = "filled" })
-close.on_tap = function() gx.exit() end
+-- closing: Back in the system top bar
 
 local cards = {}
 for i = 1, 8 do

@@ -28,7 +28,8 @@ const char *rc5t619_charge_state_name(uint8_t chgstate);
 int  rc5t619_rtc_read(struct ktm *t);       /* 0 if the time is valid */
 int  rc5t619_rtc_write(const struct ktm *t);
 void rc5t619_log_regulators(void);
-void rc5t619_power_off(void) __attribute__((noreturn));
+int  rc5t619_prepare_power_off(void);   /* shutdown step 1, logged */
+void rc5t619_power_off(void);           /* step 2: returns only if the power stayed on */
 int  rc5t619_read_reg(uint8_t reg, uint8_t *val);
 /* Number of enabled DC/DC converters and LDOs (for the power report). */
 void rc5t619_count_enabled(int *dcdc, int *ldo);

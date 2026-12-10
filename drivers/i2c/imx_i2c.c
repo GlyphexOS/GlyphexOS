@@ -10,6 +10,8 @@
 #include <glyphex/klog.h>
 #include <glyphex/kprintf.h>
 #include <glyphex/time.h>
+#include <glyphex/gpio.h>
+#include <glyphex/pinmux.h>
 
 #include <errno.h>
 
@@ -44,12 +46,31 @@ struct i2c_bus {
     bool        ready;
     kmutex_t    lock;
     uint32_t    n_xfers, n_nacks, n_timeouts, n_arblost;
+    uint32_t    n_recover, fails_in_row, last_recover_ms;
 };
 
 static struct i2c_bus buses[3] = {
-    { "i2c1", I2C1_BASE, GATE_I2C1, false, {0}, 0, 0, 0, 0 },
-    { "i2c2", I2C2_BASE, GATE_I2C2, false, {0}, 0, 0, 0, 0 },
-    { "i2c3", I2C3_BASE, GATE_I2C3, false, {0}, 0, 0, 0, 0 },
+    { "i2c1", I2C1_BASE, GATE_I2C1, false, {0}, 0, 0, 0, 0, 0, 0, 0 },
+    { "i2c2", I2C2_BASE, GATE_I2C2, false, {0}, 0, 0, 0, 0, 0, 0, 0 },
+    { "i2c3", I2C3_BASE, GATE_I2C3, false, {0}, 0, 0, 0, 0, 0, 0, 0 },
+};
+
+/* Bus recovery (I2C spec 3.1.16): a slave interrupted in the middle of a
+ * read (our controller timed out and was reset) keeps driving SDA low and
+ * waits for clocks that never come, so every later transfer fails with the
+ * bus "busy" - 0.6.0 lost the fuel gauge (I2C3) for the rest of the boot
+ * that way. The pads are switched to GPIO (ALT5), SCL is pulsed up to 9
+ * times until SDA is released, a STOP is sent, and the I2C mux restored.
+ * Open drain is emulated by switching the direction (output low / input),
+ * so nothing is ever driven high. I2C3 = pads REF_CLK_24M (SCL, mux 0x018)
+ * and REF_CLK_32K (SDA, mux 0x01c) = GPIO3_IO21 / GPIO3_IO22; the stock
+ * device tree uses no GPIO3 pin, so this cannot disturb anything else. */
+static const struct {
+    unsigned scl, sda;
+    uint16_t scl_mux, sda_mux;
+    const char *group;
+} recovery[3] = {
+    [2] = { GPIO(3, 21), GPIO(3, 22), 0x018, 0x01c, "i2c3grp" },
 };
 
 /* i.MX I2C clock divider table (divider, IFDR value). */
@@ -218,6 +239,46 @@ out:
     return err;
 }
 
+/* Free a bus held by a slave (see 'recovery' above). Bus lock held. */
+static void bus_recover_locked(struct i2c_bus *b, const char *why)
+{
+    int n = (int)(b - buses);
+    uint32_t sr0 = rd(b, I2SR);
+    b->n_recover++;
+    b->last_recover_ms = (uint32_t)(uptime_us() / 1000);
+    if (!recovery[n].group) {
+        reset_controller(b);
+        LOGW("%s: %s: controller reset (I2SR 0x%02lx -> 0x%02lx); no GPIO recovery for this bus", b->name,
+             why, (unsigned long)sr0, (unsigned long)rd(b, I2SR));
+        return;
+    }
+    unsigned scl = recovery[n].scl, sda = recovery[n].sda;
+    wr(b, I2CR, 0);                                       /* controller off: it lets go of the pads */
+    gpio_direction_input(scl);
+    gpio_direction_input(sda);
+    gpio_set(scl, 0);                                     /* output value when "driven": low */
+    gpio_set(sda, 0);
+    writel(5, IOMUXC_BASE + recovery[n].scl_mux);
+    writel(5, IOMUXC_BASE + recovery[n].sda_mux);
+    udelay(10);
+    int scl0 = gpio_get(scl), sda0 = gpio_get(sda), pulses = 0;
+    for (; pulses < 9 && !gpio_get(sda); pulses++) {
+        gpio_direction_output(scl, 0); udelay(5);
+        gpio_direction_input(scl);     udelay(5);
+    }
+    /* STOP: SDA low -> high while SCL is high */
+    gpio_direction_output(scl, 0); udelay(5);
+    gpio_direction_output(sda, 0); udelay(5);
+    gpio_direction_input(scl);     udelay(5);
+    gpio_direction_input(sda);     udelay(5);
+    int scl1 = gpio_get(scl), sda1 = gpio_get(sda);
+    pinmux_apply_named(recovery[n].group);
+    reset_controller(b);
+    LOGW("%s: %s: bus recovery #%lu: before SCL=%d SDA=%d, %d clock pulse(s), after SCL=%d SDA=%d, I2SR 0x%02lx -> 0x%02lx%s",
+         b->name, why, (unsigned long)b->n_recover, scl0, sda0, pulses, scl1, sda1, (unsigned long)sr0,
+         (unsigned long)rd(b, I2SR), sda1 && scl1 ? "" : " (a line is STILL held low)");
+}
+
 /* Reset the controller after a slave misbehaved; returns 0 if the bus is idle. */
 int i2c_recover(struct i2c_bus *b)
 {
@@ -248,6 +309,20 @@ int i2c_transfer(struct i2c_bus *b, uint8_t addr, const void *w, size_t wlen, vo
     int err = xfer_locked(b, addr, w, wlen, r, rlen);
     if (err == -EAGAIN)                                         /* arbitration lost: retry once */
         err = xfer_locked(b, addr, w, wlen, r, rlen);
+    if (err && err != -ENXIO) {
+        /* Timeouts / a busy bus: the next attempt meets a slave that may still
+         * hold SDA. Recover now (at most every 200 ms) and try once more. */
+        b->fails_in_row++;
+        uint32_t now = (uint32_t)(uptime_us() / 1000);
+        if (b->fails_in_row == 1 || now - b->last_recover_ms > 200) {
+            char why[64];
+            ksnprintf(why, sizeof(why), "transfer to 0x%02x failed (%d)", addr, err);
+            bus_recover_locked(b, why);
+            err = xfer_locked(b, addr, w, wlen, r, rlen);
+            if (!err) LOGI("%s: bus works again after the recovery", b->name);
+        }
+    }
+    if (!err) b->fails_in_row = 0;
     kmutex_unlock(&b->lock);
     return err;
 }

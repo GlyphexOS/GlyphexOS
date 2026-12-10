@@ -1,0 +1,305 @@
+/*
+ * GlyphexOS Lua API: gx.files - the file manager, "open with", picking files
+ * (docs/sdk/files.md), and the file operations a file manager needs on top
+ * of gx.fs (rename, copy with progress, directory listing with details).
+ *
+ *   gx.files.manager()                   -> id of the chosen file manager (or nil)
+ *   gx.files.handlers(path)              -> { {id, name, default, reader}, ... }
+ *   gx.files.open(path [, app_id])       -> true | nil, error
+ *   gx.files.default(ext [, app_id|false]) -> id | nil   (get / set "always open with")
+ *   gx.files.group(ext)                  -> "text" | "image" | nil
+ *   gx.files.pick{ title=, types=, multiple=, dir= } -> true | nil, error
+ *       the file manager starts; when it returns, the caller gets a resume
+ *       event with key "files:picked": then gx.files.result() -> { paths } or nil
+ *   gx.files.picked(paths | nil)         (file managers: hand back the choice, then gx.exit("files:picked"))
+ *   gx.files.list(dir)                   -> { {name, dir, size, mtime, link}, ... }
+ *   gx.files.rename(from, to), gx.files.copy(from, to [, fn(done, total)])
+ *   gx.files.space()                     -> { total, free } bytes of the card
+ */
+#include "runtime_internal.h"
+#include <glyphex/handlers.h>
+#include <glyphex/notify.h>
+#include <glyphex/packages.h>
+#include <glyphex/vfs.h>
+#include <glyphex/kprintf.h>
+
+#include "lua.h"
+#include "lauxlib.h"
+#include <fcntl.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+#define SETF_S(k, v) (lua_pushstring(L, (v)), lua_setfield(L, -2, (k)))
+#define SETF_I(k, v) (lua_pushinteger(L, (lua_Integer)(v)), lua_setfield(L, -2, (k)))
+#define SETF_B(k, v) (lua_pushboolean(L, (v)), lua_setfield(L, -2, (k)))
+
+static int fail(lua_State *L, const char *msg) { lua_pushnil(L); lua_pushstring(L, msg); return 2; }
+
+static int f_manager(lua_State *L)
+{
+    const char *id = handlers_file_manager();
+    if (!id) return 0;
+    lua_pushstring(L, id);
+    return 1;
+}
+
+static int f_handlers(lua_State *L)
+{
+    struct handler h[24];
+    int n = handlers_list(luaL_checkstring(L, 1), h, 24);
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) {
+        lua_createtable(L, 0, 4);
+        SETF_S("id", h[i].pkg->id);
+        SETF_S("name", h[i].pkg->name);
+        SETF_B("default", h[i].is_default);
+        SETF_B("reader", h[i].reader);
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 1;
+}
+
+static int f_open(lua_State *L)
+{
+    char err[160];
+    if (handlers_open(luaL_checkstring(L, 1), luaL_optstring(L, 2, NULL), err, sizeof(err)) < 0) return fail(L, err);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int f_default(lua_State *L)
+{
+    const char *ext = luaL_checkstring(L, 1);
+    if (lua_gettop(L) >= 2) handlers_set_default(ext, lua_toboolean(L, 2) ? luaL_checkstring(L, 2) : NULL);
+    const char *d = handlers_default(ext);
+    if (!d) return 0;
+    lua_pushstring(L, d);
+    return 1;
+}
+
+static int f_group(lua_State *L)
+{
+    const char *g = packages_ext_group(luaL_checkstring(L, 1));
+    if (!g) return 0;
+    lua_pushstring(L, g);
+    return 1;
+}
+
+static const char *optfield(lua_State *L, const char *k)
+{
+    lua_getfield(L, 1, k);
+    const char *v = lua_isstring(L, -1) ? lua_tostring(L, -1) : NULL;
+    lua_pop(L, 1);
+    return v;
+}
+
+static int f_pick(lua_State *L)
+{
+    char opts[256] = "";
+    if (lua_istable(L, 1)) {
+        const char *t = optfield(L, "title"), *ty = optfield(L, "types"), *d = optfield(L, "dir");
+        lua_getfield(L, 1, "multiple");
+        bool multi = lua_toboolean(L, -1);
+        lua_pop(L, 1);
+        ksnprintf(opts, sizeof(opts), "%s\t%s\t%s\t%s", t ? t : "", ty ? ty : "", multi ? "multiple" : "", d ? d : "");
+    }
+    char err[160];
+    if (handlers_pick(opts, err, sizeof(err)) < 0) return fail(L, err);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int f_picked(lua_State *L)
+{
+    if (lua_istable(L, 1)) {
+        luaL_Buffer b;
+        luaL_buffinit(L, &b);
+        int n = (int)lua_rawlen(L, 1);
+        for (int i = 1; i <= n; i++) {
+            lua_rawgeti(L, 1, i);
+            if (i > 1) luaL_addchar(&b, '\n');
+            luaL_addvalue(&b);
+        }
+        luaL_pushresult(&b);
+        handlers_picked(lua_tostring(L, -1));
+    } else handlers_picked(lua_isstring(L, 1) ? lua_tostring(L, 1) : NULL);
+    return 0;
+}
+
+static int f_result(lua_State *L)
+{
+    bool done;
+    const char *r = handlers_pick_result(&done);
+    if (!r) return 0;
+    lua_newtable(L);
+    int k = 0;
+    for (const char *s = r; *s;) {
+        const char *e = strchr(s, '\n');
+        size_t l = e ? (size_t)(e - s) : strlen(s);
+        lua_pushlstring(L, s, l);
+        lua_rawseti(L, -2, ++k);
+        s = e ? e + 1 : s + l;
+    }
+    return 1;
+}
+
+static int f_list(lua_State *L)
+{
+    const char *dir = luaL_checkstring(L, 1);
+    vfs_dir_t *d;
+    if (vfs_opendir(dir, &d) < 0) return fail(L, "cannot open the folder");
+    lua_newtable(L);
+    int k = 0;
+    struct vfs_dirent de;
+    char path[512];
+    while (vfs_readdir(d, &de) > 0) {
+        if (!strcmp(de.name, ".") || !strcmp(de.name, "..")) continue;
+        ksnprintf(path, sizeof(path), "%s/%s", strcmp(dir, "/") ? dir : "", de.name);
+        struct stat st;
+        bool ok = stat(path, &st) == 0;
+        lua_createtable(L, 0, 5);
+        SETF_S("name", de.name);
+        SETF_B("dir", ok ? S_ISDIR(st.st_mode) : de.type == 4);
+        SETF_I("size", ok ? st.st_size : 0);
+        SETF_I("mtime", ok ? st.st_mtime : 0);
+        lua_rawseti(L, -2, ++k);
+    }
+    vfs_closedir(d);
+    return 1;
+}
+
+static int f_rename(lua_State *L)
+{
+    if (rename(luaL_checkstring(L, 1), luaL_checkstring(L, 2)) < 0) return fail(L, "could not rename");
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int f_copy(lua_State *L)
+{
+    const char *from = luaL_checkstring(L, 1), *to = luaL_checkstring(L, 2);
+    bool cb = lua_isfunction(L, 3);
+    int in = open(from, O_RDONLY);
+    if (in < 0) return fail(L, "cannot read the file");
+    struct stat st;
+    fstat(in, &st);
+    int out = open(to, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (out < 0) { close(in); return fail(L, "cannot write there"); }
+    size_t chunk = 64 * 1024;
+    char *buf = malloc(chunk);
+    long long done = 0;
+    int r = 0;
+    while (buf) {
+        ssize_t n = read(in, buf, chunk);
+        if (n < 0) { r = -1; break; }
+        if (n == 0) break;
+        if (write(out, buf, (size_t)n) != n) { r = -2; break; }
+        done += n;
+        runtime_keepalive();
+        if (cb && (done % (1 << 20) < (long long)chunk || done == st.st_size)) {
+            lua_pushvalue(L, 3);
+            lua_pushinteger(L, (lua_Integer)done);
+            lua_pushinteger(L, (lua_Integer)st.st_size);
+            lua_call(L, 2, 0);
+        }
+    }
+    free(buf);
+    close(in);
+    fsync(out);
+    close(out);
+    if (!buf || r < 0) { unlink(to); return fail(L, r == -2 ? "the card is full" : "read error"); }
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int f_space(lua_State *L)
+{
+    struct vfs_statfs sf;
+    if (vfs_statfs("/", &sf) < 0) return 0;
+    lua_createtable(L, 0, 2);
+    SETF_I("total", (long long)(sf.blocks * sf.block_size));
+    SETF_I("free", (long long)(sf.blocks_free * sf.block_size));
+    return 1;
+}
+
+/* ------------------------------------------------------------ gx.notify */
+
+static int n_send(lua_State *L)
+{
+    luaL_checktype(L, 1, LUA_TTABLE);
+    struct gx_proc *p = proc_of(L);
+    const char *title = optfield(L, "title"), *body = optfield(L, "body"), *action = optfield(L, "action");
+    uint32_t id = notify_post(p ? p->pkg.id : "system", p ? p->pkg.name : "System", title, body, action);
+    if (!id) { lua_pushnil(L); lua_pushstring(L, notify_enabled() ? "nothing to show" : "notifications are turned off"); return 2; }
+    lua_pushinteger(L, id);
+    return 1;
+}
+
+static void push_notification(lua_State *L, const struct notification *x)
+{
+    lua_createtable(L, 0, 8);
+    SETF_I("id", x->id); SETF_I("time", x->time); SETF_B("read", x->read);
+    SETF_S("app", x->app); SETF_S("app_name", x->app_name); SETF_S("title", x->title); SETF_S("body", x->body);
+    if (x->action[0]) SETF_S("action", x->action);
+}
+
+static int n_list(lua_State *L)
+{
+    static struct notification buf[NOTIFY_MAX];
+    int n = notify_list(buf, NOTIFY_MAX);
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) { push_notification(L, &buf[i]); lua_rawseti(L, -2, i + 1); }
+    return 1;
+}
+
+static int n_get(lua_State *L)
+{
+    struct notification x;
+    if (!notify_get((uint32_t)luaL_checkinteger(L, 1), &x)) return 0;
+    push_notification(L, &x);
+    return 1;
+}
+
+static int n_unread(lua_State *L) { lua_pushinteger(L, notify_unread()); return 1; }
+static int n_enabled(lua_State *L) { lua_pushboolean(L, notify_enabled()); return 1; }
+
+static int n_read(lua_State *L)
+{
+    if (lua_istable(L, 1)) {
+        uint32_t ids[NOTIFY_MAX];
+        int n = 0;
+        for (int i = 1; i <= (int)lua_rawlen(L, 1) && n < NOTIFY_MAX; i++) {
+            lua_rawgeti(L, 1, i);
+            ids[n++] = (uint32_t)lua_tointeger(L, -1);
+            lua_pop(L, 1);
+        }
+        notify_mark_read(ids, n);
+    } else notify_mark_read(NULL, -1);
+    notify_flush(false);
+    return 0;
+}
+
+static int n_clear(lua_State *L)
+{
+    notify_clear(lua_isnumber(L, 1) ? (uint32_t)lua_tointeger(L, 1) : 0);
+    notify_flush(false);
+    return 0;
+}
+
+void lapi_files_open(lua_State *L)
+{
+    static const luaL_Reg nf[] = {
+        { "send", n_send }, { "list", n_list }, { "get", n_get }, { "unread", n_unread }, { "enabled", n_enabled },
+        { "read", n_read }, { "clear", n_clear }, { NULL, NULL } };
+    luaL_newlib(L, nf);
+    lua_setfield(L, -2, "notify");
+
+    static const luaL_Reg f[] = {
+        { "manager", f_manager }, { "handlers", f_handlers }, { "open", f_open }, { "default", f_default },
+        { "group", f_group }, { "pick", f_pick }, { "picked", f_picked }, { "result", f_result }, { "list", f_list },
+        { "rename", f_rename }, { "copy", f_copy }, { "space", f_space }, { NULL, NULL } };
+    luaL_newlib(L, f);
+    lua_setfield(L, -2, "files");
+}

@@ -281,9 +281,6 @@ void gfx_fill_triangle(int x0, int y0, int x1, int y1, int x2, int y2, uint8_t g
 #define STBI_NO_STDIO
 #define STBI_NO_LINEAR
 #define STBI_NO_HDR
-#define STBI_NO_PSD
-#define STBI_NO_TGA
-#define STBI_NO_PIC
 #define STBI_NO_THREAD_LOCALS
 #define STB_IMAGE_IMPLEMENTATION
 #define STBI_ASSERT(x) ((void)0)
@@ -319,9 +316,64 @@ void gfx_image_free(struct gfx_image *img)
     free(img);
 }
 
+/* WebP (libwebp's decoder, BSD, third_party/libwebp) and QOI (MIT): formats stb_image does not read. */
+#include "src/webp/decode.h"
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wtype-limits"
+#pragma GCC diagnostic ignored "-Wsign-compare"
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#pragma GCC diagnostic ignored "-Wimplicit-fallthrough"
+#define QOI_IMPLEMENTATION
+#define QOI_NO_STDIO
+#include "qoi.h"
+#pragma GCC diagnostic pop
+
+static struct gfx_image *from_rgba(const uint8_t *rgba, int w, int h, bool alpha)
+{
+    struct gfx_image *img = img_alloc(w, h, alpha);
+    if (!img) return NULL;
+    for (size_t i = 0, n = (size_t)w * h; i < n; i++) {
+        const uint8_t *p = rgba + 4 * i;
+        img->gray[i] = (uint8_t)((p[0] * 77 + p[1] * 150 + p[2] * 29) >> 8);
+        if (alpha) img->alpha[i] = p[3];
+    }
+    return img;
+}
+
+static struct gfx_image *decode_other(const uint8_t *d, size_t len, char *err, size_t errlen)
+{
+    if (len > 12 && !memcmp(d, "RIFF", 4) && !memcmp(d + 8, "WEBP", 4)) {
+        WebPBitstreamFeatures ft;
+        if (WebPGetFeatures(d, len, &ft) != VP8_STATUS_OK) { if (err) ksnprintf(err, errlen, "WebP: damaged file"); return NULL; }
+        if ((int64_t)ft.width * ft.height > 16 * 1024 * 1024) { if (err) ksnprintf(err, errlen, "image too large (%dx%d)", ft.width, ft.height); return NULL; }
+        int w, h;
+        uint8_t *px = WebPDecodeRGBA(d, len, &w, &h);       /* animated WebP: the first frame */
+        if (!px) { if (err) ksnprintf(err, errlen, "WebP: cannot decode"); return NULL; }
+        struct gfx_image *img = from_rgba(px, w, h, ft.has_alpha);
+        WebPFree(px);
+        if (!img && err) ksnprintf(err, errlen, "out of memory");
+        return img;
+    }
+    if (len > 14 && !memcmp(d, "qoif", 4)) {
+        qoi_desc desc;
+        uint8_t *px = qoi_decode(d, (int)len, &desc, 4);
+        if (!px) { if (err) ksnprintf(err, errlen, "QOI: damaged file"); return NULL; }
+        struct gfx_image *img = (int64_t)desc.width * desc.height <= 16 * 1024 * 1024
+                                ? from_rgba(px, (int)desc.width, (int)desc.height, desc.channels == 4) : NULL;
+        free(px);
+        if (!img && err) ksnprintf(err, errlen, "image too large or out of memory");
+        return img;
+    }
+    return NULL;
+}
+
 struct gfx_image *gfx_image_decode(const void *data, size_t len, char *err, size_t errlen)
 {
     int w, h, comp;
+    if (len > 12 && (!memcmp(data, "RIFF", 4) || !memcmp(data, "qoif", 4))) {
+        struct gfx_image *o = decode_other(data, len, err, errlen);
+        if (o) return o;
+    }
     if (!stbi_info_from_memory(data, (int)len, &w, &h, &comp)) {
         if (err) ksnprintf(err, errlen, "%s", stbi_failure_reason());
         return NULL;

@@ -29,7 +29,42 @@ static struct icon_cache icons[64];
 
 const char *packages_type_name(enum pkg_type t)
 {
-    return t == PKG_HOME ? "home" : t == PKG_READER ? "reader" : "app";
+    return t == PKG_HOME ? "home" : t == PKG_READER ? "reader" : t == PKG_FILES ? "files" : "app";
+}
+
+static const char *const text_exts[] = { "txt", "text", "md", "markdown", "json", "jsonl", "ndjson", "xml", "html", "htm",
+    "xhtml", "css", "js", "mjs", "cjs", "ts", "tsx", "jsx", "lua", "py", "rb", "pl", "php", "c", "h", "cc", "cpp", "hpp",
+    "cxx", "rs", "go", "java", "kt", "swift", "cs", "sh", "bash", "zsh", "fish", "ini", "conf", "cfg", "config", "toml",
+    "yaml", "yml", "csv", "tsv", "log", "srt", "vtt", "ass", "tex", "bib", "rst", "org", "adoc", "properties", "env",
+    "gitignore", "makefile", "mk", "cmake", "sql", "svg", "diff", "patch", "nfo", "opf", "ncx", "plist", "rtf", "bat",
+    "ps1", "vim", "el", "lisp", "scm", "hs", "ml", "r", "m", "s", "asm", "gradle", "dockerfile", "license", "readme",
+    "url", "desktop", "service", "rules", "manifest", NULL };
+static const char *const image_exts[] = { "png", "jpg", "jpeg", "jpe", "jfif", "bmp", "dib", "tga", "psd", "pnm", "pgm",
+    "ppm", "pbm", "pam", "hdr", "pic", "webp", "tif", "tiff", "qoi", "ico", NULL };
+
+const char *packages_ext_group(const char *ext)
+{
+    if (!ext || !*ext) return NULL;
+    for (int i = 0; text_exts[i]; i++) if (!strcasecmp(ext, text_exts[i])) return "text";
+    for (int i = 0; image_exts[i]; i++) if (!strcasecmp(ext, image_exts[i])) return "image";
+    return NULL;
+}
+
+bool packages_opens(const struct package *p, const char *ext)
+{
+    if (!p || !p->valid || !p->opens[0] || !ext) return false;
+    const char *grp = packages_ext_group(ext);
+    for (const char *s = p->opens; *s;) {
+        while (*s == ' ' || *s == ',' || *s == '.') s++;
+        const char *e = s;
+        while (*e && *e != ',' && *e != ' ') e++;
+        size_t l = (size_t)(e - s);
+        if (l && ((l == 1 && *s == '*') || (l == strlen(ext) && !strncasecmp(s, ext, l)) ||
+                  (grp && l == strlen(grp) && !strncasecmp(s, grp, l))))
+            return true;
+        s = e;
+    }
+    return false;
 }
 
 bool packages_reader_supports(const struct package *p, const char *format)
@@ -83,6 +118,7 @@ static bool valid_id(const char *id)
 
 static void parse_manifest(struct package *p, char *text)
 {
+    bool topbar_set = false;
     for (char *line = text, *next; line; line = next) {
         next = strchr(line, '\n');
         if (next) *next++ = '\0';
@@ -101,14 +137,19 @@ static void parse_manifest(struct package *p, char *text)
         else if (!strcmp(k, "icon")) setf(p->icon, sizeof(p->icon), v);
         else if (!strcmp(k, "permissions")) setf(p->permissions, sizeof(p->permissions), v);
         else if (!strcmp(k, "formats")) setf(p->formats, sizeof(p->formats), v);
+        else if (!strcmp(k, "opens")) setf(p->opens, sizeof(p->opens), v);
         else if (!strcmp(k, "api")) p->api = atoi(v);
+        else if (!strcmp(k, "topbar")) { p->topbar = !strcasecmp(v, "yes") || !strcasecmp(v, "true") || !strcmp(v, "1"); topbar_set = true; }
         else if (!strcmp(k, "type")) {
             if (!strcasecmp(v, "home")) p->type = PKG_HOME;
             else if (!strcasecmp(v, "app")) p->type = PKG_APP;
             else if (!strcasecmp(v, "reader")) p->type = PKG_READER;
+            else if (!strcasecmp(v, "files")) p->type = PKG_FILES;
             else ksnprintf(p->error, sizeof(p->error), "unknown type '%s'", v);
         }
     }
+    /* apps (and file managers) get the system top bar unless they say no */
+    if (!topbar_set) p->topbar = p->type == PKG_APP || p->type == PKG_FILES;
 }
 
 /* settings.ini: the settings a package (reading manager) declares, in display
@@ -205,7 +246,7 @@ static void load_one(const char *path, enum pkg_type expect)
                 ksnprintf(p->error, sizeof(p->error), "entry '%s' not in the archive", p->entry);
             else if (!p->error[0] && p->type == PKG_READER && !p->formats[0])
                 ksnprintf(p->error, sizeof(p->error), "reading manager without 'formats' in its manifest");
-            else if (!p->error[0] && p->type != expect)
+            else if (!p->error[0] && p->type != expect && !(p->type == PKG_FILES && expect == PKG_APP))
                 ksnprintf(p->error, sizeof(p->error), "is a %s but installed in the %s folder",
                           packages_type_name(p->type), packages_type_name(expect));
         }

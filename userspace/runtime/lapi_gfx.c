@@ -278,6 +278,32 @@ static int i_crop(lua_State *L)
     return lapi_push_image(L, img);
 }
 
+/* img:rotate(degrees) -> new image turned clockwise by 90, 180 or 270 degrees */
+static int i_rotate(lua_State *L)
+{
+    struct gfx_image *src = check_image(L, 1);
+    int deg = ((int)luaL_checkinteger(L, 2) % 360 + 360) % 360;
+    if (deg != 90 && deg != 180 && deg != 270) return luaL_error(L, "rotate: 90, 180 or 270 degrees");
+    int w = deg == 180 ? src->w : src->h, h = deg == 180 ? src->h : src->w;
+    struct gfx_image *img = calloc(1, sizeof(*img));
+    if (!img) return luaL_error(L, "out of memory");
+    img->w = w; img->h = h;
+    img->gray = malloc((size_t)w * (size_t)h);
+    if (src->alpha) img->alpha = malloc((size_t)w * (size_t)h);
+    if (!img->gray || (src->alpha && !img->alpha)) { free(img->gray); free(img->alpha); free(img); return luaL_error(L, "out of memory"); }
+    for (int y = 0; y < src->h; y++)
+        for (int x = 0; x < src->w; x++) {
+            int nx, ny;
+            if (deg == 90) { nx = src->h - 1 - y; ny = x; }
+            else if (deg == 180) { nx = src->w - 1 - x; ny = src->h - 1 - y; }
+            else { nx = y; ny = src->w - 1 - x; }
+            size_t si = (size_t)y * src->w + x, di = (size_t)ny * w + nx;
+            img->gray[di] = src->gray[si];
+            if (src->alpha) img->alpha[di] = src->alpha[si];
+        }
+    return lapi_push_image(L, img);
+}
+
 /* img:bounds([threshold=230]) -> x, y, w, h of the content (pixels darker
  * than threshold), ignoring isolated specks; nil for a blank image. */
 static int i_bounds(lua_State *L)
@@ -372,7 +398,7 @@ static int i_invert(lua_State *L)
 
 static const luaL_Reg image_methods[] = {
     { "width", i_width }, { "height", i_height }, { "scale", i_scale }, { "fit", i_fit }, { "crop", i_crop },
-    { "bounds", i_bounds }, { "invert", i_invert }, { "save", i_save }, { NULL, NULL },
+    { "bounds", i_bounds }, { "invert", i_invert }, { "save", i_save }, { "rotate", i_rotate }, { NULL, NULL },
 };
 
 /* gx.image.load(path): "pkg:name" loads from the package archive. */
@@ -548,7 +574,7 @@ static int s_image(lua_State *L)
 
 static enum fb_refresh_kind kind_arg(lua_State *L, int i)
 {
-    static const char *const names[] = { "fast", "text", "full", "typing", NULL };
+    static const char *const names[] = { "fast", "text", "full", "typing", "clean", NULL };
     return (enum fb_refresh_kind)luaL_checkoption(L, i, "text", names);
 }
 static int s_refresh(lua_State *L)
@@ -567,6 +593,34 @@ static int s_refresh_sync(lua_State *L)
     lua_pushboolean(L, 1);
     return 1;
 }
+/* gx.screen.set_viewport(top, [draw_only]) -> previous top
+ * Draw (and receive touches) below the first 'top' pixels of the screen:
+ * coordinates start at (0, top), gx.screen.height() shrinks and nothing is
+ * drawn above. Touches above it arrive with y < 0. 0 or nil = whole screen.
+ * draw_only = true changes only the drawing (the UI toolkit draws the system
+ * top bar that way) and keeps touch coordinates as they are. */
+static int s_set_viewport(lua_State *L)
+{
+    struct gx_proc *p = proc_of(L);
+    struct rect r;
+    int prev = fb_get_viewport(&r) ? r.y : 0;
+    int top = lua_isnoneornil(L, 1) ? 0 : (int)luaL_checkinteger(L, 1);
+    bool draw_only = lua_toboolean(L, 2);
+    fb_set_viewport(0, 0, 0, 0);                       /* the screen size, not the old viewport's */
+    int sw = fb_width(), sh = fb_height();
+    top = CLAMP(top, 0, sh / 2);
+    if (top > 0) fb_set_viewport(0, top, sw, sh - top);
+    if (!draw_only && p) p->touch_dy = top;
+    lua_pushinteger(L, prev);
+    return 1;
+}
+static int s_viewport(lua_State *L)
+{
+    struct rect r;
+    fb_get_viewport(&r);
+    lua_pushinteger(L, r.x); lua_pushinteger(L, r.y); lua_pushinteger(L, r.w); lua_pushinteger(L, r.h);
+    return 4;
+}
 static int s_foreground(lua_State *L) { lua_pushboolean(L, proc_is_foreground(proc_of(L))); return 1; }
 static int s_peek(lua_State *L) { lua_pushinteger(L, fb_peek(IARG(1), IARG(2))); return 1; }
 
@@ -576,6 +630,7 @@ static const luaL_Reg screen_funcs[] = {
     { "circle", s_circle }, { "triangle", s_triangle }, { "text", s_text },
     { "text_ellipsis", s_text_ellipsis }, { "text_wrap", s_text_wrap }, { "image", s_image },
     { "refresh", s_refresh }, { "refresh_sync", s_refresh_sync }, { "foreground", s_foreground },
+    { "set_viewport", s_set_viewport }, { "viewport", s_viewport },
     { "peek", s_peek }, { "capture", s_capture }, { "save", s_save }, { NULL, NULL },
 };
 

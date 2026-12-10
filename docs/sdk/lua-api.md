@@ -74,6 +74,8 @@ Event `wifi` (`ev.what`: `"state"` or `"scan"`).
 | `list()` | `{ {id, name, words, path, user, description}, ... }` |
 | `lookup(word, [dict_id])` | `{ {dict, dict_id, word, form_of, text}, ... }` (`form_of`: the inflected word asked for) |
 | `prefix(prefix, [n=20], [dict_id])` | headwords starting with prefix |
+| `browse(from, [n=20], [dict_id])` | headwords from `from` on, alphabetically (A–Z browsing) |
+| `word(seed, [dict_id])` | a headword chosen by a number (the day number: a word of the day) |
 | `rescan()` | after copying dictionaries |
 
 See [../dictionaries.md](../dictionaries.md).
@@ -114,9 +116,11 @@ Drawing goes into the framebuffer. Nothing appears until you call
 | `peek(x, y)` | gray value of a pixel |
 | `capture(x, y, w, h)` | an image of what is on screen there |
 | `save(path, x, y, w, h)` | write that part of the screen as an 8-bit gray PNG; returns the size |
-| `refresh(kind)` | show what was drawn: `"fast"`, `"typing"`, `"text"` or `"full"` (below). Returns at once |
+| `refresh(kind)` | show what was drawn: `"fast"`, `"typing"`, `"text"`, `"clean"` or `"full"` (below). Returns at once |
 | `refresh_sync(kind)` | same, but waits until the panel has finished |
 | `foreground()` | true if this process may draw |
+| `set_viewport(top, [draw_only]) -> previous top` | draw (and get touches) below the first `top` lines of the screen: `(0, 0)` becomes `(0, top)`, `height()` shrinks, nothing above is touched, touches above arrive with `y < 0`. `0` = whole screen. `draw_only` changes only the drawing. The UI toolkit uses it for the app top bar; only this process (and its native libraries) is affected |
+| `viewport() -> x, y, w, h` | the current drawing area in screen coordinates |
 
 ### Choosing a refresh
 
@@ -125,6 +129,7 @@ Drawing goes into the framebuffer. Nothing appears until you call
 | `"fast"` | pen strokes, pressed buttons, anything **pure black and white** | ~120–260 ms, no flash. Gray content is upgraded to `text` automatically |
 | `"typing"` | keys and typed text (on-screen keyboard) | ~260 ms (DU4, 4 grays); redraw with `"text"` when typing pauses |
 | `"text"` | normal updates: new text, a changed row, a page of a list | ~450 ms, no flash, 16 grays |
+| `"clean"` | clean the ghosting of one area (a keyboard after much typing) | flashes the changed area only (GC16) |
 | `"full"` | a completely new screen | flashes once, cleans ghosting |
 
 You do not need to schedule ghost cleaning: after about six page turns'
@@ -230,6 +235,7 @@ See [settings.md](settings.md) for every key and how to render them.
 | Field / function | Description |
 |---|---|
 | `id`, `name`, `type`, `version`, `author`, `description`, `path`, `permissions`, `api`, `size` | from the manifest |
+| `topbar` | true if the system top bar is shown above this package (manifest `topbar`, apps by default) |
 | `data_dir`, `config_dir`, `cache_dir` | your folders (see filesystem.md) |
 | `arg` | the launch argument (also passed to the main chunk as `...`) |
 | `gx.package.read(name)` | a file from your archive as a string |
@@ -260,6 +266,7 @@ state. See [reading-managers.md](reading-managers.md) for the full story.
 | `gx.books.set_reader(path, [id])` | always open this book with `id` (`nil`: automatic) |
 | `gx.books.mark(path, "new"|"reading"|"finished")`, `gx.books.forget(path)` | change / clear the reading state |
 | `gx.books.formats()` | every format: `{ {id, label, kind, reader}, ... }` (`reader`: who would open it) |
+| `gx.books.journal([since])` | the reading journal, oldest first: `{ {kind = "session", start, finish, seconds, pages, from, to, path}, {kind = "finished", start, path}, ... }` (`seconds`: active reading time; `from`/`to`: progress 0–10000). Library `reading_stats.lua` turns it into calendars, streaks, speeds and goals |
 
 An entry: `path, title, author, format, kind, size, mtime, has_cover,
 language, folder, year, rtl, manga`; in a series also `series, number
@@ -344,6 +351,8 @@ Event `wifi` (`ev.what`: `"state"` or `"scan"`).
 | `list()` | `{ {id, name, words, path, user, description}, ... }` |
 | `lookup(word, [dict_id])` | `{ {dict, dict_id, word, form_of, text}, ... }` (`form_of`: the inflected word asked for) |
 | `prefix(prefix, [n=20], [dict_id])` | headwords starting with prefix |
+| `browse(from, [n=20], [dict_id])` | headwords from `from` on, alphabetically (A–Z browsing) |
+| `word(seed, [dict_id])` | a headword chosen by a number (the day number: a word of the day) |
 | `rescan()` | after copying dictionaries |
 
 See [../dictionaries.md](../dictionaries.md).
@@ -354,7 +363,7 @@ See [../dictionaries.md](../dictionaries.md).
 |---|---|
 | `gx.time.now()` | UTC seconds since 1970 |
 | `gx.time.valid()` | whether the clock was ever set |
-| `gx.time.localtime()` | `{ year, month, day, hour, min, sec, wday }` in the user's time zone (setting `time.zone`, daylight saving included) |
+| `gx.time.localtime([utc])` | `{ year, month, day, hour, min, sec, wday }` in the user's time zone (setting `time.zone`, daylight saving included), now or for a UTC time |
 | `gx.time.clock()` | `"14:05"` or `"2:05 PM"` (setting `time.24h`) |
 
 The standard `os.time()`/`os.date()` work too, in UTC.

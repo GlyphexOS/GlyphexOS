@@ -91,3 +91,13 @@ search yet; PDF Type 1 fonts are replaced by metric-compatible stand-ins;
 JPEG 2000 / JBIG2 images in PDFs show as light boxes; CBR files with
 compressed pages must be converted to CBZ; AZW3 (KF8-only) books are read
 without internal links; DRM-protected books cannot be opened.
+
+## Reading timer (0.6.0)
+
+Timer in the menu: read for a set time (5 minutes to 4 hours). When the time
+is up a banner covers the page - a picture (sleepy cat, moon and stars, cup
+of tea, bookworm, sunny day, plain), your message and how long you read - until
+you close it or take 5 more minutes. "Let me finish the page" waits for the
+next page turn. The timer ends when the book is closed or the Kobo sleeps.
+Settings: Settings > Reading > Reading timer (`timer_*` in `settings.ini`).
+

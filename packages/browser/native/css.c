@@ -856,6 +856,56 @@ static bool match_from(const struct selector *s, int i, const struct node *n)
     return false;
 }
 
+/* ------------------------------------------------------------ selectors for scripts (querySelector) */
+
+struct css_selector_list { struct sheet sh; };
+
+struct css_selector_list *css_selector_parse(struct dom *d, const char *text)
+{
+    struct css_selector_list *l = calloc(1, sizeof(*l));
+    if (!l) return NULL;
+    struct ctx c = { .d = d, .sh = &l->sh };
+    const char *s = text, *e = text + strlen(text);
+    int parts = 0;
+    while (s < e) {
+        /* split at top-level commas */
+        const char *q = s;
+        int depth = 0;
+        char quote = 0;
+        for (; q < e; q++) {
+            if (quote) { if (*q == quote) quote = 0; continue; }
+            if (*q == '"' || *q == '\'') quote = *q;
+            else if (*q == '(' || *q == '[') depth++;
+            else if (*q == ')' || *q == ']') depth--;
+            else if (*q == ',' && depth == 0) break;
+        }
+        int before = l->sh.nsel;
+        const char *a = skip_ws(s, q), *b = q;
+        while (b > a && isspace((unsigned char)b[-1])) b--;
+        if (b > a) add_selector(&c, a, b, NULL);
+        if (l->sh.nsel == before) { css_selector_free(l); return NULL; }   /* invalid (SyntaxError) */
+        parts++;
+        s = q < e ? q + 1 : e;
+    }
+    if (!parts) { css_selector_free(l); return NULL; }
+    return l;
+}
+
+bool css_selector_match(const struct css_selector_list *l, const struct node *n)
+{
+    if (!l || !n || n->type != N_ELEM) return false;
+    for (int i = 0; i < l->sh.nsel; i++)
+        if (match_from(&l->sh.sel[i], l->sh.sel[i].n - 1, n)) return true;
+    return false;
+}
+
+void css_selector_free(struct css_selector_list *l)
+{
+    if (!l) return;
+    free(l->sh.sel);
+    free(l);
+}
+
 /* ------------------------------------------------------------ values */
 
 static const struct { const char *n; uint32_t rgb; } named[] = {

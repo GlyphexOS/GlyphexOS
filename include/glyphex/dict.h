@@ -30,5 +30,9 @@ const struct dict_info *dict_at(int i);
 /* which = -1: all dictionaries. Returns the number of results. */
 int  dict_lookup(const char *word, int which, struct dict_result *res, int max);
 int  dict_prefix(int which, const char *prefix, char words[][64], int max);
+/* one dictionary (which < 0: the first): headwords from `from` on, alphabetically */
+int  dict_browse(int which, const char *from, char words[][64], int max);
+/* the headword chosen by `seed` (word of the day: the day number) */
+int  dict_word_at_seed(int which, uint32_t seed, char word[64]);
 
 #endif

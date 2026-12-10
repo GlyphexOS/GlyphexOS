@@ -48,6 +48,7 @@ struct web_prefs {
     bool  https_upgrade;         /* try https:// first for typed http:// addresses */
     bool  private_mode;          /* no cookies or history written to the card */
     bool  cookies;               /* accept cookies at all */
+    bool  javascript;            /* run the pages' scripts */
 };
 
 struct web_page;
@@ -73,6 +74,11 @@ struct web_status {
     bool https, cf_challenge, reader_ok, needs_js, fixed_hidden, cert_error;
     uint32_t load_ms;
     char refresh[2048];          /* <meta http-equiv=refresh> target (go there) */
+    char nav_url[2048];          /* a script navigated: go there (nav_method, nav_body) */
+    char nav_method[8];
+    bool nav_replace;
+    bool js;                     /* scripts are running on this page */
+    int  click_result;           /* 0 pending, 1 do the default action, 2 the script handled it */
 };
 void web_status(struct web_page *p, struct web_status *st);
 
@@ -111,6 +117,19 @@ const char *web_form_placeholder(struct web_page *p, int ctl);
 /* Build the request a submit button (or Enter in a field) makes:
  * url gets the target, *method "GET" or "POST", *body (malloc'd) for POST. */
 int  web_form_submit(struct web_page *p, int ctl, char *url, size_t n, const char **method, char **body);
+
+/* Scripts: a tap at document point (x, y). Returns false if no script runs
+ * on the page (the UI does the default action at once); true: the page's
+ * task dispatches the click and sends a "clicked" web event, after which
+ * web_status().click_result says whether the default action should follow. */
+bool web_click(struct web_page *p, int x, int y);
+/* Scripts: the user changed a form control (input / change events). */
+void web_form_changed(struct web_page *p, int ctl);
+/* Scripts: submit a form through the page (submit event, then the request).
+ * Returns false if no script runs (use web_form_submit as before). */
+bool web_form_submit_js(struct web_page *p, int ctl);
+/* The body of a script's POST navigation (malloc'd copy, may be NULL). */
+char *web_nav_body(struct web_page *p, size_t *len, char *ctype, size_t ctn);
 
 /* Save a downloaded file (WEB_DOWNLOAD) or the page's text. */
 int  web_save(struct web_page *p, const char *path);

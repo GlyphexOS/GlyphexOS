@@ -30,7 +30,16 @@ author = Your Name
 description = One sentence shown in launchers and the boot menu.
 permissions = files, books      ; informational in API level 1
 formats = epub, pdf             ; reading managers only: the formats they open (reading-managers.md)
+topbar = yes                    ; apps: the system top bar above the app (default yes; no = whole screen)
 ```
+
+**The top bar.** Apps (`type = app` and `files`) get the system top bar
+above their screen, the same one the home manager shows: **Back** (closes
+the app), the app's name, clock, notifications, Wi-Fi, front light and
+battery. The app draws below it: `y = 0` is the first line under the bar
+and `ui.H` / `gx.screen.height()` is the height that is left (1344), so
+layouts need no changes. `topbar = no` gives the app the whole screen; it
+must then offer its own way out (`gx.exit()`). See ui-toolkit.md.
 
 `key = value` lines. `#` and `;` start comments. `[sections]` are ignored.
 The device and `tools/gxpack.py` parse the manifest the same way.

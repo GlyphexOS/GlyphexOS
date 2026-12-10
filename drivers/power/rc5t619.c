@@ -27,6 +27,7 @@
 #define R_SLPCNT      0x0E
 #define R_REPCNT      0x0F
 #define R_PWRONTIMSET 0x10
+#define R_INTEN       0x9D          /* INTC: interrupt enables (Kobo clears it before power-off) */
 #define R_DC1CTL      0x2C           /* DCn CTL at 0x2C + 2*(n-1) */
 #define R_DC1DAC      0x36           /* DCn DAC at 0x36 + (n-1) */
 #define R_LDOEN1      0x44
@@ -224,15 +225,36 @@ int rc5t619_read_battery(struct battery_info *bi)
     if (!present) return -1;
     uint8_t soc = 0, chg = 0;
     uint16_t v = 0, temp = 0, cur = 0, fa = 0, re = 0, tte = 0;
-    int err = i2c_read_reg(bus, ADDR, R_SOC, &soc);
-    err |= i2c_read_reg(bus, ADDR, R_CHGSTATE, &chg);
-    err |= read16(R_VOLTAGE_1, &v);
-    err |= read16(R_TEMP_1, &temp);
-    err |= read16(R_CC_AVEREG1, &cur);
-    err |= read16(R_FA_CAP_H, &fa);
-    err |= read16(R_RE_CAP_H, &re);
-    err |= read16(R_TT_EMPTY_H, &tte);
-    if (err) return -1;
+    /* One transient I2C error (0.5.0 boot 2: "fuel gauge unreadable" right
+     * after the gauge was read fine) must not fail the whole reading. */
+    int err = 0;
+    /* A failing gauge is reported once per streak (and every 5 minutes),
+     * not 3 lines every 2 s (0.6.0 logged 1200 such lines in one boot). */
+    static uint32_t fail_streak;
+    for (int attempt = 0; attempt < 3; attempt++) {
+        err = 0;
+        const char *what = NULL;
+        int e;
+        if ((e = i2c_read_reg(bus, ADDR, R_SOC, &soc))) what = "SOC";
+        else if ((e = i2c_read_reg(bus, ADDR, R_CHGSTATE, &chg))) what = "CHGSTATE";
+        else if ((e = read16(R_VOLTAGE_1, &v))) what = "VOLTAGE";
+        else if ((e = read16(R_TEMP_1, &temp))) what = "TEMP";
+        else if ((e = read16(R_CC_AVEREG1, &cur))) what = "CC_AVEREG";
+        else if ((e = read16(R_FA_CAP_H, &fa))) what = "FA_CAP";
+        else if ((e = read16(R_RE_CAP_H, &re))) what = "RE_CAP";
+        else if ((e = read16(R_TT_EMPTY_H, &tte))) what = "TT_EMPTY";
+        if (!what) break;
+        err = -1;
+        if (fail_streak == 0 || fail_streak % 150 == 0)
+            LOGW("fuel gauge: reading %s failed (error %d, attempt %d of 3, %lu failed readings in a row)", what, e,
+                 attempt + 1, (unsigned long)fail_streak);
+        msleep(10);
+    }
+    if (err) { fail_streak++; return -1; }
+    if (fail_streak) {
+        LOGI("fuel gauge: readable again after %lu failed readings", (unsigned long)fail_streak);
+        fail_streak = 0;
+    }
     bi->valid = true;
     bi->percent = soc;
     bi->voltage_mv = (int)((uint32_t)v * 2 * 2500 / 4095);
@@ -344,20 +366,37 @@ int rc5t619_rtc_read(struct ktm *t)
     return 0;
 }
 
+/* Shutdown, step 1 (log still open): make the PMIC ready to cut the power
+ * the way Kobo's ricoh619 driver does, and log what it reports. */
+int rc5t619_prepare_power_off(void)
+{
+    if (!present) { LOGE("power-off: PMIC not present"); return -1; }
+    uint8_t rep = 0, slp = 0, pts = 0, pon = 0;
+    int r = i2c_write_reg(bus, ADDR, R_INTEN, 0);                  /* no PMIC interrupts while off */
+    r |= i2c_read_reg(bus, ADDR, R_REPCNT, &rep);
+    r |= i2c_write_reg(bus, ADDR, R_REPCNT, rep & ~1u);            /* no automatic re-power */
+    uint8_t rep2 = 0xFF;
+    r |= i2c_read_reg(bus, ADDR, R_REPCNT, &rep2);
+    r |= i2c_read_reg(bus, ADDR, R_SLPCNT, &slp);
+    r |= i2c_read_reg(bus, ADDR, R_PWRONTIMSET, &pts);
+    r |= i2c_read_reg(bus, ADDR, R_PONHIS, &pon);
+    LOGI("power-off: REPCNT 0x%02x -> 0x%02x, SLPCNT 0x%02x, PWRONTIMSET 0x%02x (power on by a button press), "
+         "INTEN cleared%s", rep, rep2, slp, pts, r ? "; I2C ERRORS" : "");
+    return r ? -1 : 0;
+}
+
+/* Shutdown, step 2: cut the power. Returns only if that did not happen. */
 void rc5t619_power_off(void)
 {
-    LOGI("powering off");
-    if (present) {
-        uint8_t v;
-        if (i2c_read_reg(bus, ADDR, R_REPCNT, &v) == 0)
-            i2c_write_reg(bus, ADDR, R_REPCNT, v & ~1u);   /* no automatic re-power */
-        if (i2c_read_reg(bus, ADDR, R_SLPCNT, &v) == 0)
-            i2c_write_reg(bus, ADDR, R_SLPCNT, v | 1u);    /* SWPWROFF */
+    if (!present) return;
+    for (int attempt = 0; attempt < 3; attempt++) {
+        uint8_t v = 0;
+        if (i2c_read_reg(bus, ADDR, R_SLPCNT, &v) == 0 &&
+            i2c_write_reg(bus, ADDR, R_SLPCNT, v | 1u) == 0)            /* SWPWROFF */
+            mdelay(1500);
+        else
+            mdelay(50);
     }
-    mdelay(2000);
-    LOGE("power-off did not take effect");
-    for (;;)
-        __asm__ volatile("wfi");
 }
 
 static uint8_t tobcd(int v) { return (uint8_t)(((v / 10) << 4) | (v % 10)); }

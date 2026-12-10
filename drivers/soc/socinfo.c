@@ -101,6 +101,22 @@ int tempmon_read_mc(int *mc)
     return 0;
 }
 
+void wdog_guard_start(unsigned seconds)
+{
+    if (seconds < 1) seconds = 1;
+    if (seconds > 128) seconds = 128;
+    uint16_t wt = (uint16_t)(seconds * 2 - 1);
+    uint16_t wcr = readw(WDOG1_BASE + WDOG_WCR);
+    /* WDZST (bit 0) stays 0: keep counting in STOP. WDE is write-once. */
+    wcr = (uint16_t)((wcr & 0x00FEu) | (wt << 8) | (1u << 2) | (1u << 4) | (1u << 5));
+    writew(wcr, WDOG1_BASE + WDOG_WCR);
+    writew(0x5555, WDOG1_BASE + WDOG_WSR);
+    writew(0xAAAA, WDOG1_BASE + WDOG_WSR);
+    if (!info.wdog_enabled)
+        LOGI("watchdog WDOG1 enabled, %u s timeout (serviced every second from now on)", seconds);
+    info.wdog_enabled = true;
+}
+
 /* Reboot through the watchdog (as U-Boot's reset_cpu does): enable WDOG1
  * with the shortest timeout and never service it. */
 void soc_reboot(void)

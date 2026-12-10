@@ -557,3 +557,40 @@ int dict_prefix(int which, const char *prefix, char words[][64], int max)
     kmutex_unlock(&lock);
     return n;
 }
+
+/* Headwords from `from` on in alphabetical order (browsing A-Z), one dictionary. */
+int dict_browse(int which, const char *from, char words[][64], int max)
+{
+    kmutex_lock(&lock);
+    if (!scanned) scan_locked();
+    int n = 0;
+    if (which < 0) which = 0;
+    if (which < ndicts && load(&dicts[which])) {
+        struct dict *d = &dicts[which];
+        for (uint32_t i = lower_bound(d, from); i < d->nent && n < max; i++) {
+            const char *w = entry_word(d, i);
+            if (n > 0 && !strcasecmp(words[n - 1], w)) continue;
+            ksnprintf(words[n++], 64, "%s", w);
+        }
+    }
+    kmutex_unlock(&lock);
+    return n;
+}
+
+/* The headword at a position given by `seed` (e.g. the day number for a word of
+ * the day; any number for a random word). Returns 0 or -1. */
+int dict_word_at_seed(int which, uint32_t seed, char word[64])
+{
+    kmutex_lock(&lock);
+    if (!scanned) scan_locked();
+    int r = -1;
+    if (which < 0) which = 0;
+    if (which < ndicts && load(&dicts[which]) && dicts[which].nent) {
+        uint32_t x = seed * 2654435761u;            /* spread neighbouring seeds over the list */
+        x ^= x >> 15; x *= 2246822519u; x ^= x >> 13;
+        ksnprintf(word, 64, "%s", entry_word(&dicts[which], x % dicts[which].nent));
+        r = 0;
+    }
+    kmutex_unlock(&lock);
+    return r;
+}

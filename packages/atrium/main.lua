@@ -2,8 +2,8 @@
 Atrium - the default GlyphexOS home manager.
 
 Layout:  top bar (section title, clock, front light, battery)
-         content (Library | Apps | Settings)
-         dock (three tabs)
+         content (Library | Reading | Apps | Settings)
+         dock (four tabs)
 
 Everything Atrium does goes through the public API (gx.* and the ui
 toolkit), so it doubles as a worked example for writing your own home
@@ -29,6 +29,8 @@ function A.icon(name, size)
   if not A.icons[k] then
     local img = gx.image.load("pkg:icons/" .. name .. ".png")
     A.icons[k] = img and img:fit(size, size) or false
+    -- settings categories may name any system icon (e.g. "folder")
+    if not A.icons[k] then A.icons[k] = ui.icon(name, size) or false end
   end
   return A.icons[k] or nil
 end
@@ -36,9 +38,11 @@ end
 local library = require("library")
 local apps = require("apps")
 local settings = require("settingsui")
+local reading = require("reading")
 
 local tabs = {
   { id = "library", label = "Library", icon = "library", module = library },
+  { id = "reading", label = "Reading", icon = "reading", module = reading },
   { id = "apps", label = "Apps", icon = "apps", module = apps },
   { id = "settings", label = "Settings", icon = "settings", module = settings },
 }
@@ -53,7 +57,7 @@ local TopBar = ui.class(ui.View)
 function TopBar:init()
   ui.View.init(self)
   self.status = ui.StatusCluster{ x = A.W // 2, y = 0, w = A.W // 2 - A.M + 10, h = A.TOP_H - 4,
-                                  items = { "clock", "wifi", "light", "battery" } }
+                                  items = { "clock", "bell", "wifi", "light", "battery" } }
   self.status.on_wifi_long = function() if A.open_wifi then A.open_wifi() end end
   self:add(self.status)
 end
@@ -126,7 +130,7 @@ end
 
 -- Settings > Wi-Fi & FTP > Networks (also: long-press the Wi-Fi icon)
 function A.open_wifi()
-  if current ~= 3 then A.show_tab(3) end
+  if current ~= 4 then A.show_tab(4) end
   settings.open_page("@wifi", "Networks")
 end
 
@@ -162,6 +166,7 @@ ui.run{
   -- files in ~/Books changed (FTP upload, browser download, Settings > Storage)
   on_library = function(ev)
     if library.on_library then library.on_library(ev.what, current == 1 and not A.paused) end
+    if reading.on_library then reading.on_library() end
   end,
   on_pause = function() A.paused = true end,
   on_swipe = function(dir)

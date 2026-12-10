@@ -22,6 +22,7 @@
 #define LOG_TAG "gxsim"
 #include <glyphex/kernel.h>
 #include <glyphex/paths.h>
+#include <glyphex/reading.h>
 #include "runtime_internal.h"
 #include <glyphex/fb.h>
 #include <glyphex/epdc.h>
@@ -130,7 +131,13 @@ void msleep(uint32_t ms) { now_us += ms * 1000ull; }
 void udelay(uint32_t us) { now_us += us; }
 void mdelay(uint32_t ms) { now_us += ms * 1000ull; }
 static int64_t wall_offset;
-uint64_t time_wallclock(void) { return (uint64_t)time(NULL) + wall_offset; }
+/* the wall clock follows the simulated time (script waits move it forward) */
+uint64_t time_wallclock(void)
+{
+    static uint64_t start;
+    if (!start) start = (uint64_t)time(NULL) - now_us / 1000000ull;
+    return start + now_us / 1000000ull + wall_offset;
+}
 bool time_wallclock_valid(void) { return true; }
 void time_set_wallclock(uint64_t s) { wall_offset = (int64_t)s - (int64_t)time(NULL); }
 uint64_t ktm_to_unix(const struct ktm *t)
@@ -285,6 +292,7 @@ static void sim_setting_changed(const char *key, const char *value)
     snprintf(ev.key, sizeof(ev.key), "%s", key);
     session_broadcast(&ev);
 }
+int runtime_background(struct gx_proc *p) { (void)p; fprintf(stderr, "gxsim: background (not simulated)\n"); return 0; }
 int runtime_launch(const char *id, const char *arg, char *err, size_t n)
 {
     (void)arg; (void)err; (void)n;
@@ -320,7 +328,11 @@ static void screenshot(const char *name)
     snprintf(path, sizeof(path), "%s/%s.pgm", outdir, name);
     FILE *f = fopen(path, "wb");
     if (!f) { perror(path); return; }
+    struct rect vp;                      /* the whole screen, also below an app's top bar */
+    bool had_vp = fb_get_viewport(&vp);
+    fb_set_viewport(0, 0, 0, 0);
     int w = fb_width(), h = fb_height();
+    if (had_vp) fb_set_viewport(vp.x, vp.y, vp.w, vp.h);
     fprintf(f, "P5 %d %d 255\n", w, h);
     for (int y = 0; y < h; y++)
         for (int x = 0; x < w; x++) {
@@ -335,6 +347,9 @@ static void screenshot(const char *name)
 
 static uint32_t wait_until_ms;           /* pending 'wait' end */
 int luaopen_web(lua_State *L);           /* packages/browser/native/lapi_web.c */
+int luaopen_matrix(lua_State *L);        /* packages/matrix/native/lapi_matrix.c */
+int luaopen_dl(lua_State *L);            /* packages/downloads/native/lapi_dl.c */
+int luaopen_biblecore(lua_State *L);     /* packages/bible/native/bible.c */
 uint32_t net_sim_next_due(void);         /* net_sim.c: next simulated Wi-Fi step (0 = none) */
 void net_sim_tick(uint32_t now_ms);
 static int drag_step, drag_n = 8;
@@ -374,6 +389,12 @@ bool proc_wait_event(struct gx_proc *p, struct gx_event *ev, int timeout_ms)
         if (wait_until_ms) {
             uint32_t nd = net_sim_next_due(), td = UINT32_MAX;
             for (int i = 0; i < PROC_TIMERS; i++) if (p->timers[i].id && p->timers[i].due < td) td = p->timers[i].due;
+            if (getenv("GXSIM_REALTIME")) {   /* keep pace with the wall clock (two simulators talking to each other) */
+                uint32_t target = wait_until_ms, nowms = (uint32_t)(now_us / 1000);
+                if (nd && nd < target) target = nd;
+                if (td < target) target = td;
+                if (target > nowms) usleep((useconds_t)(target - nowms) * 1000);
+            }
             if (nd && nd <= wait_until_ms && nd <= td) {
                 if (nd > now_us / 1000) now_us = nd * 1000ull;
                 net_sim_tick(nd);
@@ -521,6 +542,7 @@ int main(int argc, char **argv)
     if (!m) { fprintf(stderr, "gxsim: %s is not a package\n", argv[2]); return 2; }
     memset(&proc.pkg, 0, sizeof(proc.pkg));
     snprintf(proc.pkg.entry, sizeof(proc.pkg.entry), "main.lua");
+    int topbar_set = 0;
     for (char *l = strtok(m, "\n"); l; l = strtok(NULL, "\n")) {
         char k[32], v[192];
         if (sscanf(l, " %31[a-z] = %191[^\r\n]", k, v) == 2) {
@@ -529,13 +551,16 @@ int main(int argc, char **argv)
             if (!strcmp(k, "entry")) snprintf(proc.pkg.entry, sizeof(proc.pkg.entry), "%s", v);
             if (!strcmp(k, "version")) snprintf(proc.pkg.version, sizeof(proc.pkg.version), "%s", v);
             if (!strcmp(k, "formats")) snprintf(proc.pkg.formats, sizeof(proc.pkg.formats), "%s", v);
-            if (!strcmp(k, "type")) proc.pkg.type = !strcmp(v, "home") ? PKG_HOME : !strcmp(v, "reader") ? PKG_READER : PKG_APP;
+            if (!strcmp(k, "type")) proc.pkg.type = !strcmp(v, "home") ? PKG_HOME : !strcmp(v, "reader") ? PKG_READER : !strcmp(v, "files") ? PKG_FILES : PKG_APP;
+            if (!strcmp(k, "topbar")) { proc.pkg.topbar = !strcmp(v, "yes") || !strcmp(v, "true") || !strcmp(v, "1"); topbar_set = 1; }
         }
     }
     free(m);
+    if (!topbar_set) proc.pkg.topbar = proc.pkg.type == PKG_APP || proc.pkg.type == PKG_FILES;
     snprintf(proc.pkg.path, sizeof(proc.pkg.path), "%s", pkgpath);
     proc.pkg.valid = true;
     proc.zip = z;
+    { char dd[256]; snprintf(dd, sizeof(dd), GX_DATA_DIR "/%s", proc.pkg.id); vfs_mkdir_p(dd, 0755); }  /* as runtime_launch does */
     proc.mem_limit = 112u << 20;
     /* optional 5th argument: the launch argument (a reading manager's book) */
     if (argc > 5) snprintf(proc.arg, sizeof(proc.arg), "%s", argv[5]);
@@ -555,6 +580,12 @@ int main(int argc, char **argv)
     lua_getfield(L, -1, "preload");
     lua_pushcfunction(L, luaopen_web);
     lua_setfield(L, -2, "web");
+    lua_pushcfunction(L, luaopen_matrix);
+    lua_setfield(L, -2, "matrix");
+    lua_pushcfunction(L, luaopen_dl);
+    lua_setfield(L, -2, "dl");
+    lua_pushcfunction(L, luaopen_biblecore);
+    lua_setfield(L, -2, "biblecore");
     lua_pop(L, 2);
     size_t len;
     char *code = zip_read_name(z, proc.pkg.entry, &len);
@@ -569,6 +600,7 @@ int main(int argc, char **argv)
     } else {
         fprintf(stderr, "gxsim: %s exited normally (%d screen updates, %d screenshots)\n", proc.pkg.id, nupd, shots);
     }
+    if (proc.pkg.type == PKG_READER && proc.arg[0]) reading_session_end(proc.arg);   /* as the runtime does */
     lua_close(L);
     zip_close(z);
     return rc;

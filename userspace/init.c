@@ -41,6 +41,8 @@
 #include <glyphex/wifi.h>
 #include <glyphex/usbms.h>
 #include <glyphex/suspend.h>
+#include <glyphex/notify.h>
+#include <string.h>
 #include <glyphex/gfx.h>
 
 #include <errno.h>
@@ -615,6 +617,7 @@ void system_shutdown(const char *why)
 {
     LOGI("shutdown requested (%s)", why);
     stop_everything();
+    notify_flush(true);
     frontlight_off();
     powermon_shutdown();
     if (display_ok) {
@@ -626,12 +629,21 @@ void system_shutdown(const char *why)
     }
     epdc_power_off_idle();
     tps65185_sleep();
+    rc5t619_prepare_power_off();
+    pm_note_poweroff();                 /* the next boot can tell if the power really went off */
     LOGI("unmounting root filesystem");
     klog_detach_file();
     if (root_ok && vfs_umount("/") < 0)
         vfs_sync_all();
     uart_flush();
     rc5t619_power_off();
+    /* Still running: the PMIC did not cut the power. Never leave the device
+     * dead with "Press the power button to start" on screen: a press now
+     * restarts it (the next boot logs that the power-off failed). */
+    for (;;) {
+        msleep(50);
+        if (power_button_pressed()) soc_reboot();
+    }
 }
 
 void system_restart(void) __attribute__((noreturn));
@@ -639,6 +651,7 @@ void system_restart(void)
 {
     LOGI("restart requested");
     stop_everything();
+    notify_flush(true);
     frontlight_off();
     powermon_shutdown();
     if (display_ok) {
@@ -667,24 +680,63 @@ static void hook_restart(void) { pending |= PENDING_RESTART; }
 
 static void periodic_status(void);
 
-/* Power button held 2 s: tell the user what releasing / holding on does. */
+/* Power button held 2 s: tell the user what releasing / holding on does.
+ * From here on the device powers off or restarts, so the screen belongs to
+ * the system: apps may no longer draw (0.6.0: an app redrawing its clock,
+ * keyboard or page painted over the banner at once). */
 static void power_hold_banner(void)
 {
+    runtime_set_system_ui(true);
+    vTaskDelay(pdMS_TO_TICKS(30));                 /* let a drawing call in progress finish */
     int w = fb_width();
-    fb_fill_rect(0, 0, w, 110, GRAY_BLACK);
+    fb_fill_rect(0, 0, w, 116, GRAY_BLACK);
+    fb_fill_rect(0, 116, w, 4, GRAY_WHITE);
     const struct pfont *f = gfx_font("sans", 32, true), *g = gfx_font("sans", 24, false);
     const char *a = "Release to power off", *b = "Keep holding 5 seconds to restart";
     gfx_text((w - gfx_text_width(f, a)) / 2, 18, f, a, GRAY_WHITE);
     gfx_text((w - gfx_text_width(g, b)) / 2, 66, g, b, GRAY_WHITE);
-    fb_refresh(FB_TEXT);
+    fb_refresh_sync(FB_TEXT);
+    LOGI("power button held: showing the power-off banner (apps may not draw now)");
 }
+
+static uint32_t ignore_power_until;     /* the press that woke us must not send us back to sleep */
+/* The current power-button press started while the device was asleep. Such a
+ * press only wakes it, however long it is held: people hold the button to
+ * wake a sleeping reader, and 0.5.0 powered it off instead (released between
+ * 2 and 7 s). The 7 s restart and the PMIC's 10 s emergency off still work. */
+static bool press_from_sleep;
 
 /* The power button events every input loop must honour. */
 static bool power_event(const struct input_event *ev)
 {
-    if (ev->type == EV_POWER_HOLD) { power_hold_banner(); return true; }
-    if (ev->type == EV_POWER_LONG) system_shutdown("power button held");
-    if (ev->type == EV_POWER_RESTART) { LOGI("restart requested (power button held 7 s)"); system_restart(); }
+    bool asleep = runtime_active() && session_sleeping();
+    if (ev->type == EV_POWER_HOLD) {
+        if (asleep || press_from_sleep || (int32_t)(ignore_power_until - uptime_ms()) > 0) {
+            if (!press_from_sleep) LOGI("power button held while asleep: waking up (not powering off)");
+            press_from_sleep = true;
+            if (asleep) session_wake();
+            return true;
+        }
+        power_hold_banner();
+        return true;
+    }
+    if (ev->type == EV_POWER_LONG) {
+        if (press_from_sleep) {
+            press_from_sleep = false;
+            LOGI("power button released: the press began asleep, so no power-off");
+            return true;
+        }
+        system_shutdown("power button held");
+    }
+    if (ev->type == EV_POWER_RESTART) {
+        press_from_sleep = false;
+        LOGI("restart requested (power button held 7 s)");
+        system_restart();
+    }
+    if (ev->type == EV_POWER_SHORT && press_from_sleep) {
+        press_from_sleep = false;           /* the press that woke us: consumed */
+        return true;
+    }
     return false;
 }
 
@@ -808,7 +860,6 @@ static void usb_check(void)
 
 /* The session is asleep (screen drawn, light off): stop the SoC until the
  * power button, the cover or the power-off alarm. */
-static uint32_t ignore_power_until;     /* the press that woke us must not send us back to sleep */
 
 static void deep_sleep(void)
 {
@@ -821,6 +872,7 @@ static void deep_sleep(void)
     uint32_t max_s = hours > 0 ? (uint32_t)hours * 3600u : 0;
     uint32_t done = (uptime_ms() - asleep_since) / 1000;
     max_s = max_s > done ? max_s - done : 1;
+    notify_flush(true);
     powermon_sleep_begin();
     wifi_suspend();
     touch_power(false);
@@ -829,8 +881,10 @@ static void deep_sleep(void)
     epdc_power_off_idle();
     tps65185_sleep();
     uint32_t slept;
-    char why[24];
-    int r = pm_deep_sleep(max_s, &slept, why, sizeof(why));
+    char why[24], depth_s[8] = "stop";
+    settings_get("power.sleep_depth", depth_s, sizeof(depth_s));
+    int depth = strcmp(depth_s, "wait") == 0 ? PM_DEPTH_WAIT : PM_DEPTH_STOP;
+    int r = pm_deep_sleep(depth, max_s, &slept, why, sizeof(why));
     touch_power(true);
     if (settings_get_int("led.heartbeat", 0)) led_heartbeat_start();
     powermon_sleep_end(slept);
@@ -841,6 +895,7 @@ static void deep_sleep(void)
     if (r == PM_WAKE_POWER || (r == PM_WAKE_COVER && !cover_closed() && settings_get_int("power.sleep_cover", 1))) {
         asleep_since = 0;
         ignore_power_until = uptime_ms() + 2500;
+        if (r == PM_WAKE_POWER) press_from_sleep = true;           /* holding on must not power off */
         wifi_resume();
         session_wake();
         return;
@@ -882,6 +937,7 @@ static void session_loop(void)
             runtime_stop_all(5000);
             break;
         }
+        notify_flush(false);
         if (uptime_ms() - last_status > 600000) {
             last_status = uptime_ms();
             periodic_status();
@@ -1065,7 +1121,16 @@ void init_main(void *arg)
         };
         settings_set_hooks(&hooks);
         settings_listen(on_setting_changed);
-        pm_check_last_sleep();
+        if (pm_check_last_sleep() == PM_DEPTH_STOP) {
+            char d[8] = "";
+            settings_get("power.sleep_depth", d, sizeof(d));
+            if (strcmp(d, "wait") != 0) {
+                char e[80];
+                settings_set("power.sleep_depth", "wait", e, sizeof(e));
+                LOGE("deep sleep depth switched to WAIT after the failed STOP sleep "
+                     "(Settings > Power > Deep sleep depth to try STOP again)");
+            }
+        }
         usbms_init();
         wifi_init();
         bool autostart = true;

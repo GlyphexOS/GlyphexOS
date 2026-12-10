@@ -3,6 +3,7 @@
  * hooks and newlib malloc locking.
  */
 #define LOG_TAG "sched"
+#include <glyphex/soc.h>
 #include <glyphex/kernel.h>
 #include <glyphex/arch.h>
 #include <glyphex/imx6sll.h>
@@ -98,6 +99,11 @@ void vApplicationIdleHook(void)
 void vApplicationTickHook(void)
 {
     (void)uptime_us();              /* keeps the 64-bit GPT extension current */
+    static unsigned wd;
+    if (++wd >= configTICK_RATE_HZ) {   /* the deep-sleep guard leaves WDOG1 on */
+        wd = 0;
+        wdog_service();
+    }
     if (tick_hook_fn)
         tick_hook_fn();
 }

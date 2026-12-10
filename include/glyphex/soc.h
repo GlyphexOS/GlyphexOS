@@ -22,6 +22,9 @@ const struct soc_info *soc_info(void);
 const char *soc_name(void);
 int  tempmon_read_mc(int *millicelsius);     /* CPU die temperature */
 void wdog_service(void);                      /* call periodically if enabled */
+/* Enable WDOG1 (it can never be switched off again) with a timeout; from
+ * then on the tick hook services it once a second. */
+void wdog_guard_start(unsigned seconds);
 void soc_reboot(void) __attribute__((noreturn)); /* watchdog reset */
 
 /* USB OTG1 controller + PHY probe. */
