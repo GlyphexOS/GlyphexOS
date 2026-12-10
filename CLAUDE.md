@@ -126,9 +126,36 @@ docs/updates.md and docs/sdk/app-repositories.md.
   device), run `make test` (includes the updater test), then `tools/publish.sh`.
 - **tools/publish.sh** builds the kernel, `build/release/` (the `.gxu` + `.ini`)
   and regenerates + commits GlyphexOS-apps. It prints the two publishing
-  commands (`git push` of the apps repo, `gh release create ...`). Pushing and
-  creating releases publish to the world: give the user those exact commands
-  to run (full absolute paths), do not run them yourself unless the user says so.
+  commands (`git push` of the apps repo, `gh release create ...`).
+
+### Publishing is your job (standing permission from the user)
+
+You are allowed **and expected** to push and publish in the user's name with
+`git` and `gh`: commit and push this repository, push GlyphexOS-apps, create
+GitHub releases on GlyphexOS/GlyphexOS. Do it as part of finishing the work,
+without asking each time. Rules:
+
+- **Keep the remotes current**: when a piece of work is done and builds, commit
+  it and push it, so GitHub always has the code that is on the device.
+- **Every new image is also an update**: whenever you build an image for the
+  user to flash with a new version, also bump the version properly (kernel.h,
+  os-release, docs/release-notes/<version>.md), run `make test`, run
+  `tools/publish.sh` and publish the release (`gh release create v<version> ...`
+  with the `.gxu`, `glyphexos-update.ini` and the release notes), so cards
+  already in use get the same system over Wi-Fi. Never reuse a version number
+  that is already released: bump it.
+- **Every app change goes to the store**: when you change an app or add a new
+  one, bump its `version` in `manifest.ini` (new apps: a unique id, an icon, a
+  category in `CATEGORIES` of tools/mkappsrepo.py), then `tools/publish.sh` and
+  push GlyphexOS-apps. A built-in package (SYSTEM_PACKAGES) ships with the
+  next system update instead.
+- **Do not screw anything up**: never force-push, never rewrite or delete
+  published history, tags or releases, never push secrets, `stock-firmware/`,
+  `waveforms/` or anything proprietary. Check `git status` / `git diff --stat`
+  before committing, build and test before publishing, and verify the result
+  after (`gh release view`, `git log origin/main -1`). If something looks wrong
+  (unexpected files, a failing test, a diverged branch), stop and tell the user
+  instead of pushing.
 - **Never** put proprietary files in a release or the apps repo (Wi-Fi
   firmware, waveforms, anything from stock-firmware/). mkrelease only packs
   system files built from this repository.
