@@ -49,6 +49,7 @@ void fb_clear_clip(void);
  * Apps below the system top bar use it (gx.screen.set_viewport). */
 void fb_set_viewport(int x, int y, int w, int h);
 bool fb_get_viewport(struct rect *r);   /* false (and the screen) if none */
+void fb_drop_viewport(const void *owner_task);
 /* Raw pixel access in logical coordinates (no damage tracking; clipped). */
 uint8_t fb_peek(int x, int y);
 void    fb_poke(int x, int y, uint8_t gray);

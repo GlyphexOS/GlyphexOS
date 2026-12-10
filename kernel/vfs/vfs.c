@@ -3,6 +3,7 @@
  */
 #define LOG_TAG "vfs"
 #include <glyphex/vfs.h>
+#include <glyphex/kprintf.h>
 #include <glyphex/kernel.h>
 #include <glyphex/klog.h>
 
@@ -39,6 +40,8 @@ void vfs_init(void)
 }
 
 /* ------------------------------------------------------------ paths */
+
+static char home_alias[96];       /* "" or the real home when it is not /home/reader */
 
 int vfs_normalize(const char *in, char *out, size_t outlen)
 {
@@ -91,7 +94,22 @@ int vfs_normalize(const char *in, char *out, size_t outlen)
         pos += clen[i];
     }
     out[pos] = '\0';
+    /* The user's home is /home/<name> (chosen at the first start). Paths
+     * written for the default /home/reader (third-party packages, older
+     * data) are mapped to it, so nothing breaks when the name is not "reader". */
+    if (home_alias[0] && !strncmp(out, "/home/reader", 12) && (out[12] == '/' || !out[12])) {
+        size_t al = strlen(home_alias), rest = strlen(out + 12);
+        if (al + rest + 1 > outlen) return -ENAMETOOLONG;
+        memmove(out + al, out + 12, rest + 1);
+        memcpy(out, home_alias, al);
+    }
     return 0;
+}
+
+void vfs_set_home_alias(const char *home)
+{
+    if (!home || !strcmp(home, "/home/reader")) home_alias[0] = 0;
+    else ksnprintf(home_alias, sizeof(home_alias), "%s", home);
 }
 
 /* Find the mount for an absolute normalized path; *rel gets the path inside it. */
@@ -530,3 +548,29 @@ int vfs_write_file(const char *path, const void *buf, size_t len, bool append)
     if (w < 0) return (int)w;
     return w == (ssize_t)len ? 0 : -EIO;
 }
+
+/* rm -r: a file, or a directory with everything in it. 0, or the first error. */
+int vfs_remove_tree(const char *path)
+{
+    struct stat st;
+    if (vfs_stat(path, &st) < 0) return 0;               /* nothing there */
+    if (!S_ISDIR(st.st_mode)) return vfs_unlink(path);
+    vfs_dir_t *d;
+    int r = vfs_opendir(path, &d);
+    if (r < 0) return r;
+    struct vfs_dirent de;
+    char *child = malloc(VFS_PATH_MAX);
+    if (!child) { vfs_closedir(d); return -ENOMEM; }
+    int first_err = 0;
+    while (vfs_readdir(d, &de) > 0) {
+        if (!strcmp(de.name, ".") || !strcmp(de.name, "..")) continue;
+        ksnprintf(child, VFS_PATH_MAX, "%s/%s", path, de.name);
+        int e = vfs_remove_tree(child);
+        if (e < 0 && !first_err) first_err = e;
+    }
+    vfs_closedir(d);
+    free(child);
+    int e = vfs_rmdir(path);
+    return first_err ? first_err : e;
+}
+

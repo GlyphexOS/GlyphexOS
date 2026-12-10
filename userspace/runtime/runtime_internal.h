@@ -41,6 +41,8 @@ struct gx_proc {
     uint32_t         events, draws;
     bool             invert_colors;   /* gx.screen.set_invert: dark-mode drawing */
     int              touch_dy;        /* gx.screen.set_viewport: touches are moved up by this */
+    uint32_t         kill_ms;         /* when it was asked to stop */
+    bool             stuck_logged;    /* "did not stop" was logged (stuck in native code) */
 };
 
 /* The process a Lua state belongs to. */
@@ -50,6 +52,7 @@ static inline struct gx_proc *proc_of(lua_State *L)
 }
 
 bool proc_is_foreground(const struct gx_proc *p);
+bool proc_is_running(const char *pkg_id);
 /* Wait for the next event (timers included); timeout_ms < 0 = forever.
  * Returns false on timeout. */
 bool proc_wait_event(struct gx_proc *p, struct gx_event *ev, int timeout_ms);

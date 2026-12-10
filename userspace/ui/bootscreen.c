@@ -21,12 +21,13 @@
 #define NAME_X     (MARGIN + BADGE_W + 18)
 #define DETAIL_X   440
 
-static struct button test_button, back_button;
+static struct button test_button, light_button, back_button;
 static char summary[96];
 static bool finished, visible;
 
 const struct button *bootscreen_test_button(void) { return &test_button; }
 const struct button *bootscreen_back_button(void) { return &back_button; }
+const struct button *bootscreen_light_button(void) { return &light_button; }
 
 bool ui_hit(const struct rect *r, int x, int y, int m)
 {
@@ -165,6 +166,7 @@ static void draw_footer(void)
         fb_text_centered(w / 2, y + 18, &font_bold, summary, GRAY_BLACK, GRAY_WHITE);
     if (finished) {
         ui_draw_button(&test_button, false);
+        ui_draw_button(&light_button, false);
         ui_draw_button(&back_button, false);
     }
     fb_text_centered(w / 2, h - 72, &font_small, "Hold the power button for 2 seconds to power off.",
@@ -176,9 +178,11 @@ static void draw_footer(void)
 void bootscreen_draw_all(void)
 {
     int w = fb_width(), h = fb_height();
-    test_button.r = (struct rect){ (w - 920) / 2, h - 230, 440, 130 };
+    test_button.r = (struct rect){ (w - 960) / 2, h - 230, 300, 130 };
     test_button.label = "TOUCH TEST";
-    back_button.r = (struct rect){ (w - 920) / 2 + 480, h - 230, 440, 130 };
+    light_button.r = (struct rect){ (w - 960) / 2 + 330, h - 230, 300, 130 };
+    light_button.label = "LIGHT TEST";
+    back_button.r = (struct rect){ (w - 960) / 2 + 660, h - 230, 300, 130 };
     back_button.label = "BACK";
     fb_clear(GRAY_WHITE);
     visible = true;

@@ -8694,3 +8694,15 @@ void vTaskResetState( void )
     #endif /* #if ( configGENERATE_RUN_TIME_STATS == 1 ) */
 }
 /*-----------------------------------------------------------*/
+
+/* GlyphexOS addition: how many mutexes a task holds. The runtime removes a
+ * package task that is stuck in native code only when it holds none, so
+ * suspending or deleting it cannot leave a kernel lock taken forever
+ * (userspace/runtime/runtime.c, stuck processes). */
+#if ( configUSE_MUTEXES == 1 )
+UBaseType_t uxTaskMutexesHeldGlyphex( TaskHandle_t xTask )
+{
+    TCB_t * pxTCB = prvGetTCBFromHandle( xTask );
+    return pxTCB->uxMutexesHeld;
+}
+#endif

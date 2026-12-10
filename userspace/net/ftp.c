@@ -35,6 +35,7 @@ static int cfg_port = 2121;
 #include <glyphex/settings.h>
 #include <glyphex/books.h>
 #include <glyphex/paths.h>
+#include <glyphex/vfs.h>
 #include <glyphex/klog.h>
 #include <glyphex/kprintf.h>
 #include <glyphex/time.h>
@@ -187,7 +188,9 @@ static bool in_library(const char *vpath)
     (void)vpath;
     return false;
 #else
-    return !strncmp(vpath, GX_BOOKS_DIR, strlen(GX_BOOKS_DIR));
+    char norm[VFS_PATH_MAX];      /* /home/reader/Books or the real /home/<user>/Books */
+    if (vfs_normalize(vpath, norm, sizeof(norm)) < 0) return false;
+    return !strncmp(norm, gx_books_dir(), strlen(gx_books_dir()));
 #endif
 }
 

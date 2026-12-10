@@ -82,22 +82,41 @@ local function fetch(url, path, title, after)
     st.state = "importing"
     body:redraw("text")
     ui.after(50, function()
-      local ok, e2 = after(path)
-      if e2 ~= "keep" then gx.fs.remove(path) end
-      ui.pop_screen()
-      if not ok then ui.dialog{ title = "Could not install it", text = tostring(e2), buttons = { { label = "OK" } } } end
+      local function finish(ok, e2)
+        if e2 ~= "keep" then gx.fs.remove(path) end
+        ui.pop_screen()
+        if not ok then ui.dialog{ title = "Could not install it", text = tostring(e2), buttons = { { label = "OK" } } } end
+      end
+      -- after(path, finish) may finish later (an import on a worker thread): it returns "async"
+      local ok, e2 = after(path, finish)
+      if ok ~= "async" then finish(ok, e2) end
     end)
   end)
+end
+
+--[[ Import on the library's worker thread, then cb(count) or cb(nil, err).
+     A whole Bible takes many seconds on the Kobo: done on the app's own
+     thread, it made the app "not responding" and the system stopped it. ]]
+local function import_async(kind, src, out, cb)
+  local jid = C.bc.import_start(kind, src, out)
+  local t
+  t = ui.every(400, function()
+    local state, n, _, err = C.bc.status(jid)
+    if state == "running" then return end
+    ui.cancel(t)
+    if state == "done" then cb(n) else cb(nil, err) end
+  end)
+  return "async"
 end
 
 function L.install(e, done)
   local zip = DATA .. "/tmp/" .. e.id .. ".zip"
   local url = EBIBLE .. e.id .. (e.format == "usfm" and "_usfm.zip" or "_vpl.zip")
-  fetch(url, zip, e.title .. " (" .. e.language .. ")", function(path)
+  fetch(url, zip, e.title .. " (" .. e.language .. ")", function(path, finish)
     local out = DATA .. "/bibles/" .. e.id .. ".txt"
-    local n, err = C.bc.import(e.format == "usfm" and "usfm" or "vpl", path, out)
-    if not n then return false, err end
-    C.forget(e.id)
+    return import_async(e.format == "usfm" and "usfm" or "vpl", path, out, function(n, err)
+      if not n then finish(false, err) return end
+      C.forget(e.id)
     local b, i = store.find_installed(e.id)
     if not b then store.installed[#store.installed + 1] = { id = e.id } ; b = store.installed[#store.installed] end
     b.title, b.language, b.format = e.title, e.language, e.format
@@ -105,9 +124,10 @@ function L.install(e, done)
     b.size = st and st.size or 0
     store.save_installed()
     if store.cfg.translation == "" or not store.find_installed(store.cfg.translation) then store.cfg.translation = e.id; store.save_cfg() end
-    ui.toast(e.title .. ": " .. n .. " verses", 2500)
-    if done then done() end
-    return true
+      ui.toast(e.title .. ": " .. n .. " verses", 2500)
+      finish(true)
+      if done then done() end
+    end)
   end)
 end
 
@@ -210,12 +230,13 @@ function L.study_tools()
       { title = "Cross references", sub = has_x and "Installed  ·  openbible.info, CC BY (from the Treasury of Scripture Knowledge)" or
           "About 340,000 links between verses, ranked by votes. 2 MB.", check = has_x ~= nil, fn = function()
         if has_x then ui.toast("Installed") return end
-        fetch("https://a.openbible.info/data/cross-references.zip", DATA .. "/tmp/xrefs.zip", "Cross references (openbible.info)", function(p)
-          local n, err = C.bc.import("xrefs", p)
-          if not n then return false, err end
-          ui.toast(n .. " cross references")
-          scr:set_items(items()); scr:redraw("text")
-          return true
+        fetch("https://a.openbible.info/data/cross-references.zip", DATA .. "/tmp/xrefs.zip", "Cross references (openbible.info)", function(p, finish)
+          return import_async("xrefs", p, "", function(n, err)
+            if not n then finish(false, err) return end
+            finish(true)
+            ui.toast(n .. " cross references")
+            scr:set_items(items()); scr:redraw("text")
+          end)
         end)
       end },
       { title = "Strong's dictionaries", sub = has_s and "Installed  ·  Open Scriptures, CC BY-SA (Strong, 1890/1894)" or
@@ -225,13 +246,14 @@ function L.study_tools()
         local g, h = DATA .. "/tmp/greek.js", DATA .. "/tmp/hebrew.js"
         fetch(base .. "greek/strongs-greek-dictionary.js", g, "Strong's Greek dictionary", function()
           ui.after(100, function()
-            fetch(base .. "hebrew/strongs-hebrew-dictionary.js", h, "Strong's Hebrew dictionary", function()
-              local n, err = C.bc.import("strongs", g .. "|" .. h)
-              gx.fs.remove(g)
-              if not n then return false, err end
-              ui.toast(n .. " entries")
-              scr:set_items(items()); scr:redraw("text")
-              return true
+            fetch(base .. "hebrew/strongs-hebrew-dictionary.js", h, "Strong's Hebrew dictionary", function(_, finish)
+              return import_async("strongs", g .. "|" .. h, "", function(n, err)
+                gx.fs.remove(g)
+                if not n then finish(false, err) return end
+                finish(true)
+                ui.toast(n .. " entries")
+                scr:set_items(items()); scr:redraw("text")
+              end)
             end)
           end)
           return true, "keep"

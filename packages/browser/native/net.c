@@ -72,7 +72,7 @@ static uint32_t now_ms(void) { return uptime_ms(); }
 
 struct web_prefs g_prefs = {
     .user_agent = "Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) "
-                  "Chrome/131.0.0.0 Mobile Safari/537.36",
+                  "Chrome/143.0.0.0 Mobile Safari/537.36",
     .do_not_track = true,
     .block_third_party_cookies = true,
     .https_upgrade = true,

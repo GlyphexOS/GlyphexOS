@@ -7,4 +7,5 @@ static inline BaseType_t xTaskCreate(void (*f)(void *), const char *n, unsigned 
 static inline uint32_t ulTaskNotifyTake(BaseType_t c, TickType_t t) { (void)c; (void)t; return 0; }
 static inline void xTaskNotifyGive(TaskHandle_t h) { (void)h; }
 static inline void vTaskDelay(TickType_t t) { (void)t; }
+static inline void vTaskDelete(TaskHandle_t h) { (void)h; }
 #endif

@@ -840,5 +840,23 @@ def bible_icon(c):
     c.d.rectangle(c.p(26, 84, 86, 88), fill=0)
 
 
+
+@icon("packages/store/icon.png", 192)
+def store_icon(c):
+    c.rrect(4, 4, 96, 96, 22, fill=False, width=6)
+    # a shopping bag with a down arrow (get apps)
+    c.rrect(22, 34, 78, 86, 8)
+    c.arc(34, 16, 66, 50, 180, 360, 6)
+    c.d.rectangle(c.p(46, 44, 54, 66), fill=0)
+    c.poly([(36, 62), (64, 62), (50, 78)], value=0)
+
+
+@icon(SYS + "store.png")
+def sys_store(c):
+    c.rrect(18, 32, 82, 90, 8)
+    c.arc(32, 12, 68, 50, 180, 360, 7)
+    c.d.rectangle(c.p(45, 44, 55, 66), fill=0)
+    c.poly([(34, 62), (66, 62), (50, 80)], value=0)
+
 if __name__ == "__main__":
     print("icons written")

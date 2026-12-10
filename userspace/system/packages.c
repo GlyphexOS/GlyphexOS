@@ -210,6 +210,9 @@ static void parse_settings(const struct package *p, char *text)
     free(d);
 }
 
+#define PKG_FROM_MANIFEST ((enum pkg_type)-1)     /* system folder: the manifest says what it is */
+int version_compare(const char *a, const char *b);   /* update.c */
+
 static void load_one(const char *path, enum pkg_type expect)
 {
     if (npkgs >= MAX_PACKAGES) return;
@@ -219,7 +222,8 @@ static void load_one(const char *path, enum pkg_type expect)
     strcpy(p->entry, "main.lua");
     strcpy(p->icon, "icon.png");
     p->api = 1;
-    p->type = expect;
+    p->system = expect == PKG_FROM_MANIFEST;
+    p->type = p->system ? PKG_APP : expect;
     struct stat st;
     if (stat(path, &st) == 0) p->size = (uint32_t)st.st_size;
     /* Name from the file name until the manifest says otherwise. */
@@ -246,7 +250,7 @@ static void load_one(const char *path, enum pkg_type expect)
                 ksnprintf(p->error, sizeof(p->error), "entry '%s' not in the archive", p->entry);
             else if (!p->error[0] && p->type == PKG_READER && !p->formats[0])
                 ksnprintf(p->error, sizeof(p->error), "reading manager without 'formats' in its manifest");
-            else if (!p->error[0] && p->type != expect && !(p->type == PKG_FILES && expect == PKG_APP))
+            else if (!p->error[0] && !p->system && p->type != expect && !(p->type == PKG_FILES && expect == PKG_APP))
                 ksnprintf(p->error, sizeof(p->error), "is a %s but installed in the %s folder",
                           packages_type_name(p->type), packages_type_name(expect));
         }
@@ -258,8 +262,21 @@ static void load_one(const char *path, enum pkg_type expect)
         zip_close(z);
     }
     for (int i = 0; i < npkgs && !p->error[0]; i++)
-        if (!strcmp(pkgs[i].id, p->id))
+        if (!strcmp(pkgs[i].id, p->id)) {
+            if (pkgs[i].system && !p->system) {
+                /* a copy of a built-in package in the user's folders (cards from
+                 * before 0.7, or a newer version the user installed): the newer wins */
+                if (version_compare(p->version, pkgs[i].version) > 0) {
+                    LOGI("%s %s in %s replaces the built-in %s", p->id, p->version, path, pkgs[i].version);
+                    p->valid = true;
+                    pkgs[i] = *p;
+                } else {
+                    LOGI("%s: the built-in %s %s is used (this copy is %s)", path, p->id, pkgs[i].version, p->version);
+                }
+                return;
+            }
             ksnprintf(p->error, sizeof(p->error), "duplicate id (also %s)", pkgs[i].path);
+        }
     p->valid = !p->error[0];
     if (!p->id[0]) setf(p->id, sizeof(p->id), p->name);
     if (p->valid)
@@ -299,9 +316,11 @@ int packages_scan(void)
 {
     kmutex_lock(&lock);
     npkgs = 0;
-    scan_dir(GX_HOMES_DIR, PKG_HOME);
-    scan_dir(GX_APPS_DIR, PKG_APP);
-    scan_dir(GX_READERS_DIR, PKG_READER);
+    scan_dir(GX_SYS_PACKAGES_DIR, PKG_FROM_MANIFEST);   /* built in first: user copies are compared with them */
+    char d[96];
+    ksnprintf(d, sizeof(d), "%s/Homes", gx_home()); scan_dir(d, PKG_HOME);
+    ksnprintf(d, sizeof(d), "%s/Apps", gx_home()); scan_dir(d, PKG_APP);
+    ksnprintf(d, sizeof(d), "%s/Readers", gx_home()); scan_dir(d, PKG_READER);
     qsort(pkgs, (size_t)npkgs, sizeof(pkgs[0]), by_name);
     for (unsigned i = 0; i < ARRAY_SIZE(icons); i++) {
         gfx_image_free(icons[i].img);

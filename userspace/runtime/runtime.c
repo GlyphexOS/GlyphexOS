@@ -11,6 +11,7 @@
 #include <glyphex/settings.h>
 #include <glyphex/config.h>
 #include <glyphex/fb.h>
+#include <glyphex/crash.h>
 #include <glyphex/gfx.h>
 #include <glyphex/epdc.h>
 #include <glyphex/powermon.h>
@@ -326,8 +327,10 @@ static void proc_main(void *arg)
     if (p->error[0]) {
         LOGE("%s stopped with an error (peak memory %lu KB): %s", p->pkg.id,
              (unsigned long)(p->mem_peak / 1024), p->error);
+        crash_record(p->pkg.id, p->error);
         p->state = PS_FAILED;
     } else {
+        crash_clear(p->pkg.id);                       /* a clean exit: it works again */
         LOGI("%s exited (ran %lu s, %lu events, peak memory %lu KB)", p->pkg.id,
              (unsigned long)((uptime_ms() - p->started_ms) / 1000), (unsigned long)p->events,
              (unsigned long)(p->mem_peak / 1024));
@@ -352,7 +355,7 @@ static struct gx_proc *spawn(const struct package *pkg, const char *arg, char *e
     p->started_ms = uptime_ms();
     if (arg) ksnprintf(p->arg, sizeof(p->arg), "%s", arg);
     char dir[160];
-    ksnprintf(dir, sizeof(dir), GX_DATA_DIR "/%s", pkg->id);
+    ksnprintf(dir, sizeof(dir), "%s/.local/share/%s", gx_home(), pkg->id);
     vfs_mkdir_p(dir, 0755);
     char tname[16];
     ksnprintf(tname, sizeof(tname), "%.15s", pkg->name);
@@ -431,6 +434,17 @@ int runtime_launch(const char *id, const char *arg, char *err, size_t errlen)
 
 bool runtime_active(void) { return nstack > 0; }
 
+/* Is a package running (in front, behind, or in the background)? */
+bool proc_is_running(const char *id)
+{
+    bool r = false;
+    kmutex_lock(&stack_lock);
+    for (int i = 0; i < nstack && !r; i++) r = !strcmp(stack[i]->pkg.id, id);
+    for (int i = 0; i < nbg && !r; i++) r = !strcmp(bg[i]->pkg.id, id);
+    kmutex_unlock(&stack_lock);
+    return r;
+}
+
 int runtime_background(struct gx_proc *p)
 {
     kmutex_lock(&stack_lock);
@@ -463,9 +477,81 @@ static void kill_proc(struct gx_proc *p, const char *why)
 {
     if (!p->kill) {
         ksnprintf(p->kill_reason, sizeof(p->kill_reason), "%s", why);
+        p->kill_ms = uptime_ms();
         p->kill = true;
         post_type(p, GXE_QUIT, why);
     }
+}
+
+/* ------------------------------------------------------------ stuck processes
+ *
+ * A process told to stop normally ends at its next Lua instruction. One that
+ * is stuck inside native code (0.6.1: the Bible spent minutes in one C call)
+ * never gets there, and the device stayed on its frozen screen until the
+ * user held the power button. After STUCK_MS the system removes it: its task
+ * is deleted (only when it holds no kernel mutex - newlib's malloc lock is a
+ * scheduler suspension, so it can never be caught inside malloc), the app
+ * below is resumed with "failed", and the crash is recorded (crash.c).
+ * Its Lua memory is not freed: the state may be half-updated. */
+#define STUCK_MS 6000
+
+UBaseType_t uxTaskMutexesHeldGlyphex(TaskHandle_t xTask);
+
+/* stack_lock held */
+static bool remove_stuck(struct gx_proc *p, uint32_t now)
+{
+    if (p->state != PS_RUNNING || !p->kill || now - p->kill_ms < STUCK_MS || !p->task) return false;
+    UBaseType_t held = uxTaskMutexesHeldGlyphex(p->task);
+    if (held) {
+        if (!p->stuck_logged) {
+            LOGE("%s did not stop %lu s after '%s' and holds %lu kernel lock(s): lowering its priority until it lets go",
+                 p->pkg.id, (unsigned long)((now - p->kill_ms) / 1000), p->kill_reason, (unsigned long)held);
+            p->stuck_logged = true;
+            vTaskPrioritySet(p->task, tskIDLE_PRIORITY);
+        }
+        return false;
+    }
+    LOGE("%s did not stop %lu s after '%s' (stuck in native code?): removing it; %lu KB of its memory stay allocated",
+         p->pkg.id, (unsigned long)((now - p->kill_ms) / 1000), p->kill_reason, (unsigned long)(p->mem / 1024));
+    TaskHandle_t t = p->task;
+    p->task = NULL;
+    vTaskDelete(t);
+    fb_drop_viewport(t);
+    if (!p->error[0])
+        ksnprintf(p->error, sizeof(p->error), "%s stopped responding and was removed by the system (%s)", p->pkg.name,
+                  p->kill_reason);
+    crash_record(p->pkg.id, p->error);
+    p->L = NULL;
+    p->zip = NULL;                     /* leaked with the Lua state */
+    p->state = PS_FAILED;
+    return true;
+}
+
+/* A package's native library called abort(), exit() or failed an assert
+ * (native.c maps those here). Stop that package - or, for a library's own
+ * worker thread, just that thread - and keep the system running. */
+void runtime_native_fault(const char *what)
+{
+    TaskHandle_t me = xTaskGetCurrentTaskHandle();
+    LOGE("native code fault in task '%s': %s", pcTaskGetName(NULL), what);
+    kmutex_lock(&stack_lock);
+    struct gx_proc *owner = NULL;
+    for (int i = 0; i < nstack; i++) if (stack[i]->task == me) owner = stack[i];
+    for (int i = 0; i < nbg; i++) if (bg[i]->task == me) owner = bg[i];
+    if (owner) {
+        ksnprintf(owner->error, sizeof(owner->error), "a native library failed: %s", what);
+        if (!owner->kill) { ksnprintf(owner->kill_reason, sizeof(owner->kill_reason), "native fault"); owner->kill = true; }
+        owner->kill_ms = uptime_ms() - STUCK_MS;          /* removed at the next session tick */
+    }
+    kmutex_unlock(&stack_lock);
+    struct input_event wake = { .type = EV_NONE };
+    input_post(&wake);
+    if (!owner && uxTaskMutexesHeldGlyphex(NULL) == 0) {
+        LOGE("the thread '%s' is stopped; the rest of the system keeps running", pcTaskGetName(NULL));
+        fb_drop_viewport(me);
+        vTaskDelete(NULL);
+    }
+    for (;;) vTaskSuspend(NULL);       /* a package task: the session removes it */
 }
 
 /* Remove finished processes; returns true if the stack changed. */
@@ -744,6 +830,9 @@ uint32_t session_tick(void)
     }
     /* Hung processes: busy (not waiting for events) for too long. */
     kmutex_lock(&stack_lock);
+    bool removed = false;
+    for (int i = 0; i < nstack; i++) removed |= remove_stuck(stack[i], now);
+    for (int i = 0; i < nbg; i++) removed |= remove_stuck(bg[i], now);
     for (int i = 0; i < nstack; i++) {
         struct gx_proc *p = stack[i];
         uint32_t limit = i == nstack - 1 ? HANG_FG_MS : HANG_BG_MS;
@@ -754,6 +843,7 @@ uint32_t session_tick(void)
         }
     }
     kmutex_unlock(&stack_lock);
+    if (removed) { reap(); next = 50; }
     /* Auto sleep / power off. */
     if (nstack && !sleeping) {
         int mins = settings_get_int("power.sleep_after", 10);

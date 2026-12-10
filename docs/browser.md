@@ -122,10 +122,37 @@ HTML) and Bing.
   CSS engine. When a page looks script-only and shows nothing, the browser
   offers reader view or an archived copy from the Wayback Machine.
 - **Browser checks** ("checking your browser"): simple JavaScript challenges
-  (a computed answer, a cookie, a reload) can pass now; DDoS-Guard's check
-  script ran without errors in tests against a local copy. Checks that rely
-  on deep fingerprinting (Cloudflare Turnstile, some others) may still refuse
-  it. This was not tested against the live services.
+  (a computed answer, a cookie, a reload) can pass. Checks that rely on deep
+  fingerprinting (Cloudflare Turnstile, some others) may still refuse it.
+
+### DDoS-Guard (e.g. Anna's Archive searches), from the 0.6.1 device logs
+
+What happens: a search gets `403` and DDoS-Guard's JavaScript check
+(`/.well-known/ddos-guard/js-challenge/`, `check.ddos-guard.net/check.js`).
+On the Kobo it ran completely - fingerprint POST to `/.well-known/ddos-guard/mark/`,
+the `mark/ws` WebSocket, the `id` cookies - and the server still answered `403`
+and escalated to its picture CAPTCHA (`ddg-captcha-page`). So the server
+judged the browser a bot from what it measured, not because a script failed.
+
+Why it thinks so (most likely first; DDoS-Guard does not publish its rules):
+
+1. **TLS and HTTP fingerprint**: the browser says it is Chrome, but its TLS
+   handshake is mbedTLS's (no GREASE values, a different set and order of
+   extensions) and it speaks only HTTP/1.1, while every real Chrome offers
+   HTTP/2. A "Chrome" whose handshake does not look like Chrome is the
+   classic bot signal; the same PC with curl got only the JS check.
+2. **An old version**: the user agent said Chrome 131 (late 2024); 0.7.0 says 143.
+3. **JavaScript fingerprint**: no WebGL, one CPU core, a 1072×1448 screen,
+   a simple canvas - plausible for a cheap device, but unusual.
+
+Making the handshake and HTTP/2 look exactly like Chrome would be a large
+engine change (and an arms race). Instead, since 0.7.0, the CAPTCHA that
+DDoS-Guard offers people is shown in the page itself (its checkbox lives in
+an iframe this engine cannot run): the browser fetches the picture from the
+site's own `/.well-known/ddos-guard/ddgc`, you type the letters, the answer
+goes to `/ddgcr` exactly as the iframe would send it, and the page reloads
+(js_prelude.js, "site compatibility"). Tested against a local mock of these
+endpoints; not yet against the live site.
 - **AVIF images** are not decoded; SVG is not drawn.
 - No video, audio, web fonts, CSS transforms, animations or `position:
   sticky` behaviour.

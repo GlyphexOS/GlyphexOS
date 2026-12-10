@@ -20,6 +20,7 @@
 #include <glyphex/frontlight.h>
 #include <glyphex/vfs.h>
 #include <glyphex/kernel.h>
+#include <glyphex/soc.h>
 
 #include <stdlib.h>
 #include <string.h>
@@ -34,6 +35,9 @@ static uint64_t file_size;
 static struct blockdev *disk;
 static unsigned boot_no;
 static char sector_buf[512];
+static char prev_reason[160];         /* the previous boot's panic, for a notification */
+
+const char *panic_previous_reason(void) { return prev_reason[0] ? prev_reason : NULL; }
 
 void panic_log_prepare(struct ext2_fs *fs, struct blockdev *bd, unsigned boot_number)
 {
@@ -46,6 +50,11 @@ void panic_log_prepare(struct ext2_fs *fs, struct blockdev *bd, unsigned boot_nu
     if (n > 0) {
         head[n] = '\0';
         if (!strncmp(head, "GLYPHEXOS PANIC", 15)) {
+            const char *why = head + 15;
+            if (*why == ':') why++;
+            while (*why == ' ') why++;
+            size_t rl = strcspn(why, "\n");
+            ksnprintf(prev_reason, sizeof(prev_reason), "%.*s", (int)(rl < sizeof(prev_reason) - 1 ? rl : sizeof(prev_reason) - 1), why);
             char copy[64];
             ksnprintf(copy, sizeof(copy), "/var/log/crash-%04u.log", boot_number - 1);
             LOGW("the previous boot crashed; report saved as %s. First lines:", copy);
@@ -173,10 +182,18 @@ static void show_message(const char *reason)
     }
     fb_text_centered(w / 2, h / 2 + 170, &font_small, "Report saved to /var/log/panic.log",
                      GRAY_LIGHT, GRAY_BLACK);
-    fb_text_centered(w / 2, h / 2 + 205, &font_small, "Press the power button to power off.",
-                     GRAY_LIGHT, GRAY_BLACK);
+    fb_text_centered(w / 2, h / 2 + 205, &font_small, uptime_ms() > 60000 ?
+                     "Restarting in 15 s. Press the power button to power off." :
+                     "Press the power button to power off.", GRAY_LIGHT, GRAY_BLACK);
     fb_flush(WF_MODE_GC16, false);
     epdc_power_off_idle();
+}
+
+static void restart(void)
+{
+    frontlight_off();
+    epdc_power_off_idle();
+    soc_reboot();
 }
 
 static void power_off(void)
@@ -192,6 +209,7 @@ void panic_hooks_install(void)
         .show_message = show_message,
         .power_button_pressed = power_button_pressed,
         .power_off = power_off,
+        .restart = restart,
     };
     panic_set_hooks(&h);
 }

@@ -12,6 +12,7 @@ void system_restart(void) __attribute__((noreturn));
 #include <glyphex/ui.h>
 #include <glyphex/gfx.h>
 #include <glyphex/fb.h>
+#include <glyphex/frontlight.h>
 #include <glyphex/epdc.h>
 #include <glyphex/packages.h>
 #include <glyphex/settings.h>
@@ -163,8 +164,14 @@ void hwstatus_screen(void)
         if (ev.type == EV_POWER_RESTART) system_restart();
         if (ev.type == EV_BATTERY) { bootscreen_update_battery(); continue; }
         if (ev.type != EV_TOUCH_DOWN) continue;
-        const struct button *t = bootscreen_test_button(), *b = bootscreen_back_button();
-        if (ui_hit(&t->r, ev.x, ev.y, 20) || ui_hit_any_orientation(&t->r, ev.raw_x, ev.raw_y, 20)) {
+        const struct button *t = bootscreen_test_button(), *b = bootscreen_back_button(), *l = bootscreen_light_button();
+        if (ui_hit(&l->r, ev.x, ev.y, 10) || ui_hit_any_orientation(&l->r, ev.raw_x, ev.raw_y, 10)) {
+            ui_draw_button(l, true);
+            fb_refresh_sync(FB_FAST);
+            frontlight_self_test();             /* warm, then cold, up and down; logged */
+            ui_draw_button(l, false);
+            fb_refresh_sync(FB_FAST);
+        } else if (ui_hit(&t->r, ev.x, ev.y, 10) || ui_hit_any_orientation(&t->r, ev.raw_x, ev.raw_y, 10)) {
             ui_draw_button(t, true);
             fb_refresh_sync(FB_FAST);
             touchtest_run();

@@ -117,6 +117,32 @@ struct bible {
 static struct bible *loaded;
 static char data_dir[256] = "/home/reader/.local/share/org.glyphex.bible";
 
+/* "GEN 1:2 text": the book code, chapter and verse of a line, and where the
+ * text starts (*k). Not sscanf: newlib's sscanf takes strlen() of its whole
+ * input on every call, and the input here is the rest of a 7 MB file - one
+ * sscanf per verse made opening a Bible take many minutes on the device
+ * (0.6.1 "not responding"). Returns false if the line is not a verse. */
+static bool verse_ref(const char *line, const char *end, char code[8], int *c, int *v, int *k)
+{
+    const char *p = line;
+    int n = 0;
+    while (p < end && *p != ' ' && *p != '\t' && *p != '\n' && n < 7) code[n++] = *p++;
+    code[n] = 0;
+    if (!n || p >= end || (*p != ' ' && *p != '\t')) return false;
+    while (p < end && (*p == ' ' || *p == '\t')) p++;
+    if (p >= end || !isdigit((unsigned char)*p)) return false;
+    int cv = 0;
+    while (p < end && isdigit((unsigned char)*p)) cv = cv * 10 + (*p++ - '0');
+    if (p >= end || *p != ':') return false;
+    p++;
+    if (p >= end || !isdigit((unsigned char)*p)) return false;
+    int vv = 0;
+    while (p < end && isdigit((unsigned char)*p)) vv = vv * 10 + (*p++ - '0');
+    while (p < end && (*p == ' ' || *p == '\t')) p++;
+    *c = cv; *v = vv; *k = (int)(p - line);
+    return true;
+}
+
 static struct bible *bible_load(const char *id, char *err, size_t errlen)
 {
     for (struct bible *b = loaded; b; b = b->next) if (!strcmp(b->id, id)) return b;
@@ -140,7 +166,7 @@ static struct bible *bible_load(const char *id, char *err, size_t errlen)
         if (!nl) nl = t + n;
         char code[8];
         int c, v, k = 0;
-        if (sscanf(line, "%7s %d:%d %n", code, &c, &v, &k) < 3 || k == 0) continue;
+        if (!verse_ref(line, nl, code, &c, &v, &k)) continue;
         int bi = book_index(code);
         if (bi < 0 || c <= 0 || v < 0) continue;
         struct verse *x = &b->vs[b->nv];
@@ -468,6 +494,7 @@ static int b_words(lua_State *L)
 struct xref { uint8_t fb, tb, tb2, pad; uint16_t fc, fv, tc, tv, tc2, tv2; int16_t votes; };
 static struct xref *xr;
 static int nxr;
+static volatile bool reload_study;       /* set by an import thread: drop xr / sg on the Lua thread */
 
 static int xr_cmp(const void *a, const void *b)
 {
@@ -543,7 +570,7 @@ static int import_xrefs(const char *zip_path, char *err, size_t errlen)
     snprintf(path, sizeof(path), "%s/xrefs.bin", dir);
     int r = dl_write_file(path, a, sizeof(*a) * (size_t)k);
     free(a);
-    free(xr); xr = NULL; nxr = 0;
+    reload_study = true;                 /* the Lua thread drops the old table (l_status) */
     if (r < 0) { snprintf(err, errlen, "cannot write the cross references"); return -1; }
     return k;
 }
@@ -742,7 +769,7 @@ static int import_vpl(const char *zip_path, const char *out_path, char *err, siz
         while (e > line && (e[-1] == '\r' || e[-1] == ' ')) e--;
         char code[8];
         int c, v, k = 0;
-        if (sscanf(line, "%7s %d:%d %n", code, &c, &v, &k) < 3 || !k) continue;
+        if (!verse_ref(line, nl, code, &c, &v, &k)) continue;
         int bi = book_index(code);
         if (bi < 0) continue;
         if (line + k >= e) continue;                         /* empty verse */
@@ -886,8 +913,7 @@ static int import_usfm(const char *zip_path, const char *out_path, char *err, si
         }
     zip_close(z);
     if (verses < 10) { dlb_free(&out); snprintf(err, errlen, "no verses found in the USFM files"); return -1; }
-    mkdir_of(out_path);
-    bible_unload(strrchr(out_path, '/') ? strrchr(out_path, '/') + 1 : out_path);
+    mkdir_of(out_path);                  /* the caller forgets the old text (C.forget) */
     int r = dl_write_file(out_path, out.p, out.len);
     dlb_free(&out);
     if (r < 0) { snprintf(err, errlen, "cannot write to the card (full?)"); return -1; }
@@ -906,6 +932,8 @@ struct job {
 };
 static struct job *jobs;
 static int next_job = 1;
+
+static void drop_study_tables(void);
 
 static int get_to_file(struct job *j)
 {
@@ -1060,6 +1088,7 @@ static int l_download(lua_State *L)
 static int l_status(lua_State *L)
 {
     int id = (int)luaL_checkinteger(L, 1);
+    drop_study_tables();
     for (struct job *j = jobs; j; j = j->next)
         if (j->id == id) {
             lua_pushstring(L, j->state == 0 ? "running" : j->state == 1 ? "done" : "failed");
@@ -1071,20 +1100,21 @@ static int l_status(lua_State *L)
     return 0;
 }
 
-/* import(kind, zip_or_file, out) kind = "vpl" | "usfm" | "xrefs" | "strongs" */
-static int l_import(lua_State *L)
+/* The imports: kind = "vpl" | "usfm" | "xrefs" | "strongs". Returns the
+ * number of verses / entries, or -1 with err. Runs on a worker thread
+ * (import_start), so it must not touch the tables the Lua thread reads:
+ * loaded Bibles are forgotten by the caller, study tables via reload_study. */
+static int do_import(const char *kind, const char *src, const char *out, char *err, size_t errlen)
 {
-    const char *kind = luaL_checkstring(L, 1), *src = luaL_checkstring(L, 2), *out = luaL_optstring(L, 3, "");
-    char err[160] = "";
     int r = -1;
-    if (!strcmp(kind, "vpl")) { r = import_vpl(src, out, err, sizeof(err)); if (r > 0) { const char *id = strrchr(out, '/'); if (id) { char x[64]; snprintf(x, sizeof(x), "%s", id + 1); char *dot = strrchr(x, '.'); if (dot) *dot = 0; bible_unload(x); } } }
-    else if (!strcmp(kind, "usfm")) r = import_usfm(src, out, err, sizeof(err));
-    else if (!strcmp(kind, "xrefs")) r = import_xrefs(src, err, sizeof(err));
+    if (!strcmp(kind, "vpl")) r = import_vpl(src, out, err, errlen);
+    else if (!strcmp(kind, "usfm")) r = import_usfm(src, out, err, errlen);
+    else if (!strcmp(kind, "xrefs")) r = import_xrefs(src, err, errlen);
     else if (!strcmp(kind, "strongs")) {
         /* src: two .js files separated by '|' */
         char a[400], b2[400];
         const char *bar = strchr(src, '|');
-        if (!bar) { lua_pushnil(L); lua_pushstring(L, "two files needed"); return 2; }
+        if (!bar) { snprintf(err, errlen, "two files needed"); return -1; }
         snprintf(a, sizeof(a), "%.*s", (int)(bar - src), src);
         snprintf(b2, sizeof(b2), "%s", bar + 1);
         struct dlbuf o = { 0 };
@@ -1092,7 +1122,7 @@ static int l_import(lua_State *L)
         for (int k = 0; k < 2; k++) {
             size_t n;
             char *js = dl_read_file(k ? b2 : a, &n, 16 << 20);
-            if (!js) { snprintf(err, sizeof(err), "cannot read %s", k ? b2 : a); r = -1; break; }
+            if (!js) { snprintf(err, errlen, "cannot read %s", k ? b2 : a); r = -1; break; }
             r += import_strongs_js(js, n, &o);
             free(js);
         }
@@ -1101,13 +1131,67 @@ static int l_import(lua_State *L)
             snprintf(dir, sizeof(dir), "%s/study", data_dir);
             dl_mkdirs(dir);
             snprintf(path, sizeof(path), "%s/strongs.tsv", dir);
-            if (dl_write_file(path, o.p, o.len) < 0) { r = -1; snprintf(err, sizeof(err), "cannot write to the card"); }
-            free(sg); free(sg_text); sg = NULL; sg_text = NULL; nsg = 0;
-        } else if (r == 0) { r = -1; snprintf(err, sizeof(err), "no entries found"); }
+            if (dl_write_file(path, o.p, o.len) < 0) { r = -1; snprintf(err, errlen, "cannot write to the card"); }
+            reload_study = true;
+        } else if (r == 0) { r = -1; snprintf(err, errlen, "no entries found"); }
         dlb_free(&o);
-    }
-    if (r < 0) { lua_pushnil(L); lua_pushstring(L, err[0] ? err : "import failed"); return 2; }
+    } else snprintf(err, errlen, "unknown import '%s'", kind);
+    if (r < 0 && !err[0]) snprintf(err, errlen, "import failed");
+    return r;
+}
+
+static void drop_study_tables(void)
+{
+    if (!reload_study) return;
+    reload_study = false;
+    free(xr); xr = NULL; nxr = 0;
+    free(sg); free(sg_text); sg = NULL; sg_text = NULL; nsg = 0;
+}
+
+/* import(kind, src, out) -> count | nil, err  (blocking: small files only) */
+static int l_import(lua_State *L)
+{
+    char err[160] = "";
+    int r = do_import(luaL_checkstring(L, 1), luaL_checkstring(L, 2), luaL_optstring(L, 3, ""), err, sizeof(err));
+    drop_study_tables();
+    if (r < 0) { lua_pushnil(L); lua_pushstring(L, err); return 2; }
     lua_pushinteger(L, r);
+    return 1;
+}
+
+/* import_start(kind, src, out) -> job id; then status(id): "running" |
+ * "done" (done = count) | "failed" (err). A whole Bible takes many seconds
+ * on the device: on the Lua thread it was stopped as "not responding". */
+struct import_job { struct job *j; char kind[16], src[820], out[400]; };
+
+static void import_thread(void *arg)
+{
+    struct import_job *ij = arg;
+    char err[160] = "";
+    int r = do_import(ij->kind, ij->src, ij->out, err, sizeof(err));
+    snprintf(ij->j->err, sizeof(ij->j->err), "%s", err);
+    ij->j->done = r;
+    ij->j->state = r < 0 ? 2 : 1;
+    free(ij);
+}
+
+static int l_import_start(lua_State *L)
+{
+    struct job *j = calloc(1, sizeof(*j));
+    struct import_job *ij = calloc(1, sizeof(*ij));
+    if (!j || !ij) { free(j); free(ij); return luaL_error(L, "out of memory"); }
+    j->id = next_job++;
+    j->size = -1;
+    ij->j = j;
+    snprintf(ij->kind, sizeof(ij->kind), "%s", luaL_checkstring(L, 1));
+    snprintf(ij->src, sizeof(ij->src), "%s", luaL_checkstring(L, 2));
+    snprintf(ij->out, sizeof(ij->out), "%s", luaL_optstring(L, 3, ""));
+    j->next = jobs;
+    jobs = j;
+    if (dl_thread(import_thread, "bible-import", 24576, ij) < 0) {
+        j->state = 2; snprintf(j->err, sizeof(j->err), "no thread"); free(ij);
+    }
+    lua_pushinteger(L, j->id);
     return 1;
 }
 
@@ -1141,7 +1225,7 @@ GX_EXPORT int luaopen_biblecore(lua_State *L)
     lua_pop(L, 1);
     static const luaL_Reg f[] = {
         { "open", l_open }, { "close", l_close }, { "xrefs", l_xrefs }, { "strongs", l_strongs },
-        { "download", l_download }, { "status", l_status }, { "import", l_import }, { "book_names", l_book_names },
+        { "download", l_download }, { "status", l_status }, { "import", l_import }, { "import_start", l_import_start }, { "book_names", l_book_names },
         { NULL, NULL } };
     luaL_newlib(L, f);
     return 1;

@@ -139,8 +139,8 @@ static void add_anchor(struct lctx *c, struct node *n, int y)
     c->anchors[c->nanch++] = (struct anchor){ n, c->L->nitems, y };
 }
 
-struct mark { int items, lines, clips, anch; };
-static struct mark mark_now(struct lctx *c) { return (struct mark){ c->L->nitems, c->L->nlines, c->L->nclips, c->nanch }; }
+struct mark { int items, lines, clips, anch, boxes; };
+static struct mark mark_now(struct lctx *c) { return (struct mark){ c->L->nitems, c->L->nlines, c->L->nclips, c->nanch, c->L->nboxes }; }
 
 static void translate(struct lctx *c, struct mark m, int dx, int dy)
 {
@@ -154,6 +154,9 @@ static void translate(struct lctx *c, struct mark m, int dx, int dy)
     for (int i = m.lines; i < L->nlines; i++) { L->line_tops[i] += dy; L->line_bottoms[i] += dy; }
     for (int i = m.clips; i < L->nclips; i++) { L->clips[i].x += dx; L->clips[i].y += dy; }
     for (int i = m.anch; i < c->nanch; i++) c->anchors[i].y += dy;
+    /* the element boxes too: hit tests (taps on buttons) and getBoundingClientRect
+     * of inline-blocks used their provisional position (0, 0) before 0.6.2 */
+    for (int i = m.boxes; i < L->nboxes; i++) { L->boxes[i].x += dx; L->boxes[i].y += dy; }
 }
 
 /* text gray on the current background (E Ink: keep body text dark) */
@@ -842,10 +845,15 @@ static int emit_line(struct lctx *c, struct iline *l, int a, int b, int x, int y
             int end_items = i + 1 < l->n ? -1 : -1;
             (void)end_items;
             /* atoms are emitted in order; the next atom's mark bounds this one */
-            int lim_items = l->end.items, lim_lines = l->end.lines, lim_clips = l->end.clips, lim_anch = l->end.anch;
+            int lim_items = l->end.items, lim_lines = l->end.lines, lim_clips = l->end.clips, lim_anch = l->end.anch,
+                lim_boxes = l->end.boxes;
             for (int k = i + 1; k < l->n; k++) if (l->it[k].kind == IT_ATOM) {
-                lim_items = l->it[k].m.items; lim_lines = l->it[k].m.lines; lim_clips = l->it[k].m.clips; lim_anch = l->it[k].m.anch; break;
+                lim_items = l->it[k].m.items; lim_lines = l->it[k].m.lines; lim_clips = l->it[k].m.clips; lim_anch = l->it[k].m.anch;
+                lim_boxes = l->it[k].m.boxes;
+                break;
             }
+            /* element boxes too (taps, getBoundingClientRect): they stayed at (0, 0) before 0.6.2 */
+            for (int k = m.boxes; k < lim_boxes; k++) { Lt->boxes[k].x += dx; Lt->boxes[k].y += dy; }
             for (int k = m.items; k < lim_items; k++) {
                 Lt->items[k].x = (int16_t)(Lt->items[k].x + dx);
                 Lt->items[k].y += dy;
@@ -1883,10 +1891,13 @@ bool layout_node_rect(struct layout *Lt, const struct node *n, int *x, int *y, i
 struct node *layout_node_at(struct layout *Lt, int x, int y)
 {
     if (!Lt) return NULL;
+    struct node *item = NULL;
     for (int i = Lt->nitems - 1; i >= 0; i--) {
         const struct ditem *d = &Lt->items[i];
-        if (d->src && x >= d->x && x < d->x + d->w && y >= d->y && y < d->y + d->h)
-            return d->src->type == N_TEXT ? d->src->parent : d->src;
+        if (d->src && x >= d->x && x < d->x + d->w && y >= d->y && y < d->y + d->h) {
+            item = d->src->type == N_TEXT ? d->src->parent : d->src;
+            break;
+        }
     }
     struct node *best = NULL;
     long long area = 1LL << 62;
@@ -1897,7 +1908,14 @@ struct node *layout_node_at(struct layout *Lt, int x, int y)
             best = b->n;
         }
     }
-    return best;
+    /* The painted item under the finger may be a container's background while
+     * the finger is on a button inside it, just off the label's text (0.6.1:
+     * taps on buttons went to the surrounding div). Prefer the smallest box
+     * when it lies inside the item's element. */
+    if (item && best && best != item)
+        for (struct node *n = best->parent; n; n = n->parent)
+            if (n == item) return best;
+    return item ? item : best;
 }
 
 void layout_free(struct layout *Lt)

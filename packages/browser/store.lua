@@ -21,10 +21,10 @@ St.ENGINES = {
 
 St.AGENTS = {
   { id = "mobile", name = "Phone (Chrome on Android)",
-    ua = "Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+    ua = "Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36",
     detail = "Phone-sized pages; best layout on this screen" },
   { id = "desktop", name = "Computer (Chrome on Windows)",
-    ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
     detail = "Full desktop pages (small text)" },
   { id = "basic", name = "Honest (GlyphexOS)",
     ua = "Mozilla/5.0 (Linux; GlyphexOS; Kobo Clara HD) GlyphexBrowser/1.0",

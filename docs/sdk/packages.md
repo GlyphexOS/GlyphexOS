@@ -33,6 +33,13 @@ formats = epub, pdf             ; reading managers only: the formats they open (
 topbar = yes                    ; apps: the system top bar above the app (default yes; no = whole screen)
 ```
 
+**Where packages live.** Built-in packages (Atrium, Lectern, Files, App
+Store, Setup) are in `/usr/share/glyphex/packages` and are updated with
+GlyphexOS (docs/updates.md). Everything else is installed by the user into
+`~/Apps`, `~/Homes` or `~/Readers`, usually from the App Store
+(docs/sdk/app-repositories.md). A copy in the user's folders with a higher
+`version` than the built-in one is used instead of it.
+
 **The top bar.** Apps (`type = app` and `files`) get the system top bar
 above their screen, the same one the home manager shows: **Back** (closes
 the app), the app's name, clock, notifications, Wi-Fi, front light and

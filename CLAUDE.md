@@ -103,3 +103,39 @@ glyphexos/
 - Clean application API so third parties can write apps.
 
 Start with the ordered overview in `docs/overview.md` and the hardware documentation. Do not skip waveform extraction or serial console bring-up.
+
+## Releases, updates and the App Store (how to ship)
+
+GlyphexOS updates itself from GitHub; apps come from the App Store. Details:
+docs/updates.md and docs/sdk/app-repositories.md.
+
+- **GitHub**: system releases go to **GlyphexOS/GlyphexOS** (releases tagged
+  `v<version>`); the official app repository is **GlyphexOS/apps**, kept locally
+  at `/home/swight/Documents/GitHub/GlyphexOS-apps` (remote `origin` =
+  GlyphexOS/apps). Devices read
+  `https://github.com/GlyphexOS/GlyphexOS/releases/latest/download/glyphexos-update.ini`
+  and `https://raw.githubusercontent.com/GlyphexOS/apps/main/index.ini`.
+- **Built in** (in the image and in updates, `/usr/share/glyphex/packages`):
+  atrium, lectern, files, store, setup (`SYSTEM_PACKAGES` in tools/mksdimage.py).
+  **Every other package is an app**: it ships only through GlyphexOS-apps.
+- **Changing an app**: bump `version` in its `manifest.ini` (devices only see
+  newer versions), then run `tools/publish.sh`.
+- **New GlyphexOS version**: bump `GLYPHEX_VERSION`/`GLYPHEX_CODENAME`
+  (include/glyphex/kernel.h) and `rootfs/etc/os-release`, write
+  `docs/release-notes/<version>.md` (first paragraph = text shown on the
+  device), run `make test` (includes the updater test), then `tools/publish.sh`.
+- **tools/publish.sh** builds the kernel, `build/release/` (the `.gxu` + `.ini`)
+  and regenerates + commits GlyphexOS-apps. It prints the two publishing
+  commands (`git push` of the apps repo, `gh release create ...`). Pushing and
+  creating releases publish to the world: give the user those exact commands
+  to run (full absolute paths), do not run them yourself unless the user says so.
+- **Never** put proprietary files in a release or the apps repo (Wi-Fi
+  firmware, waveforms, anything from stock-firmware/). mkrelease only packs
+  system files built from this repository.
+- **Flashing**: the user flashes cards themselves. Give them the full command:
+  `sudo /home/swight/Documents/GitHub/GlyphexOS/tools/flash-sd.sh /dev/sda`
+  (check `lsblk` first: the card is a 7.4 GB removable disk in a USB reader).
+  Before flashing over a used card, back up its /var/log into
+  build/device-logs/<date>/. `make image` = system only (apps via the store);
+  `make image WITH_APPS=1` also preinstalls every app.
+

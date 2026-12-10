@@ -46,10 +46,7 @@ local function details(p)
   if not p.valid then text = text .. "\n\nCannot start: " .. (p.error or "unknown problem") end
   local buttons = { { label = "Close" } }
   if p.valid then
-    buttons[2] = { label = "Open", on_tap = function()
-      local ok, err = gx.packages.launch(p.id)
-      if not ok then ui.toast(err) end
-    end }
+    buttons[2] = { label = "Open", on_tap = function() ui.launch(p.id) end }
   end
   ui.dialog{ title = p.name, text = text, buttons = buttons }
 end
@@ -63,13 +60,21 @@ function Empty:draw_self()
   local fb, f = ui.font(40, true), ui.font(28, false)
   local t = "No apps installed"
   S.text((self.w - fb:width(t)) // 2, cy + 200, t, fb)
-  S.text_wrap(A.M + 60, cy + 270, "Copy app packages (.gxa files) into /home/reader/Apps on the SD "
-    .. "card. docs/sdk explains how to make your own.", f, self.w - 2 * A.M - 120, 4, 4, ui.DARK)
+  S.text_wrap(A.M + 60, cy + 270, "Get apps in the App Store, or copy app packages (.gxa files) into "
+    .. ((gx.paths and gx.paths.apps) or "Apps") .. " on the SD card.", f, self.w - 2 * A.M - 120, 4, 4, ui.DARK)
 end
 
 local function build()
   local c = A.CONTENT
-  local list = gx.packages.list("app")
+  -- every app except the one-time setup; the App Store first (where apps come from)
+  local list = {}
+  for _, p in ipairs(gx.packages.list("app")) do
+    if p.id ~= "org.glyphex.setup" then list[#list + 1] = p end
+  end
+  table.sort(list, function(x, y)
+    if (x.id == "org.glyphex.store") ~= (y.id == "org.glyphex.store") then return x.id == "org.glyphex.store" end
+    return x.name:lower() < y.name:lower()
+  end)
   M.view = ui.View{ x = c.x, y = c.y, w = c.w, h = c.h, bg = ui.WHITE }
   if #list == 0 then
     M.view:add(Empty{ x = c.x, y = c.y, w = c.w, h = c.h })
@@ -85,11 +90,7 @@ local function build()
       details(item)
       return
     end
-    local ok, err = gx.packages.launch(item.id)
-    if not ok then
-      p:redraw("text")
-      ui.toast(err or "Cannot open " .. item.name)
-    end
+    if not ui.launch(item.id) then p:redraw("text") end
   end
   pager.on_long_press = function(p, x, y)
     local first = (p.page - 1) * p:per_page()

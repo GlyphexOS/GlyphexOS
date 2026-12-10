@@ -3,6 +3,8 @@
  * and package-declared settings (docs/sdk/lua-api.md).
  */
 #define LOG_TAG "runtime"
+#include <glyphex/https.h>
+#include <glyphex/update.h>
 #include "runtime_internal.h"
 #include <glyphex/wifi.h>
 #include <glyphex/ftp.h>
@@ -335,8 +337,105 @@ static int dc_word(lua_State *L)
     return 1;
 }
 
+/* ------------------------------------------------------------ gx.net: the system's HTTP(S) client */
+
+/* gx.net.get(url, [{ to = path, sha256 = hex, max = bytes }]) -> id
+ * Downloads in the background; a GXE_ASYNC event (id, key "net") arrives
+ * when it ends. Without 'to' the body is kept in memory (max 2 MiB). */
+static int nt_get(lua_State *L)
+{
+    const char *url = luaL_checkstring(L, 1);
+    const char *to = NULL, *sha = NULL;
+    size_t max = 0;
+    if (lua_istable(L, 2)) {
+        lua_getfield(L, 2, "to"); to = lua_tostring(L, -1); lua_pop(L, 1);
+        lua_getfield(L, 2, "sha256"); sha = lua_tostring(L, -1); lua_pop(L, 1);
+        lua_getfield(L, 2, "max"); max = (size_t)lua_tointeger(L, -1); lua_pop(L, 1);
+    }
+    if (strncmp(url, "https://", 8) && strncmp(url, "http://", 7) && strncmp(url, "file://", 7))
+        return luaL_error(L, "gx.net.get: only http(s) addresses");
+    int id = https_job_start(url, to, sha, max);
+    if (id < 0) { lua_pushnil(L); lua_pushstring(L, "out of memory"); return 2; }
+    lua_pushinteger(L, id);
+    return 1;
+}
+
+/* gx.net.status(id) -> { state = "running"|"done"|"failed", done, total, status, error, body } | nil */
+static int nt_status(lua_State *L)
+{
+    int state, status;
+    int64_t done, total;
+    char err[160];
+    char *body = NULL;
+    size_t blen = 0;
+    if (!https_job_status((int)luaL_checkinteger(L, 1), &state, &done, &total, &status, err, sizeof(err), &body, &blen))
+        return 0;
+    lua_createtable(L, 0, 6);
+    SETF_S("state", state == HJ_RUNNING ? "running" : state == HJ_DONE ? "done" : "failed");
+    SETF_I("done", done);
+    SETF_I("total", total);
+    SETF_I("status", status);
+    SETF_S("error", err);
+    if (body) { lua_pushlstring(L, body, blen); lua_setfield(L, -2, "body"); free(body); }
+    return 1;
+}
+
+static int nt_cancel(lua_State *L) { https_job_cancel((int)luaL_checkinteger(L, 1)); return 0; }
+static int nt_forget(lua_State *L) { https_job_forget((int)luaL_checkinteger(L, 1)); return 0; }
+static int nt_online(lua_State *L) { lua_pushboolean(L, https_online()); return 1; }
+static int nt_sha256(lua_State *L)
+{
+    char h[65];
+    if (https_sha256_file(luaL_checkstring(L, 1), h) < 0) return 0;
+    lua_pushstring(L, h);
+    return 1;
+}
+
+/* ------------------------------------------------------------ gx.update: system updates */
+
+static int up_status(lua_State *L)
+{
+    struct update_info u;
+    update_get(&u);
+    lua_createtable(L, 0, 10);
+    SETF_S("state", update_state_name(u.state));
+    SETF_S("current", u.current);
+    SETF_S("latest", u.latest);
+    SETF_S("name", u.name);
+    SETF_S("notes", u.notes);
+    SETF_I("size", u.size);
+    SETF_I("done", u.done);
+    SETF_I("last_check", u.last_check);
+    SETF_S("error", u.error);
+    return 1;
+}
+static int up_check(lua_State *L) { lua_pushboolean(L, update_check(true) == 0); return 1; }
+static int up_download(lua_State *L) { lua_pushboolean(L, update_download() == 0); return 1; }
+static int up_install(lua_State *L)
+{
+    char err[200];
+    if (update_request_install(err, sizeof(err)) < 0) { lua_pushnil(L); lua_pushstring(L, err); return 2; }
+    lua_pushboolean(L, 1);
+    return 1;
+}
+static int up_compare(lua_State *L)
+{
+    lua_pushinteger(L, version_compare(luaL_checkstring(L, 1), luaL_checkstring(L, 2)));
+    return 1;
+}
+
 void lapi_net_open(lua_State *L)
 {
+    static const luaL_Reg net[] = {
+        { "get", nt_get }, { "status", nt_status }, { "cancel", nt_cancel }, { "forget", nt_forget },
+        { "online", nt_online }, { "sha256", nt_sha256 }, { NULL, NULL } };
+    luaL_newlib(L, net);
+    lua_setfield(L, -2, "net");
+    static const luaL_Reg upd[] = {
+        { "status", up_status }, { "check", up_check }, { "download", up_download }, { "install", up_install },
+        { "compare", up_compare }, { NULL, NULL } };
+    luaL_newlib(L, upd);
+    lua_setfield(L, -2, "update");
     static const luaL_Reg dictf[] = {
         { "list", dc_list }, { "lookup", dc_lookup }, { "prefix", dc_prefix }, { "rescan", dc_rescan },
         { "browse", dc_browse }, { "word", dc_word },

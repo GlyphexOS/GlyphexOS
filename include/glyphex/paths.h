@@ -4,8 +4,23 @@
 #ifndef GLYPHEX_PATHS_H
 #define GLYPHEX_PATHS_H
 
+#include <stdbool.h>
+#include <stddef.h>
+
+/* The user's home is /home/<name>: gx_home() (userspace/system/user.c). The
+ * GX_*_DIR macros below spell the default /home/reader; files opened through
+ * them still reach the real home (the VFS maps /home/reader to it), but
+ * anything shown to the user or used as a key (book paths) must come from
+ * gx_home() / gx_books_dir(). */
 #define GX_USER          "reader"
-#define GX_HOME          "/home/reader"
+#define GX_HOME_DEFAULT  "/home/reader"
+#define GX_HOME          GX_HOME_DEFAULT
+const char *gx_user(void);
+const char *gx_home(void);
+const char *gx_books_dir(void);
+bool        gx_valid_user_name(const char *name);
+void        user_init(void);
+int         user_set_name(const char *name, char *err, size_t errlen);
 #define GX_BOOKS_DIR     GX_HOME "/Books"          /* books, comics, documents (any supported format) */
 #define GX_APPS_DIR      GX_HOME "/Apps"           /* installed apps (*.gxa) */
 #define GX_HOMES_DIR     GX_HOME "/Homes"          /* installed home managers (*.gxa) */
@@ -22,6 +37,7 @@
 #define GX_LUA_LIB_DIR   "/usr/lib/glyphex/lua"    /* system Lua modules (ui, ...) */
 #define GX_SHARE_DIR     "/usr/share/glyphex"      /* system assets */
 #define GX_STATE_DIR     "/var/lib/glyphex"        /* system state (boot count, last crash) */
+#define GX_SYS_PACKAGES_DIR "/usr/share/glyphex/packages"  /* built-in packages (home, reader, files, store): updated with the system */
 
 #define GX_PACKAGE_EXT   ".gxa"
 #define GX_API_LEVEL     2         /* 2: reading managers, gx.doc, gx.reader, TrueType fonts */

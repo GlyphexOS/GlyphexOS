@@ -1060,7 +1060,11 @@ static void ui_event(struct js_page *jp, const struct js_ui_ev *e)
             JSValue w = js_wrap(jp, n);
             JSValue init = JS_NewObject(ctx);
             JS_SetPropertyStr(ctx, init, "bubbles", JS_TRUE);
-            JSValue r = js_call_dispatch(jp, w, "input", JS_DupValue(ctx, init));
+            /* js_call_dispatch borrows init (it does not take ownership): the
+             * JS_DupValue here leaked one object per edited form field, and
+             * QuickJS's leak check then stopped the system when the page
+             * closed (0.6.1 kernel panic after typing on Anna's Archive) */
+            JSValue r = js_call_dispatch(jp, w, "input", init);
             JS_FreeValue(ctx, r);
             r = js_call_dispatch(jp, w, "change", init);
             JS_FreeValue(ctx, r);

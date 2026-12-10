@@ -115,5 +115,7 @@ int  vfs_closedir(vfs_dir_t *dir);
 ssize_t vfs_read_file(const char *path, void *buf, size_t max);   /* whole small file */
 int     vfs_write_file(const char *path, const void *buf, size_t len, bool append);
 int     vfs_normalize(const char *in, char *out, size_t outlen);   /* absolute, no . or .. */
+int     vfs_remove_tree(const char *path);                          /* rm -r */
+void    vfs_set_home_alias(const char *real_home);   /* /home/reader/... -> real_home/... (user.c) */
 
 #endif

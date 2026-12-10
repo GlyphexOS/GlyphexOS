@@ -41,14 +41,26 @@ def run(*cmd):
     subprocess.run(cmd, check=True)
 
 
-def install_user_files(staging):
-    """Bundled packages into ~/Homes and ~/Apps, books into ~/Books."""
+# Packages built into the system (/usr/share/glyphex/packages): updated with
+# GlyphexOS, never removed. Every other package is an app from the App Store
+# (GlyphexOS/apps, tools/mkappsrepo.py) and lives in the user's ~/Apps.
+SYSTEM_PACKAGES = ("atrium", "lectern", "files", "store", "setup")
+
+# System paths that belong to the user: in the image, never in an update.
+USER_OWNED = ("etc/glyphex.conf", "etc/hostname", "etc/fstab")
+
+
+def stage_system(staging, kernel):
+    """Everything GlyphexOS owns (what a system update replaces): the rootfs
+    skeleton, kernel copy, fonts, dictionary and the built-in packages.
+    Writes usr/share/glyphex/system-files.txt. Nothing proprietary."""
     sys.path.insert(0, str(REPO / "tools"))
     import gxpack
-    home = staging / "home" / "reader"
-    for sub in ("Books", "Apps", "Homes", "Readers", "Fonts", "Notes", "Notes/Books", "Sketches", "Dictionaries",
-                ".config", ".local/share", ".cache"):
-        (home / sub).mkdir(parents=True, exist_ok=True)
+    shutil.copytree(REPO / "rootfs", staging, symlinks=True, dirs_exist_ok=True)
+    for keep in staging.rglob(".keep"):
+        keep.unlink()
+    (staging / "boot").mkdir(exist_ok=True)
+    shutil.copy(kernel, staging / "boot" / "glyphex.bin")
     # Book fonts (SIL OFL, third_party/fonts) with their licenses.
     fonts = staging / "usr" / "share" / "fonts"
     fonts.mkdir(parents=True, exist_ok=True)
@@ -61,7 +73,38 @@ def install_user_files(staging):
     dict_dst.mkdir(parents=True, exist_ok=True)
     for f in sorted(dict_src.iterdir()):
         shutil.copy(f, dict_dst / f.name)
-    print(f"  dictionary WordNet -> /usr/share/dict/wordnet")
+    print("  dictionary WordNet -> /usr/share/dict/wordnet")
+    pkgdir = staging / "usr" / "share" / "glyphex" / "packages"
+    pkgdir.mkdir(parents=True, exist_ok=True)
+    for name in SYSTEM_PACKAGES:
+        d = REPO / "packages" / name
+        if not (d / "manifest.ini").is_file():
+            die(f"built-in package packages/{name} is missing")
+        m = gxpack.read_manifest(d)
+        gxpack.pack(d, pkgdir / (name + ".gxa"))
+        print(f"  built-in {m['id']} -> /usr/share/glyphex/packages/{name}.gxa")
+    files = []
+    for f in sorted(staging.rglob("*")):
+        rel = f.relative_to(staging).as_posix()
+        if f.is_file() and not f.is_symlink() and not rel.startswith(("home/", "var/", "lib/firmware/")) \
+                and rel not in USER_OWNED:
+            files.append("/" + rel)
+    lst = staging / "usr" / "share" / "glyphex" / "system-files.txt"
+    files.append("/usr/share/glyphex/system-files.txt")
+    lst.write_text("\n".join(files) + "\n")
+    return files
+
+
+def install_user_files(staging, with_apps=False):
+    """What only a freshly flashed card gets: the user's folders, the Wi-Fi
+    firmware from the stock card (proprietary: never in an update), books
+    from the original card, and - for development - the apps."""
+    sys.path.insert(0, str(REPO / "tools"))
+    import gxpack
+    home = staging / "home" / "reader"
+    for sub in ("Books", "Apps", "Homes", "Readers", "Fonts", "Notes", "Notes/Books", "Sketches", "Dictionaries",
+                ".config", ".local/share", ".cache"):
+        (home / sub).mkdir(parents=True, exist_ok=True)
     # Wi-Fi firmware and init tables from the stock driver (tools/extract-wifi.py).
     fw = REPO / "build" / "wifi" / "rtl8189fs.bin"
     subprocess.run([sys.executable, str(REPO / "tools" / "extract-wifi.py"), str(REPO / "stock-firmware" / "rootfs" /
@@ -70,26 +113,24 @@ def install_user_files(staging):
         (staging / "lib" / "firmware").mkdir(parents=True, exist_ok=True)
         shutil.copy(fw, staging / "lib" / "firmware" / "rtl8189fs.bin")
         print("  Wi-Fi firmware -> /lib/firmware/rtl8189fs.bin")
-    folder = {"home": "Homes", "reader": "Readers"}
-    for d in sorted((REPO / "packages").iterdir()):
-        if not (d / "manifest.ini").is_file():
-            continue
-        m = gxpack.read_manifest(d)
-        dest = home / folder.get(m.get("type"), "Apps") / (d.name + ".gxa")
-        gxpack.pack(d, dest)
-        print(f"  package {m['id']} -> /home/reader/{dest.parent.name}/{dest.name}")
+    if with_apps:
+        for d in sorted((REPO / "packages").iterdir()):
+            if d.name in SYSTEM_PACKAGES or not (d / "manifest.ini").is_file():
+                continue
+            m = gxpack.read_manifest(d)
+            dest = home / "Apps" / (d.name + ".gxa")
+            gxpack.pack(d, dest)
+            print(f"  app {m['id']} -> /home/reader/Apps/{dest.name} (--with-apps)")
     # Books from the original card's user partition (the user's own files).
     for book in sorted((REPO / "stock-firmware" / "user-partition").glob("*.epub")):
         shutil.copy(book, home / "Books" / book.name)
         print(f"  book {book.name}")
 
 
-def build_rootfs(staging, kernel, size_mb, out_img):
-    shutil.copytree(REPO / "rootfs", staging, symlinks=True)
-    for keep in staging.rglob(".keep"):
-        keep.unlink()
-    shutil.copy(kernel, staging / "boot" / "glyphex.bin")
-    install_user_files(staging)
+def build_rootfs(staging, kernel, size_mb, out_img, with_apps=False):
+    staging.mkdir(parents=True, exist_ok=True)
+    stage_system(staging, kernel)
+    install_user_files(staging, with_apps)
     # Preallocated early boot log (written directly by drivers/mmc/earlylog.c).
     head = b"(early log: the GlyphexOS kernel has not written here yet)\n"
     (staging / "var" / "log" / "early.log").write_bytes(head + b"\n" * (EARLY_LOG_BYTES - len(head)))
@@ -123,6 +164,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--boot-area", default=str(REPO / "stock-firmware/raw/boot-area.img"))
     ap.add_argument("--rootfs-mb", type=int, default=256)
+    ap.add_argument("--with-apps", action="store_true",
+                    help="also put every app of packages/ into ~/Apps (development; users get apps from the App Store)")
     args = ap.parse_args()
 
     kernel = Path(args.kernel).read_bytes()
@@ -175,7 +218,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         staging = Path(tmp) / "rootfs"
         root_img = Path(tmp) / "root.ext2"
-        build_rootfs(staging, args.kernel, args.rootfs_mb, root_img)
+        build_rootfs(staging, args.kernel, args.rootfs_mb, root_img, args.with_apps)
         first, count = file_extent(root_img, "/var/log/early.log")
         lba, nsect = BOOT_AREA_SECTORS + first * 8, count * 8
         desc = bytearray(SECTOR)

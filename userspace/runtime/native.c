@@ -86,6 +86,36 @@ const void *ksym_find(const char *name)
     return NULL;
 }
 
+/* Fatal C library calls in a package's native code stop that package (or
+ * the library's own thread), never the whole system: 0.6.1 panicked when
+ * QuickJS's leak check (an assert) failed while the Browser closed a page. */
+void runtime_native_fault(const char *what) __attribute__((noreturn));
+static void native_abort(void) { runtime_native_fault("abort() called"); }
+static void native_exit(int status)
+{
+    char b[48];
+    ksnprintf(b, sizeof(b), "exit(%d) called", status);
+    runtime_native_fault(b);
+}
+static void native_assert(const char *file, int line, const char *func, const char *expr)
+{
+    char b[256];
+    ksnprintf(b, sizeof(b), "assertion \"%s\" failed: %s:%d%s%s", expr ? expr : "?", file ? file : "?", line,
+              func ? " in " : "", func ? func : "");
+    runtime_native_fault(b);
+}
+static const struct { const char *name; const void *addr; } overrides[] = {
+    { "__assert_func", (const void *)native_assert }, { "abort", (const void *)native_abort },
+    { "exit", (const void *)native_exit }, { "_exit", (const void *)native_exit },
+};
+
+static const void *native_resolve(const char *name)
+{
+    for (unsigned i = 0; i < sizeof(overrides) / sizeof(overrides[0]); i++)
+        if (!strcmp(overrides[i].name, name)) return overrides[i].addr;
+    return ksym_find(name);
+}
+
 static const Elf32_Sym *lib_find(const struct native_lib *l, const char *name)
 {
     for (uint32_t i = 1; i < l->nsyms; i++) {
@@ -117,7 +147,7 @@ static int relocate(struct native_lib *l, const Elf32_Rel *rel, size_t n, int *m
             const char *sname = l->strtab + s->st_name;
             if (s->st_shndx) S = (uint32_t)(uintptr_t)l->base + s->st_value;      /* defined in the library */
             else {
-                const void *k = ksym_find(sname);
+                const void *k = native_resolve(sname);
                 if (!k) {
                     if ((s->st_info >> 4) == 2) { S = 0; }                       /* weak: may stay 0 */
                     else {

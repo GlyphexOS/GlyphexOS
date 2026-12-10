@@ -123,6 +123,15 @@ void fb_set_viewport(int x, int y, int w, int h)
 int fb_width(void) { const struct vp *v = my_vp(); return v ? v->w : lw; }
 int fb_height(void) { const struct vp *v = my_vp(); return v ? v->h : lh; }
 
+/* Forget the viewport of a task that is gone (a stuck app the system removed). */
+void fb_drop_viewport(const void *owner)
+{
+    uint32_t f = irq_save();
+    for (int i = 0; i < FB_VIEWPORTS; i++)
+        if (vps[i].owner == owner && owner) { vps[i].owner = NULL; nvp--; }
+    irq_restore(f);
+}
+
 bool fb_get_viewport(struct rect *r)
 {
     const struct vp *v = my_vp();
