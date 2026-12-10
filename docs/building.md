@@ -124,3 +124,14 @@ touch.invert_y = 0
 console.uart = 1           # mirror the log to UART1
 debug.crash_test = 0       # 1 = deliberately crash after bring-up (tests crash reports)
 ```
+
+## Images, apps and releases (0.7.0)
+
+- `make image` builds a card with the system and the built-in packages
+  (Atrium, Lectern, Files, App Store, Setup). Apps come from the App Store;
+  `make image WITH_APPS=1` also puts every app of `packages/` into `~/Apps`
+  (development, or before the apps repository is published).
+- `make release` builds a system update (`build/release/`, see
+  docs/updates.md) and the App Store repository (`build/apps-repo/`, see
+  docs/sdk/app-repositories.md).
+- `make test` includes the updater test (`tools/tests/update_test.c`).

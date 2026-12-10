@@ -1,0 +1,148 @@
+/*
+ * gxsim: the system HTTP(S) client and the updater, for packages on a PC.
+ * Downloads go through the host's curl (file:// works too, so the App Store
+ * can be tested against a local folder: GXSIM_STORE_URL=file:///path/).
+ */
+#include <glyphex/https.h>
+#include <glyphex/update.h>
+#include <glyphex/runtime.h>
+#include <glyphex/kernel.h>
+#include <pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include <unistd.h>
+#include <sys/stat.h>
+
+struct job { int id, state, status; char url[600], file[400], sha[65], err[160]; char *body; size_t blen; int64_t done, total; struct job *next; };
+static struct job *jobs;
+static int next_id = 1;
+static pthread_mutex_t mx = PTHREAD_MUTEX_INITIALIZER;
+extern const char *sim_map_path(const char *p, char *buf, size_t n);   /* device path -> sysroot */
+
+bool https_online(void) { return true; }
+
+static int sha_file(const char *host_path, char out[65])
+{
+    char cmd[900];
+    snprintf(cmd, sizeof(cmd), "sha256sum '%s' 2>/dev/null", host_path);
+    FILE *f = popen(cmd, "r");
+    if (!f) return -1;
+    int ok = fscanf(f, "%64s", out) == 1;
+    pclose(f);
+    return ok ? 0 : -1;
+}
+
+int https_sha256_file(const char *path, char out[65]) { char hp[600]; return sha_file(sim_map_path(path, hp, sizeof(hp)), out); }
+
+static void *run(void *arg)
+{
+    struct job *j = arg;
+    char tmp[] = "/tmp/gxsim-netXXXXXX";
+    int fd = mkstemp(tmp);
+    if (fd >= 0) close(fd);
+    char cmd[1400];
+    snprintf(cmd, sizeof(cmd), "curl -sSL --max-time 120 -A 'GlyphexOS/sim' -o '%s' -w '%%{http_code}' '%s' 2>/dev/null", tmp, j->url);
+    FILE *p = popen(cmd, "r");
+    int code = 0;
+    if (p) { if (fscanf(p, "%d", &code) != 1) code = 0; pclose(p); }
+    if (!strncmp(j->url, "file://", 7) && code == 0) { struct stat st; if (stat(tmp, &st) == 0 && st.st_size > 0) code = 200; }
+    struct stat st;
+    int64_t size = stat(tmp, &st) == 0 ? st.st_size : 0;
+    pthread_mutex_lock(&mx);
+    j->status = code;
+    j->done = j->total = size;
+    if (code < 200 || code >= 300) { snprintf(j->err, sizeof(j->err), "answered %d", code); j->state = HJ_FAILED; }
+    else {
+        char got[65];
+        if (j->sha[0] && (sha_file(tmp, got) < 0 || strcasecmp(got, j->sha))) {
+            snprintf(j->err, sizeof(j->err), "the download is damaged (checksum does not match)");
+            j->state = HJ_FAILED;
+        } else if (j->file[0]) {
+            char hp[600], c2[1400];
+            sim_map_path(j->file, hp, sizeof(hp));
+            snprintf(c2, sizeof(c2), "mkdir -p \"$(dirname '%s')\" && cp '%s' '%s'", hp, tmp, hp);
+            j->state = system(c2) == 0 ? HJ_DONE : HJ_FAILED;
+            if (j->state == HJ_FAILED) snprintf(j->err, sizeof(j->err), "cannot write %s", j->file);
+        } else {
+            FILE *f = fopen(tmp, "rb");
+            j->body = malloc((size_t)size + 1);
+            if (f && j->body) { j->blen = fread(j->body, 1, (size_t)size, f); j->body[j->blen] = 0; }
+            if (f) fclose(f);
+            j->state = HJ_DONE;
+        }
+    }
+    pthread_mutex_unlock(&mx);
+    unlink(tmp);
+    struct gx_event ev = { .type = GXE_ASYNC, .id = (uint32_t)j->id };
+    snprintf(ev.key, sizeof(ev.key), "net");
+    session_broadcast(&ev);
+    return NULL;
+}
+
+int https_job_start(const char *url, const char *to_file, const char *sha256, size_t max_body)
+{
+    (void)max_body;
+    struct job *j = calloc(1, sizeof(*j));
+    snprintf(j->url, sizeof(j->url), "%s", url);
+    if (to_file) snprintf(j->file, sizeof(j->file), "%s", to_file);
+    if (sha256) snprintf(j->sha, sizeof(j->sha), "%s", sha256);
+    pthread_mutex_lock(&mx);
+    j->id = next_id++;
+    j->next = jobs; jobs = j;
+    pthread_mutex_unlock(&mx);
+    pthread_t t;
+    pthread_create(&t, NULL, run, j);
+    pthread_detach(t);
+    return j->id;
+}
+
+bool https_job_status(int id, int *state, int64_t *done, int64_t *total, int *status, char *err, size_t errlen,
+                      char **body, size_t *blen)
+{
+    pthread_mutex_lock(&mx);
+    struct job *j = jobs;
+    while (j && j->id != id) j = j->next;
+    if (j) {
+        *state = j->state; *done = j->done; *total = j->total; *status = j->status;
+        snprintf(err, errlen, "%s", j->err);
+        *body = NULL;
+        if (j->body) { *body = malloc(j->blen + 1); memcpy(*body, j->body, j->blen + 1); *blen = j->blen; }
+    }
+    pthread_mutex_unlock(&mx);
+    return j != NULL;
+}
+void https_job_cancel(int id) { (void)id; }
+void https_job_forget(int id) { (void)id; }
+
+/* the updater: "up to date" unless GXSIM_UPDATE=<version> */
+static struct update_info ui_state = { .state = UPD_IDLE };
+int version_compare(const char *a, const char *b)
+{
+    while (*a || *b) {
+        while (*a && (*a < '0' || *a > '9')) a++;
+        while (*b && (*b < '0' || *b > '9')) b++;
+        if (!*a || !*b) return *a ? 1 : *b ? -1 : 0;
+        long x = strtol(a, (char **)&a, 10), y = strtol(b, (char **)&b, 10);
+        if (x != y) return x < y ? -1 : 1;
+    }
+    return 0;
+}
+const char *update_state_name(enum update_state s)
+{
+    static const char *const n[] = { "idle", "checking", "up_to_date", "available", "downloading", "ready", "installing", "failed" };
+    return n[s];
+}
+void update_get(struct update_info *o) { *o = ui_state; snprintf(o->current, sizeof(o->current), "%s", GLYPHEX_VERSION); }
+int update_check(bool by_user)
+{
+    (void)by_user;
+    const char *v = getenv("GXSIM_UPDATE");
+    if (v) { ui_state.state = UPD_AVAILABLE; snprintf(ui_state.latest, sizeof(ui_state.latest), "%s", v);
+             snprintf(ui_state.notes, sizeof(ui_state.notes), "Simulated release notes for %s.", v); ui_state.size = 4 << 20; }
+    else ui_state.state = UPD_UP_TO_DATE;
+    return 0;
+}
+int update_download(void) { ui_state.state = UPD_READY; return 0; }
+int update_request_install(char *err, size_t n) { snprintf(err, n, "installing is not simulated"); return -1; }

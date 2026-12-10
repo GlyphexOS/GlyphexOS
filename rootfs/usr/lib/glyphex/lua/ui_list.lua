@@ -219,3 +219,36 @@ function ui.confirm(o)
   ui.dialog{ title = o.title, text = o.text, buttons = { { label = o.cancel or "Cancel" },
     { label = o.ok or "OK", on_tap = function() if o.on_ok then o.on_ok() end end } } }
 end
+
+--[[ ui.launch(id, [arg]) -> true | false: start a package like gx.packages.launch,
+     but when it failed the last times it was opened (gx.packages.health) the
+     user is asked first: open it anyway, or reset it - its data is moved
+     aside (kept, never deleted) so it starts like new. Home managers and
+     notifications use this, so one broken app can never trap the user. ]]
+function ui.launch(id, arg)
+  local function go()
+    local ok, err = gx.packages.launch(id, arg or "")
+    if not ok then ui.toast(tostring(err or ("Cannot open " .. id)), 3500) end
+    return ok
+  end
+  local h = gx.packages.health and gx.packages.health(id)
+  if not h or h.failures < 2 then return go() end
+  local p = gx.packages.get(id)
+  local name = p and p.name or id
+  ui.dialog{ title = name .. " keeps stopping",
+    text = name .. " stopped working the last " .. h.failures .. " times it was used" ..
+      (h.error ~= "" and (":\n" .. h.error) or ".") ..
+      "\n\nResetting it starts it like new. Its data (downloads, settings) is moved aside, not deleted.",
+    buttons = {
+      { label = "Cancel" },
+      { label = "Open anyway", on_tap = go },
+      { label = "Reset", on_tap = function()
+          local ok, moved = gx.packages.reset(id)
+          if not ok then ui.toast(tostring(moved), 3500) return end
+          ui.toast(name .. " was reset", 2500)
+          go()
+        end },
+    } }
+  return false
+end
+

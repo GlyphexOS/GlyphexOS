@@ -26,6 +26,7 @@ void bootscreen_update_item(int id);      /* redraw one status row */
 void bootscreen_finish(int ok, int warn, int fail);
 const struct button *bootscreen_test_button(void);
 const struct button *bootscreen_back_button(void);
+const struct button *bootscreen_light_button(void);
 
 /* Boot menu (userspace/ui/bootmenu.c): choose and start a home manager,
  * hardware status, power off. Returns when a home manager should start

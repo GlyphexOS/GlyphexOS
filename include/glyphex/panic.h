@@ -15,6 +15,7 @@ struct panic_hooks {
     void (*show_message)(const char *reason);   /* draw a panic screen */
     bool (*power_button_pressed)(void);
     void (*power_off)(void);
+    void (*restart)(void);                      /* NULL: halt instead of restarting */
 };
 
 void panic_set_hooks(const struct panic_hooks *hooks);

@@ -35,8 +35,7 @@ local function run_action(n)
   if not a or a == "" then return end
   local id, arg = a:match("^app:(%S+)%s*(.*)$")
   if id then
-    local ok, err = gx.packages.launch(id, arg or "")
-    if not ok then ui.toast(tostring(err)) end
+    ui.launch(id, arg or "")
   end
 end
 

@@ -3,6 +3,7 @@
  */
 #define LOG_TAG "lapi"
 #include "runtime_internal.h"
+#include <glyphex/crash.h>
 #include <glyphex/paths.h>
 #include <glyphex/settings.h>
 #include <glyphex/timezone.h>
@@ -190,6 +191,7 @@ static void push_package(lua_State *L, const struct package *p)
     lua_createtable(L, 0, 12);
     SETF_S("id", p->id); SETF_S("name", p->name); SETF_S("type", packages_type_name(p->type));
     SETF_B("topbar", p->topbar);
+    SETF_B("system", p->system);
     SETF_S("version", p->version); SETF_S("author", p->author); SETF_S("description", p->description);
     SETF_S("path", p->path); SETF_S("permissions", p->permissions); SETF_I("api", p->api);
     SETF_I("size", p->size); SETF_B("valid", p->valid);
@@ -204,7 +206,7 @@ static const char *fs_path(lua_State *L, int i, char *buf, size_t n)
 {
     const char *path = luaL_checkstring(L, i);
     if (path[0] == '/') return path;
-    ksnprintf(buf, n, GX_DATA_DIR "/%s/%s", proc_of(L)->pkg.id, path);
+    ksnprintf(buf, n, "%s/.local/share/%s/%s", gx_home(), proc_of(L)->pkg.id, path);
     return buf;
 }
 
@@ -500,6 +502,34 @@ static int pg_rescan(lua_State *L)
     return 1;
 }
 
+/* gx.packages.health(id) -> { failures = n, error = "...", time = unix }
+ * failures: how many times in a row it stopped with an error, was stopped as
+ * "not responding" or had to be removed (0 = fine). */
+static int pg_health(lua_State *L)
+{
+    char err[160];
+    uint32_t when;
+    int n = crash_count(luaL_checkstring(L, 1), err, sizeof(err), &when);
+    lua_createtable(L, 0, 3);
+    SETF_I("failures", n);
+    SETF_S("error", err);
+    SETF_I("time", when);
+    return 1;
+}
+
+/* gx.packages.reset(id) -> true, moved_to | nil, err : move its data aside
+ * (kept as <id>.reset-<time>, never deleted) so it starts like new. */
+static int pg_reset(lua_State *L)
+{
+    const char *id = luaL_checkstring(L, 1);
+    char moved[288];
+    int r = crash_reset_package(id, moved, sizeof(moved));
+    if (r < 0) { lua_pushnil(L); lua_pushfstring(L, "could not reset %s (error %d)", id, r); return 2; }
+    lua_pushboolean(L, 1);
+    lua_pushstring(L, moved);
+    return 2;
+}
+
 /* ------------------------------------------------------------ gx.system / gx.time */
 
 static int sy_info(lua_State *L)
@@ -537,6 +567,44 @@ static int sy_background(lua_State *L)
     lua_pushboolean(L, 1);
     return 1;
 }
+/* gx.system.set_user(name) -> true | nil, err : the first-start setup names
+ * the user; the home folder becomes /home/<name> (renamed now). */
+static int sy_set_user(lua_State *L)
+{
+    char err[120];
+    if (user_set_name(luaL_checkstring(L, 1), err, sizeof(err)) < 0) { lua_pushnil(L); lua_pushstring(L, err); return 2; }
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+/* gx.packages.uninstall(id, [delete_data]) -> true | nil, err
+ * Removes an app installed in the user's folders (never a built-in one).
+ * delete_data also deletes its ~/.local/share, ~/.config and ~/.cache folders. */
+static int pg_uninstall(lua_State *L)
+{
+    const char *id = luaL_checkstring(L, 1);
+    bool data = lua_toboolean(L, 2);
+    const struct package *p = packages_find(id);
+    if (!p) { lua_pushnil(L); lua_pushfstring(L, "%s is not installed", id); return 2; }
+    if (p->system) { lua_pushnil(L); lua_pushfstring(L, "%s is part of GlyphexOS", p->name); return 2; }
+    if (proc_is_running(id)) { lua_pushnil(L); lua_pushfstring(L, "%s is open: close it first", p->name); return 2; }
+    char path[192];
+    ksnprintf(path, sizeof(path), "%s", p->path);
+    if (vfs_unlink(path) < 0) { lua_pushnil(L); lua_pushfstring(L, "cannot remove %s", path); return 2; }
+    if (data) {
+        char d[200];
+        ksnprintf(d, sizeof(d), "%s/.local/share/%s", gx_home(), id); vfs_remove_tree(d);
+        ksnprintf(d, sizeof(d), "%s/.config/%s", gx_home(), id); vfs_remove_tree(d);
+        ksnprintf(d, sizeof(d), "%s/.cache/%s", gx_home(), id); vfs_remove_tree(d);
+    }
+    LOGI("uninstalled %s (%s)%s", id, path, data ? " with its data" : "");
+    packages_scan();
+    struct gx_event ev = { .type = GXE_PACKAGES, .time = uptime_ms() };
+    session_broadcast(&ev);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
 static int sy_home(lua_State *L)
 {
     char v[96];
@@ -931,10 +999,12 @@ void lapi_open(lua_State *L, struct gx_proc *p)
         { "set", st_set }, { "action", st_action }, { NULL, NULL } };
     static const luaL_Reg packages[] = {
         { "list", pg_list }, { "get", pg_get }, { "launch", pg_launch }, { "rescan", pg_rescan },
+          { "health", pg_health }, { "reset", pg_reset }, { "uninstall", pg_uninstall },
         { NULL, NULL } };
     static const luaL_Reg system[] = {
         { "info", sy_info }, { "hardware", sy_hardware }, { "boot_menu", sy_boot_menu },
-        { "home", sy_home }, { "set_home", sy_set_home }, { "background", sy_background }, { NULL, NULL } };
+        { "home", sy_home }, { "set_home", sy_set_home }, { "background", sy_background },
+        { "set_user", sy_set_user }, { NULL, NULL } };
     static const luaL_Reg tm[] = { { "now", tm_now }, { "valid", tm_valid }, { "localtime", tm_local },
                                    { "clock", tm_clock }, { NULL, NULL } };
     static const luaL_Reg books[] = {
@@ -962,17 +1032,26 @@ void lapi_open(lua_State *L, struct gx_proc *p)
     push_package(L, &p->pkg);
     luaL_setfuncs(L, pkg, 0);
     char dir[192];
-    ksnprintf(dir, sizeof(dir), GX_DATA_DIR "/%s", p->pkg.id); SETF_S("data_dir", dir);
-    ksnprintf(dir, sizeof(dir), GX_CONFIG_DIR "/%s", p->pkg.id); SETF_S("config_dir", dir);
-    ksnprintf(dir, sizeof(dir), GX_CACHE_DIR "/%s", p->pkg.id); SETF_S("cache_dir", dir);
+    ksnprintf(dir, sizeof(dir), "%s/.local/share/%s", gx_home(), p->pkg.id); SETF_S("data_dir", dir);
+    ksnprintf(dir, sizeof(dir), "%s/.config/%s", gx_home(), p->pkg.id); SETF_S("config_dir", dir);
+    ksnprintf(dir, sizeof(dir), "%s/.cache/%s", gx_home(), p->pkg.id); SETF_S("cache_dir", dir);
     SETF_S("arg", p->arg);
     lua_setfield(L, -2, "package");
 
     /* Standard locations. */
     lua_createtable(L, 0, 6);
-    SETF_S("home", GX_HOME); SETF_S("books", GX_BOOKS_DIR); SETF_S("apps", GX_APPS_DIR);
-    SETF_S("homes", GX_HOMES_DIR); SETF_S("lua", GX_LUA_LIB_DIR); SETF_S("share", GX_SHARE_DIR);
-    SETF_S("readers", GX_READERS_DIR); SETF_S("fonts", GX_FONTS_DIR); SETF_S("system_fonts", GX_SYS_FONTS_DIR);
+    {   /* the real home (/home/<user>), not the /home/reader default */
+        char hp[96];
+        const char *h = gx_home();
+        SETF_S("home", h); SETF_S("user", gx_user()); SETF_S("books", gx_books_dir());
+        ksnprintf(hp, sizeof(hp), "%s/Apps", h); SETF_S("apps", hp);
+        ksnprintf(hp, sizeof(hp), "%s/Homes", h); SETF_S("homes", hp);
+        ksnprintf(hp, sizeof(hp), "%s/Readers", h); SETF_S("readers", hp);
+        ksnprintf(hp, sizeof(hp), "%s/Fonts", h); SETF_S("fonts", hp);
+        ksnprintf(hp, sizeof(hp), "%s/Dictionaries", h); SETF_S("dictionaries", hp);
+        SETF_S("lua", GX_LUA_LIB_DIR); SETF_S("share", GX_SHARE_DIR); SETF_S("system_fonts", GX_SYS_FONTS_DIR);
+        SETF_S("system_packages", GX_SYS_PACKAGES_DIR);
+    }
     lua_setfield(L, -2, "paths");
 
     lapi_gfx_open(L);

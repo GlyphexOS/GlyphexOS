@@ -12,6 +12,11 @@ import mksdimage  # noqa: E402
 dest = Path(sys.argv[1] if len(sys.argv) > 1 else REPO / "build" / "sim" / "sysroot")
 if dest.exists():
     shutil.rmtree(dest)
-shutil.copytree(REPO / "rootfs", dest, symlinks=True)
-mksdimage.install_user_files(dest)
+dest.mkdir(parents=True)
+kernel = REPO / "build" / "glyphex.bin"
+if not kernel.exists():
+    kernel = dest / "glyphex.bin.placeholder"
+    kernel.write_bytes(b"")
+mksdimage.stage_system(dest, kernel)          # system files + built-in packages, like the card
+mksdimage.install_user_files(dest, with_apps=True)   # the simulator keeps every app installed
 print(f"sysroot: {dest}")

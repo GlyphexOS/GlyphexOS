@@ -42,6 +42,8 @@
 #include <glyphex/usbms.h>
 #include <glyphex/suspend.h>
 #include <glyphex/notify.h>
+#include <glyphex/update.h>
+#include <glyphex/paths.h>
 #include <string.h>
 #include <glyphex/gfx.h>
 
@@ -58,6 +60,7 @@
 extern size_t heap_used(void);
 extern size_t heap_total(void);
 void panic_hooks_install(void);
+const char *panic_previous_reason(void);
 void panic_log_prepare(struct ext2_fs *fs, struct blockdev *bd, unsigned boot_number);
 void sched_set_idle_hook(void (*fn)(void));
 
@@ -516,8 +519,9 @@ static void step_frontlight(void)
     else
         LOGW("cannot read the NTX firmware blob (sector %d): built-in brightness model", NTXFW_SECTOR);
     free(fw);
-    frontlight_self_test();
-    hwstatus_set(id, HW_OK, "LM3630A warm+cold, %s, tested, now off",
+    /* No visible self test at every boot any more (the light flashed warm,
+     * then cold): it is a button on the hardware status screen now. */
+    hwstatus_set(id, HW_OK, "LM3630A warm+cold, %s, off",
                  fl_curve_loaded() ? "stock calibration" : "built-in curve");
 }
 
@@ -746,6 +750,7 @@ bool usbms_share_requested(void);
 void usbms_set_medium(bool present);
 bool usbms_ejected(void);
 static bool restart_home_directly;
+static bool skip_menu_once;             /* after the first-start setup */
 
 static void usb_screen(const char *title, const char *line1, const char *line2)
 {
@@ -918,6 +923,15 @@ static void session_loop(void)
         }
         if (pending & PENDING_OFF) system_shutdown("requested from the settings");
         if (pending & PENDING_RESTART) system_restart();
+        update_tick();
+        if (update_install_requested()) {
+            /* the session stops, the system installs the update and restarts */
+            stop_everything();
+            notify_flush(true);
+            runtime_set_system_ui(true);
+            update_install_now();
+            system_restart();
+        }
         if (pending & PENDING_TOUCH) {
             pending &= ~PENDING_TOUCH;
             runtime_set_system_ui(true);
@@ -1111,7 +1125,9 @@ void init_main(void *arg)
 
     if (display_ok && root_ok) {
         /* The system proper: settings, packages, boot menu, home manager. */
+        update_init();                  /* finish an interrupted system update first */
         settings_init();
+        user_init();                    /* the home folder: /home/<user> */
         packages_scan();
         reading_init();
         runtime_init();
@@ -1133,11 +1149,46 @@ void init_main(void *arg)
         }
         usbms_init();
         wifi_init();
+        update_boot_notice();
+        const char *prev = panic_previous_reason();
+        if (prev) {
+            char body[300];
+            ksnprintf(body, sizeof(body), "The system stopped because of an internal error (%s). "
+                      "Nothing was lost; the report is in /var/log.", prev);
+            notify_post("org.glyphex.system", "GlyphexOS", "GlyphexOS restarted after an error", body, "");
+        }
         bool autostart = true;
         static char last_error[640];
+        /* First start of a freshly flashed card (no home manager chosen yet,
+         * so cards that were already set up never see this): the setup app
+         * (front light, user name, Wi-Fi), then Atrium without the boot menu. */
+        if (!settings_get_int("system.setup_done", 0) && !config_get("system.home", NULL)) {
+            const struct package *setup = packages_find("org.glyphex.setup");
+            char err[160];
+            if (setup && setup->valid && runtime_start_home(setup, err, sizeof(err)) == 0) {
+                LOGI("first start: running the setup");
+                session_loop();
+                if (runtime_home_failed()) LOGE("setup stopped with an error: %s", runtime_home_error());
+                packages_scan();               /* the home folder may have a new name */
+                books_scan();
+            } else {
+                LOGW("first start: no setup app (%s)", setup ? setup->error : "not installed");
+            }
+            char e2[96];
+            settings_set("system.setup_done", "1", e2, sizeof(e2));
+            if (!config_get("system.home", NULL)) settings_set("system.home", "org.glyphex.atrium", e2, sizeof(e2));
+            skip_menu_once = true;
+        }
         for (;;) {
             if (restart_home_directly) { restart_home_directly = false; autostart = true; }
-            const struct package *home = bootmenu_run(autostart, last_error);
+            const struct package *home = NULL;
+            if (skip_menu_once) {               /* right after the setup: straight to the home manager */
+                skip_menu_once = false;
+                const char *id = config_get("system.home", "org.glyphex.atrium");
+                home = packages_find(id);
+                if (home && !home->valid) home = NULL;
+            }
+            if (!home) home = bootmenu_run(autostart, last_error);
             autostart = false;
             last_error[0] = '\0';
             char err[160];

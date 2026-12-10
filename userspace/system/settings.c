@@ -262,8 +262,8 @@ static int info_ftp_help(char *b, size_t n)
 {
     return ksnprintf(b, n, "On your computer, open the address above in the file manager: Linux Files (Other "
                      "Locations, Connect to Server), Windows File Explorer (address bar), macOS Finder (Go, "
-                     "Connect to Server) or FileZilla. You see the whole SD card: books go in /home/reader/Books, "
-                     "logs are in /var/log.");
+                     "Connect to Server) or FileZilla. You see the whole SD card: books go in %s, "
+                     "logs are in /var/log.", gx_books_dir());
 }
 static bool ftp_visible(void) { return strcmp(config_get("ftp.mode", "follow"), "never") != 0; }
 static void apply_wifi(const char *v) { wifi_set_enabled(atoi(v) != 0); }
@@ -312,6 +312,8 @@ static int info_version(char *b, size_t n)
 {
     return ksnprintf(b, n, "%s %s \"%s\"", GLYPHEX_NAME, GLYPHEX_VERSION, GLYPHEX_CODENAME);
 }
+static bool never_visible(void) { return false; }
+static int info_user(char *b, size_t n) { return ksnprintf(b, n, "%s (files in %s)", gx_user(), gx_home()); }
 static int info_build(char *b, size_t n) { return ksnprintf(b, n, "%s, API level %d", g_build_info, GX_API_LEVEL); }
 static int info_device(char *b, size_t n) { return ksnprintf(b, n, "Kobo Clara HD (N249), %s", soc_name()); }
 static int info_serial(char *b, size_t n)
@@ -545,7 +547,7 @@ static int info_readers(char *b, size_t n)
         if (w < 0 || (size_t)w >= n - l) break;
         l += (size_t)w;
     }
-    if (!k) ksnprintf(b, n, "None. Copy reading managers (.gxa) into /home/reader/Readers.");
+    if (!k) ksnprintf(b, n, "None. Copy reading managers (.gxa) into %s/Readers.", gx_home());
     return (int)strlen(b);
 }
 
@@ -833,6 +835,14 @@ static const struct setting table[] = {
     S(.key = "storage.apps", .category = "storage", .label = "Installed", .type = SETTING_INFO, .info = info_apps),
     /* About */
     S(.key = "about.version", .category = "about", .label = "Software", .type = SETTING_INFO, .info = info_version),
+    S(.key = "about.user", .category = "about", .label = "User", .type = SETTING_INFO, .info = info_user),
+    S(.key = "system.user", .category = "about", .label = "User name", .type = SETTING_TEXT, .max = 32, .def = "reader",
+      .visible = never_visible, .help = "Chosen in the first-start setup: the home folder is /home/<name>."),
+    S(.key = "system.setup_done", .category = "device", .label = "First-start setup done", .type = SETTING_BOOL,
+      .def = "0", .visible = never_visible),
+    S(.key = "system.update_auto", .category = "about", .label = "Check for updates automatically",
+      .help = "Once a day while Wi-Fi is on. A notification tells you when a new GlyphexOS is out; nothing is installed without asking. Updates are in the App Store.",
+      .type = SETTING_BOOL, .def = "1"),
     S(.key = "about.build", .category = "about", .label = "Build", .type = SETTING_INFO, .info = info_build),
     S(.key = "about.device", .category = "about", .label = "Device", .type = SETTING_INFO, .info = info_device),
     S(.key = "about.display", .category = "about", .label = "Display", .type = SETTING_INFO, .info = info_display),

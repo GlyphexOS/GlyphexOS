@@ -252,9 +252,12 @@ static const char *cache_lookup(const char *path, uint32_t size, uint64_t mtime)
     for (const char *l = index_data; *l;) {
         const char *nl = strchr(l, '\n');
         if (!strncmp(l, path, pl) && l[pl] == '\t') {
-            unsigned long s = 0;
-            unsigned long long m = 0;
-            if (sscanf(l + pl + 1, "%lu\t%llu", &s, &m) == 2 && s == size && m == mtime) return l;
+            /* strtoul, not sscanf: newlib's sscanf takes strlen() of the
+             * whole rest of the index on every call (O(n^2) over a library) */
+            char *e1, *e2;
+            unsigned long s = strtoul(l + pl + 1, &e1, 10);
+            unsigned long long m = (*e1 == '\t') ? strtoull(e1 + 1, &e2, 10) : 0;
+            if (*e1 == '\t' && s == size && m == mtime) return l;
         }
         if (!nl) break;
         l = nl + 1;
@@ -360,7 +363,7 @@ static void scan(const char *dir, int depth)
         b->mtime = (uint64_t)st.st_mtime;
         b->idx_major = b->idx_minor = -1;
         /* folder relative to ~/Books */
-        const char *rel = path + strlen(GX_BOOKS_DIR);
+        const char *rel = path + strlen(gx_books_dir());
         if (*rel == '/') rel++;
         const char *slash = strrchr(rel, '/');
         if (slash) {
@@ -578,7 +581,7 @@ int books_scan(void)
 {
     kmutex_lock(&lock);
     uint64_t t0 = uptime_us();
-    vfs_mkdir_p(GX_BOOKS_DIR, 0755);
+    vfs_mkdir_p(gx_books_dir(), 0755);
     index_data = malloc(2 * 1024 * 1024);
     if (index_data) {
         ssize_t n = vfs_read_file(INDEX_FILE, index_data, 2 * 1024 * 1024 - 1);
@@ -587,7 +590,7 @@ int books_scan(void)
     }
     nbooks = 0;
     parsed = 0;
-    scan(GX_BOOKS_DIR, 0);
+    scan(gx_books_dir(), 0);
     free(index_data);
     index_data = NULL;
     qsort(books, (size_t)nbooks, sizeof(*books), by_title);
@@ -597,7 +600,7 @@ int books_scan(void)
     for (int i = 0; i < nbooks; i++)
         kinds[!strcmp(books[i].kind, "book") ? 0 : !strcmp(books[i].kind, "comic") ? 1 : 2]++;
     LOGI("%d files in %s (%d books, %d comics, %d documents; %d series), %d read, %d from cache, in %lu ms",
-         nbooks, GX_BOOKS_DIR, kinds[0], kinds[1], kinds[2], nseries, parsed, nbooks - parsed,
+         nbooks, gx_books_dir(), kinds[0], kinds[1], kinds[2], nseries, parsed, nbooks - parsed,
          (unsigned long)((uptime_us() - t0) / 1000));
     kmutex_unlock(&lock);
     return nbooks;

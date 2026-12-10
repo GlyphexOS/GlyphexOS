@@ -385,3 +385,39 @@ Relative paths are relative to `gx.package.data_dir`.
 
 `home`, `books`, `apps`, `homes`, `readers`, `fonts` (the user's fonts),
 `system_fonts`, `lua` (system modules), `share`.
+
+## gx.net — the system's HTTP(S) client
+
+| | |
+|---|---|
+| `gx.net.get(url, [{ to = path, sha256 = hex, max = bytes }]) -> id` | download in the background (redirects, chunked, certificates checked). With `to` the body goes into that file (written as `<path>.part`, renamed when complete and, if `sha256` is given, only when it matches); without it the body is kept in memory (default max 2 MiB). An `async` event with `id` and `key = "net"` arrives when it ends |
+| `gx.net.status(id) -> { state = "running"\|"done"\|"failed", done, total, status, error, body }` | progress and the result (`body` for in-memory requests) |
+| `gx.net.cancel(id)`, `gx.net.forget(id)` | stop it / free it |
+| `gx.net.online()` | Wi-Fi connected with an address |
+| `gx.net.sha256(path)` | SHA-256 of a file (hex) |
+
+## gx.update — GlyphexOS updates (docs/updates.md)
+
+| | |
+|---|---|
+| `gx.update.status()` | `{ state, current, latest, name, notes, size, done, last_check, error }`; state is `idle`, `checking`, `up_to_date`, `available`, `downloading`, `ready`, `installing` or `failed`. Changes send a `setting` event with key `system.update` |
+| `gx.update.check()`, `gx.update.download()` | start them in the background |
+| `gx.update.install() -> true \| nil, err` | stop every package, install, restart (asks nothing: ask the user first) |
+| `gx.update.compare(a, b)` | version comparison: <0, 0, >0 |
+
+## Packages, recovery and the user
+
+| | |
+|---|---|
+| `gx.packages.health(id)` | `{ failures, error, time }`: how often in a row it stopped with an error, was stopped as not responding, or had to be removed |
+| `gx.packages.reset(id) -> true, moved_to` | move its data aside (kept as `<id>.reset-<time>`) so it starts like new |
+| `gx.packages.uninstall(id, [delete_data])` | remove an app from `~/Apps` (never a built-in one, never while it runs) |
+| `ui.launch(id, [arg])` | like `gx.packages.launch`, but asks "Open anyway / Reset" when the app keeps failing: home managers should use it |
+| `gx.system.set_user(name)` | first-start setup only: rename the home folder to `/home/<name>` |
+| `gx.paths.user`, `gx.paths.home`, `gx.paths.system_packages` | the user's name and real home; built-in packages |
+| `gx.package.system` / package field `system` | built in (updated with GlyphexOS, cannot be removed) |
+
+If a native library calls `abort()`, `exit()` or fails an `assert`, only that
+package (or that library thread) is stopped. A package that does not stop
+within 6 s of being told to (stuck inside native code) is removed by the system.
+

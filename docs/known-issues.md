@@ -359,3 +359,22 @@ First device run of 0.6.0 (2026-12-10) and what changed:
   the moment of falling asleep and could not be kept up to date without
   waking from deep sleep.
 
+## 0.7.0
+
+- **System updates**: tested on the host (tools/tests/update_test.c on the real
+  ext2/VFS code, including a power cut after the commit) and in the simulator;
+  not yet on the device. A power cut during the ~1 s kernel write can leave the
+  card unbootable (re-flash it; user files are not affected).
+- Each update downloads the whole system (~21 MB): no delta updates yet.
+- **App Store**: the official repository (GlyphexOS/apps) has to be published
+  from build/apps-repo before devices can install apps; a card flashed with
+  this image has no apps until then (or build it with `make image WITH_APPS=1`).
+- **Home folder name**: chosen once in the first-start setup. Paths written for
+  /home/reader keep working (the VFS maps them); a few help texts in apps still
+  say /home/reader.
+- **DDoS-Guard**: the JS check still fails on the device (see docs/browser.md);
+  its picture CAPTCHA can be solved in the page instead.
+- The I2C3 bus recovery worked on the device (0.6.1 logs: SDA held low, freed
+  with 4 clock pulses). The charger flip-flopping between "power connected" and
+  "on battery" every few seconds (0.6.1 logs) is not explained yet.
+

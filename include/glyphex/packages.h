@@ -33,6 +33,7 @@ struct package {
     char error[128];         /* why it cannot be used, if !valid */
     uint32_t size;           /* archive size in bytes */
     bool topbar;             /* show the system top bar above the app (manifest 'topbar', default yes for apps) */
+    bool system;             /* built in (GX_SYS_PACKAGES_DIR): updated with GlyphexOS, cannot be removed */
 };
 
 int  packages_scan(void);                          /* (re)read ~/Apps and ~/Homes; returns count */

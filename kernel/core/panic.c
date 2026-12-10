@@ -48,7 +48,15 @@ void panic_finish(const char *reason)
     if (hooks.show_message)
         hooks.show_message(reason);
 
-    LOGE("halted. Press the power button to power off.");
+    /* A panic in normal use restarts the device after 15 s (the report is on
+     * the card), so the reader is usable again without the user knowing to
+     * hold the power button. One in the first minute after power-on halts:
+     * restarting would only loop. */
+    bool restart = hooks.restart && uptime_ms() > 60000;
+    if (restart)
+        LOGE("restarting in 15 s (press the power button to power off instead)");
+    else
+        LOGE("halted. Press the power button to power off.");
     /* Wait for a power button press, or power off after 10 minutes to save
      * the battery. The screen keeps the panic message (E-Ink). */
     uint64_t t0 = uptime_us();
@@ -62,6 +70,8 @@ void panic_finish(const char *reason)
         }
         if (uptime_us() - t0 > 10ull * 60 * 1000000)
             break;
+        if (restart && uptime_us() - t0 > 15ull * 1000000)
+            hooks.restart();
         mdelay(20);
     }
     if (hooks.power_off)

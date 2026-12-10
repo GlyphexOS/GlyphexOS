@@ -6,9 +6,12 @@
 | `stb/stb_image.h` | [stb_image](https://github.com/nothings/stb) | 2.34 | public domain / MIT | PNG/JPEG decoding, deflate (ZIP) |
 | `stb/stb_image_write.h` | [stb_image_write](https://github.com/nothings/stb) | 1.19 | public domain / MIT | PNG encoding (sketches, `gx.screen.save`) |
 | `lwip/` | [lwIP](https://savannah.nongnu.org/projects/lwip/) (`src/core` IPv4, `src/api`, `netif/ethernet.c`, headers) | 2.2.1 | BSD 3-clause (`lwip/COPYING`) | TCP/IP for Wi-Fi (DHCP, DNS, sockets for the FTP server) |
-| `mbedtls/` | [Mbed TLS](https://github.com/Mbed-TLS/mbedtls) (`library/`, `include/`) | 3.6.2 LTS | Apache-2.0 (`mbedtls/LICENSE`) | HTTPS in the Browser package's native library `lib/web.so` (configuration: `packages/browser/native/mbedtls_config.h`); not part of the kernel |
+| `mbedtls/` | [Mbed TLS](https://github.com/Mbed-TLS/mbedtls) (`library/`, `include/`) | 3.6.2 LTS | Apache-2.0 (`mbedtls/LICENSE`) | HTTPS: the system's client (`userspace/net/https.c`: updates, App Store, `gx.net`; configuration `include/glyphex/mbedtls_config.h`) and, statically, the native libraries of Browser, Matrix, Downloads and Bible |
 | `stb/stb_truetype.h` | [stb_truetype](https://github.com/nothings/stb) | 1.28 | public domain / MIT | TrueType/OpenType text for books and PDFs |
 | `fonts/Noto*.ttf` | [Noto Serif / Noto Sans](https://notofonts.github.io) | Arch `noto-fonts` 2026 | SIL OFL 1.1 (`fonts/Noto-LICENSE`) | default book fonts, installed to `/usr/share/fonts` |
+| `quickjs/` | [QuickJS](https://bellard.org/quickjs/) | see `quickjs/VERSION` | MIT (`quickjs/LICENSE`) | JavaScript in the Browser app (`lib/web.so`) |
+| `olm/` | [libolm](https://gitlab.matrix.org/matrix-org/olm) | 3.2.16 | Apache-2.0 (`olm/LICENSE`) | end-to-end encryption in the Matrix app (`lib/matrix.so`) |
+| `libwebp/` | [libwebp](https://chromium.googlesource.com/webm/libwebp) (decoder) | see `libwebp/` | BSD 3-clause (`libwebp/COPYING`) | WebP pictures (books, web pages, Gallery) |
 | `fonts/Liberation*.ttf` | [Liberation](https://github.com/liberationfonts/liberation-fonts) 2.x | Arch `ttf-liberation` | SIL OFL 1.1 (`fonts/Liberation-LICENSE`) | metric-compatible stand-ins for the PDF standard fonts (Times, Helvetica, Courier) and a book font choice |
 
 The files are unmodified copies; GlyphexOS-specific behaviour lives in

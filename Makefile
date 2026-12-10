@@ -5,6 +5,7 @@
 #   make qemu       run the kernel in QEMU (i.MX6 sabrelite) with a test SD card
 #   make test       run host-side unit tests (ext2 vs e2fsck, ...)
 #   make packages   build the bundled packages (.gxa) into build/packages
+#   make release    a system update (build/release) and the App Store's apps (build/apps-repo)
 #   make sim        build the package simulator build/sim/gxsim (docs/sdk/simulator.md)
 #   make clean
 
@@ -27,10 +28,12 @@ TARGET  := $(BUILD)/glyphex
 
 CPUFLAGS := -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -mthumb -mno-unaligned-access
 INCLUDES := -Iinclude -Ikernel/freertos/include -Ikernel/freertos/portable/GCC/ARM_CA9 -I$(BUILD)/gen \
-            -Ithird_party/lua -Ithird_party/stb -Iuserspace/net/port -Ithird_party/lwip/include -Ithird_party/libwebp
+            -Ithird_party/lua -Ithird_party/stb -Iuserspace/net/port -Ithird_party/lwip/include -Ithird_party/libwebp \
+            -Ithird_party/mbedtls/include
 CFLAGS   := $(CPUFLAGS) -std=gnu11 -O2 -g3 -ffunction-sections -fdata-sections \
             -fno-common -fno-strict-aliasing -Wall -Wextra -Wno-unused-parameter \
-            -Wno-missing-field-initializers -Wshadow=local $(INCLUDES) $(EXTRA_CFLAGS) -MMD -MP
+            -Wno-missing-field-initializers -Wshadow=local $(INCLUDES) $(EXTRA_CFLAGS) -MMD -MP \
+            -DMBEDTLS_CONFIG_FILE='"glyphex/mbedtls_config.h"'
 ASFLAGS  := $(CPUFLAGS) -g $(INCLUDES) -MMD -MP
 LDFLAGS  := $(CPUFLAGS) -T boot/linker.ld -nostartfiles -Wl,--gc-sections \
             -Wl,-Map=$(TARGET).map -Wl,--no-warn-rwx-segments
@@ -52,6 +55,7 @@ C_SRC   := $(FREERTOS_SRC) \
            $(wildcard third_party/lua/*.c) \
            $(LWIP_SRC) \
            $(wildcard third_party/libwebp/src/dec/*.c third_party/libwebp/src/dsp/*.c third_party/libwebp/src/utils/*.c) \
+           $(wildcard third_party/mbedtls/library/*.c) \
            $(BUILD)/gen/buildinfo.c $(BUILD)/gen/font_data.c
 ASM_SRC := boot/start.S boot/vectors.S $(FREERTOS_ASM)
 
@@ -72,7 +76,7 @@ NATIVE_LDFLAGS := $(CPUFLAGS) -shared -nostdlib -Wl,--gc-sections -Wl,-z,max-pag
 # Browser: the web engine + mbedTLS -> packages/browser/lib/web.so
 WEB_CFLAGS := -Ipackages/browser/native -Ipackages/matrix/native -Ipackages/downloads/native -Ithird_party/mbedtls/include -Ithird_party/quickjs -Ithird_party/olm/include -DMBEDTLS_CONFIG_FILE='<mbedtls_config.h>'
 QJS_SRC    := $(addprefix third_party/quickjs/, quickjs.c libregexp.c libunicode.c cutils.c dtoa.c)
-QJS_CFLAGS := -DGLYPHEX -D_GNU_SOURCE -Ipackages/browser/native/qjsport -include malloc.h \
+QJS_CFLAGS := -DGLYPHEX -DNDEBUG -D_GNU_SOURCE -Ipackages/browser/native/qjsport -include malloc.h \
               -DCONFIG_VERSION=\"$(shell cat third_party/quickjs/VERSION)\" -Wno-error=incompatible-pointer-types
 WEB_OBJS   := $(patsubst %.c,$(BUILD)/native/%.o,$(wildcard packages/browser/native/*.c)) \
               $(patsubst %.c,$(BUILD)/native/%.o,$(wildcard third_party/mbedtls/library/*.c)) \
@@ -157,7 +161,7 @@ $(BUILD)/gen/ksyms.c: $(KOBJS) $(NATIVE_LIBS) tools/mkksyms.py tools/kernel-expo
 	$(PYTHON) -I tools/mkksyms.py --nm $(NM) --out $@ --exports tools/kernel-exports.txt --libs $(NATIVE_LIBS) \
 	    --objs $(filter-out $(BUILD)/obj/gen/%,$(KOBJS))
 
-.PHONY: all image qemu test clean packages sim
+.PHONY: all image release qemu test clean packages sim
 all: $(TARGET).bin
 
 GIT_REV := $(shell git rev-parse --short HEAD 2>/dev/null || echo "nogit")
@@ -213,8 +217,14 @@ $(TARGET).bin: $(TARGET).elf
 	    mv $@ $@.too-big; exit 1; fi
 	@echo "kernel image: $@ ($$(stat -c %s $@) bytes)"
 
-image: $(TARGET).bin
-	$(PYTHON) -I tools/mksdimage.py --kernel $(TARGET).bin --out $(BUILD)/glyphex-sdcard.img
+image: $(TARGET).bin $(NATIVE_LIBS)
+	$(PYTHON) -I tools/mksdimage.py --kernel $(TARGET).bin --out $(BUILD)/glyphex-sdcard.img $(if $(WITH_APPS),--with-apps)
+
+# A GitHub release: the update for devices (build/release/) and the App Store
+# repository content (build/apps-repo/, push it to GlyphexOS/apps).
+release: $(TARGET).bin $(NATIVE_LIBS)
+	$(PYTHON) -I tools/mkrelease.py --kernel $(TARGET).bin --out $(BUILD)/release
+	$(PYTHON) -I tools/mkappsrepo.py --out $(BUILD)/apps-repo
 
 qemu:
 	$(MAKE) QEMU=1

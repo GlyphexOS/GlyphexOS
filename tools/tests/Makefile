@@ -5,12 +5,12 @@ CFLAGS := -std=gnu11 -O1 -g -Wall -Wextra -Wno-unused-parameter -fsanitize=addre
           -Ihostinc -I$(REPO)/include
 OUT    := $(REPO)/build/tests
 
-.PHONY: all ext2 qemu render policy tz wpa ftp wl_trace
-all: ext2 render policy tz wpa ftp
+.PHONY: all ext2 qemu render policy tz wpa ftp wl_trace update
+all: ext2 render policy tz wpa ftp update
 
 $(OUT)/ext2_test: ext2_test.c $(REPO)/kernel/vfs/ext2.c $(REPO)/kernel/vfs/vfs.c hostinc/glyphex/*.h
 	@mkdir -p $(OUT)
-	$(CC) $(CFLAGS) ext2_test.c $(REPO)/kernel/vfs/ext2.c $(REPO)/kernel/vfs/vfs.c -o $@
+	$(CC) $(CFLAGS) ext2_test.c $(REPO)/kernel/vfs/ext2.c $(REPO)/kernel/vfs/vfs.c $(REPO)/kernel/core/kprintf.c -o $@
 
 ext2: $(OUT)/ext2_test
 	./run_ext2_test.sh $(OUT)
@@ -68,3 +68,21 @@ $(OUT)/wl_trace: wl_trace.c $(REPO)/drivers/wifi/rtl8189.c
 	@mkdir -p $(OUT)
 	$(CC) -std=gnu11 -O1 -g -w -Ihostinc -I$(REPO)/include wl_trace.c -o $@
 wl_trace: $(OUT)/wl_trace
+
+# The system updater on the real ext2/VFS code (tools/tests/update_test.c).
+MBED := $(REPO)/third_party/mbedtls
+UPDATE_SRC := update_test.c $(REPO)/userspace/system/update.c $(REPO)/kernel/vfs/ext2.c $(REPO)/kernel/vfs/vfs.c \
+              $(OUT)/zip_vfs.o $(REPO)/kernel/core/kprintf.c $(MBED)/library/sha256.c $(MBED)/library/platform_util.c
+# the zip reader on the VFS (on the device open/read go through it via newlib)
+$(OUT)/zip_vfs.o: $(REPO)/userspace/lib/zip.c
+	@mkdir -p $(OUT)
+	$(CC) -std=gnu11 -O1 -g -w -fsanitize=address,undefined -Ihostinc -I$(REPO)/include -include fcntl.h -include unistd.h \
+	    -Dopen=zt_open -Dread=zt_read -Dlseek=zt_lseek -Dclose=zt_close -c $< -o $@
+
+$(OUT)/update_test: $(UPDATE_SRC) hostinc/glyphex/*.h
+	@mkdir -p $(OUT)
+	$(CC) -std=gnu11 -O1 -g -w -fsanitize=address,undefined -DUPDATE_TEST -Ihostinc -I$(REPO)/include -I$(MBED)/include \
+	    -I$(REPO)/third_party/stb -DMBEDTLS_CONFIG_FILE='"glyphex/mbedtls_config.h"' $(UPDATE_SRC) -o $@ -lm
+
+update: $(OUT)/update_test
+	./run_update_test.sh $(OUT)

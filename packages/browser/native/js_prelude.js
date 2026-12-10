@@ -1701,6 +1701,66 @@ for (const [k, v] of Object.entries({ Event, UIEvent, MouseEvent, PointerEvent, 
   PageTransitionEvent, AnimationEvent, TransitionEvent, TouchEvent, WheelEvent, PromiseRejectionEvent,
   SecurityPolicyViolationEvent, Node, Element, HTMLElement, Document })) hide(G, k, v);
 
+/* ------------------------------------------------------------ site compatibility
+
+   DDoS-Guard (e.g. Anna's Archive searches) sometimes asks for a CAPTCHA: a
+   checkbox and a picture of letters inside an iframe, which this engine does
+   not run. Show the same CAPTCHA in the page itself: the picture comes from
+   the site's own /.well-known/ddos-guard/ddgc and the typed answer goes to
+   its /ddgcr, exactly what its iframe would do. The person reading solves
+   it; nothing is guessed or skipped. */
+G.addEventListener('load', () => setTimeout(() => {
+  const box = document.getElementById('ddg-captcha');
+  if (!box || box.__gx || !/ddos-guard|DDoS-Guard/i.test(document.documentElement.innerHTML.slice(0, 4000) + document.title)) return;
+  box.__gx = true;
+  const el = (tag, css, text) => { const e = document.createElement(tag); if (css) e.setAttribute('style', css); if (text) e.textContent = text; return e; };
+  const wrap = el('div', 'border:2px solid #000;border-radius:12px;padding:16px;margin:16px 0;max-width:520px;background:#fff;color:#000');
+  wrap.appendChild(el('p', 'font-weight:bold;margin:0 0 8px', 'Prove you are a person'));
+  const note = el('p', 'margin:0 0 12px', 'This site checks visitors with a picture of letters. Show it, then type what you see.');
+  wrap.appendChild(note);
+  const img = el('img', 'display:none;width:270px;height:120px;border:1px solid #000;margin:0 0 12px');
+  wrap.appendChild(img);
+  const form = el('form', 'display:none;margin:0');
+  const input = el('input');
+  input.setAttribute('type', 'text'); input.setAttribute('name', 'captcha'); input.setAttribute('autocomplete', 'off');
+  input.setAttribute('placeholder', 'The letters in the picture');
+  form.appendChild(input);
+  const btn = 'border:2px solid #000;border-radius:8px;padding:8px 16px;background:#fff;font-weight:bold';
+  const send = el('button', btn + ';margin-left:8px', 'Send'); send.setAttribute('type', 'submit');
+  form.appendChild(send);
+  wrap.appendChild(form);
+  const show = el('button', btn + ';margin-top:4px', 'Show the picture'); show.setAttribute('type', 'button');
+  wrap.appendChild(show);
+  const msg = el('p', 'margin:8px 0 0');
+  wrap.appendChild(msg);
+  box.parentNode.insertBefore(wrap, box);
+  let hash = null;
+  const load = reason => {
+    msg.textContent = 'Loading the picture…';
+    fetch('/.well-known/ddos-guard/ddgc' + (reason ? '?reason=' + reason : ''), { method: 'GET', credentials: 'include' })
+      .then(r => r.json()).then(d => {
+        hash = d && d.response_hash;
+        const im = d && d.image;
+        if (!hash || !im) { msg.textContent = 'The site sent no picture. Try again in a moment.'; return; }
+        img.setAttribute('src', /^data:/.test(im) ? im : 'data:image/png;base64,' + im);
+        img.style.display = 'block'; form.style.display = 'block'; show.textContent = 'Another picture';
+        msg.textContent = '';
+      }).catch(e => { msg.textContent = 'Could not load the picture (' + e + ').'; });
+  };
+  show.addEventListener('click', e => { e.preventDefault(); load(hash ? 'refresh' : ''); });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = (input.value || '').trim();
+    if (!hash || !v) { msg.textContent = 'Type the letters from the picture first.'; return; }
+    msg.textContent = 'Checking…';
+    fetch('/.well-known/ddos-guard/ddgcr?hash=' + String(hash).toUpperCase() + '&response=' + encodeURIComponent(v.toLowerCase()),
+          { method: 'GET', credentials: 'include' }).then(r => {
+      if (r.status === 200) { msg.textContent = 'Thank you. Opening the page…'; setTimeout(() => location.reload(), 600); }
+      else { msg.textContent = 'That did not match. Here is a new picture.'; input.value = ''; load('wrong'); }
+    }).catch(e => { msg.textContent = 'Could not send the answer (' + e + ').'; });
+  });
+}, 400));
+
 /* document.body's on* attributes are window handlers */
 const body = document.body;
 if (body) for (const n of ['load', 'unload', 'beforeunload', 'hashchange', 'popstate', 'message', 'online', 'offline', 'pageshow', 'pagehide', 'resize', 'storage']) {

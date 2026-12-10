@@ -337,7 +337,7 @@ static int save_png(lua_State *L, const char *path, const uint8_t *gray, int w, 
     unsigned char *png = png_encode_gray(gray, w, h, w, 1, &len);
     if (!png) { lua_pushnil(L); lua_pushstring(L, "PNG encoding failed"); return 2; }
     char full[256];
-    if (path[0] != '/') ksnprintf(full, sizeof(full), GX_DATA_DIR "/%s/%s", proc_of(L)->pkg.id, path);
+    if (path[0] != '/') ksnprintf(full, sizeof(full), "%s/.local/share/%s/%s", gx_home(), proc_of(L)->pkg.id, path);
     else ksnprintf(full, sizeof(full), "%s", path);
     int r = vfs_write_file(full, png, (size_t)len, false);
     free(png);

@@ -1,6 +1,6 @@
 NAME="GlyphexOS"
 ID=glyphexos
-PRETTY_NAME="GlyphexOS 0.6.1 (courier)"
-VERSION="0.6.1 (courier)"
-VERSION_ID=0.6.1
-HOME_URL="https://github.com/"
+PRETTY_NAME="GlyphexOS 0.7.0 (harbor)"
+VERSION="0.7.0 (harbor)"
+VERSION_ID=0.7.0
+HOME_URL="https://github.com/GlyphexOS/GlyphexOS"

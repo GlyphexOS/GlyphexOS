@@ -661,7 +661,9 @@ int ttf_registry_scan(void)
     lk();
     nfams = 0;
     scan_fonts("/usr/share/fonts", false);
-    scan_fonts(GX_HOME "/Fonts", true);
+    char uf[96];
+    ksnprintf(uf, sizeof(uf), "%s/Fonts", gx_home());
+    scan_fonts(uf, true);
     /* A family needs a regular face (or at least something to synthesise from). */
     for (int i = 0; i < nfams; i++) {
         struct ttf_family *f = &fams[i];

@@ -75,10 +75,21 @@ static const char *P(const char *path, char *buf, size_t n)
 {
     static const char *const dev[] = { "/home/reader", "/etc/", "/usr/", "/var/", NULL };
     if (!path || path[0] != '/') return path;
+    /* /home/<user> of the simulated card (the setup may rename reader): only
+     * when that home exists in the sysroot, so host paths like /home/me/... stay */
+    if (!strncmp(path, "/home/", 6) && strncmp(path, "/home/reader", 12)) {
+        const char *e = strchr(path + 6, '/');
+        size_t l = e ? (size_t)(e - path) : strlen(path);
+        char probe[1024];
+        snprintf(probe, sizeof(probe), "%s%.*s", root, (int)l, path);
+        if (l > 6 && access(probe, F_OK) == 0) { snprintf(buf, n, "%s%s", root, path); return buf; }
+    }
     for (int i = 0; dev[i]; i++)
         if (!strncmp(path, dev[i], strlen(dev[i]))) { snprintf(buf, n, "%s%s", root, path); return buf; }
     return path;
 }
+
+const char *sim_map_path(const char *p, char *buf, size_t n) { return P(p, buf, n); }
 
 int __real_open(const char *path, int flags, ...);
 int __wrap_open(const char *path, int flags, ...)
@@ -292,6 +303,26 @@ static void sim_setting_changed(const char *key, const char *value)
     snprintf(ev.key, sizeof(ev.key), "%s", key);
     session_broadcast(&ev);
 }
+int frontlight_self_test(void) { return 0; }
+bool proc_is_running(const char *id) { (void)id; return false; }
+void vfs_set_home_alias(const char *h) { (void)h; }
+int vfs_stat(const char *path, struct stat *st) { return stat(path, st) < 0 ? -errno : 0; }
+int vfs_rename(const char *a, const char *b) { return rename(a, b) < 0 ? -errno : 0; }
+int vfs_remove_tree(const char *path)
+{
+    char hp[1024], cmd[1100];
+    snprintf(cmd, sizeof(cmd), "rm -rf '%s'", P(path, hp, sizeof(hp)));
+    return system(cmd) == 0 ? 0 : -1;
+}
+
+/* package failures (userspace/system/crash.c): GXSIM_FAILURES=n pretends the app failed n times */
+int crash_count(const char *id, char *err, size_t n, uint32_t *when)
+{
+    (void)id; if (err && n) snprintf(err, n, "%s", getenv("GXSIM_FAILURES") ? "not responding (simulated)" : "");
+    if (when) *when = 0;
+    return getenv("GXSIM_FAILURES") ? atoi(getenv("GXSIM_FAILURES")) : 0;
+}
+int crash_reset_package(const char *id, char *moved, size_t n) { fprintf(stderr, "gxsim: reset %s\n", id); if (moved && n) moved[0] = 0; return 0; }
 int runtime_background(struct gx_proc *p) { (void)p; fprintf(stderr, "gxsim: background (not simulated)\n"); return 0; }
 int runtime_launch(const char *id, const char *arg, char *err, size_t n)
 {
