@@ -50,6 +50,15 @@ boot menu's *Update* button. The App Store only manages apps.
    `update_resolve_url`, tested in tools/tests/update_test.c). Information
    older than 10 minutes is fetched again first; a failed download is tried
    three times, fetching the information again in between.
+   **The state is never left on "downloading" or "checking"** without a task
+   behind it (0.8.1-0.9.1 did exactly that: `update_download()` set
+   "downloading" and the task, with fresh information, took that for "nothing
+   to do" and ended silently). Every end of the download task leaves "ready"
+   or "failed" with a reason; `update_tick()` has a watchdog for a state with
+   no task and cancels and retries an attempt that gets no data for 120 s.
+   `make test` runs check -> automatic download -> install against a fake
+   server with a device's timing (tools/tests/update_test.c, mode
+   `download`); keep it passing.
 3. **Install** (asked by the user; battery ≥ 20 % or charging): every package
    stops, a progress screen shows, and
    - each file is read from the `.gxu`, checked against `manifest.txt`

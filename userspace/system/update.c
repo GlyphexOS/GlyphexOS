@@ -62,6 +62,7 @@ static char file_name[96], file_url[512], file_sha[65];
 static uint32_t notified_version_hash;
 static volatile bool busy, install_requested;
 static struct https_req dl_req;
+static volatile bool dl_stalled;          /* the watchdog in update_tick cancelled a stalled attempt */
 
 /* ------------------------------------------------------------ helpers */
 
@@ -863,6 +864,28 @@ void update_tick(void)
         last_attempt_ms = now - interval_s() * 1000u + 90000u;
     }
     if (apps_installed && !busy) after_apps_installed();
+    /* Watchdog: "checking"/"downloading" with no task behind it is a bug;
+     * never let the update screen hang on it. */
+    if (!busy && (info.state == UPD_DOWNLOADING || info.state == UPD_CHECKING)) {
+        LOGE("update state %s with no task running: marking it failed", update_state_name(info.state));
+        if (!info.error[0]) ksnprintf(info.error, sizeof(info.error), "The update stopped. Try again.");
+        info.state = UPD_FAILED;
+    }
+    if (info.state == UPD_DOWNLOADING && busy) {
+        static int64_t seen_done = -1;
+        static uint32_t seen_ms, logged_ms;
+        int64_t d = dl_req.done;
+        if (d != seen_done) { seen_done = d; seen_ms = now; }
+        if (now - logged_ms >= 30000u) {
+            logged_ms = now;
+            LOGI("downloading GlyphexOS %s: %lld of %lld bytes", info.latest, (long long)d, (long long)dl_req.total);
+        }
+        if (dl_req.url && now - seen_ms > 120000u && !dl_req.cancel) {
+            LOGE("download stalled: no data for 120 s at %lld bytes, cancelling this attempt", (long long)d);
+            dl_stalled = true;
+            dl_req.cancel = true;
+        }
+    }
     switch (job) {
     case J_WAIT_WIFI:
         if (https_online() && time_wallclock_valid()) {
@@ -950,13 +973,35 @@ static void download_task(void *arg)
 {
     (void)arg;
     bool fresh = info_fetched_ms && uptime_ms() - info_fetched_ms < 10u * 60u * 1000u;
-    if (!fresh && fetch_info(true) < 0) goto out;
-    if (info.state != UPD_AVAILABLE && info.state != UPD_FAILED) goto out;   /* up to date, or already downloaded */
+    LOGI("download task: GlyphexOS %s, update information %s", info.latest,
+         fresh ? "fetched in the last 10 minutes" : "old: fetching it again");
+    if (!fresh) {
+        if (fetch_info(true) < 0) goto out;
+        /* fetch_info decided again: nothing to do when up to date or already
+         * downloaded, and it must not have failed for a missing file. */
+        if (info.state == UPD_UP_TO_DATE || info.state == UPD_READY) {
+            LOGI("download task: nothing to download (%s)", update_state_name(info.state));
+            goto out;
+        }
+        if (info.state == UPD_FAILED) goto out;
+    }
+    /* update_download() set the state to "downloading" before this task ran:
+     * that is the normal case, not a reason to stop (0.8.1-0.9.1 stopped here
+     * without a word whenever the information was fresh, i.e. always for the
+     * automatic download, and the screen said "downloading" forever). */
+    if (!info.latest[0] || !file_name[0] || !file_url[0] || strlen(file_sha) != 64) {
+        ksnprintf(info.error, sizeof(info.error), "The update information is incomplete: check again.");
+        LOGE("download task: incomplete update information (version \"%s\", file \"%s\", url \"%s\")",
+             info.latest, file_name, file_url);
+        info.state = UPD_FAILED;
+        goto out;
+    }
     char path[200];
     ksnprintf(path, sizeof(path), UPD_DIR "/%s", file_name);
     for (int attempt = 1; attempt <= 3; attempt++) {
         info.state = UPD_DOWNLOADING;
         memset(&dl_req, 0, sizeof(dl_req));
+        dl_stalled = false;
         dl_req.url = file_url;
         dl_req.to_file = path;
         dl_req.sha256 = file_sha;
@@ -974,13 +1019,20 @@ static void download_task(void *arg)
         }
         LOGW("download attempt %d failed: %s (HTTP %d)", attempt, dl_req.err, dl_req.status);
         ksnprintf(info.error, sizeof(info.error), "Download failed: %s", dl_req.err);
-        if (dl_req.cancel || attempt == 3) break;
+        if ((dl_req.cancel && !dl_stalled) || attempt == 3) break;
         msleep(5000u * (unsigned)attempt);
         if ((dl_req.status >= 400 || dl_req.status == 0) && fetch_info(true) < 0) break;   /* maybe a new address */
         if (info.state == UPD_UP_TO_DATE) goto out;
     }
     info.state = UPD_FAILED;
 out:
+    /* Never leave the screen on "downloading" when nothing downloads. */
+    if (info.state == UPD_DOWNLOADING || info.state == UPD_CHECKING) {
+        LOGE("download task ended in state %s: marking the download as failed", update_state_name(info.state));
+        if (!info.error[0]) ksnprintf(info.error, sizeof(info.error), "The download stopped. Try again.");
+        info.state = UPD_FAILED;
+    }
+    LOGI("download task done: %s%s%s", update_state_name(info.state), info.error[0] ? ": " : "", info.error);
     busy = false;
     struct gx_event ev = { .type = GXE_SETTING, .time = uptime_ms() };
     ksnprintf(ev.key, sizeof(ev.key), "system.update");
@@ -990,7 +1042,16 @@ out:
 
 int update_download(void)
 {
-    if (busy || (info.state != UPD_AVAILABLE && info.state != UPD_FAILED) || !info.latest[0]) return -1;
+    if (!busy && (info.state == UPD_DOWNLOADING || info.state == UPD_CHECKING)) {
+        /* nothing is running but the state says otherwise: let it be retried */
+        LOGW("update state %s with no task running: resetting it", update_state_name(info.state));
+        info.state = UPD_FAILED;
+    }
+    if (busy || (info.state != UPD_AVAILABLE && info.state != UPD_FAILED) || !info.latest[0]) {
+        LOGW("download not started: %s, state %s, version \"%s\"", busy ? "busy" : "not needed",
+             update_state_name(info.state), info.latest);
+        return -1;
+    }
     if (!https_online()) { ksnprintf(info.error, sizeof(info.error), "Connect to Wi-Fi first."); return -1; }
     struct vfs_statfs fs;
     if (vfs_statfs("/", &fs) == 0 && info.size > 0 &&
@@ -1002,10 +1063,13 @@ int update_download(void)
     }
     busy = true;
     info.state = UPD_DOWNLOADING;
+    info.error[0] = 0;
     vfs_mkdir_p(UPD_DIR, 0755);
     if (xTaskCreate(download_task, "update-dl", 6144, NULL, tskIDLE_PRIORITY + 1, NULL) != pdPASS) {
         busy = false;
         info.state = UPD_FAILED;
+        ksnprintf(info.error, sizeof(info.error), "Not enough memory to start the download.");
+        LOGE("download not started: could not create the download task");
         return -1;
     }
     return 0;
