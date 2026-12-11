@@ -1,0 +1,449 @@
+/*
+ * GlyphexOS - the lock screen (include/glyphex/lockscreen.h, docs/users.md).
+ *
+ * Drawn by the system, so no app can draw over it or receive input while it
+ * is up. Shows the time, the date, the battery, the user (a round picture
+ * with their initial and their name) and:
+ *   PIN        dots for the digits typed and a pad of round buttons 0-9,
+ *              delete and OK, like a phone
+ *   password   a box (dots, or the text with "Show") and a keyboard with
+ *              letters, digits and symbols
+ *   no lock    "Continue" (several users: who is reading?)
+ * "Switch user" lists every user. Wrong tries: after 5 the screen waits
+ * (30 s, doubling up to 15 min), and says so.
+ */
+#define LOG_TAG "lock"
+#include <glyphex/lockscreen.h>
+#include <glyphex/users.h>
+#include <glyphex/ui.h>
+#include <glyphex/fb.h>
+#include <glyphex/gfx.h>
+#include <glyphex/power.h>
+#include <glyphex/time.h>
+#include <glyphex/timezone.h>
+#include <glyphex/settings.h>
+#include <glyphex/klog.h>
+#include <glyphex/kprintf.h>
+#include <glyphex/kernel.h>
+
+#include <errno.h>
+#include <string.h>
+#include <ctype.h>
+
+#include "mbedtls/platform_util.h"
+
+#define W fb_width()
+#define H fb_height()
+
+static const struct pfont *F(int size, bool bold) { return gfx_font("sans", size, bold); }
+
+enum mode { M_ENTER, M_CHOOSE };
+enum layer { K_LOWER, K_UPPER, K_DIGITS, K_SYMBOLS };
+
+static struct {
+    enum mode mode;
+    struct user_info users[USERS_MAX];
+    int nusers;
+    int sel;                    /* index of the user being unlocked */
+    char secret[132];
+    int len;
+    enum layer layer;
+    bool show;
+    char msg[96];
+    bool msg_bad;
+    bool at_boot, allow_switch;
+    struct rect keys[48];       /* hit areas (filled while drawing) */
+    char key_ch[48][4];
+    int nkeys;
+    struct rect switch_btn, power_btn, ok_btn, show_btn, cont_btn;
+    struct rect user_cards[USERS_MAX];
+} S;
+
+static void centered(int y, const struct pfont *f, const char *t, uint8_t g)
+{
+    gfx_text((W - gfx_text_width(f, t)) / 2, y, f, t, g);
+}
+
+static void draw_header(void)
+{
+    struct ktm tm;
+    char clock[16] = "--:--", date[48] = "";
+    if (time_wallclock_valid()) {
+        unix_to_ktm((uint64_t)tz_local((int64_t)time_wallclock()), &tm);
+        if (settings_get_int("time.24h", 1)) ksnprintf(clock, sizeof(clock), "%02d:%02d", tm.hour, tm.min);
+        else ksnprintf(clock, sizeof(clock), "%d:%02d %s", (tm.hour + 11) % 12 + 1, tm.min, tm.hour < 12 ? "AM" : "PM");
+        static const char *const days[] = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" };
+        static const char *const months[] = { "January", "February", "March", "April", "May", "June", "July", "August",
+                                              "September", "October", "November", "December" };
+        ksnprintf(date, sizeof(date), "%s, %d %s", days[tm.wday % 7], tm.mday, months[(tm.mon + 11) % 12]);
+    }
+    centered(36, F(64, true), clock, GRAY_BLACK);
+    centered(36 + gfx_line_height(F(64, true)) + 4, F(28, false), date, 0x44);
+    ui_draw_battery(W - 28, 24);
+}
+
+static void avatar(int cx, int cy, int r, const struct user_info *u, bool filled)
+{
+    if (filled) fb_fill_circle(cx, cy, r, GRAY_BLACK);
+    else { fb_fill_circle(cx, cy, r, GRAY_WHITE); fb_circle(cx, cy, r, 5, GRAY_BLACK); }
+    char ini[4] = { (char)toupper((unsigned char)(u->display[0] ? u->display[0] : u->name[0])), 0 };
+    const struct pfont *f = F(r > 60 ? 64 : 48, true);
+    gfx_text(cx - gfx_text_width(f, ini) / 2, cy - gfx_line_height(f) / 2, f, ini, filled ? GRAY_WHITE : GRAY_BLACK);
+}
+
+static void text_button(struct rect *r, int x, int y, const char *label, bool right)
+{
+    const struct pfont *f = F(28, true);
+    int w = gfx_text_width(f, label) + 48;
+    r->x = right ? x - w : x; r->y = y; r->w = w; r->h = 76;
+    gfx_rrect(r->x, r->y, r->w, r->h, 38, 3, GRAY_BLACK);
+    gfx_text(r->x + 24, r->y + (r->h - gfx_line_height(f)) / 2, f, label, GRAY_BLACK);
+}
+
+static void add_key(int x, int y, int w, int h, const char *ch)
+{
+    if (S.nkeys >= 48) return;
+    S.keys[S.nkeys] = (struct rect){ x, y, w, h };
+    ksnprintf(S.key_ch[S.nkeys], 4, "%s", ch);
+    S.nkeys++;
+}
+
+/* PIN: round buttons 1-9, delete 0 OK */
+static void draw_pin_pad(int pressed)
+{
+    static const char *const labels[12] = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "del", "0", "ok" };
+    int r = 78, gx = 230, y0 = 694, gy = 178;
+    for (int i = 0; i < 12; i++) {
+        int cx = W / 2 + (i % 3 - 1) * gx, cy = y0 + (i / 3) * gy;
+        bool on = pressed == i;
+        bool ok = i == 11;
+        fb_fill_circle(cx, cy, r, on || (ok && S.len >= 4) ? GRAY_BLACK : GRAY_WHITE);
+        fb_circle(cx, cy, r, 4, ok && S.len < 4 ? 0xAA : GRAY_BLACK);
+        uint8_t fg = on || (ok && S.len >= 4) ? GRAY_WHITE : (ok ? 0xAA : GRAY_BLACK);
+        if (i == 9) {                                    /* a delete key: an arrow with a cross */
+            int x = cx - 34, y = cy;
+            gfx_line(x, y, x + 20, y - 26, 5, fg); gfx_line(x, y, x + 20, y + 26, 5, fg);
+            gfx_line(x + 20, y - 26, x + 70, y - 26, 5, fg); gfx_line(x + 20, y + 26, x + 70, y + 26, 5, fg);
+            gfx_line(x + 70, y - 26, x + 70, y + 26, 5, fg);
+            gfx_line(x + 32, y - 12, x + 56, y + 12, 5, fg); gfx_line(x + 56, y - 12, x + 32, y + 12, 5, fg);
+        } else {
+            const struct pfont *f = F(i == 11 ? 40 : 56, true);
+            const char *t = i == 11 ? "OK" : labels[i];
+            gfx_text(cx - gfx_text_width(f, t) / 2, cy - gfx_line_height(f) / 2, f, t, fg);
+        }
+        add_key(cx - r, cy - r, 2 * r, 2 * r, labels[i]);
+    }
+}
+
+static const char *const ROWS[4][3] = {
+    { "qwertyuiop", "asdfghjkl", "zxcvbnm" },
+    { "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM" },
+    { "1234567890", "-/:;()$&@", ".,?!'\"_" },
+    { "[]{}#%^*+=", "\\|~<>`=+%", ".,?!'\"_" },
+};
+
+static void key_box(int x, int y, int w, int h, const char *label, bool dark, bool pressed)
+{
+    bool d = dark != pressed;
+    gfx_fill_rrect(x + 3, y + 3, w - 6, h - 6, 14, d ? GRAY_BLACK : GRAY_WHITE);
+    gfx_rrect(x + 3, y + 3, w - 6, h - 6, 14, 3, GRAY_BLACK);
+    const struct pfont *f = F(strlen(label) > 1 ? 26 : 36, strlen(label) > 1);
+    gfx_text(x + (w - gfx_text_width(f, label)) / 2, y + (h - gfx_line_height(f)) / 2, f, label, d ? GRAY_WHITE : GRAY_BLACK);
+}
+
+static void draw_keyboard(int pressed)
+{
+    int y0 = 820, kh = 116, kw = (W - 24) / 10;
+    const char *const *rows = ROWS[S.layer];
+    int k = 0;
+    for (int r = 0; r < 3; r++) {
+        const char *row = rows[r];
+        int n = (int)strlen(row);
+        int x = r == 0 ? 12 : r == 1 ? 12 + kw / 2 : 12 + kw * 3 / 2;
+        if (r == 2) {
+            key_box(12, y0 + 2 * kh, kw * 3 / 2, kh, S.layer >= K_DIGITS ? (S.layer == K_DIGITS ? "#+=" : "123") : "shift",
+                    S.layer == K_UPPER, pressed == 100);
+            add_key(12, y0 + 2 * kh, kw * 3 / 2, kh, "\x01");
+        }
+        for (int i = 0; i < n; i++, k++) {
+            char ch[2] = { row[i], 0 };
+            key_box(x + i * kw, y0 + r * kh, kw, kh, ch, false, pressed == k);
+            add_key(x + i * kw, y0 + r * kh, kw, kh, ch);
+        }
+        if (r == 2) {
+            int bx = x + n * kw;
+            key_box(bx, y0 + 2 * kh, W - 12 - bx, kh, "del", false, pressed == 101);
+            add_key(bx, y0 + 2 * kh, W - 12 - bx, kh, "\x08");
+        }
+    }
+    int y = y0 + 3 * kh;
+    key_box(12, y, kw * 2, kh, S.layer >= K_DIGITS ? "abc" : "123", false, pressed == 102);
+    add_key(12, y, kw * 2, kh, "\x02");
+    key_box(12 + kw * 2, y, kw * 5, kh, "space", false, pressed == 103);
+    add_key(12 + kw * 2, y, kw * 5, kh, " ");
+    key_box(12 + kw * 7, y, W - 24 - kw * 7, kh, "OK", true, pressed == 104);
+    add_key(12 + kw * 7, y, W - 24 - kw * 7, kh, "\r");
+}
+
+static void draw_entry_line(void)
+{
+    struct user_info *u = &S.users[S.sel];
+    int y = 540;
+    fb_fill_rect(0, y - 10, W, 110, GRAY_WHITE);
+    if (u->lock == ULOCK_PIN) {
+        int n = S.len > 4 ? S.len : 4, gap = 52;
+        int x0 = W / 2 - (n - 1) * gap / 2;
+        for (int i = 0; i < n; i++) {
+            if (i < S.len) fb_fill_circle(x0 + i * gap, y + 30, 16, GRAY_BLACK);
+            else fb_circle(x0 + i * gap, y + 30, 16, 3, GRAY_BLACK);
+        }
+    } else if (u->lock == ULOCK_PASSWORD) {
+        int bx = 60, bw = W - 120 - 160;
+        gfx_rrect(bx, y - 6, bw, 96, 20, 4, GRAY_BLACK);
+        if (S.show) {
+            const struct pfont *f = F(36, false);
+            const char *t = S.secret;
+            while (*t && gfx_text_width(f, t) > bw - 40) t++;
+            gfx_text(bx + 20, y - 6 + (96 - gfx_line_height(f)) / 2, f, t, GRAY_BLACK);
+        } else {
+            int maxd = (bw - 40) / 30;
+            for (int i = 0; i < S.len && i < maxd; i++) fb_fill_circle(bx + 30 + i * 30, y + 42, 9, GRAY_BLACK);
+        }
+        if (!S.len) gfx_text(bx + 24, y - 6 + (96 - gfx_line_height(F(30, false))) / 2, F(30, false), "Password", 0xAA);
+        text_button(&S.show_btn, W - 60, y + 4, S.show ? "Hide" : "Show", true);
+    }
+}
+
+static void draw_message(void)
+{
+    int y = 466;
+    fb_fill_rect(0, y, W, 56, GRAY_WHITE);
+    struct user_info *u = &S.users[S.sel];
+    const char *m = S.msg[0] ? S.msg : u->lock == ULOCK_PIN ? "Enter your PIN" : u->lock == ULOCK_PASSWORD ? "Enter your password" : "";
+    centered(y + 8, F(28, S.msg_bad), m, S.msg_bad ? GRAY_BLACK : 0x55);
+}
+
+static void draw(void)
+{
+    fb_clear(GRAY_WHITE);
+    draw_header();
+    S.nkeys = 0;
+    memset(&S.switch_btn, 0, sizeof(S.switch_btn));
+    memset(&S.power_btn, 0, sizeof(S.power_btn));
+    memset(&S.ok_btn, 0, sizeof(S.ok_btn));
+    memset(&S.show_btn, 0, sizeof(S.show_btn));
+    memset(&S.cont_btn, 0, sizeof(S.cont_btn));
+    if (S.mode == M_CHOOSE) {
+        centered(250, F(48, true), "Who is reading?", GRAY_BLACK);
+        int cols = S.nusers > 4 ? 3 : 2, cw = (W - 80) / cols, ch = 300;
+        for (int i = 0; i < S.nusers; i++) {
+            int x = 40 + (i % cols) * cw, y = 360 + (i / cols) * ch;
+            struct user_info *u = &S.users[i];
+            avatar(x + cw / 2, y + 100, 90, u, u->current);
+            const struct pfont *f = F(32, true);
+            char nm[48];
+            ksnprintf(nm, sizeof(nm), "%s", u->display);
+            gfx_text(x + (cw - gfx_text_width(f, nm)) / 2, y + 205, f, nm, GRAY_BLACK);
+            const char *sub = u->lock == ULOCK_NONE ? "" : u->encrypted ? "PIN or password · encrypted" : "locked";
+            if (u->lock == ULOCK_PIN) sub = u->encrypted ? "PIN · encrypted" : "PIN";
+            else if (u->lock == ULOCK_PASSWORD) sub = u->encrypted ? "Password · encrypted" : "Password";
+            gfx_text(x + (cw - gfx_text_width(F(24, false), sub)) / 2, y + 250, F(24, false), sub, 0x55);
+            S.user_cards[i] = (struct rect){ x, y, cw, ch };
+        }
+    } else {
+        struct user_info *u = &S.users[S.sel];
+        avatar(W / 2, 300, 90, u, true);
+        centered(400, F(48, true), u->display, GRAY_BLACK);
+        draw_message();
+        if (u->lock == ULOCK_PIN) { draw_entry_line(); draw_pin_pad(-1); }
+        else if (u->lock == ULOCK_PASSWORD) { draw_entry_line(); draw_keyboard(-1); }
+        else {
+            S.cont_btn = (struct rect){ W / 2 - 220, 620, 440, 120 };
+            gfx_fill_rrect(S.cont_btn.x, S.cont_btn.y, S.cont_btn.w, S.cont_btn.h, 60, GRAY_BLACK);
+            const struct pfont *f = F(40, true);
+            gfx_text(W / 2 - gfx_text_width(f, "Continue") / 2, 620 + (120 - gfx_line_height(f)) / 2, f, "Continue", GRAY_WHITE);
+        }
+    }
+    int by = H - 100;
+    if (S.allow_switch && S.nusers > 1 && S.mode == M_ENTER) text_button(&S.switch_btn, 40, by, "Switch user", false);
+    if (S.mode == M_CHOOSE && !S.at_boot) text_button(&S.switch_btn, 40, by, "Back", false);
+    text_button(&S.power_btn, W - 40, by, S.at_boot ? "Power off" : "Sleep", true);
+}
+
+static void refresh_part(enum fb_refresh_kind k) { fb_refresh(k); }
+
+static int key_at(int x, int y)
+{
+    for (int i = 0; i < S.nkeys; i++) if (ui_hit(&S.keys[i], x, y, 4)) return i;
+    return -1;
+}
+
+static void wipe(void) { mbedtls_platform_zeroize(S.secret, sizeof(S.secret)); S.len = 0; }
+
+static void wait_message(const char *name)
+{
+    uint32_t w = users_wait_seconds(name);
+    if (w) {
+        ksnprintf(S.msg, sizeof(S.msg), "Too many wrong tries. Try again in %lu %s.", (unsigned long)(w >= 120 ? (w + 59) / 60 : w),
+                  w >= 120 ? "min" : "s");
+        S.msg_bad = true;
+    }
+}
+
+/* the user picked a user card */
+static void select_user(int i)
+{
+    S.sel = i;
+    S.mode = M_ENTER;
+    wipe();
+    S.msg[0] = 0;
+    S.msg_bad = false;
+    S.layer = K_LOWER;
+    wait_message(S.users[i].name);
+}
+
+static int try_unlock(char *out_user, size_t n, char *secret_out, size_t sn)
+{
+    struct user_info *u = &S.users[S.sel];
+    ksnprintf(S.msg, sizeof(S.msg), u->encrypted ? "Opening your home…" : "Checking…");
+    S.msg_bad = false;
+    draw_message();
+    fb_refresh_sync(FB_TEXT);
+    char err[96] = "";
+    S.secret[S.len] = 0;
+    int r = users_unlock(u->name, S.secret, err, sizeof(err));
+    if (r == 0) {
+        LOGI("%s unlocked", u->name);
+        ksnprintf(out_user, n, "%s", u->name);
+        if (secret_out) ksnprintf(secret_out, sn, "%s", S.secret);
+        wipe();
+        return 0;
+    }
+    wipe();
+    int left = 5 - users_failures(u->name);
+    if (r == -EACCES && left > 0) ksnprintf(S.msg, sizeof(S.msg), "%s %d %s before a pause.", err, left, left == 1 ? "try" : "tries");
+    else ksnprintf(S.msg, sizeof(S.msg), "%s", err);
+    S.msg_bad = true;
+    wait_message(u->name);
+    return r;
+}
+
+int lockscreen_run(const char *user, bool at_boot, bool allow_switch, char *out_user, size_t n, char *secret_out, size_t sn)
+{
+    memset(&S, 0, sizeof(S));
+    S.at_boot = at_boot;
+    S.allow_switch = allow_switch;
+    S.nusers = users_list(S.users, USERS_MAX);
+    if (!S.nusers) return LS_UNLOCKED;
+    S.sel = 0;
+    for (int i = 0; i < S.nusers; i++) if (user && !strcmp(S.users[i].name, user)) S.sel = i;
+    S.mode = M_ENTER;
+    if (!user && S.nusers > 1) S.mode = M_CHOOSE;
+    wait_message(S.users[S.sel].name);
+    draw();
+    fb_refresh_sync(FB_FULL);
+    LOGI("lock screen (%s, user %s)", at_boot ? "start" : "wake", S.users[S.sel].name);
+    uint32_t last = uptime_ms();
+    uint32_t idle_limit = at_boot ? 300000u : 60000u;
+    for (;;) {
+        struct input_event ev;
+        if (!input_wait(&ev, 1000)) {
+            if (uptime_ms() - last > idle_limit) { wipe(); return at_boot ? LS_POWEROFF : LS_SLEEP; }
+            /* a running wait: count down */
+            if (S.mode == M_ENTER && users_wait_seconds(S.users[S.sel].name) && (uptime_ms() / 1000) % 5 == 0) {
+                wait_message(S.users[S.sel].name);
+                draw_message();
+                refresh_part(FB_TEXT);
+            } else if (S.mode == M_ENTER && S.msg_bad && !users_wait_seconds(S.users[S.sel].name) && strstr(S.msg, "Try again in")) {
+                S.msg[0] = 0; S.msg_bad = false; draw_message(); refresh_part(FB_TEXT);
+            }
+            continue;
+        }
+        last = uptime_ms();
+        if (ev.type == EV_POWER_SHORT) { wipe(); if (!at_boot) return LS_SLEEP; continue; }
+        if (ev.type != EV_TOUCH_DOWN) continue;
+        int x = ev.x, y = ev.y;
+        if (ui_hit(&S.power_btn, x, y, 10)) { wipe(); return at_boot ? LS_POWEROFF : LS_SLEEP; }
+        if (ui_hit(&S.switch_btn, x, y, 10)) {
+            if (S.mode == M_ENTER) S.mode = M_CHOOSE; else S.mode = M_ENTER;
+            wipe();
+            draw(); fb_refresh_sync(FB_FULL);
+            continue;
+        }
+        if (S.mode == M_CHOOSE) {
+            for (int i = 0; i < S.nusers; i++) if (ui_hit(&S.user_cards[i], x, y, 0)) {
+                select_user(i);
+                draw(); fb_refresh_sync(FB_FULL);
+                break;
+            }
+            continue;
+        }
+        struct user_info *u = &S.users[S.sel];
+        if (u->lock == ULOCK_NONE) {
+            if (ui_hit(&S.cont_btn, x, y, 20)) {
+                char err[96];
+                if (users_unlock(u->name, "", err, sizeof(err)) == 0) { ksnprintf(out_user, n, "%s", u->name); return LS_UNLOCKED; }
+            }
+            continue;
+        }
+        if (users_wait_seconds(u->name)) { wait_message(u->name); draw_message(); refresh_part(FB_TEXT); continue; }
+        if (u->lock == ULOCK_PASSWORD && ui_hit(&S.show_btn, x, y, 10)) { S.show = !S.show; draw_entry_line(); refresh_part(FB_TEXT); continue; }
+        int k = key_at(x, y);
+        if (k < 0) continue;
+        const char *c = S.key_ch[k];
+        bool submit = false;
+        if (u->lock == ULOCK_PIN) {
+            draw_pin_pad(k); refresh_part(FB_FAST);
+            if (!strcmp(c, "del")) { if (S.len) S.secret[--S.len] = 0; }
+            else if (!strcmp(c, "ok")) submit = S.len >= 4;
+            else if (S.len < 12) { S.secret[S.len++] = c[0]; S.secret[S.len] = 0; }
+            if (S.msg_bad) { S.msg[0] = 0; S.msg_bad = false; draw_message(); }
+            draw_pin_pad(-1);
+            draw_entry_line();
+            refresh_part(FB_TYPING);
+        } else {
+            if (c[0] == '\x01') { S.layer = S.layer == K_LOWER ? K_UPPER : S.layer == K_UPPER ? K_LOWER : S.layer == K_DIGITS ? K_SYMBOLS : K_DIGITS; }
+            else if (c[0] == '\x02') S.layer = S.layer >= K_DIGITS ? K_LOWER : K_DIGITS;
+            else if (c[0] == '\x08') { if (S.len) S.secret[--S.len] = 0; }
+            else if (c[0] == '\r') submit = S.len >= 1;
+            else if (S.len < 128) {
+                S.secret[S.len++] = c[0];
+                S.secret[S.len] = 0;
+                if (S.layer == K_UPPER) S.layer = K_LOWER;          /* one capital, like a phone */
+            }
+            if (S.msg_bad) { S.msg[0] = 0; S.msg_bad = false; draw_message(); }
+            draw_entry_line();
+            fb_fill_rect(0, 810, W, H - 810 - 110, GRAY_WHITE);
+            draw_keyboard(-1);
+            refresh_part(FB_TYPING);
+        }
+        if (submit) {
+            if (try_unlock(out_user, n, secret_out, sn) == 0) return LS_UNLOCKED;
+            draw(); fb_refresh_sync(FB_TEXT);
+        }
+    }
+}
+
+/* gxsim: a picture of each screen (tools/sim) */
+void lockscreen_preview(int what)
+{
+    memset(&S, 0, sizeof(S));
+    S.nusers = users_list(S.users, USERS_MAX);
+    if (!S.nusers) {
+        S.nusers = 2;
+        ksnprintf(S.users[0].name, 33, "alex"); ksnprintf(S.users[0].display, 48, "Alex"); S.users[0].lock = ULOCK_PIN;
+        S.users[0].encrypted = true;
+        ksnprintf(S.users[1].name, 33, "sam"); ksnprintf(S.users[1].display, 48, "Sam"); S.users[1].lock = ULOCK_PASSWORD;
+    }
+    S.allow_switch = true;
+    S.at_boot = what == 0;
+    if (what == 2) { S.mode = M_CHOOSE; }
+    else {
+        S.sel = what == 1 ? 1 : 0;
+        S.users[1].lock = ULOCK_PASSWORD;
+        ksnprintf(S.secret, sizeof(S.secret), what == 1 ? "hunter" : "123");
+        S.len = (int)strlen(S.secret);
+    }
+    if (what == 3) { ksnprintf(S.msg, sizeof(S.msg), "Wrong PIN. 3 tries before a pause."); S.msg_bad = true; }
+    draw();
+}

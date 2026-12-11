@@ -856,4 +856,5 @@ require("ui_appbar")      -- the system top bar above apps (ui.BAR_H, ui.exit_ap
 require("ui_whatsnew")    -- "What's new" after an update, notices from GlyphexOS
 require("ui_imageview")   -- ui.image_viewer: whole-screen picture viewer for every app
 require("ui_sheet")       -- ui.action_sheet: what a long press on a book, an app or a file shows
+require("ui_secret")      -- ui.ask_secret: PIN pad or password entry (users, setup)
 return ui

@@ -19,6 +19,10 @@
 #include "runtime_internal.h"
 #include <glyphex/storage.h>
 #include <glyphex/alarms.h>
+#include <glyphex/users.h>
+#include <glyphex/paths.h>
+#include "mbedtls/platform_util.h"
+#include <errno.h>
 #include <glyphex/time.h>
 #include <glyphex/handlers.h>
 #include <glyphex/notify.h>
@@ -402,6 +406,136 @@ static int al_next(lua_State *L)
     return 1;
 }
 
+/* ------------------------------------------------------------ gx.users (0.9) */
+
+void system_users_switch(const char *name);
+void system_users_lock(void);
+void system_users_crypt(const char *name, const char *secret, bool on);
+
+static bool privileged(lua_State *L)
+{
+    struct gx_proc *p = proc_of(L);
+    return !p || p->pkg.system;
+}
+#define NEED_SYSTEM() do { if (!privileged(L)) { lua_pushnil(L); lua_pushstring(L, "only the system's own packages may do this"); return 2; } } while (0)
+
+static enum user_lock lock_of(const char *s)
+{
+    return s && !strcmp(s, "pin") ? ULOCK_PIN : s && !strcmp(s, "password") ? ULOCK_PASSWORD : ULOCK_NONE;
+}
+
+static void push_user(lua_State *L, const struct user_info *u)
+{
+    lua_createtable(L, 0, 9);
+    SETF_S("name", u->name); SETF_S("display", u->display); SETF_S("lock", users_lock_name(u->lock));
+    SETF_B("encrypted", u->encrypted); SETF_B("admin", u->admin); SETF_B("current", u->current);
+    SETF_B("unlocked", u->unlocked); SETF_B("converting", u->converting); SETF_I("created", u->created);
+}
+
+static int us_list(lua_State *L)
+{
+    struct user_info u[USERS_MAX];
+    int n = users_list(u, USERS_MAX);
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) { push_user(L, &u[i]); lua_rawseti(L, -2, i + 1); }
+    return 1;
+}
+static int us_current(lua_State *L)
+{
+    struct user_info u;
+    if (users_get(gx_user(), &u) < 0) { lua_pushstring(L, gx_user()); return 1; }
+    push_user(L, &u);
+    return 1;
+}
+static int ok_or_err(lua_State *L, int r, const char *err)
+{
+    if (r < 0) { lua_pushnil(L); lua_pushstring(L, err[0] ? err : "failed"); return 2; }
+    lua_pushboolean(L, 1);
+    return 1;
+}
+/* gx.users.create{ name, display, lock = "none"|"pin"|"password", secret } */
+static int us_create(lua_State *L)
+{
+    NEED_SYSTEM();
+    luaL_checktype(L, 1, LUA_TTABLE);
+    char err[160] = "";
+    const char *name = optfield(L, "name"), *display = optfield(L, "display"), *lk = optfield(L, "lock"), *sec = optfield(L, "secret");
+    return ok_or_err(L, users_create(name ? name : "", display, lock_of(lk), sec ? sec : "", err, sizeof(err)), err);
+}
+static int us_remove(lua_State *L)
+{
+    NEED_SYSTEM();
+    char err[160] = "";
+    return ok_or_err(L, users_remove(luaL_checkstring(L, 1), luaL_optstring(L, 2, ""), err, sizeof(err)), err);
+}
+/* gx.users.set_lock(name, old_secret, "pin"|"password"|"none", new_secret) */
+static int us_set_lock(lua_State *L)
+{
+    NEED_SYSTEM();
+    char err[160] = "";
+    return ok_or_err(L, users_set_lock(luaL_checkstring(L, 1), luaL_optstring(L, 2, ""), lock_of(luaL_checkstring(L, 3)),
+                                       luaL_optstring(L, 4, ""), err, sizeof(err)), err);
+}
+static int us_set_display(lua_State *L)
+{
+    NEED_SYSTEM();
+    lua_pushboolean(L, users_set_display(luaL_checkstring(L, 1), luaL_checkstring(L, 2)) == 0);
+    return 1;
+}
+static int us_verify(lua_State *L)
+{
+    NEED_SYSTEM();
+    int r = users_verify(luaL_checkstring(L, 1), luaL_optstring(L, 2, ""));
+    lua_pushboolean(L, r == 0);
+    if (r == -EAGAIN) { lua_pushinteger(L, users_wait_seconds(luaL_checkstring(L, 1))); return 2; }
+    return 1;
+}
+static int us_recovery(lua_State *L)
+{
+    NEED_SYSTEM();
+    char key[80], err[160] = "";
+    int r = users_recovery_key(luaL_checkstring(L, 1), luaL_optstring(L, 2, ""), key, err, sizeof(err));
+    if (r < 0) { lua_pushnil(L); lua_pushstring(L, err); return 2; }
+    lua_pushstring(L, key);
+    mbedtls_platform_zeroize(key, sizeof(key));
+    return 1;
+}
+static int us_switch(lua_State *L) { NEED_SYSTEM(); system_users_switch(luaL_checkstring(L, 1)); lua_pushboolean(L, 1); return 1; }
+static int us_lock(lua_State *L) { NEED_SYSTEM(); system_users_lock(); lua_pushboolean(L, 1); return 1; }
+/* gx.users.encrypt(name, secret, on): the system encrypts or decrypts the home (its own screen) */
+static int us_encrypt(lua_State *L)
+{
+    NEED_SYSTEM();
+    const char *name = luaL_checkstring(L, 1), *sec = luaL_checkstring(L, 2);
+    bool on = lua_toboolean(L, 3);
+    if (users_verify(name, sec) != 0) { lua_pushnil(L); lua_pushstring(L, "The PIN or password is not right."); return 2; }
+    system_users_crypt(name, sec, on);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+/* gx.users.setup{ name, display, lock, secret, encrypt } : the first-start setup */
+static int us_setup(lua_State *L)
+{
+    NEED_SYSTEM();
+    luaL_checktype(L, 1, LUA_TTABLE);
+    char err[160] = "";
+    const char *name = optfield(L, "name"), *display = optfield(L, "display"), *lk = optfield(L, "lock"), *sec = optfield(L, "secret");
+    lua_getfield(L, 1, "encrypt");
+    bool enc = lua_toboolean(L, -1);
+    lua_pop(L, 1);
+    int r = users_setup_first(name ? name : "", display, lock_of(lk), sec ? sec : "", err, sizeof(err));
+    if (r == 0 && enc && lock_of(lk) != ULOCK_NONE) system_users_crypt(name, sec, true);
+    return ok_or_err(L, r, err);
+}
+static int us_secret_ok(lua_State *L)
+{
+    char err[96] = "";
+    bool ok = users_secret_ok(lock_of(luaL_checkstring(L, 1)), luaL_checkstring(L, 2), err, sizeof(err));
+    lua_pushboolean(L, ok);
+    if (!ok) { lua_pushstring(L, err); return 2; }
+    return 1;
+}
+
 /* ------------------------------------------------------------ gx.notify */
 
 static int n_send(lua_State *L)
@@ -491,4 +625,12 @@ void lapi_files_open(lua_State *L)
         { "set", al_set }, { "cancel", al_cancel }, { "list", al_list }, { "next", al_next }, { NULL, NULL } };
     luaL_newlib(L, al);
     lua_setfield(L, -2, "alarm");
+
+    static const luaL_Reg us[] = {
+        { "list", us_list }, { "current", us_current }, { "create", us_create }, { "remove", us_remove },
+        { "set_lock", us_set_lock }, { "set_display", us_set_display }, { "verify", us_verify },
+        { "recovery_key", us_recovery }, { "switch", us_switch }, { "lock", us_lock }, { "encrypt", us_encrypt },
+        { "setup", us_setup }, { "secret_ok", us_secret_ok }, { NULL, NULL } };
+    luaL_newlib(L, us);
+    lua_setfield(L, -2, "users");
 }

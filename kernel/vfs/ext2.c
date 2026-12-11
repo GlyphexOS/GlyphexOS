@@ -847,12 +847,14 @@ static int namei_parent(struct ext2_fs *fs, const char *path, uint32_t *parent,
     *name = s;
     *nlen = (size_t)(end - s);
     if (*nlen > 255) return -ENAMETOOLONG;
-    char dirpath[VFS_PATH_MAX];
+    /* encrypted homes (cryptfs) reach ext2 with paths longer than VFS_PATH_MAX */
+    char small[VFS_PATH_MAX], *dirpath = small;
     size_t dl = (size_t)(s - path);
-    if (dl >= sizeof(dirpath)) return -ENAMETOOLONG;
+    if (dl >= sizeof(small)) { dirpath = malloc(dl + 1); if (!dirpath) return -ENOMEM; }
     memcpy(dirpath, path, dl);
     dirpath[dl] = '\0';
     int r = namei(fs, dl ? dirpath : "/", true, parent);
+    if (dirpath != small) free(dirpath);
     if (r < 0) return r;
     struct ext2_inode in;
     if (read_inode(fs, *parent, &in) < 0) return -EIO;

@@ -8,6 +8,7 @@
 #define LOG_TAG "settings"
 #include <glyphex/settings.h>
 #include <glyphex/storage.h>
+#include <glyphex/users.h>
 #include <glyphex/update.h>
 #include <glyphex/config.h>
 #include <glyphex/frontlight.h>
@@ -594,6 +595,7 @@ static const struct setting_category categories[] = {
     { "power", "Power & battery", "battery", "Sleep, power off, battery life and health" },
     { "time", "Date & time", "clock", "Clock, time zone and format" },
     { "device", "Device", "device", "Home manager, touch screen, restart" },
+    { "users", "Users & lock", "person", "Who uses this reader, PIN or password, encrypted home folders" },
     { "files", "Files & apps", "folder", "File manager, the apps that open each kind of file, notifications" },
     { "storage", "Storage", "storage", "Space used by books and apps" },
     { "updates", "Updates", "download", "GlyphexOS and app updates, when to check, notices" },
@@ -607,6 +609,22 @@ static const struct setting_option o_refresh[] = {
     { "1", "Every page" }, { "2", "Every 2 pages" }, { "3", "Every 3 pages" }, { "4", "Every 4 pages" },
     { "5", "Every 5 pages" }, { "6", "Every 6 pages" }, { "10", "Every 10 pages" },
     { "20", "Every 20 pages" }, { "0", "Never" }, { 0, 0 } };
+static const struct setting_option o_lock_after[] = {
+    { "0", "Every time it wakes up" }, { "1", "After 1 minute asleep" }, { "5", "After 5 minutes asleep" },
+    { "15", "After 15 minutes asleep" }, { "30", "After 30 minutes asleep" }, { "60", "After 1 hour asleep" },
+    { "240", "After 4 hours asleep" }, { 0, 0 } };
+static int info_users(char *b, size_t n)
+{
+    struct user_info u;
+    int c = users_count();
+    if (users_get(gx_user(), &u) < 0) return ksnprintf(b, n, "%d user%s", c, c == 1 ? "" : "s");
+    return ksnprintf(b, n, "%d user%s · you: %s%s%s", c, c == 1 ? "" : "s", u.display,
+                     u.lock == ULOCK_PIN ? " (PIN" : u.lock == ULOCK_PASSWORD ? " (password" : "",
+                     u.lock == ULOCK_NONE ? "" : u.encrypted ? ", encrypted)" : ")");
+}
+static bool locked_user(void) { struct user_info u; return users_get(gx_user(), &u) == 0 && u.lock != ULOCK_NONE; }
+static bool several_users(void) { return users_count() > 1; }
+
 static const struct setting_option o_logs_mb[] = {
     { "5", "5 MB" }, { "10", "10 MB" }, { "20", "20 MB (recommended)" }, { "50", "50 MB" }, { "100", "100 MB" },
     { "250", "250 MB" }, { "0", "No size limit" }, { 0, 0 } };
@@ -907,6 +925,19 @@ static const struct setting table[] = {
     S(.key = "storage.clear_cache", .category = "storage", .label = "Clear caches",
       .help = "Book covers, web pages and other files apps can make again. Nothing of yours is deleted.",
       .type = SETTING_ACTION, .action = act_clear_cache, .section = "Space"),
+    /* Users & lock */
+    S(.key = "users.manage", .category = "users", .label = "Users",
+      .help = "Add people, change your PIN or password, encrypt your home folder, switch user.",
+      .type = SETTING_PAGE, .page = "@users", .info = info_users),
+    S(.key = "lock.on_wake", .category = "users", .label = "Ask for the PIN or password after sleep",
+      .help = "Always asked when the reader starts.", .type = SETTING_BOOL, .def = "1", .visible = locked_user,
+      .section = "Lock"),
+    S(.key = "lock.after_min", .category = "users", .label = "Ask after sleep",
+      .help = "A short nap does not need the PIN again.", .type = SETTING_ENUM, .options = o_lock_after, .def = "0",
+      .visible = locked_user, .section = "Lock"),
+    S(.key = "users.ask_at_start", .category = "users", .label = "Ask who is reading at start",
+      .help = "With several users, the reader starts on a screen to choose (users without a lock tap their name).",
+      .type = SETTING_BOOL, .def = "1", .visible = several_users, .section = "Lock"),
     /* Logs: what the system writes about itself (bring-up, problems) */
     S(.key = "logs.size", .category = "storage", .label = "Logs now", .type = SETTING_INFO, .info = info_logs,
       .section = "Logs"),

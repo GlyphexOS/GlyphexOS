@@ -682,6 +682,7 @@ static struct {
 } touch;
 static volatile bool sleeping;
 static uint32_t last_activity, sleep_since;
+static uint32_t sleep_wall;                 /* wall clock at sleep: the uptime stops in deep sleep */
 static void deliver(struct gx_event *ev);
 
 bool session_sleeping(void) { return sleeping; }
@@ -756,11 +757,35 @@ void session_sleep(void)
     sleep_screen();
     epdc_power_off_idle();
     sleep_since = uptime_ms();
+    sleep_wall = time_wallclock_valid() ? (uint32_t)time_wallclock() : 0;
 }
+
+/* The lock screen (init): asked before the session wakes; false = stay asleep. */
+static bool (*wake_guard)(uint32_t slept_s);
+void runtime_set_wake_guard(bool (*fn)(uint32_t slept_s)) { wake_guard = fn; }
 
 void session_wake(void)
 {
     if (!sleeping) return;
+    if (wake_guard) {
+        static bool busy;
+        if (busy) return;
+        busy = true;
+        uint32_t now = time_wallclock_valid() ? (uint32_t)time_wallclock() : 0;
+        uint32_t slept = sleep_wall && now > sleep_wall ? now - sleep_wall : (uptime_ms() - sleep_since) / 1000;
+        light_restore();                              /* the lock screen in the light the reader was in */
+        bool go = wake_guard(slept);
+        busy = false;
+        if (!go) {
+            int b, w;
+            light_get_percent(&b, &w);
+            light_set_percent(0, w);
+            sleep_screen();
+            epdc_power_off_idle();
+            LOGI("stays asleep (lock screen)");
+            return;
+        }
+    }
     sleeping = false;
     reading_resume();
     light_restore();

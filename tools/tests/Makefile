@@ -5,8 +5,8 @@ CFLAGS := -std=gnu11 -O1 -g -Wall -Wextra -Wno-unused-parameter -fsanitize=addre
           -Ihostinc -I$(REPO)/include
 OUT    := $(REPO)/build/tests
 
-.PHONY: all ext2 qemu render policy tz wpa ftp wl_trace update nativetest
-all: ext2 render policy tz wpa ftp update
+.PHONY: all ext2 qemu render policy tz wpa ftp wl_trace update nativetest crypt
+all: ext2 render policy tz wpa ftp update crypt
 
 $(OUT)/ext2_test: ext2_test.c $(REPO)/kernel/vfs/ext2.c $(REPO)/kernel/vfs/vfs.c hostinc/glyphex/*.h
 	@mkdir -p $(OUT)
@@ -99,3 +99,27 @@ $(OUT)/nativetest.gxa: nativetest/main.lua nativetest/manifest.ini nativetest/na
 	python3 -I $(REPO)/tools/check-native-syms.py --ksyms $(REPO)/build/gen/ksyms.c $(OUT)/nativetest/lib/nativetest.so
 	python3 -I $(REPO)/tools/gxpack.py $(OUT)/nativetest $@
 nativetest: $(OUT)/nativetest.gxa
+
+# Encrypted homes (gocryptfs format): userspace/system/gcfs.c, cryptfs.c on
+# the ext2 driver, checked against gocryptfs data and tools/glyphex-crypt.py.
+MBED      := $(REPO)/third_party/mbedtls/library
+MBED_OBJ  := $(patsubst $(MBED)/%.c,$(OUT)/mbedtls-host/%.o,$(wildcard $(MBED)/*.c))
+MBED_FLAGS := -std=gnu11 -O2 -ffunction-sections -fdata-sections -w -I$(REPO)/include -I$(REPO)/third_party/mbedtls/include \
+              -DMBEDTLS_CONFIG_FILE='"glyphex/mbedtls_config.h"'
+$(OUT)/mbedtls-host/%.o: $(MBED)/%.c
+	@mkdir -p $(dir $@)
+	@$(CC) $(MBED_FLAGS) -c $< -o $@
+$(OUT)/libmbedtls-host.a: $(MBED_OBJ)
+	@ar rcs $@ $^
+CRYPT_FLAGS := -std=gnu11 -O1 -g -Wall -Wno-unused-parameter -Ihostinc -I$(REPO)/include -I$(REPO)/third_party/mbedtls/include \
+               -DMBEDTLS_CONFIG_FILE='"glyphex/mbedtls_config.h"'
+$(OUT)/gcfs_test: gcfs_test.c $(REPO)/userspace/system/gcfs.c $(OUT)/libmbedtls-host.a
+	$(CC) $(CRYPT_FLAGS) $^ -Wl,--gc-sections -o $@
+$(OUT)/cryptfs_test: cryptfs_test.c $(REPO)/userspace/system/cryptfs.c $(REPO)/userspace/system/gcfs.c $(OUT)/libmbedtls-host.a
+	$(CC) $(CRYPT_FLAGS) -fsanitize=address,undefined $^ -o $@
+$(OUT)/crypt_ext2_test: crypt_ext2_test.c $(REPO)/userspace/system/cryptfs.c $(REPO)/userspace/system/gcfs.c $(REPO)/kernel/vfs/ext2.c $(REPO)/kernel/vfs/vfs.c $(REPO)/kernel/core/kprintf.c $(OUT)/libmbedtls-host.a
+	$(CC) $(CRYPT_FLAGS) -fsanitize=address,undefined $^ -o $@
+$(OUT)/users_conv_test: users_conv_test.c $(REPO)/userspace/system/users.c $(REPO)/userspace/system/cryptfs.c $(REPO)/userspace/system/gcfs.c $(REPO)/kernel/vfs/ext2.c $(REPO)/kernel/vfs/vfs.c $(REPO)/kernel/core/kprintf.c $(OUT)/libmbedtls-host.a
+	$(CC) $(CRYPT_FLAGS) -fsanitize=address,undefined $^ -o $@
+crypt: $(OUT)/gcfs_test $(OUT)/cryptfs_test $(OUT)/crypt_ext2_test $(OUT)/users_conv_test
+	./run_crypt_test.sh $(OUT)
