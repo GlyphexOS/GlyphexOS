@@ -173,8 +173,16 @@ int pm_check_last_sleep(void)
         int mdepth = PM_DEPTH_STOP;
         if (!strncmp(b, "WAIT ", 5)) mdepth = PM_DEPTH_WAIT;
         failed = mdepth;
+        /* 0.8.1: a sleep ended by holding the power button until the PMIC cut
+         * the power is not a failed sleep (0.8.0 then switched to WAIT for good). */
+        bool held = !wdog_reset && (rc5t619_poweroff_history() & 1);
+        if (held) {
+            failed = -1;
+            LOGW("the last deep sleep (%s) ended by holding the power button until the power chip switched off "
+                 "(power-off history 0x%02x): not a failed sleep", b, rc5t619_poweroff_history());
+        } else
         LOGE("the last deep sleep (%s) never woke up: the device was reset%s.", b,
-             wdog_reset ? " by the sleep watchdog" : " (power button held 10 s, or power lost)");
+             wdog_reset ? " by the sleep watchdog" : " (power lost)");
         if (crumb_ok && step < STEP_POWEROFF)
             LOGE("last step reached: %u = %s (depth %s, SNVS_LPGPR 0x%08lx)", step, step_name(step),
                  pm_depth_name(depth), (unsigned long)g);

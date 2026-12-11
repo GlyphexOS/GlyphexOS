@@ -23,6 +23,9 @@
 #define R_OTPVER      0x01
 #define R_PONHIS      0x09
 #define R_POFFHIS     0x0A
+/* Why the PMIC switched the power off last time (POFFHIS, read at boot):
+ * bit 0 = the power button was held (PWRONTIMSET, 10 s). */
+static uint8_t poff_history;
 #define R_WATCHDOG    0x0B
 #define R_SLPCNT      0x0E
 #define R_REPCNT      0x0F
@@ -141,6 +144,7 @@ int rc5t619_init(void)
     i2c_read_reg(bus, ADDR, R_OTPVER, &otp);
     i2c_read_reg(bus, ADDR, R_PONHIS, &pon);
     i2c_read_reg(bus, ADDR, R_POFFHIS, &poff);
+    poff_history = poff;
     i2c_read_reg(bus, ADDR, R_SLPCNT, &slp);
     i2c_read_reg(bus, ADDR, R_REPCNT, &rep);
     i2c_read_reg(bus, ADDR, R_WATCHDOG, &wdt);
@@ -398,6 +402,8 @@ void rc5t619_power_off(void)
             mdelay(50);
     }
 }
+
+uint8_t rc5t619_poweroff_history(void) { return poff_history; }
 
 static uint8_t tobcd(int v) { return (uint8_t)(((v / 10) << 4) | (v % 10)); }
 

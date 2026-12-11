@@ -30,6 +30,7 @@ int  rc5t619_rtc_write(const struct ktm *t);
 void rc5t619_log_regulators(void);
 int  rc5t619_prepare_power_off(void);   /* shutdown step 1, logged */
 void rc5t619_power_off(void);           /* step 2: returns only if the power stayed on */
+uint8_t rc5t619_poweroff_history(void); /* POFFHIS at boot: bit 0 = power button held 10 s */
 int  rc5t619_read_reg(uint8_t reg, uint8_t *val);
 /* Number of enabled DC/DC converters and LDOs (for the power report). */
 void rc5t619_count_enabled(int *dcdc, int *ldo);
