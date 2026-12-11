@@ -365,6 +365,12 @@ function M.start_selection(x, y)
         M.cancel_selection(ov)
         M.define(word, not bar_top)
       end },
+    { "", function()                         -- copy the passage (the system clipboard)
+        local a, b = sel_range()
+        local t = R.view:words_text(a, b)
+        M.cancel_selection(ov)
+        if t and t ~= "" then gx.clipboard.set(t); ui.toast("Copied", 1500) end
+      end },
     { "", function()
         R.store:add(save_highlight({ favorite = true }))
         M.cancel_selection(ov)
@@ -372,13 +378,13 @@ function M.start_selection(x, y)
       end },
     { "", function() M.cancel_selection(ov) end },
   }
-  local widths = { 210, 150, 200, 110, 110 }
+  local widths = { 200, 140, 180, 104, 104, 104 }
   local total = 0
   for _, w in ipairs(widths) do total = total + w end
   local gap = (W - 32 - 56 - total) // (#widths - 1)
   local bx = 44
   for i, l in ipairs(labels) do
-    local icons = { [4] = "star", [5] = "close" }
+    local icons = { [4] = "copy", [5] = "star", [6] = "close" }
     local b = ui.Button{ x = bx, y = by + BH - 24 - 92, w = widths[i], h = 92, label = l[1],
                          icon = icons[i] and ui.icon(icons[i], 44), style = i == 1 and "filled" or "outline",
                          font = ui.font(28, true) }

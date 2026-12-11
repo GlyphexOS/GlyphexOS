@@ -29,6 +29,7 @@
 #include <glyphex/klog.h>
 #include <glyphex/kprintf.h>
 #include <glyphex/notify.h>
+#include <glyphex/clipboard.h>
 #include <glyphex/kernel.h>
 #include <glyphex/wifi.h>
 #include <glyphex/ftp.h>
@@ -477,6 +478,17 @@ static int act_test_notification(void)
                 "Notifications work. They appear here, and the bell in the top bar counts the ones you have not seen.", "");
     return 0;
 }
+static int info_clipboard(char *b, size_t n)
+{
+    struct clip_info *ci = malloc(CLIP_MAX_ITEMS * sizeof(*ci));
+    int k = ci ? clipboard_list(ci, CLIP_MAX_ITEMS) : 0, pinned = 0;
+    for (int i = 0; i < k; i++) pinned += ci[i].pinned;
+    free(ci);
+    if (!k) return ksnprintf(b, n, "Empty");
+    return ksnprintf(b, n, "%d %s%s", k, k == 1 ? "entry" : "entries", pinned ? ", some pinned" : "");
+}
+static int act_clear_clipboard(void) { clipboard_clear(true); return 0; }
+static void apply_clipboard(const char *v) { (void)v; clipboard_settings_changed(); }
 static int info_notifications(char *b, size_t n)
 {
     int u = notify_unread();
@@ -909,6 +921,17 @@ static const struct setting table[] = {
     S(.key = "notify.test", .category = "files", .label = "Send a test notification",
       .help = "Shows how notifications look.", .type = SETTING_ACTION, .action = act_test_notification,
       .section = "Notifications"),
+    S(.key = "clipboard.history", .category = "files", .label = "Clipboard history",
+      .help = "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home "
+              "is). Off: only the last thing you copied, and only until you restart.",
+      .type = SETTING_BOOL, .def = "1", .section = "Clipboard", .apply = apply_clipboard),
+    S(.key = "clipboard.history_size", .category = "files", .label = "Entries to keep",
+      .help = "Pinned entries are kept in addition.", .type = SETTING_INT, .min = 5, .max = 200, .step = 5, .def = "50",
+      .section = "Clipboard", .apply = apply_clipboard),
+    S(.key = "clipboard.status", .category = "files", .label = "Clipboard", .type = SETTING_INFO, .info = info_clipboard,
+      .section = "Clipboard"),
+    S(.key = "clipboard.clear", .category = "files", .label = "Clear the clipboard history",
+      .help = "Pinned entries stay.", .type = SETTING_ACTION, .action = act_clear_clipboard, .section = "Clipboard"),
     /* Storage */
     S(.key = "storage.space", .category = "storage", .label = "What uses the space",
       .help = "Books, apps, logs, statistics, caches: how much each takes, the biggest files, and cleaning up.",

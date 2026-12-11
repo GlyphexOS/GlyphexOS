@@ -49,6 +49,7 @@ static struct {
     int len;
     enum layer layer;
     bool show;
+    bool msg_clear_due;         /* the message line changed: redraw it when typing pauses */
     char msg[96];
     bool msg_bad;
     bool at_boot, allow_switch;
@@ -108,30 +109,54 @@ static void add_key(int x, int y, int w, int h, const char *ch)
     S.nkeys++;
 }
 
-/* PIN: round buttons 1-9, delete 0 OK */
-static void draw_pin_pad(int pressed)
+/* PIN: round buttons 1-9, delete 0 OK. Everything on the PIN screen below
+ * the name is pure black and white (mono text, no gray): typing then only
+ * ever needs the fast two-level waveform (~120 ms), never a 16-gray update. */
+static const char *const PIN_LABELS[12] = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "del", "0", "ok" };
+#define PIN_R   78
+#define PIN_GX  230
+#define PIN_Y0  694
+#define PIN_GY  178
+#define PIN_MIN 4
+
+static void pin_center(int i, int *cx, int *cy)
 {
-    static const char *const labels[12] = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "del", "0", "ok" };
-    int r = 78, gx = 230, y0 = 694, gy = 178;
+    *cx = W / 2 + (i % 3 - 1) * PIN_GX;
+    *cy = PIN_Y0 + (i / 3) * PIN_GY;
+}
+
+static void draw_pin_key(int i)
+{
+    int cx, cy;
+    pin_center(i, &cx, &cy);
+    bool ok = i == 11, ready = S.len >= PIN_MIN;
+    bool dark = ok && ready;                      /* OK turns black once the PIN can be checked */
+    fb_fill_rect(cx - PIN_R - 2, cy - PIN_R - 2, 2 * PIN_R + 5, 2 * PIN_R + 5, GRAY_WHITE);
+    fb_fill_circle(cx, cy, PIN_R, dark ? GRAY_BLACK : GRAY_WHITE);
+    fb_circle(cx, cy, PIN_R, ok && !ready ? 2 : 4, GRAY_BLACK);
+    uint8_t fg = dark ? GRAY_WHITE : GRAY_BLACK;
+    bool was = gfx_set_mono(true);
+    if (i == 9) {                                    /* a delete key: an arrow with a cross */
+        int x = cx - 34, y = cy;
+        gfx_line(x, y, x + 20, y - 26, 5, fg); gfx_line(x, y, x + 20, y + 26, 5, fg);
+        gfx_line(x + 20, y - 26, x + 70, y - 26, 5, fg); gfx_line(x + 20, y + 26, x + 70, y + 26, 5, fg);
+        gfx_line(x + 70, y - 26, x + 70, y + 26, 5, fg);
+        gfx_line(x + 32, y - 12, x + 56, y + 12, 5, fg); gfx_line(x + 56, y - 12, x + 32, y + 12, 5, fg);
+    } else {
+        const struct pfont *f = F(i == 11 ? 40 : 56, i == 11 || ready || !ok);
+        const char *t = i == 11 ? "OK" : PIN_LABELS[i];
+        gfx_text(cx - gfx_text_width(f, t) / 2, cy - gfx_line_height(f) / 2, f, t, fg);
+    }
+    gfx_set_mono(was);
+}
+
+static void draw_pin_pad(void)
+{
     for (int i = 0; i < 12; i++) {
-        int cx = W / 2 + (i % 3 - 1) * gx, cy = y0 + (i / 3) * gy;
-        bool on = pressed == i;
-        bool ok = i == 11;
-        fb_fill_circle(cx, cy, r, on || (ok && S.len >= 4) ? GRAY_BLACK : GRAY_WHITE);
-        fb_circle(cx, cy, r, 4, ok && S.len < 4 ? 0xAA : GRAY_BLACK);
-        uint8_t fg = on || (ok && S.len >= 4) ? GRAY_WHITE : (ok ? 0xAA : GRAY_BLACK);
-        if (i == 9) {                                    /* a delete key: an arrow with a cross */
-            int x = cx - 34, y = cy;
-            gfx_line(x, y, x + 20, y - 26, 5, fg); gfx_line(x, y, x + 20, y + 26, 5, fg);
-            gfx_line(x + 20, y - 26, x + 70, y - 26, 5, fg); gfx_line(x + 20, y + 26, x + 70, y + 26, 5, fg);
-            gfx_line(x + 70, y - 26, x + 70, y + 26, 5, fg);
-            gfx_line(x + 32, y - 12, x + 56, y + 12, 5, fg); gfx_line(x + 56, y - 12, x + 32, y + 12, 5, fg);
-        } else {
-            const struct pfont *f = F(i == 11 ? 40 : 56, true);
-            const char *t = i == 11 ? "OK" : labels[i];
-            gfx_text(cx - gfx_text_width(f, t) / 2, cy - gfx_line_height(f) / 2, f, t, fg);
-        }
-        add_key(cx - r, cy - r, 2 * r, 2 * r, labels[i]);
+        draw_pin_key(i);
+        int cx, cy;
+        pin_center(i, &cx, &cy);
+        add_key(cx - PIN_R, cy - PIN_R, 2 * PIN_R, 2 * PIN_R, PIN_LABELS[i]);
     }
 }
 
@@ -185,19 +210,25 @@ static void draw_keyboard(int pressed)
     add_key(12 + kw * 7, y, W - 24 - kw * 7, kh, "\r");
 }
 
+#define ENTRY_Y 540
+
 static void draw_entry_line(void)
 {
     struct user_info *u = &S.users[S.sel];
-    int y = 540;
-    fb_fill_rect(0, y - 10, W, 110, GRAY_WHITE);
+    int y = ENTRY_Y;
+    bool was = gfx_set_mono(true);
     if (u->lock == ULOCK_PIN) {
-        int n = S.len > 4 ? S.len : 4, gap = 52;
+        /* Dots only: filled for every digit typed, rings for the (at least)
+         * 4 a PIN has. Big and pure black/white, the first thing to show. */
+        fb_fill_rect(0, y - 10, W, 100, GRAY_WHITE);
+        int n = S.len > PIN_MIN ? S.len : PIN_MIN, gap = 68, r = 20;
         int x0 = W / 2 - (n - 1) * gap / 2;
         for (int i = 0; i < n; i++) {
-            if (i < S.len) fb_fill_circle(x0 + i * gap, y + 30, 16, GRAY_BLACK);
-            else fb_circle(x0 + i * gap, y + 30, 16, 3, GRAY_BLACK);
+            if (i < S.len) fb_fill_circle(x0 + i * gap, y + 36, r, GRAY_BLACK);
+            else fb_circle(x0 + i * gap, y + 36, r, 3, GRAY_BLACK);
         }
     } else if (u->lock == ULOCK_PASSWORD) {
+        fb_fill_rect(0, y - 10, W, 110, GRAY_WHITE);
         int bx = 60, bw = W - 120 - 160;
         gfx_rrect(bx, y - 6, bw, 96, 20, 4, GRAY_BLACK);
         if (S.show) {
@@ -209,9 +240,13 @@ static void draw_entry_line(void)
             int maxd = (bw - 40) / 30;
             for (int i = 0; i < S.len && i < maxd; i++) fb_fill_circle(bx + 30 + i * 30, y + 42, 9, GRAY_BLACK);
         }
-        if (!S.len) gfx_text(bx + 24, y - 6 + (96 - gfx_line_height(F(30, false))) / 2, F(30, false), "Password", 0xAA);
+        if (!S.len) {
+            /* placeholder: a thin outline-like look without gray */
+            gfx_text(bx + 24, y - 6 + (96 - gfx_line_height(F(30, false))) / 2, F(30, false), "Password", GRAY_BLACK);
+        }
         text_button(&S.show_btn, W - 60, y + 4, S.show ? "Hide" : "Show", true);
     }
+    gfx_set_mono(was);
 }
 
 static void draw_message(void)
@@ -255,7 +290,7 @@ static void draw(void)
         avatar(W / 2, 300, 90, u, true);
         centered(400, F(48, true), u->display, GRAY_BLACK);
         draw_message();
-        if (u->lock == ULOCK_PIN) { draw_entry_line(); draw_pin_pad(-1); }
+        if (u->lock == ULOCK_PIN) { draw_entry_line(); draw_pin_pad(); }
         else if (u->lock == ULOCK_PASSWORD) { draw_entry_line(); draw_keyboard(-1); }
         else {
             S.cont_btn = (struct rect){ W / 2 - 220, 620, 440, 120 };
@@ -308,7 +343,7 @@ static int try_unlock(char *out_user, size_t n, char *secret_out, size_t sn)
     ksnprintf(S.msg, sizeof(S.msg), u->encrypted ? "Opening your home…" : "Checking…");
     S.msg_bad = false;
     draw_message();
-    fb_refresh_sync(FB_TEXT);
+    fb_refresh(FB_TEXT);                 /* shown while checking, not before */
     char err[96] = "";
     S.secret[S.len] = 0;
     int r = users_unlock(u->name, S.secret, err, sizeof(err));
@@ -350,8 +385,9 @@ int lockscreen_run(const char *user, bool at_boot, bool allow_switch, char *out_
     uint32_t idle_limit = at_boot ? 300000u : 60000u;
     for (;;) {
         struct input_event ev;
-        if (!input_wait(&ev, 1000)) {
+        if (!input_wait(&ev, S.msg_clear_due ? 700 : 1000)) {
             if (uptime_ms() - last > idle_limit) { wipe(); return at_boot ? LS_POWEROFF : LS_SLEEP; }
+            if (S.msg_clear_due) { S.msg_clear_due = false; draw_message(); refresh_part(FB_TEXT); continue; }
             /* a running wait: count down */
             if (S.mode == M_ENTER && users_wait_seconds(S.users[S.sel].name) && (uptime_ms() / 1000) % 5 == 0) {
                 wait_message(S.users[S.sel].name);
@@ -407,29 +443,51 @@ int lockscreen_run(const char *user, bool at_boot, bool allow_switch, char *out_
         const char *c = S.key_ch[k];
         bool submit = false;
         if (u->lock == ULOCK_PIN) {
-            draw_pin_pad(k); refresh_part(FB_FAST);
+            /* The dots first, on the finger's touch: a small pure black/white
+             * area, shown with the fastest waveform. No key highlight (it
+             * would cost two more updates per digit and delay the dots when
+             * typing quickly). The display merges taps that come faster
+             * than it can show them, so the dots always catch up at once. */
+            bool was_ready = S.len >= PIN_MIN;
             if (!strcmp(c, "del")) { if (S.len) S.secret[--S.len] = 0; }
-            else if (!strcmp(c, "ok")) submit = S.len >= 4;
+            else if (!strcmp(c, "ok")) submit = S.len >= PIN_MIN;
             else if (S.len < 12) { S.secret[S.len++] = c[0]; S.secret[S.len] = 0; }
-            if (S.msg_bad) { S.msg[0] = 0; S.msg_bad = false; draw_message(); }
-            draw_pin_pad(-1);
-            draw_entry_line();
-            refresh_part(FB_TYPING);
+            if (!submit) {
+                draw_entry_line();
+                if ((S.len >= PIN_MIN) != was_ready) draw_pin_key(11);
+                refresh_part(FB_FAST);
+            }
+            if (!strcmp(c, "ok") && !submit) {
+                ksnprintf(S.msg, sizeof(S.msg), "A PIN has at least %d digits", PIN_MIN);
+                S.msg_bad = true;
+                draw_message();
+                refresh_part(FB_TEXT);
+            } else if (S.msg_bad && !submit) {
+                S.msg[0] = 0; S.msg_bad = false;
+                S.msg_clear_due = true;                  /* when typing pauses: gray text is slow */
+            }
         } else {
-            if (c[0] == '\x01') { S.layer = S.layer == K_LOWER ? K_UPPER : S.layer == K_UPPER ? K_LOWER : S.layer == K_DIGITS ? K_SYMBOLS : K_DIGITS; }
-            else if (c[0] == '\x02') S.layer = S.layer >= K_DIGITS ? K_LOWER : K_DIGITS;
+            bool relayout = false;
+            if (c[0] == '\x01') { S.layer = S.layer == K_LOWER ? K_UPPER : S.layer == K_UPPER ? K_LOWER : S.layer == K_DIGITS ? K_SYMBOLS : K_DIGITS; relayout = true; }
+            else if (c[0] == '\x02') { S.layer = S.layer >= K_DIGITS ? K_LOWER : K_DIGITS; relayout = true; }
             else if (c[0] == '\x08') { if (S.len) S.secret[--S.len] = 0; }
             else if (c[0] == '\r') submit = S.len >= 1;
             else if (S.len < 128) {
                 S.secret[S.len++] = c[0];
                 S.secret[S.len] = 0;
-                if (S.layer == K_UPPER) S.layer = K_LOWER;          /* one capital, like a phone */
+                if (S.layer == K_UPPER) { S.layer = K_LOWER; relayout = true; }   /* one capital, like a phone */
             }
-            if (S.msg_bad) { S.msg[0] = 0; S.msg_bad = false; draw_message(); }
-            draw_entry_line();
-            fb_fill_rect(0, 810, W, H - 810 - 110, GRAY_WHITE);
-            draw_keyboard(-1);
-            refresh_part(FB_TYPING);
+            if (S.msg_bad && !submit) { S.msg[0] = 0; S.msg_bad = false; S.msg_clear_due = true; }
+            if (!submit) {
+                draw_entry_line();
+                refresh_part(FB_FAST);
+                if (relayout) {                          /* every key changes: a normal update */
+                    S.nkeys = 0;
+                    fb_fill_rect(0, 810, W, H - 810 - 110, GRAY_WHITE);
+                    draw_keyboard(-1);
+                    refresh_part(FB_TEXT);
+                }
+            }
         }
         if (submit) {
             if (try_unlock(out_user, n, secret_out, sn) == 0) return LS_UNLOCKED;
@@ -442,8 +500,8 @@ int lockscreen_run(const char *user, bool at_boot, bool allow_switch, char *out_
 void lockscreen_preview(int what)
 {
     memset(&S, 0, sizeof(S));
-    S.nusers = users_list(S.users, USERS_MAX);
-    if (!S.nusers) {
+    S.nusers = 0;                              /* always the two sample users */
+    {
         S.nusers = 2;
         ksnprintf(S.users[0].name, 33, "alex"); ksnprintf(S.users[0].display, 48, "Alex"); S.users[0].lock = ULOCK_PIN;
         S.users[0].encrypted = true;

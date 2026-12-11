@@ -26,6 +26,9 @@ uint32_t utf8_next(const char **s);
 int  gfx_text(int x, int y, const struct pfont *f, const char *utf8, uint8_t gray);
 int  gfx_text_n(int x, int y, const struct pfont *f, const char *utf8, size_t nbytes, uint8_t gray);
 int  gfx_text_width(const struct pfont *f, const char *utf8);
+/* Pure black/white text from now on (no anti-aliasing), so the area can be
+ * shown with the fast two-level waveforms. Returns the previous state. */
+bool gfx_set_mono(bool on);
 int  gfx_text_width_n(const struct pfont *f, const char *utf8, size_t nbytes);
 /* Bytes of utf8 that fit in max_w pixels (whole code points). */
 size_t gfx_text_fit(const struct pfont *f, const char *utf8, int max_w);

@@ -20,6 +20,8 @@
 #include <glyphex/klog.h>
 #include <glyphex/kprintf.h>
 #include <glyphex/kernel.h>
+#include <glyphex/clipboard.h>
+#include <errno.h>
 
 #include <stdlib.h>
 #include <string.h>
@@ -82,6 +84,7 @@ static const char *const dirs[] = { "", "left", "right", "up", "down" };
 static const char *const event_names[GXE_COUNT] = {
     "none", "tap", "long_press", "swipe", "down", "move", "up", "resume", "pause", "timer",
     "battery", "setting", "packages", "quit", "sleep", "wake", "wifi", "usb", "library", "web", "notify", "async",
+    "clipboard",
 };
 const char *gx_event_name(int t) { return (t >= 0 && t < GXE_COUNT) ? event_names[t] : "none"; }
 
@@ -114,7 +117,7 @@ static void push_event(lua_State *L, const struct gx_event *ev)
         SETF_I("id", ev->id);
         SETF_S("what", ev->key);
         break;
-    case GXE_NOTIFY: case GXE_ASYNC:
+    case GXE_NOTIFY: case GXE_ASYNC: case GXE_CLIPBOARD:
         SETF_I("id", ev->id);
         SETF_S("key", ev->key);
         break;
@@ -136,6 +139,13 @@ static int e_wait(lua_State *L)
     int timeout = lua_isnoneornil(L, 1) ? -1 : (int)luaL_checkinteger(L, 1);
     struct gx_event ev;
     if (!proc_wait_event(p, &ev, timeout)) return 0;
+    /* gx.event.wait(timeout, true): a finger moving faster than the program
+     * draws gives only its newest position (sliders follow the finger
+     * instead of replaying every old point; pen strokes keep them all). */
+    struct gx_event nx;
+    while (lua_toboolean(L, 2) && ev.type == GXE_MOVE && xQueuePeek(p->q, &nx, 0) == pdTRUE &&
+           nx.type == GXE_MOVE && nx.id == ev.id && xQueueReceive(p->q, &nx, 0) == pdTRUE)
+        ev = nx;
     push_event(L, &ev);
     return 1;
 }
@@ -452,7 +462,10 @@ static int st_set(lua_State *L)
     char v[160], err[128];
     if (lua_isboolean(L, 2)) ksnprintf(v, sizeof(v), "%d", lua_toboolean(L, 2));
     else ksnprintf(v, sizeof(v), "%s", luaL_tolstring(L, 2, NULL));
-    if (settings_set(key, v, err, sizeof(err)) < 0) return fail(L, err);
+    if (settings_set(key, v, err, sizeof(err)) < 0) {
+        LOGW("settings.set(%s) refused: %s", key, err);
+        return fail(L, err);
+    }
     lua_pushboolean(L, 1);
     return 1;
 }
@@ -996,6 +1009,70 @@ static const luaL_Reg reader_funcs[] = {
     { NULL, NULL },
 };
 
+/* ------------------------------------------------------------ gx.clipboard (0.10, API 5) */
+
+static void push_clip_info(lua_State *L, const struct clip_info *ci)
+{
+    lua_createtable(L, 0, 7);
+    SETF_I("id", ci->id);
+    SETF_I("time", (lua_Integer)(ci->time_ms / 1000u));      /* Unix seconds, 0 = clock was not set */
+    SETF_I("size", ci->len);
+    SETF_B("pinned", ci->pinned);
+    SETF_S("source", ci->source);
+    SETF_S("preview", ci->preview);
+}
+
+/* gx.clipboard.get() -> text, info | nil */
+static int cb_get(lua_State *L)
+{
+    struct clip_info ci;
+    size_t n;
+    char *t = lua_isnoneornil(L, 1) ? clipboard_get(&n, &ci) : clipboard_get_entry((uint32_t)luaL_checkinteger(L, 1), &n, &ci);
+    if (!t) return 0;
+    lua_pushlstring(L, t, n);
+    free(t);
+    push_clip_info(L, &ci);
+    return 2;
+}
+/* gx.clipboard.set(text, [source]) -> id: source defaults to the app's name */
+static int cb_set(lua_State *L)
+{
+    size_t n;
+    const char *t = luaL_checklstring(L, 1, &n);
+    const char *src = luaL_optstring(L, 2, proc_of(L)->pkg.name);
+    int id = clipboard_set(t, n, src);
+    if (id < 0) return fail(L, id == -EINVAL ? "nothing to copy" : "out of memory");
+    lua_pushinteger(L, id);
+    return 1;
+}
+static int cb_history(lua_State *L)
+{
+    int max = (int)luaL_optinteger(L, 1, CLIP_MAX_ITEMS);
+    if (max < 1) max = 1;
+    if (max > CLIP_MAX_ITEMS) max = CLIP_MAX_ITEMS;
+    struct clip_info *ci = malloc((size_t)max * sizeof(*ci));
+    if (!ci) return fail(L, "out of memory");
+    int n = clipboard_list(ci, max);
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) { push_clip_info(L, &ci[i]); lua_rawseti(L, -2, i + 1); }
+    free(ci);
+    return 1;
+}
+static int cb_result(lua_State *L, int r)
+{
+    if (r < 0) return fail(L, "no such clipboard entry");
+    lua_pushboolean(L, 1);
+    return 1;
+}
+static int cb_use(lua_State *L) { return cb_result(L, clipboard_use((uint32_t)luaL_checkinteger(L, 1))); }
+static int cb_remove(lua_State *L) { return cb_result(L, clipboard_remove((uint32_t)luaL_checkinteger(L, 1))); }
+static int cb_pin(lua_State *L)
+{
+    return cb_result(L, clipboard_pin((uint32_t)luaL_checkinteger(L, 1), lua_isnone(L, 2) || lua_toboolean(L, 2)));
+}
+static int cb_clear(lua_State *L) { clipboard_clear(lua_isnone(L, 1) || lua_toboolean(L, 1)); return 0; }
+static int cb_seq(lua_State *L) { lua_pushinteger(L, clipboard_seq()); return 1; }
+
 /* ------------------------------------------------------------ registration */
 
 static void lib(lua_State *L, const char *name, const luaL_Reg *fns)
@@ -1038,6 +1115,9 @@ void lapi_open(lua_State *L, struct gx_proc *p)
         { "series_of", bk_series_of }, { "next", bk_next }, { "readers", bk_readers }, { "set_reader", bk_set_reader },
         { "mark", bk_mark }, { "forget", bk_forget }, { "formats", bk_formats }, { "journal", bk_journal }, { NULL, NULL } };
     static const luaL_Reg pkg[] = { { "read", pk_read }, { "files", pk_files }, { NULL, NULL } };
+    static const luaL_Reg clip[] = {
+        { "get", cb_get }, { "set", cb_set }, { "history", cb_history }, { "use", cb_use }, { "remove", cb_remove },
+        { "pin", cb_pin }, { "clear", cb_clear }, { "seq", cb_seq }, { NULL, NULL } };
 
     luaL_newlib(L, base);
     SETF_S("version", GLYPHEX_VERSION);
@@ -1053,6 +1133,7 @@ void lapi_open(lua_State *L, struct gx_proc *p)
     lib(L, "time", tm);
     lib(L, "books", books);
     lib(L, "reader", reader_funcs);
+    lib(L, "clipboard", clip);
 
     /* gx.package: this package's manifest, directories and archive access. */
     push_package(L, &p->pkg);

@@ -1,6 +1,6 @@
 NAME="GlyphexOS"
 ID=glyphexos
-PRETTY_NAME="GlyphexOS 0.9.4 (keystone)"
-VERSION="0.9.4 (keystone)"
-VERSION_ID=0.9.4
+PRETTY_NAME="GlyphexOS 0.10.0 (tether)"
+VERSION="0.10.0 (tether)"
+VERSION_ID=0.10.0
 HOME_URL="https://github.com/GlyphexOS/GlyphexOS"

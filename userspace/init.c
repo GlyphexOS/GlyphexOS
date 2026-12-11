@@ -49,6 +49,7 @@
 #include <glyphex/usbms.h>
 #include <glyphex/suspend.h>
 #include <glyphex/notify.h>
+#include <glyphex/clipboard.h>
 #include <glyphex/update.h>
 #include <glyphex/paths.h>
 #include <string.h>
@@ -1509,6 +1510,7 @@ void init_main(void *arg)
         reading_init();
         storage_retention(true);        /* old logs and statistics (Settings > Storage) */
         alarms_init();
+        clipboard_init();               /* /dev/clipboard (the history loads when first used) */
         storage_check_space();
         runtime_init();
         static const struct settings_hooks hooks = {

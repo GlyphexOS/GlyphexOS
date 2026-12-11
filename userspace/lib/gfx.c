@@ -70,6 +70,9 @@ static const struct pglyph *glyph(const struct pfont *f, uint32_t code)
     return code == '?' ? &f->glyphs[0] : glyph(f, '?');
 }
 
+static bool mono_text;
+bool gfx_set_mono(bool on) { bool was = mono_text; mono_text = on; return was; }
+
 static void draw_glyph(int px, int py, const struct pfont *f, const struct pglyph *g, uint8_t gray)
 {
     if (!g->w || !g->h) return;
@@ -81,6 +84,7 @@ static void draw_glyph(int px, int py, const struct pfont *f, const struct pglyp
         for (int x = 0; x < g->w; x++) {
             unsigned a = (x & 1) ? (row[x >> 1] & 0xF) : (row[x >> 1] >> 4);
             if (!a) continue;
+            if (mono_text) { if (a < 8) continue; a = 15; }
             int X = gx0 + x, Y = gy0 + y;
             if (a == 15) {
                 fb_poke(X, Y, gray);

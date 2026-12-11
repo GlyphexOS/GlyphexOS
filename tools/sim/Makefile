@@ -8,12 +8,17 @@ CC   ?= cc
 # linked into gxsim when it is there, so apps with native libraries run too.
 APPS ?= $(REPO)/../GlyphexOS-apps
 ifneq ($(wildcard $(APPS)/src/browser/native),)
-APP_SRC := $(wildcard $(APPS)/src/browser/native/*.c) $(wildcard $(APPS)/src/matrix/native/*.c) $(wildcard $(APPS)/src/downloads/native/*.c) $(wildcard $(APPS)/src/bible/native/*.c) $(wildcard $(APPS)/src/chess/native/*.c) \
+APP_SRC := $(wildcard $(APPS)/src/browser/native/*.c) $(wildcard $(APPS)/src/matrix/native/*.c) $(wildcard $(APPS)/src/downloads/native/*.c) $(wildcard $(APPS)/src/bible/native/*.c) $(wildcard $(APPS)/src/chess/native/*.c) $(wildcard $(APPS)/src/kdeconnect/native/*.c) \
         $(wildcard $(APPS)/third_party/olm/src/*.c) $(APPS)/third_party/olm/lib/crypto-algorithms/aes.c $(APPS)/third_party/olm/lib/crypto-algorithms/sha256.c $(APPS)/third_party/olm/lib/curve25519-donna/curve25519-donna.c \
         $(addprefix $(APPS)/third_party/quickjs/, quickjs.c libregexp.c libunicode.c cutils.c dtoa.c) $(OUT)/js_prelude.c
-APP_CFLAGS := -DGXSIM_APPS -I$(APPS)/src/browser/native -I$(APPS)/src/matrix/native -I$(APPS)/src/downloads/native -I$(APPS)/third_party/olm/include -I$(APPS)/third_party/olm/lib -DOLMLIB_VERSION_MAJOR=3 -DOLMLIB_VERSION_MINOR=2 -DOLMLIB_VERSION_PATCH=16 -I$(APPS)/third_party/quickjs -DCONFIG_VERSION=\"sim\"
+APP_CFLAGS := -DGXSIM_APPS -I$(APPS)/src/kdeconnect/native -I$(APPS)/src/browser/native -I$(APPS)/src/matrix/native -I$(APPS)/src/downloads/native -I$(APPS)/third_party/olm/include -I$(APPS)/third_party/olm/lib -DOLMLIB_VERSION_MAJOR=3 -DOLMLIB_VERSION_MINOR=2 -DOLMLIB_VERSION_PATCH=16 -I$(APPS)/third_party/quickjs -DCONFIG_VERSION=\"sim\"
 APP_DEPS := $(OUT)/js_prelude.c $(OUT)/libolmcpp.a
 APP_LIBS := $(OUT)/libolmcpp.a
+endif
+# The apps' mbedTLS configuration; with KDE Connect its superset (TLS server, certificates)
+MBEDTLS_CONFIG := -DMBEDTLS_CONFIG_FILE='<mbedtls_config.h>'
+ifneq ($(wildcard $(APPS)/src/kdeconnect/native/kdec_mbedtls_config.h),)
+MBEDTLS_CONFIG := -DMBEDTLS_CONFIG_FILE='<kdec_mbedtls_config.h>'
 endif
 SRC  := sim.c net_sim.c https_sim.c $(REPO)/userspace/runtime/lapi_net.c $(REPO)/userspace/lib/dict.c $(REPO)/userspace/lib/pngwrite.c \
         $(wildcard $(REPO)/third_party/lua/*.c) \
@@ -23,11 +28,11 @@ SRC  := sim.c net_sim.c https_sim.c $(REPO)/userspace/runtime/lapi_net.c $(REPO)
         $(REPO)/userspace/runtime/lapi_gfx.c $(REPO)/kernel/core/config.c \
         $(REPO)/kernel/core/hwstatus.c $(REPO)/kernel/core/kprintf.c $(REPO)/build/gen/font_data.c \
         $(REPO)/userspace/ui/bootmenu.c $(REPO)/userspace/ui/bootscreen.c $(REPO)/userspace/ui/updatescreen.c \
-        $(REPO)/drivers/frontlight/fl_curve.c $(REPO)/userspace/system/timezone.c $(REPO)/userspace/system/reading.c $(REPO)/userspace/system/handlers.c $(REPO)/userspace/system/notify.c $(REPO)/userspace/system/storage.c $(REPO)/userspace/system/alarms.c $(REPO)/userspace/system/users.c $(REPO)/userspace/system/gcfs.c $(REPO)/userspace/system/cryptfs.c $(REPO)/userspace/ui/lockscreen.c $(REPO)/userspace/runtime/lapi_files.c $(REPO)/userspace/runtime/lapi_doc.c \
+        $(REPO)/drivers/frontlight/fl_curve.c $(REPO)/userspace/system/timezone.c $(REPO)/userspace/system/reading.c $(REPO)/userspace/system/handlers.c $(REPO)/userspace/system/notify.c $(REPO)/userspace/system/clipboard.c $(REPO)/userspace/system/storage.c $(REPO)/userspace/system/alarms.c $(REPO)/userspace/system/users.c $(REPO)/userspace/system/gcfs.c $(REPO)/userspace/system/cryptfs.c $(REPO)/userspace/ui/lockscreen.c $(REPO)/userspace/runtime/lapi_files.c $(REPO)/userspace/runtime/lapi_doc.c \
         $(APP_SRC) $(wildcard $(REPO)/third_party/mbedtls/library/*.c) $(REPO)/userspace/lib/ttf.c $(wildcard $(REPO)/third_party/libwebp/src/dec/*.c $(REPO)/third_party/libwebp/src/dsp/*.c $(REPO)/third_party/libwebp/src/utils/*.c) $(wildcard $(REPO)/userspace/doc/*.c $(REPO)/userspace/doc/pdf/*.c)
 CFLAGS := -std=gnu11 -O1 -g -w -DGLYPHEX_SIM -Iinc -I$(REPO)/include -I$(REPO)/third_party/lua \
           -I$(REPO)/third_party/stb -I$(REPO)/third_party/libwebp -I$(REPO)/userspace/runtime \
-          -I$(REPO)/third_party/mbedtls/include $(APP_CFLAGS) -D_GNU_SOURCE -DMBEDTLS_CONFIG_FILE='<mbedtls_config.h>' -I$(REPO)/userspace/doc -DLUA_USE_POSIX
+          -I$(REPO)/third_party/mbedtls/include $(APP_CFLAGS) -D_GNU_SOURCE $(MBEDTLS_CONFIG) -I$(REPO)/userspace/doc -DLUA_USE_POSIX
 LDFLAGS := -Wl,--wrap=open,--wrap=stat,--wrap=rename,--wrap=fopen,--wrap=mkdir,--wrap=unlink -lm -lpthread
 
 $(OUT)/js_prelude.c: $(APPS)/src/browser/native/js_prelude.js $(APPS)/tools/js2c.py

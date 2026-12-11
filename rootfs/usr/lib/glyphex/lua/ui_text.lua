@@ -484,6 +484,12 @@ function TextEdit:on_tap(x, y)
   ui.request_refresh("typing")
 end
 
+-- Hold the text: paste, paste an older clip, copy or cut everything.
+function TextEdit:on_long_press(x, y)
+  if self.readonly then return end
+  ui.text_menu(self, { x = x - 20, y = y - 20, w = 40, h = 40 })
+end
+
 function TextEdit:on_swipe(dir)
   local n = self:visible_lines()
   if dir == "up" then self.first = math.min(math.max(1, #self.lines - n + 1), self.first + n - 1)
@@ -491,6 +497,88 @@ function TextEdit:on_swipe(dir)
   else return end
   self:draw()
   ui.request_refresh("text")
+end
+
+-- ---------------------------------------------------------------- clipboard
+
+local function ago(t)
+  local now = gx.time.now()
+  if not t or t <= 0 or not gx.time.valid() then return nil end
+  local d = math.max(0, now - t)
+  if d < 60 then return "just now" end
+  if d < 3600 then return (d // 60) .. " min ago" end
+  if d < 86400 then return (d // 3600) .. " h ago" end
+  local days = d // 86400
+  return days == 1 and "yesterday" or days .. " days ago"
+end
+
+--- One line about a clipboard entry: where it came from, when, how long.
+function ui.clip_describe(e)
+  local parts = {}
+  if e.source and e.source ~= "" then parts[#parts + 1] = e.source end
+  local a = ago(e.time)
+  if a then parts[#parts + 1] = a end
+  if e.size > 200 then parts[#parts + 1] = ui.size_text(e.size) end
+  if e.pinned then parts[#parts + 1] = "pinned" end
+  return table.concat(parts, " · ")
+end
+
+--[[ ui.clipboard_picker{ title = "Paste", on_pick = fn(text) }: the clipboard
+     history (newest first) as a list; tapping one closes the list and hands
+     its text to on_pick. ]]
+function ui.clipboard_picker(o)
+  local items = {}
+  for i, e in ipairs(gx.clipboard.history()) do
+    items[#items + 1] = { title = e.preview ~= "" and e.preview or "(spaces only)", sub = ui.clip_describe(e),
+      check = i == 1, fn = function()
+        local text = gx.clipboard.get(e.id)
+        ui.pop_screen()
+        if text and o.on_pick then o.on_pick(text) end
+      end }
+  end
+  return ui.list_screen{ title = o.title or "Paste", items = items,
+    empty = "Nothing copied yet. Copy text in an app, or from a computer with the KDE Connect app." }
+end
+
+-- Insert pasted text: one line for single-line fields, cut to the field's
+-- maximum length (whole characters).
+local function insert_pasted(edit, text)
+  if not edit.multiline then text = text:gsub("[\r\n]+", " ") end
+  if edit.max_len and #edit.text + #text > edit.max_len then
+    local room = edit.max_len - #edit.text
+    if room <= 0 then ui.toast("This field is full"); return end
+    while room > 0 and (text:byte(room + 1) or 0) & 0xC0 == 0x80 do room = room - 1 end
+    text = text:sub(1, room)
+    ui.toast("Only the start fitted into this field", 2500)
+  end
+  edit:insert(text)
+end
+
+-- Paste into a TextEdit: the current clipboard text.
+local function paste_into(edit)
+  local text = gx.clipboard.get()
+  if not text then ui.toast("Nothing copied yet"); return false end
+  insert_pasted(edit, text)
+  return true
+end
+
+--- The menu a long press on a text field shows: paste, older clips, copy all.
+function ui.text_menu(edit, anchor)
+  local cur, info = gx.clipboard.get()
+  local items = {}
+  items[#items + 1] = { label = "Paste", sub = cur and info.preview or "Nothing copied yet", disabled = not cur,
+                        fn = function() paste_into(edit) end }
+  items[#items + 1] = { label = "Paste something copied earlier…", fn = function()
+    ui.clipboard_picker{ on_pick = function(t) insert_pasted(edit, t) end }
+  end }
+  local masked = edit.mask and not edit.reveal
+  if edit.text ~= "" and not masked then
+    items[#items + 1] = { label = "Copy all", fn = function()
+      gx.clipboard.set(edit.text); ui.toast("Copied", 1500) end }
+    items[#items + 1] = { label = "Cut all", fn = function()
+      gx.clipboard.set(edit.text); edit:set_text(""); edit:changed(); ui.toast("Cut", 1500) end }
+  end
+  ui.menu{ title = "Text", items = items, anchor = anchor, w = 700 }
 end
 
 -- ---------------------------------------------------------------- whole-screen editor
@@ -511,12 +599,15 @@ function ui.edit_text(o)
     S.fill(0, 0, W, BAR, ui.WHITE)
     S.fill(0, BAR - 2, W, 2, ui.BLACK)
     local f = ui.font(34, true)
-    S.text_ellipsis(220, (BAR - f:height()) // 2, o.title or "", f, W - 440)
+    S.text_ellipsis(220, (BAR - f:height()) // 2, o.title or "", f, W - 440 - 112)
   end
   screen:add(Bar{ x = 0, y = 0, w = W, h = BAR })
   local cancel = screen:add(ui.Button{ x = 24, y = 18, w = 180, h = BAR - 36, label = "Cancel" })
   local done = screen:add(ui.Button{ x = W - 24 - 180, y = 18, w = 180, h = BAR - 36, label = o.done_label or "Done",
                                     style = "filled" })
+  -- Paste: the clipboard (a tap pastes the newest, holding it lists older ones)
+  local paste = screen:add(ui.Button{ x = W - 24 - 180 - 16 - 96, y = 18, w = 96, h = BAR - 36, label = "",
+                                     icon = ui.icon("paste", 44) })
   local top = BAR + 24
   local extra_h = o.extra_h or 0
   if o.extra then o.extra(screen, { x = 0, y = top, w = W, h = extra_h }); top = top + extra_h end
@@ -563,6 +654,8 @@ function ui.edit_text(o)
   end
   cancel.on_tap = function() finish(false) end
   done.on_tap = try_done
+  paste.on_tap = function() paste_into(edit) end
+  paste.on_long_press = function() ui.text_menu(edit, paste) end
   local enter_done = not multiline or o.enter_sends
   local kb
   -- hide / show the keyboard (multi-line: read back a long text)
@@ -587,6 +680,7 @@ function ui.edit_text(o)
     if kb.hidden then set_keyboard(true) end
     edit_tap(self, x, y)
   end
+
   ui.push_screen(screen)
   return edit
 end
