@@ -64,6 +64,7 @@ int  runtime_start_home(const struct package *p, char *err, size_t errlen);
 /* Move the calling app (on top) behind the home manager, still running.
  * Launching it again brings it back (resume event key "launch:<arg>"). */
 int  runtime_background(struct gx_proc *p);
+void runtime_autostart(void);              /* apps with background = auto (0.9) */
 /* Start an app on top of the stack. */
 int  runtime_launch(const char *id, const char *arg, char *err, size_t errlen);
 bool runtime_active(void);                  /* a home manager is running */

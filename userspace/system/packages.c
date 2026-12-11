@@ -139,6 +139,7 @@ static void parse_manifest(struct package *p, char *text)
         else if (!strcmp(k, "formats")) setf(p->formats, sizeof(p->formats), v);
         else if (!strcmp(k, "opens")) setf(p->opens, sizeof(p->opens), v);
         else if (!strcmp(k, "api")) p->api = atoi(v);
+        else if (!strcmp(k, "background")) p->autostart = !strcasecmp(v, "auto") || !strcasecmp(v, "yes");
         else if (!strcmp(k, "topbar")) { p->topbar = !strcasecmp(v, "yes") || !strcasecmp(v, "true") || !strcmp(v, "1"); topbar_set = true; }
         else if (!strcmp(k, "type")) {
             if (!strcasecmp(v, "home")) p->type = PKG_HOME;

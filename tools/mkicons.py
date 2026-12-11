@@ -883,3 +883,58 @@ def sys_store(c):
 
 if __name__ == "__main__":
     print("icons written")
+
+
+# ------------------------------------------------------------ 0.9: clock icons (system) and the Clock app
+
+@icon(SYS + "clock.png")
+def sys_clock(c):
+    c.ellipse(8, 8, 92, 92, fill=False, width=8)
+    c.line([(50, 50), (50, 24)], 8)
+    c.line([(50, 50), (70, 60)], 8)
+    c.ellipse(45, 45, 55, 55)
+
+
+@icon(SYS + "alarm.png")
+def sys_alarm(c):
+    c.ellipse(16, 20, 84, 88, fill=False, width=8)
+    c.line([(50, 54), (50, 34)], 7)
+    c.line([(50, 54), (64, 62)], 7)
+    c.arc(2, 2, 36, 36, 180, 270, 8)          # the bells
+    c.arc(64, 2, 98, 36, 270, 360, 8)
+    c.line([(26, 82), (16, 94)], 7)           # feet
+    c.line([(74, 82), (84, 94)], 7)
+
+
+@icon(SYS + "stopwatch.png")
+def sys_stopwatch(c):
+    c.ellipse(14, 20, 86, 92, fill=False, width=8)
+    c.d.rectangle(c.p(40, 2, 60, 10), fill=255)
+    c.d.rectangle(c.p(46, 8, 54, 20), fill=255)
+    c.line([(76, 22), (84, 14)], 7)
+    c.poly([(50, 56), (46, 32), (54, 32)])
+    c.ellipse(44, 50, 56, 62)
+
+
+@icon(SYS + "globe.png")
+def sys_globe(c):
+    c.ellipse(8, 8, 92, 92, fill=False, width=7)
+    c.ellipse(30, 8, 70, 92, fill=False, width=6)
+    c.line([(50, 10), (50, 90)], 6)
+    c.line([(12, 36), (88, 36)], 6)
+    c.line([(12, 64), (88, 64)], 6)
+
+
+@icon("packages/clock/icon.png", 192)
+def clock_app(c):
+    c.rrect(6, 6, 94, 94, 22)
+    c.ellipse(16, 16, 84, 84, value=0)
+    c.ellipse(22, 22, 78, 78)
+    c.ellipse(26, 26, 74, 74, value=0)
+    for k in range(12):
+        a = k * math.pi / 6
+        r0 = 18 if k % 3 else 15
+        c.line([(50 + r0 * math.cos(a), 50 + r0 * math.sin(a)), (50 + 21 * math.cos(a), 50 + 21 * math.sin(a))], 3)
+    c.line([(50, 50), (50, 32)], 5)
+    c.line([(50, 50), (63, 57)], 4)
+    c.ellipse(46, 46, 54, 54)

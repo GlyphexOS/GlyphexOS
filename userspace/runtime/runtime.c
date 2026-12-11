@@ -44,7 +44,7 @@ int gx_exit_sentinel;
 static struct gx_proc *stack[MAX_STACK];
 /* Apps that keep running behind the home manager (gx.system.background):
  * no screen, no input, but timers, network and events (chat apps). */
-#define MAX_BG 3
+#define MAX_BG 4
 static struct gx_proc *bg[MAX_BG];
 static int nbg;
 static int nstack;
@@ -443,6 +443,30 @@ bool proc_is_running(const char *id)
     for (int i = 0; i < nbg && !r; i++) r = !strcmp(bg[i]->pkg.id, id);
     kmutex_unlock(&stack_lock);
     return r;
+}
+
+/* Apps with 'background = auto' in their manifest (a reading tracker that
+ * syncs while you read) start with the session, without a screen, unless
+ * the user switched that off (setting apps.background.<id> = 0). They get
+ * the argument "background" and are brought to the front like any
+ * background app when opened. */
+void runtime_autostart(void)
+{
+    for (int i = 0; i < packages_count(); i++) {
+        const struct package *pk = packages_at(i);
+        if (!pk->valid || !pk->autostart || pk->type != PKG_APP) continue;
+        char key[96];
+        ksnprintf(key, sizeof(key), "apps.background.%s", pk->id);
+        if (!config_get_bool(key, true)) { LOGI("%s: background start switched off", pk->id); continue; }
+        if (proc_is_running(pk->id)) continue;
+        char err[128];
+        kmutex_lock(&stack_lock);
+        struct gx_proc *p = nbg < MAX_BG ? spawn(pk, "background", err, sizeof(err)) : NULL;
+        if (p) bg[nbg++] = p;
+        kmutex_unlock(&stack_lock);
+        if (p) LOGI("%s started in the background", pk->id);
+        else LOGW("%s: cannot start in the background (%s)", pk->id, nbg >= MAX_BG ? "too many" : err);
+    }
 }
 
 int runtime_background(struct gx_proc *p)

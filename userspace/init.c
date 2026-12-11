@@ -35,6 +35,9 @@
 #include <glyphex/powermon.h>
 #include <glyphex/settings.h>
 #include <glyphex/storage.h>
+#include <glyphex/alarms.h>
+#include <glyphex/timezone.h>
+#include <glyphex/frontlight.h>
 #include <glyphex/packages.h>
 #include <glyphex/books.h>
 #include <glyphex/native.h>
@@ -886,6 +889,97 @@ static void usb_check(void)
 }
 
 
+/* ------------------------------------------------------------ alarms (gx.alarm, alarms.c) */
+
+/* An alarm rings: a screen of the system (it works whatever app is open),
+ * the front light and the LED flash, Snooze or Dismiss. The power button
+ * snoozes, so a half-awake press never loses the alarm. Unanswered for
+ * 10 minutes, it snoozes once by itself and leaves a notification. */
+static void alarm_ring(const struct alarm *a)
+{
+    if (session_sleeping()) session_wake();
+    runtime_set_system_ui(true);
+    vTaskDelay(pdMS_TO_TICKS(30));
+    uint8_t warm0 = 0, cold0 = 0;
+    frontlight_get(&warm0, &cold0);
+    int w = fb_width(), h = fb_height();
+    int bw = 420, bh = 140, by = h - 360;
+    int snooze = a->snooze_min ? a->snooze_min : 10;
+    char sl[32];
+    ksnprintf(sl, sizeof(sl), "Snooze %d min", snooze);
+    struct button sn = { { w / 2 - bw - 24, by, bw, bh }, sl };
+    struct button dis = { { w / 2 + 24, by, bw, bh }, "Dismiss" };
+    fb_clear(GRAY_WHITE);
+    const struct pfont *huge = gfx_font("sans", 64, true), *big = gfx_font("sans", 48, true),
+                       *mid = gfx_font("sans", 32, false);
+    struct ktm tm;
+    int64_t loc = time_wallclock_valid() ? tz_local((int64_t)time_wallclock()) : 0;
+    unix_to_ktm((uint64_t)loc, &tm);
+    char clock[16];
+    if (settings_get_int("time.24h", 1)) ksnprintf(clock, sizeof(clock), "%02d:%02d", tm.hour, tm.min);
+    else ksnprintf(clock, sizeof(clock), "%d:%02d %s", (tm.hour + 11) % 12 + 1, tm.min, tm.hour < 12 ? "AM" : "PM");
+    /* a bell drawn with circles: readable from across the room */
+    int cx = w / 2, cy = 330;
+    fb_fill_circle(cx, cy, 120, GRAY_BLACK);
+    fb_fill_rect(cx - 120, cy, 240, 110, GRAY_BLACK);
+    fb_fill_rect(cx - 160, cy + 100, 320, 30, GRAY_BLACK);
+    fb_fill_circle(cx, cy + 160, 30, GRAY_BLACK);
+    fb_fill_circle(cx, cy - 130, 22, GRAY_BLACK);
+    int ty = 620;
+    gfx_text((w - gfx_text_width(huge, clock)) / 2, ty, huge, clock, GRAY_BLACK);
+    gfx_text((w - gfx_text_width(big, a->title)) / 2, ty + 110, big, a->title, GRAY_BLACK);
+    if (a->body[0]) gfx_text((w - gfx_text_width(mid, a->body)) / 2, ty + 190, mid, a->body, 0x55);
+    ui_draw_button(&sn, false);
+    ui_draw_button(&dis, true);
+    fb_refresh_sync(FB_FULL);
+    char nb[160];
+    ksnprintf(nb, sizeof(nb), "%s%s%s", clock, a->body[0] ? " · " : "", a->body);
+    LOGI("alarm %lu ringing: %s", (unsigned long)a->id, a->title);
+    uint32_t t0 = uptime_ms(), flash = 0;
+    bool lit = false, answered = false, snoozed = false;
+    while (!answered && uptime_ms() - t0 < 600000) {
+        uint32_t el = uptime_ms() - t0;
+        uint32_t period = el < 120000 ? 700 : 2500;              /* insistent for 2 min, then calmer */
+        if (uptime_ms() - flash >= period) {
+            flash = uptime_ms();
+            lit = !lit;
+            if (a->light) { if (lit) frontlight_set_level(100, 50); else frontlight_set_level(5, 50); }
+            led_set(lit);
+        }
+        struct input_event ev;
+        if (!input_wait(&ev, 100)) continue;
+        if (ev.type == EV_TOUCH_UP || ev.type == EV_TOUCH_DOWN) {
+            if (ui_hit(&sn.r, ev.x, ev.y, 24)) { snoozed = answered = true; ui_draw_button(&sn, true); }
+            else if (ui_hit(&dis.r, ev.x, ev.y, 24)) { answered = true; }
+            if (answered) fb_refresh_sync(FB_FAST);
+        } else if (ev.type == EV_POWER_SHORT) {
+            snoozed = answered = true;
+        }
+    }
+    led_set(false);
+    frontlight_set(warm0, cold0);
+    if (!answered) {
+        snoozed = true;
+        LOGW("alarm %lu not answered in 10 min: snoozed", (unsigned long)a->id);
+        notify_post(a->owner, "Alarm", "Missed alarm", a->title, a->action[0] ? a->action : NULL);
+    }
+    if (snoozed) {
+        alarm_snooze(a, snooze);
+        LOGI("alarm %lu snoozed for %d min", (unsigned long)a->id, snooze);
+    } else {
+        LOGI("alarm %lu dismissed", (unsigned long)a->id);
+    }
+    runtime_set_system_ui(false);
+    session_resume_top();
+    (void)nb;
+}
+
+static void alarm_check(void)
+{
+    struct alarm a;
+    if (alarms_take_due(&a)) alarm_ring(&a);
+}
+
 /* ------------------------------------------------------------ deep sleep */
 
 /* The session is asleep (screen drawn, light off): stop the SoC until the
@@ -893,15 +987,27 @@ static void usb_check(void)
 
 static void deep_sleep(void)
 {
-    static uint32_t asleep_since;
-    if (!asleep_since) asleep_since = uptime_ms();
+    static uint32_t asleep_since, asleep_wall;
+    if (!asleep_since) {
+        asleep_since = uptime_ms();
+        asleep_wall = time_wallclock_valid() ? (uint32_t)time_wallclock() : 0;
+    }
     if (uptime_ms() - asleep_since < 3000) return;                 /* let packages finish saving */
     if (!settings_get_int("power.deep_sleep", 1)) return;
     if (usbms_state() != USBC_NONE) return;                        /* cable in: stay light asleep */
     int hours = settings_get_int("power.off_after", 24);
     uint32_t max_s = hours > 0 ? (uint32_t)hours * 3600u : 0;
-    uint32_t done = (uptime_ms() - asleep_since) / 1000;
-    max_s = max_s > done ? max_s - done : 1;
+    /* the uptime clock stops in STOP mode: count the time asleep on the wall clock */
+    uint32_t wall = time_wallclock_valid() ? (uint32_t)time_wallclock() : 0;
+    uint32_t done = asleep_wall && wall > asleep_wall ? wall - asleep_wall : (uptime_ms() - asleep_since) / 1000;
+    if (max_s) max_s = max_s > done ? max_s - done : 1;
+    /* wake for the next alarm (a few seconds early: the panel and the light need a moment) */
+    uint32_t next_alarm = alarms_next();
+    bool for_alarm = false;
+    if (next_alarm && wall) {
+        uint32_t in = next_alarm > wall + 3 ? next_alarm - wall - 2 : 1;
+        if (!max_s || in < max_s) { max_s = in; for_alarm = true; }
+    }
     notify_flush(true);
     powermon_sleep_begin();
     wifi_suspend();
@@ -918,9 +1024,23 @@ static void deep_sleep(void)
     touch_power(true);
     if (settings_get_int("led.heartbeat", 0)) led_heartbeat_start();
     powermon_sleep_end(slept);
-    if (r == PM_WAKE_ALARM && hours > 0) {
-        LOGI("asleep for %d h: powering off", hours);
-        system_shutdown("asleep too long");
+    if (r == PM_WAKE_ALARM) {
+        uint32_t nw = time_wallclock_valid() ? (uint32_t)time_wallclock() : 0;
+        uint32_t na = alarms_next();
+        if (for_alarm || (na && nw + 5 >= na)) {
+            LOGI("woke up for an alarm");
+            if (na > nw) vTaskDelay(pdMS_TO_TICKS((na - nw) * 1000u));
+            asleep_since = 0;
+            ignore_power_until = uptime_ms() + 1500;
+            wifi_resume();
+            session_wake();
+            alarm_check();
+            return;
+        }
+        if (hours > 0) {
+            LOGI("asleep for %d h: powering off", hours);
+            system_shutdown("asleep too long");
+        }
     }
     /* 0.8.1: a wake nobody can explain ("other") counts as the power button.
      * Going straight back to sleep made a press after a long sleep look like
@@ -985,6 +1105,7 @@ static void session_loop(void)
             session_resume_top();
         }
         usb_check();
+        alarm_check();
         if (session_sleeping()) deep_sleep();
         if (usbms_share_requested()) {
             usb_share_session();
@@ -1183,6 +1304,7 @@ void init_main(void *arg)
         packages_scan();
         reading_init();
         storage_retention(true);        /* old logs and statistics (Settings > Storage) */
+        alarms_init();
         storage_check_space();
         runtime_init();
         static const struct settings_hooks hooks = {
@@ -1274,6 +1396,7 @@ void init_main(void *arg)
                 ksnprintf(last_error, sizeof(last_error), "%s", err);
                 continue;
             }
+            runtime_autostart();                     /* background apps (manifest background = auto) */
             session_loop();
             if (runtime_home_failed())
                 ksnprintf(last_error, sizeof(last_error), "%s: %s", home->name, runtime_home_error());

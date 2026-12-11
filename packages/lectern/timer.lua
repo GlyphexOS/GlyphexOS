@@ -41,6 +41,30 @@ local function set(k, v)
   gx.fs.write("timer.txt", table.concat(t, "\n") .. "\n")
 end
 
+-- ---------------------------------------------------------------- history (0.9)
+-- Every timer that ended goes into a journal shared with the Clock app, which
+-- shows the history and can change the presets (Lectern's own settings):
+--   ~/.local/share/glyphex/reading-timers.tsv
+--   start(UTC) end(UTC) planned_min read_sec outcome pages title path
+-- outcome: done (the banner was closed), stopped, sleep, closed (the book was closed)
+local HISTORY = (gx.paths and gx.paths.home or "/home/reader") .. "/.local/share/glyphex/reading-timers.tsv"
+
+local function log_session(outcome)
+  if not st.started_utc or st.logged then return end
+  st.logged = true
+  local now = gx.time.now()
+  local secs = math.max(0, now - st.started_utc)
+  local p0, p1 = st.pages0, pages_now()
+  local pages = (p0 and p1 and p1 > p0) and (p1 - p0) or 0
+  local b = R and R.book or {}
+  local clean = function(v) return (tostring(v or ""):gsub("[\t\n]", " ")) end
+  local line = table.concat({ st.started_utc, now, st.planned or st.minutes or 0, secs, outcome, pages,
+                              clean(b.title), clean(b.path) }, "\t") .. "\n"
+  gx.fs.mkdir(HISTORY:match("^(.*)/[^/]+$"))
+  gx.fs.write(HISTORY, line, true)
+end
+T.HISTORY = HISTORY
+
 function T.init(r) R = r end
 function T.running() return st.running end
 
@@ -232,6 +256,7 @@ local function show_banner(preview)
   end
   done.on_tap = function()
     ui.close_overlay(ov)
+    if not preview then log_session("done") end
     ui.request_refresh("full")
   end
   ov.views = { more, done }
@@ -265,21 +290,31 @@ end
 function T.start(minutes, extra)
   if st.timer then ui.cancel(st.timer) end
   local now = gx.uptime()
-  if not extra or not st.started_ms then st.started_ms = now; st.pages0 = pages_now() end
+  if not extra or not st.started_ms then
+    st.started_ms = now; st.pages0 = pages_now()
+    st.started_utc, st.planned, st.logged = gx.time.now(), minutes, false
+  else
+    st.planned = (st.planned or 0) + minutes
+  end
   st.running, st.due, st.minutes = true, false, minutes
   st.end_ms = now + minutes * 60000
   st.timer = ui.after(minutes * 60000, fire)
   ui.toast(extra and ("5 more minutes") or ("Reading timer: " .. duration_text(minutes)), 1800)
 end
 
-function T.stop(quiet)
+function T.stop(quiet, outcome)
+  if st.running then log_session(outcome or (quiet and "sleep" or "stopped")) end
   if st.timer then ui.cancel(st.timer) end
   st.timer, st.running, st.due, st.started_ms = nil, false, false, nil
   if not quiet then ui.toast("Reading timer stopped", 1500) end
 end
 
 --- the Kobo goes to sleep: the timer is for one sitting
-function T.on_sleep() if st.running then T.stop(true) end end
+function T.on_sleep() if st.running then T.stop(true) elseif st.started_utc and not st.logged then log_session("done") end end
+--- the book is closed
+function T.on_close()
+  if st.running then T.stop(true, "closed") elseif st.started_utc and not st.logged then log_session("done") end
+end
 
 -- ---------------------------------------------------------------- the timer screen
 

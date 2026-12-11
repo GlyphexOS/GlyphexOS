@@ -34,6 +34,7 @@ struct package {
     uint32_t size;           /* archive size in bytes */
     bool topbar;             /* show the system top bar above the app (manifest 'topbar', default yes for apps) */
     bool system;             /* built in (GX_SYS_PACKAGES_DIR): updated with GlyphexOS, cannot be removed */
+    bool autostart;          /* manifest 'background = auto': started in the background with the session (0.9) */
 };
 
 int  packages_scan(void);                          /* (re)read ~/Apps and ~/Homes; returns count */
