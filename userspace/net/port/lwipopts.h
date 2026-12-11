@@ -14,10 +14,11 @@
 #define MEM_SIZE                    (384 * 1024)
 #define MEMP_NUM_PBUF               64
 #define MEMP_NUM_TCP_PCB            16
-#define MEMP_NUM_TCP_PCB_LISTEN     4
+#define MEMP_NUM_TCP_PCB_LISTEN     8           /* FTP + KDE Connect (server + file offers) */
 #define MEMP_NUM_TCP_SEG            128
 #define MEMP_NUM_NETBUF             32
-#define MEMP_NUM_NETCONN            20
+#define MEMP_NUM_NETCONN            24
+#define MEMP_NUM_UDP_PCB            8           /* DHCP, DNS, the Downloads DHT, KDE Connect discovery */
 #define MEMP_NUM_SYS_TIMEOUT        (LWIP_NUM_SYS_TIMEOUT_INTERNAL + 8)
 #define PBUF_POOL_SIZE              96
 #define PBUF_POOL_BUFSIZE           1600

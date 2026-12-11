@@ -28,6 +28,7 @@
 #include "runtime_internal.h"
 #include <glyphex/fb.h>
 #include <glyphex/epdc.h>
+#include <glyphex/devfs.h>
 #include <glyphex/gfx.h>
 #include <glyphex/vfs.h>
 #include <glyphex/klog.h>
@@ -183,6 +184,7 @@ QueueHandle_t xQueueCreate(UBaseType_t l, UBaseType_t s) { (void)l; (void)s; ret
 BaseType_t xQueueSend(QueueHandle_t q, const void *i, TickType_t t) { (void)q; (void)i; (void)t; return pdTRUE; }
 BaseType_t xQueueSendToFront(QueueHandle_t q, const void *i, TickType_t t) { (void)q; (void)i; (void)t; return pdTRUE; }
 BaseType_t xQueueReceive(QueueHandle_t q, void *i, TickType_t t) { (void)q; (void)i; (void)t; return pdFALSE; }
+BaseType_t xQueuePeek(QueueHandle_t q, void *i, TickType_t t) { (void)q; (void)i; (void)t; return pdFALSE; }
 void vQueueDelete(QueueHandle_t q) { (void)q; }
 
 /* ------------------------------------------------------------ VFS on the host */
@@ -242,6 +244,7 @@ int vfs_statfs(const char *path, struct vfs_statfs *st)
 }
 int vfs_unlink(const char *path) { char b[1024]; return unlink(P(path, b, sizeof(b))); }
 int vfs_rmdir(const char *path) { char b[1024]; return rmdir(P(path, b, sizeof(b))); }
+int devfs_register(const char *name, int kind, const struct dev_ops *ops, void *dev, mode_t perm) { (void)name; (void)kind; (void)ops; (void)dev; (void)perm; return 0; }
 
 /* ------------------------------------------------------------ device stand-ins */
 
@@ -395,6 +398,7 @@ int luaopen_matrix(lua_State *L);        /* packages/matrix/native/lapi_matrix.c
 int luaopen_dl(lua_State *L);            /* packages/downloads/native/lapi_dl.c */
 int luaopen_biblecore(lua_State *L);     /* packages/bible/native/bible.c */
 int luaopen_chesscore(lua_State *L);     /* chess/native/engine.c */
+int luaopen_kdec(lua_State *L);          /* kdeconnect/native/kdec.c */
 #endif
 uint32_t net_sim_next_due(void);         /* net_sim.c: next simulated Wi-Fi step (0 = none) */
 void net_sim_tick(uint32_t now_ms);
@@ -675,6 +679,8 @@ int main(int argc, char **argv)
     lua_setfield(L, -2, "biblecore");
     lua_pushcfunction(L, luaopen_chesscore);
     lua_setfield(L, -2, "chesscore");
+    lua_pushcfunction(L, luaopen_kdec);
+    lua_setfield(L, -2, "kdec");
 #endif
     lua_pop(L, 2);
     size_t len;

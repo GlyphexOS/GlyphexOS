@@ -141,9 +141,21 @@ function View:draw()
 end
 
 --- Redraw now and ask the run loop for a refresh of the given kind.
+-- Is v part of an open overlay (a panel), not of the screen under it?
+local function in_overlay(v)
+  while v.parent do v = v.parent end
+  for _, ov in ipairs(ui.app.overlays or {}) do
+    for _, w in ipairs(ov.views or {}) do if w == v then return true end end
+  end
+  return false
+end
+
 function View:redraw(kind)
   self:draw()
-  ui.repaint_overlays()           -- a partial redraw must not cover an open panel
+  -- a partial redraw must not cover an open panel (a view inside the panel
+  -- is on top already: drawing the whole panel again would only make the
+  -- refresh bigger and slower)
+  if not in_overlay(self) then ui.repaint_overlays() end
   ui.request_refresh(kind or "text")
 end
 
@@ -330,6 +342,7 @@ function Slider:init()
   View.init(self)
   self.step = self.step or 1
   self.h = self.h > 0 and self.h or 72
+  self.merge_moves = true          -- follow the finger: skip positions the screen could not show
 end
 
 function Slider:value_at(x)
@@ -353,14 +366,31 @@ function Slider:draw_self()
   S.circle(px, cy, r - 14, ui.WHITE)
 end
 
+-- While dragging only the slider itself is drawn, in pure black and white,
+-- so every step goes out at once with the ~120 ms two-level waveform (the
+-- display merges steps it could not show yet, and gx.event.wait skips
+-- finger positions the screen could not keep up with). Redrawing the whole
+-- panel around it (gray text) made each step a slow 16-gray update that
+-- lagged behind the finger. On release the slider strip alone gets one
+-- short clean-up so the fast updates leave no trail of old knobs.
 function Slider:on_drag(phase, x)
   local v = self:value_at(x)
-  if v ~= self.value or phase == "up" then
-    self.value = v
-    self:redraw(phase == "up" and "text" or "fast")
-    if phase ~= "up" and self.on_preview then self.on_preview(self, v) end
+  local changed = v ~= self.value
+  self.value = v
+  local function paint()
+    self:draw()
+    if not in_overlay(self) and ui.top_overlay() then ui.repaint_overlays() end
   end
-  if phase == "up" and self.on_change then self.on_change(self, v) end
+  if phase == "up" then
+    if self.dragged then paint(); ui.request_refresh("clean") end
+    self.dragged = false
+    if self.on_change then self.on_change(self, v) end
+  elseif changed then
+    self.dragged = true
+    paint()
+    S.refresh("fast")
+    if self.on_preview then self.on_preview(self, v) end
+  end
 end
 
 -- ---------------------------------------------------------------- Paged list / grid
@@ -739,7 +769,7 @@ function ui.run(handlers)
       S.refresh(app.refresh)
       app.refresh = nil
     end
-    local ev = gx.event.wait()
+    local ev = gx.event.wait(nil, app.drag ~= nil and app.drag.merge_moves == true)
     if ev then
       if handlers.on_event then handlers.on_event(ev) end
       if ev.type == "quit" then

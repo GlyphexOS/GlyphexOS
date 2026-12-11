@@ -104,6 +104,15 @@ task performs refreshes one at a time and merges everything requested while
 the previous refresh was running. Boot is no longer slowed down by ~20
 separate refreshes of the status rows.
 
+**Typing (DU4) shows exactly what it can.** DU4 drives only the grays 0, 5,
+10 and 15. Anti-aliased text has its edges on the other levels, so the
+update buffer gets every pixel snapped to the nearest of the four (0.10)
+before a DU4 update: typed letters are sharp at once, and the panel copy
+(the shadow) records what the panel really shows, so the 16-gray redraw
+after a typing pause finds the difference and restores the anti-aliasing.
+Before 0.10 the shadow claimed the exact pixels and that redraw was skipped
+as "no pixel changed", which left typed text blurry.
+
 **Unchanged areas are skipped.** The driver keeps a copy of what the panel
 shows. A partial update where no pixel changed is not sent at all. That saves
 panel wear and battery.

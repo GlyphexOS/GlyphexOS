@@ -34,6 +34,7 @@ Conventions:
 |---|---|
 | `gx.event.wait([timeout_ms])` | next event table, or `nil` after the timeout. Without a timeout it waits forever (timers still fire) |
 | `gx.event.flush()` | drop queued events (except `quit`); returns how many |
+| `gx.event.wait(timeout, true)` (0.10) | the same, but when the finger moves faster than the program draws only the newest `move` is returned (the `ui` toolkit asks for this while a view with `merge_moves = true` is dragged, e.g. `ui.Slider`); pen strokes leave it off and get every point |
 
 Event types and fields: see [architecture.md](architecture.md#events).
 Always handle `quit` (return or `gx.exit()`) and `resume` (redraw the whole
@@ -406,6 +407,29 @@ Relative paths are relative to `gx.package.data_dir`.
 |---|---|
 | `ui.ask_secret{ title, kind = "pin"\|"password", [hint], [confirm], on_done(secret), [on_cancel] }` | a PIN pad of round buttons, or the keyboard with the text hidden (Show reveals it); with `confirm` it is asked twice and must match |
 | `local json = require("json")` | `json.decode(text) -> value \| nil, err`, `json.encode(value)`, `json.null`, `json.array(t)` (encode an empty table as `[]`), `json.is_array(t)` |
+
+## gx.clipboard — the system clipboard (0.10, API 5)
+
+One clipboard for every app, with a history (see [../clipboard.md](../clipboard.md)).
+What is copied on a computer arrives here through the KDE Connect app, and
+what an app copies goes to the computer.
+
+| | |
+|---|---|
+| `gx.clipboard.get([id]) -> text, info \| nil` | the current text (or an older entry by id) and `info = { id, time (Unix s, 0 = clock not set), size (bytes), pinned, source, preview }` |
+| `gx.clipboard.set(text, [source]) -> id` | put text on the clipboard (on top of the history). `source` defaults to the app's name; copying the same text again moves it to the top |
+| `gx.clipboard.history([max]) -> { info, ... }` | newest first; `[1]` is what Paste inserts |
+| `gx.clipboard.use(id)` | make an older entry the current one again |
+| `gx.clipboard.pin(id, [on = true])`, `gx.clipboard.remove(id)`, `gx.clipboard.clear([keep_pinned = true])` | manage the history |
+| `gx.clipboard.seq()` | a counter that changes with every change |
+
+Every change sends a `clipboard` event (`ev.id`, `ev.key` = `"copied"` when
+the current text changed, `"changed"` for pins and deletions). The `ui`
+toolkit adds paste everywhere: the Paste button of `ui.edit_text` /
+`ui.ask_text` (hold it for older entries), holding any `ui.TextEdit`
+(Paste, older entries, Copy all, Cut all; not for `readonly` ones),
+`ui.clipboard_picker{ title, on_pick = fn(text) }` and
+`ui.clip_describe(info)` (one line: source, when, size).
 
 ## gx.alarm — alarms that wake the reader (0.9)
 

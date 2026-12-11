@@ -42,6 +42,7 @@ enum gx_event_type {
     GXE_WEB,          /* a web page loading in the background made progress (id = page id) */
     GXE_NOTIFY,       /* notifications changed (key = "new" with id, "read", "cleared") */
     GXE_ASYNC,        /* a native library finished background work (id, key = its tag) */
+    GXE_CLIPBOARD,    /* the clipboard changed (id = entry, key = "copied" / "changed") (0.10) */
     GXE_COUNT
 };
 

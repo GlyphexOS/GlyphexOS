@@ -250,7 +250,7 @@ local function zone_page()
   local cur = gx.settings.get("time.zone") or ""
   local d = gx.settings.describe("time.zone") or {}
   local label = cur
-  for _, o in ipairs(d.options or {}) do if o.id == cur then label = (o.group and (o.group .. " · ") or "") .. o.label end end
+  for _, o in ipairs(d.options or {}) do if o.value == cur then label = (o.group and (o.group .. " · ") or "") .. o.label end end
   local t = gx.time.localtime()
   local now = t and gx.time.clock() or "--:--"
   local v = frame("Where are you?", "The clock, reading statistics and alarms follow your time zone.")
@@ -275,8 +275,10 @@ local function zone_page()
         local cities = {}
         for _, o in ipairs(d.options or {}) do
           if (o.group or "Other") == g then
-            cities[#cities + 1] = { title = o.label, sub = o.detail, check = o.id == cur, fn = function()
-              gx.settings.set("time.zone", o.id); ui.pop_screen(); ui.pop_screen(); show() end }
+            cities[#cities + 1] = { title = o.label, sub = o.detail, check = o.value == cur, fn = function()
+              local ok, err = gx.settings.set("time.zone", o.value)
+              if ok == false or ok == nil and err then ui.toast("Could not set the time zone: " .. tostring(err)) end
+              ui.pop_screen(); ui.pop_screen(); show() end }
           end
         end
         ui.list_screen{ title = g, items = cities }

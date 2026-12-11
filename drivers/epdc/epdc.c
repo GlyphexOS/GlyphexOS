@@ -531,6 +531,26 @@ bool epdc_region_is_bw(const uint8_t *src, int x, int y, int w, int h, bool *pan
     return nbw;
 }
 
+/*
+ * DU4 only drives the grays 0, 5, 10 and 15. Anti-aliased text has its
+ * edges on the other 12 levels, which DU4 leaves half-driven: typed letters
+ * came out fuzzy, and since the shadow then claimed the panel showed the
+ * exact pixels, the crisp GL16 redraw after a typing pause found "no pixel
+ * changed" and was skipped. So the update buffer (and with it the shadow)
+ * gets each pixel snapped to the nearest DU4 gray: the panel shows exactly
+ * that, sharp, and the next GL16 update of the area sees the difference to
+ * the real anti-aliased pixels and restores them.
+ */
+static void copy_snapped_du4(uint8_t *dst, const uint8_t *src, int w)
+{
+    static uint8_t row[EPD_WIDTH];               /* cached: update_buf is not */
+    for (int i = 0; i < w; i++) {
+        uint8_t v = src[i];
+        row[i] = (v == 0x00 || v == 0xFF) ? v : (uint8_t)(((v + 42) / 85) * 85);   /* 0x00 0x55 0xAA 0xFF */
+    }
+    memcpy(dst, row, (size_t)w);
+}
+
 static int update_locked(const uint8_t *src, int x, int y, int w, int h, enum wf_role role, bool full);
 static int submit_region(int x, int y, int w, int h, enum wf_role role, int mode, bool full,
                          uint32_t changed);
@@ -565,9 +585,12 @@ static int update_locked(const uint8_t *src, int x, int y, int w, int h, enum wf
         return 0;
     }
 
-    for (int row = 0; row < h; row++)
-        memcpy(update_buf + (size_t)(y + row) * EPD_WIDTH + x,
-               src + (size_t)(y + row) * EPD_WIDTH + x, (size_t)w);
+    for (int row = 0; row < h; row++) {
+        uint8_t *d = update_buf + (size_t)(y + row) * EPD_WIDTH + x;
+        const uint8_t *sr = src + (size_t)(y + row) * EPD_WIDTH + x;
+        if (role == WF_DU4) copy_snapped_du4(d, sr, w);
+        else memcpy(d, sr, (size_t)w);
+    }
     return submit_region(x, y, w, h, role, mode, full, changed);
 }
 

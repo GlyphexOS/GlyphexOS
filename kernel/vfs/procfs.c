@@ -3,6 +3,7 @@
  */
 #define LOG_TAG "procfs"
 #include <glyphex/notify.h>
+#include <glyphex/clipboard.h>
 #include <glyphex/vfs.h>
 #include <glyphex/kernel.h>
 #include <glyphex/kprintf.h>
@@ -135,9 +136,10 @@ static int g_cmdline(char *b, size_t n)
 }
 
 static int g_notifications(char *b, size_t n) { return notify_proc(b, n); }
+static int g_clipboard(char *b, size_t n) { return clipboard_proc(b, n); }
 
 static const struct { const char *name; gen_fn fn; } entries[] = {
-    { "notifications", g_notifications },
+    { "notifications", g_notifications }, { "clipboard", g_clipboard },
     { "version", g_version }, { "uptime", g_uptime }, { "meminfo", g_meminfo },
     { "cpuinfo", g_cpuinfo }, { "mounts", g_mounts }, { "interrupts", g_interrupts },
     { "tasks", g_tasks }, { "hw", g_hw }, { "battery", g_battery }, { "cmdline", g_cmdline },

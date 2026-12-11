@@ -136,8 +136,15 @@ int frontlight_set_level(int percent, int warmth)
     if (!present) return -1;
     struct fl_levels l;
     fl_curve_lookup(percent, warmth, &l);
-    LOGD("level %d%% warmth %d%% -> warm BRT %u (I %u), cold BRT %u (I %u)",
-         percent, warmth, l.brt_warm, l.cur_warm, l.brt_cold, l.cur_cold);
+    /* A slider being dragged sets the level many times a second: log the
+     * level it settles on, not every step. */
+    static uint32_t last_log;
+    uint32_t now = uptime_ms();
+    if (now - last_log > 400) {
+        LOGD("level %d%% warmth %d%% -> warm BRT %u (I %u), cold BRT %u (I %u)",
+             percent, warmth, l.brt_warm, l.cur_warm, l.brt_cold, l.cur_cold);
+    }
+    last_log = now;
     return program(&l);
 }
 
