@@ -949,3 +949,173 @@ def hardcover_app(c):
     c.d.rectangle(c.p(14, 8, 24, 92), fill=255)
     c.line([(36, 52), (47, 63), (66, 38)], 9, value=0)
     c.poly([(62, 0), (74, 0), (74, 22), (68, 16), (62, 22)], value=255)
+
+
+# ------------------------------------------------------------ Chess pieces (two-tone, GlyphexOS-apps/src/chess/pieces)
+
+def chess_pieces():
+    from PIL import ImageDraw as _D
+    out = APPS / "src" / "chess" / "pieces"
+    if not (APPS / "src" / "chess").is_dir():
+        return
+    out.mkdir(parents=True, exist_ok=True)
+    S4 = 4
+    N = 128
+
+    def P(*xy):
+        return [v * N * S4 / 100.0 for v in xy]
+
+    def shape(kind, d, fill, line, detail):
+        w = int(4.2 * N * S4 / 100)
+
+        def poly(pts):
+            d.polygon(P(*[c for p in pts for c in p]), fill=fill, outline=line)
+            d.line(P(*[c for p in pts + [pts[0]] for c in p]), fill=line, width=w, joint="curve")
+
+        def ell(x0, y0, x1, y1):
+            d.ellipse(P(x0, y0, x1, y1), fill=fill, outline=line, width=w)
+
+        def base():
+            poly([(20, 92), (80, 92), (80, 84), (20, 84)])
+        if kind == "p":
+            poly([(30, 84), (70, 84), (62, 62), (38, 62)])
+            poly([(36, 64), (64, 64), (58, 52), (42, 52)])
+            ell(37, 22, 63, 48)
+            base()
+        elif kind == "r":
+            poly([(30, 84), (70, 84), (66, 40), (34, 40)])
+            poly([(26, 40), (74, 40), (74, 20), (64, 20), (64, 28), (55, 28), (55, 20), (45, 20), (45, 28), (36, 28), (36, 20), (26, 20)])
+            d.line(P(34, 48, 66, 48), fill=detail, width=int(2.5 * N * S4 / 100))
+            base()
+        elif kind == "n":
+            poly([(26, 84), (76, 84), (74, 60), (68, 40), (60, 24), (52, 16), (46, 22), (40, 22), (28, 34), (20, 48), (24, 56),
+                  (32, 54), (42, 48), (44, 56), (34, 70)])
+            d.ellipse(P(43, 30, 49, 36), fill=detail)
+            d.line(P(52, 22, 64, 46), fill=detail, width=int(2.5 * N * S4 / 100))
+            base()
+        elif kind == "b":
+            poly([(30, 84), (70, 84), (60, 66), (40, 66)])
+            ell(33, 26, 67, 70)
+            ell(44, 12, 56, 24)
+            d.line(P(50, 36, 60, 48), fill=detail, width=int(3 * N * S4 / 100))
+            base()
+        elif kind == "q":
+            poly([(26, 84), (74, 84), (82, 30), (66, 56), (60, 24), (50, 52), (40, 24), (34, 56), (18, 30)])
+            for x, y in ((18, 28), (40, 22), (60, 22), (82, 28)):
+                ell(x - 6, y - 6, x + 6, y + 6)
+            ell(44, 12, 56, 24)
+            d.line(P(30, 74, 70, 74), fill=detail, width=int(2.5 * N * S4 / 100))
+            base()
+        elif kind == "k":
+            poly([(26, 84), (74, 84), (80, 50), (66, 38), (50, 46), (34, 38), (20, 50)])
+            poly([(46, 36), (54, 36), (54, 26), (62, 26), (62, 18), (54, 18), (54, 8), (46, 8), (46, 18), (38, 18), (38, 26), (46, 26)])
+            d.line(P(30, 74, 70, 74), fill=detail, width=int(2.5 * N * S4 / 100))
+            base()
+
+    for kind in "prnbqk":
+        for color in "wb":
+            img = Image.new("LA", (N * S4, N * S4), (0, 0))
+            d = _D.Draw(img)
+            fill = (255, 255) if color == "w" else (20, 255)
+            line = (0, 255)
+            detail = (0, 255) if color == "w" else (235, 255)
+            shape(kind, d, fill, line, detail)
+            img = img.resize((N, N), Image.LANCZOS)
+            img.save(out / f"{color}{kind}.png")
+
+
+chess_pieces()
+
+
+@icon("packages/chess/icon.png", 192)
+def chess_app(c):
+    c.rrect(6, 6, 94, 94, 18)
+    for r in range(4):
+        for f in range(4):
+            if (r + f) % 2:
+                c.d.rectangle(c.p(14 + f * 18, 14 + r * 18, 32 + f * 18, 32 + r * 18), fill=0)
+    c.ellipse(41, 22, 59, 40, value=0)
+    c.poly([(36, 80), (64, 80), (56, 44), (44, 44)], value=0)
+    c.ellipse(43, 24, 57, 38)
+    c.poly([(40, 77), (60, 77), (53, 47), (47, 47)])
+    c.d.rectangle(c.p(32, 78, 68, 86), fill=0)
+    c.d.rectangle(c.p(35, 80, 65, 84), fill=255)
+
+
+# ------------------------------------------------------------ games
+
+@icon("packages/snake/icon.png", 192)
+def snake_app(c):
+    c.rrect(6, 6, 94, 94, 18)
+    c.clear_rrect(12, 12, 88, 88, 14)
+    c.line([(22, 76), (64, 76), (64, 52), (36, 52), (36, 32), (58, 32)], 10)
+    c.ellipse(54, 25, 70, 39)
+    c.ellipse(60, 29, 64, 33, value=0)
+    c.ellipse(74, 24, 84, 34, fill=False, width=3)
+
+
+@icon("packages/sudoku/icon.png", 192)
+def sudoku_app(c):
+    c.rrect(6, 6, 94, 94, 14, fill=False, width=6)
+    for k in (36, 64):
+        c.line([(k, 10), (k, 90)], 4)
+        c.line([(10, k), (90, k)], 4)
+    for (x, y) in ((22, 22), (50, 50), (78, 78), (78, 22), (22, 78)):
+        c.ellipse(x - 7, y - 7, x + 7, y + 7)
+
+
+@icon("packages/gomoku/icon.png", 192)
+def gomoku_app(c):
+    c.rrect(6, 6, 94, 94, 16)
+    c.clear_rrect(10, 10, 90, 90, 12)
+    for k in range(20, 90, 14):
+        c.line([(k, 14), (k, 86)], 2)
+        c.line([(14, k), (86, k)], 2)
+    for i in range(5):
+        c.ellipse(14 + i * 14, 72 - i * 14, 26 + i * 14, 84 - i * 14)
+    for (x, y) in ((34, 34), (62, 62), (76, 34)):
+        c.ellipse(x - 6, y - 6, x + 6, y + 6, fill=False, width=3)
+
+
+SEGS = {"0": "abcdef", "2": "abged", "4": "fgbc", "8": "abcdefg"}
+
+
+def seven_seg(c, x, y, w, h, digit, width=3):
+    """A digit drawn from strokes, top-left (x, y), w x h."""
+    m = y + h / 2
+    pts = {"a": [(x, y), (x + w, y)], "b": [(x + w, y), (x + w, m)], "c": [(x + w, m), (x + w, y + h)],
+           "d": [(x, y + h), (x + w, y + h)], "e": [(x, m), (x, y + h)], "f": [(x, y), (x, m)], "g": [(x, m), (x + w, m)]}
+    for k in SEGS[digit]:
+        c.line(pts[k], width)
+
+
+@icon("packages/g2048/icon.png", 192)
+def g2048_app(c):
+    c.rrect(6, 6, 94, 94, 16)
+    for i, d in enumerate("2048"):
+        x, y = 13 + (i % 2) * 39, 13 + (i // 2) * 39
+        c.clear_rrect(x, y, x + 35, y + 35, 6)
+        seven_seg(c, x + 11, y + 8, 13, 19, d)
+
+
+@icon("packages/minesweeper/icon.png", 192)
+def minesweeper_app(c):
+    c.ellipse(24, 24, 76, 76)
+    for k in range(8):
+        a = k * math.pi / 4
+        c.line([(50 + 26 * math.cos(a), 50 + 26 * math.sin(a)), (50 + 42 * math.cos(a), 50 + 42 * math.sin(a))], 8)
+    c.ellipse(36, 36, 48, 48, value=0)
+
+
+@icon("packages/hangman/icon.png", 192)
+def hangman_app(c):
+    c.line([(16, 90), (66, 90)], 7)
+    c.line([(28, 90), (28, 10)], 7)
+    c.line([(28, 10), (72, 10)], 7)
+    c.line([(68, 10), (68, 24)], 5)
+    c.ellipse(58, 24, 78, 44, fill=False, width=5)
+    c.line([(68, 44), (68, 68)], 5)
+    c.line([(68, 50), (58, 60)], 5)
+    c.line([(68, 50), (78, 60)], 5)
+    c.line([(68, 68), (60, 82)], 5)
+    c.line([(68, 68), (76, 82)], 5)

@@ -8,7 +8,7 @@ CC   ?= cc
 # linked into gxsim when it is there, so apps with native libraries run too.
 APPS ?= $(REPO)/../GlyphexOS-apps
 ifneq ($(wildcard $(APPS)/src/browser/native),)
-APP_SRC := $(wildcard $(APPS)/src/browser/native/*.c) $(wildcard $(APPS)/src/matrix/native/*.c) $(wildcard $(APPS)/src/downloads/native/*.c) $(wildcard $(APPS)/src/bible/native/*.c) \
+APP_SRC := $(wildcard $(APPS)/src/browser/native/*.c) $(wildcard $(APPS)/src/matrix/native/*.c) $(wildcard $(APPS)/src/downloads/native/*.c) $(wildcard $(APPS)/src/bible/native/*.c) $(wildcard $(APPS)/src/chess/native/*.c) \
         $(wildcard $(APPS)/third_party/olm/src/*.c) $(APPS)/third_party/olm/lib/crypto-algorithms/aes.c $(APPS)/third_party/olm/lib/crypto-algorithms/sha256.c $(APPS)/third_party/olm/lib/curve25519-donna/curve25519-donna.c \
         $(addprefix $(APPS)/third_party/quickjs/, quickjs.c libregexp.c libunicode.c cutils.c dtoa.c) $(OUT)/js_prelude.c
 APP_CFLAGS := -DGXSIM_APPS -I$(APPS)/src/browser/native -I$(APPS)/src/matrix/native -I$(APPS)/src/downloads/native -I$(APPS)/third_party/olm/include -I$(APPS)/third_party/olm/lib -DOLMLIB_VERSION_MAJOR=3 -DOLMLIB_VERSION_MINOR=2 -DOLMLIB_VERSION_PATCH=16 -I$(APPS)/third_party/quickjs -DCONFIG_VERSION=\"sim\"
