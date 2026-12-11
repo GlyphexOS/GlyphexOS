@@ -361,6 +361,45 @@ static int nt_get(lua_State *L)
     return 1;
 }
 
+/* gx.net.request{ url, [method = "POST"], [headers = { name = value }], [body], [content_type], [max] } -> id
+ * (0.9) An API call in the background: the answer's body is kept whatever its
+ * status (gx.net.status(id).status tells it); a GXE_ASYNC event as for get. */
+static int nt_request(lua_State *L)
+{
+    luaL_checktype(L, 1, LUA_TTABLE);
+    lua_getfield(L, 1, "url"); const char *url = luaL_checkstring(L, -1); lua_pop(L, 1);
+    if (strncmp(url, "https://", 8) && strncmp(url, "http://", 7))
+        return luaL_error(L, "gx.net.request: only http(s) addresses");
+    lua_getfield(L, 1, "method"); const char *method = lua_tostring(L, -1); lua_pop(L, 1);
+    lua_getfield(L, 1, "content_type"); const char *ct = lua_tostring(L, -1); lua_pop(L, 1);
+    lua_getfield(L, 1, "max"); size_t max = (size_t)lua_tointeger(L, -1); lua_pop(L, 1);
+    size_t blen = 0;
+    lua_getfield(L, 1, "body"); const char *body = lua_tolstring(L, -1, &blen); lua_pop(L, 1);
+    /* headers: name = value, no line breaks (a header cannot smuggle another request) */
+    luaL_Buffer hb;
+    luaL_buffinit(L, &hb);
+    lua_getfield(L, 1, "headers");
+    if (lua_istable(L, -1)) {
+        lua_pushnil(L);
+        while (lua_next(L, -2)) {
+            const char *k = lua_tostring(L, -2), *v = lua_tostring(L, -1);
+            if (k && v && !strpbrk(k, "\r\n:") && !strpbrk(v, "\r\n")) {
+                luaL_addstring(&hb, k); luaL_addstring(&hb, ": "); luaL_addstring(&hb, v); luaL_addstring(&hb, "\r\n");
+            }
+            lua_pop(L, 1);
+        }
+    }
+    lua_pop(L, 1);
+    luaL_pushresult(&hb);
+    const char *hdrs = lua_tostring(L, -1);
+    if (method && strpbrk(method, " \r\n")) return luaL_error(L, "gx.net.request: bad method");
+    int id = https_job_request(url, method ? method : (body ? "POST" : "GET"), hdrs, body, blen,
+                               ct ? ct : (body ? "application/json" : NULL), max);
+    if (id < 0) { lua_pushnil(L); lua_pushstring(L, "out of memory"); return 2; }
+    lua_pushinteger(L, id);
+    return 1;
+}
+
 /* gx.net.status(id) -> { state = "running"|"done"|"failed", done, total, status, error, body } | nil */
 static int nt_status(lua_State *L)
 {
@@ -467,7 +506,7 @@ static int up_compare(lua_State *L)
 void lapi_net_open(lua_State *L)
 {
     static const luaL_Reg net[] = {
-        { "get", nt_get }, { "status", nt_status }, { "cancel", nt_cancel }, { "forget", nt_forget },
+        { "get", nt_get }, { "request", nt_request }, { "status", nt_status }, { "cancel", nt_cancel }, { "forget", nt_forget },
         { "online", nt_online }, { "sha256", nt_sha256 }, { NULL, NULL } };
     luaL_newlib(L, net);
     lua_setfield(L, -2, "net");

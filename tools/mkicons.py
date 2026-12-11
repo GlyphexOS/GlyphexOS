@@ -938,3 +938,14 @@ def clock_app(c):
     c.line([(50, 50), (50, 32)], 5)
     c.line([(50, 50), (63, 57)], 4)
     c.ellipse(46, 46, 54, 54)
+
+
+@icon("packages/hardcover/icon.png", 192)
+def hardcover_app(c):
+    # a closed hardcover book with a progress ribbon and a check mark
+    c.rrect(14, 8, 86, 92, 8)
+    c.clear_rrect(22, 16, 78, 84, 4)
+    c.rrect(26, 20, 74, 80, 3)
+    c.d.rectangle(c.p(14, 8, 24, 92), fill=255)
+    c.line([(36, 52), (47, 63), (66, 38)], 9, value=0)
+    c.poly([(62, 0), (74, 0), (74, 22), (68, 16), (62, 22)], value=255)

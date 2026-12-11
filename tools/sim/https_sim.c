@@ -15,7 +15,8 @@
 #include <unistd.h>
 #include <sys/stat.h>
 
-struct job { int id, state, status; char url[600], file[400], sha[65], err[160]; char *body; size_t blen; int64_t done, total; struct job *next; };
+struct job { int id, state, status; char url[600], file[400], sha[65], err[160]; char *body; size_t blen; int64_t done, total; struct job *next;
+             char method[16], hfile[64], bfile[64]; int api; };
 static struct job *jobs;
 static int next_id = 1;
 static pthread_mutex_t mx = PTHREAD_MUTEX_INITIALIZER;
@@ -43,6 +44,11 @@ static void *run(void *arg)
     int fd = mkstemp(tmp);
     if (fd >= 0) close(fd);
     char cmd[1400];
+    if (j->api)
+        snprintf(cmd, sizeof(cmd), "curl -sS --max-time 60 -A 'GlyphexOS/sim' -X %s %s%s%s %s%s%s -o '%s' -w '%%{http_code}' '%s' 2>/dev/null",
+                 j->method, j->hfile[0] ? "-H @'" : "", j->hfile, j->hfile[0] ? "'" : "",
+                 j->bfile[0] ? "--data-binary @'" : "", j->bfile, j->bfile[0] ? "'" : "", tmp, j->url);
+    else
     snprintf(cmd, sizeof(cmd), "curl -sSL --max-time 120 -A 'GlyphexOS/sim' -o '%s' -w '%%{http_code}' '%s' 2>/dev/null", tmp, j->url);
     FILE *p = popen(cmd, "r");
     int code = 0;
@@ -53,7 +59,10 @@ static void *run(void *arg)
     pthread_mutex_lock(&mx);
     j->status = code;
     j->done = j->total = size;
-    if (code < 200 || code >= 300) { snprintf(j->err, sizeof(j->err), "answered %d", code); j->state = HJ_FAILED; }
+    if (j->hfile[0]) unlink(j->hfile);
+    if (j->bfile[0]) unlink(j->bfile);
+    if (j->api && code == 0) { snprintf(j->err, sizeof(j->err), "no answer"); j->state = HJ_FAILED; }
+    else if (!j->api && (code < 200 || code >= 300)) { snprintf(j->err, sizeof(j->err), "answered %d", code); j->state = HJ_FAILED; }
     else {
         char got[65];
         if (j->sha[0] && (sha_file(tmp, got) < 0 || strcasecmp(got, j->sha))) {
@@ -88,6 +97,38 @@ int https_job_start(const char *url, const char *to_file, const char *sha256, si
     snprintf(j->url, sizeof(j->url), "%s", url);
     if (to_file) snprintf(j->file, sizeof(j->file), "%s", to_file);
     if (sha256) snprintf(j->sha, sizeof(j->sha), "%s", sha256);
+    pthread_mutex_lock(&mx);
+    j->id = next_id++;
+    j->next = jobs; jobs = j;
+    pthread_mutex_unlock(&mx);
+    pthread_t t;
+    pthread_create(&t, NULL, run, j);
+    pthread_detach(t);
+    return j->id;
+}
+
+int https_job_request(const char *url, const char *method, const char *headers, const char *body, size_t body_len,
+                      const char *content_type, size_t max_body)
+{
+    (void)max_body;
+    struct job *j = calloc(1, sizeof(*j));
+    snprintf(j->url, sizeof(j->url), "%s", url);
+    snprintf(j->method, sizeof(j->method), "%s", method ? method : "GET");
+    j->api = 1;
+    char h[] = "/tmp/gxsim-hXXXXXX";
+    int fd = mkstemp(h);
+    if (fd >= 0) {
+        FILE *f = fdopen(fd, "w");
+        if (headers) for (const char *p = headers; *p; p++) if (*p != '\r') fputc(*p, f);
+        if (content_type) fprintf(f, "Content-Type: %s\n", content_type);
+        fclose(f);
+        snprintf(j->hfile, sizeof(j->hfile), "%s", h);
+    }
+    if (body && body_len) {
+        char b[] = "/tmp/gxsim-bXXXXXX";
+        int bfd = mkstemp(b);
+        if (bfd >= 0) { if (write(bfd, body, body_len) < 0) {} close(bfd); snprintf(j->bfile, sizeof(j->bfile), "%s", b); }
+    }
     pthread_mutex_lock(&mx);
     j->id = next_id++;
     j->next = jobs; jobs = j;
