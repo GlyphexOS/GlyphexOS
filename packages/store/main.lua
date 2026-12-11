@@ -616,7 +616,7 @@ end
 
 -- ---------------------------------------------------------------- the screen
 
-local CATS = { "All", "Reading", "Internet", "Writing", "Drawing", "Pictures", "Tools" }
+local CATS = { "All", "Reading", "Internet", "Writing", "Drawing", "Pictures", "Games", "Tools" }
 
 local Tabs = ui.class(ui.View)
 local NAMES = { "Apps", "Installed", "Updates" }
@@ -681,14 +681,18 @@ function show_tab(i, kind)
       local f = ui.font(24, true)
       local x = M
       self.rects = {}
+      -- the padding shrinks until every category fits on the row
+      local text, gap = 0, 10
+      for _, c in ipairs(CATS) do text = text + f:width(c) end
+      local pad = math.max(14, math.min(40, (W - 2 * M - text - gap * (#CATS - 1)) // #CATS))
       for _, c in ipairs(CATS) do
-        local cw = f:width(c) + 40
+        local cw = f:width(c) + pad
         if x + cw > W - M then break end
         if c == category then S.rrect(x, self.y + 16, cw, 52, 26, ui.BLACK)
         else S.rrect_outline(x, self.y + 16, cw, 52, 26, 2, ui.BLACK) end
-        S.text(x + 20, self.y + 16 + (52 - f:height()) // 2, c, f, c == category and ui.WHITE or ui.BLACK)
+        S.text(x + pad // 2, self.y + 16 + (52 - f:height()) // 2, c, f, c == category and ui.WHITE or ui.BLACK)
         self.rects[#self.rects + 1] = { x = x, w = cw, c = c }
-        x = x + cw + 12
+        x = x + cw + gap
       end
     end
     function Cats:on_tap(x)

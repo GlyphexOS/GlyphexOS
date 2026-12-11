@@ -393,6 +393,7 @@ int luaopen_web(lua_State *L);           /* packages/browser/native/lapi_web.c *
 int luaopen_matrix(lua_State *L);        /* packages/matrix/native/lapi_matrix.c */
 int luaopen_dl(lua_State *L);            /* packages/downloads/native/lapi_dl.c */
 int luaopen_biblecore(lua_State *L);     /* packages/bible/native/bible.c */
+int luaopen_chesscore(lua_State *L);     /* chess/native/engine.c */
 #endif
 uint32_t net_sim_next_due(void);         /* net_sim.c: next simulated Wi-Fi step (0 = none) */
 void net_sim_tick(uint32_t now_ms);
@@ -667,6 +668,8 @@ int main(int argc, char **argv)
     lua_setfield(L, -2, "dl");
     lua_pushcfunction(L, luaopen_biblecore);
     lua_setfield(L, -2, "biblecore");
+    lua_pushcfunction(L, luaopen_chesscore);
+    lua_setfield(L, -2, "chesscore");
 #endif
     lua_pop(L, 2);
     size_t len;
