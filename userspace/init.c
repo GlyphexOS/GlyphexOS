@@ -1188,8 +1188,25 @@ void init_main(void *arg)
             if (strcmp(d, "wait") != 0) {
                 char e[80];
                 settings_set("power.sleep_depth", "wait", e, sizeof(e));
+                vfs_write_file("/var/lib/glyphex/sleep-fallback", "auto\n", 5, false);
                 LOGE("deep sleep depth switched to WAIT after the failed STOP sleep "
                      "(Settings > Power > Deep sleep depth to try STOP again)");
+            }
+        } else {
+            /* Older versions switched to WAIT also when the user had held the
+             * power button during sleep (0.8.0 on 2026-12-11). Without our own
+             * record of a real STOP failure, give STOP one more chance: if it
+             * really fails, the watchdog restarts the reader and this switches
+             * back to WAIT. */
+            char d[8] = "";
+            struct stat fst;
+            settings_get("power.sleep_depth", d, sizeof(d));
+            if (!strcmp(d, "wait") && vfs_stat("/var/lib/glyphex/sleep-fallback", &fst) < 0 &&
+                vfs_stat("/var/lib/glyphex/sleep-retry-0.8.1", &fst) < 0) {
+                char e[80];
+                settings_set("power.sleep_depth", "stop", e, sizeof(e));
+                vfs_write_file("/var/lib/glyphex/sleep-retry-0.8.1", "1\n", 2, false);
+                LOGW("deep sleep depth back to STOP: the earlier switch to WAIT was not based on a STOP failure");
             }
         }
         usbms_init();
