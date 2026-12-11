@@ -1,6 +1,9 @@
 # C library functions the kernel exports to native libraries (on top of every
-# global function of the kernel itself and whatever the bundled libraries
-# use). Keep this list to functions newlib / libgcc really provide.
+# global function of the kernel itself). Apps live in their own repository
+# (GlyphexOS/apps) and are built against this list: removing a name breaks
+# installed apps, so only ever add. Keep it to functions newlib / libgcc
+# really provide. (abort, exit and __assert_func are remapped by the loader,
+# userspace/runtime/native.c.)
 # stdlib
 malloc calloc realloc free memalign abort atoi atol atoll atof strtol strtoul strtoll strtoull strtod strtof
 qsort bsearch abs labs llabs rand srand div ldiv getenv
@@ -22,3 +25,5 @@ trunc hypot sinf cosf tanf atan2f expf logf powf sqrtf floorf ceilf fabsf fmodf 
 __aeabi_idiv __aeabi_uidiv __aeabi_idivmod __aeabi_uidivmod __aeabi_ldivmod __aeabi_uldivmod
 __aeabi_d2lz __aeabi_d2ulz __aeabi_l2d __aeabi_ul2d __aeabi_f2lz __aeabi_l2f
 __errno _impure_ptr
+# used by the store apps (browser, matrix, downloads, bible) since 0.7.0
+_ctype_ acosh asinh atanh cbrt expm1 fmax fmin gettimeofday gmtime hypotf log1p lrint malloc_usable_size modf

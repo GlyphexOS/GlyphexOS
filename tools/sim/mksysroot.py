@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Create a simulator sysroot: rootfs/ plus the bundled packages and books,
-laid out exactly like the SD card image.  tools/sim/mksysroot.py <dir>"""
+laid out exactly like the SD card image.  tools/sim/mksysroot.py <dir> [apps .gxa dir]"""
 import shutil
 import sys
 from pathlib import Path
@@ -18,5 +18,8 @@ if not kernel.exists():
     kernel = dest / "glyphex.bin.placeholder"
     kernel.write_bytes(b"")
 mksdimage.stage_system(dest, kernel)          # system files + built-in packages, like the card
-mksdimage.install_user_files(dest, with_apps=True)   # the simulator keeps every app installed
+# The simulator keeps every app installed: the packages built in the apps
+# repository next to this one (GlyphexOS-apps: make), if it is there.
+apps = Path(sys.argv[2]) if len(sys.argv) > 2 else REPO.parent / "GlyphexOS-apps" / "build" / "packages"
+mksdimage.install_user_files(dest, apps if apps.is_dir() else None)
 print(f"sysroot: {dest}")

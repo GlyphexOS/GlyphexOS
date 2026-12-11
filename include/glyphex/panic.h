@@ -16,6 +16,9 @@ struct panic_hooks {
     bool (*power_button_pressed)(void);
     void (*power_off)(void);
     void (*restart)(void);                      /* NULL: halt instead of restarting */
+    /* restart after the message (15 s) instead of waiting for the power button?
+     * NULL: only after the first minute of uptime */
+    bool (*may_restart)(void);
 };
 
 void panic_set_hooks(const struct panic_hooks *hooks);

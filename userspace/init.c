@@ -62,6 +62,11 @@ extern size_t heap_total(void);
 void panic_hooks_install(void);
 const char *panic_previous_reason(void);
 void panic_log_prepare(struct ext2_fs *fs, struct blockdev *bd, unsigned boot_number);
+static bool safe_mode;                  /* crashed while starting several times (panic_hooks.c) */
+bool system_safe_mode(void) { return safe_mode; }
+int  panic_crash_streak(void);
+bool panic_safe_mode(void);
+void panic_note_stable(void);
 void sched_set_idle_hook(void (*fn)(void));
 
 #define WAVEFORM_SECTOR 14336
@@ -346,6 +351,10 @@ static void step_rootfs(void)
     config_log();
     klog_console_enable(config_get_bool("console.uart", true));
     panic_log_prepare(rootfs, rootpart, boot_number);
+    safe_mode = panic_safe_mode();
+    if (safe_mode)
+        LOGW("SAFE MODE: %d crashes in a row while starting. Wi-Fi stays off and the boot menu waits "
+             "(logs: Connect to computer)", panic_crash_streak());
 
     struct vfs_statfs sf;
     vfs_statfs("/", &sf);
@@ -564,6 +573,7 @@ static void step_usb(void)
 static void step_wifi(void)
 {
     int id = hwstatus_add("Wi-Fi");
+    if (safe_mode) { hwstatus_set(id, HW_WARN, "not started (safe mode)"); return; }
     struct sdio_info si;
     if (wifi_probe(&si) < 0) {
         hwstatus_set(id, HW_FAIL, "no SDIO response");
@@ -815,12 +825,16 @@ static int remount_root(void)
     return 0;
 }
 
-/* Give the card to the computer until it is ejected or the cable is pulled. */
-static void usb_share_session(void)
+/* Give the card to the computer until it is ejected or the cable is pulled.
+ * from_menu: the boot menu asked (logs, safe mode): back to it afterwards. */
+static void usb_share(bool from_menu)
 {
-    LOGI("USB: sharing the card: stopping packages and releasing the file system");
+    LOGI("USB: sharing the card%s: stopping packages and releasing the file system", from_menu ? " (boot menu)" : "");
     runtime_stop_all(5000);
-    usb_screen("Connected to your computer", "Copy books into home/reader/Books.", "Eject the drive on the computer when done.");
+    if (from_menu)
+        usb_screen("Connected to your computer", "The logs are in var/log on the card.", "Eject the drive on the computer when done.");
+    else
+        usb_screen("Connected to your computer", "Copy books into home/reader/Books.", "Eject the drive on the computer when done.");
     wifi_suspend();
     klog_sync();
     klog_detach_file();
@@ -844,7 +858,17 @@ static void usb_share_session(void)
         books_scan();
     }
     wifi_resume();
-    restart_home_directly = true;
+    if (!from_menu) restart_home_directly = true;
+}
+
+static void usb_share_session(void) { usb_share(false); }
+
+/* The boot menu's "Connect to computer" (userspace/ui/bootmenu.c). */
+int system_usb_state(void) { usbms_poll(); return (int)usbms_state(); }
+void system_usb_share(void)
+{
+    if (usbms_state() != USBC_HOST || usbms_share() < 0) return;
+    usb_share(true);
 }
 
 static void usb_check(void)
@@ -923,6 +947,13 @@ static void session_loop(void)
         }
         if (pending & PENDING_OFF) system_shutdown("requested from the settings");
         if (pending & PENDING_RESTART) system_restart();
+        {   /* updates: a background check stops before sleep; waking up may start one */
+            static bool was_asleep;
+            bool asleep = session_sleeping();
+            if (asleep && !was_asleep) update_before_sleep();
+            if (!asleep && was_asleep) update_on_wake();
+            was_asleep = asleep;
+        }
         update_tick();
         if (update_install_requested()) {
             /* the session stops, the system installs the update and restarts */
@@ -952,6 +983,7 @@ static void session_loop(void)
             break;
         }
         notify_flush(false);
+        panic_note_stable();
         if (uptime_ms() - last_status > 600000) {
             last_status = uptime_ms();
             periodic_status();
@@ -1003,27 +1035,25 @@ static void qemu_runtime_selftest(void)
         tap_at(taps[i][0], taps[i][1]);
     }
     run_for(500);
-    if (ok && runtime_active() && runtime_launch("org.glyphex.sysmon", "", err, sizeof(err)) < 0) {
+    /* a built-in app (the App Store; no network in QEMU) */
+    if (ok && runtime_active() && runtime_launch("org.glyphex.store", "", err, sizeof(err)) < 0) {
         LOGE("runtime self-test: launch failed: %s", err);
         ok = false;
     }
     run_for(1000);
-    /* An app with a native library: the Browser loads lib/web.so through the
-     * kernel's loader (userspace/runtime/native.c) and lays out a page
-     * given as its argument (a data: URL: no network in QEMU). */
-    if (ok && runtime_active()) {
-        static const char page[] = "data:text/html,<style>h1{font-size:2em}.x{color:%23666;float:right}</style>"
-            "<h1>Self-test</h1><p class=x>right</p><p>GlyphexOS <b>browser</b> on <i>ARM</i>.</p>"
-            "<ul><li>one<li>two</ul><table><tr><td>a<td>b</table>";
-        if (runtime_launch("org.glyphex.browser", page, err, sizeof(err)) < 0) {
-            LOGE("runtime self-test: browser launch failed: %s", err);
+    /* A package with a native library: the loader (userspace/runtime/native.c)
+     * links lib/nativetest.so against the kernel's exports. The fixture is put
+     * on the card by tools/tests/qemu_regress.sh (apps are not in the image). */
+    if (ok && runtime_active() && packages_find("org.glyphex.test.native")) {
+        if (runtime_launch("org.glyphex.test.native", "", err, sizeof(err)) < 0) {
+            LOGE("runtime self-test: native test launch failed: %s", err);
             ok = false;
         }
-        run_for(4000);
+        run_for(2000);
         char libs[256];
         native_list(libs, sizeof(libs));
         LOGI("runtime self-test: native libraries loaded: %s", libs[0] ? libs : "none");
-        if (!strstr(libs, "web.so")) { LOGE("runtime self-test: the browser's web.so was not loaded"); ok = false; }
+        if (!strstr(libs, "nativetest.so")) { LOGE("runtime self-test: nativetest.so was not loaded"); ok = false; }
     }
     ok = ok && runtime_active() && !runtime_home_failed();
     runtime_stop_all(5000);
@@ -1148,7 +1178,8 @@ void init_main(void *arg)
             }
         }
         usbms_init();
-        wifi_init();
+        if (!safe_mode) wifi_init();
+        else LOGW("safe mode: Wi-Fi is not started");
         update_boot_notice();
         const char *prev = panic_previous_reason();
         if (prev) {
@@ -1157,12 +1188,17 @@ void init_main(void *arg)
                       "Nothing was lost; the report is in /var/log.", prev);
             notify_post("org.glyphex.system", "GlyphexOS", "GlyphexOS restarted after an error", body, "");
         }
-        bool autostart = true;
+        bool autostart = !safe_mode;
         static char last_error[640];
+        if (safe_mode)
+            ksnprintf(last_error, sizeof(last_error),
+                      "SAFE MODE: %d crashes in a row (last: %s). Wi-Fi is off and "
+                      "nothing starts by itself. Get the logs with Connect to computer (USB cable), then tap a "
+                      "home manager to try again.", panic_crash_streak(), prev ? prev : "?");
         /* First start of a freshly flashed card (no home manager chosen yet,
          * so cards that were already set up never see this): the setup app
          * (front light, user name, Wi-Fi), then Atrium without the boot menu. */
-        if (!settings_get_int("system.setup_done", 0) && !config_get("system.home", NULL)) {
+        if (!safe_mode && !settings_get_int("system.setup_done", 0) && !config_get("system.home", NULL)) {
             const struct package *setup = packages_find("org.glyphex.setup");
             char err[160];
             if (setup && setup->valid && runtime_start_home(setup, err, sizeof(err)) == 0) {

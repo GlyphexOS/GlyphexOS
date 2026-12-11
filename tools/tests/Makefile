@@ -5,7 +5,7 @@ CFLAGS := -std=gnu11 -O1 -g -Wall -Wextra -Wno-unused-parameter -fsanitize=addre
           -Ihostinc -I$(REPO)/include
 OUT    := $(REPO)/build/tests
 
-.PHONY: all ext2 qemu render policy tz wpa ftp wl_trace update
+.PHONY: all ext2 qemu render policy tz wpa ftp wl_trace update nativetest
 all: ext2 render policy tz wpa ftp update
 
 $(OUT)/ext2_test: ext2_test.c $(REPO)/kernel/vfs/ext2.c $(REPO)/kernel/vfs/vfs.c hostinc/glyphex/*.h
@@ -86,3 +86,16 @@ $(OUT)/update_test: $(UPDATE_SRC) hostinc/glyphex/*.h
 
 update: $(OUT)/update_test
 	./run_update_test.sh $(OUT)
+
+# A package with a native library for the QEMU self-test of the loader
+# (apps live in GlyphexOS/apps; this fixture never ships).
+NT_FLAGS := -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -mthumb -mno-unaligned-access -O2 -fPIC \
+            -fvisibility=hidden -I$(REPO)/include -I$(REPO)/third_party/lua
+$(OUT)/nativetest.gxa: nativetest/main.lua nativetest/manifest.ini nativetest/native/nativetest.c
+	@mkdir -p $(OUT)/nativetest/lib
+	cp -r nativetest/main.lua nativetest/manifest.ini $(OUT)/nativetest/
+	arm-none-eabi-gcc $(NT_FLAGS) -shared -nostdlib -Wl,--hash-style=sysv -Wl,-z,max-page-size=4096 \
+	    nativetest/native/nativetest.c -o $(OUT)/nativetest/lib/nativetest.so
+	python3 -I $(REPO)/tools/check-native-syms.py --ksyms $(REPO)/build/gen/ksyms.c $(OUT)/nativetest/lib/nativetest.so
+	python3 -I $(REPO)/tools/gxpack.py $(OUT)/nativetest $@
+nativetest: $(OUT)/nativetest.gxa

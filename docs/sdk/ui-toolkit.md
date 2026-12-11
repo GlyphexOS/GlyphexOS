@@ -117,6 +117,26 @@ app's own drawing starts below it (`gx.screen.set_viewport`).
 A `ui.Header` back arrow on the app's first screen (nothing left to pop)
 also closes the app.
 
+**Full screen** (API level 3, GlyphexOS 0.8): a screen that should look like
+a page of a book (the Bible's reader) is pushed with `fullscreen = true`:
+
+```lua
+local page = ui.View{ x = 0, y = 0, w = ui.SCREEN_W, h = ui.SCREEN_H, fullscreen = true }
+ui.push_screen(page)          -- the bar hides; y = 0 is the screen's top, ui.H the full height
+ui.pop_screen()               -- back to the screen below, with the bar
+```
+
+`ui.set_fullscreen(on)` does the same by hand. While it is on, the app must
+offer its own way back (a menu with Back, like Lectern's).
+
+## What's new and notices (0.8)
+
+| | |
+|---|---|
+| `ui.whats_new{ from=, to=, only=, on_close= }` | the release notes of every version after `from` up to `to` (`only = true`: just `to`), page by page |
+| `ui.check_whats_new(on_close)` | shows it once after GlyphexOS was updated; home managers call it when their first screen is up |
+| `ui.show_notices()` | important and urgent notices from GlyphexOS that wait for the user, one card at a time (call it at start, on `resume` and on the `setting` event `system.notice`) |
+
 ## Text input (on-screen keyboard)
 
 | | |

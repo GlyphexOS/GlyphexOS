@@ -473,13 +473,16 @@ function ui.popover(o)
   local x = math.max(16, math.min(ui.W - W - 16, a.x + a.w // 2 - W // 2))
   local below = a.y + a.h + 20 + o.h < ui.H
   local y = below and (a.y + a.h + 20) or (a.y - 20 - o.h)
+  local caret = true
+  if y < 12 then y = math.max(12, (ui.H - o.h) // 2); caret = false end   -- fits neither below nor above
   local ov = { x = x, y = y, w = W, h = o.h, kind = "popover" }
   ov.views = o.views and o.views({ x = x, y = y, w = W, h = o.h }) or {}
   function ov.draw()
     S.rrect(x - 3, y - 3, W + 6, o.h + 6, 22, ui.BLACK)        -- 3 px frame
     S.rrect(x, y, W, o.h, 20, ui.WHITE)
     local cx = math.max(x + 40, math.min(x + W - 40, a.x + a.w // 2))
-    if below then
+    if not caret then
+    elseif below then
       S.triangle(cx - 22, y, cx + 22, y, cx, y - 20, ui.BLACK)
       S.triangle(cx - 17, y + 1, cx + 17, y + 1, cx, y - 15, ui.WHITE)
     else
@@ -772,6 +775,7 @@ function ui.push_screen(view)
   app.root = view
   app.overlays = {}
   app.drag = nil
+  if ui.set_fullscreen then ui.set_fullscreen(view and view.fullscreen == true) end   -- ui_appbar.lua
   ui.redraw_all("full")
 end
 
@@ -779,6 +783,7 @@ function ui.pop_screen()
   local s = table.remove(screens)
   if not s then return false end
   app.root, app.overlays, app.drag = s.root, s.overlays, nil
+  if ui.set_fullscreen then ui.set_fullscreen(app.root and app.root.fullscreen == true) end
   ui.redraw_all("full")
   return true
 end
@@ -848,4 +853,5 @@ require("ui_status")      -- ui.wifi_state, status-bar helpers shared by home an
 require("ui_list")        -- ui.Header, ui.list_screen, ui.menu, ui.choose (app screens)
 require("ui_notify")      -- notification banners, the bell, the notification list
 require("ui_appbar")      -- the system top bar above apps (ui.BAR_H, ui.exit_app)
+require("ui_whatsnew")    -- "What's new" after an update, notices from GlyphexOS
 return ui

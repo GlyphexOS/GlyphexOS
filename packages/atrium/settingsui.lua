@@ -355,6 +355,7 @@ end
 --- Open a page by id: a (hidden) settings category, or "@name" for pages
 --- drawn by Atrium itself (e.g. "@wifi": the network list).
 function M.open_page(page, title)
+  if page == "@whatsnew" then ui.whats_new{ to = gx.version, only = true } return end
   if page:sub(1, 1) == "@" then
     local mod = M.custom[page]
     if mod then M.push(function() return mod.page(M, A) end, title, true); stack[#stack].custom = page end

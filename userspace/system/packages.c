@@ -275,7 +275,26 @@ static void load_one(const char *path, enum pkg_type expect)
                 }
                 return;
             }
-            ksnprintf(p->error, sizeof(p->error), "duplicate id (also %s)", pkgs[i].path);
+            /* Two copies in the user's folders: an app updated by the 0.7 App
+             * Store (it saved <id>.gxa next to the copy a card image put there
+             * as <name>.gxa), or one copied by hand. The newer version wins;
+             * an older copy that the App Store's <id>.gxa replaced is deleted. */
+            bool newer = version_compare(p->version, pkgs[i].version) > 0;
+            struct package *win = newer ? p : &pkgs[i], *lose = newer ? &pkgs[i] : p;
+            char store_name[96];
+            ksnprintf(store_name, sizeof(store_name), "/%s.gxa", p->id);
+            const char *wb = strrchr(win->path, '/');
+            bool win_from_store = wb && !strcmp(wb, store_name);
+            LOGI("%s: two copies, %s %s (%s) is used, not %s (%s)", p->id, win->version, win->path,
+                 newer ? "newer" : "kept", lose->path, lose->version);
+            if (win_from_store && version_compare(win->version, lose->version) > 0 && !lose->system) {
+                if (vfs_unlink(lose->path) == 0) LOGI("removed the older copy %s", lose->path);
+            }
+            if (newer) {
+                p->valid = true;
+                pkgs[i] = *p;
+            }
+            return;
         }
     p->valid = !p->error[0];
     if (!p->id[0]) setf(p->id, sizeof(p->id), p->name);

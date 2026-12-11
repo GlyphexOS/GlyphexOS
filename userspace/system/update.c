@@ -20,12 +20,16 @@
 #include <glyphex/kernel.h>
 #include <glyphex/runtime.h>
 #include <glyphex/packages.h>
+#include <glyphex/wifi.h>
+#include <glyphex/usbms.h>
+#include <glyphex/paths.h>
 
 #include "FreeRTOS.h"
 #include "task.h"
 #include "mbedtls/sha256.h"
 
 #include <ctype.h>
+#include <stddef.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <stdlib.h>
@@ -40,7 +44,14 @@
 #define STAGED_KERNEL UPD_DIR "/kernel.bin"
 #define RESULT_FILE   UPD_DIR "/result"
 #define SYSTEM_LIST   "/usr/share/glyphex/system-files.txt"
-#define CHECK_EVERY_S (24u * 3600u)
+#define WHATS_NEW     UPD_DIR "/whats-new"
+#define NOTICES_SEEN  UPD_DIR "/notices-seen"
+#define NOTICES_WAIT  UPD_DIR "/notices-pending"
+#define DEFAULT_NOTICES "https://raw.githubusercontent.com/GlyphexOS/GlyphexOS/main/notices.ini"
+#define WAKE_MIN_GAP_S  (30u * 60u)        /* a wake-up checks only if the last check is this old */
+#define WIFI_WAIT_MS    75000u             /* background Wi-Fi: give up when not online by then */
+
+bool proc_is_running(const char *pkg_id);  /* userspace/runtime/runtime.c */
 
 #define KERNEL_SECTOR 2048u
 #define KERNEL_MAX    (9216u * 512u)       /* what the stock U-Boot loads */
@@ -134,20 +145,42 @@ static void load_state(void)
     }
 }
 
+static uint32_t interval_s(void);
+static uint32_t last_attempt_ms;
+static bool first_tick_done;
+
 void update_get(struct update_info *out)
 {
     *out = info;
     ksnprintf(out->current, sizeof(out->current), "%s", GLYPHEX_VERSION);
+    out->next_check_s = -1;
+    if (settings_get_int("system.update_auto", 1) && first_tick_done) {
+        int32_t left = (int32_t)(interval_s() - (uptime_ms() - last_attempt_ms) / 1000u);
+        out->next_check_s = left < 0 ? 0 : left;
+    }
     if (info.state == UPD_DOWNLOADING) { out->done = dl_req.done; if (dl_req.total > 0) out->size = dl_req.total; }
 }
+
+static void add_waiting_notice(const char *id, const char *level, const char *title, const char *body,
+                               const char *action);
 
 static void notify_available(void)
 {
     char title[96], body[400];
-    ksnprintf(title, sizeof(title), "GlyphexOS %s is available", info.latest);
-    ksnprintf(body, sizeof(body), "%s%sTap to see what is new and update. Your books, apps and settings stay as they are.",
-              info.notes, info.notes[0] ? " " : "");
+    bool critical = !strcmp(info.importance, "critical"), recommended = !strcmp(info.importance, "recommended");
+    if (critical) ksnprintf(title, sizeof(title), "Important update: GlyphexOS %s", info.latest);
+    else if (recommended) ksnprintf(title, sizeof(title), "GlyphexOS %s is available (recommended)", info.latest);
+    else ksnprintf(title, sizeof(title), "GlyphexOS %s is available", info.latest);
+    ksnprintf(body, sizeof(body), "%s%s%s%s%s", info.backup ? "Back up your files before installing it. " : "",
+              info.notice, info.notice[0] ? " " : "", info.notice[0] ? "" : info.notes,
+              info.notice[0] || info.notes[0] ? " Tap for details." : "Tap to see what is new and update.");
     notify_post("org.glyphex.system", "GlyphexOS", title, body, "app:org.glyphex.store updates");
+    /* the home manager shows releases that matter in a banner as well */
+    if (critical || info.backup || info.notice[0]) {
+        char id[48];
+        ksnprintf(id, sizeof(id), "release-%s", info.latest);
+        add_waiting_notice(id, critical ? "urgent" : "important", title, body, "app:org.glyphex.store updates");
+    }
 }
 
 /* ------------------------------------------------------------ app updates */
@@ -157,9 +190,21 @@ static uint32_t notified_apps_hash;
 /* The App Store's sources (docs/sdk/app-repositories.md): the official one
  * plus the enabled ones in the store's repos.ini. An installed app counts
  * only for the source it was installed from (origins.tsv; the official one
- * when unknown). A notification when there are newer versions. */
+ * when unknown). A notification when there are newer versions; with
+ * update.apps_install = auto they are installed right away (apps that are
+ * not open; verified against the catalogue's SHA-256). */
 #define STORE_DATA "/.local/share/org.glyphex.store"
 #define OFFICIAL_STORE "https://raw.githubusercontent.com/GlyphexOS/apps/main/"
+#define APP_CAND_MAX 16
+
+struct app_cand {
+    char id[64], name[48], version[24], url[480], sha[65], changes[200];
+    int64_t size;
+};
+static struct app_cand cands[APP_CAND_MAX];
+static int ncands;
+static volatile int apps_installed;           /* by the last check: the init task rescans */
+static char apps_installed_names[200], apps_installed_changes[300];
 
 static char *read_small(const char *path, size_t max)
 {
@@ -182,41 +227,101 @@ static void origin_of(const char *origins, const char *id, char *out, size_t n)
         }
 }
 
+/* one [section] of an index.ini, collected while parsing */
+struct sect { char id[64], version[24], file[300], sha[65], changes[200], min_system[24]; int64_t size; };
+
+static void consider(const struct sect *e, const char *base, bool official, const char *origins, char *names,
+                     size_t nn, uint32_t *h, int *n)
+{
+    if (!e->id[0] || !e->version[0]) return;
+    const struct package *p = packages_find(e->id);
+    if (!p || p->system) return;
+    char org[400];
+    origin_of(origins, e->id, org, sizeof(org));
+    bool mine = org[0] ? !strcmp(org, base) : official;
+    if (!mine || version_compare(e->version, p->version) <= 0) return;
+    if (e->min_system[0] && version_compare(GLYPHEX_VERSION, e->min_system) < 0) {
+        LOGI("app %s %s needs GlyphexOS %s", e->id, e->version, e->min_system);
+        return;
+    }
+    (*n)++;
+    if (strlen(names) + strlen(p->name) + 3 < nn) { if (names[0]) strcat(names, ", "); strcat(names, p->name); }
+    *h = (*h ^ hash32(e->id) ^ hash32(e->version)) * 16777619u;
+    if (ncands < APP_CAND_MAX && e->file[0] && strlen(e->sha) == 64) {
+        struct app_cand *c = &cands[ncands++];
+        ksnprintf(c->id, sizeof(c->id), "%s", e->id);
+        ksnprintf(c->name, sizeof(c->name), "%s", p->name);
+        ksnprintf(c->version, sizeof(c->version), "%s", e->version);
+        ksnprintf(c->url, sizeof(c->url), "%s%s", base, e->file);
+        ksnprintf(c->sha, sizeof(c->sha), "%s", e->sha);
+        ksnprintf(c->changes, sizeof(c->changes), "%s", e->changes);
+        c->size = e->size;
+    }
+    LOGI("app update: %s %s -> %s", e->id, p->version, e->version);
+}
+
 static int check_source(const char *base, bool official, const char *origins, char *names, size_t nn, uint32_t *h)
 {
     char url[400];
     ksnprintf(url, sizeof(url), "%sindex.ini", base);
     struct https_req rq = { .url = url, .max_body = 2u << 20, .accept = "text/plain, */*" };
-    if (https_get(&rq) < 0) return 0;
+    if (https_get(&rq) < 0) { LOGW("app source %s: %s", base, rq.err); return 0; }
     int n = 0;
-    char id[64] = "", org[400];
+    struct sect e;
+    memset(&e, 0, sizeof(e));
     for (char *l = rq.body, *nl; l && *l; l = nl) {
         nl = strchr(l, '\n'); if (nl) *nl++ = 0;
         while (*l == ' ' || *l == '\t') l++;
         if (*l == '[') {
-            char *e = strchr(l, ']');
-            ksnprintf(id, sizeof(id), "%.*s", e ? (int)(e - l - 1) : 0, l + 1);
-            if (!strcmp(id, "repository")) id[0] = 0;
-        } else if (id[0] && !strncmp(l, "version", 7) && strchr(l, '=')) {
-            char *v = strchr(l, '=') + 1;
-            while (*v == ' ') v++;
-            v[strcspn(v, " \r\t")] = 0;
-            const struct package *p = packages_find(id);
-            origin_of(origins, id, org, sizeof(org));
-            bool mine = org[0] ? !strcmp(org, base) : official;
-            if (p && !p->system && mine && version_compare(v, p->version) > 0) {
-                n++;
-                if (strlen(names) + strlen(p->name) + 3 < nn) { if (names[0]) strcat(names, ", "); strcat(names, p->name); }
-                *h = (*h ^ hash32(id) ^ hash32(v)) * 16777619u;
-            }
-            id[0] = 0;
+            consider(&e, base, official, origins, names, nn, h, &n);
+            memset(&e, 0, sizeof(e));
+            char *end = strchr(l, ']');
+            ksnprintf(e.id, sizeof(e.id), "%.*s", end ? (int)(end - l - 1) : 0, l + 1);
+            if (!strcmp(e.id, "repository")) e.id[0] = 0;
+            continue;
         }
+        char v[400];
+        if (!e.id[0] || *l == '#' || *l == ';') continue;
+        if (ini_get(l, "version", v, sizeof(v))) { v[strcspn(v, " \t")] = 0; ksnprintf(e.version, sizeof(e.version), "%s", v); }
+        else if (ini_get(l, "file", v, sizeof(v))) ksnprintf(e.file, sizeof(e.file), "%s", v);
+        else if (ini_get(l, "sha256", v, sizeof(v))) ksnprintf(e.sha, sizeof(e.sha), "%s", v);
+        else if (ini_get(l, "size", v, sizeof(v))) e.size = strtoll(v, NULL, 10);
+        else if (ini_get(l, "changes", v, sizeof(v))) ksnprintf(e.changes, sizeof(e.changes), "%s", v);
+        else if (ini_get(l, "min_system", v, sizeof(v))) ksnprintf(e.min_system, sizeof(e.min_system), "%s", v);
     }
+    consider(&e, base, official, origins, names, nn, h, &n);
     free(rq.body);
     return n;
 }
 
-static void check_app_updates(void)
+/* Install the collected updates of apps that are not open (update task). */
+static void install_app_updates(void)
+{
+    int done = 0;
+    apps_installed_names[0] = apps_installed_changes[0] = 0;
+    for (int i = 0; i < ncands; i++) {
+        struct app_cand *c = &cands[i];
+        const struct package *p = packages_find(c->id);
+        if (!p || p->system) continue;
+        if (proc_is_running(c->id)) { LOGI("app update %s: open, left for later", c->id); continue; }
+        char dest[200], old[192];
+        ksnprintf(dest, sizeof(dest), "%s/Apps/%s.gxa", gx_home(), c->id);
+        ksnprintf(old, sizeof(old), "%s", p->path);
+        if (p->type == PKG_HOME || p->type == PKG_READER) ksnprintf(dest, sizeof(dest), "%s", old);   /* stays in its folder */
+        struct https_req rq = { .url = c->url, .to_file = dest, .sha256 = c->sha };
+        LOGI("installing the update of %s (%s, %lld bytes)", c->id, c->version, (long long)c->size);
+        if (https_get(&rq) < 0) { LOGW("app update %s failed: %s", c->id, rq.err); continue; }
+        if (strcmp(old, dest) && !strncmp(old, gx_home(), strlen(gx_home()))) vfs_unlink(old);   /* the old copy */
+        done++;
+        size_t l = strlen(apps_installed_names);
+        ksnprintf(apps_installed_names + l, sizeof(apps_installed_names) - l, "%s%s %s", l ? ", " : "", c->name, c->version);
+        if (c->changes[0] && !apps_installed_changes[0])
+            ksnprintf(apps_installed_changes, sizeof(apps_installed_changes), "%s: %s", c->name, c->changes);
+    }
+    if (done) apps_installed = done;
+}
+
+static void check_app_updates(bool by_user)
 {
     char path[160];
     ksnprintf(path, sizeof(path), "%s" STORE_DATA "/repos.ini", gx_home());
@@ -226,6 +331,7 @@ static void check_app_updates(void)
     int n = 0;
     char names[160] = "";
     uint32_t h = 2166136261u;
+    ncands = 0;
     /* sections of repos.ini: [name] url = ..., enabled = yes|no, official = yes */
     bool official_on = true, enabled = true, official = false;
     char url[400] = "";
@@ -253,7 +359,15 @@ static void check_app_updates(void)
     free(repos);
     free(origins);
     LOGI("app updates: %d", n);
-    if (n && h != notified_apps_hash) {
+    info.app_updates = n;
+    ksnprintf(info.app_names, sizeof(info.app_names), "%s", names);
+    char mode[12] = "ask";
+    settings_get("update.apps_install", mode, sizeof(mode));
+    if (n && !strcmp(mode, "auto")) {
+        install_app_updates();
+        if (apps_installed) return;            /* the init task rescans and tells the user */
+    }
+    if (n && h != notified_apps_hash && !by_user) {
         notified_apps_hash = h;
         char t[96], b[300];
         if (n == 1) ksnprintf(t, sizeof(t), "An update for %s", names);
@@ -261,6 +375,254 @@ static void check_app_updates(void)
         ksnprintf(b, sizeof(b), "%s. Tap to update them in the App Store.", names);
         notify_post("org.glyphex.system", "GlyphexOS", t, b, "app:org.glyphex.store updates");
     }
+}
+
+/* ------------------------------------------------------------ notices */
+
+/* notices.ini (docs/updates.md):
+ *   [id]
+ *   level = info | important | urgent
+ *   title = ...
+ *   body = ...              (\n for a new line)
+ *   versions = *            (or 0.8.0, 0.7.0-0.7.9, <0.8.1, >=0.8.0; comma separated)
+ *   expires = 2027-01-31    (optional)
+ *   action = app:org.glyphex.store updates   (optional)
+ */
+static struct update_notice waiting[UPDATE_NOTICES_MAX];
+static int nwaiting;
+static bool waiting_loaded;
+static kmutex_t notice_lock;
+static bool notice_lock_ready;
+
+static void nlock(void) { if (!notice_lock_ready) { kmutex_init(&notice_lock); notice_lock_ready = true; } kmutex_lock(&notice_lock); }
+static void nunlock(void) { kmutex_unlock(&notice_lock); }
+
+static void esc(char *out, size_t n, const char *s)
+{
+    size_t o = 0;
+    for (; *s && o + 3 < n; s++) {
+        if (*s == '\t') { out[o++] = ' '; }
+        else if (*s == '\n') { out[o++] = '\\'; out[o++] = 'n'; }
+        else out[o++] = *s;
+    }
+    out[o] = 0;
+}
+
+static void unesc(char *s)              /* "\n" -> newline, in place */
+{
+    char *o = s;
+    for (char *i = s; *i; i++) {
+        if (i[0] == '\\' && i[1] == 'n') { *o++ = '\n'; i++; }
+        else *o++ = *i;
+    }
+    *o = 0;
+}
+
+static void save_waiting(void)
+{
+    char *b = malloc(UPDATE_NOTICES_MAX * 1100 + 1);
+    if (!b) return;
+    size_t len = 0;
+    for (int i = 0; i < nwaiting; i++) {
+        char t[200], body[1300];
+        esc(t, sizeof(t), waiting[i].title);
+        esc(body, sizeof(body), waiting[i].body);
+        len += (size_t)ksnprintf(b + len, 1100, "%s\t%s\t%s\t%s\t%s\n", waiting[i].id, waiting[i].level, t,
+                                 body, waiting[i].action);
+    }
+    vfs_mkdir_p(UPD_DIR, 0755);
+    vfs_write_file(NOTICES_WAIT, b, len, false);
+    free(b);
+}
+
+static void load_waiting(void)
+{
+    if (waiting_loaded) return;
+    waiting_loaded = true;
+    char *b = read_small(NOTICES_WAIT, UPDATE_NOTICES_MAX * 1100);
+    for (char *l = b, *nl; l && *l && nwaiting < UPDATE_NOTICES_MAX; l = nl) {
+        nl = strchr(l, '\n'); if (nl) *nl++ = 0;
+        char *f[5] = { l };
+        for (int i = 1; i < 5; i++) { f[i] = f[i - 1] ? strchr(f[i - 1], '\t') : NULL; if (f[i]) *f[i]++ = 0; }
+        if (!f[3]) continue;
+        struct update_notice *w = &waiting[nwaiting++];
+        ksnprintf(w->id, sizeof(w->id), "%s", f[0]);
+        ksnprintf(w->level, sizeof(w->level), "%s", f[1]);
+        ksnprintf(w->title, sizeof(w->title), "%s", f[2]); unesc(w->title);
+        ksnprintf(w->body, sizeof(w->body), "%s", f[3]); unesc(w->body);
+        ksnprintf(w->action, sizeof(w->action), "%s", f[4] ? f[4] : "");
+    }
+    free(b);
+}
+
+static void add_waiting_notice(const char *id, const char *level, const char *title, const char *body,
+                               const char *action)
+{
+    nlock();
+    load_waiting();
+    for (int i = 0; i < nwaiting; i++) if (!strcmp(waiting[i].id, id)) { nunlock(); return; }
+    if (nwaiting == UPDATE_NOTICES_MAX) memmove(waiting, waiting + 1, sizeof(waiting[0]) * --nwaiting);
+    struct update_notice *w = &waiting[nwaiting++];
+    ksnprintf(w->id, sizeof(w->id), "%s", id);
+    ksnprintf(w->level, sizeof(w->level), "%s", level);
+    ksnprintf(w->title, sizeof(w->title), "%s", title);
+    ksnprintf(w->body, sizeof(w->body), "%s", body);
+    ksnprintf(w->action, sizeof(w->action), "%s", action ? action : "");
+    save_waiting();
+    nunlock();
+    struct gx_event ev = { .type = GXE_SETTING, .time = uptime_ms() };
+    ksnprintf(ev.key, sizeof(ev.key), "system.notice");
+    session_broadcast(&ev);
+}
+
+int update_notices(struct update_notice *out, int max)
+{
+    nlock();
+    load_waiting();
+    int n = nwaiting < max ? nwaiting : max;
+    memcpy(out, waiting, sizeof(waiting[0]) * (size_t)n);
+    nunlock();
+    return n;
+}
+
+void update_notice_ack(const char *id)
+{
+    nlock();
+    load_waiting();
+    for (int i = 0; i < nwaiting; i++)
+        if (!strcmp(waiting[i].id, id)) {
+            memmove(waiting + i, waiting + i + 1, sizeof(waiting[0]) * (size_t)(nwaiting - i - 1));
+            nwaiting--;
+            save_waiting();
+            break;
+        }
+    nunlock();
+}
+
+/* Does a version pattern (one item of "versions") match this system? */
+static bool version_matches(const char *pat)
+{
+    while (*pat == ' ') pat++;
+    if (!*pat || !strcmp(pat, "*")) return true;
+    const char *v = GLYPHEX_VERSION;
+    if (!strncmp(pat, ">=", 2)) return version_compare(v, pat + 2) >= 0;
+    if (!strncmp(pat, "<=", 2)) return version_compare(v, pat + 2) <= 0;
+    if (*pat == '>') return version_compare(v, pat + 1) > 0;
+    if (*pat == '<') return version_compare(v, pat + 1) < 0;
+    const char *dash = strchr(pat, '-');
+    if (dash) {
+        char lo[24];
+        ksnprintf(lo, sizeof(lo), "%.*s", (int)(dash - pat), pat);
+        return version_compare(v, lo) >= 0 && version_compare(v, dash + 1) <= 0;
+    }
+    return version_compare(v, pat) == 0;
+}
+
+static bool versions_match(const char *list)
+{
+    if (!list[0]) return true;
+    char b[160];
+    ksnprintf(b, sizeof(b), "%s", list);
+    char *save = NULL;
+    for (char *t = strtok_r(b, ",", &save); t; t = strtok_r(NULL, ",", &save))
+        if (version_matches(t)) return true;
+    return false;
+}
+
+static long days_from_civil(long y, unsigned m, unsigned d)     /* H. Hinnant */
+{
+    y -= m <= 2;
+    long era = (y >= 0 ? y : y - 399) / 400;
+    unsigned yoe = (unsigned)(y - era * 400);
+    unsigned doy = (153 * (m > 2 ? m - 3 : m + 9) + 2) / 5 + d - 1;
+    unsigned doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    return era * 146097 + (long)doe - 719468;
+}
+
+static bool expired(const char *date)
+{
+    if (!date[0] || !time_wallclock_valid()) return false;
+    long y = strtol(date, NULL, 10);
+    const char *p = strchr(date, '-');
+    unsigned m = p ? (unsigned)strtoul(p + 1, NULL, 10) : 12;
+    p = p ? strchr(p + 1, '-') : NULL;
+    unsigned d = p ? (unsigned)strtoul(p + 1, NULL, 10) : 31;
+    long today = (long)(time_wallclock() / 86400u);
+    return today > days_from_civil(y, m ? m : 12, d ? d : 31);
+}
+
+static int level_rank(const char *l) { return !strcmp(l, "urgent") ? 2 : !strcmp(l, "important") ? 1 : 0; }
+
+struct nsect { char id[48], level[12], title[96], body[600], versions[160], expires[16], action[160]; };
+
+static void handle_notice(struct nsect *e, char **seen)
+{
+    if (!e->id[0] || !e->title[0]) return;
+    char key[56];
+    ksnprintf(key, sizeof(key), "\n%s\n", e->id);
+    if (*seen && strstr(*seen, key)) return;
+    if (!versions_match(e->versions) || expired(e->expires)) return;
+    unesc(e->body);
+    char want[12] = "all";
+    settings_get("update.notices", want, sizeof(want));
+    int min = !strcmp(want, "urgent") ? 2 : !strcmp(want, "important") ? 1 : 0;
+    int rank = level_rank(e->level);
+    LOGI("notice %s (%s): %s%s", e->id, e->level, e->title, rank < min ? " (not shown: setting update.notices)" : "");
+    if (rank >= min) {
+        notify_post("org.glyphex.system", "GlyphexOS", e->title, e->body, e->action);
+        if (rank >= 1) add_waiting_notice(e->id, e->level, e->title, e->body, e->action);
+    }
+    /* remember it either way */
+    size_t l = *seen ? strlen(*seen) : 0;
+    char *ns = realloc(*seen, l + strlen(e->id) + 3);
+    if (!ns) return;
+    if (!l) { ns[0] = '\n'; ns[1] = 0; l = 1; }
+    ksnprintf(ns + l, strlen(e->id) + 2, "%s\n", e->id);
+    *seen = ns;
+    vfs_mkdir_p(UPD_DIR, 0755);
+    vfs_write_file(NOTICES_SEEN, ns, strlen(ns), false);
+}
+
+static void check_notices(void)
+{
+    const char *url = config_get("update.notices_url", DEFAULT_NOTICES);
+    struct https_req rq = { .url = url, .max_body = 65536, .accept = "text/plain, */*" };
+    if (https_get(&rq) < 0) {
+        if (rq.status != 404) LOGW("notices: %s", rq.err);
+        free(rq.body);
+        return;
+    }
+    char *seen = read_small(NOTICES_SEEN, 32768);
+    struct nsect e;
+    memset(&e, 0, sizeof(e));
+    for (char *l = rq.body, *nl; l && *l; l = nl) {
+        nl = strchr(l, '\n'); if (nl) *nl++ = 0;
+        while (*l == ' ' || *l == '\t') l++;
+        if (*l == '#' || *l == ';') continue;
+        if (*l == '[') {
+            handle_notice(&e, &seen);
+            memset(&e, 0, sizeof(e));
+            strcpy(e.level, "info");
+            char *end = strchr(l, ']');
+            ksnprintf(e.id, sizeof(e.id), "%.*s", end ? (int)(end - l - 1) : 0, l + 1);
+            continue;
+        }
+        if (!e.id[0]) continue;
+        static const struct { const char *k; size_t off, n; } F[] = {
+            { "level", offsetof(struct nsect, level), sizeof(e.level) },
+            { "title", offsetof(struct nsect, title), sizeof(e.title) },
+            { "body", offsetof(struct nsect, body), sizeof(e.body) },
+            { "versions", offsetof(struct nsect, versions), sizeof(e.versions) },
+            { "expires", offsetof(struct nsect, expires), sizeof(e.expires) },
+            { "action", offsetof(struct nsect, action), sizeof(e.action) },
+        };
+        char v[600];
+        for (unsigned i = 0; i < sizeof(F) / sizeof(F[0]); i++)
+            if (ini_get(l, F[i].k, v, sizeof(v))) { ksnprintf((char *)&e + F[i].off, F[i].n, "%s", v); break; }
+    }
+    handle_notice(&e, &seen);
+    free(seen);
+    free(rq.body);
 }
 
 /* ------------------------------------------------------------ check */
@@ -292,6 +654,10 @@ static void check_task(void *arg)
     }
     char min[24];
     ini_get(rq.body, "min_version", min, sizeof(min));
+    /* 0.8: what the release says about itself (tools/mkrelease.py) */
+    if (!ini_get(rq.body, "importance", info.importance, sizeof(info.importance))) strcpy(info.importance, "normal");
+    ini_get(rq.body, "notice", info.notice, sizeof(info.notice));
+    info.backup = ini_get(rq.body, "backup", v, sizeof(v)) && (!strcasecmp(v, "yes") || !strcmp(v, "1"));
     info.last_check = (uint32_t)time_wallclock();
     if (!info.latest[0] || !file_name[0] || strlen(file_sha) != 64 || strchr(file_name, '/')) {
         ksnprintf(info.error, sizeof(info.error), "The update information is incomplete.");
@@ -317,7 +683,11 @@ static void check_task(void *arg)
     save_state();
 done:
     free(rq.body);
-    if (!by_user) check_app_updates();
+    rq.body = NULL;
+    if (!by_user || settings_get_int("update.apps", 1)) {
+        if (settings_get_int("update.apps", 1)) check_app_updates(by_user);
+        check_notices();
+    }
     busy = false;
     struct gx_event ev = { .type = GXE_SETTING, .time = uptime_ms() };
     ksnprintf(ev.key, sizeof(ev.key), "system.update");
@@ -334,6 +704,7 @@ int update_check(bool by_user)
         return -1;
     }
     busy = true;
+    info.background = !by_user;
     info.state = UPD_CHECKING;
     if (xTaskCreate(check_task, "update", 6144, (void *)(uintptr_t)by_user, tskIDLE_PRIORITY + 1, NULL) != pdPASS) {
         busy = false;
@@ -343,15 +714,184 @@ int update_check(bool by_user)
     return 0;
 }
 
+/* ------------------------------------------------------------ automatic checks
+ *
+ * Settings (category "updates"):
+ *   system.update_auto   check at all
+ *   update.interval      hours between checks while the reader is in use (1)
+ *   update.on_wake       also when it wakes up (if the last check is 30 min old)
+ *   update.wifi          "auto": switch Wi-Fi on for the check and off again;
+ *                        "connected": only when Wi-Fi is on anyway
+ *   update.download      "connected" | "always" | "ask": fetch a new system in the background
+ *   update.min_battery   no automatic check below this level (unless charging)
+ * The job runs from update_tick() in the init task's session loop and never
+ * blocks it: Wi-Fi on -> wait until online (75 s at most) -> check (own task)
+ * -> maybe download -> Wi-Fi off again if it was switched on for the job.
+ */
+enum job { J_IDLE, J_WAIT_WIFI, J_CHECKING, J_DOWNLOADING };
+static enum job job;
+static bool job_wifi;                 /* Wi-Fi was switched on for this job */
+static uint32_t job_since_ms;
+static volatile bool wake_pending;
+
+static uint32_t interval_s(void)
+{
+    int h = settings_get_int("update.interval", 1);
+    return (uint32_t)(h < 1 ? 1 : h) * 3600u;
+}
+
+static void job_end(const char *why)
+{
+    if (job_wifi) {
+        job_wifi = false;
+        info.wifi_for_check = false;
+        wifi_background_off();
+        LOGI("background check %s: Wi-Fi off again", why);
+    }
+    job = J_IDLE;
+}
+
+void update_on_wake(void) { wake_pending = true; }
+
+static volatile bool force_check;
+int update_request_check(void)
+{
+    if (busy || job != J_IDLE) return 0;
+    if (https_online()) return update_check(true);
+    struct wifi_status w;
+    wifi_status(&w);
+    if (w.enabled || !w.hardware || !wifi_saved_count()) {
+        ksnprintf(info.error, sizeof(info.error), "Connect to Wi-Fi to check for updates.");
+        info.state = UPD_FAILED;
+        return -1;
+    }
+    force_check = true;                    /* update_tick switches Wi-Fi on for it */
+    return 0;
+}
+
+void update_before_sleep(void)
+{
+    if (job == J_WAIT_WIFI || job_wifi) {
+        if (dl_req.url && info.state == UPD_DOWNLOADING) dl_req.cancel = true;
+        job_end("interrupted by sleep");
+    }
+}
+
+static bool battery_ok(void)
+{
+    struct pm_status st;
+    int min = settings_get_int("update.min_battery", 15);
+    if (!powermon_status(&st) || !st.valid || st.charging || st.usb) return true;
+    return st.percent >= min;
+}
+
+static bool want_background_download(void)
+{
+    char m[12] = "connected";
+    settings_get("update.download", m, sizeof(m));
+    if (!strcmp(m, "ask")) return false;
+    if (!strcmp(m, "always")) return true;
+    return !job_wifi;                                   /* "connected": only on Wi-Fi the user switched on */
+}
+
+static void after_apps_installed(void)
+{
+    int n = apps_installed;
+    apps_installed = 0;
+    packages_scan();
+    struct gx_event ev = { .type = GXE_PACKAGES, .time = uptime_ms() };
+    session_broadcast(&ev);
+    char t[96], b[400];
+    if (n == 1) ksnprintf(t, sizeof(t), "Updated: %s", apps_installed_names);
+    else ksnprintf(t, sizeof(t), "%d apps were updated", n);
+    ksnprintf(b, sizeof(b), "%s%s%s", n == 1 ? "" : apps_installed_names, n == 1 ? "" : ". ",
+              apps_installed_changes[0] ? apps_installed_changes : "Installed automatically (Settings > Updates).");
+    notify_post("org.glyphex.system", "GlyphexOS", t, b, "app:org.glyphex.store installed");
+    info.app_updates = 0;
+    info.app_names[0] = 0;
+}
+
 void update_tick(void)
 {
-    static uint32_t next_try_ms;
-    if (busy || (int32_t)(uptime_ms() - next_try_ms) < 0) return;
-    next_try_ms = uptime_ms() + 60000;
-    if (!settings_get_int("system.update_auto", 1) || !https_online() || !time_wallclock_valid()) return;
-    uint32_t now = (uint32_t)time_wallclock();
-    if (info.last_check && now - info.last_check < CHECK_EVERY_S) return;
-    update_check(false);
+    uint32_t now = uptime_ms();
+    if (!first_tick_done) {               /* the first automatic check about 90 s after the start */
+        first_tick_done = true;
+        last_attempt_ms = now - interval_s() * 1000u + 90000u;
+    }
+    if (apps_installed && !busy) after_apps_installed();
+    switch (job) {
+    case J_WAIT_WIFI:
+        if (https_online() && time_wallclock_valid()) {
+            LOGI("background check: online after %lu ms", (unsigned long)(now - job_since_ms));
+            if (update_check(false) == 0) job = J_CHECKING; else job_end("could not start");
+        } else if (now - job_since_ms > WIFI_WAIT_MS) {
+            LOGW("background check: not online after %u s (saved networks out of reach?)", WIFI_WAIT_MS / 1000);
+            job_end("gave up");
+        }
+        return;
+    case J_CHECKING:
+        if (busy) return;
+        if (info.state == UPD_AVAILABLE && want_background_download() && battery_ok() &&
+            update_download() == 0) {
+            LOGI("background download of GlyphexOS %s started", info.latest);
+            job = J_DOWNLOADING;
+            return;
+        }
+        job_end("done");
+        return;
+    case J_DOWNLOADING:
+        if (busy) return;
+        job_end(info.state == UPD_READY ? "downloaded" : "download failed");
+        return;
+    case J_IDLE:
+        break;
+    }
+    bool forced = force_check;
+    force_check = false;
+    if (busy || (!forced && !settings_get_int("system.update_auto", 1))) { wake_pending = false; return; }
+    bool due = now - last_attempt_ms >= interval_s() * 1000u;
+    if (due && info.last_check && time_wallclock_valid() &&
+        (uint32_t)time_wallclock() - info.last_check < interval_s() - 300u) {
+        due = false;                      /* checked recently (by hand, or before a restart) */
+        last_attempt_ms = now - (interval_s() - ((uint32_t)time_wallclock() - info.last_check)) * 1000u;
+    }
+    if (wake_pending) {
+        wake_pending = false;
+        if (settings_get_int("update.on_wake", 1) && now - last_attempt_ms > 120000u &&
+            (!info.last_check || !time_wallclock_valid() ||
+             (uint32_t)time_wallclock() - info.last_check >= WAKE_MIN_GAP_S)) {
+            LOGI("woke up: checking for updates");
+            due = true;
+        }
+    }
+    if (forced) due = true;
+    if (!due) return;
+    last_attempt_ms = now;
+    if (session_sleeping() || usbms_state() == USBC_HOST || (!forced && !battery_ok())) {
+        LOGI("automatic check skipped (%s)", session_sleeping() ? "asleep" : !battery_ok() ? "battery low" : "USB");
+        return;
+    }
+    if (https_online()) {
+        if (!time_wallclock_valid()) { job = J_WAIT_WIFI; job_since_ms = now; return; }
+        if (update_check(false) == 0) job = J_CHECKING;
+        return;
+    }
+    struct wifi_status w;
+    wifi_status(&w);
+    char mode[12] = "auto";
+    settings_get("update.wifi", mode, sizeof(mode));
+    if (w.enabled || (strcmp(mode, "auto") && !forced) || !wifi_saved_count() || !w.hardware) {
+        LOGI("automatic check skipped: %s", w.enabled ? "Wi-Fi is on but not connected" :
+             strcmp(mode, "auto") ? "Wi-Fi is off (setting update.wifi)" : !w.hardware ? "no Wi-Fi hardware" :
+             "no saved Wi-Fi network");
+        return;
+    }
+    LOGI("automatic check: switching Wi-Fi on for it");
+    if (wifi_background_on() < 0) return;
+    job_wifi = true;
+    info.wifi_for_check = true;
+    job = J_WAIT_WIFI;
+    job_since_ms = now;
 }
 
 /* ------------------------------------------------------------ download */
@@ -751,11 +1291,76 @@ void update_boot_notice(void)
     if (n <= 0) return;
     b[n] = 0;
     vfs_unlink(RESULT_FILE);
+    char from[24];
+    ksnprintf(from, sizeof(from), "%.*s", (int)strcspn(b, "\n"), b);
     char *nl = strchr(b, '\n');
     const char *to = nl ? nl + 1 : "";
     char ver[24];
     ksnprintf(ver, sizeof(ver), "%.*s", (int)strcspn(to, "\n"), to);
+    if (!ver[0]) ksnprintf(ver, sizeof(ver), "%s", GLYPHEX_VERSION);
+    LOGI("updated from %s to %s", from[0] ? from : "?", ver);
+    /* "What's new" for the home manager (shown once, then update_whats_new_done) */
+    if (settings_get_int("update.whats_new", 1)) {
+        char w[80];
+        int wl = ksnprintf(w, sizeof(w), "from = %s\nto = %s\n", from, ver);
+        vfs_mkdir_p(UPD_DIR, 0755);
+        vfs_write_file(WHATS_NEW, w, (size_t)wl, false);
+    }
     char t[96];
-    ksnprintf(t, sizeof(t), "GlyphexOS was updated to %s", ver[0] ? ver : GLYPHEX_VERSION);
-    notify_post("org.glyphex.system", "GlyphexOS", t, "Your books, apps and settings were kept.", "");
+    ksnprintf(t, sizeof(t), "GlyphexOS was updated to %s", ver);
+    notify_post("org.glyphex.system", "GlyphexOS", t, "Your books, apps and settings were kept. Tap to see what is new.",
+                "app:org.glyphex.store whatsnew");
+}
+
+bool update_whats_new(char *from, size_t fn, char *to, size_t tn)
+{
+    char b[96];
+    ssize_t n = vfs_read_file(WHATS_NEW, b, sizeof(b) - 1);
+    if (n <= 0) return false;
+    b[n] = 0;
+    ini_get(b, "from", from, fn);
+    ini_get(b, "to", to, tn);
+    return to[0] != 0;
+}
+
+void update_whats_new_done(void) { vfs_unlink(WHATS_NEW); }
+
+static void ago(char *b, size_t n, uint32_t t)
+{
+    if (!t || !time_wallclock_valid()) { ksnprintf(b, n, "never"); return; }
+    uint32_t d = (uint32_t)time_wallclock() - t;
+    if (d < 90) ksnprintf(b, n, "just now");
+    else if (d < 5400) ksnprintf(b, n, "%lu min ago", (unsigned long)(d / 60));
+    else if (d < 2 * 86400) ksnprintf(b, n, "%lu h ago", (unsigned long)(d / 3600));
+    else ksnprintf(b, n, "%lu days ago", (unsigned long)(d / 86400));
+}
+
+int update_status_text(char *b, size_t n)
+{
+    struct update_info u;
+    update_get(&u);
+    char when[32];
+    ago(when, sizeof(when), u.last_check);
+    const char *state;
+    char sb[160];
+    switch (u.state) {
+    case UPD_CHECKING: state = u.wifi_for_check ? "Checking now (Wi-Fi on for it)" : "Checking now"; break;
+    case UPD_AVAILABLE: ksnprintf(sb, sizeof(sb), "GlyphexOS %s is available", u.latest); state = sb; break;
+    case UPD_DOWNLOADING: ksnprintf(sb, sizeof(sb), "Downloading GlyphexOS %s", u.latest); state = sb; break;
+    case UPD_READY: ksnprintf(sb, sizeof(sb), "GlyphexOS %s is ready to install (App Store > Updates)", u.latest); state = sb; break;
+    case UPD_FAILED: ksnprintf(sb, sizeof(sb), "Last check failed: %s", u.error); state = sb; break;
+    case UPD_UP_TO_DATE: ksnprintf(sb, sizeof(sb), "GlyphexOS %s is up to date", u.current); state = sb; break;
+    default: ksnprintf(sb, sizeof(sb), "GlyphexOS %s", u.current); state = sb; break;
+    }
+    int l = ksnprintf(b, n, "%s. Last checked: %s.", state, when);
+    if (u.app_updates > 0 && (size_t)l < n)
+        l += ksnprintf(b + l, n - (size_t)l, " App updates: %s.", u.app_names);
+    if (u.next_check_s >= 0 && (size_t)l < n && u.state != UPD_CHECKING) {
+        if (u.next_check_s < 120) l += ksnprintf(b + l, n - (size_t)l, " Next check: in a moment.");
+        else if (u.next_check_s < 5400) l += ksnprintf(b + l, n - (size_t)l, " Next check in %ld min.", (long)u.next_check_s / 60);
+        else l += ksnprintf(b + l, n - (size_t)l, " Next check in %ld h.", (long)(u.next_check_s + 1800) / 3600);
+    } else if (u.next_check_s < 0 && (size_t)l < n) {
+        l += ksnprintf(b + l, n - (size_t)l, " Automatic checks are off.");
+    }
+    return l;
 }

@@ -1016,8 +1016,46 @@ void wifi_init(void)
     if (st.enabled) post(&(struct cmd){ .type = C_ON });
 }
 
+/* Switched on by the system for a background job (an update check), not by
+ * the user: the setting wifi.enabled stays off, FTP does not start, and
+ * wifi_background_off() switches it off again. If the user switches Wi-Fi
+ * on meanwhile, it is theirs. */
+static volatile bool bg_on;
+
+int wifi_background_on(void)
+{
+    if (!cmdq || st.enabled || !hw_present) return -1;
+    bg_on = true;
+    st.enabled = true;
+    st.hardware = true;
+    xQueueReset(cmdq);
+    post(&(struct cmd){ .type = C_ON });
+    LOGI("on for a background job (the Wi-Fi switch stays off)");
+    announce("state");
+    return 0;
+}
+
+void wifi_background_off(void)
+{
+    if (!bg_on) return;
+    bg_on = false;
+    if (!st.enabled || config_get_bool("wifi.enabled", false)) return;
+    st.enabled = false;
+    if (st.state == WIFI_STARTING) wl_cancel = true;
+    xQueueReset(cmdq);
+    post(&(struct cmd){ .type = C_OFF });
+    LOGI("background job done: off again");
+    announce("state");
+}
+
+bool wifi_background(void) { return bg_on; }
+
 int wifi_set_enabled(bool on)
 {
+    if (bg_on) {                                             /* the user takes over the radio */
+        bg_on = false;
+        if (on && st.enabled) { user_switch = true; ftp_wifi_switched(true); announce("state"); return 0; }
+    }
     /* Settings are applied at boot before wifi_init() has run: only remember
      * the switch (wifi_init reads wifi.enabled itself). 0.4.2 reset the
      * not-yet-created command queue here: assertion failure, kernel panic on

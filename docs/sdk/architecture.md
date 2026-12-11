@@ -156,5 +156,5 @@ uses unsafe waveforms for gray content. See docs/display-refresh.md.
 | `packages/lectern` | the bundled reading manager (docs/sdk/lectern.md) |
 | `userspace/lib/gfx.c`, `zip.c` | fonts, shapes, images; ZIP reader |
 | `rootfs/usr/lib/glyphex/lua/ui.lua` | the UI toolkit |
-| `packages/atrium`, `packages/sketchpad`, `packages/sysmon` | bundled packages |
+| `packages/atrium`, `packages/lectern`, `packages/store`, `packages/setup` | built-in packages (apps: GlyphexOS/apps) |
 | `third_party/lua`, `third_party/stb`, `third_party/fonts` | Lua 5.4.7, stb_image, stb_truetype, Noto and Liberation fonts |

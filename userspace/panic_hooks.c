@@ -36,13 +36,43 @@ static struct blockdev *disk;
 static unsigned boot_no;
 static char sector_buf[512];
 static char prev_reason[160];         /* the previous boot's panic, for a notification */
+static int crash_streak;              /* boots in a row that crashed while starting (before this one) */
+static bool streak_cleared;
+
+#define STREAK_FILE   "/var/lib/glyphex/crash-streak"
+#define EARLY_MS      180000u         /* a crash this soon after power-on counts as "while starting" */
+#define SAFE_MODE_AT  2               /* this many in a row: safe mode (no Wi-Fi, no autostart) */
+#define HALT_AT       4               /* this many: stop restarting (even safe mode crashes) */
 
 const char *panic_previous_reason(void) { return prev_reason[0] ? prev_reason : NULL; }
+int panic_crash_streak(void) { return crash_streak; }
+bool panic_safe_mode(void) { return crash_streak >= SAFE_MODE_AT; }
+
+/* The system ran long enough without crashing: the streak is over. */
+void panic_note_stable(void)
+{
+    if (streak_cleared || uptime_ms() < EARLY_MS) return;
+    streak_cleared = true;
+    if (crash_streak) {
+        LOGI("running for %u s without a crash: crash streak (%d) cleared", EARLY_MS / 1000, crash_streak);
+        vfs_write_file(STREAK_FILE, "0\n", 2, false);
+    }
+}
+
+/* Without the crash log (not mounted yet, or unusable) the streak cannot be
+ * counted: restart only after the first minute, as before 0.8. */
+static bool may_restart(void) { return n_runs > 0 ? crash_streak + 1 < HALT_AT : uptime_ms() > 60000; }
 
 void panic_log_prepare(struct ext2_fs *fs, struct blockdev *bd, unsigned boot_number)
 {
     disk = block_disk(bd);
     boot_no = boot_number;
+
+    /* Crashes in a row while starting (safe mode, panic.c's restart decision). */
+    char sb[16];
+    ssize_t sn = vfs_read_file(STREAK_FILE, sb, sizeof(sb) - 1);
+    int old_streak = sn > 0 ? (sb[sn] = 0, atoi(sb)) : 0;
+    crash_streak = 0;
 
     /* Report a panic left by the previous boot. */
     char head[2048];
@@ -55,6 +85,12 @@ void panic_log_prepare(struct ext2_fs *fs, struct blockdev *bd, unsigned boot_nu
             while (*why == ' ') why++;
             size_t rl = strcspn(why, "\n");
             ksnprintf(prev_reason, sizeof(prev_reason), "%.*s", (int)(rl < sizeof(prev_reason) - 1 ? rl : sizeof(prev_reason) - 1), why);
+            /* line 2: "boot N, uptime M ms, ..." */
+            const char *up = strstr(head, ", uptime ");
+            unsigned long up_ms = up ? strtoul(up + 9, NULL, 10) : 0;
+            crash_streak = up && up_ms < EARLY_MS ? old_streak + 1 : 0;
+            LOGW("the previous boot crashed %lu s after power-on; crashes in a row while starting: %d%s",
+                 up_ms / 1000, crash_streak, crash_streak >= SAFE_MODE_AT ? " -> SAFE MODE" : "");
             char copy[64];
             ksnprintf(copy, sizeof(copy), "/var/log/crash-%04u.log", boot_number - 1);
             LOGW("the previous boot crashed; report saved as %s. First lines:", copy);
@@ -84,6 +120,13 @@ void panic_log_prepare(struct ext2_fs *fs, struct blockdev *bd, unsigned boot_nu
                 vfs_close(fd);
             }
         }
+    }
+
+    if (crash_streak != old_streak) {
+        char w[16];
+        int wl = ksnprintf(w, sizeof(w), "%d\n", crash_streak);
+        vfs_mkdir_p("/var/lib/glyphex", 0755);
+        vfs_write_file(STREAK_FILE, w, (size_t)wl, false);
     }
 
     n_runs = ext2_map_file(fs, PANIC_LOG, runs, MAX_RUNS, &file_size);
@@ -180,11 +223,15 @@ static void show_message(const char *reason)
         line[n] = '\0';
         fb_text_centered(w / 2, y, &font_body, line, GRAY_WHITE, GRAY_BLACK);
     }
-    fb_text_centered(w / 2, h / 2 + 170, &font_small, "Report saved to /var/log/panic.log",
+    fb_text_centered(w / 2, h / 2 + 150, &font_small, "Report saved to /var/log/panic.log",
                      GRAY_LIGHT, GRAY_BLACK);
-    fb_text_centered(w / 2, h / 2 + 205, &font_small, uptime_ms() > 60000 ?
+    bool again = may_restart();
+    fb_text_centered(w / 2, h / 2 + 185, &font_small, again ?
                      "Restarting in 15 s. Press the power button to power off." :
-                     "Press the power button to power off.", GRAY_LIGHT, GRAY_BLACK);
+                     "Crashed while starting several times. Press the power button.", GRAY_LIGHT, GRAY_BLACK);
+    fb_text_centered(w / 2, h / 2 + 220, &font_small, crash_streak + 1 >= SAFE_MODE_AT ?
+                     "Next start: safe mode. Logs: boot menu > USB or FTP" :
+                     "Logs: boot menu > Connect to computer (USB) or FTP", GRAY_LIGHT, GRAY_BLACK);
     fb_flush(WF_MODE_GC16, false);
     epdc_power_off_idle();
 }
@@ -210,6 +257,7 @@ void panic_hooks_install(void)
         .power_button_pressed = power_button_pressed,
         .power_off = power_off,
         .restart = restart,
+        .may_restart = may_restart,
     };
     panic_set_hooks(&h);
 }

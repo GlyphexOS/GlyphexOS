@@ -63,6 +63,7 @@ static int wf_status(lua_State *L)
     if (w.step[0]) SETF_S("step", w.step);
     SETF_B("scanning", w.scanning);
     SETF_B("user_connect", w.user_connect);
+    SETF_B("background", wifi_background());          /* on only for an update check */
     if (w.auto_retry) {
         int32_t left = (int32_t)(w.retry_ms - uptime_ms());
         SETF_I("retry_in", left > 0 ? (left + 999) / 1000 : 0);
@@ -407,8 +408,47 @@ static int up_status(lua_State *L)
     SETF_I("done", u.done);
     SETF_I("last_check", u.last_check);
     SETF_S("error", u.error);
+    SETF_S("importance", u.importance[0] ? u.importance : "normal");
+    SETF_S("notice", u.notice);
+    SETF_B("backup", u.backup);
+    SETF_I("app_updates", u.app_updates);
+    SETF_S("app_names", u.app_names);
+    SETF_B("background", u.background);
+    SETF_B("wifi_for_check", u.wifi_for_check);
+    SETF_I("next_check", u.next_check_s);
+    char t[400];
+    update_status_text(t, sizeof(t));
+    SETF_S("summary", t);
     return 1;
 }
+/* gx.update.whats_new() -> { from =, to = } | nil: GlyphexOS was updated and the
+ * home manager has not shown what is new yet. gx.update.whats_new_done(). */
+static int up_whats_new(lua_State *L)
+{
+    char from[24] = "", to[24] = "";
+    if (!update_whats_new(from, sizeof(from), to, sizeof(to))) return 0;
+    lua_createtable(L, 0, 2);
+    SETF_S("from", from);
+    SETF_S("to", to);
+    return 1;
+}
+static int up_whats_new_done(lua_State *L) { (void)L; update_whats_new_done(); return 0; }
+/* gx.update.notices() -> { {id, level, title, body, action}, ... } waiting for the user */
+static int up_notices(lua_State *L)
+{
+    struct update_notice *n = malloc(sizeof(*n) * UPDATE_NOTICES_MAX);
+    int k = n ? update_notices(n, UPDATE_NOTICES_MAX) : 0;
+    lua_createtable(L, k, 0);
+    for (int i = 0; i < k; i++) {
+        lua_createtable(L, 0, 5);
+        SETF_S("id", n[i].id); SETF_S("level", n[i].level); SETF_S("title", n[i].title);
+        SETF_S("body", n[i].body); SETF_S("action", n[i].action);
+        lua_rawseti(L, -2, i + 1);
+    }
+    free(n);
+    return 1;
+}
+static int up_ack(lua_State *L) { update_notice_ack(luaL_checkstring(L, 1)); return 0; }
 static int up_check(lua_State *L) { lua_pushboolean(L, update_check(true) == 0); return 1; }
 static int up_download(lua_State *L) { lua_pushboolean(L, update_download() == 0); return 1; }
 static int up_install(lua_State *L)
@@ -433,7 +473,8 @@ void lapi_net_open(lua_State *L)
     lua_setfield(L, -2, "net");
     static const luaL_Reg upd[] = {
         { "status", up_status }, { "check", up_check }, { "download", up_download }, { "install", up_install },
-        { "compare", up_compare }, { NULL, NULL } };
+        { "compare", up_compare }, { "whats_new", up_whats_new }, { "whats_new_done", up_whats_new_done },
+        { "notices", up_notices }, { "ack", up_ack }, { NULL, NULL } };
     luaL_newlib(L, upd);
     lua_setfield(L, -2, "update");
     static const luaL_Reg dictf[] = {
