@@ -565,6 +565,7 @@ int main(int argc, char **argv)
     hwstatus_set(hwstatus_add("CPU / SoC"), HW_OK, "i.MX6SLL, ARM 792 MHz");
     hwstatus_set(hwstatus_add("Display"), HW_OK, "EPDC v3.0, 8 waveform modes OK");
     hwstatus_set(hwstatus_add("Wi-Fi"), HW_OK, "SDIO 024c:f179 Realtek, powered off");
+    { void users_init(void); users_init(); }
     packages_scan();
     settings_listen(sim_setting_changed);
     wifi_init();
@@ -576,6 +577,16 @@ int main(int argc, char **argv)
         void bootmenu_preview(const char *error, const char *countdown);
         bootmenu_preview(er, cd);
         screenshot("bootmenu");
+        return 0;
+    }
+
+    if (!strcmp(argv[2], "--lock")) {
+        /* Preview the lock screen: script line 1 = 0 PIN at start, 1 password, 2 choose a user, 3 wrong PIN */
+        char l[16] = "0";
+        if (fgets(l, sizeof(l), script)) {}
+        void lockscreen_preview(int what);
+        lockscreen_preview(atoi(l));
+        screenshot("lock");
         return 0;
     }
 
@@ -625,6 +636,9 @@ int main(int argc, char **argv)
     if (!topbar_set) proc.pkg.topbar = proc.pkg.type == PKG_APP || proc.pkg.type == PKG_FILES;
     snprintf(proc.pkg.path, sizeof(proc.pkg.path), "%s", pkgpath);
     proc.pkg.valid = true;
+    /* the built-in packages are system packages on the device (gx.users, gx.storage.clean) */
+    static const char *const sys_ids[] = { "org.glyphex.atrium", "org.glyphex.lectern", "org.glyphex.store", "org.glyphex.setup", NULL };
+    for (int i = 0; sys_ids[i]; i++) if (!strcmp(proc.pkg.id, sys_ids[i])) proc.pkg.system = true;
     proc.zip = z;
     { char dd[256]; snprintf(dd, sizeof(dd), GX_DATA_DIR "/%s", proc.pkg.id); vfs_mkdir_p(dd, 0755); }  /* as runtime_launch does */
     proc.mem_limit = 112u << 20;
@@ -673,3 +687,22 @@ int main(int argc, char **argv)
     zip_close(z);
     return rc;
 }
+
+/* ------------------------------------------------------------ VFS calls of users.c (encrypted homes are not simulated) */
+#include <fcntl.h>
+int vfs_open(const char *path, int flags, mode_t mode) { char b[1024]; int fd = open(P(path, b, sizeof(b)), flags, mode); return fd < 0 ? -errno : fd; }
+int vfs_close(int fd) { return close(fd); }
+ssize_t vfs_read(int fd, void *buf, size_t len) { return read(fd, buf, len); }
+ssize_t vfs_write(int fd, const void *buf, size_t len) { return write(fd, buf, len); }
+int vfs_fsync(int fd) { (void)fd; return 0; }
+int vfs_readlink(const char *path, char *buf, size_t len) { char b[1024]; ssize_t r = readlink(P(path, b, sizeof(b)), buf, len); return r < 0 ? -errno : (int)r; }
+int vfs_symlink(const char *t, const char *p) { char b[1024]; return symlink(t, P(p, b, sizeof(b))) < 0 ? -errno : 0; }
+int vfs_sync_all(void) { return 0; }
+int vfs_mount(const char *path, const char *source, const struct fs_ops *ops, void *fs, bool ro) { (void)path; (void)source; (void)ops; (void)fs; (void)ro; return -ENOSYS; }
+int vfs_umount(const char *path) { (void)path; return -EINVAL; }
+const struct mount *vfs_mount_at(int index) { (void)index; return NULL; }
+
+/* the session's user actions (init.c on the device) */
+void system_users_switch(const char *name) { fprintf(stderr, "[sim] switch to user %s\n", name); }
+void system_users_lock(void) { fprintf(stderr, "[sim] lock now\n"); }
+void system_users_crypt(const char *name, const char *secret, bool on) { (void)secret; fprintf(stderr, "[sim] %s home of %s\n", on ? "encrypt" : "decrypt", name); }

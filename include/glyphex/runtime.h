@@ -86,6 +86,8 @@ void session_broadcast(const struct gx_event *ev);
 bool session_sleeping(void);
 void session_sleep(void);
 void session_wake(void);
+/* Called before waking (the lock screen): return false to stay asleep. */
+void runtime_set_wake_guard(bool (*fn)(uint32_t slept_s));
 /* The boot menu was requested from inside a session. */
 bool session_boot_menu_requested(void);
 void session_request_boot_menu(void);

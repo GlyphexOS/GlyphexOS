@@ -482,6 +482,7 @@ function M.show(a)
   A = a
   M.custom["@wifi"] = M.custom["@wifi"] or require("wifiui")
   M.custom["@storage"] = M.custom["@storage"] or require("storageui")
+  M.custom["@users"] = M.custom["@users"] or require("usersui")
   stack = { { build = categories_page, title = "Settings", page = 1 } }
   render("full")
 end

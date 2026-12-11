@@ -1,0 +1,3 @@
+gocryptfs-v1.3: the example file system of gocryptfs (https://github.com/rfjakob/gocryptfs,
+tests/example_filesystems/v1.3, MIT licence), password "test". The encryption tests
+(run_crypt_test.sh) check that GlyphexOS reads real gocryptfs data.

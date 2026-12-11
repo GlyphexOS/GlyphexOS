@@ -35,6 +35,9 @@
 #include <glyphex/powermon.h>
 #include <glyphex/settings.h>
 #include <glyphex/storage.h>
+#include <glyphex/users.h>
+#include <glyphex/lockscreen.h>
+#include "mbedtls/platform_util.h"
 #include <glyphex/alarms.h>
 #include <glyphex/timezone.h>
 #include <glyphex/frontlight.h>
@@ -980,6 +983,179 @@ static void alarm_check(void)
     if (alarms_take_due(&a)) alarm_ring(&a);
 }
 
+/* ------------------------------------------------------------ users: locks, switching, encryption */
+
+static struct {
+    volatile bool switch_req, lock_req, crypt_req;
+    char user[33];
+    char secret[132];
+    bool encrypt;
+} upend;
+
+void system_users_switch(const char *name) { ksnprintf(upend.user, sizeof(upend.user), "%s", name); upend.switch_req = true; }
+void system_users_lock(void) { upend.lock_req = true; }
+void system_users_crypt(const char *name, const char *secret, bool on)
+{
+    ksnprintf(upend.user, sizeof(upend.user), "%s", name);
+    ksnprintf(upend.secret, sizeof(upend.secret), "%s", secret ? secret : "");
+    upend.encrypt = on;
+    upend.crypt_req = true;
+}
+
+static uint32_t conv_last;
+static void conv_progress(uint32_t done, uint32_t total, const char *what, void *ctx)
+{
+    const char *title = ctx;
+    if (uptime_ms() - conv_last < 1500 && done + 1 < total) return;
+    conv_last = uptime_ms();
+    int w = fb_width(), h = fb_height();
+    fb_clear(GRAY_WHITE);
+    const struct pfont *big = gfx_font("sans", 48, true), *mid = gfx_font("sans", 32, false), *sm = gfx_font("sans", 24, false);
+    int y = h / 2 - 260;
+    gfx_text((w - gfx_text_width(big, title)) / 2, y, big, title, GRAY_BLACK);
+    const char *l1 = "Every file is copied, checked and only then replaced.";
+    const char *l2 = "Keep the reader charged. If it stops, it continues at the next unlock.";
+    gfx_text((w - gfx_text_width(sm, l1)) / 2, y + 90, sm, l1, 0x55);
+    gfx_text((w - gfx_text_width(sm, l2)) / 2, y + 130, sm, l2, 0x55);
+    int bx = 80, bw = w - 160, by = y + 220;
+    gfx_rrect(bx, by, bw, 60, 30, 4, GRAY_BLACK);
+    int fill = total ? (int)((uint64_t)(bw - 16) * done / total) : 0;
+    if (fill > 0) gfx_fill_rrect(bx + 8, by + 8, fill < 44 ? 44 : fill, 44, 22, GRAY_BLACK);
+    char t[64];
+    ksnprintf(t, sizeof(t), "%lu of %lu files", (unsigned long)done, (unsigned long)total);
+    gfx_text((w - gfx_text_width(mid, t)) / 2, by + 90, mid, t, GRAY_BLACK);
+    if (what) {
+        char n[80];
+        ksnprintf(n, sizeof(n), "%.70s", what);
+        gfx_text((w - gfx_text_width(sm, n)) / 2, by + 150, sm, n, 0x55);
+    }
+    fb_refresh(FB_TEXT);
+    runtime_keepalive();
+}
+
+/* Encrypt or decrypt a home with a progress screen; the packages are stopped. */
+static int run_conversion(const char *name, const char *secret, bool encrypt)
+{
+    runtime_set_system_ui(true);
+    conv_last = 0;
+    char err[160] = "";
+    const char *title = encrypt ? "Encrypting your home folder" : "Decrypting your home folder";
+    conv_progress(0, 0, NULL, (void *)title);
+    int r = encrypt ? users_encrypt_home(name, secret, conv_progress, (void *)title, err, sizeof(err))
+                    : users_decrypt_home(name, secret, conv_progress, (void *)title, err, sizeof(err));
+    if (r) {
+        LOGE("%s %s: %s", encrypt ? "encrypting" : "decrypting", name, err);
+        ui_message(encrypt ? "Encryption did not finish" : "Decryption did not finish", err, "Your files are safe. Tap or wait to continue.");
+    } else {
+        ui_message(encrypt ? "Your home folder is encrypted" : "Your home folder is not encrypted any more",
+                   encrypt ? "Without your PIN or password its files cannot be read, on this reader or a computer."
+                           : "Its files are stored as normal files again.", NULL);
+    }
+    vTaskDelay(pdMS_TO_TICKS(2500));
+    runtime_set_system_ui(false);
+    return r;
+}
+
+/* At start: the lock of the current user (or "who is reading?" when several
+ * users have no lock). Returns false if the reader should power off. */
+static bool boot_lock(void)
+{
+    struct user_info cur;
+    bool have = users_get(gx_user(), &cur) == 0;
+    bool ask = have && (cur.lock != ULOCK_NONE || cur.encrypted);
+    if (!ask && users_count() > 1 && settings_get_int("users.ask_at_start", 1)) ask = true;
+    if (!ask) return true;
+    char who[33] = "", secret[132] = "";
+    int r = lockscreen_run(have ? cur.name : NULL, true, true, who, sizeof(who), secret, sizeof(secret));
+    if (r != LS_UNLOCKED) { mbedtls_platform_zeroize(secret, sizeof(secret)); return false; }
+    char err[96];
+    if (strcmp(who, gx_user()) && users_activate(who, err, sizeof(err)) < 0) LOGE("cannot switch to %s: %s", who, err);
+    struct user_info u;
+    if (users_get(who, &u) == 0 && u.converting && secret[0]) {
+        char st[16] = "";
+        char sf[96];
+        ksnprintf(sf, sizeof(sf), "/var/lib/glyphex/crypt-%s", who);
+        vfs_read_file(sf, st, sizeof(st) - 1);
+        LOGW("an unfinished %s of %s's home: continuing", st, who);
+        run_conversion(who, secret, !strncmp(st, "encrypt", 7));
+    }
+    mbedtls_platform_zeroize(secret, sizeof(secret));
+    return true;
+}
+
+/* Waking: the lock screen when the user has a lock and Settings ask for it. */
+static bool wake_guard(uint32_t slept_s)
+{
+    struct user_info cur;
+    if (users_get(gx_user(), &cur) < 0 || cur.lock == ULOCK_NONE) return true;
+    if (!settings_get_int("lock.on_wake", 1)) return true;
+    int after = settings_get_int("lock.after_min", 0);
+    if (slept_s < (uint32_t)after * 60u) { LOGI("asleep %lu s: no lock (lock after %d min)", (unsigned long)slept_s, after); return true; }
+    runtime_set_system_ui(true);
+    char who[33] = "";
+    int r = lockscreen_run(cur.name, false, true, who, sizeof(who), NULL, 0);
+    runtime_set_system_ui(false);
+    if (r != LS_UNLOCKED) return false;
+    if (strcmp(who, cur.name)) { upend.switch_req = true; ksnprintf(upend.user, sizeof(upend.user), "%s", who); }
+    return true;
+}
+
+/* The session stops for a user change: true when the home manager must restart. */
+static bool handle_user_requests(void)
+{
+    if (upend.lock_req) {
+        upend.lock_req = false;
+        struct user_info cur;
+        if (users_get(gx_user(), &cur) == 0 && cur.lock != ULOCK_NONE) {
+            runtime_set_system_ui(true);
+            char who[33] = "";
+            int r;
+            do r = lockscreen_run(cur.name, false, true, who, sizeof(who), NULL, 0); while (r != LS_UNLOCKED);
+            runtime_set_system_ui(false);
+            if (strcmp(who, cur.name)) { upend.switch_req = true; ksnprintf(upend.user, sizeof(upend.user), "%s", who); }
+            else session_resume_top();
+        }
+    }
+    if (upend.switch_req) {
+        upend.switch_req = false;
+        char target[33];
+        ksnprintf(target, sizeof(target), "%s", upend.user);
+        struct user_info u;
+        if (users_get(target, &u) < 0 || !strcmp(target, gx_user())) return false;
+        LOGI("switching to user %s", target);
+        runtime_stop_all(5000);
+        if (!users_is_unlocked(target) || u.encrypted) {
+            char who[33] = "";
+            if (!users_is_unlocked(target)) {
+                int r;
+                do r = lockscreen_run(target, false, true, who, sizeof(who), NULL, 0); while (r == LS_SLEEP);
+                if (r != LS_UNLOCKED) return true;
+                ksnprintf(target, sizeof(target), "%s", who);
+            }
+        }
+        char err[96];
+        if (users_activate(target, err, sizeof(err)) < 0) { LOGE("switch to %s failed: %s", target, err); ui_message("Could not switch", err, NULL); }
+        packages_scan();
+        reading_init();
+        books_scan();
+        return true;
+    }
+    if (upend.crypt_req) {
+        upend.crypt_req = false;
+        char name[33], secret[132];
+        ksnprintf(name, sizeof(name), "%s", upend.user);
+        ksnprintf(secret, sizeof(secret), "%s", upend.secret);
+        mbedtls_platform_zeroize(upend.secret, sizeof(upend.secret));
+        bool cur = !strcmp(name, gx_user());
+        if (cur) runtime_stop_all(5000);
+        run_conversion(name, secret, upend.encrypt);
+        mbedtls_platform_zeroize(secret, sizeof(secret));
+        if (cur) { packages_scan(); reading_init(); books_scan(); return true; }
+        session_resume_top();
+    }
+    return false;
+}
+
 /* ------------------------------------------------------------ deep sleep */
 
 /* The session is asleep (screen drawn, light off): stop the SoC until the
@@ -1105,6 +1281,7 @@ static void session_loop(void)
             session_resume_top();
         }
         usb_check();
+        if (handle_user_requests()) { restart_home_directly = true; break; }
         alarm_check();
         if (session_sleeping()) deep_sleep();
         if (usbms_share_requested()) {
@@ -1300,7 +1477,9 @@ void init_main(void *arg)
         /* The system proper: settings, packages, boot menu, home manager. */
         update_init();                  /* finish an interrupted system update first */
         settings_init();
+        users_init();                   /* users, locks, encrypted homes (users.conf) */
         user_init();                    /* the home folder: /home/<user> */
+        if (!safe_mode && !boot_lock()) system_shutdown("lock screen: power off");
         packages_scan();
         reading_init();
         storage_retention(true);        /* old logs and statistics (Settings > Storage) */
@@ -1313,6 +1492,7 @@ void init_main(void *arg)
         };
         settings_set_hooks(&hooks);
         settings_listen(on_setting_changed);
+        runtime_set_wake_guard(wake_guard);
         if (pm_check_last_sleep() == PM_DEPTH_STOP) {
             char d[8] = "";
             settings_get("power.sleep_depth", d, sizeof(d));

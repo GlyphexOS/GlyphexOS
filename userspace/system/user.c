@@ -40,6 +40,9 @@ static void apply(const char *name)
     vfs_set_home_alias(home);
 }
 
+/* users.c: switching users */
+void user_apply_name(const char *name) { apply(name); }
+
 /* Boot (after the root file system and settings): the chosen name. */
 void user_init(void)
 {

@@ -1,0 +1,22 @@
+/*
+ * GlyphexOS - the lock screen (userspace/ui/lockscreen.c).
+ */
+#ifndef GLYPHEX_LOCKSCREEN_H
+#define GLYPHEX_LOCKSCREEN_H
+
+#include <stdbool.h>
+#include <stddef.h>
+
+enum { LS_UNLOCKED = 0, LS_SLEEP = 1, LS_POWEROFF = 2 };
+
+/* Ask for the user's PIN or password (user NULL: choose who is reading).
+ * LS_UNLOCKED: out_user is the user who unlocked; their encrypted home is
+ * open (users_unlock). secret_out (may be NULL) gets the secret, for work
+ * that needs it right away (an unfinished encryption); wipe it after use.
+ * LS_SLEEP / LS_POWEROFF: the power button, the button on the screen or no
+ * touch for a while (1 min after waking, 5 min at start). */
+int  lockscreen_run(const char *user, bool at_boot, bool allow_switch, char *out_user, size_t n,
+                    char *secret_out, size_t sn);
+void lockscreen_preview(int what);    /* gxsim: 0 PIN at start, 1 password, 2 choose a user, 3 a wrong PIN */
+
+#endif
