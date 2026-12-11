@@ -23,7 +23,7 @@ SRC  := sim.c net_sim.c https_sim.c $(REPO)/userspace/runtime/lapi_net.c $(REPO)
         $(REPO)/userspace/runtime/lapi_gfx.c $(REPO)/kernel/core/config.c \
         $(REPO)/kernel/core/hwstatus.c $(REPO)/kernel/core/kprintf.c $(REPO)/build/gen/font_data.c \
         $(REPO)/userspace/ui/bootmenu.c $(REPO)/userspace/ui/bootscreen.c $(REPO)/userspace/ui/updatescreen.c \
-        $(REPO)/drivers/frontlight/fl_curve.c $(REPO)/userspace/system/timezone.c $(REPO)/userspace/system/reading.c $(REPO)/userspace/system/handlers.c $(REPO)/userspace/system/notify.c $(REPO)/userspace/system/storage.c $(REPO)/userspace/runtime/lapi_files.c $(REPO)/userspace/runtime/lapi_doc.c \
+        $(REPO)/drivers/frontlight/fl_curve.c $(REPO)/userspace/system/timezone.c $(REPO)/userspace/system/reading.c $(REPO)/userspace/system/handlers.c $(REPO)/userspace/system/notify.c $(REPO)/userspace/system/storage.c $(REPO)/userspace/system/alarms.c $(REPO)/userspace/runtime/lapi_files.c $(REPO)/userspace/runtime/lapi_doc.c \
         $(APP_SRC) $(wildcard $(REPO)/third_party/mbedtls/library/*.c) $(REPO)/userspace/lib/ttf.c $(wildcard $(REPO)/third_party/libwebp/src/dec/*.c $(REPO)/third_party/libwebp/src/dsp/*.c $(REPO)/third_party/libwebp/src/utils/*.c) $(wildcard $(REPO)/userspace/doc/*.c $(REPO)/userspace/doc/pdf/*.c)
 CFLAGS := -std=gnu11 -O1 -g -w -DGLYPHEX_SIM -Iinc -I$(REPO)/include -I$(REPO)/third_party/lua \
           -I$(REPO)/third_party/stb -I$(REPO)/third_party/libwebp -I$(REPO)/userspace/runtime \

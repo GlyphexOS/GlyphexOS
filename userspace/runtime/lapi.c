@@ -192,6 +192,7 @@ static void push_package(lua_State *L, const struct package *p)
     SETF_S("id", p->id); SETF_S("name", p->name); SETF_S("type", packages_type_name(p->type));
     SETF_B("topbar", p->topbar);
     SETF_B("system", p->system);
+    SETF_B("background", p->autostart);
     SETF_S("version", p->version); SETF_S("author", p->author); SETF_S("description", p->description);
     SETF_S("path", p->path); SETF_S("permissions", p->permissions); SETF_I("api", p->api);
     SETF_I("size", p->size); SETF_B("valid", p->valid);
@@ -630,11 +631,36 @@ static int tm_local(lua_State *L)
         if (!time_wallclock_valid()) return 0;
         utc = (int64_t)time_wallclock();
     } else utc = (int64_t)luaL_checkinteger(L, 1);
+    /* 0.9: a second argument names another time zone (world clocks) */
+    int64_t loc = tz_local(utc);
+    int off = tz_offset_min(utc);
+    bool dst = false;
+    if (lua_isstring(L, 2)) {
+        const struct tz_city *c = tz_find(lua_tostring(L, 2));
+        if (!c) return 0;
+        off = tz_rule_offset_min(c->rule, utc, &dst);
+        loc = utc + (int64_t)off * 60;
+    }
     struct ktm t;
-    unix_to_ktm((uint64_t)tz_local(utc), &t);
-    lua_createtable(L, 0, 7);
+    unix_to_ktm((uint64_t)loc, &t);
+    lua_createtable(L, 0, 9);
     SETF_I("year", t.year); SETF_I("month", t.mon); SETF_I("day", t.mday); SETF_I("hour", t.hour);
     SETF_I("min", t.min); SETF_I("sec", t.sec); SETF_I("wday", t.wday);
+    SETF_I("offset", off); SETF_B("dst", dst);
+    return 1;
+}
+
+/* gx.time.zones() -> { {id, region, city}, ... } every time zone the system knows (0.9) */
+static int tm_zones(lua_State *L)
+{
+    int n = tz_count();
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) {
+        const struct tz_city *c = tz_at(i);
+        lua_createtable(L, 0, 3);
+        SETF_S("id", c->id); SETF_S("region", c->region); SETF_S("city", c->city);
+        lua_rawseti(L, -2, i + 1);
+    }
     return 1;
 }
 static int tm_clock(lua_State *L)
@@ -1006,7 +1032,7 @@ void lapi_open(lua_State *L, struct gx_proc *p)
         { "home", sy_home }, { "set_home", sy_set_home }, { "background", sy_background },
         { "set_user", sy_set_user }, { NULL, NULL } };
     static const luaL_Reg tm[] = { { "now", tm_now }, { "valid", tm_valid }, { "localtime", tm_local },
-                                   { "clock", tm_clock }, { NULL, NULL } };
+                                   { "clock", tm_clock }, { "zones", tm_zones }, { NULL, NULL } };
     static const luaL_Reg books[] = {
         { "list", bk_list }, { "scan", bk_scan }, { "changed", bk_changed }, { "get", bk_get }, { "open", bk_open }, { "series", bk_series },
         { "series_of", bk_series_of }, { "next", bk_next }, { "readers", bk_readers }, { "set_reader", bk_set_reader },

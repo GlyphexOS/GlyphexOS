@@ -18,6 +18,8 @@
  */
 #include "runtime_internal.h"
 #include <glyphex/storage.h>
+#include <glyphex/alarms.h>
+#include <glyphex/time.h>
 #include <glyphex/handlers.h>
 #include <glyphex/notify.h>
 #include <glyphex/packages.h>
@@ -308,6 +310,98 @@ static int st_clean(lua_State *L)
 
 static int st_retention(lua_State *L) { (void)L; storage_retention(true); return 0; }
 
+/* ------------------------------------------------------------ gx.alarm (0.9) */
+
+static void push_alarm(lua_State *L, const struct alarm *a)
+{
+    lua_createtable(L, 0, 12);
+    lua_pushinteger(L, a->id); lua_setfield(L, -2, "id");
+    lua_pushinteger(L, a->when); lua_setfield(L, -2, "time");
+    lua_pushboolean(L, a->enabled); lua_setfield(L, -2, "enabled");
+    lua_pushboolean(L, a->light); lua_setfield(L, -2, "light");
+    lua_pushinteger(L, a->snooze_min ? a->snooze_min : 10); lua_setfield(L, -2, "snooze");
+    lua_pushstring(L, a->title); lua_setfield(L, -2, "title");
+    lua_pushstring(L, a->body); lua_setfield(L, -2, "body");
+    lua_pushstring(L, a->action); lua_setfield(L, -2, "action");
+    if (a->days) {
+        lua_pushinteger(L, a->local_min / 60); lua_setfield(L, -2, "hour");
+        lua_pushinteger(L, a->local_min % 60); lua_setfield(L, -2, "min");
+        lua_createtable(L, 7, 0);
+        int k = 0;
+        for (int d = 0; d < 7; d++) if (a->days & (1u << d)) { lua_pushinteger(L, d); lua_rawseti(L, -2, ++k); }
+        lua_setfield(L, -2, "days");
+    }
+}
+
+/* gx.alarm.set{ [id], time = utc | hour =, min =, [days = {0..6}], title, [body], [action],
+ *               [snooze = 10], [light = true], [enabled = true] } -> id | nil, err */
+static int al_set(lua_State *L)
+{
+    luaL_checktype(L, 1, LUA_TTABLE);
+    struct gx_proc *p = proc_of(L);
+    struct alarm a;
+    memset(&a, 0, sizeof(a));
+    snprintf(a.owner, sizeof(a.owner), "%s", p ? p->pkg.id : "system");
+    lua_getfield(L, 1, "id"); a.id = (uint32_t)luaL_optinteger(L, -1, 0); lua_pop(L, 1);
+    lua_getfield(L, 1, "time"); a.when = (uint32_t)luaL_optinteger(L, -1, 0); lua_pop(L, 1);
+    lua_getfield(L, 1, "hour"); int hour = (int)luaL_optinteger(L, -1, -1); lua_pop(L, 1);
+    lua_getfield(L, 1, "min"); int min = (int)luaL_optinteger(L, -1, 0); lua_pop(L, 1);
+    lua_getfield(L, 1, "days");
+    if (lua_istable(L, -1)) {
+        for (lua_Integer i = 1; i <= 7; i++) {
+            lua_rawgeti(L, -1, i);
+            if (lua_isinteger(L, -1)) { int d = (int)lua_tointeger(L, -1); if (d >= 0 && d < 7) a.days |= (uint8_t)(1u << d); }
+            lua_pop(L, 1);
+        }
+    }
+    lua_pop(L, 1);
+    lua_getfield(L, 1, "snooze"); a.snooze_min = (uint8_t)luaL_optinteger(L, -1, 10); lua_pop(L, 1);
+    lua_getfield(L, 1, "light"); a.light = lua_isnil(L, -1) ? true : lua_toboolean(L, -1); lua_pop(L, 1);
+    lua_getfield(L, 1, "enabled"); a.enabled = lua_isnil(L, -1) ? true : lua_toboolean(L, -1); lua_pop(L, 1);
+    const char *t = optfield(L, "title"), *b = optfield(L, "body"), *ac = optfield(L, "action");
+    snprintf(a.title, sizeof(a.title), "%s", t ? t : "Alarm");
+    snprintf(a.body, sizeof(a.body), "%s", b ? b : "");
+    snprintf(a.action, sizeof(a.action), "%s", ac ? ac : "");
+    if (hour >= 0) {
+        if (hour > 23 || min < 0 || min > 59) { lua_pushnil(L); lua_pushstring(L, "bad time"); return 2; }
+        a.local_min = (uint16_t)(hour * 60 + min);
+        if (!a.days) a.when = alarm_next_time(time_wallclock_valid() ? (uint32_t)time_wallclock() : 0, a.local_min, 0x7F);
+    }
+    if (!time_wallclock_valid()) { lua_pushnil(L); lua_pushstring(L, "the clock is not set yet"); return 2; }
+    if (!a.days && !a.when) { lua_pushnil(L); lua_pushstring(L, "no time given"); return 2; }
+    uint32_t id = alarm_set(&a);
+    if (!id) { lua_pushnil(L); lua_pushstring(L, "too many alarms"); return 2; }
+    lua_pushinteger(L, id);
+    return 1;
+}
+
+static int al_cancel(lua_State *L)
+{
+    struct gx_proc *p = proc_of(L);
+    lua_pushboolean(L, alarm_cancel(p ? p->pkg.id : NULL, (uint32_t)luaL_checkinteger(L, 1)) == 0);
+    return 1;
+}
+
+/* gx.alarm.list() -> this app's alarms */
+static int al_list(lua_State *L)
+{
+    struct gx_proc *p = proc_of(L);
+    static struct alarm a[ALARM_MAX];
+    int k = alarm_list(p ? p->pkg.id : NULL, a, ALARM_MAX);
+    lua_createtable(L, k, 0);
+    for (int i = 0; i < k; i++) { push_alarm(L, &a[i]); lua_rawseti(L, -2, i + 1); }
+    return 1;
+}
+
+/* gx.alarm.next() -> UTC time of the next alarm of any app, or nil */
+static int al_next(lua_State *L)
+{
+    uint32_t t = alarms_next();
+    if (!t) return 0;
+    lua_pushinteger(L, t);
+    return 1;
+}
+
 /* ------------------------------------------------------------ gx.notify */
 
 static int n_send(lua_State *L)
@@ -392,4 +486,9 @@ void lapi_files_open(lua_State *L)
         { "apply_limits", st_retention }, { NULL, NULL } };
     luaL_newlib(L, st);
     lua_setfield(L, -2, "storage");
+
+    static const luaL_Reg al[] = {
+        { "set", al_set }, { "cancel", al_cancel }, { "list", al_list }, { "next", al_next }, { NULL, NULL } };
+    luaL_newlib(L, al);
+    lua_setfield(L, -2, "alarm");
 }

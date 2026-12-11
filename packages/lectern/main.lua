@@ -871,7 +871,7 @@ ui.run{
       relayout_timer = ui.after(150, function() relayout_timer = nil; apply_settings() end)
     end
   end,
-  on_quit = function() save_now() end,
+  on_quit = function() save_now(); timer.on_close() end,
   on_pause = function() save_now() end,
   on_sleep = function() save_now(); timer.on_sleep() end,
 }
