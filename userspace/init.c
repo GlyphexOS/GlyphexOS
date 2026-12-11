@@ -1058,6 +1058,7 @@ static int run_conversion(const char *name, const char *secret, bool encrypt)
 
 /* At start: the lock of the current user (or "who is reading?" when several
  * users have no lock). Returns false if the reader should power off. */
+static bool lock_power_hook(const struct input_event *ev);
 static bool boot_lock(void)
 {
     struct user_info cur;
@@ -1066,6 +1067,7 @@ static bool boot_lock(void)
     if (!ask && users_count() > 1 && settings_get_int("users.ask_at_start", 1)) ask = true;
     if (!ask) return true;
     char who[33] = "", secret[132] = "";
+    lockscreen_set_power_hook(lock_power_hook);
     int r = lockscreen_run(have ? cur.name : NULL, true, true, who, sizeof(who), secret, sizeof(secret));
     if (r != LS_UNLOCKED) { mbedtls_platform_zeroize(secret, sizeof(secret)); return false; }
     char err[96];
@@ -1081,6 +1083,17 @@ static bool boot_lock(void)
     }
     mbedtls_platform_zeroize(secret, sizeof(secret));
     return true;
+}
+
+/* The lock screen runs its own input loop (inside session_wake, or at the
+ * start), so it must obey the same power-button rules as session_loop: the
+ * release of the press that woke the reader from deep sleep only wakes it,
+ * holding 7 s restarts. Without this, 0.9.0 went straight back to sleep after
+ * every wake from a long sleep (the light flashed, nothing else happened). */
+static bool lock_power_hook(const struct input_event *ev)
+{
+    if (power_event(ev)) return true;
+    return ev->type == EV_POWER_SHORT && (int32_t)(ignore_power_until - uptime_ms()) > 0;
 }
 
 /* Waking: the lock screen when the user has a lock and Settings ask for it. */
@@ -1230,6 +1243,15 @@ static void deep_sleep(void)
         if (r == PM_WAKE_POWER || r == PM_WAKE_OTHER) press_from_sleep = true;   /* holding on must not power off */
         wifi_resume();
         session_wake();
+        if (session_sleeping()) {
+            /* The lock screen sent it back to sleep (power button or no touch
+             * for a minute). The wake press is over: the next press must
+             * wake the reader, not be taken for the release of this one
+             * (0.9.0 ignored it). */
+            press_from_sleep = false;
+            ignore_power_until = uptime_ms();
+            LOGI("lock screen: back to sleep; the next press wakes the reader");
+        }
         return;
     }
     asleep_since = uptime_ms() - 3000;                               /* spurious: straight back to sleep */
@@ -1493,6 +1515,7 @@ void init_main(void *arg)
         settings_set_hooks(&hooks);
         settings_listen(on_setting_changed);
         runtime_set_wake_guard(wake_guard);
+        lockscreen_set_power_hook(lock_power_hook);
         if (pm_check_last_sleep() == PM_DEPTH_STOP) {
             char d[8] = "";
             settings_get("power.sleep_depth", d, sizeof(d));

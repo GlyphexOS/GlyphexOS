@@ -872,6 +872,9 @@ void update_tick(void)
         info.state = UPD_FAILED;
     }
     if (info.state == UPD_DOWNLOADING && busy) {
+        /* a download keeps the reader awake: the idle sleep would switch
+         * Wi-Fi off in the middle of it (0.9.3) */
+        if (!session_sleeping()) session_note_activity();
         static int64_t seen_done = -1;
         static uint32_t seen_ms, logged_ms;
         int64_t d = dl_req.done;
