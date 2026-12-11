@@ -5,7 +5,7 @@
 # find the file system clean.
 set -euo pipefail
 OUT="$1"
-for mode in normal cut; do
+for mode in normal cut download; do
   W="$OUT/update-$mode"
   rm -rf "$W"; mkdir -p "$W/src/usr/lib/glyphex/lua" "$W/src/usr/share/glyphex" "$W/src/home/reader/Books" \
                          "$W/src/etc" "$W/src/var/lib/glyphex/update"
@@ -35,10 +35,30 @@ data = open(gxu, "rb").read()
 open(f"{w}/src/var/lib/glyphex/update/state.ini", "w").write(
     f"latest = 0.7.0\nfile = glyphexos-0.7.0.gxu\nsha256 = {hashlib.sha256(data).hexdigest()}\nsize = {len(data)}\n")
 PY
+  if [ $mode = download ]; then
+    # nothing on the card yet: the update comes from the (fake) server
+    mkdir -p "$W/served"
+    mv "$W/src/var/lib/glyphex/update/glyphexos-0.7.0.gxu" "$W/served/"
+    rm "$W/src/var/lib/glyphex/update/state.ini"
+    python3 -I - "$W" <<'PY'
+import hashlib, sys
+w = sys.argv[1]
+d = open(f"{w}/served/glyphexos-0.7.0.gxu", "rb").read()
+open(f"{w}/served/glyphexos-update.ini", "w").write(
+    "version = 0.7.0\nname = GlyphexOS 0.7.0 (test)\nfile = glyphexos-0.7.0.gxu\n"
+    "url = https://github.com/GlyphexOS/GlyphexOS/releases/download/v0.7.0/glyphexos-0.7.0.gxu\n"
+    f"size = {len(d)}\nsha256 = {hashlib.sha256(d).hexdigest()}\nnotes = test\nimportance = recommended\n")
+PY
+  fi
   truncate -s 64M "$W/root.img"
   mke2fs -q -F -t ext2 -b 4096 -I 128 -O none,filetype,sparse_super -E root_owner=0:0 -d "$W/src" "$W/root.img"
   truncate -s 8M "$W/disk.img"
   echo "=== update test: $mode"
-  "$OUT/update_test" "$W/root.img" "$W/disk.img" "$W/kernel.bin" $([ $mode = cut ] && echo cut || true)
+  case $mode in
+    cut)      extra=(cut) ;;
+    download) extra=(download "$W/served/glyphexos-update.ini" "$W/served/glyphexos-0.7.0.gxu") ;;
+    *)        extra=() ;;
+  esac
+  "$OUT/update_test" "$W/root.img" "$W/disk.img" "$W/kernel.bin" "${extra[@]}"
   e2fsck -fn "$W/root.img" >/dev/null && echo "e2fsck: clean"
 done

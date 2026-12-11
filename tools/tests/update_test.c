@@ -7,7 +7,12 @@
  * touches the user's files - also when the power is cut after the commit
  * (finished by update_init() on the "next boot").
  *
- * Usage: update_test <rootfs.img> <disk.img> <expected-kernel.bin> [cut]
+ * Usage: update_test <rootfs.img> <disk.img> <expected-kernel.bin> [cut | download <ini> <gxu>]
+ *
+ * "download" starts with nothing downloaded and runs check -> download ->
+ * install through the real tasks against a fake server, with the update
+ * information still fresh when the download starts (what the automatic
+ * download always does; 0.8.1-0.9.1 never downloaded in that case).
  */
 #define LOG_TAG "test"
 #include <glyphex/vfs.h>
@@ -78,8 +83,14 @@ uint32_t notify_post(const char *a, const char *b, const char *t, const char *bo
 { (void)a; (void)b; (void)body; (void)act; fprintf(stderr, "notification: %s\n", t); return 1; }
 void session_broadcast(const struct gx_event *ev) { (void)ev; }
 const struct package *packages_find(const char *id) { (void)id; return NULL; }
+const char *gx_home(void) { return "/home/reader"; }
+bool proc_is_running(const char *pkg_id) { (void)pkg_id; return false; }
 bool powermon_status(struct pm_status *st) { memset(st, 0, sizeof(*st)); st->valid = true; st->percent = 80; return true; }
-bool https_online(void) { return false; }
+int host_task_run_sync;
+uint32_t host_uptime_ms = 3214;
+static bool test_online;
+static const char *served_ini, *served_gxu;      /* "download" mode: what the fake server answers */
+bool https_online(void) { return test_online; }
 /* automatic checks (0.8): never due in this test */
 bool settings_get(const char *k, char *buf, size_t n) { (void)k; if (n) buf[0] = 0; return false; }
 int packages_scan(void) { return 0; }
@@ -89,7 +100,45 @@ void wifi_status(struct wifi_status *st) { memset(st, 0, sizeof(*st)); }
 int wifi_saved_count(void) { return 0; }
 int wifi_background_on(void) { return -1; }
 void wifi_background_off(void) {}
-int https_get(struct https_req *rq) { snprintf(rq->err, sizeof(rq->err), "offline (test)"); return -1; }
+static bool ends_with(const char *s, const char *e) { size_t a = strlen(s), b = strlen(e); return a >= b && !strcmp(s + a - b, e); }
+static char *host_file(const char *path, size_t *len)
+{
+    FILE *f = fopen(path, "rb");
+    if (!f) return NULL;
+    fseek(f, 0, SEEK_END); long n = ftell(f); fseek(f, 0, SEEK_SET);
+    char *b = malloc((size_t)n + 1);
+    if (fread(b, 1, (size_t)n, f) != (size_t)n) { free(b); fclose(f); return NULL; }
+    fclose(f); b[n] = 0; *len = (size_t)n;
+    return b;
+}
+int https_sha256_file(const char *path, char out[65]);
+/* A fake GitHub: the release .ini and the .gxu; everything else 404. */
+int https_get(struct https_req *rq)
+{
+    if (!test_online) { snprintf(rq->err, sizeof(rq->err), "offline (test)"); return -1; }
+    size_t n;
+    if (served_ini && ends_with(rq->url, "/glyphexos-update.ini") && !rq->to_file) {
+        rq->body = host_file(served_ini, &n);
+        rq->body_len = n; rq->status = 200; rq->done = rq->total = (int64_t)n;
+        return rq->body ? 0 : -1;
+    }
+    if (served_gxu && ends_with(rq->url, ".gxu") && rq->to_file) {
+        char *d = host_file(served_gxu, &n);
+        if (!d) return -1;
+        vfs_write_file(rq->to_file, d, n, false);
+        free(d);
+        rq->status = 200; rq->done = rq->total = (int64_t)n;
+        char sum[65];
+        if (rq->sha256 && (https_sha256_file(rq->to_file, sum) < 0 || strcasecmp(sum, rq->sha256))) {
+            snprintf(rq->err, sizeof(rq->err), "checksum mismatch"); return -1;
+        }
+        fprintf(stderr, "fake server: %s -> %s (%zu bytes)\n", rq->url, rq->to_file, n);
+        return 0;
+    }
+    rq->status = 404;
+    snprintf(rq->err, sizeof(rq->err), "404 (test server)");
+    return -1;
+}
 int https_sha256_file(const char *path, char out[65])
 {
     int fd = vfs_open(path, O_RDONLY, 0);
@@ -133,6 +182,8 @@ int main(int argc, char **argv)
     fseeko(img, 0, SEEK_END); root.sectors = (uint64_t)ftello(img) / 512;
     fseeko(dsk, 0, SEEK_END); disk.sectors = (uint64_t)ftello(dsk) / 512;
     update_test_cut_after_commit = argc > 4 && !strcmp(argv[4], "cut");
+    bool download_mode = argc > 6 && !strcmp(argv[4], "download");
+    if (download_mode) { served_ini = argv[5]; served_gxu = argv[6]; }
 
     vfs_init();
     struct ext2_fs *fs;
@@ -156,6 +207,28 @@ int main(int argc, char **argv)
     }
     update_init();
     struct update_info u;
+    if (download_mode) {
+        update_get(&u);
+        CHECK(u.state == UPD_IDLE, "start: state %s (expected idle)", update_state_name(u.state));
+        test_online = true;
+        host_task_run_sync = 1;
+        host_uptime_ms = 226000;                /* the device log: check at 226 s ... */
+        CHECK(update_check(true) == 0, "check started");
+        host_uptime_ms = 229000;                /* ... automatic download 3 s later */
+        update_get(&u);
+        CHECK(u.state == UPD_AVAILABLE, "after the check: state %s (expected available) %s",
+              update_state_name(u.state), u.error);
+        CHECK(update_download() == 0, "download started");
+        update_get(&u);
+        CHECK(u.state == UPD_READY, "after the download: state %s (expected ready) %s",
+              update_state_name(u.state), u.error);
+        /* a second download is refused, the state stays ready */
+        CHECK(update_download() < 0, "nothing more to download");
+        update_get(&u);
+        CHECK(u.state == UPD_READY, "still ready: %s", update_state_name(u.state));
+        test_online = false;
+        host_task_run_sync = 0;
+    }
     update_get(&u);
     CHECK(u.state == UPD_READY, "state %s (expected ready)", update_state_name(u.state));
     char err[200];
