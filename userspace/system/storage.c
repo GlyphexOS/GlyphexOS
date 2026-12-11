@@ -153,8 +153,12 @@ static void walk_dir(struct walk *w, char *path, size_t cap, int depth)
         if (vfs_stat(path, &st) == 0) {
             bool dir = S_ISDIR(st.st_mode);
             if (dir) {
-                /* the virtual file systems, and nothing twice */
-                if (strcmp(path, "/dev") && strcmp(path, "/proc") && strcmp(path, "/lost+found"))
+                /* the virtual file systems, and nothing twice (an encrypted home is
+                 * counted through its open, decrypted view at /home/<user>) */
+                char own[80];
+                ksnprintf(own, sizeof(own), "%s.crypt", gx_home());
+                if (strcmp(path, "/dev") && strcmp(path, "/proc") && strcmp(path, "/lost+found") && strcmp(path, own) &&
+                    strncmp(path, "/mnt/.crypt-", 12))
                     walk_dir(w, path, cap, depth + 1);
             } else if (S_ISREG(st.st_mode)) {
                 w->fn(w, path, &st, false);
