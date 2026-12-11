@@ -5,6 +5,7 @@
  * Browser uses), blocking connections with timeouts over lwIP sockets, and a
  * small job list so Lua can download in the background (gx.net).
  */
+#define URL_MAX 4096                      /* addresses, redirects included */
 #define LOG_TAG "https"
 #include <glyphex/https.h>
 #include <glyphex/kernel.h>
@@ -340,9 +341,9 @@ static int one_request(struct https_req *rq, const char *url, char *location, si
     }
     struct conn *c = conn_open(host, port, tls, rq->err, sizeof(rq->err));
     if (!c) return -1;
-    char *req = malloc(2048);
+    char *req = malloc(URL_MAX + 1024);
     if (!req) { conn_close(c); ksnprintf(rq->err, sizeof(rq->err), "out of memory"); return -1; }
-    int rl = ksnprintf(req, 2048, "GET %s HTTP/1.1\r\nHost: %s\r\nUser-Agent: GlyphexOS/%s (Kobo Clara HD)\r\n"
+    int rl = ksnprintf(req, URL_MAX + 1024, "GET %s HTTP/1.1\r\nHost: %s\r\nUser-Agent: GlyphexOS/%s (Kobo Clara HD)\r\n"
                        "Accept: %s\r\nAccept-Encoding: identity\r\nConnection: close\r\n\r\n",
                        path, host, GLYPHEX_VERSION, rq->accept ? rq->accept : "*/*");
     int ret = -1;
@@ -472,9 +473,10 @@ int https_get(struct https_req *rq)
     rq->status = 0;
     rq->body = NULL;
     rq->body_len = 0;
-    char *url = malloc(1024), *loc = malloc(1024), *part = NULL;
+    /* signed download addresses (GitHub release assets) are ~920 bytes */
+    char *url = malloc(URL_MAX), *loc = malloc(URL_MAX), *part = NULL;
     if (!url || !loc) { free(url); free(loc); ksnprintf(rq->err, sizeof(rq->err), "out of memory"); return -1; }
-    ksnprintf(url, 1024, "%s", rq->url);
+    ksnprintf(url, URL_MAX, "%s", rq->url);
     int ret = -1;
     for (int hop = 0; hop <= MAX_HOPS; hop++) {
         struct sink s = { .rq = rq, .fd = -1 };
@@ -494,22 +496,22 @@ int https_get(struct https_req *rq)
         }
         rq->done = 0;
         free(rq->body); rq->body = NULL; rq->body_len = 0;
-        int r = one_request(rq, url, loc, 1024, &s);
+        int r = one_request(rq, url, loc, URL_MAX, &s);
         unsigned char sum[32];
         mbedtls_sha256_finish(&s.sha, sum);
         mbedtls_sha256_free(&s.sha);
         if (s.fd >= 0) vfs_close(s.fd);
         if (r == 1) {                                    /* redirect */
             if (s.fd >= 0) vfs_unlink(part);
-            if (!strncmp(loc, "http", 4)) ksnprintf(url, 1024, "%s", loc);
+            if (!strncmp(loc, "http", 4)) ksnprintf(url, URL_MAX, "%s", loc);
             else if (loc[0] == '/') {                     /* same host */
                 const char *p = strstr(url, "://");
                 const char *slash = p ? strchr(p + 3, '/') : NULL;
                 size_t keep = slash ? (size_t)(slash - url) : strlen(url);
-                char *nu = malloc(1024);
+                char *nu = malloc(URL_MAX);
                 if (!nu) break;
-                ksnprintf(nu, 1024, "%.*s%s", (int)keep, url, loc);
-                ksnprintf(url, 1024, "%s", nu);
+                ksnprintf(nu, URL_MAX, "%.*s%s", (int)keep, url, loc);
+                ksnprintf(url, URL_MAX, "%s", nu);
                 free(nu);
             } else { ksnprintf(rq->err, sizeof(rq->err), "a redirect the system cannot follow"); break; }
             if (hop == MAX_HOPS) ksnprintf(rq->err, sizeof(rq->err), "too many redirects");

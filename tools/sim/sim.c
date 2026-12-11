@@ -21,6 +21,7 @@
  */
 #define LOG_TAG "gxsim"
 #include <glyphex/kernel.h>
+#include <glyphex/update.h>
 #include <glyphex/paths.h>
 #include <glyphex/reading.h>
 #include "runtime_internal.h"
@@ -570,6 +571,28 @@ int main(int argc, char **argv)
         void bootmenu_preview(const char *error, const char *countdown);
         bootmenu_preview(er, cd);
         screenshot("bootmenu");
+        return 0;
+    }
+
+    if (!strcmp(argv[2], "--update")) {
+        /* Preview the Software update screen: script lines = state, latest, importance, backup(0/1), notice, notes, error */
+        char l[7][600] = { "", "", "", "", "", "", "" };
+        for (int i = 0; i < 7 && fgets(l[i], sizeof(l[i]), script); i++) l[i][strcspn(l[i], "\n")] = 0;
+        struct update_info u;
+        memset(&u, 0, sizeof(u));
+        static const char *const st[] = { "idle", "checking", "up_to_date", "available", "downloading", "ready", "installing", "failed" };
+        for (int i = 0; i < 8; i++) if (!strcmp(l[0], st[i])) u.state = (enum update_state)i;
+        snprintf(u.current, sizeof(u.current), "%s", GLYPHEX_VERSION);
+        snprintf(u.latest, sizeof(u.latest), "%s", l[1]);
+        snprintf(u.importance, sizeof(u.importance), "%s", l[2]);
+        u.backup = l[3][0] == '1';
+        snprintf(u.notice, sizeof(u.notice), "%s", l[4]);
+        snprintf(u.notes, sizeof(u.notes), "%s", l[5]);
+        snprintf(u.error, sizeof(u.error), "%s", l[6]);
+        u.size = 21038771; u.done = u.size * 2 / 5;
+        void update_screen_preview(const struct update_info *u, const char *message);
+        update_screen_preview(&u, "");
+        screenshot("update");
         return 0;
     }
 

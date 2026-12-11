@@ -88,6 +88,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--notes", default=None, help="short release note shown on the devices")
     ap.add_argument("--min-version", default="", help="oldest version that may install this update")
+    ap.add_argument("--base-url", default="https://github.com/GlyphexOS/GlyphexOS/releases/download",
+                    help="where releases are published: <base>/v<version>/<file>")
     a = ap.parse_args()
 
     ver = version()
@@ -121,8 +123,13 @@ def main():
 
     data = gxu.read_bytes()
     name = f"GlyphexOS {ver}" + (f" ({codename()})" if codename() else "")
+    # The download address, always explicit: devices must never work it out from
+    # where the .ini request was redirected to (GitHub's signed per-file
+    # addresses: that is why 0.7.0 could not download 0.8.0). A versioned
+    # release address, so it stays right after newer releases come out.
+    url = f"{a.base_url.rstrip('/')}/v{ver}/{gxu.name}"
     ini = (f"# GlyphexOS update information (read by devices; see docs/updates.md)\n"
-           f"version = {ver}\nname = {name}\nfile = {gxu.name}\nsize = {len(data)}\nsha256 = {sha(data)}\n")
+           f"version = {ver}\nname = {name}\nfile = {gxu.name}\nurl = {url}\nsize = {len(data)}\nsha256 = {sha(data)}\n")
     if a.min_version:
         ini += f"min_version = {a.min_version}\n"
     if short:

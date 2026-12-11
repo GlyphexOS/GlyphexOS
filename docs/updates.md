@@ -25,16 +25,31 @@ system; files of the old list that the new system no longer has are deleted.
 
 ## On the device
 
+System updates are the system's job, not an app's (0.8.1): the
+**Software update** screen is drawn by GlyphexOS itself
+(`userspace/ui/updatescreen.c`, like the boot menu), so it works with any home
+manager and even when packages are broken. It opens from *Settings › Updates
+› Software update* (setting action `update.open`), from the update
+notifications (action `system:update`, `ui.software_update()`), and from the
+boot menu's *Update* button. The App Store only manages apps.
+
 1. **Check** (automatic, see below; or *Settings › Updates › Check now*, or
-   *App Store › Updates*): fetch
+   the Software update screen): fetch
    `https://github.com/GlyphexOS/GlyphexOS/releases/latest/download/glyphexos-update.ini`
    (`update.url` in glyphex.conf overrides it). A newer `version` posts a
-   notification; tapping it opens *App Store › Updates*. The same check looks
+   notification; tapping it opens the Software update screen. The same check looks
    at the App Store's sources (app updates: a notification, or installed
    right away) and fetches the notices (below).
 2. **Download** (by the user, or in the background: setting
    `update.download`): the `.gxu` into `/var/lib/glyphex/update/`, checked
    against the `sha256` of the `.ini`. Needs three times its size free.
+   The address is the `.ini`'s `url =` (tools/mkrelease.py always writes the
+   versioned release address), else the file next to the address that was
+   asked for - **never** derived from where the `.ini` request was
+   redirected (GitHub's signed per-file addresses: 0.7.0 failed exactly so,
+   `update_resolve_url`, tested in tools/tests/update_test.c). Information
+   older than 10 minutes is fetched again first; a failed download is tried
+   three times, fetching the information again in between.
 3. **Install** (asked by the user; battery ≥ 20 % or charging): every package
    stops, a progress screen shows, and
    - each file is read from the `.gxu`, checked against `manifest.txt`

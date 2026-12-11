@@ -173,3 +173,7 @@ int update_notices(struct update_notice *out, int max)
 void update_notice_ack(const char *id) { (void)id; notice_acked = true; }
 int update_status_text(char *b, size_t n) { return snprintf(b, n, "GlyphexOS %s is up to date. Last checked: 5 min ago. Next check in 55 min.", GLYPHEX_VERSION); }
 int update_request_check(void) { return update_check(true); }
+int update_request_download(void) { return update_download(); }
+bool update_install_requested(void) { return false; }
+void update_install_now(void) {}
+void update_screen_run(void) {}       /* the C screen: previewed with gxsim --update */

@@ -686,11 +686,13 @@ void system_restart(void)
 #define PENDING_TOUCH   0x1
 #define PENDING_OFF     0x2
 #define PENDING_RESTART 0x4
+#define PENDING_UPDATE  0x8
 static volatile unsigned pending;
 static void hook_boot_menu(void) { session_request_boot_menu(); }
 static void hook_touch(void) { pending |= PENDING_TOUCH; }
 static void hook_off(void) { pending |= PENDING_OFF; }
 static void hook_restart(void) { pending |= PENDING_RESTART; }
+static void hook_update(void) { pending |= PENDING_UPDATE; }
 
 static void periodic_status(void);
 
@@ -921,10 +923,16 @@ static void deep_sleep(void)
         LOGI("asleep for %d h: powering off", hours);
         system_shutdown("asleep too long");
     }
-    if (r == PM_WAKE_POWER || (r == PM_WAKE_COVER && !cover_closed() && settings_get_int("power.sleep_cover", 1))) {
+    /* 0.8.1: a wake nobody can explain ("other") counts as the power button.
+     * Going straight back to sleep made a press after a long sleep look like
+     * the reader was dead; a spurious wake only costs one screen update (the
+     * reader falls asleep again after the usual idle time). */
+    if (r == PM_WAKE_OTHER) LOGW("woke up for an unknown reason: treated as the power button");
+    if (r == PM_WAKE_POWER || r == PM_WAKE_OTHER ||
+        (r == PM_WAKE_COVER && !cover_closed() && settings_get_int("power.sleep_cover", 1))) {
         asleep_since = 0;
         ignore_power_until = uptime_ms() + 2500;
-        if (r == PM_WAKE_POWER) press_from_sleep = true;           /* holding on must not power off */
+        if (r == PM_WAKE_POWER || r == PM_WAKE_OTHER) press_from_sleep = true;   /* holding on must not power off */
         wifi_resume();
         session_wake();
         return;
@@ -962,6 +970,13 @@ static void session_loop(void)
             runtime_set_system_ui(true);
             update_install_now();
             system_restart();
+        }
+        if (pending & PENDING_UPDATE) {
+            pending &= ~PENDING_UPDATE;
+            runtime_set_system_ui(true);
+            update_screen_run();
+            runtime_set_system_ui(false);
+            if (!update_install_requested()) session_resume_top();
         }
         if (pending & PENDING_TOUCH) {
             pending &= ~PENDING_TOUCH;
@@ -1163,7 +1178,7 @@ void init_main(void *arg)
         runtime_init();
         static const struct settings_hooks hooks = {
             .boot_menu = hook_boot_menu, .touch_test = hook_touch, .power_off = hook_off,
-            .restart = hook_restart,
+            .restart = hook_restart, .update_screen = hook_update,
         };
         settings_set_hooks(&hooks);
         settings_listen(on_setting_changed);

@@ -4,8 +4,9 @@ App Store - apps for GlyphexOS, and GlyphexOS updates (built in).
   Apps        everything in the catalogue (GlyphexOS/apps on GitHub: index.ini,
               apps/<id>.gxa, icons/<id>.png), by category
   Installed   the apps on this Kobo: open, update, remove
-  Updates     GlyphexOS itself (gx.update: check, download, install) and the
-              apps that have a newer version
+  Updates     the apps that have a newer version. GlyphexOS itself is
+              updated by the system (its Software update screen, Settings >
+              Updates): one row here opens it, nothing more (0.8.1)
 
 Sources (docs/sdk/app-repositories.md): the official GlyphexOS repository
 is always first; anyone can host another one (a folder with index.ini on
@@ -468,7 +469,8 @@ end
 
 local function draw_row(it, x, y, w, h)
   S.fill(x, y, w, h, ui.WHITE)
-  local ic = it.app and icon_of(it.app, 88) or (it.pkg and gx.image.icon(it.pkg.id, 88))
+  local ic = it.app and icon_of(it.app, 88) or (it.pkg and gx.image.icon(it.pkg.id, 88)) or
+             (it.sysupdate and ui.icon("download", 88))
   if ic then S.image(ic, x + M, y + (h - 88) // 2, ui.BLACK)
   else S.rrect_outline(x + M, y + (h - 88) // 2, 88, 88, 18, 2, ui.LIGHT) end
   local tx = x + M + 88 + 28
@@ -515,9 +517,9 @@ local function installed_items()
   return items
 end
 
--- Updates tab: GlyphexOS first, then the apps, then what is new and the settings
+-- Updates tab: the apps; then a row that opens the system's own update screen
 local function update_items()
-  local items = { { system = true } }
+  local items = {}
   local inst = installed()
   for _, a in ipairs(catalog) do
     local p = inst[a.id]
@@ -529,80 +531,12 @@ local function update_items()
         right = installing[a.id] and progress_text(a) or "Update", filled = true }
     end
   end
-  items[#items + 1] = { title = "What's new in GlyphexOS " .. gx.version, sub = "The changes of the version you have",
-                        right = "Show", whatsnew = true }
   local u = gx.update.status()
-  items[#items + 1] = { title = "Automatic updates", sub = (u.summary or "") ~= "" and u.summary or "Settings > Updates",
-                        right = "Settings", settings = true }
+  local sys_new = u.state == "available" or u.state == "ready"
+  items[#items + 1] = { title = "GlyphexOS " .. (sys_new and (u.latest .. " is available") or gx.version),
+                        sub = "System updates are done by GlyphexOS itself: Settings > Updates",
+                        right = "Open", filled = sys_new, sysupdate = true }
   return items
-end
-
-local function system_card(x, y, w, h)
-  S.fill(x, y, w, h, ui.WHITE)
-  local u = gx.update.status()
-  S.rrect_outline(x + M - 10, y + 14, w - 2 * M + 20, h - 28, 20, 3, ui.BLACK)
-  local f, fs = ui.font(32, true), ui.font(24)
-  S.text(x + M + 16, y + 36, "GlyphexOS " .. u.current, f)
-  local line, sub
-  local s = u.state
-  if s == "checking" then line = "Looking for a new version…"
-  elseif s == "available" then
-    line = "GlyphexOS " .. u.latest .. (u.importance == "critical" and " - important update" or
-           u.importance == "recommended" and " (recommended)" or "") .. " is available"
-    if u.importance == "critical" then line = "Important: GlyphexOS " .. u.latest end
-    sub = ((u.backup and "Back up your files first. ") or "") .. ((u.notice ~= "" and u.notice) or u.notes)
-  elseif s == "downloading" then
-    line = "Downloading " .. u.latest .. "…" .. (u.size > 0 and string.format("  %d%%", math.floor(100 * u.done / u.size)) or "")
-  elseif s == "ready" then line = "GlyphexOS " .. u.latest .. " is ready to install"
-    sub = (u.backup and "Back up your files first (USB or FTP). " or "") .. ((u.notice ~= "" and u.notice) or
-          "Installing takes about a minute; the reader restarts. Books, apps and settings stay.")
-  elseif s == "installing" then line = "Installing…"
-  elseif s == "up_to_date" then line = "Up to date"; sub = u.last_check > 0 and ("Checked " .. ui.time_ago(u.last_check)) or nil
-    if u.wifi_for_check then sub = (sub and (sub .. "  ·  ") or "") .. "Wi-Fi was on for the check" end
-  elseif s == "failed" then line = "Could not check for updates"; sub = u.error
-  else line = "Tap to check for a new version"; sub = u.last_check > 0 and ("Last checked " .. ui.time_ago(u.last_check)) or nil end
-  S.text_ellipsis(x + M + 16, y + 84, line, ui.font(28), w - 2 * M - 300, ui.BLACK)
-  if sub and sub ~= "" then S.text_wrap(x + M + 16, y + 124, sub, fs, w - 2 * M - 300, 2, 2, ui.DARK) end
-  local label = (s == "available" or (s == "failed" and u.latest ~= "" and gx.update.compare(u.latest, u.current) > 0)) and "Download"
-                or s == "ready" and "Install now" or (s == "checking" or s == "downloading" or s == "installing") and ""
-                or "Check now"
-  if label ~= "" then
-    local bw = ui.font(26, true):width(label) + 56
-    local bx = x + w - M - 16 - bw
-    S.rrect(bx, y + (h - 72) // 2, bw, 72, 36, ui.BLACK)
-    S.text(bx + 28, y + (h - ui.font(26, true):height()) // 2, label, ui.font(26, true), ui.WHITE)
-  end
-  return label
-end
-
-local function system_action()
-  local u = gx.update.status()
-  local s = u.state
-  if s == "available" or (s == "failed" and u.latest ~= "" and gx.update.compare(u.latest, u.current) > 0) then
-    if not gx.net.online() then ui.toast("Connect to Wi-Fi first", 2500) return end
-    gx.update.download()
-  elseif s == "ready" then
-    ui.dialog{ title = "Install GlyphexOS " .. u.latest .. "?",
-      text = (u.backup and ("This release asks you to back up first: connect the reader to a computer (USB) or use " ..
-             "FTP and copy your home folder. " .. ((u.notice ~= "" and (u.notice .. " ")) or "")) or "") ..
-             "Every app closes, the update is installed (about a minute) and the reader restarts. Your books, apps, " ..
-             "notes and settings are kept. Do not switch the reader off while it updates.",
-      buttons = { { label = "Later" }, { label = "Install", on_tap = function()
-        local ok, err = gx.update.install()
-        if not ok then ui.dialog{ title = "Not now", text = tostring(err), buttons = { { label = "OK" } } } end
-      end } } }
-    return
-  elseif s ~= "checking" and s ~= "downloading" and s ~= "installing" then
-    if not gx.net.online() then
-      -- the system can switch Wi-Fi on for a check (Settings > Updates)
-      local ok = gx.settings and gx.settings.action and gx.settings.action("update.check_now")
-      ui.toast(ok and "Checking: Wi-Fi is switched on for it" or "Connect to Wi-Fi to check for updates", 2500)
-      return
-    end
-    gx.update.check()
-    load_catalog(true)
-  end
-  ui.after(300, function() show_tab(tab, "keep") end)
 end
 
 -- ---------------------------------------------------------------- sources screen
@@ -693,9 +627,7 @@ function Tabs:draw_self()
     local f = ui.font(28, i == tab)
     local label = n
     if i == 3 then
-      local c = #update_items() - 1
-      local u = gx.update.status()
-      if u.state == "available" or u.state == "ready" then c = c + 1 end
+      local c = #update_items() - 1          -- the apps (the last row is the system's)
       if c > 0 then label = n .. " (" .. c .. ")" end
     end
     S.text((i - 1) * tw + (tw - f:width(label)) // 2, self.y + 22, label, f, i == tab and ui.BLACK or ui.DARK)
@@ -739,7 +671,7 @@ function show_tab(i, kind)
   root = ui.View{ x = 0, y = 0, w = W, h = H, bg = ui.WHITE }
   header = root:add(ui.Header{ title = "App Store", back = false,
     actions = { { label = "Sources", fn = function() sources_screen() end },
-                { icon = "refresh", fn = function() load_catalog(); if tab == 3 then system_action() end end } } })
+                { icon = "refresh", fn = function() load_catalog() end } } })
   tabs = root:add(Tabs{ x = 0, y = 112, w = W, h = 76 })
   local top = 112 + 76
   if tab == 1 then
@@ -769,18 +701,12 @@ function show_tab(i, kind)
   top = top + CAT_H
   list = root:add(ui.Pager{ x = 0, y = top, w = W, h = H - top, item_h = 140, items = current_items(),
     draw_item = function(_, it, x, y, w, h)
-      if it.system then return system_card(x, y, w, h) end
+      if it.system then return end
       draw_row(it, x, y, w, h)
     end,
     on_item = function(_, it)
-      if it.system then system_action() return end
-      if it.whatsnew then ui.whats_new{ to = gx.version, only = true } return end
-      if it.settings then
-        ui.dialog{ title = "Automatic updates", text = (it.sub or "") .. "\n\nHow often GlyphexOS checks, whether it may " ..
-          "switch Wi-Fi on for it, after waking up, automatic app updates and notices: Settings > Updates in the home " ..
-          "screen.", buttons = { { label = "OK" } } }
-        return
-      end
+      if it.sysupdate then ui.software_update() return end
+
       if it.state == "installing" then return end
       if tab == 3 and it.app then install(it.app) return end
       if (it.right == "Update") and it.app and tab ~= 1 then install(it.app) return end
@@ -794,21 +720,15 @@ function show_tab(i, kind)
   ui.redraw_all(kind == nil and "full" or (kind == "keep" and "text") or kind)
 end
 
--- the Updates tab follows a download or install while it is open
-ui.every(1500, function()
-  local s = gx.update.status().state
-  if tab == 3 and (s == "checking" or s == "downloading") and ui.screen_depth() == 0 and list then list:redraw("text") end
-end)
 
 load_repos()
 load_origins()
 show_tab(tab)
 load_catalog(true)
 if ARG:match("^whatsnew") then
-  -- from the "updated" notification: the notes since the version before (if not shown yet), else this version's
+  -- old (0.8.0) "updated" notifications pointed here
   if not ui.check_whats_new() then ui.whats_new{ to = gx.version, only = true } end
 end
-if tab == 3 and gx.update.status().state == "idle" and gx.net.online() then gx.update.check() end
 
 ui.run{
   on_async = on_async,

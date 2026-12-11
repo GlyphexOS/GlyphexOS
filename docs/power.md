@@ -112,7 +112,20 @@ needs a resume path through the boot ROM and is a later step. STOP mode
 already removes the ~290 mW idle floor; the expected draw is a few mW
 (weeks of standby). A marker file (`/var/lib/glyphex/sleeping`) reports a
 sleep that never woke up at the next boot; `power.deep_sleep = 0` falls back to
-light sleep. Not yet verified on the device.
+light sleep.
+
+**Waking (0.8.1).** Measured on the device (logs 2026-12-11): STOP works for
+hours (a 4 h 25 min sleep, 397 watchdog guard alarms, ~15 mA average - far
+from the few mW expected: the next power target). But a wake that the code
+could not attribute (no GPIO status bit, button already up: "other") sent
+the reader straight back to sleep, so a press after a long sleep looked like
+nothing happened; people then hold the button and the PMIC cuts the power
+after 10 s (power-off history bit 0), and plugging the charger in powers it
+on again (power-on history bit 2). Since 0.8.1: every wake that is not the
+sleep's own alarm wakes the reader; the power key wakes on both edges; the
+reader does not go to sleep while the key is down; the watchdog guard is
+15 s / 40 s (was 40 s / 90 s); the wake line logs GPIO5_ISR, the key level
+and SNVS_LPSR.
 
 ## Battery learning (0.4.0)
 

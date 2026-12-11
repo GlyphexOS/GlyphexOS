@@ -30,13 +30,25 @@ local function ago(t)
 end
 ui.time_ago = ago
 
+--- ui.software_update(): the system's Software update screen (drawn by
+--- GlyphexOS itself; check, download, install).
+function ui.software_update()
+  local ok, err = gx.settings.action("update.open")
+  if not ok then ui.toast(err or "The update screen is not available", 3000) end
+end
+
 local function run_action(n)
   local a = n and n.action
   if not a or a == "" then return end
   local id, arg = a:match("^app:(%S+)%s*(.*)$")
   if id then
     ui.launch(id, arg or "")
+    return
   end
+  -- the system's own screens (0.8.1): GlyphexOS updates are not an app's job
+  local sys = a:match("^system:(%S+)")
+  if sys == "update" then ui.software_update()
+  elseif sys == "whatsnew" and ui.whats_new then ui.whats_new{ to = gx.version, only = true } end
 end
 
 -- ---------------------------------------------------------------- the list

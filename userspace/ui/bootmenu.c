@@ -31,6 +31,7 @@ void system_restart(void) __attribute__((noreturn));
 #include <glyphex/wifi.h>
 #include <glyphex/ftp.h>
 #include <glyphex/usbms.h>
+#include <glyphex/update.h>
 
 #include <string.h>
 
@@ -48,7 +49,7 @@ void panic_note_stable(void);
 static struct rect cards[8];
 static const struct package *card_pkg[8];
 static int ncards;
-static struct rect btn_hw, btn_off, btn_usb, btn_wifi;
+static struct rect btn_hw, btn_off, btn_usb, btn_wifi, btn_upd;
 static int conn_y;                       /* the "logs" status line */
 
 static const struct pfont *F(int size, bool bold) { return gfx_font("sans", size, bold); }
@@ -218,10 +219,13 @@ static void draw(const char *error, const char *def_id, const char *countdown)
     conn_y = h - 430;
     btn_usb = (struct rect){ M, h - 370, (w - 2 * M - 30) / 2, 110 };
     btn_wifi = (struct rect){ btn_usb.x + btn_usb.w + 30, h - 370, w - 2 * M - 30 - btn_usb.w, 110 };
-    btn_hw = (struct rect){ M, h - 220, (w - 2 * M - 30) * 6 / 10, 110 };
-    btn_off = (struct rect){ btn_hw.x + btn_hw.w + 30, h - 220, w - 2 * M - 30 - btn_hw.w, 110 };
+    int bw3 = (w - 2 * M - 40) / 3;
+    btn_hw = (struct rect){ M, h - 220, bw3, 110 };
+    btn_upd = (struct rect){ M + bw3 + 20, h - 220, bw3, 110 };
+    btn_off = (struct rect){ M + 2 * (bw3 + 20), h - 220, w - 2 * M - 2 * (bw3 + 20), 110 };
     draw_connections();
-    button(&btn_hw, "Hardware status", false);
+    button(&btn_hw, "Hardware", false);
+    button(&btn_upd, "Update", false);
     button(&btn_off, "Power off", false);
     center(h - 84, F(20, false), "Logs: /var/log on the SD card  ·  Hold the power button to switch off", 0x55);
 }
@@ -365,8 +369,21 @@ const struct package *bootmenu_run(bool allow_autostart, const char *error)
             fb_refresh(FB_TEXT);
             continue;
         }
+        if (hit(&btn_upd, ev.x, ev.y)) {
+            /* the system's own update screen: works even when no home manager starts */
+            button(&btn_upd, "Update", true);
+            fb_refresh_sync(FB_FAST);
+            update_screen_run();
+            if (update_install_requested()) {
+                update_install_now();                     /* restarts on success */
+                system_restart();
+            }
+            draw(error, def_id[0] ? def_id : NULL, "");
+            fb_refresh_sync(FB_FULL);
+            continue;
+        }
         if (hit(&btn_hw, ev.x, ev.y)) {
-            button(&btn_hw, "Hardware status", true);
+            button(&btn_hw, "Hardware", true);
             fb_refresh_sync(FB_FAST);
             hwstatus_screen();
             draw(error, def_id[0] ? def_id : NULL, "");

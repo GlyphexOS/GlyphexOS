@@ -238,7 +238,11 @@ function ui.show_notices()
   end
   if n.action and n.action ~= "" then
     buttons[#buttons + 1] = ui.Button{ x = x + 40, y = y + h - 136, w = bw, h = 96, label = "Details", style = "outline",
-      action = function() done(); local id, arg = n.action:match("^app:(%S+)%s*(.*)$"); if id then ui.launch(id, arg) end end }
+      action = function()
+        done()
+        local id, arg = n.action:match("^app:(%S+)%s*(.*)$")
+        if id then ui.launch(id, arg) elseif n.action == "system:update" then ui.software_update() end
+      end }
   end
   buttons[#buttons + 1] = ui.Button{ x = x + w - 40 - bw, y = y + h - 136, w = bw, h = 96, label = "OK", style = "filled",
                                      action = done }

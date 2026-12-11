@@ -62,6 +62,12 @@ void update_on_wake(void);               /* the reader woke up: check if it is t
 void update_before_sleep(void);          /* going to sleep: stop a background check, Wi-Fi off */
 int  update_check(bool by_user);         /* starts a check in the background */
 int  update_request_check(void);         /* "Check now": at once if online, else Wi-Fi on for it; <0 impossible */
+int  update_request_download(void);      /* "Download": the same, then downloads (Wi-Fi stays on until done) */
+/* The address of the update file: the .ini's `url`, else next to the .ini at
+ * the address asked for (never the redirected one). */
+void update_resolve_url(const char *ini_url, const char *request_url, const char *file, char *out, size_t n);
+/* The system's Software update screen (userspace/ui/updatescreen.c, init task). */
+void update_screen_run(void);
 int  update_download(void);              /* starts downloading the available update */
 int  update_request_install(char *err, size_t errlen);   /* asks the init task to install */
 bool update_install_requested(void);
