@@ -4,8 +4,11 @@
  * Lists the installed home managers (.gxa files in ~/Homes). The first boot waits
  * for a choice; later boots count down and start the default one (tap to
  * stay). If a home manager stops with an error the system comes back here
- * and shows the error. Also: hardware status (with the touch test) and
- * power off. Drawn in C so it works even when every package is broken.
+ * and shows the error. Also: hardware status (with the touch test), power
+ * off, and the logs: "Connect to computer" shares the card over USB, and
+ * Wi-Fi + FTP serve it over the network (address shown). Drawn in C so it
+ * works even when every package is broken, and reachable after any crash
+ * (safe mode after crashes while starting, userspace/panic_hooks.c).
  */
 #define LOG_TAG "bootmenu"
 void system_restart(void) __attribute__((noreturn));
@@ -25,10 +28,18 @@ void system_restart(void) __attribute__((noreturn));
 #include <glyphex/kprintf.h>
 #include <glyphex/time.h>
 #include <glyphex/kernel.h>
+#include <glyphex/wifi.h>
+#include <glyphex/ftp.h>
+#include <glyphex/usbms.h>
 
 #include <string.h>
 
 void system_shutdown(const char *why) __attribute__((noreturn));
+/* userspace/init.c */
+int  system_usb_state(void);
+void system_usb_share(void);
+bool system_safe_mode(void);
+void panic_note_stable(void);
 
 #define M        48
 #define CARD_H   164
@@ -37,7 +48,8 @@ void system_shutdown(const char *why) __attribute__((noreturn));
 static struct rect cards[8];
 static const struct package *card_pkg[8];
 static int ncards;
-static struct rect btn_hw, btn_off;
+static struct rect btn_hw, btn_off, btn_usb, btn_wifi;
+static int conn_y;                       /* the "logs" status line */
 
 static const struct pfont *F(int size, bool bold) { return gfx_font("sans", size, bold); }
 
@@ -86,6 +98,68 @@ static void draw_card(int i, bool pressed, const char *def_id)
     if (p->valid && p->description[0]) gfx_text_ellipsis(tx, y, fs, p->description, tw, pressed ? fg : 0x55);
 }
 
+/* The logs, without opening the reader: USB cable or Wi-Fi + FTP. */
+static char conn_line[160];
+static int conn_usb = -1;
+
+static void conn_text(char *b, size_t n, int usb)
+{
+    struct wifi_status ws;
+    wifi_status(&ws);
+    char ftp[80] = "";
+    if (ws.state == WIFI_CONNECTED && ftp_running()) {
+        char ip[20];
+        wifi_format_ip(ws.ip, ip, sizeof(ip));
+        int port = config_get_int("ftp.port", 21);
+        if (port == 21) ksnprintf(ftp, sizeof(ftp), "FTP: ftp://%s", ip);
+        else ksnprintf(ftp, sizeof(ftp), "FTP: ftp://%s:%d", ip, port);
+    }
+    const char *u = usb == USBC_HOST ? "Computer connected" : usb == USBC_POWER ? "Cable in (charger?)" :
+                    usb == USBC_SHARED ? "Card shared" : "No USB cable";
+    if (ftp[0]) ksnprintf(b, n, "%s  ·  %s (logs in /var/log)", u, ftp);
+    else if (system_safe_mode()) ksnprintf(b, n, "%s  ·  Wi-Fi is off in safe mode", u);
+    else if (ws.enabled && ws.state == WIFI_CONNECTED) ksnprintf(b, n, "%s  ·  Wi-Fi on, FTP off (Settings > Wi-Fi & FTP)", u);
+    else if (ws.enabled) ksnprintf(b, n, "%s  ·  Wi-Fi: %s", u, ws.step[0] ? ws.step : "connecting…");
+    else ksnprintf(b, n, "%s  ·  Wi-Fi off", u);
+}
+
+static void draw_connections(void)
+{
+    int w = fb_width();
+    conn_usb = system_usb_state();
+    conn_text(conn_line, sizeof(conn_line), conn_usb);
+    fb_fill_rect(0, conn_y - 6, w, 50, GRAY_WHITE);
+    const struct pfont *f = F(24, false);
+    gfx_text_ellipsis(M, conn_y, f, conn_line, w - 2 * M, GRAY_BLACK);
+    struct wifi_status ws;
+    wifi_status(&ws);
+    bool can_usb = conn_usb == USBC_HOST;
+    gfx_fill_rrect(btn_usb.x, btn_usb.y, btn_usb.w, btn_usb.h, 18, GRAY_WHITE);
+    gfx_rrect(btn_usb.x, btn_usb.y, btn_usb.w, btn_usb.h, 18, can_usb ? 4 : 2, can_usb ? GRAY_BLACK : 0x99);
+    const struct pfont *fb = F(30, true);
+    const char *ul = can_usb ? "Connect to computer" : "USB: plug in cable";
+    gfx_text(btn_usb.x + (btn_usb.w - gfx_text_width(fb, ul)) / 2, btn_usb.y + (btn_usb.h - gfx_line_height(fb)) / 2,
+             fb, ul, can_usb ? GRAY_BLACK : 0x77);
+    bool wifi_on = ws.enabled && !wifi_background();
+    const char *wl = system_safe_mode() ? "Wi-Fi: safe mode" : wifi_on ? "Wi-Fi + FTP: on" : "Wi-Fi + FTP: off";
+    gfx_fill_rrect(btn_wifi.x, btn_wifi.y, btn_wifi.w, btn_wifi.h, 18, wifi_on ? GRAY_BLACK : GRAY_WHITE);
+    gfx_rrect(btn_wifi.x, btn_wifi.y, btn_wifi.w, btn_wifi.h, 18, system_safe_mode() ? 2 : 4,
+              system_safe_mode() ? 0x99 : GRAY_BLACK);
+    gfx_text(btn_wifi.x + (btn_wifi.w - gfx_text_width(fb, wl)) / 2, btn_wifi.y + (btn_wifi.h - gfx_line_height(fb)) / 2,
+             fb, wl, wifi_on ? GRAY_WHITE : system_safe_mode() ? 0x77 : GRAY_BLACK);
+}
+
+/* Redraw the connection row when something changed (cable, Wi-Fi, FTP). */
+static void update_connections(void)
+{
+    int usb = system_usb_state();
+    char line[160];
+    conn_text(line, sizeof(line), usb);
+    if (usb == conn_usb && !strcmp(line, conn_line)) return;
+    draw_connections();
+    fb_refresh(FB_TEXT);
+}
+
 static void draw(const char *error, const char *def_id, const char *countdown)
 {
     int w = fb_width(), h = fb_height();
@@ -110,12 +184,15 @@ static void draw(const char *error, const char *def_id, const char *countdown)
 
     int y = 290;
     if (error && error[0]) {
+        bool safe = !strncmp(error, "SAFE MODE: ", 11);
+        const char *etext = safe ? error + 11 : error;
         const struct pfont *fe = F(24, false), *fb = F(28, true);
-        int lines = gfx_text_wrap(0, 0, fe, error, w - 2 * M - 48, 6, 2, 0, false);
+        int lines = gfx_text_wrap(0, 0, fe, etext, w - 2 * M - 48, 6, 2, 0, false);
         int bh = 24 + gfx_line_height(fb) + 8 + lines * (gfx_line_height(fe) + 2) + 20;
         gfx_fill_rrect(M, y, w - 2 * M, bh, 16, GRAY_BLACK);
-        gfx_text(M + 24, y + 20, fb, "The home manager stopped with an error", GRAY_WHITE);
-        gfx_text_wrap(M + 24, y + 24 + gfx_line_height(fb) + 8, fe, error, w - 2 * M - 48, 6, 2, GRAY_WHITE, true);
+        gfx_text(M + 24, y + 20, fb, !safe ? "The home manager stopped with an error" :
+                 "Safe mode: GlyphexOS crashed while starting", GRAY_WHITE);
+        gfx_text_wrap(M + 24, y + 24 + gfx_line_height(fb) + 8, fe, etext, w - 2 * M - 48, 6, 2, GRAY_WHITE, true);
         y += bh + 28;
     }
     gfx_text(M, y, F(32, true), "Choose a home manager", GRAY_BLACK);
@@ -124,7 +201,7 @@ static void draw(const char *error, const char *def_id, const char *countdown)
     for (int i = 0; i < packages_count() && ncards < 8; i++) {
         const struct package *p = packages_at(i);
         if (p->type != PKG_HOME) continue;
-        if (y + CARD_H > h - 330) break;
+        if (y + CARD_H > h - 520) break;
         cards[ncards] = (struct rect){ M, y, w - 2 * M, CARD_H };
         card_pkg[ncards] = p;
         draw_card(ncards, false, def_id);
@@ -137,9 +214,13 @@ static void draw(const char *error, const char *def_id, const char *countdown)
                       "/home/reader/Homes on the SD card.", w - 2 * M, 4, 4, GRAY_BLACK, true);
     }
     if (countdown && countdown[0])
-        center(h - 290, F(28, true), countdown, GRAY_BLACK);
+        center(h - 490, F(28, true), countdown, GRAY_BLACK);
+    conn_y = h - 430;
+    btn_usb = (struct rect){ M, h - 370, (w - 2 * M - 30) / 2, 110 };
+    btn_wifi = (struct rect){ btn_usb.x + btn_usb.w + 30, h - 370, w - 2 * M - 30 - btn_usb.w, 110 };
     btn_hw = (struct rect){ M, h - 220, (w - 2 * M - 30) * 6 / 10, 110 };
     btn_off = (struct rect){ btn_hw.x + btn_hw.w + 30, h - 220, w - 2 * M - 30 - btn_hw.w, 110 };
+    draw_connections();
     button(&btn_hw, "Hardware status", false);
     button(&btn_off, "Power off", false);
     center(h - 84, F(20, false), "Logs: /var/log on the SD card  ·  Hold the power button to switch off", 0x55);
@@ -224,11 +305,13 @@ const struct package *bootmenu_run(bool allow_autostart, const char *error)
                 shown = left;
                 ksnprintf(cd, sizeof(cd), "Starting %s in %d s  ·  tap anywhere to stay here", def->name, left);
                 int h = fb_height();
-                fb_fill_rect(0, h - 296, fb_width(), 56, GRAY_WHITE);
-                center(h - 290, F(28, true), cd, GRAY_BLACK);
+                fb_fill_rect(0, h - 496, fb_width(), 56, GRAY_WHITE);
+                center(h - 490, F(28, true), cd, GRAY_BLACK);
                 fb_refresh(FB_TEXT);
             }
         }
+        panic_note_stable();
+        update_connections();
         if (!got) continue;
         if (ev.type == EV_POWER_LONG) system_shutdown("power button held");
         if (ev.type == EV_POWER_RESTART) system_restart();
@@ -237,8 +320,8 @@ const struct package *bootmenu_run(bool allow_autostart, const char *error)
         if (counting) {                               /* any tap stops the countdown */
             counting = false;
             int h = fb_height();
-            fb_fill_rect(0, h - 296, fb_width(), 56, GRAY_WHITE);
-            center(h - 290, F(28, true), "Countdown stopped. Tap a home manager to start it.", GRAY_BLACK);
+            fb_fill_rect(0, h - 496, fb_width(), 56, GRAY_WHITE);
+            center(h - 490, F(28, true), "Countdown stopped. Tap a home manager to start it.", GRAY_BLACK);
             fb_refresh(FB_TEXT);
         }
         for (int i = 0; i < ncards; i++) {
@@ -253,6 +336,34 @@ const struct package *bootmenu_run(bool allow_autostart, const char *error)
             char err[96];
             if (settings_set("system.home", p->id, err, sizeof(err)) < 0) LOGW("%s", err);
             return p;
+        }
+        if (hit(&btn_usb, ev.x, ev.y) && system_usb_state() == USBC_HOST) {
+            LOGI("boot menu: sharing the card over USB");
+            system_usb_share();
+            draw(error, def_id[0] ? def_id : NULL, "");
+            fb_refresh_sync(FB_FULL);
+            continue;
+        }
+        if (hit(&btn_wifi, ev.x, ev.y) && !system_safe_mode()) {
+            struct wifi_status ws;
+            wifi_status(&ws);
+            bool on = !(ws.enabled && !wifi_background());
+            char err[96];
+            LOGI("boot menu: Wi-Fi %s", on ? "on" : "off");
+            if (on && !wifi_saved_count()) {
+                ksnprintf(conn_line, sizeof(conn_line), "No saved Wi-Fi network: add one in the home manager first");
+                fb_fill_rect(0, conn_y - 6, fb_width(), 50, GRAY_WHITE);
+                gfx_text_ellipsis(M, conn_y, F(24, true), conn_line, fb_width() - 2 * M, GRAY_BLACK);
+                fb_refresh(FB_TEXT);
+                continue;
+            }
+            if (settings_set("wifi.enabled", on ? "1" : "0", err, sizeof(err)) < 0) LOGW("%s", err);
+            /* FTP follows Wi-Fi unless the user said otherwise: for logs, make sure it runs */
+            if (on && !strcmp(config_get("ftp.mode", "follow"), "stay_off"))
+                settings_set("ftp.enabled", "1", err, sizeof(err));
+            draw_connections();
+            fb_refresh(FB_TEXT);
+            continue;
         }
         if (hit(&btn_hw, ev.x, ev.y)) {
             button(&btn_hw, "Hardware status", true);

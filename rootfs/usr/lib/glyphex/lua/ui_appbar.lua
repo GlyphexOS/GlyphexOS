@@ -14,6 +14,11 @@ layouts keep working and simply get ui.H = screen height - ui.BAR_H.
                         the background). Default: on_quit, then gx.exit()
   ui.exit_app()         what Back does
   ui.set_topbar_title(s) text next to Back (default: the app's name)
+  ui.set_fullscreen(on) the app takes the whole screen (a page of a book):
+                        the bar is hidden, y = 0 is the screen's top and
+                        ui.H the full height. A screen pushed with
+                        `fullscreen = true` (ui.push_screen) switches it on
+                        while it is on top and off again when it is popped.
 
 An app chooses with 'topbar = no' in manifest.ini (it then draws on the
 whole screen and must offer its own way out).
@@ -23,6 +28,8 @@ local ui = package.loaded.ui
 local S = gx.screen
 
 ui.on_exit = nil
+ui.fullscreen = false
+function ui.set_fullscreen(on) end            -- apps without the bar: always the whole screen
 
 --- Close the app: the app may veto (ui.on_exit), then it saves (on_quit).
 function ui.exit_app()
@@ -42,7 +49,7 @@ local M = 40
 local function unclipped(fn, ...)
   S.set_viewport(0, true)
   local ok, err = pcall(fn, ...)
-  S.set_viewport(BAR_H, true)
+  S.set_viewport(ui.fullscreen and 0 or BAR_H, true)
   if not ok then error(err, 0) end
 end
 ui.draw_unclipped = unclipped
@@ -59,7 +66,7 @@ function Bar:init()
   self.status.parent = self
   -- the cluster redraws itself (Wi-Fi tap, bell): always outside the app's area
   local st = self.status
-  st.draw = function(v) unclipped(ui.View.draw, v) end
+  st.draw = function(v) if not ui.fullscreen then unclipped(ui.View.draw, v) end end
   self.children = { st }
 end
 
@@ -80,7 +87,7 @@ function Bar:draw_self()
   self:draw_back(false)
 end
 
-function Bar:draw() unclipped(ui.View.draw, self) end
+function Bar:draw() if not ui.fullscreen then unclipped(ui.View.draw, self) end end
 
 function Bar:redraw(kind)
   self:draw()
@@ -92,8 +99,19 @@ ui.topbar = bar
 
 function ui.set_topbar_title(t)
   bar.title = t or gx.package.name or ""
+  if ui.fullscreen then return end
   unclipped(Bar.draw_back, bar, false)
   ui.request_refresh("text")
+end
+
+function ui.set_fullscreen(on)
+  on = on and true or false
+  if on == ui.fullscreen then return end
+  ui.fullscreen = on
+  S.set_viewport(on and 0 or BAR_H)                -- drawing and touches
+  ui.H = on and ui.SCREEN_H or (ui.SCREEN_H - BAR_H)
+  ui.banner_y = on and 12 or ui.banner_y
+  if not on then bar:draw(); ui.request_refresh("text") end
 end
 
 -- Popovers the bar opens (light, battery, notifications) are app overlays:
@@ -118,6 +136,7 @@ local minute_armed = false
 
 --- Called by ui.run before the first event.
 function ui.topbar_start()
+  if ui.fullscreen then return end
   bar:draw()
   ui.request_refresh("text")
   if not minute_armed then
@@ -129,6 +148,10 @@ end
 --- Called for every event by ui.run: true if the bar took it.
 function ui.topbar_event(ev, handlers)
   local t = ev.type
+  if ui.fullscreen then
+    if t == "wifi" and not handlers.on_wifi then ui.wifi_event(ev.what) end
+    return false
+  end
   if t == "tap" or t == "long_press" then
     if ev.y < 0 then
       if t == "tap" then bar_tap(ev.x, ev.y + BAR_H) end

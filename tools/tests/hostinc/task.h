@@ -8,4 +8,5 @@ static inline uint32_t ulTaskNotifyTake(BaseType_t c, TickType_t t) { (void)c; (
 static inline void xTaskNotifyGive(TaskHandle_t h) { (void)h; }
 static inline void vTaskDelay(TickType_t t) { (void)t; }
 static inline void vTaskDelete(TaskHandle_t h) { (void)h; }
+static inline TaskHandle_t xTaskGetCurrentTaskHandle(void) { return 0; }   /* fb.c viewports: one task */
 #endif

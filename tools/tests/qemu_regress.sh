@@ -9,6 +9,7 @@ REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$REPO"
 make -s QEMU=1 >/dev/null
 make -s image >/dev/null
+make -s -C tools/tests nativetest >/dev/null
 SD=build/qemu-regress-sd.img
 P1=build/qemu-regress-p1.img
 cp build/glyphex-sdcard.img "$SD"
@@ -30,6 +31,11 @@ dcat() { debugfs -R "cat $1" "$P1" 2>/dev/null > build/regress-cat.txt || true; 
 first_line_has() { dcat "$1"; head -1 build/regress-cat.txt | grep -q "$2"; }
 boot() { tools/run-qemu.sh "$SD" "$1" > "build/qemu-boot$2.log" 2>&1 || true; }
 
+# the native-loader fixture into ~/Apps (the image has no apps)
+extract
+debugfs -w -R "write build/tests/nativetest.gxa /home/reader/Apps/nativetest.gxa" "$P1" >/dev/null 2>&1
+inject
+
 boot 240 1
 grep -q "bring-up finished" build/qemu-boot1.log || fail "boot 1 did not finish"
 grep -q "root grow: filesystem grown" build/qemu-boot1.log || fail "boot 1 did not grow the root file system to the card"
@@ -41,9 +47,9 @@ grep -q "runtime self-test: PASSED" build/qemu-boot1.log || {
     grep -E "runtime|E " build/qemu-boot1.log | tail -20
     fail "runtime self-test (Atrium headless on ARM) did not pass"
 }
-grep -q "native: loaded web.so" build/qemu-boot1.log || fail "the Browser's native library web.so was not loaded"
-grep -q "scripts not run" build/qemu-boot1.log || fail "the Browser did not lay out its self-test page"
-echo "runtime self-test OK (incl. Browser native library)"
+grep -q "native: loaded nativetest.so" build/qemu-boot1.log || fail "the test package's nativetest.so was not loaded"
+grep -q "nativetest: add(2, 3) = 5, strlen = 7" build/qemu-boot1.log || fail "the native test library did not run"
+echo "runtime self-test OK (incl. a native library)"
 
 set_conf "debug.crash_test = 1"
 boot 30 2

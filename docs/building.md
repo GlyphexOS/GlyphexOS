@@ -125,13 +125,18 @@ console.uart = 1           # mirror the log to UART1
 debug.crash_test = 0       # 1 = deliberately crash after bring-up (tests crash reports)
 ```
 
-## Images, apps and releases (0.7.0)
+## Images, apps and releases (0.8.0)
 
 - `make image` builds a card with the system and the built-in packages
-  (Atrium, Lectern, Files, App Store, Setup). Apps come from the App Store;
-  `make image WITH_APPS=1` also puts every app of `packages/` into `~/Apps`
-  (development, or before the apps repository is published).
+  (Atrium, Lectern, App Store, Setup). Never apps: they come from the App
+  Store.
+- Apps live in their own repository, GlyphexOS/apps, cloned next to this
+  one (`../GlyphexOS-apps`): sources in `src/<app>`, QuickJS and libolm in
+  its `third_party/`. `make` there builds the native libraries against this
+  checkout (headers, mbedTLS, `build/gen/ksyms.c`) and checks every symbol
+  with `tools/check-native-syms.py`; `make repo` regenerates the catalogue
+  devices read (`index.ini`, `apps/`, `icons/`) with `tools/mkappsrepo.py`.
 - `make release` builds a system update (`build/release/`, see
-  docs/updates.md) and the App Store repository (`build/apps-repo/`, see
-  docs/sdk/app-repositories.md).
+  docs/updates.md). `tools/publish.sh` does both and commits the apps
+  repository.
 - `make test` includes the updater test (`tools/tests/update_test.c`).

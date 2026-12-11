@@ -73,13 +73,21 @@ def pack(d, out=None):
     files = sorted(p for p in d.rglob("*") if p.is_file() and not any(
         part.startswith(".") or part == "native" for part in p.relative_to(d).parts)
         and p.suffix not in (".gxa", ".c", ".h", ".o", ".d", ".full"))
+    def add(z, f, rel):
+        # fixed time stamps and modes: the same sources give the same bytes
+        # (an App Store catalogue only changes when an app really changed)
+        zi = zipfile.ZipInfo(rel, date_time=(1980, 1, 1, 0, 0, 0))
+        zi.external_attr = 0o644 << 16
+        zi.compress_type = zipfile.ZIP_STORED if f.suffix == ".png" else zipfile.ZIP_DEFLATED
+        z.writestr(zi, f.read_bytes(), compresslevel=9)
+
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         # manifest first, so it is quick to find
-        z.write(d / "manifest.ini", "manifest.ini")
+        add(z, d / "manifest.ini", "manifest.ini")
         for f in files:
             rel = f.relative_to(d).as_posix()
             if rel != "manifest.ini":
-                z.write(f, rel, compress_type=zipfile.ZIP_STORED if f.suffix == ".png" else zipfile.ZIP_DEFLATED)
+                add(z, f, rel)
     return m, out
 
 

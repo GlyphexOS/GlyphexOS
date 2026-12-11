@@ -146,3 +146,30 @@ int update_check(bool by_user)
 }
 int update_download(void) { ui_state.state = UPD_READY; return 0; }
 int update_request_install(char *err, size_t n) { snprintf(err, n, "installing is not simulated"); return -1; }
+
+/* "What's new" and notices: GXSIM_WHATSNEW="0.7.0 0.8.0" shows the screen,
+ * GXSIM_NOTICE="urgent|Title|Body" one waiting notice. */
+static bool whats_new_done, notice_acked;
+bool update_whats_new(char *from, size_t fn, char *to, size_t tn)
+{
+    const char *w = getenv("GXSIM_WHATSNEW");
+    if (!w || whats_new_done) return false;
+    char a[24] = "", b[24] = "";
+    if (sscanf(w, "%23s %23s", a, b) != 2) return false;
+    snprintf(from, fn, "%s", a);
+    snprintf(to, tn, "%s", b);
+    return true;
+}
+void update_whats_new_done(void) { whats_new_done = true; }
+int update_notices(struct update_notice *out, int max)
+{
+    const char *n = getenv("GXSIM_NOTICE");
+    if (!n || notice_acked || max < 1) return 0;
+    memset(out, 0, sizeof(*out));
+    snprintf(out->id, sizeof(out->id), "sim-notice");
+    sscanf(n, "%11[^|]|%95[^|]|%599[^\n]", out->level, out->title, out->body);
+    return 1;
+}
+void update_notice_ack(const char *id) { (void)id; notice_acked = true; }
+int update_status_text(char *b, size_t n) { return snprintf(b, n, "GlyphexOS %s is up to date. Last checked: 5 min ago. Next check in 55 min.", GLYPHEX_VERSION); }
+int update_request_check(void) { return update_check(true); }

@@ -2,7 +2,7 @@
 
 GlyphexOS treats the file manager like the home manager and the reading
 manager: a package the user chooses (**Settings > Files & apps > File
-manager**), bundled as **Files** (`packages/files`), replaceable by anything
+manager**), an app in the App Store, **Files** (`src/files` in GlyphexOS/apps), replaceable by anything
 installed. The system service is `userspace/system/handlers.c`; Lua sees it
 as `gx.files`.
 

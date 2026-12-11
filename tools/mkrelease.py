@@ -42,15 +42,40 @@ def codename():
     return m.group(1) if m else ""
 
 
+META = re.compile(r"<!--(.*?)-->", re.S)
+META_KEYS = ("importance", "notice", "backup")
+
+
 def notes_for(ver):
-    """docs/release-notes/<ver>.md: the first paragraph is the short note devices show."""
+    """docs/release-notes/<ver>.md: the first paragraph is the short note devices
+    show. An HTML comment may carry what devices say about the release
+    (invisible on GitHub):
+
+        <!--
+        importance: normal | recommended | critical
+        backup: yes          (ask people to back up their files before installing)
+        notice: One paragraph shown with the update notification and on the
+                Updates page, e.g. why this release matters.
+        -->
+    """
     f = REPO / "docs" / "release-notes" / f"{ver}.md"
     if not f.exists():
-        return "", ""
+        return "", "", {}
     text = f.read_text(encoding="utf-8")
-    body = "\n".join(line for line in text.splitlines() if not line.startswith("#")).strip()
+    meta = {}
+    for block in META.findall(text):
+        key = None
+        for line in block.splitlines():
+            m = re.match(r"\s*([a-z_]+)\s*:\s*(.*)$", line)
+            if m and m.group(1) in META_KEYS:
+                key = m.group(1)
+                meta[key] = m.group(2).strip()
+            elif key and line.strip():
+                meta[key] += " " + line.strip()
+    plain = META.sub("", text)
+    body = "\n".join(line for line in plain.splitlines() if not line.startswith("#")).strip()
     first = body.split("\n\n")[0].replace("\n", " ").strip()
-    return first, text
+    return first, text, meta
 
 
 def sha(data):
@@ -69,7 +94,9 @@ def main():
     kernel = Path(a.kernel).read_bytes()
     if len(kernel) > 9216 * 512:
         sys.exit(f"mkrelease: the kernel is {len(kernel)} bytes; U-Boot loads only 4.5 MiB")
-    short, long_notes = notes_for(ver)
+    short, long_notes, meta = notes_for(ver)
+    if meta.get("importance", "normal") not in ("normal", "recommended", "critical"):
+        sys.exit(f"mkrelease: importance must be normal, recommended or critical, not {meta['importance']}")
     if a.notes:
         short = a.notes
     out = Path(a.out)
@@ -100,6 +127,10 @@ def main():
         ini += f"min_version = {a.min_version}\n"
     if short:
         ini += f"notes = {short}\n"
+    # read by GlyphexOS 0.8+ (older versions ignore unknown keys)
+    for k in META_KEYS:
+        if meta.get(k):
+            ini += f"{k} = {' '.join(meta[k].split())}\n"
     (out / "glyphexos-update.ini").write_text(ini)
     (out / "release-notes.md").write_text(long_notes or f"# {name}\n\n{short}\n")
     print(f"mkrelease: {gxu} ({len(data)} bytes, {len(manifest)} files, kernel {len(kernel)} bytes)")

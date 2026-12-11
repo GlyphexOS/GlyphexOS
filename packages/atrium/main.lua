@@ -137,12 +137,21 @@ end
 ui.set_root(root)
 A.show_tab(1)
 ui.every_minute(function() A.topbar:redraw("text") end)
+-- After a GlyphexOS update: what is new (once); then notices that wait for
+-- the user (a release to avoid, back up first, ...).
+ui.after(700, function()
+  if not ui.check_whats_new(function() ui.after(300, ui.show_notices) end) then ui.show_notices() end
+end)
 ui.on_wifi_needs_network = function() A.open_wifi() end
 gx.log("Atrium started")
 
 ui.run{
   on_battery = function() A.topbar:redraw("text") end,
   on_setting = function(ev)
+    if ev.key == "system.notice" then
+      if not A.paused and ui.screen_depth() == 0 then ui.show_notices() end
+      return
+    end
     if ev.key:find("^light%.") or ev.key == "ui.show_battery_percent" or ev.key:find("^time%.") or
        ev.key == "wifi.enabled" then
       A.topbar:redraw("text")
@@ -162,6 +171,7 @@ ui.run{
     if ev.failed then ui.toast("The app stopped with an error") end
     local m = tabs[current].module
     if m.on_resume then m.on_resume(ev) end
+    ui.after(500, ui.show_notices)
   end,
   -- files in ~/Books changed (FTP upload, browser download, Settings > Storage)
   on_library = function(ev)

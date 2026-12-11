@@ -64,7 +64,12 @@ struct wifi_network {
 };
 
 void wifi_init(void);                 /* after the root fs and settings */
-int  wifi_set_enabled(bool on);       /* also stores wifi.enabled */
+int  wifi_set_enabled(bool on);       /* the switch (settings apply wifi.enabled through it) */
+/* On for a system job (update checks) without touching the user's switch;
+ * off again with wifi_background_off() unless the user switched it on. */
+int  wifi_background_on(void);
+void wifi_background_off(void);
+bool wifi_background(void);
 void wifi_status(struct wifi_status *st);
 int  wifi_scan(void);                 /* start a scan; "scan" is announced when done */
 int  wifi_networks(struct wifi_network *out, int max);   /* last scan, best first */

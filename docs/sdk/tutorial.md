@@ -89,8 +89,8 @@ Atrium, open **Apps** (tap the tab again to rescan) and tap **Hello**.
 
 - Draw your own widgets: subclass `ui.View` and write `draw_self`
   ([ui-toolkit.md](ui-toolkit.md)).
-- Handle raw touches for drawing (`packages/sketchpad`).
-- Read system information and update periodically (`packages/sysmon`).
+- Handle raw touches for drawing (`src/sketchpad` in GlyphexOS/apps).
+- Read system information and update periodically (`src/sysmon` in GlyphexOS/apps).
 - Save data: `gx.fs.write("notes.txt", text)` stores it in your data
   folder.
 - Full API: [lua-api.md](lua-api.md).

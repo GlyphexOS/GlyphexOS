@@ -44,7 +44,7 @@ def run(*cmd):
 # Packages built into the system (/usr/share/glyphex/packages): updated with
 # GlyphexOS, never removed. Every other package is an app from the App Store
 # (GlyphexOS/apps, tools/mkappsrepo.py) and lives in the user's ~/Apps.
-SYSTEM_PACKAGES = ("atrium", "lectern", "files", "store", "setup")
+SYSTEM_PACKAGES = ("atrium", "lectern", "store", "setup")
 
 # System paths that belong to the user: in the image, never in an update.
 USER_OWNED = ("etc/glyphex.conf", "etc/hostname", "etc/fstab")
@@ -74,6 +74,11 @@ def stage_system(staging, kernel):
     for f in sorted(dict_src.iterdir()):
         shutil.copy(f, dict_dst / f.name)
     print("  dictionary WordNet -> /usr/share/dict/wordnet")
+    # Release notes of every version: the "What's new" screen after an update.
+    notes = staging / "usr" / "share" / "glyphex" / "release-notes"
+    notes.mkdir(parents=True, exist_ok=True)
+    for f in sorted((REPO / "docs" / "release-notes").glob("*.md")):
+        shutil.copy(f, notes / f.name)
     pkgdir = staging / "usr" / "share" / "glyphex" / "packages"
     pkgdir.mkdir(parents=True, exist_ok=True)
     for name in SYSTEM_PACKAGES:
@@ -95,10 +100,11 @@ def stage_system(staging, kernel):
     return files
 
 
-def install_user_files(staging, with_apps=False):
+def install_user_files(staging, apps_dir=None):
     """What only a freshly flashed card gets: the user's folders, the Wi-Fi
-    firmware from the stock card (proprietary: never in an update), books
-    from the original card, and - for development - the apps."""
+    firmware from the stock card (proprietary: never in an update) and books
+    from the original card. Never apps: they come from the App Store
+    (apps_dir: .gxa files for the simulator's sysroot only)."""
     sys.path.insert(0, str(REPO / "tools"))
     import gxpack
     home = staging / "home" / "reader"
@@ -113,24 +119,20 @@ def install_user_files(staging, with_apps=False):
         (staging / "lib" / "firmware").mkdir(parents=True, exist_ok=True)
         shutil.copy(fw, staging / "lib" / "firmware" / "rtl8189fs.bin")
         print("  Wi-Fi firmware -> /lib/firmware/rtl8189fs.bin")
-    if with_apps:
-        for d in sorted((REPO / "packages").iterdir()):
-            if d.name in SYSTEM_PACKAGES or not (d / "manifest.ini").is_file():
-                continue
-            m = gxpack.read_manifest(d)
-            dest = home / "Apps" / (d.name + ".gxa")
-            gxpack.pack(d, dest)
-            print(f"  app {m['id']} -> /home/reader/Apps/{dest.name} (--with-apps)")
+    if apps_dir:
+        for gxa in sorted(Path(apps_dir).glob("*.gxa")):
+            shutil.copy(gxa, home / "Apps" / gxa.name)
+            print(f"  app {gxa.name} (simulator)")
     # Books from the original card's user partition (the user's own files).
     for book in sorted((REPO / "stock-firmware" / "user-partition").glob("*.epub")):
         shutil.copy(book, home / "Books" / book.name)
         print(f"  book {book.name}")
 
 
-def build_rootfs(staging, kernel, size_mb, out_img, with_apps=False):
+def build_rootfs(staging, kernel, size_mb, out_img):
     staging.mkdir(parents=True, exist_ok=True)
     stage_system(staging, kernel)
-    install_user_files(staging, with_apps)
+    install_user_files(staging)
     # Preallocated early boot log (written directly by drivers/mmc/earlylog.c).
     head = b"(early log: the GlyphexOS kernel has not written here yet)\n"
     (staging / "var" / "log" / "early.log").write_bytes(head + b"\n" * (EARLY_LOG_BYTES - len(head)))
@@ -164,8 +166,6 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--boot-area", default=str(REPO / "stock-firmware/raw/boot-area.img"))
     ap.add_argument("--rootfs-mb", type=int, default=256)
-    ap.add_argument("--with-apps", action="store_true",
-                    help="also put every app of packages/ into ~/Apps (development; users get apps from the App Store)")
     args = ap.parse_args()
 
     kernel = Path(args.kernel).read_bytes()
@@ -218,7 +218,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         staging = Path(tmp) / "rootfs"
         root_img = Path(tmp) / "root.ext2"
-        build_rootfs(staging, args.kernel, args.rootfs_mb, root_img, args.with_apps)
+        build_rootfs(staging, args.kernel, args.rootfs_mb, root_img)
         first, count = file_extent(root_img, "/var/log/early.log")
         lba, nsect = BOOT_AREA_SECTORS + first * 8, count * 8
         desc = bytearray(SECTOR)

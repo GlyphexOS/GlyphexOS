@@ -11,7 +11,7 @@ GlyphexOS updates itself over Wi-Fi from the releases of
 |---|---|
 | `/boot/glyphex.bin` and the kernel at sector 2048 | `/home/<user>/…` (books, apps, notes, data of every app) |
 | `/usr/…` (Lua toolkit, icons, fonts, dictionary) | `/etc/glyphex.conf` (settings), `/etc/hostname`, `/etc/fstab` |
-| `/usr/share/glyphex/packages/` (built-in: Atrium, Lectern, Files, App Store, Setup) | `/var/…` (logs, state, saved Wi-Fi networks) |
+| `/usr/share/glyphex/packages/` (built-in: Atrium, Lectern, App Store, Setup) | `/var/…` (logs, state, saved Wi-Fi networks) |
 | `/etc/os-release`, `/etc/ssl/…` | `/lib/firmware` (Wi-Fi firmware from the stock card) |
 
 Apps are not part of the system: they come from the App Store
@@ -25,14 +25,16 @@ system; files of the old list that the new system no longer has are deleted.
 
 ## On the device
 
-1. **Check** (once a day while Wi-Fi is connected, setting
-   `system.update_auto`; or *App Store › Updates › Check now*): fetch
+1. **Check** (automatic, see below; or *Settings › Updates › Check now*, or
+   *App Store › Updates*): fetch
    `https://github.com/GlyphexOS/GlyphexOS/releases/latest/download/glyphexos-update.ini`
    (`update.url` in glyphex.conf overrides it). A newer `version` posts a
    notification; tapping it opens *App Store › Updates*. The same check looks
-   at the App Store's sources and notifies about app updates.
-2. **Download** (asked by the user): the `.gxu` into `/var/lib/glyphex/update/`,
-   checked against the `sha256` of the `.ini`. Needs three times its size free.
+   at the App Store's sources (app updates: a notification, or installed
+   right away) and fetches the notices (below).
+2. **Download** (by the user, or in the background: setting
+   `update.download`): the `.gxu` into `/var/lib/glyphex/update/`, checked
+   against the `sha256` of the `.ini`. Needs three times its size free.
 3. **Install** (asked by the user; battery ≥ 20 % or charging): every package
    stops, a progress screen shows, and
    - each file is read from the `.gxu`, checked against `manifest.txt`
@@ -51,19 +53,89 @@ from the journal. Only a cut during the kernel write itself (about a second)
 can leave the card unbootable: flash it again from a computer
 (`tools/flash-sd.sh`), the user's files on the card are not affected by that.
 
+## Automatic checks (0.8)
+
+*Settings › Updates* (category `updates`, `userspace/system/update.c`):
+
+| Setting | Default | |
+|---|---|---|
+| `system.update_auto` | on | check at all |
+| `update.interval` | 1 | hours between checks while the reader is in use (1, 3, 6, 24, 168) |
+| `update.on_wake` | on | also after waking up, if the last check is 30 minutes old |
+| `update.wifi` | `auto` | Wi-Fi off: switch it on for the check and off again (`connected`: skip) |
+| `update.min_battery` | 15 | no automatic checks below this level unless charging |
+| `update.apps` | on | check the App Store's sources too |
+| `update.apps_install` | `ask` | `auto`: install app updates at once (not apps that are open) |
+| `update.download` | `connected` | fetch a new GlyphexOS in the background when Wi-Fi is on anyway; `always`; `ask` |
+| `update.whats_new` | on | the "What's new" screen after an update |
+| `update.notices` | `all` | which notices to show: `all`, `important`, `urgent` |
+
+The job runs from the session loop (`update_tick`) and never blocks it:
+Wi-Fi on (`wifi_background_on`: the user's switch stays off, FTP does not
+start, the UI shows no Wi-Fi messages) → online within 75 s → check (own
+task) → maybe download → Wi-Fi off again. Going to sleep stops it. A sleeping
+reader never checks (deep sleep wakes only for the power button and the
+cover). The first check after power-on comes about 90 s after the start.
+
+## What's new
+
+The system ships the release notes of every version in
+`/usr/share/glyphex/release-notes/<version>.md`. After an update the first
+start writes `/var/lib/glyphex/update/whats-new` (`from`, `to`); the home
+manager shows the notes of every version after `from` (`ui.check_whats_new`,
+`rootfs/usr/lib/glyphex/lua/ui_whatsnew.lua`) and marks it seen. The
+notification "GlyphexOS was updated to …" opens the same screen.
+
+## Notices
+
+`notices.ini` in the root of this repository (read from
+`https://raw.githubusercontent.com/GlyphexOS/GlyphexOS/main/notices.ini`,
+`update.notices_url` overrides it) carries news and warnings without a
+release, for example "skip 0.9.1" or "back up before 0.9.0":
+
+```ini
+[2027-01-05-skip-091]          ; a unique id: each notice is shown once
+level = urgent                 ; info | important | urgent
+title = Do not install GlyphexOS 0.9.1
+body = It can lose highlights on some cards. 0.9.2 follows this week.\nYour reader is fine as it is.
+versions = 0.9.0, <0.9.1       ; which systems it is for: *, 0.9.0, 0.8.0-0.8.9, <0.9.1, >=0.9.0
+expires = 2027-02-01           ; optional
+action = app:org.glyphex.store updates   ; optional: what "Details" opens
+```
+
+Every notice becomes a notification; important and urgent ones also wait
+on the home screen as a card until the user taps OK (`gx.update.notices`,
+`gx.update.ack`). Notices already seen are listed in
+`/var/lib/glyphex/update/notices-seen`.
+
+A release can say how much it matters: an HTML comment in its release
+notes (tools/mkrelease.py copies it into `glyphexos-update.ini`):
+
+```
+<!--
+importance: recommended        ; normal | recommended | critical
+backup: yes                    ; ask people to back up before installing
+notice: One paragraph shown with the update notification and on the Updates page.
+-->
+```
+
+Critical releases, and those with a notice or a backup request, also show a
+card on the home screen.
+
 ## Making a release
 
 ```bash
 # 1. version: include/glyphex/kernel.h (GLYPHEX_VERSION, GLYPHEX_CODENAME), rootfs/etc/os-release
-# 2. notes: docs/release-notes/<version>.md (first paragraph = the text devices show)
+# 2. notes: docs/release-notes/<version>.md (first paragraph = the text devices show;
+#    optional <!-- importance / backup / notice --> comment, see above)
 make release
 ```
 
 `build/release/` then has `glyphexos-<version>.gxu`, `glyphexos-update.ini`
 and `release-notes.md`. Create a GitHub release tagged `v<version>`, paste
 the notes, attach both `glyphexos-*` files and publish it as the latest
-release. `build/apps-repo/` is the App Store's content: copy it into a clone
-of GlyphexOS/apps and push.
+release. The App Store's content is the GlyphexOS/apps repository
+(`make repo` there; `tools/publish.sh` runs it and commits).
 
 The update contains only files built from this repository: never the Wi-Fi
 firmware, the waveform or anything else from the stock card.

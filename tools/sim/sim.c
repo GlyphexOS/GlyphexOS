@@ -285,6 +285,11 @@ void touchtest_run(void) {}
 bool ui_hit_any_orientation(const struct rect *r, uint16_t x, uint16_t y, int m) { (void)r; (void)x; (void)y; (void)m; return false; }
 void system_shutdown(const char *why) { (void)why; exit(0); }
 void system_restart(void) { exit(0); }
+/* the boot menu's connection row (userspace/init.c on the device) */
+int  system_usb_state(void) { return 0; }
+void system_usb_share(void) {}
+bool system_safe_mode(void) { return getenv("GXSIM_SAFE_MODE") != NULL; }
+void panic_note_stable(void) {}
 int klog_recent_errors_unused;
 
 /* session / runtime pieces the API calls */
@@ -377,10 +382,12 @@ static void screenshot(const char *name)
 }
 
 static uint32_t wait_until_ms;           /* pending 'wait' end */
+#ifdef GXSIM_APPS                         /* GlyphexOS-apps (tools/sim/Makefile) */
 int luaopen_web(lua_State *L);           /* packages/browser/native/lapi_web.c */
 int luaopen_matrix(lua_State *L);        /* packages/matrix/native/lapi_matrix.c */
 int luaopen_dl(lua_State *L);            /* packages/downloads/native/lapi_dl.c */
 int luaopen_biblecore(lua_State *L);     /* packages/bible/native/bible.c */
+#endif
 uint32_t net_sim_next_due(void);         /* net_sim.c: next simulated Wi-Fi step (0 = none) */
 void net_sim_tick(uint32_t now_ms);
 static int drag_step, drag_n = 8;
@@ -609,6 +616,7 @@ int main(int argc, char **argv)
     /* native libraries are linked into gxsim: require("web") finds them in package.preload
      * (on the device the kernel loads lib/web.so from the package, userspace/runtime/native.c) */
     lua_getfield(L, -1, "preload");
+#ifdef GXSIM_APPS
     lua_pushcfunction(L, luaopen_web);
     lua_setfield(L, -2, "web");
     lua_pushcfunction(L, luaopen_matrix);
@@ -617,6 +625,7 @@ int main(int argc, char **argv)
     lua_setfield(L, -2, "dl");
     lua_pushcfunction(L, luaopen_biblecore);
     lua_setfield(L, -2, "biblecore");
+#endif
     lua_pop(L, 2);
     size_t len;
     char *code = zip_read_name(z, proc.pkg.entry, &len);

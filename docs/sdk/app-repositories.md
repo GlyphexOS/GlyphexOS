@@ -44,7 +44,16 @@ sha256 = 64 hex digits           ; of the .gxa: checked before it is installed
 icon = icons/com.example.hello.png     ; optional
 api = 2                          ; the API level the app needs (manifest 'api')
 permissions = files, network     ; shown on the app's page
+; GlyphexOS 0.8+ (older stores ignore them), from the same keys in manifest.ini:
+category = Reading               ; Reading, Internet, Writing, Drawing, Pictures, Tools
+changes = What is new in this version: on the app's page and in the "updated" notification
+requires = org.glyphex.files     ; apps installed together with this one
+min_system = 0.8.0               ; the oldest GlyphexOS it runs on
 ```
+
+To keep an app version away from readers whose GlyphexOS is too old, raise
+its `api` (older App Stores refuse an API level they do not have) and set
+`min_system`.
 
 An app section without `name`, `version`, `file` or a 64-digit `sha256` is
 ignored. The `id` must be the package's id from its `manifest.ini`.
@@ -61,14 +70,20 @@ tools/mkappsrepo.py --packages my-packages --out my-repo \
 
 Push `my-repo` to a GitHub repository (or upload it anywhere) and give
 people its address. Publishing a new version: bump `version` in the app's
-`manifest.ini`, run the tool again, push. Devices see it at the next daily
-check or when the store is opened.
+`manifest.ini` (and say what changed in `changes`), run the tool again,
+push. Devices see it at their next automatic check (hourly by default,
+Settings > Updates) or when the store is opened, and can install it by
+themselves (Settings > Updates > App updates).
+
+The official catalogue is made the same way: the GlyphexOS/apps repository
+keeps the sources in `src/` and its `make repo` writes `index.ini`, `apps/`
+and `icons/` next to them.
 
 ## How the device uses sources
 
 - The list is `~/.local/share/org.glyphex.store/repos.ini` (one `[name]`
   section per added source with `url =` and `enabled = yes|no`). The App
-  Store writes it; the system's daily update check reads it too.
+  Store writes it; the system's automatic update check reads it too.
 - **Same app in two sources**: the first source in the list that offers the
   id is shown (the official one comes first).
 - **Updates come only from where an app came from.** The store records the

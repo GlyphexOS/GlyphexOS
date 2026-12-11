@@ -48,11 +48,13 @@ void panic_finish(const char *reason)
     if (hooks.show_message)
         hooks.show_message(reason);
 
-    /* A panic in normal use restarts the device after 15 s (the report is on
-     * the card), so the reader is usable again without the user knowing to
-     * hold the power button. One in the first minute after power-on halts:
-     * restarting would only loop. */
-    bool restart = hooks.restart && uptime_ms() > 60000;
+    /* A panic restarts the device after 15 s (the report is on the card), so
+     * the reader is usable again without the user knowing to hold the power
+     * button, and the boot menu (logs over USB or FTP) is always reachable.
+     * The hook decides (userspace/panic_hooks.c): crashes in a row while
+     * starting lead to safe mode, and only when even that crashes does the
+     * reader halt instead of looping. */
+    bool restart = hooks.restart && (hooks.may_restart ? hooks.may_restart() : uptime_ms() > 60000);
     if (restart)
         LOGE("restarting in 15 s (press the power button to power off instead)");
     else

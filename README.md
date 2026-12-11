@@ -69,7 +69,7 @@ the stock card (see [docs/building.md](docs/building.md)).
 ```bash
 make              # the kernel: build/glyphex.bin
 make packages     # all packages (.gxa) into build/packages
-make image        # the SD card image: build/glyphex-sdcard.img (WITH_APPS=1 adds every app)
+make image        # the SD card image: build/glyphex-sdcard.img (the system; apps come from the App Store)
 make sim          # gxsim: run packages on a PC (docs/sdk/simulator.md)
 make test         # host tests (ext2 vs e2fsck, the updater with a power cut, ...)
 make release      # a system update + the App Store repository content

@@ -310,3 +310,8 @@ void powermon_live(struct pm_live *l)
     l->ntasks = 6;
     for (int i = 0; i < 6; i++) { snprintf(l->task[i].name, 16, "%s", names[i]); l->task[i].pm = (6 - i) * 7 + k % 5; l->task[i].stack_free = 900; }
 }
+
+/* background Wi-Fi for update checks: not simulated */
+int wifi_background_on(void) { return -1; }
+void wifi_background_off(void) {}
+bool wifi_background(void) { return false; }

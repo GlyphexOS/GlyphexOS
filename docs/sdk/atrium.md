@@ -25,8 +25,8 @@ Source: `packages/atrium/` (installed as `/home/reader/Homes/atrium.gxa`).
 |---|---|
 | `manifest.ini` | `id = org.glyphex.atrium`, `type = home` |
 | `main.lua` | shell: top bar (title, clock, light, battery), battery and light popovers, dock, tab switching, event routing |
-| `library.lua` | Library tab: books and series (`gx.books.list()`, `gx.books.series()`), filters Books / Comics / All, sort Recent / Title / Author / Series, series pages with a *Continue* card and chapter lists, reading progress, long press: open with…, mark finished / unread, start over, details. Covers load one by one after the page appears |
-| `apps.lua` | Apps tab: 3-column paged grid of `gx.packages.list("app")`, launch on tap, details dialog on long press, unusable packages greyed out with the reason |
+| `library.lua` | Library tab (0.8): sections (All, Books, Comics, Favourites, Reading now, Not started, Finished, and the user's own *collections*), layouts List / Grid / Shelves, cover sizes, sorts (Recent, Title, Author, Series, Added, Progress, My order in a collection), series pages with a *Continue* card, selection mode (collection, favourite, delete), delete with confirmation. Kept in `~/.config/org.glyphex.atrium/library.lua` |
+| `apps.lua` | Apps tab (0.8): the user's order, folders (a 2×2 icon tile, its own page), three icon sizes, names on/off, hold for Move / Add to folder / Details / Remove. Kept in `~/.config/org.glyphex.atrium/apps.lua` |
 | `settingsui.lua` | Settings tab: categories → settings rendered generically from `gx.settings` → option lists; own page stack (back arrow, swipe right) |
 | `icons/*.png` | monochrome icons drawn by `tools/mkicons.py` |
 
@@ -51,13 +51,19 @@ Source: `packages/atrium/` (installed as `/home/reader/Homes/atrium.gxa`).
 | swipe right | settings sub-page | back |
 | tap | book | open it (`gx.books.open`, with the reading manager the system picks) |
 | tap | series | its page: *Continue* card, then every book / chapter in order |
-| long press | book | Open, Open with…, Mark as finished / unread, Start over, Details |
-| long press | series | mark all as finished / unread |
-| long press | app | details dialog |
+| long press | book | Open, Open with…, Favourite, Add to collection…, (in a collection: remove, move), Mark as finished / unread, Start over, Details, Select several…, Delete… |
+| long press | series | Open, Favourite, Add to collection…, mark all as finished / unread, Select several…, Delete the whole series… |
+| tap | the section button | All books, Books, Comics, Favourites, Reading now, Not started, Finished, the collections, New / Manage collections |
+| tap | the round settings button | Layout, cover size, series as one entry, progress, author line, orientation, collections |
+| tap | a shelf's title (Shelves layout) | that section as a list or grid; Back returns to the shelves |
+| long press | app | Open, Move…, Add to folder…, Details, Remove… |
+| long press | folder | Open, Move…, Rename…, Remove folder |
 | swipe right | series page (first page) | back to the library |
 
-Atrium keeps no state of its own yet. Everything comes from the system each
-time it is shown.
+Atrium keeps only the arrangement (library.lua, apps.lua in its config
+folder); books, progress and apps come from the system each time it is
+shown. After an update it shows "What's new" (`ui.check_whats_new`) and then
+the notices that wait (`ui.show_notices`).
 
 ## The Reading tab (0.6.0)
 

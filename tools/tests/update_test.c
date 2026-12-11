@@ -21,6 +21,9 @@
 #include <glyphex/powermon.h>
 #include <glyphex/gfx.h>
 #include <glyphex/fb.h>
+#include <glyphex/wifi.h>
+#include <glyphex/usbms.h>
+#include <glyphex/settings.h>
 #include "mbedtls/sha256.h"
 
 #include <errno.h>
@@ -77,6 +80,15 @@ void session_broadcast(const struct gx_event *ev) { (void)ev; }
 const struct package *packages_find(const char *id) { (void)id; return NULL; }
 bool powermon_status(struct pm_status *st) { memset(st, 0, sizeof(*st)); st->valid = true; st->percent = 80; return true; }
 bool https_online(void) { return false; }
+/* automatic checks (0.8): never due in this test */
+bool settings_get(const char *k, char *buf, size_t n) { (void)k; if (n) buf[0] = 0; return false; }
+int packages_scan(void) { return 0; }
+bool session_sleeping(void) { return false; }
+enum usb_conn usbms_state(void) { return USBC_NONE; }
+void wifi_status(struct wifi_status *st) { memset(st, 0, sizeof(*st)); }
+int wifi_saved_count(void) { return 0; }
+int wifi_background_on(void) { return -1; }
+void wifi_background_off(void) {}
 int https_get(struct https_req *rq) { snprintf(rq->err, sizeof(rq->err), "offline (test)"); return -1; }
 int https_sha256_file(const char *path, char out[65])
 {

@@ -9,7 +9,8 @@ local web = require("web")       -- lib/web.so -> luaopen_web(L)
 ```
 
 The Browser does exactly this: its whole web engine (HTML, CSS, layout, TLS)
-is `packages/browser/lib/web.so`, built from `packages/browser/native/`.
+is `src/browser/lib/web.so` in the GlyphexOS/apps repository, built from
+`src/browser/native/` there.
 Nothing of it is in the kernel.
 
 ## How loading works
@@ -67,9 +68,16 @@ GX_EXPORT int luaopen_mylib(lua_State *L)
 - Use the kernel headers (`include/glyphex/*.h`). Structures shared with the
   kernel must match: `GX_NATIVE_ABI` (in `native.h`) is raised whenever one
   changes shape, and old libraries are then refused with a clear message.
-- In this repository, `make` builds the bundled libraries into the
-  packages' `lib/` folders (see the Browser rules in the `Makefile`), and
-  `gxpack` leaves `native/` source folders out of the `.gxa`.
+- The official apps are built in their own repository (GlyphexOS/apps:
+  its `Makefile` has the Browser, Matrix, Downloads and Bible rules) against
+  a GlyphexOS checkout; `gxpack` leaves `native/` source folders out of the
+  `.gxa`.
+- **The export list is a contract.** Apps are built separately from the
+  kernel, so a library may only use what the kernel exports:
+  `tools/check-native-syms.py --ksyms build/gen/ksyms.c lib/x.so` checks it
+  (the apps repository runs it on every build). C library functions an app
+  needs are added to `tools/kernel-exports.txt` - never removed, or apps
+  already on readers stop loading.
 
 ## In the simulator
 

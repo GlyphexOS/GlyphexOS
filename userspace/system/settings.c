@@ -7,6 +7,7 @@
  */
 #define LOG_TAG "settings"
 #include <glyphex/settings.h>
+#include <glyphex/update.h>
 #include <glyphex/config.h>
 #include <glyphex/frontlight.h>
 #include <glyphex/fb.h>
@@ -313,6 +314,11 @@ static int info_version(char *b, size_t n)
     return ksnprintf(b, n, "%s %s \"%s\"", GLYPHEX_NAME, GLYPHEX_VERSION, GLYPHEX_CODENAME);
 }
 static bool never_visible(void) { return false; }
+
+/* ---- updates (userspace/system/update.c) */
+static bool auto_updates_on(void) { return config_get_bool("system.update_auto", true); }
+static int info_update_status(char *b, size_t n) { return update_status_text(b, n); }
+static int act_check_updates(void) { return update_request_check(); }
 static int info_user(char *b, size_t n) { return ksnprintf(b, n, "%s (files in %s)", gx_user(), gx_home()); }
 static int info_build(char *b, size_t n) { return ksnprintf(b, n, "%s, API level %d", g_build_info, GX_API_LEVEL); }
 static int info_device(char *b, size_t n) { return ksnprintf(b, n, "Kobo Clara HD (N249), %s", soc_name()); }
@@ -563,6 +569,7 @@ static const struct setting_category categories[] = {
     { "device", "Device", "device", "Home manager, touch screen, restart" },
     { "files", "Files & apps", "folder", "File manager, the apps that open each kind of file, notifications" },
     { "storage", "Storage", "storage", "Space used by books and apps" },
+    { "updates", "Updates", "download", "GlyphexOS and app updates, when to check, notices" },
     { "about", "About", "info", "Software and hardware information" },
     /* pages reached from rows of the categories above */
     { "reading_formats", "Reading manager per file type", "book", "", true },
@@ -615,6 +622,25 @@ static const struct setting_option o_charge_limit[] = {
 static const struct setting_option o_countdown[] = {
     { "0", "Start immediately" }, { "2", "2 seconds" }, { "3", "3 seconds" }, { "5", "5 seconds" },
     { "10", "10 seconds" }, { "-1", "Always wait" }, { 0, 0 } };
+static const struct setting_option o_upd_interval[] = {
+    { "1", "Every hour" }, { "3", "Every 3 hours" }, { "6", "Every 6 hours" }, { "24", "Once a day" },
+    { "168", "Once a week" }, { 0, 0 } };
+static const struct setting_option o_upd_wifi[] = {
+    { "auto", "Switch Wi-Fi on briefly", NULL, "Off again after the check (10-20 s with a saved network)" },
+    { "connected", "Only when Wi-Fi is on anyway" }, { 0, 0 } };
+static const struct setting_option o_upd_download[] = {
+    { "connected", "When Wi-Fi is on anyway", NULL, "Recommended: installing still waits for you" },
+    { "always", "Always", NULL, "Keeps Wi-Fi on until the download is done" },
+    { "ask", "Only when I tap Download" }, { 0, 0 } };
+static const struct setting_option o_upd_apps[] = {
+    { "ask", "Tell me; I update them in the App Store" },
+    { "auto", "Install them automatically", NULL, "An app that is open is updated the next time" }, { 0, 0 } };
+static const struct setting_option o_upd_battery[] = {
+    { "0", "At any battery level" }, { "15", "Not below 15 %" }, { "30", "Not below 30 %" }, { "50", "Not below 50 %" },
+    { 0, 0 } };
+static const struct setting_option o_upd_notices[] = {
+    { "all", "All news" }, { "important", "Important and urgent only" },
+    { "urgent", "Urgent only", NULL, "Emergencies, such as a release to avoid" }, { 0, 0 } };
 
 #define S(...) { __VA_ARGS__ }
 static const struct setting table[] = {
@@ -840,9 +866,47 @@ static const struct setting table[] = {
       .visible = never_visible, .help = "Chosen in the first-start setup: the home folder is /home/<name>."),
     S(.key = "system.setup_done", .category = "device", .label = "First-start setup done", .type = SETTING_BOOL,
       .def = "0", .visible = never_visible),
-    S(.key = "system.update_auto", .category = "about", .label = "Check for updates automatically",
-      .help = "Once a day while Wi-Fi is on. A notification tells you when a new GlyphexOS is out; nothing is installed without asking. Updates are in the App Store.",
-      .type = SETTING_BOOL, .def = "1"),
+    /* Updates */
+    S(.key = "update.status", .category = "updates", .label = "Status", .type = SETTING_INFO,
+      .info = info_update_status),
+    S(.key = "update.check_now", .category = "updates", .label = "Check now",
+      .help = "GlyphexOS, your apps and notices. Switches Wi-Fi on for it if needed.", .type = SETTING_ACTION,
+      .action = act_check_updates),
+    S(.key = "update.whats_new_page", .category = "updates", .label = "What's new in this version",
+      .help = "The changes of the GlyphexOS version you have.", .type = SETTING_PAGE, .page = "@whatsnew"),
+    S(.key = "system.update_auto", .category = "updates", .label = "Check for updates automatically",
+      .help = "A notification tells you when something new is out. GlyphexOS itself is never installed without asking.",
+      .type = SETTING_BOOL, .def = "1", .section = "Automatic checks"),
+    S(.key = "update.interval", .category = "updates", .label = "How often",
+      .help = "While the reader is in use. A sleeping reader does not check (it stays in deep sleep).",
+      .type = SETTING_ENUM, .options = o_upd_interval, .def = "1", .section = "Automatic checks",
+      .visible = auto_updates_on),
+    S(.key = "update.on_wake", .category = "updates", .label = "Check when the reader wakes up",
+      .help = "If the last check is at least 30 minutes old. Runs in the background while you read.",
+      .type = SETTING_BOOL, .def = "1", .section = "Automatic checks", .visible = auto_updates_on),
+    S(.key = "update.wifi", .category = "updates", .label = "When Wi-Fi is off",
+      .help = "Needs a saved network. File access (FTP) does not start for a check.",
+      .type = SETTING_ENUM, .options = o_upd_wifi, .def = "auto", .section = "Automatic checks",
+      .visible = auto_updates_on),
+    S(.key = "update.min_battery", .category = "updates", .label = "Battery",
+      .help = "No automatic checks below this level, unless the reader is charging.",
+      .type = SETTING_ENUM, .options = o_upd_battery, .def = "15", .section = "Automatic checks",
+      .visible = auto_updates_on),
+    S(.key = "update.apps", .category = "updates", .label = "Check apps too",
+      .help = "Apps, home managers and reading managers from the App Store's sources.",
+      .type = SETTING_BOOL, .def = "1", .section = "What happens"),
+    S(.key = "update.apps_install", .category = "updates", .label = "App updates",
+      .type = SETTING_ENUM, .options = o_upd_apps, .def = "ask", .section = "What happens"),
+    S(.key = "update.download", .category = "updates", .label = "Download new GlyphexOS versions",
+      .help = "In the background, verified. You choose when to install (App Store > Updates).",
+      .type = SETTING_ENUM, .options = o_upd_download, .def = "connected", .section = "What happens"),
+    S(.key = "update.whats_new", .category = "updates", .label = "Show what's new after an update",
+      .help = "Once, when the home screen appears after GlyphexOS was updated.",
+      .type = SETTING_BOOL, .def = "1", .section = "Notices"),
+    S(.key = "update.notices", .category = "updates", .label = "Notices from GlyphexOS",
+      .help = "News and warnings about GlyphexOS, for example when a release should be skipped or you should back up "
+              "first. Important ones also appear on the home screen until you tap OK.",
+      .type = SETTING_ENUM, .options = o_upd_notices, .def = "all", .section = "Notices"),
     S(.key = "about.build", .category = "about", .label = "Build", .type = SETTING_INFO, .info = info_build),
     S(.key = "about.device", .category = "about", .label = "Device", .type = SETTING_INFO, .info = info_device),
     S(.key = "about.display", .category = "about", .label = "Display", .type = SETTING_INFO, .info = info_display),

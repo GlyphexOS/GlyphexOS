@@ -110,7 +110,7 @@ function ui.wifi_event(what)
     return
   end
   switching_off = false
-  if ui.wifi_quiet then return end
+  if ui.wifi_quiet or st.background then return end      -- background: on only for an update check
   if st.state == "unavailable" and prev then ui.toast("Wi-Fi could not start: " .. (st.error or "unknown error"), 4000)
   elseif st.state == "connected" and prev ~= "connected" then ui.toast("Connected to " .. (st.ssid or "Wi-Fi"), 2000)
   elseif st.state == "failed" and st.user_connect then
@@ -140,7 +140,7 @@ function ui.wifi_toggle()
   if not gx.wifi then ui.toast("Wi-Fi is not available"); return end
   local st = wifi_status()
   if st.state == "unavailable" then ui.toast(st.error or "No Wi-Fi hardware found"); return end
-  local on = not st.enabled
+  local on = not st.enabled or st.background       -- on just for an update check: the tap means "on"
   local was = st.state
   local ok, err = gx.wifi.set_enabled(on)
   if not ok then ui.toast(err or "Wi-Fi could not be switched"); return end

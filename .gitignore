@@ -17,3 +17,6 @@
 
 # Native libraries of the bundled packages are built (make) into their lib/ folder.
 /packages/*/lib/*.so
+
+# Python byte code
+__pycache__/

@@ -70,7 +70,8 @@ glyphexos/
 ├── kernel/                  ← FreeRTOS (vendored), arch (MMU/caches/exceptions), core, VFS + filesystems
 ├── drivers/                 ← soc/ uart/ i2c/ mmc/ epdc/ touch/ frontlight/ power/ usb/ wifi/
 ├── include/glyphex/         ← kernel and driver API headers
-├── userspace/               ← init, UI, apps, app API
+├── packages/                ← built-in packages only: atrium, lectern, store, setup
+├── userspace/               ← init, UI, app API
 ├── rootfs/                  ← skeleton of the ext2 root filesystem (/etc, /var, …)
 ├── tools/                   ← host tools (font generator, SD image builder, flasher, tests)
 ├── stock-firmware/          ← copy of the original Kobo card (proprietary, git-ignored)
@@ -116,17 +117,27 @@ docs/updates.md and docs/sdk/app-repositories.md.
   `https://github.com/GlyphexOS/GlyphexOS/releases/latest/download/glyphexos-update.ini`
   and `https://raw.githubusercontent.com/GlyphexOS/apps/main/index.ini`.
 - **Built in** (in the image and in updates, `/usr/share/glyphex/packages`):
-  atrium, lectern, files, store, setup (`SYSTEM_PACKAGES` in tools/mksdimage.py).
-  **Every other package is an app**: it ships only through GlyphexOS-apps.
-- **Changing an app**: bump `version` in its `manifest.ini` (devices only see
-  newer versions), then run `tools/publish.sh`.
+  atrium, lectern, store, setup (`SYSTEM_PACKAGES` in tools/mksdimage.py), the
+  only packages in this repository (`packages/`). The user decided: the home
+  manager, the reading manager and the App Store (plus the first-start setup).
+  **Every other package is an app** (Files included): its source lives in
+  GlyphexOS-apps (`src/<app>`, with its own Makefile, QuickJS and libolm) and
+  it ships only through the App Store. Never put app sources, app builds or
+  preinstalled apps into this repository or the image.
+- **Changing an app**: edit it in `GlyphexOS-apps/src/<app>`, bump `version`
+  in its `manifest.ini` (devices only see newer versions) and say what changed
+  in `changes =`; if it needs a newer GlyphexOS raise `api` and set
+  `min_system`. Then run `tools/publish.sh`.
 - **New GlyphexOS version**: bump `GLYPHEX_VERSION`/`GLYPHEX_CODENAME`
   (include/glyphex/kernel.h) and `rootfs/etc/os-release`, write
   `docs/release-notes/<version>.md` (first paragraph = text shown on the
   device), run `make test` (includes the updater test), then `tools/publish.sh`.
 - **tools/publish.sh** builds the kernel, `build/release/` (the `.gxu` + `.ini`)
-  and regenerates + commits GlyphexOS-apps. It prints the two publishing
-  commands (`git push` of the apps repo, `gh release create ...`).
+  and runs `make repo` in GlyphexOS-apps (native libraries checked against the
+  kernel's exports, catalogue regenerated) and commits it. It prints the two
+  publishing commands (`git push` of the apps repo, `gh release create ...`).
+- **Notices** (news/warnings to every reader without a release): add a section
+  to `notices.ini` in this repository and push (docs/updates.md "Notices").
 
 ### Publishing is your job (standing permission from the user)
 
@@ -146,7 +157,7 @@ without asking each time. Rules:
   that is already released: bump it.
 - **Every app change goes to the store**: when you change an app or add a new
   one, bump its `version` in `manifest.ini` (new apps: a unique id, an icon, a
-  category in `CATEGORIES` of tools/mkappsrepo.py), then `tools/publish.sh` and
+  `category =` in the manifest), then `tools/publish.sh` and
   push GlyphexOS-apps. A built-in package (SYSTEM_PACKAGES) ships with the
   next system update instead.
 - **Do not screw anything up**: never force-push, never rewrite or delete
@@ -163,6 +174,7 @@ without asking each time. Rules:
   `sudo /home/swight/Documents/GitHub/GlyphexOS/tools/flash-sd.sh /dev/sda`
   (check `lsblk` first: the card is a 7.4 GB removable disk in a USB reader).
   Before flashing over a used card, back up its /var/log into
-  build/device-logs/<date>/. `make image` = system only (apps via the store);
-  `make image WITH_APPS=1` also preinstalls every app.
+  build/device-logs/<date>/. `make image` = system only (apps via the store).
+  The user prefers updates over flashing: release a new version instead of
+  handing out an image whenever the device can update itself.
 

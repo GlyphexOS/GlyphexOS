@@ -30,12 +30,38 @@ struct update_info {
     int64_t size, done;
     uint32_t last_check;        /* Unix seconds */
     char error[160];
+    /* 0.8: what the release says about itself (glyphexos-update.ini) */
+    char importance[16];        /* "normal" | "recommended" | "critical" */
+    char notice[400];           /* shown with the update, e.g. "back up your notes first: ..." */
+    bool backup;                /* the release asks to back up first */
+    /* the last check of the App Store's sources */
+    int  app_updates;
+    char app_names[160];
+    bool background;            /* the running check was started automatically */
+    bool wifi_for_check;        /* Wi-Fi is on only for it (switched off again after) */
+    int32_t next_check_s;       /* seconds until the next automatic check (-1: none planned) */
+};
+
+/* Notices from GlyphexOS (notices.ini next to the source, docs/updates.md):
+ * news, warnings and emergencies for some or all versions. Each is posted
+ * once as a notification; important and urgent ones also wait here until the
+ * home manager has shown them and the user tapped OK. */
+#define UPDATE_NOTICES_MAX 8
+struct update_notice {
+    char id[48];
+    char level[12];             /* "info" | "important" | "urgent" */
+    char title[96];
+    char body[600];
+    char action[160];           /* like a notification's: "app:<id> <arg>" or "" */
 };
 
 void update_init(void);                  /* boot: finish an interrupted install, cleanups */
 void update_boot_notice(void);           /* session start: "updated to X" notification */
-void update_tick(void);                  /* session loop: the daily automatic check */
+void update_tick(void);                  /* session loop: automatic checks (settings update.*) */
+void update_on_wake(void);               /* the reader woke up: check if it is time */
+void update_before_sleep(void);          /* going to sleep: stop a background check, Wi-Fi off */
 int  update_check(bool by_user);         /* starts a check in the background */
+int  update_request_check(void);         /* "Check now": at once if online, else Wi-Fi on for it; <0 impossible */
 int  update_download(void);              /* starts downloading the available update */
 int  update_request_install(char *err, size_t errlen);   /* asks the init task to install */
 bool update_install_requested(void);
@@ -43,5 +69,14 @@ void update_install_now(void);           /* init task, session stopped: never re
 void update_get(struct update_info *out);
 const char *update_state_name(enum update_state s);
 int  version_compare(const char *a, const char *b);      /* <0, 0, >0 ("0.6.10" > "0.6.9") */
+
+/* Notices waiting for the home manager (important and urgent ones). */
+int  update_notices(struct update_notice *out, int max);
+void update_notice_ack(const char *id);
+/* "What's new": after an update, until the home manager has shown it. */
+bool update_whats_new(char *from, size_t fn, char *to, size_t tn);
+void update_whats_new_done(void);
+/* settings rows (userspace/system/settings.c) */
+int  update_status_text(char *b, size_t n);
 
 #endif
