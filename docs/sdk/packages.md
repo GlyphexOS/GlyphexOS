@@ -31,7 +31,18 @@ description = One sentence shown in launchers and the boot menu.
 permissions = files, books      ; informational in API level 1
 formats = epub, pdf             ; reading managers only: the formats they open (reading-managers.md)
 topbar = yes                    ; apps: the system top bar above the app (default yes; no = whole screen)
+category = Games                ; App Store: Reading, Internet, Writing, Drawing, Pictures, Games, Tools
+min_system = 0.9.0              ; App Store: the oldest GlyphexOS it runs on
+changes = What is new.          ; App Store: shown with an update
+background = auto               ; (API 4) start without a screen with every session (see below)
 ```
+
+**Starting in the background (API level 4).** An app with
+`background = auto` (a reading tracker that syncs while you read) is started
+with every session without a screen, with the argument `"background"`; it
+has timers, the network and events, and is brought to the front like any
+background app when the user opens it. The user can switch this off per app
+(setting `apps.background.<id>`). At most four apps run in the background.
 
 **Where packages live.** Built-in packages (Atrium, Lectern, Files, App
 Store, Setup) are in `/usr/share/glyphex/packages` and are updated with

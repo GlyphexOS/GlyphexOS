@@ -102,11 +102,11 @@ nativetest: $(OUT)/nativetest.gxa
 
 # Encrypted homes (gocryptfs format): userspace/system/gcfs.c, cryptfs.c on
 # the ext2 driver, checked against gocryptfs data and tools/glyphex-crypt.py.
-MBED      := $(REPO)/third_party/mbedtls/library
-MBED_OBJ  := $(patsubst $(MBED)/%.c,$(OUT)/mbedtls-host/%.o,$(wildcard $(MBED)/*.c))
+MBEDLIB   := $(REPO)/third_party/mbedtls/library
+MBED_OBJ  := $(patsubst $(MBEDLIB)/%.c,$(OUT)/mbedtls-host/%.o,$(wildcard $(MBEDLIB)/*.c))
 MBED_FLAGS := -std=gnu11 -O2 -ffunction-sections -fdata-sections -w -I$(REPO)/include -I$(REPO)/third_party/mbedtls/include \
               -DMBEDTLS_CONFIG_FILE='"glyphex/mbedtls_config.h"'
-$(OUT)/mbedtls-host/%.o: $(MBED)/%.c
+$(OUT)/mbedtls-host/%.o: $(MBEDLIB)/%.c
 	@mkdir -p $(dir $@)
 	@$(CC) $(MBED_FLAGS) -c $< -o $@
 $(OUT)/libmbedtls-host.a: $(MBED_OBJ)

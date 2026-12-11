@@ -22,7 +22,7 @@ Conventions:
 | Function | Description |
 |---|---|
 | `gx.version` | system version string, e.g. `"0.2.0"` |
-| `gx.api` | API level (number), `2` (1: first release; 2: reading managers, `gx.doc`, `gx.reader`, TrueType fonts, time zones) |
+| `gx.api` | API level (number), `4` (1: first release; 2: reading managers, `gx.doc`, `gx.reader`, TrueType fonts, time zones; 3 (0.8): `ui.set_fullscreen`, update notices; 4 (0.9): `gx.alarm`, `gx.users`, `gx.net.request`, `gx.time.zones`, `background = auto`) |
 | `gx.log(msg)` / `gx.warn(msg)` | write to the system log (`/var/log/latest.log`) with your package id as tag. `print()` also logs |
 | `gx.exit([result])` | end this process normally. The process below gets a `resume` event with `result` (string, ≤ 47 bytes) |
 | `gx.delay(ms)` | sleep without handling events (≤ 10 s; prefer timers) |
@@ -363,7 +363,8 @@ See [../dictionaries.md](../dictionaries.md).
 |---|---|
 | `gx.time.now()` | UTC seconds since 1970 |
 | `gx.time.valid()` | whether the clock was ever set |
-| `gx.time.localtime([utc])` | `{ year, month, day, hour, min, sec, wday }` in the user's time zone (setting `time.zone`, daylight saving included), now or for a UTC time |
+| `gx.time.localtime([utc], [zone])` | `{ year, month, day, hour, min, sec, wday, offset, dst }` in the user's time zone (setting `time.zone`, daylight saving included), now or for a UTC time. (0.9) With `zone` (an id from `zones()`, e.g. `"Asia/Tokyo"`) the time there: world clocks. `offset` is minutes east of UTC |
+| `gx.time.zones()` (0.9) | `{ { id, region, city }, ... }` every time zone the system knows |
 | `gx.time.clock()` | `"14:05"` or `"2:05 PM"` (setting `time.24h`) |
 
 The standard `os.time()`/`os.date()` work too, in UTC.
@@ -399,6 +400,41 @@ Relative paths are relative to `gx.package.data_dir`.
 | `ui.action_sheet{ title, [subtitle], [image], quick = { {label, icon, fn, [disabled]} }, items = { {label, [icon], [sub], [right], [danger], [disabled], fn} } }` | what a long press shows: a sheet from the bottom with the item, up to 4 big buttons and a list (paged when long). Tapping outside or × closes it |
 | `ui.is_picture(path)` | whether the viewer can show the file |
 
+### PIN and password entry, JSON (0.9)
+
+| | |
+|---|---|
+| `ui.ask_secret{ title, kind = "pin"\|"password", [hint], [confirm], on_done(secret), [on_cancel] }` | a PIN pad of round buttons, or the keyboard with the text hidden (Show reveals it); with `confirm` it is asked twice and must match |
+| `local json = require("json")` | `json.decode(text) -> value \| nil, err`, `json.encode(value)`, `json.null`, `json.array(t)` (encode an empty table as `[]`), `json.is_array(t)` |
+
+## gx.alarm — alarms that wake the reader (0.9)
+
+Alarms are kept by the system: they ring when the app is closed and wake
+the reader from sleep. The ringing screen (Stop / Snooze, the front light
+turned up slowly if `light`) belongs to the system; a missed alarm becomes
+a notification.
+
+| | |
+|---|---|
+| `gx.alarm.set{ [id], time = utc \| hour =, min =, [days = {0..6}], title, [body], [action], [snooze = 10], [light = true], [enabled = true] } -> id \| nil, err` | a new alarm, or a change to one of the app's own (`id`). `time` rings once at that UTC time; `hour`/`min` is local time, every day or only on `days` (0 = Sunday). `action` is the argument the app is opened with from the notification |
+| `gx.alarm.cancel(id)` | remove one of the app's alarms |
+| `gx.alarm.list()` | the app's alarms: `{ id, time (next ring, UTC), enabled, light, snooze, title, body, action, [hour, min, days] }` |
+| `gx.alarm.next()` | UTC time of the next alarm of any app, or `nil` |
+
+## gx.users — the people using the reader (0.9)
+
+| | |
+|---|---|
+| `gx.users.list()` | `{ { name, display, lock = "none"\|"pin"\|"password", encrypted, admin, current, unlocked, converting, created }, ... }` |
+| `gx.users.current()` | the same table for the person using the reader now |
+| `gx.users.secret_ok(kind, secret)` | whether a PIN (4 to 12 digits) or password (4 to 128 characters) is acceptable, `true` or `false, reason` |
+
+Creating and removing people, changing locks, switching, locking and
+encrypting homes (`create`, `remove`, `set_lock`, `set_display`, `verify`,
+`recovery_key`, `switch`, `lock`, `encrypt`, `setup`) are only for the
+built-in packages (Atrium's Settings, Setup). See [../users.md](../users.md)
+and [../encryption.md](../encryption.md).
+
 ## gx.paths
 
 `home`, `books`, `apps`, `homes`, `readers`, `fonts` (the user's fonts),
@@ -409,6 +445,7 @@ Relative paths are relative to `gx.package.data_dir`.
 | | |
 |---|---|
 | `gx.net.get(url, [{ to = path, sha256 = hex, max = bytes }]) -> id` | download in the background (redirects, chunked, certificates checked). With `to` the body goes into that file (written as `<path>.part`, renamed when complete and, if `sha256` is given, only when it matches); without it the body is kept in memory (default max 2 MiB). An `async` event with `id` and `key = "net"` arrives when it ends |
+| `gx.net.request{ url, [method], [headers = { name = value }], [body], [content_type], [max] } -> id` (0.9) | an API call in the background: any method (default `POST` with a body, `GET` without), your headers, a body (JSON by default). The answer's body is kept whatever its status, so error replies can be read; same `async` event and `gx.net.status(id)` as `get` |
 | `gx.net.status(id) -> { state = "running"\|"done"\|"failed", done, total, status, error, body }` | progress and the result (`body` for in-memory requests) |
 | `gx.net.cancel(id)`, `gx.net.forget(id)` | stop it / free it |
 | `gx.net.online()` | Wi-Fi connected with an address |
