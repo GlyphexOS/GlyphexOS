@@ -9,7 +9,8 @@
  * comes from a script; screenshots are written as PGM files.
  *
  * Script commands (one per line, '#' comments):
- *   wait <ms>                 let time pass (timers fire)
+ *   wait <ms>                 let time pass (timers fire; simulated time, instant)
+ *   sleep <ms>                the same in real time (for network requests)
  *   tap <x> <y>               a tap at portrait coordinates
  *   long <x> <y>              a long press
  *   swipe left|right|up|down  a swipe across the middle of the screen
@@ -459,6 +460,10 @@ bool proc_wait_event(struct gx_proc *p, struct gx_event *ev, int timeout_ms)
         if (line[0] == '#' || sscanf(line, "%31s", cmd) != 1) continue;
         uint32_t t = (uint32_t)(now_us / 1000);
         if (!strcmp(cmd, "wait") && sscanf(line, "%*s %d", &a) == 1) {
+            wait_until_ms = t + (uint32_t)a;
+        } else if (!strcmp(cmd, "sleep") && sscanf(line, "%*s %d", &a) == 1) {
+            /* real time passes too: network requests (curl) can finish */
+            usleep((useconds_t)a * 1000);
             wait_until_ms = t + (uint32_t)a;
         } else if (!strcmp(cmd, "tap") && sscanf(line, "%*s %d %d", &a, &b) == 2) {
             *ev = (struct gx_event){ .type = GXE_TAP, .x = (int16_t)a, .y = (int16_t)b, .time = t };

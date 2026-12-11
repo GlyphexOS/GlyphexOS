@@ -15,7 +15,20 @@ IMG="${2:-$REPO/build/glyphex-sdcard.img}"
 die() { echo "flash-sd: $*" >&2; exit 1; }
 
 [[ $EUID -eq 0 ]] || die "run with sudo"
-[[ -n "$DEV" && -b "$DEV" ]] || die "usage: sudo $0 /dev/sdX [image]"
+removable_disks() {
+    lsblk -dnP -o NAME,SIZE,TRAN,RM,MODEL | while read -r line; do
+        eval "$line"   # NAME="sda" SIZE="7.4G" TRAN="usb" RM="1" MODEL="..."
+        if [[ "$RM" == 1 || "$TRAN" == usb || "$TRAN" == mmc ]]; then echo "  /dev/$NAME  $SIZE  $TRAN  $MODEL"; fi
+    done
+}
+[[ -n "$DEV" ]] || die "usage: sudo $0 /dev/sdX [image]"
+if [[ ! -b "$DEV" ]]; then
+    list="$(removable_disks)"
+    if [[ -n "$list" ]]; then
+        die "there is no disk at $DEV. Removable disks now:"$'\n'"$list"
+    fi
+    die "there is no disk at $DEV, and no removable disk is connected: plug in the card reader with the card, wait a few seconds, check 'lsblk', then try again"
+fi
 [[ -f "$IMG" ]] || die "image $IMG not found (run 'make image' first)"
 [[ "$(lsblk -dno TYPE "$DEV")" == "disk" ]] || die "$DEV is not a whole disk (give /dev/sdX, not a partition)"
 
@@ -35,6 +48,7 @@ if lsblk -no PKNAME "$ROOTDEV" 2>/dev/null | grep -qx "$NAME"; then
 fi
 
 IMGSIZE=$(stat -c %s "$IMG")
+(( IMGSIZE <= SIZE )) || die "the image ($((IMGSIZE / 1000000)) MB) is bigger than the card ($((SIZE / 1000000)) MB) - use a bigger card"
 echo "Target : $DEV  ($MODEL, $((SIZE / 1000000)) MB, transport ${TRAN:-?})"
 echo "Image  : $IMG  ($((IMGSIZE / 1048576)) MiB)"
 lsblk "$DEV"
