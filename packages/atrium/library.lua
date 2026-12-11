@@ -741,11 +741,11 @@ end
 local function collection_entries(key, acts)
   local c = current_collection()
   if not c then return end
-  acts[#acts + 1] = { label = "Remove from “" .. c.name .. "”", fn = function()
+  acts[#acts + 1] = { label = "Remove from “" .. c.name .. "”", icon = "close", fn = function()
     local i = in_collection(c, key)
     if i then table.remove(c.items, i); save(); M.render("text") end
   end }
-  acts[#acts + 1] = { label = "Move…", fn = function()
+  acts[#acts + 1] = { label = "Move in this collection…", icon = "sort", fn = function()
     sheet("Move in “" .. c.name .. "”", {
       { label = "To the top", fn = function() move_in_collection(c, key, "top") end },
       { label = "Up one", fn = function() move_in_collection(c, key, -1) end },
@@ -755,39 +755,63 @@ local function collection_entries(key, acts)
   end }
 end
 
+local function pct_text(frac) return math.floor((frac or 0) * 100 + 0.5) .. " %" end
+
+local function cover_for(path)
+  local ok, img = pcall(gx.image.cover, path, 132, 176)
+  return ok and img or nil
+end
+
 local function book_actions(b, anchor)
-  local acts = {
-    { label = "Open", fn = function() open_book(b) end },
-    { label = "Open with…", fn = function() open_with(b) end },
-    { label = favs[b.path] and "Remove from Favourites" or "Add to Favourites",
-      fn = function() toggle_favourite({ b.path }); M.render("text") end },
-    { label = "Add to collection…", fn = function() choose_collection({ b.path }) end },
+  local sub = {}
+  if b.author and b.author ~= "" then sub[#sub + 1] = b.author end
+  if b.status == "finished" then sub[#sub + 1] = "finished"
+  elseif b.status == "reading" then sub[#sub + 1] = pct_text(b.progress) .. " read"
+  else sub[#sub + 1] = "not started" end
+  sub[#sub + 1] = (FORMAT[b.format] or (b.format or ""):upper()) .. ", " .. ui.size_text(b.size or 0)
+  local fav = favs[b.path]
+  local items = {
+    { label = "Open with…", icon = "file", fn = function() open_with(b) end },
   }
-  collection_entries(b.path, acts)
-  acts[#acts + 1] = { label = b.status == "finished" and "Mark as unread" or "Mark as finished",
+  collection_entries(b.path, items)
+  items[#items + 1] = { label = b.status == "finished" and "Mark as unread" or "Mark as finished",
+    icon = b.status == "finished" and "undo" or "check",
     fn = function() gx.books.mark(b.path, b.status == "finished" and "new" or "finished"); M.refresh() end }
   if b.status == "reading" then
-    acts[#acts + 1] = { label = "Start over", fn = function() gx.books.mark(b.path, "new"); M.refresh() end }
+    items[#items + 1] = { label = "Start over", icon = "refresh", fn = function() gx.books.mark(b.path, "new"); M.refresh() end }
   end
-  acts[#acts + 1] = { label = "Details", fn = function() details(b) end }
-  acts[#acts + 1] = { label = "Select several…", fn = function() start_select(b.path) end }
-  acts[#acts + 1] = { label = "Delete…", fn = function() delete_keys({ b.path }) end }
-  sheet(b.title, acts, anchor)
+  items[#items + 1] = { label = "Select several…", icon = "select", fn = function() start_select(b.path) end }
+  items[#items + 1] = { label = "Delete…", icon = "trash", danger = true, fn = function() delete_keys({ b.path }) end }
+  ui.action_sheet{ title = b.title, subtitle = table.concat(sub, " · "), image = cover_for(b.path),
+    quick = {
+      { label = b.status == "reading" and "Continue" or "Read", icon = "book", fn = function() open_book(b) end },
+      { label = "Favourite", icon = fav and "star" or "star_outline",
+        fn = function() toggle_favourite({ b.path }); M.render("text") end },
+      { label = "Collection", icon = "plus", fn = function() choose_collection({ b.path }) end },
+      { label = "Details", icon = "info", fn = function() details(b) end },
+    },
+    items = items }
 end
 
 local function series_actions(s, anchor)
   local key = "series:" .. s.name
-  local acts = {
-    { label = "Open series", fn = function() stack[#stack + 1] = { kind = "series", name = s.name, page = 1 }; M.render("full") end },
-    { label = favs[key] and "Remove from Favourites" or "Add to Favourites", fn = function() toggle_favourite({ key }); M.render("text") end },
-    { label = "Add to collection…", fn = function() choose_collection({ key }) end },
-  }
-  collection_entries(key, acts)
-  acts[#acts + 1] = { label = "Mark all as finished", fn = function() for _, b in ipairs(s.books) do gx.books.mark(b.path, "finished") end; M.refresh() end }
-  acts[#acts + 1] = { label = "Mark all as unread", fn = function() for _, b in ipairs(s.books) do gx.books.mark(b.path, "new") end; M.refresh() end }
-  acts[#acts + 1] = { label = "Select several…", fn = function() start_select(key) end }
-  acts[#acts + 1] = { label = "Delete the whole series…", fn = function() delete_keys({ key }, function() M.back() end) end }
-  sheet(s.name, acts, anchor)
+  local fav = favs[key]
+  local items = {}
+  collection_entries(key, items)
+  items[#items + 1] = { label = "Mark all as finished", icon = "check", fn = function() for _, b in ipairs(s.books) do gx.books.mark(b.path, "finished") end; M.refresh() end }
+  items[#items + 1] = { label = "Mark all as unread", icon = "undo", fn = function() for _, b in ipairs(s.books) do gx.books.mark(b.path, "new") end; M.refresh() end }
+  items[#items + 1] = { label = "Select several…", icon = "select", fn = function() start_select(key) end }
+  items[#items + 1] = { label = "Delete the whole series…", icon = "trash", danger = true, fn = function() delete_keys({ key }, function() M.back() end) end }
+  local first = s.books and s.books[1]
+  ui.action_sheet{ title = s.name,
+    subtitle = string.format("Series · %d book%s · %d finished", s.count or #s.books, (s.count or #s.books) == 1 and "" or "s", s.finished or 0),
+    image = first and cover_for(first.path),
+    quick = {
+      { label = "Open", icon = "folder", fn = function() stack[#stack + 1] = { kind = "series", name = s.name, page = 1 }; M.render("full") end },
+      { label = "Favourite", icon = fav and "star" or "star_outline", fn = function() toggle_favourite({ key }); M.render("text") end },
+      { label = "Collection", icon = "plus", fn = function() choose_collection({ key }) end },
+    },
+    items = items }
 end
 
 local function item_actions(it, anchor)

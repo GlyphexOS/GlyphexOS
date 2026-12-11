@@ -439,3 +439,55 @@ int reading_journal(uint32_t since, reading_journal_fn fn, void *ctx)
     free(data);
     return count;
 }
+
+/* Drop journal entries that ended before 'before' (UTC seconds; UINT32_MAX:
+ * all of them). The file is rewritten next to the old one and renamed over
+ * it, so a power cut leaves either the old or the new journal. Returns the
+ * number of entries dropped, <0 on errors (Settings > Storage). */
+int reading_journal_prune(uint32_t before)
+{
+    struct stat sb;
+    kmutex_lock(&lock);
+    if (stat(JOURNAL_FILE, &sb) < 0 || sb.st_size <= 0) { kmutex_unlock(&lock); return 0; }
+    if (before == 0xFFFFFFFFu) {
+        int r = vfs_unlink(JOURNAL_FILE);
+        kmutex_unlock(&lock);
+        LOGI("reading journal deleted");
+        return r < 0 ? r : 1;
+    }
+    if (sb.st_size > 16 * 1024 * 1024) { kmutex_unlock(&lock); return -1; }
+    char *data = malloc((size_t)sb.st_size + 1), *out = malloc((size_t)sb.st_size + 1);
+    if (!data || !out) { free(data); free(out); kmutex_unlock(&lock); return -1; }
+    ssize_t n = vfs_read_file(JOURNAL_FILE, data, (size_t)sb.st_size);
+    data[n > 0 ? n : 0] = 0;
+    size_t o = 0;
+    int dropped = 0;
+    for (char *line = data, *next; line && *line; line = next) {
+        next = strchr(line, '\n');
+        size_t len = next ? (size_t)(next - line) : strlen(line);
+        if (next) next++;
+        uint32_t t = 0;
+        if ((line[0] == 'S' || line[0] == 'F') && line[1] == '\t') {
+            const char *f = line + 2;
+            if (line[0] == 'S') { f = strchr(f, '\t'); f = f ? f + 1 : line + 2; }   /* S: the end time */
+            t = (uint32_t)strtoul(f, NULL, 10);
+        }
+        if (t && t < before) { dropped++; continue; }
+        memcpy(out + o, line, len);
+        o += len;
+        out[o++] = '\n';
+    }
+    int r = 0;
+    if (dropped) {
+        char tmp[sizeof(JOURNAL_FILE) + 8];
+        ksnprintf(tmp, sizeof(tmp), "%s.new", JOURNAL_FILE);
+        r = vfs_write_file(tmp, out, o, false);
+        if (r >= 0) r = vfs_rename(tmp, JOURNAL_FILE);
+        if (r < 0) LOGW("could not rewrite the reading journal (%d)", r);
+    }
+    free(data);
+    free(out);
+    kmutex_unlock(&lock);
+    return r < 0 ? r : dropped;
+}
+

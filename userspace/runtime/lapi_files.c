@@ -17,6 +17,7 @@
  *   gx.files.space()                     -> { total, free } bytes of the card
  */
 #include "runtime_internal.h"
+#include <glyphex/storage.h>
 #include <glyphex/handlers.h>
 #include <glyphex/notify.h>
 #include <glyphex/packages.h>
@@ -224,6 +225,89 @@ static int f_space(lua_State *L)
     return 1;
 }
 
+/* ------------------------------------------------------------ gx.storage (Settings > Storage) */
+
+/* gx.storage.usage() -> { total, free, scanned, ms, categories = { {id, label, bytes, files}, ... } } */
+static int st_usage(lua_State *L)
+{
+    static struct storage_usage u;
+    storage_measure(&u);
+    lua_createtable(L, 0, 6);
+    SETF_I("total", (long long)u.total);
+    SETF_I("free", (long long)u.free);
+    SETF_I("scanned", (long long)u.scanned);
+    SETF_I("ms", (long long)u.ms);
+    lua_createtable(L, SC_COUNT, 0);
+    for (int i = 0; i < SC_COUNT; i++) {
+        lua_createtable(L, 0, 4);
+        lua_pushstring(L, storage_cat_id(i)); lua_setfield(L, -2, "id");
+        lua_pushstring(L, storage_cat_label(i)); lua_setfield(L, -2, "label");
+        lua_pushinteger(L, (lua_Integer)u.bytes[i]); lua_setfield(L, -2, "bytes");
+        lua_pushinteger(L, (lua_Integer)u.files[i]); lua_setfield(L, -2, "files");
+        lua_rawseti(L, -2, i + 1);
+    }
+    lua_setfield(L, -2, "categories");
+    return 1;
+}
+
+/* gx.storage.apps() -> { {id, name, package, data, cache, system}, ... } */
+static int st_apps(lua_State *L)
+{
+    static struct storage_app a[64];
+    int n = storage_apps(a, 64);
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) {
+        lua_createtable(L, 0, 6);
+        lua_pushstring(L, a[i].id); lua_setfield(L, -2, "id");
+        lua_pushstring(L, a[i].name); lua_setfield(L, -2, "name");
+        lua_pushinteger(L, (lua_Integer)a[i].package); lua_setfield(L, -2, "package");
+        lua_pushinteger(L, (lua_Integer)a[i].data); lua_setfield(L, -2, "data");
+        lua_pushinteger(L, (lua_Integer)a[i].cache); lua_setfield(L, -2, "cache");
+        lua_pushboolean(L, a[i].system); lua_setfield(L, -2, "system");
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 1;
+}
+
+/* gx.storage.largest(category_id, [n=20]) -> { {path, bytes}, ... } biggest first */
+static int st_largest(lua_State *L)
+{
+    int c = storage_cat_from_id(luaL_checkstring(L, 1));
+    int max = (int)luaL_optinteger(L, 2, 20);
+    if (max < 1) max = 1;
+    if (max > 50) max = 50;
+    static struct storage_item it[50];
+    int n = c < 0 ? 0 : storage_largest(c, it, max);
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) {
+        lua_createtable(L, 0, 2);
+        lua_pushstring(L, it[i].path); lua_setfield(L, -2, "path");
+        lua_pushinteger(L, (lua_Integer)it[i].bytes); lua_setfield(L, -2, "bytes");
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 1;
+}
+
+/* gx.storage.clean(what) -> bytes_freed, message | nil, err
+ * what: "cache", "logs", "updates", "stats", "app_cache:<id>", "app_data:<id>" */
+static int st_clean(lua_State *L)
+{
+    const char *what = luaL_checkstring(L, 1);
+    struct gx_proc *p = proc_of(L);
+    /* deleting other apps' data or the system's logs: only system packages */
+    if (p && !p->pkg.system && (strncmp(what, "app_", 4) || !strstr(what, p->pkg.id))) {
+        lua_pushnil(L); lua_pushstring(L, "not allowed for this app"); return 2;
+    }
+    char msg[128] = "";
+    long long r = storage_clean(what, msg, sizeof(msg));
+    if (r < 0) { lua_pushnil(L); lua_pushstring(L, "unknown"); return 2; }
+    lua_pushinteger(L, (lua_Integer)r);
+    lua_pushstring(L, msg);
+    return 2;
+}
+
+static int st_retention(lua_State *L) { (void)L; storage_retention(true); return 0; }
+
 /* ------------------------------------------------------------ gx.notify */
 
 static int n_send(lua_State *L)
@@ -302,4 +386,10 @@ void lapi_files_open(lua_State *L)
         { "rename", f_rename }, { "copy", f_copy }, { "space", f_space }, { NULL, NULL } };
     luaL_newlib(L, f);
     lua_setfield(L, -2, "files");
+
+    static const luaL_Reg st[] = {
+        { "usage", st_usage }, { "apps", st_apps }, { "largest", st_largest }, { "clean", st_clean },
+        { "apply_limits", st_retention }, { NULL, NULL } };
+    luaL_newlib(L, st);
+    lua_setfield(L, -2, "storage");
 }

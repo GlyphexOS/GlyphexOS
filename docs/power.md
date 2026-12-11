@@ -104,8 +104,9 @@ controller (HID SET_POWER sleep), Wi-Fi, the LED and the E Ink PMIC, and puts
 the SoC into STOP mode (`kernel/arch/suspend.c`): the ARM clock stops, DDR
 self-refreshes, only the 32 kHz domain, GPIO wake logic and GPC run. The CCM
 settings copy Linux's i.MX6SL standby (STOP_POWER_ON + the 6SL bypass bits +
-the ERR007265 workaround). Wake sources: power button, cover, and an SNVS RTC
-alarm for the automatic power off (`power.off_after`).
+the ERR007265 workaround). Wake sources: power button (GPIO5_IO08 and the
+PMIC's power-key latch on GPIO5_IO11), cover, and an SNVS RTC alarm for the
+automatic power off (`power.off_after`).
 
 The stock firmware's suspend-to-RAM also power-gates the ARM core (DSM); that
 needs a resume path through the boot ROM and is a later step. STOP mode
@@ -126,6 +127,23 @@ sleep's own alarm wakes the reader; the power key wakes on both edges; the
 reader does not go to sleep while the key is down; the watchdog guard is
 15 s / 40 s (was 40 s / 90 s); the wake line logs GPIO5_ISR, the key level
 and SNVS_LPSR.
+
+**The real cause (0.8.2).** `gpio_irq_request()` only programs the edge;
+the mask bit (GPIO5_IMR) is set by `gpio_irq_enable()`, which the sleep code
+never called for the key and the Hall sensor. So the GPIO5 interrupt could
+not wake the SoC at all: every wake came from the watchdog guard alarm, which
+then found the latched edge or the still-held key. The logs show it exactly:
+"woke up after 360 s" = 24 guard periods of 15 s (0.8.1), 15920 s = 398 x 40 s
+(0.7.0). A press whose edge did not latch while the clocks were stopped was
+lost. Since 0.8.2 the key and the cover are unmasked for the sleep (and
+masked again afterwards; the buttons task polls them while awake), and the
+power key also reaches the SoC through the RC5T619, like the stock kernel's
+`ricoh619-pwrkey` ("PMU: PWR_KEY Wakeup"): PWRIREN bit 0 + INTEN bit 0 let a
+press latch in PWRIRQ and pull GPIO5_IO11 (the PMIC interrupt, stock DT
+`gpios = <&gpio5 11>`) low until the flag is cleared over I2C. That line is a
+level wake source and is also checked at every guard alarm, so no press can
+be lost. The wake line says `PMIC key pressed / line low / no / not armed`;
+"only noticed at a guard alarm" would mean the interrupt path still fails.
 
 ## Battery learning (0.4.0)
 

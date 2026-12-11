@@ -211,6 +211,22 @@ int klog_attach_file(const char *path)
     return 0;
 }
 
+/* Continue the log in a new file (log rotation, kernel/../storage.c): the
+ * lines already written stay in the old file, nothing is written twice. */
+int klog_switch_file(const char *path)
+{
+    klog_sync();
+    int fd = vfs_open(path, O_WRONLY | O_CREAT | O_APPEND, 0644);
+    if (fd < 0) return fd;
+    kmutex_lock(&flush_lock);
+    int old = log_fd;
+    if (old >= 0) { vfs_fsync(old); vfs_close(old); }
+    log_fd = fd;
+    flushed = total;
+    kmutex_unlock(&flush_lock);
+    return 0;
+}
+
 void klog_detach_file(void)
 {
     klog_sync();                            /* the last lines (e.g. shutdown) too */

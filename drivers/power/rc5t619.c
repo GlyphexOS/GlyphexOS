@@ -30,7 +30,12 @@ static uint8_t poff_history;
 #define R_SLPCNT      0x0E
 #define R_REPCNT      0x0F
 #define R_PWRONTIMSET 0x10
-#define R_INTEN       0x9D          /* INTC: interrupt enables (Kobo clears it before power-off) */
+#define R_PWRIREN     0x12          /* system interrupt enables: bit 0 = power key (PWRON) */
+#define R_PWRIRQ      0x13          /* system interrupt flags (cleared by writing 0) */
+#define R_PWRMON      0x14          /* bit 0 = PWRON pin (power key) state */
+#define R_INTPOL      0x9C
+#define R_INTEN       0x9D          /* INTC: interrupt enables, bit 0 = SYS (Kobo clears it before power-off) */
+#define R_INTMON      0x9E          /* INTC: pending groups */
 #define R_DC1CTL      0x2C           /* DCn CTL at 0x2C + 2*(n-1) */
 #define R_DC1DAC      0x36           /* DCn DAC at 0x36 + (n-1) */
 #define R_LDOEN1      0x44
@@ -427,4 +432,69 @@ int rc5t619_rtc_write(const struct ktm *t)
     LOGI("RTC set to %04d-%02d-%02d %02d:%02d:%02d%s", t->year, t->mon, t->mday, t->hour, t->min, t->sec,
          r ? " (write error)" : "");
     return r ? -1 : 0;
+}
+
+/* ------------------------------------------------------------ power key as a wake source
+ *
+ * The power button reaches the PMIC's PWRON pin as well as GPIO5_IO08 (that is
+ * how it switches the reader on from off). The stock kernel's ricoh619-pwrkey
+ * wakes the system from it. Unlike a GPIO edge, the PMIC latches the press in
+ * PWRIRQ and holds its interrupt line (GPIO5_IO11, active low) until the flag
+ * is cleared over I2C: a press cannot be lost while the SoC's clocks are
+ * stopped (0.8.2, see kernel/arch/suspend.c). */
+
+static uint8_t saved_pwriren, saved_inten;
+static bool key_wake_armed;
+
+bool rc5t619_key_wake_arm(void)
+{
+    key_wake_armed = false;
+    if (!present) return false;
+    uint8_t en = 0, irq = 0, mon = 0, pol = 0, inten = 0, intmon = 0;
+    int r = i2c_read_reg(bus, ADDR, R_PWRIREN, &en);
+    r |= i2c_read_reg(bus, ADDR, R_PWRIRQ, &irq);
+    r |= i2c_read_reg(bus, ADDR, R_PWRMON, &mon);
+    r |= i2c_read_reg(bus, ADDR, R_INTPOL, &pol);
+    r |= i2c_read_reg(bus, ADDR, R_INTEN, &inten);
+    r |= i2c_read_reg(bus, ADDR, R_INTMON, &intmon);
+    if (r) { LOGE("power key wake: cannot read the interrupt registers (I2C error %d)", r); return false; }
+    saved_pwriren = en;
+    saved_inten = inten;
+    /* only the power key may pull the line: everything else is masked */
+    r |= i2c_write_reg(bus, ADDR, R_PWRIRQ, 0);
+    r |= i2c_write_reg(bus, ADDR, R_PWRIREN, 0x01);
+    r |= i2c_write_reg(bus, ADDR, R_INTEN, 0x01);
+    if (r) { LOGE("power key wake: cannot program the PMIC (I2C error %d)", r); return false; }
+    udelay(200);
+    int line = gpio_get(PIN_RICOH_IRQ);
+    static bool logged;
+    if (!logged || !line) {
+        logged = true;
+        LOGI("power key wake: PWRIREN 0x%02x->0x01 PWRIRQ 0x%02x PWRMON 0x%02x INTPOL 0x%02x INTEN 0x%02x->0x01 "
+             "INTMON 0x%02x, IRQ line %s", en, irq, mon, pol, inten, intmon, line ? "high (idle)" : "LOW");
+    }
+    if (!line) {
+        /* something still holds the line: using it would wake us at once */
+        uint8_t irq2 = 0, mon2 = 0;
+        i2c_read_reg(bus, ADDR, R_PWRIRQ, &irq2);
+        i2c_read_reg(bus, ADDR, R_INTMON, &mon2);
+        LOGW("power key wake: PMIC interrupt line stays low (PWRIRQ 0x%02x INTMON 0x%02x): not used this time",
+             irq2, mon2);
+        rc5t619_key_wake_disarm(NULL);
+        return false;
+    }
+    key_wake_armed = true;
+    return true;
+}
+
+void rc5t619_key_wake_disarm(bool *pressed)
+{
+    if (pressed) *pressed = false;
+    if (!present) return;
+    uint8_t irq = 0;
+    if (i2c_read_reg(bus, ADDR, R_PWRIRQ, &irq) == 0 && pressed) *pressed = irq & 1;
+    i2c_write_reg(bus, ADDR, R_PWRIRQ, 0);
+    i2c_write_reg(bus, ADDR, R_PWRIREN, saved_pwriren);
+    i2c_write_reg(bus, ADDR, R_INTEN, saved_inten);
+    key_wake_armed = false;
 }

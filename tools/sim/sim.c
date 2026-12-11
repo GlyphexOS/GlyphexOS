@@ -74,8 +74,12 @@ int gx_exit_sentinel_unused;
  * any other path is a host path and is used as is. */
 static const char *P(const char *path, char *buf, size_t n)
 {
-    static const char *const dev[] = { "/home/reader", "/etc/", "/usr/", "/var/", NULL };
+    static const char *const dev[] = { "/home/reader", "/etc/", "/usr/", "/var/", "/boot/", "/bin/", "/lib/", "/mnt/", NULL };
     if (!path || path[0] != '/') return path;
+    /* the card's top folders themselves (Settings > Storage walks from "/") */
+    static const char *const top[] = { "/", "/home", "/etc", "/usr", "/var", "/boot", "/bin", "/lib", "/tmp", "/mnt", NULL };
+    for (int i = 0; top[i]; i++)
+        if (!strcmp(path, top[i])) { snprintf(buf, n, "%s%s", root, path); return buf; }
     /* /home/<user> of the simulated card (the setup may rename reader): only
      * when that home exists in the sysroot, so host paths like /home/me/... stay */
     if (!strncmp(path, "/home/", 6) && strncmp(path, "/home/reader", 12)) {
@@ -128,6 +132,7 @@ void klog(int level, const char *tag, const char *fmt, ...)
 }
 void klog_hexdump(int l, const char *t, const char *x, const void *d, size_t n) { (void)l; (void)t; (void)x; (void)d; (void)n; }
 void klog_sync(void) {}
+int klog_switch_file(const char *path) { (void)path; return -1; }
 int klog_recent_errors(char out[][96], int max) { (void)out; (void)max; return 0; }
 void panic(const char *fmt, ...) { va_list ap; va_start(ap, fmt); vfprintf(stderr, fmt, ap); va_end(ap); abort(); }
 bool sched_running(void) { return false; }

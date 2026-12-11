@@ -32,6 +32,12 @@ int  rc5t619_prepare_power_off(void);   /* shutdown step 1, logged */
 void rc5t619_power_off(void);           /* step 2: returns only if the power stayed on */
 uint8_t rc5t619_poweroff_history(void); /* POFFHIS at boot: bit 0 = power button held 10 s */
 int  rc5t619_read_reg(uint8_t reg, uint8_t *val);
+/* Deep sleep: let the power key raise the PMIC interrupt (GPIO5_IO11), which
+ * stays low until disarmed. arm() returns false if the line cannot be used;
+ * disarm() reports whether the key was pressed meanwhile and restores the
+ * interrupt enables. */
+bool rc5t619_key_wake_arm(void);
+void rc5t619_key_wake_disarm(bool *pressed);
 /* Number of enabled DC/DC converters and LDOs (for the power report). */
 void rc5t619_count_enabled(int *dcdc, int *ldo);
 /* Charger state register only (cheap; for change detection). */

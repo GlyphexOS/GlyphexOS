@@ -484,8 +484,30 @@ local function view_popover(anchor)
   }
 end
 
+-- One tool of the reading menu: an icon over its name, no box around it
+-- (0.8.2: six outlined boxes of ~160 px cut every label short). Pressed, it
+-- flashes black before acting.
+local Tool = ui.class(ui.View)
+function Tool:draw_self(pressed)
+  local x, y, w, h = self.x, self.y, self.w, self.h
+  S.fill(x, y, w, h, ui.WHITE)
+  if pressed then S.rrect(x + 6, y + 4, w - 12, h - 8, 18, ui.BLACK) end
+  local fg = pressed and ui.WHITE or ui.BLACK
+  local ic = ui.icon(self.icon, 50)
+  if ic then S.image(ic, x + (w - ic:width()) // 2, y + 12 + (52 - ic:height()) // 2, fg) end
+  local f = ui.font(24, self.active == true)
+  local t = self.label or ""
+  S.text_ellipsis(x + math.max(6, (w - f:width(t)) // 2), y + h - f:height() - 12, t, f, w - 12, fg)
+end
+function Tool:on_tap()
+  self:draw_self(true)
+  S.refresh_sync("fast")
+  self:draw_self(false)
+  self.fn(self)
+end
+
 menu_open = function()
-  local TOP1, TOP2, BOT = 104, 112, 270
+  local TOP1, TOP2, BOT = 104, 124, 270
   local TOP = TOP1 + TOP2
   local ov = { x = 0, y = 0, w = W, h = H, kind = "popover" }
   local ft, fs = ui.font(30, true), ui.font(24)
@@ -506,28 +528,25 @@ menu_open = function()
   back.on_tap = function() ui.close_overlay(ov); save_now(); gx.exit() end
   local status = ui.StatusCluster{ x = W // 2 + 20, y = 4, w = W // 2 - 20 - 20, h = TOP1 - 8,
                                    items = { "clock", "bell", "wifi", "light", "battery" } }
-  -- row 2: tools
+  -- row 2: five tools (the sleep timer is in the bottom bar)
   local tools = {}
-  local function tool(label, icon, fn)
-    tools[#tools + 1] = { label = label, icon = icon, fn = fn }
+  local function tool(label, icon, fn, active)
+    tools[#tools + 1] = { label = label, icon = icon, fn = fn, active = active }
   end
   tool("Contents", "contents", function() ui.close_overlay(ov); Contents() end)
   tool("Notes", "note", function() ui.close_overlay(ov); marks.notes_screen() end)
   local bm = marks.bookmark_here()
-  tool(bm and "Marked" or "Mark", bm and "bookmark" or "bookmark_outline", function()
-    marks.toggle_bookmark(); ui.close_overlay(ov) end)
+  tool("Bookmark", bm and "bookmark" or "bookmark_outline", function()
+    marks.toggle_bookmark(); ui.close_overlay(ov) end, bm)
   tool(kind == "reflow" and "Text" or "View", "text", function(b)
     if kind == "reflow" then text_popover({ x = b.x, y = b.y, w = b.w, h = b.h })
     else view_popover({ x = b.x, y = b.y, w = b.w, h = b.h }) end
   end)
   tool("Look up", "dictionary", function() ui.close_overlay(ov); marks.search() end)
-  tool(timer.label() or "Timer", "timer", function() ui.close_overlay(ov); timer.open() end)
-  local tw = (W - 48 - (#tools - 1) * 12) // #tools
+  local tw = (W - 32) // #tools
   for i, t in ipairs(tools) do
-    local b = ui.Button{ x = 24 + (i - 1) * (tw + 12), y = TOP1 + 8, w = tw, h = TOP2 - 22, label = t.label,
-                         icon = ui.icon(t.icon, 34), font = ui.font(24, true), radius = 14 }
-    b.on_tap = function() t.fn(b) end
-    views[#views + 1] = b
+    views[#views + 1] = Tool{ x = 16 + (i - 1) * tw, y = TOP1 + 4, w = tw, h = TOP2 - 10, label = t.label, icon = t.icon,
+                              fn = t.fn, active = t.active }
   end
   views[#views + 1] = status
   views[#views + 1] = back
@@ -565,10 +584,15 @@ menu_open = function()
     draw_page(); ov.draw(); ui.request_refresh("text"); schedule_save()
   end
   views[#views + 1] = sl
-  -- bottom buttons: previous / next chapter (or series entry)
-  local bw = (W - 48 - 24) // 2
-  local prevb = ui.Button{ x = 24, y = H - 112, w = bw, h = 88, label = "‹ Previous chapter", style = "outline" }
-  local nextb = ui.Button{ x = 24 + bw + 24, y = H - 112, w = bw, h = 88, label = "Next chapter ›", style = "outline" }
+  -- bottom buttons: previous chapter · sleep timer · next chapter (or series entry)
+  local TW = 230
+  local bw = (W - 48 - 2 * 16 - TW) // 2
+  local bfont = ui.font(28, true)
+  local prevb = ui.Button{ x = 24, y = H - 112, w = bw, h = 88, label = "‹ Previous", style = "outline", font = bfont }
+  local timerb = ui.Button{ x = 24 + bw + 16, y = H - 112, w = TW, h = 88, label = timer.label() or "Timer",
+                            icon = ui.icon("timer", 34), style = timer.label() and "filled" or "outline", font = ui.font(26, true) }
+  timerb.on_tap = function() ui.close_overlay(ov); timer.open() end
+  local nextb = ui.Button{ x = 24 + bw + 16 + TW + 16, y = H - 112, w = bw, h = 88, label = "Next ›", style = "outline", font = bfont }
   local function jump_chapter(d)
     if kind == "reflow" then
       local k = view:toc_index() or 0
@@ -603,10 +627,8 @@ menu_open = function()
     if jump_chapter(1) then draw_page(); ov.draw(); ui.request_refresh("text"); schedule_save()
     elseif kind == "paged" and not gx.reader.next(1) then ui.toast(is_series and "This is the last chapter" or "No next chapter") end
   end
-  if kind == "paged" and book.kind ~= "comic" then
-    prevb.label, nextb.label = "‹ Previous", "Next ›"
-  end
   views[#views + 1] = prevb
+  views[#views + 1] = timerb
   views[#views + 1] = nextb
   ov.views = views
   function ov.on_tap(x, y)

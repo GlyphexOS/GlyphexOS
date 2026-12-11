@@ -13,8 +13,10 @@
  *         power than STOP but cannot lose any state: the fallback if STOP ever
  *         fails on a board.
  *
- * Wake sources: power button (GPIO5_IO08), sleep cover (GPIO5_IO12), and an
- * SNVS RTC alarm (timed power-off).
+ * Wake sources: power button (GPIO5_IO08, interrupt unmasked since 0.8.2),
+ * the PMIC's power key latch (RC5T619 PWRON -> GPIO5_IO11, 0.8.2, as the stock
+ * kernel's ricoh619-pwrkey), sleep cover (GPIO5_IO12), and an SNVS RTC alarm
+ * (timed power-off).
  *
  * Safety net (0.5.1, after the first device run of 0.5.0 never woke from STOP):
  *  - breadcrumbs in SNVS_LPGPR, which survives a reset: the next boot logs
@@ -243,7 +245,22 @@ int pm_deep_sleep(int depth, uint32_t max_seconds, uint32_t *slept_ms, char *why
     wake_gpio = 0;
     gpio_irq_request(PIN_POWER_KEY, GPIO_IRQ_BOTH, wake_irq, NULL);
     gpio_irq_request(PIN_HALL, GPIO_IRQ_BOTH, wake_irq, NULL);
+    /* 0.8.2: unmask them. gpio_irq_request() only sets the edge; until 0.8.1
+     * the key and the cover never raised the GPIO5 interrupt at all, so a press
+     * could not wake the SoC: it was only noticed at the next watchdog guard
+     * alarm (every 15 s, 40 s before 0.8.1), and only if the edge had latched
+     * or the button was still down then ("woke up after 360 s" = 24 x 15 s). */
+    gpio_irq_enable(PIN_POWER_KEY, true);
+    gpio_irq_enable(PIN_HALL, true);
     gpio_irq_enable(PIN_TOUCH_IRQ, false);
+    /* Second path, as the stock kernel: the PMIC latches a power key press and
+     * holds GPIO5_IO11 low until we clear it, so even a press whose GPIO edge
+     * is lost while the clocks are stopped is seen at the next guard alarm. */
+    bool pmic_wake = rc5t619_key_wake_arm();
+    if (pmic_wake) {
+        gpio_irq_request(PIN_RICOH_IRQ, GPIO_IRQ_LOW, wake_irq, NULL);
+        gpio_irq_enable(PIN_RICOH_IRQ, true);
+    }
     uint32_t deadline = srtc && max_seconds ? t0 + max_seconds : 0;
     if (guard) {
         wdog_guard_start(WDOG_S);
@@ -297,7 +314,7 @@ int pm_deep_sleep(int depth, uint32_t max_seconds, uint32_t *slept_ms, char *why
     bool alarm = false;
     uint32_t guard_ticks = 0;
     uint32_t wake_isr = 0, wake_lpsr = 0;
-    bool wake_key = false;
+    bool wake_key = false, wake_pmic = false, wake_at_guard = false;
     for (;;) {
         crumb(depth, STEP_WFI);
         dsb();
@@ -308,8 +325,9 @@ int pm_deep_sleep(int depth, uint32_t max_seconds, uint32_t *slept_ms, char *why
         uint32_t lpsr = srtc ? readl(SNVS_LPSR) : 0;
         bool lpta = srtc && (lpsr & 1);
         bool key = power_button_pressed();
-        if (gisr || key || !lpta) {                           /* button, cover, or anything else */
-            wake_isr = readl(GPIO5_ISR); wake_lpsr = lpsr; wake_key = key;
+        bool pmic = pmic_wake && gpio_get(PIN_RICOH_IRQ) == 0;
+        if (gisr || key || pmic || !lpta) {                   /* button, cover, PMIC key latch, or anything else */
+            wake_isr = readl(GPIO5_ISR); wake_lpsr = lpsr; wake_key = key; wake_pmic = pmic; wake_at_guard = lpta;
             break;
         }
         uint32_t now = srtc_seconds();
@@ -339,7 +357,10 @@ int pm_deep_sleep(int depth, uint32_t max_seconds, uint32_t *slept_ms, char *why
         writel(1, SNVS_LPSR);
     }
     crumb(depth, STEP_RESTORED);
+    if (pmic_wake) gpio_irq_enable(PIN_RICOH_IRQ, false);    /* level interrupt: off until the PMIC is cleared */
     irq_restore(flags);
+    bool pmic_key = false;
+    if (pmic_wake) rc5t619_key_wake_disarm(&pmic_key);
 
     /* how long: SNVS counter, else the PMIC clock */
     uint32_t secs = 0;
@@ -353,6 +374,8 @@ int pm_deep_sleep(int depth, uint32_t max_seconds, uint32_t *slept_ms, char *why
     crumb(depth, STEP_RTC);
     *slept_ms = secs * 1000u;
     msleep(5);                                                /* let the GPIO interrupt run */
+    gpio_irq_enable(PIN_POWER_KEY, false);                    /* the buttons task polls them while awake */
+    gpio_irq_enable(PIN_HALL, false);
     gpio_irq_enable(PIN_TOUCH_IRQ, true);
     vfs_unlink(MARKER);
     /* Why: the power key's interrupt or level, the cover's, the alarm. A wake
@@ -361,14 +384,18 @@ int pm_deep_sleep(int depth, uint32_t max_seconds, uint32_t *slept_ms, char *why
      * trace in the GPIO status (its clock is stopped in STOP), and sending the
      * reader back to sleep made it look dead. */
     int reason = PM_WAKE_OTHER;
-    if (wake_gpio == PIN_POWER_KEY || wake_key || (wake_isr & (1u << 8)) || power_button_pressed()) reason = PM_WAKE_POWER;
+    if (wake_gpio == PIN_POWER_KEY || wake_key || pmic_key || wake_pmic || (wake_isr & (1u << 8)) ||
+        power_button_pressed()) reason = PM_WAKE_POWER;
     else if (wake_gpio == PIN_HALL || (wake_isr & (1u << 12))) reason = PM_WAKE_COVER;
     else if (alarm) reason = PM_WAKE_ALARM;
     static const char *const names[] = { "other", "power button", "cover", "alarm" };
     ksnprintf(why, whylen, "%s", names[reason]);
     LOGI("woke up after %lu s from %s mode (%s; %lu watchdog guard alarm(s) while asleep; GPIO5 ISR 0x%08lx, "
-         "key %s, LPSR 0x%08lx)", (unsigned long)secs, pm_depth_name(depth), names[reason], (unsigned long)guard_ticks,
-         (unsigned long)wake_isr, wake_key ? "down" : "up", (unsigned long)wake_lpsr);
+         "key %s, PMIC key %s, LPSR 0x%08lx)", (unsigned long)secs, pm_depth_name(depth), names[reason],
+         (unsigned long)guard_ticks, (unsigned long)wake_isr, wake_key ? "down" : "up",
+         !pmic_wake ? "not armed" : pmic_key ? "pressed" : wake_pmic ? "line low" : "no", (unsigned long)wake_lpsr);
+    if (wake_at_guard && reason == PM_WAKE_POWER)
+        LOGW("the power key was only noticed at a guard alarm: its interrupt did not wake the SoC");
     crumb(depth, STEP_DONE);
     klog_sync();                                              /* a hang after waking must still leave this line */
     return reason;
