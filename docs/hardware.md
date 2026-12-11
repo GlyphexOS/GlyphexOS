@@ -64,6 +64,11 @@ raw boot area — see `stock-firmware/README.md`) and agrees with mainline
 - Waveform: see `docs/waveform.md`
 - VCOM: kept as stored in the TPS65185 (the stock kernel only overrides it from HW CONFIG,
   whose VCOM bytes are 0 on this board)
+- TPS65185 sleep: WAKEUP (GPIO2_7) low = SLEEP. In SLEEP the chip does not answer on I2C,
+  ignores PWRUP, resets its registers, and releases PWRGOOD, which then **reads high**.
+  After deep sleep WAKEUP must go high again and the power sequence be rewritten before
+  the next update (`tps65185_wake()`); up to 0.9.3 it never was, and the screen stayed
+  dead after every long sleep while the log said "rails up in 2 us". Real rails take ~24 ms.
 - Orientation: the stock UI rotates in software; GlyphexOS uses `display.rotation` in
   `/etc/glyphex.conf` (portrait `cw` by default)
 
