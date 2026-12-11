@@ -139,6 +139,21 @@ int main(int argc, char **argv)
     if (ext2_open_fs(&root, true, &fs)) { fprintf(stderr, "ext2_open_fs failed\n"); return 1; }
     vfs_mount("/", "img", &ext2_ops, fs, false);
 
+    /* Where the update file is downloaded from (0.8.1): never from the
+     * redirected, signed address of the .ini (0.7.0 could not download 0.8.0). */
+    {
+        char out[600];
+        const char *req = "https://github.com/GlyphexOS/GlyphexOS/releases/latest/download/glyphexos-update.ini";
+        update_resolve_url("", req, "glyphexos-0.8.1.gxu", out, sizeof(out));
+        CHECK(!strcmp(out, "https://github.com/GlyphexOS/GlyphexOS/releases/latest/download/glyphexos-0.8.1.gxu"),
+              "next to the .ini: %s", out);
+        update_resolve_url("https://github.com/GlyphexOS/GlyphexOS/releases/download/v0.8.1/glyphexos-0.8.1.gxu", req,
+                           "glyphexos-0.8.1.gxu", out, sizeof(out));
+        CHECK(!strcmp(out, "https://github.com/GlyphexOS/GlyphexOS/releases/download/v0.8.1/glyphexos-0.8.1.gxu"),
+              "the .ini's url wins: %s", out);
+        update_resolve_url("", "https://example.org/updates/glyphexos-update.ini?token=a/b", "x.gxu", out, sizeof(out));
+        CHECK(!strcmp(out, "https://example.org/updates/x.gxu"), "query ignored: %s", out);
+    }
     update_init();
     struct update_info u;
     update_get(&u);

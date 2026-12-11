@@ -234,30 +234,35 @@ def lectern_icon(c):
 SYS = "rootfs/usr/share/glyphex/icons/"
 
 
+# The fan fills its square like the other status icons do (0.8.1: it used
+# to fill ~65% and looked smaller than the bell and the battery).
+WIFI_CY, WIFI_R = 88, (62, 42, 22)
+
+
+def wifi_fan(c, w):
+    for r in WIFI_R:
+        c.arc(50 - r, WIFI_CY - r, 50 + r, WIFI_CY + r, 225, 315, w)
+    c.ellipse(41, WIFI_CY - 9, 59, WIFI_CY + 9)
+
+
 @icon(SYS + "wifi.png")
 def sys_wifi(c):
-    for r, w in ((44, 9), (30, 9), (16, 9)):
-        c.arc(50 - r, 74 - r, 50 + r, 74 + r, 225, 315, w)
-    c.ellipse(43, 67, 57, 81)
+    wifi_fan(c, 11)
 
 
 @icon(SYS + "wifi_off.png")
 def sys_wifi_off(c):
-    for r, w in ((44, 7), (30, 7), (16, 7)):
-        c.arc(50 - r, 74 - r, 50 + r, 74 + r, 225, 315, w)
-    c.ellipse(44, 68, 56, 80)
-    c.line([(16, 16), (84, 84)], 14, value=0)
-    c.line([(16, 16), (84, 84)], 7)
+    wifi_fan(c, 9)
+    c.line([(10, 12), (88, 90)], 16, value=0)
+    c.line([(10, 12), (88, 90)], 8)
 
 
 @icon(SYS + "wifi_noconn.png")
 def sys_wifi_noconn(c):
-    for r, w in ((44, 7), (30, 7), (16, 7)):
-        c.arc(50 - r, 74 - r, 50 + r, 74 + r, 225, 315, w)
-    c.ellipse(44, 68, 56, 80)
-    c.ellipse(60, 52, 98, 90, value=0)
-    c.line([(68, 60), (90, 82)], 7)
-    c.line([(90, 60), (68, 82)], 7)
+    wifi_fan(c, 9)
+    c.ellipse(58, 56, 100, 98, value=0)
+    c.line([(67, 65), (91, 89)], 8)
+    c.line([(91, 65), (67, 89)], 8)
 
 
 @icon("packages/atrium/icons/usb.png")

@@ -319,6 +319,7 @@ static bool never_visible(void) { return false; }
 static bool auto_updates_on(void) { return config_get_bool("system.update_auto", true); }
 static int info_update_status(char *b, size_t n) { return update_status_text(b, n); }
 static int act_check_updates(void) { return update_request_check(); }
+static int act_update_screen(void);
 static int info_user(char *b, size_t n) { return ksnprintf(b, n, "%s (files in %s)", gx_user(), gx_home()); }
 static int info_build(char *b, size_t n) { return ksnprintf(b, n, "%s, API level %d", g_build_info, GX_API_LEVEL); }
 static int info_device(char *b, size_t n) { return ksnprintf(b, n, "Kobo Clara HD (N249), %s", soc_name()); }
@@ -460,6 +461,7 @@ static int zone_options(struct setting_option *out, int max)
 
 static int act_boot_menu(void) { if (!hooks.boot_menu) return -1; hooks.boot_menu(); return 0; }
 static int act_touch_test(void) { if (!hooks.touch_test) return -1; hooks.touch_test(); return 0; }
+static int act_update_screen(void) { if (!hooks.update_screen) return -1; hooks.update_screen(); return 0; }
 static int act_restart(void) { if (!hooks.restart) return -1; hooks.restart(); return 0; }
 static int act_power_off(void) { if (!hooks.power_off) return -1; hooks.power_off(); return 0; }
 /* Runs in the task of the package that asked (the foreground one), like
@@ -869,6 +871,9 @@ static const struct setting table[] = {
     /* Updates */
     S(.key = "update.status", .category = "updates", .label = "Status", .type = SETTING_INFO,
       .info = info_update_status),
+    S(.key = "update.open", .category = "updates", .label = "Software update",
+      .help = "Check for, download and install a new GlyphexOS (a screen of the system itself).",
+      .type = SETTING_ACTION, .action = act_update_screen),
     S(.key = "update.check_now", .category = "updates", .label = "Check now",
       .help = "GlyphexOS, your apps and notices. Switches Wi-Fi on for it if needed.", .type = SETTING_ACTION,
       .action = act_check_updates),

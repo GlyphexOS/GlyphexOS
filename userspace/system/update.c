@@ -174,12 +174,12 @@ static void notify_available(void)
     ksnprintf(body, sizeof(body), "%s%s%s%s%s", info.backup ? "Back up your files before installing it. " : "",
               info.notice, info.notice[0] ? " " : "", info.notice[0] ? "" : info.notes,
               info.notice[0] || info.notes[0] ? " Tap for details." : "Tap to see what is new and update.");
-    notify_post("org.glyphex.system", "GlyphexOS", title, body, "app:org.glyphex.store updates");
+    notify_post("org.glyphex.system", "GlyphexOS", title, body, "system:update");
     /* the home manager shows releases that matter in a banner as well */
     if (critical || info.backup || info.notice[0]) {
         char id[48];
         ksnprintf(id, sizeof(id), "release-%s", info.latest);
-        add_waiting_notice(id, critical ? "urgent" : "important", title, body, "app:org.glyphex.store updates");
+        add_waiting_notice(id, critical ? "urgent" : "important", title, body, "system:update");
     }
 }
 
@@ -627,42 +627,49 @@ static void check_notices(void)
 
 /* ------------------------------------------------------------ check */
 
-static void check_task(void *arg)
+/* Where the update file is. Never derived from where the .ini request was
+ * redirected to: GitHub answers with a signed, per-file address
+ * (release-assets.githubusercontent.com/.../<uuid>?sig=...), and replacing
+ * its last part with the file name gives an address that does not exist -
+ * the reason 0.7.0 could not download 0.8.0 (the server answered 618). The
+ * .ini's own `url =` wins; else the file sits next to the .ini at the address
+ * that was asked for (…/releases/latest/download/<file>). */
+void update_resolve_url(const char *ini_url, const char *request_url, const char *file, char *out, size_t n)
 {
-    bool by_user = (bool)(uintptr_t)arg;
-    const char *url = config_get("update.url", DEFAULT_URL);
-    struct https_req rq = { .url = url, .max_body = 16384, .accept = "text/plain, */*" };
-    LOGI("checking for a new version (%s)", url);
-    if (https_get(&rq) < 0) {
-        ksnprintf(info.error, sizeof(info.error), "%s", rq.status == 404 ? "No release has been published yet." : rq.err);
-        info.state = UPD_FAILED;
-        LOGW("check failed: %s", info.error);
-        goto done;
-    }
-    char v[512];
-    ini_get(rq.body, "version", info.latest, sizeof(info.latest));
-    ini_get(rq.body, "name", info.name, sizeof(info.name));
-    ini_get(rq.body, "notes", info.notes, sizeof(info.notes));
-    ini_get(rq.body, "file", file_name, sizeof(file_name));
-    ini_get(rq.body, "sha256", file_sha, sizeof(file_sha));
-    info.size = ini_get(rq.body, "size", v, sizeof(v)) ? strtoll(v, NULL, 10) : -1;
-    if (!ini_get(rq.body, "url", file_url, sizeof(file_url)) && file_name[0]) {
-        /* the update file next to the .ini (same release) */
-        ksnprintf(file_url, sizeof(file_url), "%s", rq.final_url[0] ? rq.final_url : url);
-        char *sl = strrchr(file_url, '/');
-        if (sl) ksnprintf(sl + 1, sizeof(file_url) - (size_t)(sl + 1 - file_url), "%s", file_name);
-    }
+    if (ini_url && ini_url[0]) { ksnprintf(out, n, "%s", ini_url); return; }
+    size_t keep = strcspn(request_url, "?#");
+    const char *sl = NULL;
+    for (const char *p = request_url; p < request_url + keep; p++) if (*p == '/') sl = p;
+    if (!sl) { ksnprintf(out, n, "%s", file); return; }
+    ksnprintf(out, n, "%.*s/%s", (int)(sl - request_url), request_url, file);
+}
+
+static uint32_t info_fetched_ms;           /* uptime of the last successful .ini fetch (0: none this boot) */
+
+/* Read glyphexos-update.ini (body) fetched from request_url into info. */
+static void apply_info(const char *body, const char *request_url, bool by_user)
+{
+    char v[512], ini_url[512] = "";
+    ini_get(body, "version", info.latest, sizeof(info.latest));
+    ini_get(body, "name", info.name, sizeof(info.name));
+    ini_get(body, "notes", info.notes, sizeof(info.notes));
+    ini_get(body, "file", file_name, sizeof(file_name));
+    ini_get(body, "sha256", file_sha, sizeof(file_sha));
+    info.size = ini_get(body, "size", v, sizeof(v)) ? strtoll(v, NULL, 10) : -1;
+    ini_get(body, "url", ini_url, sizeof(ini_url));
+    update_resolve_url(ini_url, request_url, file_name, file_url, sizeof(file_url));
     char min[24];
-    ini_get(rq.body, "min_version", min, sizeof(min));
+    ini_get(body, "min_version", min, sizeof(min));
     /* 0.8: what the release says about itself (tools/mkrelease.py) */
-    if (!ini_get(rq.body, "importance", info.importance, sizeof(info.importance))) strcpy(info.importance, "normal");
-    ini_get(rq.body, "notice", info.notice, sizeof(info.notice));
-    info.backup = ini_get(rq.body, "backup", v, sizeof(v)) && (!strcasecmp(v, "yes") || !strcmp(v, "1"));
+    if (!ini_get(body, "importance", info.importance, sizeof(info.importance))) strcpy(info.importance, "normal");
+    ini_get(body, "notice", info.notice, sizeof(info.notice));
+    info.backup = ini_get(body, "backup", v, sizeof(v)) && (!strcasecmp(v, "yes") || !strcmp(v, "1"));
     info.last_check = (uint32_t)time_wallclock();
+    info_fetched_ms = uptime_ms() | 1;
     if (!info.latest[0] || !file_name[0] || strlen(file_sha) != 64 || strchr(file_name, '/')) {
         ksnprintf(info.error, sizeof(info.error), "The update information is incomplete.");
         info.state = UPD_FAILED;
-        LOGE("bad update information: %.200s", rq.body);
+        LOGE("bad update information: %.200s", body);
     } else if (version_compare(info.latest, GLYPHEX_VERSION) <= 0) {
         info.state = UPD_UP_TO_DATE;
         info.error[0] = 0;
@@ -672,18 +679,44 @@ static void check_task(void *arg)
         ksnprintf(info.error, sizeof(info.error), "GlyphexOS %s needs %s or newer first: flash it from a computer.",
                   info.latest, min);
     } else {
-        info.state = UPD_AVAILABLE;
+        char path[200];
+        struct stat st;
+        ksnprintf(path, sizeof(path), UPD_DIR "/%s", file_name);
+        bool have = vfs_stat(path, &st) == 0 && st.st_size == info.size;
+        info.state = have ? UPD_READY : UPD_AVAILABLE;
         info.error[0] = 0;
-        LOGI("GlyphexOS %s is available (%lld bytes, %s)", info.latest, (long long)info.size, file_url);
+        LOGI("GlyphexOS %s is available (%lld bytes, %s)%s", info.latest, (long long)info.size, file_url,
+             have ? ", already downloaded" : "");
         if (!by_user && notified_version_hash != hash32(info.latest)) {
             notified_version_hash = hash32(info.latest);
             notify_available();
         }
     }
-    save_state();
-done:
+}
+
+/* Fetch the .ini; 0 ok. */
+static int fetch_info(bool by_user)
+{
+    const char *url = config_get("update.url", DEFAULT_URL);
+    struct https_req rq = { .url = url, .max_body = 16384, .accept = "text/plain, */*" };
+    LOGI("checking for a new version (%s)", url);
+    if (https_get(&rq) < 0) {
+        ksnprintf(info.error, sizeof(info.error), "%s", rq.status == 404 ? "No release has been published yet." : rq.err);
+        info.state = UPD_FAILED;
+        LOGW("check failed: %s", info.error);
+        free(rq.body);
+        return -1;
+    }
+    apply_info(rq.body, url, by_user);
     free(rq.body);
-    rq.body = NULL;
+    save_state();
+    return 0;
+}
+
+static void check_task(void *arg)
+{
+    bool by_user = (bool)(uintptr_t)arg;
+    fetch_info(by_user);
     if (!by_user || settings_get_int("update.apps", 1)) {
         if (settings_get_int("update.apps", 1)) check_app_updates(by_user);
         check_notices();
@@ -753,7 +786,18 @@ static void job_end(const char *why)
 
 void update_on_wake(void) { wake_pending = true; }
 
-static volatile bool force_check;
+static volatile bool force_check, want_download;
+
+/* "Download": at once when online, else Wi-Fi on, a fresh check, the
+ * download, Wi-Fi off again (update_tick). <0 if impossible. */
+int update_request_download(void)
+{
+    if (https_online()) return update_download();
+    want_download = true;
+    if (update_request_check() < 0) { want_download = false; return -1; }
+    return 0;
+}
+
 int update_request_check(void)
 {
     if (busy || job != J_IDLE) return 0;
@@ -831,8 +875,10 @@ void update_tick(void)
         return;
     case J_CHECKING:
         if (busy) return;
-        if (info.state == UPD_AVAILABLE && want_background_download() && battery_ok() &&
-            update_download() == 0) {
+        if ((info.state == UPD_AVAILABLE || (want_download && info.state == UPD_FAILED && info.latest[0] &&
+             version_compare(info.latest, GLYPHEX_VERSION) > 0)) &&
+            (want_download || (want_background_download() && battery_ok())) && update_download() == 0) {
+            want_download = false;
             LOGI("background download of GlyphexOS %s started", info.latest);
             job = J_DOWNLOADING;
             return;
@@ -840,6 +886,7 @@ void update_tick(void)
         job_end("done");
         return;
     case J_DOWNLOADING:
+        want_download = false;
         if (busy) return;
         job_end(info.state == UPD_READY ? "downloaded" : "download failed");
         return;
@@ -896,28 +943,44 @@ void update_tick(void)
 
 /* ------------------------------------------------------------ download */
 
+/* Download with a fresh look at the release first (its information may be
+ * hours old, and a stored address may have been wrong: 0.7.0), then up to
+ * three attempts, checking the release again after an address error. */
 static void download_task(void *arg)
 {
     (void)arg;
+    bool fresh = info_fetched_ms && uptime_ms() - info_fetched_ms < 10u * 60u * 1000u;
+    if (!fresh && fetch_info(true) < 0) goto out;
+    if (info.state != UPD_AVAILABLE && info.state != UPD_FAILED) goto out;   /* up to date, or already downloaded */
     char path[200];
     ksnprintf(path, sizeof(path), UPD_DIR "/%s", file_name);
-    memset(&dl_req, 0, sizeof(dl_req));
-    dl_req.url = file_url;
-    dl_req.to_file = path;
-    dl_req.sha256 = file_sha;
-    info.done = 0;
-    if (https_get(&dl_req) == 0) {
-        info.state = UPD_READY;
-        info.error[0] = 0;
-        LOGI("GlyphexOS %s downloaded and verified (%lld bytes)", info.latest, (long long)dl_req.done);
-        char t[96];
-        ksnprintf(t, sizeof(t), "GlyphexOS %s is ready to install", info.latest);
-        notify_post("org.glyphex.system", "GlyphexOS", t, "Tap to install it. It takes a minute and the reader restarts.",
-                    "app:org.glyphex.store updates");
-    } else {
-        info.state = UPD_FAILED;
+    for (int attempt = 1; attempt <= 3; attempt++) {
+        info.state = UPD_DOWNLOADING;
+        memset(&dl_req, 0, sizeof(dl_req));
+        dl_req.url = file_url;
+        dl_req.to_file = path;
+        dl_req.sha256 = file_sha;
+        info.done = 0;
+        LOGI("downloading GlyphexOS %s, attempt %d: %s", info.latest, attempt, file_url);
+        if (https_get(&dl_req) == 0) {
+            info.state = UPD_READY;
+            info.error[0] = 0;
+            LOGI("GlyphexOS %s downloaded and verified (%lld bytes)", info.latest, (long long)dl_req.done);
+            char t[96];
+            ksnprintf(t, sizeof(t), "GlyphexOS %s is ready to install", info.latest);
+            notify_post("org.glyphex.system", "GlyphexOS", t,
+                        "Tap to install it. It takes a minute and the reader restarts.", "system:update");
+            goto out;
+        }
+        LOGW("download attempt %d failed: %s (HTTP %d)", attempt, dl_req.err, dl_req.status);
         ksnprintf(info.error, sizeof(info.error), "Download failed: %s", dl_req.err);
+        if (dl_req.cancel || attempt == 3) break;
+        msleep(5000u * (unsigned)attempt);
+        if ((dl_req.status >= 400 || dl_req.status == 0) && fetch_info(true) < 0) break;   /* maybe a new address */
+        if (info.state == UPD_UP_TO_DATE) goto out;
     }
+    info.state = UPD_FAILED;
+out:
     busy = false;
     struct gx_event ev = { .type = GXE_SETTING, .time = uptime_ms() };
     ksnprintf(ev.key, sizeof(ev.key), "system.update");
@@ -927,7 +990,7 @@ static void download_task(void *arg)
 
 int update_download(void)
 {
-    if (busy || (info.state != UPD_AVAILABLE && info.state != UPD_FAILED) || !file_name[0]) return -1;
+    if (busy || (info.state != UPD_AVAILABLE && info.state != UPD_FAILED) || !info.latest[0]) return -1;
     if (!https_online()) { ksnprintf(info.error, sizeof(info.error), "Connect to Wi-Fi first."); return -1; }
     struct vfs_statfs fs;
     if (vfs_statfs("/", &fs) == 0 && info.size > 0 &&
@@ -1309,7 +1372,7 @@ void update_boot_notice(void)
     char t[96];
     ksnprintf(t, sizeof(t), "GlyphexOS was updated to %s", ver);
     notify_post("org.glyphex.system", "GlyphexOS", t, "Your books, apps and settings were kept. Tap to see what is new.",
-                "app:org.glyphex.store whatsnew");
+                "system:whatsnew");
 }
 
 bool update_whats_new(char *from, size_t fn, char *to, size_t tn)

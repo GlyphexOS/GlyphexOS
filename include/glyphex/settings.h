@@ -125,6 +125,7 @@ struct settings_hooks {
     void (*touch_test)(void);      /* run the touch calibration */
     void (*power_off)(void);
     void (*restart)(void);
+    void (*update_screen)(void);   /* the system's Software update screen (0.8.1) */
 };
 void settings_set_hooks(const struct settings_hooks *h);
 

@@ -407,6 +407,7 @@ Relative paths are relative to `gx.package.data_dir`.
 | `gx.update.status()` (0.8) | also `importance`, `notice`, `backup` (what the release says about itself), `app_updates`, `app_names`, `background`, `wifi_for_check`, `next_check` (seconds, -1 = off), `summary` (one line for people) |
 | `gx.update.whats_new() -> { from, to } \| nil`, `gx.update.whats_new_done()` | after an update, until the home manager has shown it |
 | `gx.update.notices() -> { { id, level, title, body, action }, ... }`, `gx.update.ack(id)` | important and urgent notices that wait for the user (a `setting` event `system.notice` when one arrives) |
+| `ui.software_update()` (0.8.1) | open the system's Software update screen (the same as `gx.settings.action("update.open")`); notification actions `system:update` and `system:whatsnew` |
 
 ## Packages, recovery and the user
 

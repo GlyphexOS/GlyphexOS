@@ -73,8 +73,9 @@
 #define IRQ_GPIO5_LO   IRQ_GPIO_LO(5)
 #define IRQ_SNVS_LP    IRQ_SPI(4)
 
-#define GUARD_S  40u            /* guard alarm: service the watchdog */
-#define WDOG_S   90u            /* reset if the SoC could not wake for this long */
+#define GUARD_S  15u            /* guard alarm: service the watchdog */
+#define WDOG_S   40u            /* reset if the SoC could not wake for this long (0.8.1: was 90 s,
+                                   longer than people wait before holding the button 10 s) */
 
 /* Breadcrumb format in SNVS_LPGPR: 0x5Ldsssss, d = depth, s = step. */
 #define CRUMB_MAGIC 0x5C000000u
@@ -188,6 +189,15 @@ int pm_check_last_sleep(void)
 int pm_deep_sleep(int depth, uint32_t max_seconds, uint32_t *slept_ms, char *why, size_t whylen)
 {
     *slept_ms = 0;
+    /* Someone is pressing the power button right now (often: trying to wake
+     * the reader just as it falls asleep): do not sleep at all. With the
+     * button held, no edge would come to wake it, and a 10 s hold makes the
+     * PMIC cut the power (what happened on 2026-12-11). */
+    if (power_button_pressed()) {
+        ksnprintf(why, whylen, "power button");
+        LOGI("power button is down: not going to sleep");
+        return PM_WAKE_POWER;
+    }
     bool stop = depth != PM_DEPTH_WAIT;
     bool srtc = srtc_ready();
     uint32_t t0 = srtc ? srtc_seconds() : 0;
@@ -220,9 +230,10 @@ int pm_deep_sleep(int depth, uint32_t max_seconds, uint32_t *slept_ms, char *why
          srtc && max_seconds ? ", alarm" : "", guard ? "; watchdog guard on" : "; NO watchdog guard (SNVS clock off)");
     klog_sync();
 
-    /* wake sources */
+    /* wake sources. The power key wakes on both edges (0.8.1): a press that
+     * began just before the WFI still wakes the SoC when it is released. */
     wake_gpio = 0;
-    gpio_irq_request(PIN_POWER_KEY, GPIO_IRQ_FALLING, wake_irq, NULL);
+    gpio_irq_request(PIN_POWER_KEY, GPIO_IRQ_BOTH, wake_irq, NULL);
     gpio_irq_request(PIN_HALL, GPIO_IRQ_BOTH, wake_irq, NULL);
     gpio_irq_enable(PIN_TOUCH_IRQ, false);
     uint32_t deadline = srtc && max_seconds ? t0 + max_seconds : 0;
@@ -277,6 +288,8 @@ int pm_deep_sleep(int depth, uint32_t max_seconds, uint32_t *slept_ms, char *why
 
     bool alarm = false;
     uint32_t guard_ticks = 0;
+    uint32_t wake_isr = 0, wake_lpsr = 0;
+    bool wake_key = false;
     for (;;) {
         crumb(depth, STEP_WFI);
         dsb();
@@ -284,8 +297,13 @@ int pm_deep_sleep(int depth, uint32_t max_seconds, uint32_t *slept_ms, char *why
         __asm__ volatile("isb" ::: "memory");
         crumb(depth, STEP_AFTER_WFI);
         uint32_t gisr = readl(GPIO5_ISR) & ((1u << 8) | (1u << 12));
-        bool lpta = srtc && (readl(SNVS_LPSR) & 1);
-        if (gisr || power_button_pressed() || !lpta) break;    /* button, cover, or anything else */
+        uint32_t lpsr = srtc ? readl(SNVS_LPSR) : 0;
+        bool lpta = srtc && (lpsr & 1);
+        bool key = power_button_pressed();
+        if (gisr || key || !lpta) {                           /* button, cover, or anything else */
+            wake_isr = readl(GPIO5_ISR); wake_lpsr = lpsr; wake_key = key;
+            break;
+        }
         uint32_t now = srtc_seconds();
         if (deadline && (int32_t)(now - deadline) >= 0) { alarm = true; break; }
         /* guard alarm: service the watchdog, sleep on */
@@ -329,14 +347,20 @@ int pm_deep_sleep(int depth, uint32_t max_seconds, uint32_t *slept_ms, char *why
     msleep(5);                                                /* let the GPIO interrupt run */
     gpio_irq_enable(PIN_TOUCH_IRQ, true);
     vfs_unlink(MARKER);
+    /* Why: the power key's interrupt or level, the cover's, the alarm. A wake
+     * nobody can explain is reported as "other" and the caller treats it like
+     * the power button (0.8.1): after a long sleep a short press could leave no
+     * trace in the GPIO status (its clock is stopped in STOP), and sending the
+     * reader back to sleep made it look dead. */
     int reason = PM_WAKE_OTHER;
-    if (wake_gpio == PIN_POWER_KEY || power_button_pressed()) reason = PM_WAKE_POWER;
-    else if (wake_gpio == PIN_HALL) reason = PM_WAKE_COVER;
+    if (wake_gpio == PIN_POWER_KEY || wake_key || (wake_isr & (1u << 8)) || power_button_pressed()) reason = PM_WAKE_POWER;
+    else if (wake_gpio == PIN_HALL || (wake_isr & (1u << 12))) reason = PM_WAKE_COVER;
     else if (alarm) reason = PM_WAKE_ALARM;
     static const char *const names[] = { "other", "power button", "cover", "alarm" };
     ksnprintf(why, whylen, "%s", names[reason]);
-    LOGI("woke up after %lu s from %s mode (%s; %lu watchdog guard alarm(s) while asleep)", (unsigned long)secs,
-         pm_depth_name(depth), names[reason], (unsigned long)guard_ticks);
+    LOGI("woke up after %lu s from %s mode (%s; %lu watchdog guard alarm(s) while asleep; GPIO5 ISR 0x%08lx, "
+         "key %s, LPSR 0x%08lx)", (unsigned long)secs, pm_depth_name(depth), names[reason], (unsigned long)guard_ticks,
+         (unsigned long)wake_isr, wake_key ? "down" : "up", (unsigned long)wake_lpsr);
     crumb(depth, STEP_DONE);
     klog_sync();                                              /* a hang after waking must still leave this line */
     return reason;
