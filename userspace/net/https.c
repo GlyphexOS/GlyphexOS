@@ -341,13 +341,22 @@ static int one_request(struct https_req *rq, const char *url, char *location, si
     }
     struct conn *c = conn_open(host, port, tls, rq->err, sizeof(rq->err));
     if (!c) return -1;
-    char *req = malloc(URL_MAX + 1024);
+    size_t hl = rq->headers ? strlen(rq->headers) : 0;
+    char *req = malloc(URL_MAX + 1024 + hl);
     if (!req) { conn_close(c); ksnprintf(rq->err, sizeof(rq->err), "out of memory"); return -1; }
-    int rl = ksnprintf(req, URL_MAX + 1024, "GET %s HTTP/1.1\r\nHost: %s\r\nUser-Agent: GlyphexOS/%s (Kobo Clara HD)\r\n"
-                       "Accept: %s\r\nAccept-Encoding: identity\r\nConnection: close\r\n\r\n",
-                       path, host, GLYPHEX_VERSION, rq->accept ? rq->accept : "*/*");
+    int rl = ksnprintf(req, URL_MAX + 1024 + hl, "%s %s HTTP/1.1\r\nHost: %s\r\nUser-Agent: GlyphexOS/%s (Kobo Clara HD)\r\n"
+                       "Accept: %s\r\nAccept-Encoding: identity\r\nConnection: close\r\n%s",
+                       rq->method ? rq->method : "GET", path, host, GLYPHEX_VERSION, rq->accept ? rq->accept : "*/*",
+                       rq->headers ? rq->headers : "");
+    if (rq->req_body || (rq->method && strcmp(rq->method, "GET")))
+        rl += ksnprintf(req + rl, URL_MAX + 1024 + hl - (size_t)rl, "Content-Type: %s\r\nContent-Length: %lu\r\n",
+                        rq->content_type ? rq->content_type : "application/octet-stream", (unsigned long)rq->req_body_len);
+    rl += ksnprintf(req + rl, URL_MAX + 1024 + hl - (size_t)rl, "\r\n");
     int ret = -1;
     if (conn_write(c, req, (size_t)rl) < 0) { ksnprintf(rq->err, sizeof(rq->err), "%s closed the connection", host); goto out; }
+    if (rq->req_body_len && conn_write(c, rq->req_body, rq->req_body_len) < 0) {
+        ksnprintf(rq->err, sizeof(rq->err), "%s closed the connection", host); goto out;
+    }
     /* headers */
     size_t cap = 16384, have = 0;
     char *nb = realloc(req, cap + 1);
@@ -385,8 +394,9 @@ static int one_request(struct https_req *rq, const char *url, char *location, si
             location[n] = 0;
         }
     }
-    if (rq->status >= 300 && rq->status < 400 && location[0]) { ret = 1; goto out; }
-    if (rq->status < 200 || rq->status >= 300) {
+    bool get = !rq->method || !strcmp(rq->method, "GET");
+    if (rq->status >= 300 && rq->status < 400 && location[0] && get) { ret = 1; goto out; }
+    if ((rq->status < 200 || rq->status >= 300) && !rq->any_status) {
         ksnprintf(rq->err, sizeof(rq->err), "%s answered %d", host, rq->status);
         goto out;
     }
@@ -542,9 +552,10 @@ int https_get(struct https_req *rq)
     }
     if (ret < 0) {
         free(rq->body); rq->body = NULL; rq->body_len = 0;
-        LOGW("GET %s failed: %s", rq->url, rq->err);
+        LOGW("%s %.120s failed: %s", rq->method ? rq->method : "GET", rq->url, rq->err);
     } else {
-        LOGI("GET %s: %lld bytes%s", rq->url, (long long)rq->done, rq->to_file ? "" : " (in memory)");
+        LOGI("%s %.120s: %d, %lld bytes%s", rq->method ? rq->method : "GET", rq->url, rq->status, (long long)rq->done,
+             rq->to_file ? "" : " (in memory)");
     }
     free(part);
     free(url);
@@ -578,6 +589,7 @@ struct job {
     int id;
     struct https_req rq;
     char url[512], file[256], sha[65];
+    char *method, *headers, *rbody, *ctype;          /* API requests: owned copies */
     volatile int state;
     volatile bool forgotten;          /* nobody wants the result: free it when it ends */
     struct job *next;
@@ -599,6 +611,7 @@ static void job_task(void *arg)
     if (j->forgotten) {
         for (struct job **pp = &jobs; *pp; pp = &(*pp)->next) if (*pp == j) { *pp = j->next; break; }
         free(j->rq.body);
+        free(j->method); free(j->headers); free(j->rbody); free(j->ctype);
         free(j);
         junlock();
         vTaskDelete(NULL);
@@ -627,6 +640,35 @@ int https_job_start(const char *url, const char *to_file, const char *sha256, si
     junlock();
     if (xTaskCreate(job_task, "https", 6144, j, tskIDLE_PRIORITY + 2, NULL) != pdPASS) {
         ksnprintf(j->rq.err, sizeof(j->rq.err), "cannot start a download task");
+        j->state = HJ_FAILED;
+    }
+    return j->id;
+}
+
+int https_job_request(const char *url, const char *method, const char *headers, const char *body, size_t body_len,
+                      const char *content_type, size_t max_body)
+{
+    struct job *j = calloc(1, sizeof(*j));
+    if (!j) return -1;
+    ksnprintf(j->url, sizeof(j->url), "%s", url);
+    j->rq.url = j->url;
+    j->rq.max_body = max_body;
+    j->rq.total = -1;
+    j->rq.any_status = true;
+    if (method) { j->method = strdup(method); j->rq.method = j->method; }
+    if (headers && *headers) { j->headers = strdup(headers); j->rq.headers = j->headers; }
+    if (body && body_len) {
+        j->rbody = malloc(body_len);
+        if (j->rbody) { memcpy(j->rbody, body, body_len); j->rq.req_body = j->rbody; j->rq.req_body_len = body_len; }
+    }
+    if (content_type) { j->ctype = strdup(content_type); j->rq.content_type = j->ctype; }
+    jlock();
+    j->id = next_id++;
+    j->next = jobs;
+    jobs = j;
+    junlock();
+    if (xTaskCreate(job_task, "https", 6144, j, tskIDLE_PRIORITY + 2, NULL) != pdPASS) {
+        ksnprintf(j->rq.err, sizeof(j->rq.err), "cannot start a request task");
         j->state = HJ_FAILED;
     }
     return j->id;
@@ -674,6 +716,7 @@ void https_job_forget(int id)
             if (j->state == HJ_RUNNING) { j->rq.cancel = true; j->forgotten = true; break; }   /* freed when it ends */
             *pp = j->next;
             free(j->rq.body);
+            free(j->method); free(j->headers); free(j->rbody); free(j->ctype);
             free(j);
             break;
         }

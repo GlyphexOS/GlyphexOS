@@ -25,6 +25,15 @@ struct https_req {
     int         status;          /* HTTP status of the final response */
     char        final_url[512];  /* after redirects */
     char        err[160];
+    /* API requests (0.9, gx.net.request): any method, a body, extra headers;
+     * with any_status the body of every answer is kept (4xx/5xx included) and
+     * redirects are followed only for GET. */
+    const char *method;          /* NULL = GET */
+    const char *req_body;        /* sent after the headers */
+    size_t      req_body_len;
+    const char *content_type;    /* for req_body */
+    const char *headers;         /* extra header lines, each ending in \r\n */
+    bool        any_status;
 };
 
 /* Blocking. 0 on a 2xx answer with the body stored (and its hash checked),
@@ -45,6 +54,9 @@ enum { HJ_RUNNING = 0, HJ_DONE = 1, HJ_FAILED = 2 };
 int  https_job_start(const char *url, const char *to_file, const char *sha256, size_t max_body);
 bool https_job_status(int id, int *state, int64_t *done, int64_t *total, int *status, char *err, size_t errlen,
                       char **body, size_t *body_len);   /* *body: malloc'ed copy (free it) or NULL */
+/* An API request in the background (gx.net.request): the strings are copied. */
+int  https_job_request(const char *url, const char *method, const char *headers, const char *body, size_t body_len,
+                       const char *content_type, size_t max_body);
 void https_job_cancel(int id);
 void https_job_forget(int id);
 
