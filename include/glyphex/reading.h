@@ -77,6 +77,8 @@ struct reading_journal_entry {
 typedef void (*reading_journal_fn)(const struct reading_journal_entry *e, void *ctx);
 /* Every entry that ended at or after `since`, oldest first. Returns the count or -1. */
 int  reading_journal(uint32_t since, reading_journal_fn fn, void *ctx);
+/* Drop entries that ended before "before" (UINT32_MAX: all); returns how many. */
+int  reading_journal_prune(uint32_t before);
 
 /* Settings registry glue: options for reading.manager and reading.manager.<fmt>. */
 struct setting_option;

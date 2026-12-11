@@ -61,11 +61,27 @@ class Canvas:
         out.save(path, optimize=True)
 
 
+APPS = REPO.parent / "GlyphexOS-apps"     # the app repository, cloned next to this one
+
+
+def target(path):
+    """Built-in packages live here; every other package is an app whose
+    source is in GlyphexOS-apps (src/<app>/): its icon goes there, or nowhere
+    if that repository is not checked out."""
+    parts = Path(path).parts
+    if parts[0] == "packages" and not (REPO / "packages" / parts[1] / "manifest.ini").exists():
+        app = APPS / "src" / parts[1]
+        return app.joinpath(*parts[2:]) if app.is_dir() else None
+    return REPO / path
+
+
 def icon(path, size=128):
     def deco(fn):
         c = Canvas(size)
         fn(c)
-        c.save(REPO / path)
+        out = target(path)
+        if out is not None:
+            c.save(out)
         return fn
     return deco
 
@@ -235,8 +251,10 @@ SYS = "rootfs/usr/share/glyphex/icons/"
 
 
 # The fan fills its square like the other status icons do (0.8.1: it used
-# to fill ~65% and looked smaller than the bell and the battery).
-WIFI_CY, WIFI_R = 88, (62, 42, 22)
+# to fill ~65% and looked smaller than the bell and the battery) and is
+# centred vertically like them (0.8.2: its ink ran from 31 to 127 of 128 px,
+# so it sat visibly lower than the bell, light and battery next to it).
+WIFI_CY, WIFI_R = 77, (64, 43, 22)
 
 
 def wifi_fan(c, w):

@@ -36,6 +36,7 @@ void klog_set_line_hook(void (*fn)(void));
  * into it; afterwards klog_sync() and the flusher task keep it up to date. */
 int  klog_attach_file(const char *path);
 void klog_detach_file(void);
+int  klog_switch_file(const char *path);  /* rotation: continue in a new file */
 void klog_sync(void);                   /* flush to the file now (task context) */
 void klog_start_flusher(void);          /* background flush every 250 ms */
 void klog_set_flush_interval(uint32_t ms);

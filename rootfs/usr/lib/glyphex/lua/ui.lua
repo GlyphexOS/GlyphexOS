@@ -854,4 +854,6 @@ require("ui_list")        -- ui.Header, ui.list_screen, ui.menu, ui.choose (app 
 require("ui_notify")      -- notification banners, the bell, the notification list
 require("ui_appbar")      -- the system top bar above apps (ui.BAR_H, ui.exit_app)
 require("ui_whatsnew")    -- "What's new" after an update, notices from GlyphexOS
+require("ui_imageview")   -- ui.image_viewer: whole-screen picture viewer for every app
+require("ui_sheet")       -- ui.action_sheet: what a long press on a book, an app or a file shows
 return ui

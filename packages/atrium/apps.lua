@@ -355,32 +355,43 @@ end
 
 local function app_actions(it, in_folder)
   local p = it.p
-  local acts = {}
-  if p.valid then acts[#acts + 1] = { label = "Open", fn = function() ui.launch(p.id) end } end
+  local items = {}
   if in_folder then
-    acts[#acts + 1] = { label = "Take out of “" .. in_folder .. "”", fn = function()
+    items[#items + 1] = { label = "Take out of “" .. in_folder .. "”", icon = "up", fn = function()
       take_out(it.key)
       conf.order[#conf.order + 1] = it.key
       save()
       if #(conf.folders[in_folder] or {}) == 0 then conf.folders[in_folder] = nil; take_out("folder:" .. in_folder); save(); ui.pop_screen(); open_folder = nil end
       M.reload()
     end }
-  else
-    acts[#acts + 1] = { label = "Move…", fn = function() start_move(it.key) end }
-    acts[#acts + 1] = { label = "Add to folder…", fn = function() choose_folder(p) end }
   end
-  acts[#acts + 1] = { label = "Details", fn = function() details(p) end }
-  if not p.system then acts[#acts + 1] = { label = "Remove…", fn = function() remove_app(p) end } end
-  ui.menu{ title = p.name, items = acts, w = 560 }
+  if not p.system then items[#items + 1] = { label = "Remove…", icon = "trash", danger = true, sub = "Uninstall it (you can keep its data)", fn = function() remove_app(p) end } end
+  local quick = {
+    { label = "Open", icon = "play", disabled = not p.valid, fn = function() ui.launch(p.id) end },
+  }
+  if not in_folder then
+    quick[#quick + 1] = { label = "Move", icon = "sort", fn = function() start_move(it.key) end }
+    quick[#quick + 1] = { label = "Folder", icon = "folder", fn = function() choose_folder(p) end }
+  end
+  quick[#quick + 1] = { label = "Details", icon = "info", fn = function() details(p) end }
+  local sub = { p.valid and ("Version " .. tostring(p.version)) or "cannot start" }
+  if p.size and p.size > 0 then sub[#sub + 1] = ui.size_text(p.size) end
+  if p.system then sub[#sub + 1] = "built in" end
+  if p.description and p.description ~= "" then sub[#sub + 1] = p.description end
+  local ok, icon = pcall(gx.image.icon, p.id, 132)
+  ui.action_sheet{ title = p.name, subtitle = table.concat(sub, " · "), image = ok and icon or nil, quick = quick, items = items }
 end
 
 local function folder_actions(it)
-  ui.menu{ title = it.name, w = 560, items = {
-    { label = "Open", fn = function() M.open_folder(it.name) end },
-    { label = "Move…", fn = function() start_move(it.key) end },
-    { label = "Rename…", fn = function() rename_folder(it.name) end },
-    { label = "Remove folder (keep the apps)", fn = function() dissolve_folder(it.name) end },
-  } }
+  local n = #(conf.folders[it.name] or {})
+  ui.action_sheet{ title = it.name, subtitle = string.format("Folder · %d app%s", n, n == 1 and "" or "s"),
+    quick = {
+      { label = "Open", icon = "folder", fn = function() M.open_folder(it.name) end },
+      { label = "Move", icon = "sort", fn = function() start_move(it.key) end },
+      { label = "Rename", icon = "edit", fn = function() rename_folder(it.name) end },
+    },
+    items = { { label = "Remove folder", sub = "The apps go back to the main page", icon = "trash", danger = true,
+                fn = function() dissolve_folder(it.name) end } } }
 end
 
 -- ---------------------------------------------------------------- pages

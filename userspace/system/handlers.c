@@ -9,8 +9,9 @@
  *   1. the app the user chose for this extension (/etc/glyphex/open-with.conf,
  *      written by "Always open with ..."),
  *   2. the app chosen for its group (settings files.open_text / files.open_image),
- *   3. books, comics and documents: the reading service (reading managers),
- *   4. the first installed app that opens it.
+ *   3. pictures: the first installed app that opens images (0.8.2),
+ *   4. books, comics and documents: the reading service (reading managers),
+ *   5. the first installed app that opens it.
  *
  * Picking files for another app (attachments, uploads) starts the file
  * manager with the argument "pick" + options; it hands the chosen paths
@@ -177,6 +178,15 @@ const char *handlers_resolve(const char *path, bool *via_reading)
         if (settings_get(key, v, sizeof(v)) && v[0] && strcmp(v, "auto")) {
             const struct package *p = packages_find(v);
             if (p && p->valid && packages_opens(p, ext)) { ksnprintf(id, sizeof(id), "%s", v); return id; }
+        }
+    }
+    /* 0.8.2: a single picture opens in a picture app (Gallery) when one is
+     * installed: the reading service shows it as a one-page comic, with the
+     * reader's page menu around it. */
+    if (grp && !strcmp(grp, "image")) {
+        for (int i = 0; i < packages_count(); i++) {
+            const struct package *p = packages_at(i);
+            if (p->valid && p->type != PKG_READER && packages_opens(p, ext)) { ksnprintf(id, sizeof(id), "%s", p->id); return id; }
         }
     }
     if (doc_format_of(path)) { *via_reading = true; return "reading"; }

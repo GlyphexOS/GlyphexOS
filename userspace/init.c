@@ -34,6 +34,7 @@
 #include <glyphex/earlylog.h>
 #include <glyphex/powermon.h>
 #include <glyphex/settings.h>
+#include <glyphex/storage.h>
 #include <glyphex/packages.h>
 #include <glyphex/books.h>
 #include <glyphex/native.h>
@@ -287,11 +288,9 @@ static void open_boot_log(void)
         vfs_symlink(path + strlen("/var/log/"), "/var/log/latest.log");
         klog_start_flusher();
     }
-    /* Keep the last 50 boot logs. */
-    if (boot_number > 50) {
-        ksnprintf(path, sizeof(path), "/var/log/boot-%04u.log", boot_number - 50);
-        vfs_unlink(path);
-    }
+    /* Old logs: Settings > Storage (logs.max_mb, logs.max_boots), storage.c.
+     * Applied once the settings are loaded (storage_retention in main). */
+    storage_set_current_log(boot_log_path, boot_number);
     LOGI("this is boot number %u", boot_number);
 }
 
@@ -999,6 +998,14 @@ static void session_loop(void)
         }
         notify_flush(false);
         panic_note_stable();
+        {   /* logs and statistics are trimmed steadily, never all at once */
+            static uint32_t last_retention;
+            if (uptime_ms() - last_retention > 300000) {
+                last_retention = uptime_ms();
+                storage_retention(false);
+                storage_check_space();
+            }
+        }
         if (uptime_ms() - last_status > 600000) {
             last_status = uptime_ms();
             periodic_status();
@@ -1175,6 +1182,8 @@ void init_main(void *arg)
         user_init();                    /* the home folder: /home/<user> */
         packages_scan();
         reading_init();
+        storage_retention(true);        /* old logs and statistics (Settings > Storage) */
+        storage_check_space();
         runtime_init();
         static const struct settings_hooks hooks = {
             .boot_menu = hook_boot_menu, .touch_test = hook_touch, .power_off = hook_off,

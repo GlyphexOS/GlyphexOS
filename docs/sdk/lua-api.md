@@ -381,6 +381,24 @@ Relative paths are relative to `gx.package.data_dir`.
 | `mkdir(path)` | create with parents |
 | `remove(path)` | delete a file or empty folder |
 
+## gx.storage — what uses the card (0.8.2)
+
+| | |
+|---|---|
+| `gx.storage.usage()` | `{ total, free, scanned, ms, categories = { { id, label, bytes, files }, ... } }`. Walks the whole card: a few seconds on a full one. Category ids: `books`, `comics`, `documents`, `notes`, `pictures`, `downloads`, `apps`, `app_data`, `dictionaries`, `fonts`, `stats`, `cache`, `logs`, `updates`, `system`, `other_users`, `other` |
+| `gx.storage.apps()` | `{ { id, name, package, data, cache, system }, ... }` (bytes) |
+| `gx.storage.largest(category, [n=20])` | `{ { path, bytes }, ... }`, biggest first |
+| `gx.storage.clean(what)` | `"cache"`, `"logs"`, `"updates"`, `"stats"`, `"app_cache:<id>"`, `"app_data:<id>"` → `bytes_freed, message`. Apps may only clean their own `app_cache:`/`app_data:`; the rest is for built-in packages |
+| `gx.storage.apply_limits()` | apply the log and statistics limits now (settings `logs.max_mb`, `logs.max_boots`, `stats.keep_days`) |
+
+## UI: picture viewer and action sheets (0.8.2)
+
+| | |
+|---|---|
+| `ui.image_viewer{ path, [image], [title], [paths, index], [actions = { {label, fn(path)} }], [on_close] }` | whole-screen picture viewer: fit, double tap / + to zoom (up to 8x), drag to move, turn, Save to Pictures, details; with `paths` swipe left/right between pictures. Back returns to the app |
+| `ui.action_sheet{ title, [subtitle], [image], quick = { {label, icon, fn, [disabled]} }, items = { {label, [icon], [sub], [right], [danger], [disabled], fn} } }` | what a long press shows: a sheet from the bottom with the item, up to 4 big buttons and a list (paged when long). Tapping outside or × closes it |
+| `ui.is_picture(path)` | whether the viewer can show the file |
+
 ## gx.paths
 
 `home`, `books`, `apps`, `homes`, `readers`, `fonts` (the user's fonts),

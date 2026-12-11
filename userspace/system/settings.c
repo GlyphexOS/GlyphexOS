@@ -7,6 +7,7 @@
  */
 #define LOG_TAG "settings"
 #include <glyphex/settings.h>
+#include <glyphex/storage.h>
 #include <glyphex/update.h>
 #include <glyphex/config.h>
 #include <glyphex/frontlight.h>
@@ -36,6 +37,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
+#include <dirent.h>
+#include <sys/stat.h>
 
 extern size_t heap_used(void);
 extern size_t heap_total(void);
@@ -479,6 +482,28 @@ static int info_notifications(char *b, size_t n)
     return ksnprintf(b, n, notify_enabled() ? (u ? "%d unread" : "Nothing new") : "Turned off", u);
 }
 static int act_refresh_library(void) { books_scan(); books_notify("scanned"); return 0; }
+static int act_delete_logs(void) { char m[96]; return storage_clean("logs", m, sizeof(m)) < 0 ? -1 : 0; }
+static int act_clear_cache(void) { char m[96]; long long r = storage_clean("cache", m, sizeof(m)); books_scan(); return r < 0 ? -1 : 0; }
+static int act_trim_now(void) { storage_retention(true); return 0; }
+static int info_logs(char *b, size_t n)
+{
+    struct stat st;
+    uint64_t total = 0;
+    int files = 0;
+    vfs_dir_t *d;
+    if (vfs_opendir("/var/log", &d) == 0) {
+        struct vfs_dirent de;
+        char p[96];
+        while (vfs_readdir(d, &de) > 0) {
+            if (de.type == DT_LNK || de.name[0] == '.') continue;
+            ksnprintf(p, sizeof(p), "/var/log/%s", de.name);
+            if (vfs_stat(p, &st) == 0 && S_ISREG(st.st_mode)) { total += (uint64_t)st.st_size; files++; }
+        }
+        vfs_closedir(d);
+    }
+    return ksnprintf(b, n, "%llu.%llu MB in %d files", (unsigned long long)(total >> 20),
+                     (unsigned long long)((total & 0xFFFFF) * 10 >> 20), files);
+}
 
 /* ------------------------------------------------------------ dynamic options */
 
@@ -582,6 +607,19 @@ static const struct setting_option o_refresh[] = {
     { "1", "Every page" }, { "2", "Every 2 pages" }, { "3", "Every 3 pages" }, { "4", "Every 4 pages" },
     { "5", "Every 5 pages" }, { "6", "Every 6 pages" }, { "10", "Every 10 pages" },
     { "20", "Every 20 pages" }, { "0", "Never" }, { 0, 0 } };
+static const struct setting_option o_logs_mb[] = {
+    { "5", "5 MB" }, { "10", "10 MB" }, { "20", "20 MB (recommended)" }, { "50", "50 MB" }, { "100", "100 MB" },
+    { "250", "250 MB" }, { "0", "No size limit" }, { 0, 0 } };
+static const struct setting_option o_logs_boots[] = {
+    { "1", "Only this start" }, { "2", "The last 2 starts" }, { "3", "The last 3 starts (recommended)" },
+    { "5", "The last 5 starts" }, { "10", "The last 10 starts" }, { "25", "The last 25 starts" },
+    { "50", "The last 50 starts" }, { "0", "Any number (size limit only)" }, { 0, 0 } };
+static const struct setting_option o_stats_days[] = {
+    { "0", "Forever (recommended)" }, { "730", "2 years" }, { "365", "1 year" }, { "180", "6 months" },
+    { "90", "3 months" }, { "30", "30 days" }, { "7", "7 days" }, { 0, 0 } };
+static const struct setting_option o_warn_mb[] = {
+    { "0", "Never" }, { "100", "Under 100 MB free" }, { "200", "Under 200 MB free (recommended)" },
+    { "500", "Under 500 MB free" }, { "1000", "Under 1 GB free" }, { 0, 0 } };
 static const struct setting_option o_rotation[] = {
     { "cw", "Portrait" }, { "ccw", "Portrait, upside down" }, { 0, 0 } };
 static const struct setting_option o_spacing[] = {
@@ -854,13 +892,41 @@ static const struct setting table[] = {
       .help = "Shows how notifications look.", .type = SETTING_ACTION, .action = act_test_notification,
       .section = "Notifications"),
     /* Storage */
-    S(.key = "storage.space", .category = "storage", .label = "Space", .type = SETTING_INFO, .info = info_storage),
+    S(.key = "storage.space", .category = "storage", .label = "What uses the space",
+      .help = "Books, apps, logs, statistics, caches: how much each takes, the biggest files, and cleaning up.",
+      .type = SETTING_PAGE, .page = "@storage", .info = info_storage),
     S(.key = "storage.books", .category = "storage", .label = "Books", .type = SETTING_INFO, .info = info_books),
     S(.key = "storage.refresh_library", .category = "storage", .label = "Refresh library",
       .help = "Look for books, comics and documents added or removed over FTP, USB or the web browser. "
               "This also happens by itself; use it if something is missing.",
       .type = SETTING_ACTION, .action = act_refresh_library),
     S(.key = "storage.apps", .category = "storage", .label = "Installed", .type = SETTING_INFO, .info = info_apps),
+    S(.key = "storage.warn_mb", .category = "storage", .label = "Warn me when the card is almost full",
+      .help = "A notification when free space drops under this.", .type = SETTING_ENUM, .options = o_warn_mb,
+      .def = "200", .section = "Space"),
+    S(.key = "storage.clear_cache", .category = "storage", .label = "Clear caches",
+      .help = "Book covers, web pages and other files apps can make again. Nothing of yours is deleted.",
+      .type = SETTING_ACTION, .action = act_clear_cache, .section = "Space"),
+    /* Logs: what the system writes about itself (bring-up, problems) */
+    S(.key = "logs.size", .category = "storage", .label = "Logs now", .type = SETTING_INFO, .info = info_logs,
+      .section = "Logs"),
+    S(.key = "logs.max_mb", .category = "storage", .label = "Keep logs up to",
+      .help = "All logs together. When they grow past this, the oldest are deleted, a little at a time.",
+      .type = SETTING_ENUM, .options = o_logs_mb, .def = "20", .section = "Logs"),
+    S(.key = "logs.max_boots", .category = "storage", .label = "Keep the logs of",
+      .help = "Each start of the reader writes a new log. Whichever limit is reached first applies.",
+      .type = SETTING_ENUM, .options = o_logs_boots, .def = "3", .section = "Logs"),
+    S(.key = "logs.trim_now", .category = "storage", .label = "Apply the limits now",
+      .help = "Otherwise they are applied at every start and every few minutes.", .type = SETTING_ACTION,
+      .action = act_trim_now, .section = "Logs"),
+    S(.key = "logs.delete", .category = "storage", .label = "Delete old logs",
+      .help = "Everything except the log of this start (which is needed if something goes wrong now).",
+      .type = SETTING_ACTION, .action = act_delete_logs, .section = "Logs"),
+    /* Reading statistics */
+    S(.key = "stats.keep_days", .category = "storage", .label = "Keep reading statistics",
+      .help = "Reading sessions older than this are removed from the statistics (calendar, streaks, time read). "
+              "Your books' progress and finished marks are kept either way.",
+      .type = SETTING_ENUM, .options = o_stats_days, .def = "0", .section = "Reading statistics"),
     /* About */
     S(.key = "about.version", .category = "about", .label = "Software", .type = SETTING_INFO, .info = info_version),
     S(.key = "about.user", .category = "about", .label = "User", .type = SETTING_INFO, .info = info_user),
