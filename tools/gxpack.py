@@ -18,7 +18,16 @@ import sys
 import zipfile
 from pathlib import Path
 
-API_LEVEL = 2
+def _api_level():
+    """GX_API_LEVEL of include/glyphex/paths.h: the newest API this system has."""
+    try:
+        h = (Path(__file__).resolve().parent.parent / "include" / "glyphex" / "paths.h").read_text()
+        return int(re.search(r"#define\s+GX_API_LEVEL\s+(\d+)", h).group(1))
+    except (OSError, AttributeError, ValueError):
+        return 3
+
+
+API_LEVEL = _api_level()
 
 
 def read_manifest(d):
