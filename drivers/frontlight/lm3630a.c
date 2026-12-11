@@ -31,6 +31,9 @@
 #define R_FAULT     0x0B
 #define R_FILTER    0x50
 
+#define CFG_FB_EN_A  0x08          /* bank A string is in the boost feedback loop */
+#define CFG_FB_EN_B  0x10          /* bank B string is in the boost feedback loop */
+
 #define CTRL_SLEEP   0x80
 #define CTRL_LEDA_EN 0x04          /* bank A on, exponential mapping */
 #define CTRL_LEDB_EN 0x02          /* bank B on, exponential mapping */
@@ -63,9 +66,13 @@ int frontlight_init(void)
     LOGI("found: CTRL=0x%02x CONFIG=0x%02x BOOST=0x%02x I_A=0x%02x I_B=0x%02x FAULT=0x%02x",
          ctrl, cfg, boost, ia, ib, fault);
 
-    /* Same register setup as the stock Kobo kernel. */
+    /* Same register setup as the stock Kobo kernel. The stock driver only
+     * touches the PWM bits of CONFIG (update_bits mask 0x07) and leaves the
+     * feedback-enable bits at their reset value 0x18. Clearing them (as
+     * GlyphexOS did up to 0.9.0) takes both strings out of the boost
+     * regulation loop: the warm bank still glows, the cold bank stays dark. */
     i2c_write_reg(bus, ADDR, R_FILTER, 0x03);
-    i2c_write_reg(bus, ADDR, R_CONFIG, 0x00);                   /* PWM input disabled */
+    i2c_write_reg(bus, ADDR, R_CONFIG, CFG_FB_EN_A | CFG_FB_EN_B); /* PWM off, feedback on */
     i2c_write_reg(bus, ADDR, R_ONOFF_RAMP, 0x00);
     i2c_write_reg(bus, ADDR, R_RUN_RAMP, 0x00);
     i2c_write_reg(bus, ADDR, R_BOOST, 0x63);
@@ -74,6 +81,13 @@ int frontlight_init(void)
     i2c_write_reg(bus, ADDR, R_BRT_A, 0);
     i2c_write_reg(bus, ADDR, R_BRT_B, 0);
     i2c_write_reg(bus, ADDR, R_CTRL, CTRL_SLEEP);
+    uint8_t cfg_now = 0;
+    i2c_read_reg(bus, ADDR, R_CONFIG, &cfg_now);
+    if (cfg_now != (CFG_FB_EN_A | CFG_FB_EN_B))
+        LOGW("CONFIG reads back 0x%02x, expected 0x%02x (cold LEDs may stay dark)",
+             cfg_now, CFG_FB_EN_A | CFG_FB_EN_B);
+    else
+        LOGI("CONFIG=0x%02x (boost feedback on both banks, like stock)", cfg_now);
     reg_ia = reg_ib = 0;
     reg_ctrl = CTRL_SLEEP;
     cur_warm = cur_cold = 0;
