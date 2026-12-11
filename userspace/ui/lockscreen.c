@@ -328,6 +328,9 @@ static int try_unlock(char *out_user, size_t n, char *secret_out, size_t sn)
     return r;
 }
 
+static bool (*power_hook)(const struct input_event *ev);
+void lockscreen_set_power_hook(bool (*hook)(const struct input_event *ev)) { power_hook = hook; }
+
 int lockscreen_run(const char *user, bool at_boot, bool allow_switch, char *out_user, size_t n, char *secret_out, size_t sn)
 {
     memset(&S, 0, sizeof(S));
@@ -360,7 +363,18 @@ int lockscreen_run(const char *user, bool at_boot, bool allow_switch, char *out_
             continue;
         }
         last = uptime_ms();
-        if (ev.type == EV_POWER_SHORT) { wipe(); if (!at_boot) return LS_SLEEP; continue; }
+        if (ev.type == EV_POWER_SHORT || ev.type == EV_POWER_HOLD || ev.type == EV_POWER_LONG ||
+            ev.type == EV_POWER_RESTART) {
+            if (power_hook && power_hook(&ev)) {
+                LOGI("lock screen: power button event %d handled by the system (wake press or hold)", ev.type);
+                continue;
+            }
+            if (ev.type != EV_POWER_SHORT) continue;
+            LOGI("lock screen: power button pressed: %s", at_boot ? "ignored at start" : "back to sleep");
+            wipe();
+            if (!at_boot) return LS_SLEEP;
+            continue;
+        }
         if (ev.type != EV_TOUCH_DOWN) continue;
         int x = ev.x, y = ev.y;
         if (ui_hit(&S.power_btn, x, y, 10)) { wipe(); return at_boot ? LS_POWEROFF : LS_SLEEP; }

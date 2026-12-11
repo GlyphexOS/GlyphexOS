@@ -40,6 +40,7 @@ static int cfg_port = 2121;
 #include <glyphex/kprintf.h>
 #include <glyphex/time.h>
 #include <glyphex/kernel.h>
+#include <glyphex/runtime.h>
 #include "lwip/sockets.h"
 #include "FreeRTOS.h"
 #include "task.h"
@@ -93,6 +94,7 @@ static const char *password(void) { return cfg_password; }
 static void library_changed(void) {}
 static void upload_begin(void) {}
 static void upload_end(void) {}
+static void keep_awake(void) {}
 #define closesocket close
 #else
 static void spawn(void (*fn)(void *), void *arg, const char *name)
@@ -102,6 +104,12 @@ static void spawn(void (*fn)(void *), void *arg, const char *name)
 }
 static void real_path(const char *vpath, char *out, size_t n) { ksnprintf(out, n, "%s", vpath); }
 static const char *password(void) { return config_get("ftp.password", ""); }
+/* FTP use counts as using the reader: every command and every block of a
+ * transfer resets the idle timer, so the reader never falls asleep (and
+ * switches Wi-Fi off) in the middle of copying books. It sleeps the usual
+ * time (power.sleep_after) after the computer's last command. Up to 0.9.2 a
+ * long transfer was cut by the 10-minute auto sleep. */
+static void keep_awake(void) { session_note_activity(); }
 /* Files in ~/Books changed. The home manager is told (books_notify) once no
  * upload is running and nothing changed for LIB_QUIET_MS, so a batch of books
  * copied with FileZilla gives one rescan while the computer stays connected.
@@ -327,6 +335,7 @@ static void do_retr(struct client *c, const char *arg)
         if (r == 0) break;
         if (!send_all(c->data_fd, buf, (size_t)r)) ok = false;
         total += r;
+        keep_awake();
     }
     free(buf);
     close(fd);
@@ -359,6 +368,7 @@ static void do_stor(struct client *c, const char *arg, bool append)
         if (r == 0) break;
         if (write(fd, buf, (size_t)r) != r) { ok = false; break; }
         total += r;
+        keep_awake();
     }
     free(buf);
     if (close(fd) < 0) ok = false;
@@ -388,6 +398,7 @@ static void client_task(void *arg)
     while (cmd && !stop_req) {
         ssize_t r = recv(c->fd, cmd + have, CMD_MAX - 1 - have, 0);
         if (r <= 0) break;
+        keep_awake();
         have += (size_t)r;
         cmd[have] = 0;
         char *nl;

@@ -17,6 +17,14 @@ enum { LS_UNLOCKED = 0, LS_SLEEP = 1, LS_POWEROFF = 2 };
  * touch for a while (1 min after waking, 5 min at start). */
 int  lockscreen_run(const char *user, bool at_boot, bool allow_switch, char *out_user, size_t n,
                     char *secret_out, size_t sn);
-void lockscreen_preview(int what);    /* gxsim: 0 PIN at start, 1 password, 2 choose a user, 3 a wrong PIN */
+void lockscreen_preview(int what);
+
+/* The system's power-button rules (init.c): every power event the lock screen
+ * reads goes through this first; true = handled (or the release of the press
+ * that woke the reader, which must not send it back to sleep). 0.9.0 read
+ * that release as "sleep" after every wake from deep sleep, and swallowed the
+ * 7 s restart hold. */
+struct input_event;
+void lockscreen_set_power_hook(bool (*hook)(const struct input_event *ev));    /* gxsim: 0 PIN at start, 1 password, 2 choose a user, 3 a wrong PIN */
 
 #endif
