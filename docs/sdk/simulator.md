@@ -22,7 +22,8 @@ One command per line, `#` for comments:
 
 | Command | |
 |---|---|
-| `wait <ms>` | let time pass; timers fire in order |
+| `wait <ms>` | let time pass; timers fire in order (simulated time: instant) |
+| `sleep <ms>` | the same, but real time passes too, so network requests (made with curl in the simulator) can finish |
 | `tap <x> <y>` | tap (portrait coordinates, 1072 × 1448) |
 | `long <x> <y>` | long press |
 | `swipe left\|right\|up\|down` | swipe across the middle |
