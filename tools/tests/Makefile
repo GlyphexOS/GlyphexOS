@@ -5,8 +5,8 @@ CFLAGS := -std=gnu11 -O1 -g -Wall -Wextra -Wno-unused-parameter -fsanitize=addre
           -Ihostinc -I$(REPO)/include
 OUT    := $(REPO)/build/tests
 
-.PHONY: all ext2 qemu render policy tz wpa ftp wl_trace update nativetest crypt
-all: ext2 render policy tz wpa ftp update crypt
+.PHONY: all ext2 qemu render policy tz wpa ftp wl_trace update nativetest crypt tps
+all: ext2 render policy tz wpa ftp update crypt tps
 
 $(OUT)/ext2_test: ext2_test.c $(REPO)/kernel/vfs/ext2.c $(REPO)/kernel/vfs/vfs.c hostinc/glyphex/*.h
 	@mkdir -p $(OUT)
@@ -123,3 +123,13 @@ $(OUT)/users_conv_test: users_conv_test.c $(REPO)/userspace/system/users.c $(REP
 	$(CC) $(CRYPT_FLAGS) -fsanitize=address,undefined $^ -o $@
 crypt: $(OUT)/gcfs_test $(OUT)/cryptfs_test $(OUT)/crypt_ext2_test $(OUT)/users_conv_test
 	./run_crypt_test.sh $(OUT)
+
+# The E-Ink power chip driver against a model of the TPS65185, sleep and wake
+# included (0.9.4: the chip was never woken after deep sleep).
+$(OUT)/tps_test: tps_test.c $(REPO)/drivers/epdc/tps65185.c hostinc/glyphex/*.h
+	@mkdir -p $(OUT)
+	$(CC) -std=gnu11 -O1 -g -Wall -fsanitize=address,undefined -DTPS_TEST -Ihostinc -I$(REPO)/include \
+	    tps_test.c $(REPO)/drivers/epdc/tps65185.c -o $@
+
+tps: $(OUT)/tps_test
+	$(OUT)/tps_test

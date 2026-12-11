@@ -1211,6 +1211,9 @@ static void deep_sleep(void)
     int depth = strcmp(depth_s, "wait") == 0 ? PM_DEPTH_WAIT : PM_DEPTH_STOP;
     int r = pm_deep_sleep(depth, max_s, &slept, why, sizeof(why));
     touch_power(true);
+    /* The E-Ink PMIC first: it was put to SLEEP above and the next screen
+     * update needs it (0.9.3 and before never woke it: dead screen). */
+    if (tps65185_wake() < 0) LOGE("E-Ink power chip did not wake: the screen cannot be updated");
     if (settings_get_int("led.heartbeat", 0)) led_heartbeat_start();
     powermon_sleep_end(slept);
     if (r == PM_WAKE_ALARM) {

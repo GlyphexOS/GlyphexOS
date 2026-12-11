@@ -45,7 +45,8 @@ int  tps65185_read_temp(int *celsius);
 int  tps65185_vcom_mv(void);
 int  tps65185_power_up(void);
 void tps65185_power_down(void);
-void tps65185_sleep(void);
+void tps65185_sleep(void);          /* WAKEUP low: SLEEP (I2C off, registers lost) */
+int  tps65185_wake(void);           /* SLEEP -> STANDBY, registers restored; also done by power_up/read_temp */
 uint64_t tps65185_rails_on_ms(void);   /* total time the high-voltage rails were on */
 uint32_t tps65185_power_cycles(void);
 
