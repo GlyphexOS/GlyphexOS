@@ -36,6 +36,7 @@ int  rc5t619_read_reg(uint8_t reg, uint8_t *val);
  * stays low until disarmed. arm() returns false if the line cannot be used;
  * disarm() reports whether the key was pressed meanwhile and restores the
  * interrupt enables. */
+bool rc5t619_sleep_voltages(int soc_mv);          /* what the PMIC supplies while the SoC is in deep sleep */
 bool rc5t619_key_wake_arm(void);
 void rc5t619_key_wake_disarm(bool *pressed);
 /* Number of enabled DC/DC converters and LDOs (for the power report). */

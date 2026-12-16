@@ -426,11 +426,26 @@ int lockscreen_run(const char *user, bool at_boot, bool allow_switch, char *out_
     fb_refresh_sync(FB_FULL);
     LOGI("lock screen (%s, user %s)", at_boot ? "start" : "wake", S.users[S.sel].name);
     uint32_t last = uptime_ms();
-    uint32_t idle_limit = at_boot ? 300000u : 60000u;
+    bool use_cover = settings_get_int("power.sleep_cover", 1);
+    bool was_open = !cover_closed();
     for (;;) {
         struct input_event ev;
+        /* 0.12: the cover works here too. A magnetic cover that opens by
+         * accident shows this screen; closing it again must put the reader
+         * back to sleep (until 0.11 it stayed awake here for a minute, and
+         * after a restart for five, then it switched itself off). The state
+         * is checked, not only the event, so a quick open-close is not missed. */
+        if (use_cover) {
+            if (!cover_closed()) was_open = true;
+            else if (was_open) {
+                LOGI("lock screen: cover closed: back to sleep");
+                wipe();
+                return LS_SLEEP;
+            }
+        }
+        uint32_t idle_limit = use_cover && !was_open ? 15000u : 45000u;      /* nobody sees it under the cover */
         if (!input_wait(&ev, S.msg_clear_due ? 700 : 1000)) {
-            if (uptime_ms() - last > idle_limit) { wipe(); return at_boot ? LS_POWEROFF : LS_SLEEP; }
+            if (uptime_ms() - last > idle_limit) { wipe(); return LS_SLEEP; }
             if (S.msg_clear_due) { S.msg_clear_due = false; draw_message(); refresh_part(FB_TEXT); continue; }
             /* a running wait: count down */
             if (S.mode == M_ENTER && users_wait_seconds(S.users[S.sel].name) && (uptime_ms() / 1000) % 5 == 0) {
@@ -442,7 +457,7 @@ int lockscreen_run(const char *user, bool at_boot, bool allow_switch, char *out_
             }
             continue;
         }
-        last = uptime_ms();
+        if (ev.type != EV_BATTERY && ev.type != EV_COVER_CLOSED && ev.type != EV_COVER_OPENED) last = uptime_ms();
         if (ev.type == EV_POWER_SHORT || ev.type == EV_POWER_HOLD || ev.type == EV_POWER_LONG ||
             ev.type == EV_POWER_RESTART) {
             if (power_hook && power_hook(&ev)) {
@@ -450,10 +465,9 @@ int lockscreen_run(const char *user, bool at_boot, bool allow_switch, char *out_
                 continue;
             }
             if (ev.type != EV_POWER_SHORT) continue;
-            LOGI("lock screen: power button pressed: %s", at_boot ? "ignored at start" : "back to sleep");
+            LOGI("lock screen: power button pressed: back to sleep");
             wipe();
-            if (!at_boot) return LS_SLEEP;
-            continue;
+            return LS_SLEEP;
         }
         if (ev.type != EV_TOUCH_DOWN) continue;
         int x = ev.x, y = ev.y;

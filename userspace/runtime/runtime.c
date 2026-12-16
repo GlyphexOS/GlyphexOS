@@ -714,7 +714,7 @@ static void deliver(struct gx_event *ev)
     kmutex_unlock(&stack_lock);
 }
 
-static void sleep_screen(void)
+void session_sleep_screen(void)
 {
     char mode[16];
     settings_get("power.sleep_screen", mode, sizeof(mode));
@@ -757,7 +757,7 @@ void session_sleep(void)
     int b, w;
     light_get_percent(&b, &w);
     light_set_percent(0, w);
-    sleep_screen();
+    session_sleep_screen();
     epdc_power_off_idle();
     sleep_since = uptime_ms();
     sleep_wall = time_wallclock_valid() ? (uint32_t)time_wallclock() : 0;
@@ -783,7 +783,7 @@ void session_wake(void)
             int b, w;
             light_get_percent(&b, &w);
             light_set_percent(0, w);
-            sleep_screen();
+            session_sleep_screen();
             epdc_power_off_idle();
             LOGI("stays asleep (lock screen)");
             return;
@@ -808,10 +808,11 @@ void session_input(const struct input_event *in)
         if (sleeping) session_wake(); else session_sleep();
         return;
     case EV_COVER_CLOSED:
-        if (settings_get_int("power.sleep_cover", 1)) session_sleep();
+        /* the cover's state now, not the event's: an old one may still wait in the queue */
+        if (settings_get_int("power.sleep_cover", 1) && cover_closed()) session_sleep();
         return;
     case EV_COVER_OPENED:
-        if (settings_get_int("power.sleep_cover", 1)) session_wake();
+        if (settings_get_int("power.sleep_cover", 1) && !cover_closed()) session_wake();
         return;
     case EV_BATTERY: {
         struct gx_event ev = { .type = GXE_BATTERY, .time = now };
@@ -904,7 +905,7 @@ uint32_t session_tick(void)
             session_sleep();
         }
     } else if (sleeping) {
-        int hours = settings_get_int("power.off_after", 24);
+        int hours = settings_get_int("power.off_after", 0);
         if (hours > 0 && now - sleep_since > (uint32_t)hours * 3600000u) {
             LOGI("asleep for %d h: powering off", hours);
             char err[64];

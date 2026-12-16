@@ -255,7 +255,7 @@ void wifi_format_ip(uint32_t ip, char *b, int n)
 {
     snprintf(b, (size_t)n, "%u.%u.%u.%u", ip >> 24, (ip >> 16) & 255, (ip >> 8) & 255, ip & 255);
 }
-void wifi_suspend(void) {}
+bool wifi_suspend(void) { return true; }
 void wifi_resume(void) {}
 
 /* ---- FTP (policy only) */

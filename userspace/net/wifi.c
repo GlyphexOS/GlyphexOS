@@ -890,6 +890,8 @@ static void switch_back_off(void)
     settings_set("wifi.enabled", "0", e, sizeof(e));     /* everyone's top bar updates */
 }
 
+static volatile bool suspending;
+
 static void radio_on(void)
 {
     if (wl_powered()) return;
@@ -899,6 +901,7 @@ static void radio_on(void)
     if (wl_power_on(mymac, err, sizeof(err)) < 0) {
         bool cancelled = wl_cancel;
         wl_cancel = false;
+        if (cancelled && suspending) { set_state(WIFI_OFF, NULL); return; }     /* the switch stays as it is */
         switch_back_off();
         if (cancelled) { set_state(WIFI_OFF, NULL); return; }
         set_state(WIFI_UNAVAILABLE, err);
@@ -942,7 +945,7 @@ static void wifi_task(void *arg)
             switch (c.type) {
             case C_ON: radio_on(); if (wl_powered()) auto_connect(); break;
             case C_OFF: radio_off(WIFI_OFF); break;
-            case C_SUSPEND: radio_off(st.enabled ? WIFI_OFF : WIFI_OFF); break;
+            case C_SUSPEND: wl_cancel = false; radio_off(WIFI_OFF); break;
             case C_RESUME: if (st.enabled) { radio_on(); if (wl_powered()) auto_connect(); } break;
             case C_SCAN: if (wl_powered()) do_scan(); else set_scanning(false); break;
             case C_DISCONNECT: drop_link(); kmutex_lock(&lock); st.ssid[0] = 0; kmutex_unlock(&lock);
@@ -1162,5 +1165,29 @@ int wifi_connect(const char *ssid, const char *psk, bool save, char *err, size_t
 }
 
 int wifi_disconnect(void) { post(&(struct cmd){ .type = C_DISCONNECT }); return 0; }
-void wifi_suspend(void) { if (st.enabled) { post(&(struct cmd){ .type = C_SUSPEND }); for (int i = 0; i < 50 && wl_powered(); i++) vTaskDelay(pdMS_TO_TICKS(20)); } }
+
+/* Deep sleep: the module must really be off, whoever switched it on. Until
+ * 0.11 this looked at st.enabled only: a background update check (the Wi-Fi
+ * switch stays off) interrupted by the cover left the radio powered for the
+ * whole sleep, and a busy radio task (a scan takes seconds) was given 1 s.
+ * True = the module has no power. */
+bool wifi_suspend(void)
+{
+    if (!wl_powered() && !wl_module_on()) return true;
+    uint32_t t0 = uptime_ms();
+    suspending = true;
+    if (st.state == WIFI_STARTING) wl_cancel = true;
+    if (cmdq) {
+        xQueueReset(cmdq);
+        post(&(struct cmd){ .type = C_SUSPEND });
+        while (wl_module_on() && uptime_ms() - t0 < 4000) vTaskDelay(pdMS_TO_TICKS(20));
+    }
+    if (wl_module_on()) {
+        LOGW("the radio is still busy (%s) after %lu ms: switching the module off now", wifi_state_name(st.state),
+             (unsigned long)(uptime_ms() - t0));
+        wl_power_off();
+    }
+    suspending = false;
+    return !wl_module_on();
+}
 void wifi_resume(void) { if (st.enabled) post(&(struct cmd){ .type = C_RESUME }); }

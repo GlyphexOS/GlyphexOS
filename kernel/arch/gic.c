@@ -62,6 +62,38 @@ void gic_init(void)
 
 unsigned gic_num_irqs(void) { return num_irqs; }
 
+/* The distributor and the CPU interface lose their registers when the ARM
+ * core is powered off in deep sleep (kernel/arch/suspend.c). */
+void gic_save(struct gic_state *g)
+{
+    for (unsigned i = 0; i < num_irqs / 32; i++) g->enable[i] = readl(GICD_BASE + GICD_ISENABLER + 4 * i);
+    for (unsigned i = 0; i < num_irqs / 4; i++) {
+        g->prio[i] = readl(GICD_BASE + GICD_IPRIORITYR + 4 * i);
+        g->target[i] = readl(GICD_BASE + GICD_ITARGETSR + 4 * i);
+    }
+    for (unsigned i = 0; i < num_irqs / 16; i++) g->cfg[i] = readl(GICD_BASE + GICD_ICFGR + 4 * i);
+    g->pmr = readl(GICC_BASE + GICC_PMR);
+    g->bpr = readl(GICC_BASE + GICC_BPR);
+    g->cctlr = readl(GICC_BASE + GICC_CTLR);
+    g->dctlr = readl(GICD_BASE + GICD_CTLR);
+}
+
+void gic_restore(const struct gic_state *g)
+{
+    writel(0, GICD_BASE + GICD_CTLR);
+    for (unsigned i = 0; i < num_irqs / 32; i++) writel(0xFFFFFFFFu, GICD_BASE + GICD_ICENABLER + 4 * i);
+    for (unsigned i = 0; i < num_irqs / 4; i++) {
+        writel(g->prio[i], GICD_BASE + GICD_IPRIORITYR + 4 * i);
+        if (i >= 8) writel(g->target[i], GICD_BASE + GICD_ITARGETSR + 4 * i);    /* 0-31 are read-only */
+    }
+    for (unsigned i = 1; i < num_irqs / 16; i++) writel(g->cfg[i], GICD_BASE + GICD_ICFGR + 4 * i);
+    for (unsigned i = 0; i < num_irqs / 32; i++) writel(g->enable[i], GICD_BASE + GICD_ISENABLER + 4 * i);
+    writel(g->dctlr, GICD_BASE + GICD_CTLR);
+    writel(g->pmr, GICC_BASE + GICC_PMR);
+    writel(g->bpr, GICC_BASE + GICC_BPR);
+    writel(g->cctlr, GICC_BASE + GICC_CTLR);
+}
+
 int irq_register(unsigned irq, irq_handler_t fn, void *arg, unsigned prio)
 {
     if (irq >= num_irqs)

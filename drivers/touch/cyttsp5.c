@@ -362,12 +362,30 @@ static void touch_task(void *arg)
 
 /* HID SET_POWER: the controller stops scanning (deep sleep) or resumes.
  * Used around the system's deep sleep (kernel/arch/suspend.c). */
+/* A controller that does not answer its wake-up command leaves the reader on
+ * a lock screen nobody can type into: repeat it, then reset the chip. */
 void touch_power(bool on)
 {
     if (!info.present) return;
     uint8_t cmd[2] = { on ? 0x00 : 0x01, 0x08 };
-    int r = write_reg(REG_COMMAND, cmd, sizeof(cmd));
+    int r = 0;
+    for (int i = 0; i < (on ? 5 : 2); i++) {
+        r = write_reg(REG_COMMAND, cmd, sizeof(cmd));
+        if (!r) break;
+        msleep(10);
+    }
     if (on) {
+        if (r) {
+            LOGW("no answer to the wake-up command (%d): resetting the controller", r);
+            gpio_set(PIN_TOUCH_RST, 0);
+            msleep(10);
+            gpio_set(PIN_TOUCH_RST, 1);
+            msleep(60);
+            for (int i = 0; i < 4 && gpio_get(PIN_TOUCH_IRQ) == 0; i++) read_report();
+            launch_app();
+            uint8_t reg = REG_INPUT, probe[2];
+            r = i2c_transfer(bus, ADDR, &reg, 1, probe, 2);
+        }
         msleep(20);
         release_all_contacts();
     }

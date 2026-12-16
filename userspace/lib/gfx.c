@@ -423,6 +423,66 @@ static struct gfx_image *decode_other(const uint8_t *d, size_t len, char *err, s
     return NULL;
 }
 
+/* 32 megapixels: every phone photo except the special high-resolution modes. */
+#define GFX_MAX_PIXELS (32 * 1024 * 1024)
+
+/* Phones store photos lying on their side and note in the EXIF data how to
+ * hold them. 1 = upright; 2..8 as in the EXIF specification. */
+static int exif_orientation(const uint8_t *d, size_t len)
+{
+    if (len < 4 || d[0] != 0xFF || d[1] != 0xD8) return 1;
+    size_t p = 2;
+    while (p + 4 <= len && d[p] == 0xFF && d[p + 1] != 0xDA) {
+        size_t seg = (size_t)d[p + 2] << 8 | d[p + 3];
+        if (seg < 2 || p + 2 + seg > len) return 1;
+        const uint8_t *e = d + p + 4;
+        if (d[p + 1] == 0xE1 && seg >= 2 + 6 + 8 && !memcmp(e, "Exif\0\0", 6)) {
+            const uint8_t *t = e + 6;
+            size_t n = seg - 2 - 6;
+            bool le = t[0] == 'I';
+            #define X16(o) ((unsigned)(le ? t[o] | t[(o) + 1] << 8 : t[o] << 8 | t[(o) + 1]))
+            #define X32(o) (le ? X16(o) | (uint32_t)X16((o) + 2) << 16 : (uint32_t)X16(o) << 16 | X16((o) + 2))
+            uint32_t ifd = X32(4);
+            if (ifd > n - 2) return 1;
+            unsigned cnt = X16(ifd);
+            for (unsigned i = 0; i < cnt && ifd + 2 + (i + 1) * 12 <= n; i++) {
+                size_t o = ifd + 2 + i * 12;
+                if (X16(o) == 0x0112) { unsigned v = X16(o + 8); return v >= 1 && v <= 8 ? (int)v : 1; }
+            }
+            #undef X16
+            #undef X32
+            return 1;
+        }
+        p += 2 + seg;
+    }
+    return 1;
+}
+
+static struct gfx_image *turn_upright(struct gfx_image *im, int o)
+{
+    if (!im || o <= 1 || o > 8) return im;
+    int w = o >= 5 ? im->h : im->w, h = o >= 5 ? im->w : im->h;
+    uint8_t *g = malloc((size_t)w * (size_t)h);
+    if (!g) return im;                                       /* better sideways than not at all */
+    for (int y = 0; y < h; y++)
+        for (int x = 0; x < w; x++) {
+            int sx, sy;
+            switch (o) {
+            case 2: sx = w - 1 - x; sy = y; break;
+            case 3: sx = w - 1 - x; sy = h - 1 - y; break;
+            case 4: sx = x; sy = h - 1 - y; break;
+            case 5: sx = y; sy = x; break;
+            case 6: sx = y; sy = w - 1 - x; break;
+            case 7: sx = h - 1 - y; sy = w - 1 - x; break;
+            default: sx = h - 1 - y; sy = x; break;
+            }
+            g[(size_t)y * (size_t)w + (size_t)x] = im->gray[(size_t)sy * (size_t)im->w + (size_t)sx];
+        }
+    free(im->gray);
+    im->gray = g; im->w = w; im->h = h;
+    return im;
+}
+
 struct gfx_image *gfx_image_decode(const void *data, size_t len, char *err, size_t errlen)
 {
     int w, h, comp;
@@ -434,7 +494,7 @@ struct gfx_image *gfx_image_decode(const void *data, size_t len, char *err, size
         if (err) ksnprintf(err, errlen, "%s", stbi_failure_reason());
         return NULL;
     }
-    if ((int64_t)w * h > 16 * 1024 * 1024) {
+    if ((int64_t)w * h > GFX_MAX_PIXELS) {
         if (err) ksnprintf(err, errlen, "image too large (%dx%d)", w, h);
         return NULL;
     }
@@ -460,7 +520,7 @@ struct gfx_image *gfx_image_decode(const void *data, size_t len, char *err, size
         memcpy(img->gray, px, n);
     }
     stbi_image_free(px);
-    return img;
+    return turn_upright(img, exif_orientation(data, len));
 }
 
 struct gfx_image *gfx_image_load(const char *path, char *err, size_t errlen)

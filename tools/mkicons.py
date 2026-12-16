@@ -225,6 +225,16 @@ def sysmon_icon(c):
     c.line([(16, 56), (32, 56), (40, 36), (52, 74), (62, 46), (70, 56), (84, 56)], 6)
 
 
+@icon("packages/greyscale/icon.png", 192)
+def greyscale_icon(c):
+    """A picture, half of it already reduced to clean bands of gray."""
+    c.rrect(4, 4, 96, 96, 22, fill=False, width=6)
+    c.d.pieslice(c.p(22, 22, 78, 78), 90, 270, fill=255)
+    for i, v in enumerate((170, 110, 55)):
+        c.d.pieslice(c.p(22, 22, 78, 78), -90 + i * 60, -90 + (i + 1) * 60, fill=v)
+    c.ellipse(22, 22, 78, 78, fill=False, width=5)
+
+
 @icon("sdk/examples/hello/icon.png", 192)
 def hello_icon(c):
     c.rrect(4, 4, 96, 96, 22, fill=False, width=6)

@@ -22,7 +22,7 @@ Conventions:
 | Function | Description |
 |---|---|
 | `gx.version` | system version string, e.g. `"0.2.0"` |
-| `gx.api` | API level (number), `6` (1: first release; 2: reading managers, `gx.doc`, `gx.reader`, TrueType fonts, time zones; 3 (0.8): `ui.set_fullscreen`, update notices; 4 (0.9): `gx.alarm`, `gx.users`, `gx.net.request`, `gx.time.zones`, `background = auto`; 5 (0.10): `gx.clipboard`; 6 (0.11): users' pictures, `gx.users.choose`/`lock_now`, `gx.system.screen`, `img:cover`/`fade`, `gx.screen.image_round`, the emoji and picture pickers, the configurable top bar; every app also gets the `wake` event when the reader wakes, background apps included) |
+| `gx.api` | API level (number), `7` (1: first release; 2: reading managers, `gx.doc`, `gx.reader`, TrueType fonts, time zones; 3 (0.8): `ui.set_fullscreen`, update notices; 4 (0.9): `gx.alarm`, `gx.users`, `gx.net.request`, `gx.time.zones`, `background = auto`; 5 (0.10): `gx.clipboard`; 6 (0.11): users' pictures, `gx.users.choose`/`lock_now`, `gx.system.screen`, `img:cover`/`fade`, `gx.screen.image_round`, the emoji and picture pickers, the configurable top bar; every app also gets the `wake` event when the reader wakes, background apps included; 7 (0.12): `gx.gray`) |
 | `gx.log(msg)` / `gx.warn(msg)` | write to the system log (`/var/log/latest.log`) with your package id as tag. `print()` also logs |
 | `gx.exit([result])` | end this process normally. The process below gets a `resume` event with `result` (string, ≤ 47 bytes) |
 | `gx.delay(ms)` | sleep without handling events (≤ 10 s; prefer timers) |
@@ -163,6 +163,11 @@ Two kinds of fonts work everywhere a font is expected:
 `gx.screen.text(x, y, ...)` accepts a fractional `x` with TrueType fonts.
 Readable sizes at 300 dpi: 24 for small print, 28–32 for UI text, 37 (9 pt)
 for book text, 40+ for titles. 1 pt = 4.17 px.
+
+## gx.gray (API 7)
+
+Colour pictures, and the pictures in books, to grey files: `gx.gray.convert(src, dst, [opts])`, `gx.gray.info(path)`,
+`gx.gray.book(src, dst, [opts])`, `gx.gray.is_book(path)`. See [grayscale.md](grayscale.md).
 
 ## gx.image
 

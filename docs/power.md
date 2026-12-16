@@ -96,7 +96,72 @@ frontlight_warm, frontlight_cold, wifi, est_floor_mw, minutes_left`
 `current_ma` and `power_mw` are negative while discharging.
 
 
-## Deep sleep (0.4.0)
+## Deep sleep (0.12)
+
+What the stock firmware does in "suspend", measured by its own kernel as
+0.66 mA on this board (the table in `ricoh_suspend_state_sync`, PCB 0x4A).
+Sources: the stock kernel, decompressed and disassembled with its symbol
+table; the stock device tree; NXP's `pm-imx6.c`.
+
+Four depths (`kernel/arch/suspend.c`):
+
+| Depth | What stops | Battery current |
+|---|---|---|
+| OFF | as DEEP, and the ARM core loses its power; it comes back through the boot ROM | stock: 0.66 mA; GlyphexOS: **not measured yet** |
+| DEEP | 24 MHz oscillator and analog regulators off, PMIC at its sleep voltages, DDR in requested self-refresh with its pins off | not measured yet |
+| STOP | clocks and PLLs; oscillator, regulators and voltages stay (all that 0.4–0.11 did) | 15–20 mA (measured) |
+| WAIT | only the ARM clock | about 60 mA (measured) |
+
+**The order of things going down (DEEP/OFF):** PMIC sleep voltages written and
+read back (`rc5t619_sleep_voltages`: SoC 0.9 V, or 0.975 V if the SoC's own
+LDOs are in use; ARM 1.15 V; DDR 1.15 V; 1.8 V rail 1.7 V; every rail stays
+on) → CLPCR: STOP, SBYOS, VSTBY, well bias → analog: 2.5 V pull-down,
+FET_ODRIVE, SNVS disconnected → CPU state saved, caches written back, MMU off
+→ jump to OCRAM (0x905200, `suspend_low.S`) → checksum of the memory → MMDC
+self-refresh (MAPSR bit 21, acknowledged in bit 25) → DDR pads off, CKE and
+RESET held by IOMUXC GPR2 → bypass counter (RBC) so no interrupt comes while
+the regulators fall → WFI. Coming back is the same in reverse; from OFF the
+boot ROM jumps to SRC_GPR1 and the whole CPU and GIC state is restored.
+
+**What keeps a failure harmless:**
+- The watchdog runs all the time; an alarm services it every 30 s (a few ms
+  awake). A reader that cannot wake restarts after at most 70 s.
+- After waking, before anything runs from the DDR, the checksum (all of the
+  kernel's code the first times, samples after that, and one word in every
+  64 KB of the memory) must match. If not, the watchdog resets at once:
+  nothing is written to the card from damaged memory.
+- **The ladder** (`userspace/init.c`): `/var/lib/glyphex/sleep-level` holds
+  the version, the depth and whether it has worked. A new version starts with
+  OFF and tries it for 4 s at the first start ("Checking deep sleep after the
+  update"), with a 20 s watchdog. A depth that fails is replaced by the next
+  safer one (OFF, DEEP, STOP, WAIT) until the next update.
+- `pm_check_last_sleep` decides what a failure is, from the watchdog's WRSR,
+  the breadcrumb in SNVS_LPGPR and the PMIC's power-off history. An empty
+  battery is not a failure. Until 0.11 it was, and the reader then used WAIT
+  for good: 79 % to 0 % in 18 hours (logs of 2026-12-15/16).
+
+**Once an hour** the reader comes up for some milliseconds, without screen,
+touch or Wi-Fi, reads the battery and logs `asleep for N min: battery P% (X
+mAh, V mV), Y mAh used so far, <depth>`. At 2 % or 3.5 V it draws "Battery
+empty" and switches off properly. With a charger connected it goes on in
+light sleep (charging limit, USB).
+
+**What else must be off.** `wifi_suspend` looks at the module's power, not at
+the Wi-Fi switch: a background update check interrupted by the cover used to
+leave the radio powered for the whole sleep (about 30 mA instead of 18; log of
+2026-12-14). The SDIO pins are released while the module has no power, and the
+USB PHY is powered down before its clock is gated.
+
+**Reading the logs:** `deep sleep: trying OFF`, `deep sleep: OFF works on this
+reader`, `sleep voltages, as found: ...` (the PMIC's defaults), `N of M wakes
+came through the boot ROM`, the hourly lines, and `asleep ... average X mA`.
+After a failure: `last step reached: ...` names the step.
+
+**The lock screen sleeps too** (0.12): closing the cover, the power button, 45 s
+without a touch (15 s under a closed cover). That includes the first one after
+a start and the one after "Lock now".
+
+## Deep sleep, earlier versions
 
 Sleeping (power button, sleep cover or the auto-sleep timer) first draws the
 sleep screen, then after 3 s switches off the front light, the touch
@@ -167,7 +232,7 @@ discharges) were measured — until then the battery panel says
 
 ## Sleep, power-off and the power button (0.6.0)
 
-- **Sleep depth** (Settings > Power > Deep sleep mode): *stop* (the default:
+- (Until 0.11; see "Deep sleep (0.12)".) **Sleep depth** (Settings > Power > Deep sleep mode): *stop* (the default:
   clocks stopped, lowest draw) or *wait* (the core waits, clocks run: more
   draw, for boards where STOP does not wake). If a STOP sleep ever fails to
   wake (the next boot sees it), GlyphexOS switches to *wait* by itself and

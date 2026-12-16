@@ -633,6 +633,7 @@ static void stop_everything(void)
     }
 }
 
+#define BATTERY_EMPTY "battery empty"
 void system_shutdown(const char *why) __attribute__((noreturn));
 void system_shutdown(const char *why)
 {
@@ -644,7 +645,9 @@ void system_shutdown(const char *why)
     if (display_ok) {
         /* Last image: one full GC16 refresh (leaves every pixel settled and
          * DC-balanced), then wait until the panel is idle before cutting power. */
-        if (screens_draw("off", "Powered off")) fb_refresh_sync(FB_FULL);      /* 0.11: the user's own */
+        if (!strcmp(why, BATTERY_EMPTY))
+            ui_message("Battery empty", "The reader switched itself off.", "Connect the charger, then press the power button.");
+        else if (screens_draw("off", "Powered off")) fb_refresh_sync(FB_FULL);      /* 0.11: the user's own */
         else ui_message("Powered off", "GlyphexOS has shut down.", "Press the power button to start.");
         if (!fb_wait_idle(10000))
             LOGW("display still busy after 10 s");
@@ -1066,6 +1069,7 @@ static int run_conversion(const char *name, const char *secret, bool encrypt)
 /* At start: the lock of the current user (or "who is reading?" when several
  * users have no lock). Returns false if the reader should power off. */
 static bool lock_power_hook(const struct input_event *ev);
+static void lock_nap(void);
 static bool boot_lock(void)
 {
     struct user_info cur;
@@ -1075,7 +1079,11 @@ static bool boot_lock(void)
     if (!ask) return true;
     char who[33] = "", secret[132] = "";
     lockscreen_set_power_hook(lock_power_hook);
-    int r = lockscreen_run(have ? cur.name : NULL, true, true, who, sizeof(who), secret, sizeof(secret));
+    int r;
+    /* 0.12: the first lock screen sleeps like any other (cover, power button,
+     * no touch); until 0.11 it ignored both and switched the reader off. */
+    while ((r = lockscreen_run(have ? cur.name : NULL, true, true, who, sizeof(who), secret, sizeof(secret))) == LS_SLEEP)
+        lock_nap();
     if (r != LS_UNLOCKED) { mbedtls_platform_zeroize(secret, sizeof(secret)); return false; }
     char err[96];
     if (strcmp(who, gx_user()) && users_activate(who, err, sizeof(err)) < 0) LOGE("cannot switch to %s: %s", who, err);
@@ -1142,7 +1150,8 @@ static bool handle_user_requests(void)
             runtime_set_system_ui(true);
             char who[33] = "";
             int r;
-            do r = lockscreen_run(cur.name, false, true, who, sizeof(who), NULL, 0); while (r != LS_UNLOCKED);
+            while ((r = lockscreen_run(cur.name, false, true, who, sizeof(who), NULL, 0)) != LS_UNLOCKED)
+                if (r == LS_SLEEP) lock_nap();
             runtime_set_system_ui(false);
             if (strcmp(who, cur.name)) { upend.switch_req = true; ksnprintf(upend.user, sizeof(upend.user), "%s", who); }
             else session_resume_top();
@@ -1160,7 +1169,7 @@ static bool handle_user_requests(void)
             char who[33] = "";
             if (!users_is_unlocked(target)) {
                 int r;
-                do r = lockscreen_run(target, false, true, who, sizeof(who), NULL, 0); while (r == LS_SLEEP);
+                while ((r = lockscreen_run(target, false, true, who, sizeof(who), NULL, 0)) == LS_SLEEP) lock_nap();
                 if (r != LS_UNLOCKED) return true;
                 ksnprintf(target, sizeof(target), "%s", who);
             }
@@ -1190,9 +1199,183 @@ static bool handle_user_requests(void)
 
 /* ------------------------------------------------------------ deep sleep */
 
+/* How deep: the deepest sleep that works on this reader with this version.
+ * /var/lib/glyphex/sleep-level holds "<version> <depth> <proven>". A new
+ * version starts again with the deepest; each one is tried for a few seconds
+ * first (sleep_trial), and one that fails is replaced by the next safer one.
+ * Until 0.11 one failure - or just an empty battery - switched the reader to
+ * the lightest sleep for good (60 mA instead of a few). */
+#define SLEEP_LEVEL "/var/lib/glyphex/sleep-level"
+#define PM_WAKE_LOW_BATTERY 4
+#define PM_WAKE_CABLE 5          /* a charger was connected: go on in light sleep (charging limit, USB) */
+static int  sleep_level = PM_DEPTH_OFF;
+static bool sleep_proven;
+
+static void sleep_level_save(void)
+{
+    char b[64];
+    ksnprintf(b, sizeof(b), "%s %s %d\n", GLYPHEX_VERSION, pm_depth_name(sleep_level), sleep_proven);
+    vfs_write_file(SLEEP_LEVEL, b, strlen(b), false);
+}
+
+static void sleep_level_init(void)
+{
+    int failed = pm_check_last_sleep();
+    char b[64] = "";
+    ssize_t n = vfs_read_file(SLEEP_LEVEL, b, sizeof(b) - 1);
+    b[n > 0 ? n : 0] = 0;
+    size_t vl = strlen(GLYPHEX_VERSION);
+    bool same = !strncmp(b, GLYPHEX_VERSION, vl) && b[vl] == ' ';
+    if (same) {
+        sleep_level = pm_depth_from_name(b + vl + 1);
+        char *p = strchr(b + vl + 1, ' ');
+        sleep_proven = p && p[1] == '1';
+    } else {
+        LOGI("deep sleep: new system version (was \"%s\"): starting with the deepest depth again", b);
+        sleep_level_save();
+    }
+    char mode[8] = "auto";
+    settings_get("power.sleep_mode", mode, sizeof(mode));
+    if (failed >= 0 && same && !strcmp(mode, "auto") && failed != PM_DEPTH_WAIT) {
+        sleep_level = pm_depth_safer(failed);
+        sleep_proven = false;
+        sleep_level_save();
+        LOGE("deep sleep: %s failed on this reader, using %s from now on (until the next update)",
+             pm_depth_name(failed), pm_depth_name(sleep_level));
+    }
+    LOGI("deep sleep: depth %s (%s)", pm_depth_name(sleep_level), sleep_proven ? "works here" : "not tried yet");
+}
+
+static int sleep_depth(void)
+{
+    char m[8] = "auto";
+    settings_get("power.sleep_mode", m, sizeof(m));
+    return !strcmp(m, "wait") ? PM_DEPTH_WAIT : !strcmp(m, "stop") ? PM_DEPTH_STOP : sleep_level;
+}
+
+/* Too empty to stay asleep or awake: switch off properly instead of losing
+ * the power in the middle of something. */
+static bool battery_empty(const struct battery_info *b, bool asleep)
+{
+    if (!b->valid || b->usb_power || b->adapter_power || b->voltage_mv < 2500) return false;
+    return asleep ? b->percent <= 2 || b->voltage_mv < 3500 : b->percent <= 1 && b->voltage_mv < 3400;
+}
+
+/* Everything off, the SoC asleep, everything on again. The screen and the
+ * front light are the caller's. Sleeps until the power button, the opened
+ * cover, max_s seconds (0 = no limit) or a nearly empty battery; once an hour
+ * the battery is read and logged on the way, without waking anything else. */
+static int hw_sleep(uint32_t max_s)
+{
+    update_before_sleep();
+    notify_flush(true);
+    powermon_sleep_begin();
+    if (!wifi_suspend()) LOGE("Wi-Fi did not switch off: the reader will use much more battery while asleep");
+    touch_power(false);
+    led_heartbeat_stop();
+    led_set(false);
+    epdc_power_off_idle();
+    tps65185_sleep();
+    int depth = sleep_depth(), r;
+    uint32_t total = 0;
+    struct battery_info b0 = { 0 }, b;
+    rc5t619_read_battery(&b0);
+    for (;;) {
+        uint32_t slept = 0, left = max_s ? max_s - MIN(total, max_s - 1) : 3600;
+        bool checkpoint = !max_s || left > 3600;
+        char why[24];
+        pm_set_trial(!sleep_proven && depth == sleep_level);
+        r = pm_deep_sleep(depth, checkpoint ? 3600 : left, &slept, why, sizeof(why));
+        total += slept / 1000;
+        if (depth == sleep_level && !sleep_proven && slept >= 2000) {
+            sleep_proven = true;
+            sleep_level_save();
+            LOGI("deep sleep: %s works on this reader", pm_depth_name(depth));
+        }
+        /* the cover closing (or any cover when it is not used) is no reason to wake */
+        if (r == PM_WAKE_COVER && (cover_closed() || !settings_get_int("power.sleep_cover", 1))) continue;
+        if (r != PM_WAKE_ALARM) break;
+        if (rc5t619_read_battery(&b) == 0) {
+            LOGI("asleep for %lu min: battery %d%% (%d mAh, %d mV), %d mAh used so far, %s", (unsigned long)(total / 60),
+                 b.percent, b.remain_mah, b.voltage_mv, b0.remain_mah - b.remain_mah, pm_depth_name(depth));
+            if (battery_empty(&b, true)) { r = PM_WAKE_LOW_BATTERY; break; }
+        }
+        if (checkpoint && usb_vbus_present()) { r = PM_WAKE_CABLE; break; }
+        if (!checkpoint) break;
+        /* a press during these few milliseconds arrived as an ordinary event */
+        struct input_event ev;
+        bool pressed = false;
+        while (input_wait(&ev, 0)) if (ev.type == EV_POWER_SHORT || ev.type == EV_POWER_HOLD) pressed = true;
+        if (pressed) { r = PM_WAKE_POWER; break; }
+    }
+    pm_set_trial(false);
+    touch_power(true);
+    /* The E-Ink PMIC first: it was put to SLEEP above and the next screen
+     * update needs it (0.9.3 and before never woke it: dead screen). */
+    if (tps65185_wake() < 0) LOGE("E-Ink power chip did not wake: the screen cannot be updated");
+    if (settings_get_int("led.heartbeat", 0)) led_heartbeat_start();
+    powermon_sleep_end(total * 1000u);
+    if (r == PM_WAKE_POWER || r == PM_WAKE_OTHER) {
+        /* This press only wakes: holding on must not power off, and its
+         * release must not send the reader back to sleep. If the button is
+         * already up, no release will come (0.11 then ate the next press). */
+        press_from_sleep = power_button_pressed();
+    }
+    ignore_power_until = uptime_ms() + 1500;
+    return r;
+}
+
+/* Once after an update: a few seconds in the new depth before anybody relies
+ * on it. If the reader cannot wake from it, the watchdog restarts it and the
+ * next start tries the next safer one, so the user never meets the failure. */
+static void sleep_trial(void)
+{
+    if (sleep_proven || usb_vbus_present() || !settings_get_int("power.deep_sleep", 1) || sleep_depth() != sleep_level) return;
+    LOGI("deep sleep: trying %s for a few seconds", pm_depth_name(sleep_level));
+    ui_message("One moment", "Checking deep sleep after the update.", "The reader may restart by itself.");
+    fb_wait_idle(5000);
+    hw_sleep(4);
+}
+
+/* Asleep outside of a session: the lock screen at the start, or after "Lock
+ * now", was left alone, covered or sent to sleep. Returns when the user wakes
+ * the reader; the caller shows the lock screen again. */
+static void lock_nap(void)
+{
+    LOGI("lock screen: going to sleep");
+    int bright, warmth;
+    light_get_percent(&bright, &warmth);
+    light_set_percent(0, warmth);
+    session_sleep_screen();
+    epdc_power_off_idle();
+    press_from_sleep = false;
+    uint32_t t0 = uptime_ms();
+    bool awake = false;
+    while (!awake) {
+        struct input_event ev;
+        if (input_wait(&ev, 500)) {
+            if (ev.type == EV_POWER_RESTART) system_restart();
+            else if (ev.type == EV_POWER_HOLD) press_from_sleep = awake = true;
+            else if (ev.type == EV_POWER_SHORT) awake = true;
+            else if (ev.type == EV_COVER_OPENED) awake = !cover_closed() && settings_get_int("power.sleep_cover", 1);
+            continue;
+        }
+        if (usb_vbus_present()) { t0 = uptime_ms(); continue; }       /* charging: stay lightly asleep */
+        if (uptime_ms() - t0 < 1500 || !settings_get_int("power.deep_sleep", 1)) continue;
+        int hours = settings_get_int("power.off_after", 0);
+        int r = hw_sleep(hours > 0 ? (uint32_t)hours * 3600u : 0);
+        wifi_resume();
+        if (r == PM_WAKE_LOW_BATTERY) system_shutdown(BATTERY_EMPTY);
+        if (r == PM_WAKE_ALARM && hours > 0) system_shutdown("asleep too long");
+        awake = r != PM_WAKE_ALARM && r != PM_WAKE_CABLE;
+        t0 = uptime_ms();
+    }
+    light_restore();
+    LOGI("lock screen: awake again");
+}
+
 /* The session is asleep (screen drawn, light off): stop the SoC until the
  * power button, the cover or the power-off alarm. */
-
 static void deep_sleep(void)
 {
     static uint32_t asleep_since, asleep_wall;
@@ -1202,10 +1385,10 @@ static void deep_sleep(void)
     }
     if (uptime_ms() - asleep_since < 3000) return;                 /* let packages finish saving */
     if (!settings_get_int("power.deep_sleep", 1)) return;
-    if (usbms_state() != USBC_NONE) return;                        /* cable in: stay light asleep */
-    int hours = settings_get_int("power.off_after", 24);
+    if (usbms_state() != USBC_NONE || usb_vbus_present()) return;  /* cable in: stay light asleep */
+    int hours = settings_get_int("power.off_after", 0);
     uint32_t max_s = hours > 0 ? (uint32_t)hours * 3600u : 0;
-    /* the uptime clock stops in STOP mode: count the time asleep on the wall clock */
+    /* the uptime clock stops in deep sleep: count the time asleep on the wall clock */
     uint32_t wall = time_wallclock_valid() ? (uint32_t)time_wallclock() : 0;
     uint32_t done = asleep_wall && wall > asleep_wall ? wall - asleep_wall : (uptime_ms() - asleep_since) / 1000;
     if (max_s) max_s = max_s > done ? max_s - done : 1;
@@ -1216,33 +1399,16 @@ static void deep_sleep(void)
         uint32_t in = next_alarm > wall + 3 ? next_alarm - wall - 2 : 1;
         if (!max_s || in < max_s) { max_s = in; for_alarm = true; }
     }
-    notify_flush(true);
-    powermon_sleep_begin();
-    wifi_suspend();
-    touch_power(false);
-    led_heartbeat_stop();
-    led_set(false);
-    epdc_power_off_idle();
-    tps65185_sleep();
-    uint32_t slept;
-    char why[24], depth_s[8] = "stop";
-    settings_get("power.sleep_depth", depth_s, sizeof(depth_s));
-    int depth = strcmp(depth_s, "wait") == 0 ? PM_DEPTH_WAIT : PM_DEPTH_STOP;
-    int r = pm_deep_sleep(depth, max_s, &slept, why, sizeof(why));
-    touch_power(true);
-    /* The E-Ink PMIC first: it was put to SLEEP above and the next screen
-     * update needs it (0.9.3 and before never woke it: dead screen). */
-    if (tps65185_wake() < 0) LOGE("E-Ink power chip did not wake: the screen cannot be updated");
-    if (settings_get_int("led.heartbeat", 0)) led_heartbeat_start();
-    powermon_sleep_end(slept);
+    int r = hw_sleep(max_s);
+    if (r == PM_WAKE_LOW_BATTERY) system_shutdown(BATTERY_EMPTY);
+    if (r == PM_WAKE_CABLE) return;                                /* still asleep, but charging */
     if (r == PM_WAKE_ALARM) {
         uint32_t nw = time_wallclock_valid() ? (uint32_t)time_wallclock() : 0;
         uint32_t na = alarms_next();
         if (for_alarm || (na && nw + 5 >= na)) {
             LOGI("woke up for an alarm");
-            if (na > nw) vTaskDelay(pdMS_TO_TICKS((na - nw) * 1000u));
+            if (na > nw) vTaskDelay(pdMS_TO_TICKS(MIN(na - nw, 10u) * 1000u));
             asleep_since = 0;
-            ignore_power_until = uptime_ms() + 1500;
             wifi_resume();
             session_wake();
             alarm_check();
@@ -1258,25 +1424,17 @@ static void deep_sleep(void)
      * the reader was dead; a spurious wake only costs one screen update (the
      * reader falls asleep again after the usual idle time). */
     if (r == PM_WAKE_OTHER) LOGW("woke up for an unknown reason: treated as the power button");
-    if (r == PM_WAKE_POWER || r == PM_WAKE_OTHER ||
-        (r == PM_WAKE_COVER && !cover_closed() && settings_get_int("power.sleep_cover", 1))) {
-        asleep_since = 0;
-        ignore_power_until = uptime_ms() + 2500;
-        if (r == PM_WAKE_POWER || r == PM_WAKE_OTHER) press_from_sleep = true;   /* holding on must not power off */
-        wifi_resume();
-        session_wake();
-        if (session_sleeping()) {
-            /* The lock screen sent it back to sleep (power button or no touch
-             * for a minute). The wake press is over: the next press must
-             * wake the reader, not be taken for the release of this one
-             * (0.9.0 ignored it). */
-            press_from_sleep = false;
-            ignore_power_until = uptime_ms();
-            LOGI("lock screen: back to sleep; the next press wakes the reader");
-        }
-        return;
+    asleep_since = 0;
+    wifi_resume();
+    session_wake();
+    if (session_sleeping()) {
+        /* The lock screen sent it back to sleep (power button, cover or no
+         * touch). The wake press is over: the next press must wake the
+         * reader, not be taken for the release of this one (0.9.0 ignored it). */
+        press_from_sleep = false;
+        ignore_power_until = uptime_ms();
+        LOGI("lock screen: back to sleep; the next press wakes the reader");
     }
-    asleep_since = uptime_ms() - 3000;                               /* spurious: straight back to sleep */
 }
 
 /* Runs while a home manager is active; returns when it stopped or the boot
@@ -1338,6 +1496,19 @@ static void session_loop(void)
             runtime_stop_all(5000);
             break;
         }
+        {   /* 0.12: switch off properly before the battery cuts out */
+            static uint32_t last_low;
+            static int low;
+            if (uptime_ms() - last_low > 30000) {
+                last_low = uptime_ms();
+                struct battery_info b;
+                low = rc5t619_read_battery(&b) == 0 && battery_empty(&b, session_sleeping()) ? low + 1 : 0;
+                if (low >= 2) {
+                    LOGW("battery empty (%d%%, %d mV): switching off", b.percent, b.voltage_mv);
+                    system_shutdown(BATTERY_EMPTY);
+                }
+            }
+        }
         notify_flush(false);
         panic_note_stable();
         {   /* logs and statistics are trimmed steadily, never all at once */
@@ -1382,6 +1553,8 @@ static void run_for(uint32_t ms)
 
 static void qemu_runtime_selftest(void)
 {
+    bool low = pm_low_selftest();
+    LOGI("deep sleep self-test: %s", low ? "PASSED" : "FAILED");
     LOGI("runtime self-test: starting");
     settings_init();
     packages_scan();
@@ -1523,6 +1696,8 @@ void init_main(void *arg)
         settings_init();
         users_init();                   /* users, locks, encrypted homes (users.conf) */
         user_init();                    /* the home folder: /home/<user> */
+        sleep_level_init();             /* did the last sleep end well? how deep may the next one be? */
+        if (!safe_mode) sleep_trial();
         if (!safe_mode && !boot_lock()) system_shutdown("lock screen: power off");
         packages_scan();
         reading_init();
@@ -1539,33 +1714,6 @@ void init_main(void *arg)
         settings_listen(on_setting_changed);
         runtime_set_wake_guard(wake_guard);
         lockscreen_set_power_hook(lock_power_hook);
-        if (pm_check_last_sleep() == PM_DEPTH_STOP) {
-            char d[8] = "";
-            settings_get("power.sleep_depth", d, sizeof(d));
-            if (strcmp(d, "wait") != 0) {
-                char e[80];
-                settings_set("power.sleep_depth", "wait", e, sizeof(e));
-                vfs_write_file("/var/lib/glyphex/sleep-fallback", "auto\n", 5, false);
-                LOGE("deep sleep depth switched to WAIT after the failed STOP sleep "
-                     "(Settings > Power > Deep sleep depth to try STOP again)");
-            }
-        } else {
-            /* Older versions switched to WAIT also when the user had held the
-             * power button during sleep (0.8.0 on 2026-12-11). Without our own
-             * record of a real STOP failure, give STOP one more chance: if it
-             * really fails, the watchdog restarts the reader and this switches
-             * back to WAIT. */
-            char d[8] = "";
-            struct stat fst;
-            settings_get("power.sleep_depth", d, sizeof(d));
-            if (!strcmp(d, "wait") && vfs_stat("/var/lib/glyphex/sleep-fallback", &fst) < 0 &&
-                vfs_stat("/var/lib/glyphex/sleep-retry-0.8.1", &fst) < 0) {
-                char e[80];
-                settings_set("power.sleep_depth", "stop", e, sizeof(e));
-                vfs_write_file("/var/lib/glyphex/sleep-retry-0.8.1", "1\n", 2, false);
-                LOGW("deep sleep depth back to STOP: the earlier switch to WAIT was not based on a STOP failure");
-            }
-        }
         usbms_init();
         if (!safe_mode) wifi_init();
         else LOGW("safe mode: Wi-Fi is not started");

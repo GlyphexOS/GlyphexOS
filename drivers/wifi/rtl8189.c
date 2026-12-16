@@ -20,6 +20,7 @@
 #include <glyphex/soc.h>
 #include <glyphex/mmc.h>
 #include <glyphex/gpio.h>
+#include <glyphex/pinmux.h>
 #include <glyphex/imx6sll.h>
 #include <glyphex/klog.h>
 #include <glyphex/kprintf.h>
@@ -748,8 +749,23 @@ static void late_init(void)
 
 int wifi_probe(struct sdio_info *si) { return wl_detect(si); }
 
+static volatile bool module_on;
+
+/* Power off. The SDIO pins must let go too: driven or pulled up, they feed
+ * the dead module through its input protection (the stock kernel switches
+ * them to its "sleep" pin group for the same reason). */
+static void module_off(void)
+{
+    gpio_set(PIN_WIFI_RST, 0);
+    pinmux_usdhc3_idle();
+    gpio_set(PIN_WIFI_PWR, 0);
+    module_on = false;
+}
+
 static int host_up(struct sdio_info *si)
 {
+    module_on = true;
+    pinmux_apply_named("usdhc3grp");
     gpio_direction_output(PIN_WIFI_RST, 0);
     gpio_direction_output(PIN_WIFI_PWR, 1);
     msleep(20);
@@ -770,13 +786,13 @@ int wl_detect(struct sdio_info *si)
     } else {
         LOGE("no SDIO response from the Wi-Fi module");
     }
-    gpio_set(PIN_WIFI_RST, 0);
-    gpio_set(PIN_WIFI_PWR, 0);
+    module_off();
     LOGI("module powered off until Wi-Fi is switched on");
     return r;
 }
 
 bool wl_powered(void) { return powered; }
+bool wl_module_on(void) { return module_on; }
 
 int wl_power_on(uint8_t mac[6], char *err, size_t n)
 {
@@ -893,8 +909,7 @@ int wl_power_on(uint8_t mac[6], char *err, size_t n)
 fail:
     mac_on = false;
     LOGE("power on failed: %s", err);
-    gpio_set(PIN_WIFI_RST, 0);
-    gpio_set(PIN_WIFI_PWR, 0);
+    module_off();
 out:
     kmutex_unlock(&io_lock);
     return r;
@@ -906,8 +921,7 @@ void wl_power_off(void)
     if (powered) card_disable();
     powered = false;
     mac_on = false;
-    gpio_set(PIN_WIFI_RST, 0);
-    gpio_set(PIN_WIFI_PWR, 0);
+    module_off();
     kmutex_unlock(&io_lock);
     LOGI("radio off, module powered down");
 }

@@ -1191,5 +1191,6 @@ void lapi_open(lua_State *L, struct gx_proc *p)
     lapi_doc_open(L);
     lapi_net_open(L);
     lapi_files_open(L);
+    lapi_gray_open(L);
     lua_setglobal(L, "gx");
 }
