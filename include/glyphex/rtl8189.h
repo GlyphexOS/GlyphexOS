@@ -26,6 +26,7 @@ int  wl_detect(struct sdio_info *si);                  /* power, enumerate, powe
 int  wl_power_on(uint8_t mac[6], char *err, size_t errlen);   /* everything up to a working radio */
 void wl_power_off(void);
 bool wl_powered(void);
+bool wl_module_on(void);                    /* the module has power, whatever state it is in */
 int  wl_set_channel(int ch);
 int  wl_tx(const uint8_t *frame, size_t len, int flags, int key_id);
 /* Next received 802.11 frame (FCS removed) into buf; 0 = none within timeout, <0 error. */

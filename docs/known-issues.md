@@ -1,5 +1,17 @@
 # Known Issues & Hard Problems
 
+## 0.12.0 - the new deep sleep has not run on a reader yet
+
+Written from the stock kernel's register sequence and tested in QEMU (the
+whole way down and back, with the loss of the CPU's state simulated). QEMU has
+no power gating, DDR self-refresh or PMIC, so the electrical part is proven
+only by the first start on a device: look for `deep sleep: OFF works on this
+reader` or, if a depth failed, `deep sleep: OFF failed on this reader, using
+DEEP` and `last step reached`. The real current is in the hourly `asleep for`
+lines. If it is well above 1-2 mA, the next suspects are the rails the stock
+firmware switches off in suspend and GlyphexOS keeps on (LDO1, 3, 5, 7, 8,
+DCDC3) and its M/F mix power gating.
+
 ## 0.5.0 — the first 0.5.0 build did not boot (screen stayed off)
 
 U-Boot loads a fixed 9216 sectors (4.5 MiB) of the kernel. Since 0.3.0 the
@@ -210,7 +222,7 @@ with ours (docs/wifi.md, "Checking the driver against the stock one"):
 - **USB**: exports the ext2 root partition: Linux reads it directly,
   Windows/macOS need an ext2 driver (or use FTP). After the computer ejects
   the card the home manager restarts.
-- **Deep sleep** is STOP mode, not the stock firmware's power-gated DSM yet.
+- **Deep sleep** was STOP mode until 0.11; since 0.12 the stock firmware's DSM (docs/power.md).
 - **Highlights** work in reflowable books (EPUB, MOBI, FB2, TXT, …); in PDFs
   and comics pages can be bookmarked and noted, not highlighted.
 

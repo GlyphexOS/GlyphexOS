@@ -425,8 +425,10 @@ static void controller_stop(void)
 {
     running = false;
     writel(readl(U(USBCMD)) & ~1u, U(USBCMD));
-    writel((1u << 30), USBPHY1_BASE + PHY_CTRL_SET);       /* clock gate the PHY */
+    /* Power down first, then gate the clock (until 0.11 it was the other way
+     * round: the write could get lost and the PHY kept drawing current). */
     writel(0xFFFFFFFF, USBPHY1_BASE + PHY_PWD);
+    writel((1u << 30), USBPHY1_BASE + PHY_CTRL_SET);
     configured = false;
 }
 

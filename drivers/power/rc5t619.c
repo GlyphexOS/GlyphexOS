@@ -434,6 +434,63 @@ int rc5t619_rtc_write(const struct ktm *t)
     return r ? -1 : 0;
 }
 
+/* ------------------------------------------------------------ voltages while the SoC is in deep sleep
+ *
+ * In deep sleep the SoC raises PMIC_STBY_REQ, wired to the RC5T619's SLEEP
+ * input: the PMIC then uses the "_SLP" voltages and, rail by rail, the low
+ * nibble of the xxx_SLOT registers (0xF = stays on; anything else = switched
+ * off in that time slot). What the chip has in there after power-on is not
+ * documented, so everything is written and read back first:
+ *   - every rail stays on (as the stock driver's plain suspend does);
+ *   - the sleep voltages of the stock device tree: DCDC1 (SoC) 0.9 V, DCDC3
+ *     (ARM) 1.15 V, DCDC4 (DDR) 1.15 V, DCDC5 (1.8 V rail) 1.7 V, DCDC2 3.3 V;
+ *   - the LDOs keep the voltage they have while awake.
+ * soc_mv: 900 as stock when the SoC's own LDOs are bypassed, more if not. */
+#define R_SLOT0       0x16           /* DC1..DC5, LDO1..LDO10, LDORTC1/2 */
+#define N_SLOTS       17
+#define R_DC1DAC_SLP  0x3B
+#define R_LDO1DAC_SLP 0x58
+
+bool rc5t619_sleep_voltages(int soc_mv)
+{
+    static int done_mv;
+    if (!present) return false;
+    if (done_mv == soc_mv) return true;
+    uint8_t slots[N_SLOTS], slp[5], back = 0;
+    int r = i2c_read_regs(bus, ADDR, R_SLOT0, slots, N_SLOTS);
+    r |= i2c_read_regs(bus, ADDR, R_DC1DAC_SLP, slp, 5);
+    if (r) { LOGE("sleep voltages: cannot read the PMIC (%d)", r); return false; }
+    LOGI("sleep voltages, as found: slots %02x %02x %02x %02x %02x | %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x | "
+         "%02x %02x; DCDC sleep DACs %02x %02x %02x %02x %02x", slots[0], slots[1], slots[2], slots[3], slots[4],
+         slots[5], slots[6], slots[7], slots[8], slots[9], slots[10], slots[11], slots[12], slots[13], slots[14],
+         slots[15], slots[16], slp[0], slp[1], slp[2], slp[3], slp[4]);
+    const int mv[5] = { soc_mv, 3300, 1150, 1150, 1700 };
+    bool ok = true;
+    for (int i = 0; i < N_SLOTS; i++) {
+        uint8_t want = slots[i] | 0x0F;
+        if (want != slots[i]) r |= i2c_write_reg(bus, ADDR, (uint8_t)(R_SLOT0 + i), want);
+        r |= i2c_read_reg(bus, ADDR, (uint8_t)(R_SLOT0 + i), &back);
+        if ((back & 0x0F) != 0x0F) { LOGE("sleep voltages: slot register 0x%02x reads 0x%02x, wanted 0x%02x", R_SLOT0 + i, back, want); ok = false; }
+    }
+    for (int i = 0; i < 5; i++) {
+        uint8_t want = (uint8_t)(((mv[i] - 600) * 10 + 124) / 125);
+        r |= i2c_write_reg(bus, ADDR, (uint8_t)(R_DC1DAC_SLP + i), want);
+        r |= i2c_read_reg(bus, ADDR, (uint8_t)(R_DC1DAC_SLP + i), &back);
+        if (back != want) { LOGE("sleep voltages: DCDC%d sleep DAC reads 0x%02x, wanted 0x%02x", i + 1, back, want); ok = false; }
+    }
+    for (int i = 0; i < 10; i++) {
+        uint8_t dac = 0;
+        r |= i2c_read_reg(bus, ADDR, (uint8_t)(R_LDO1DAC + i), &dac);
+        r |= i2c_write_reg(bus, ADDR, (uint8_t)(R_LDO1DAC_SLP + i), dac);
+        r |= i2c_read_reg(bus, ADDR, (uint8_t)(R_LDO1DAC_SLP + i), &back);
+        if (back != dac) { LOGE("sleep voltages: LDO%d sleep DAC reads 0x%02x, wanted 0x%02x", i + 1, back, dac); ok = false; }
+    }
+    if (r || !ok) { LOGE("sleep voltages not set (I2C %d): the voltages stay up in deep sleep", r); return false; }
+    LOGI("sleep voltages set: SoC %d mV, ARM 1150, DDR 1150, 1.8 V rail 1700, 3.3 V; every rail stays on", soc_mv);
+    done_mv = soc_mv;
+    return true;
+}
+
 /* ------------------------------------------------------------ power key as a wake source
  *
  * The power button reaches the PMIC's PWRON pin as well as GPIO5_IO08 (that is

@@ -5,8 +5,8 @@ CFLAGS := -std=gnu11 -O1 -g -Wall -Wextra -Wno-unused-parameter -fsanitize=addre
           -Ihostinc -I$(REPO)/include
 OUT    := $(REPO)/build/tests
 
-.PHONY: all ext2 qemu render policy tz wpa ftp wl_trace update nativetest crypt tps
-all: ext2 render policy tz wpa ftp update crypt tps
+.PHONY: all ext2 qemu render policy tz wpa ftp wl_trace update nativetest crypt tps sleep gray
+all: ext2 render policy tz wpa ftp update crypt tps sleep gray
 
 $(OUT)/ext2_test: ext2_test.c $(REPO)/kernel/vfs/ext2.c $(REPO)/kernel/vfs/vfs.c hostinc/glyphex/*.h
 	@mkdir -p $(OUT)
@@ -133,3 +133,24 @@ $(OUT)/tps_test: tps_test.c $(REPO)/drivers/epdc/tps65185.c hostinc/glyphex/*.h
 
 tps: $(OUT)/tps_test
 	$(OUT)/tps_test
+
+# Sleep: what the lock screen does with the cover and the power button, and
+# how the next boot judges a sleep that did not end normally.
+$(OUT)/sleep_test: sleep_test.c $(REPO)/userspace/ui/lockscreen.c $(REPO)/kernel/arch/suspend.c hostinc/glyphex/*.h
+	@mkdir -p $(OUT)
+	sed '/ DEEP and OFF \*\/$$/,$$d' $(REPO)/kernel/arch/suspend.c > $(OUT)/suspend_head.c
+	$(CC) -std=gnu11 -O1 -g -w -fsanitize=address,undefined -Ihostinc -I$(REPO)/include -I$(REPO)/third_party/mbedtls/include -I$(OUT) \
+	    sleep_test.c $(REPO)/kernel/core/kprintf.c -o $@
+sleep: $(OUT)/sleep_test
+	$(OUT)/sleep_test
+
+# The gray converter: pictures and books, checked with Pillow and zipfile.
+WEBP_SRC := $(wildcard $(REPO)/third_party/libwebp/src/dec/*.c $(REPO)/third_party/libwebp/src/dsp/*.c $(REPO)/third_party/libwebp/src/utils/*.c)
+GRAY_SRC := gray_test.c $(REPO)/userspace/lib/grayscale.c $(REPO)/userspace/lib/jpegwrite.c $(REPO)/userspace/lib/zip.c \
+            $(REPO)/userspace/lib/gfx.c $(REPO)/userspace/lib/pngwrite.c $(REPO)/userspace/doc/doc_cbr.c $(REPO)/kernel/core/kprintf.c
+$(OUT)/gray_test: $(GRAY_SRC) $(REPO)/include/glyphex/grayscale.h
+	@mkdir -p $(OUT)
+	$(CC) -std=gnu11 -O1 -g -w -fsanitize=address -Ihostinc -I$(REPO)/include -I$(REPO)/third_party/stb -I$(REPO)/third_party/libwebp \
+	    $(GRAY_SRC) $(WEBP_SRC) -lm -o $@
+gray: $(OUT)/gray_test
+	python3 -I gray_test.py $(OUT)/gray_test $(OUT)/gray

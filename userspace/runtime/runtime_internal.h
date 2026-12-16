@@ -64,6 +64,7 @@ extern int gx_exit_sentinel;
 void lapi_open(lua_State *L, struct gx_proc *p);
 void lapi_gfx_open(lua_State *L);
 void lapi_files_open(lua_State *L);
+void lapi_gray_open(lua_State *L);
 void lapi_sys_open(lua_State *L);
 void lapi_doc_open(lua_State *L);
 void lapi_net_open(lua_State *L);      /* gx.wifi, gx.usb, gx.dict, battery stats, tasks */

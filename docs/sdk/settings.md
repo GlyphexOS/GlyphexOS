@@ -78,7 +78,7 @@ Preferences every reading manager should follow (reading-managers.md):
 |---|---|---|---|
 | `battery.level`, `battery.status` | info | | e.g. "58%", "On battery, about 10 h 40 min left" |
 | `power.sleep_after` | enum minutes: 0,2,5,10,15,30,60 | 10 | auto sleep |
-| `power.off_after` | enum hours asleep: 0,1,6,24,72,168 | 24 | auto power off |
+| `power.off_after` | enum hours asleep: 0,1,6,24,72,168 | 0 | auto power off (0 = never; an almost empty battery always switches off) |
 | `power.sleep_cover` | bool | 1 | sleep cover (Hall sensor) |
 | `power.sleep_screen` | enum logo, current, blank | logo | |
 | `battery.details` | info | | advanced: mV, mA, °C, mAh |

@@ -677,8 +677,9 @@ static const struct setting_option o_sleep_screen[] = {
     { "logo", "GlyphexOS logo" }, { "current", "Keep the current page" },
     { "blank", "Blank" }, { 0, 0 } };
 static const struct setting_option o_sleep_depth[] = {
-    { "stop", "Deepest (STOP: weeks of standby)" },
-    { "wait", "Safe (WAIT: days of standby, cannot fail to wake)" }, { 0, 0 } };
+    { "auto", "Automatic", NULL, "The deepest one that works on this reader, tested after every update" },
+    { "stop", "Lighter (STOP: a few days of standby)" },
+    { "wait", "Lightest (WAIT: less than a day of standby)", NULL, "Only to find out whether sleep causes a problem" }, { 0, 0 } };
 static const struct setting_option o_ftp_mode[] = {
     { "follow", "On and off together with Wi-Fi", NULL, "Recommended" },
     { "always", "Always on when Wi-Fi is connected", NULL, "The switch below cannot turn it off" },
@@ -850,8 +851,9 @@ static const struct setting table[] = {
       .help = "Sleep after this long without use. Press the power button to wake.",
       .type = SETTING_ENUM, .options = o_sleep, .def = "10"),
     S(.key = "power.off_after", .category = "power", .label = "Power off",
-      .help = "Switch off completely after sleeping this long.", .type = SETTING_ENUM, .options = o_off,
-      .def = "24"),
+      .help = "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a "
+              "nearly empty battery the reader switches off by itself.", .type = SETTING_ENUM, .options = o_off,
+      .def = "0"),
     S(.key = "power.sleep_cover", .category = "power", .label = "Sleep cover",
       .help = "Sleep when a magnetic cover is closed and wake when it opens.", .type = SETTING_BOOL,
       .def = "1"),
@@ -863,9 +865,9 @@ static const struct setting table[] = {
     S(.key = "power.deep_sleep", .category = "power", .label = "Deep sleep",
       .help = "While sleeping, stop the processor and keep only the memory alive (weeks of standby). "
               "Turn off only if waking up fails.", .type = SETTING_BOOL, .def = "1", .flags = SETTING_ADVANCED),
-    S(.key = "power.sleep_depth", .category = "power", .label = "Deep sleep depth",
-      .help = "If the device ever fails to wake from the deepest sleep, GlyphexOS restarts it by itself and "
-              "switches to the safe depth.", .type = SETTING_ENUM, .options = o_sleep_depth, .def = "stop",
+    S(.key = "power.sleep_mode", .category = "power", .label = "Deep sleep depth",
+      .help = "If the reader ever fails to wake, GlyphexOS restarts it by itself and uses a lighter sleep "
+              "until the next update.", .type = SETTING_ENUM, .options = o_sleep_depth, .def = "auto",
       .flags = SETTING_ADVANCED),
     S(.key = "led.heartbeat", .category = "power", .label = "Status LED heartbeat",
       .help = "Blink the white LED every 3 s while running (diagnostics, costs a little battery).",

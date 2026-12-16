@@ -292,6 +292,8 @@ const char *waveform_role_name(enum wf_role r) { (void)r; return "GL16"; }
 bool input_wait(struct input_event *ev, uint32_t t) { (void)ev; (void)t; return false; }
 void input_post(const struct input_event *ev) { (void)ev; }
 void touchtest_run(void) {}
+bool cover_closed(void) { return false; }
+void session_note_activity(void) {}
 bool ui_hit_any_orientation(const struct rect *r, uint16_t x, uint16_t y, int m) { (void)r; (void)x; (void)y; (void)m; return false; }
 void system_shutdown(const char *why) { (void)why; exit(0); }
 void system_restart(void) { exit(0); }

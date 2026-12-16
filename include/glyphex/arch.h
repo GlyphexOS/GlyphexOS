@@ -40,6 +40,12 @@ void irq_set_edge(unsigned irq, bool edge);
 uint32_t irq_count(unsigned irq);
 unsigned gic_num_irqs(void);
 void gic_log_summary(void);
+struct gic_state {                  /* lost with the ARM core's power in deep sleep */
+    uint32_t enable[8], prio[64], target[64], cfg[16];
+    uint32_t pmr, bpr, cctlr, dctlr;
+};
+void gic_save(struct gic_state *g);
+void gic_restore(const struct gic_state *g);
 
 /* Uncached DMA memory (bump allocator over 0x9C000000-0x9FFFFFFF). */
 void *dma_alloc(size_t size, size_t align);

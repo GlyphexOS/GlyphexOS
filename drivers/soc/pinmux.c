@@ -44,3 +44,16 @@ void pinmux_apply_all(void)
     LOGI("applied %u pin groups (%u pads) from the stock E60K00 device tree",
          clarahd_pin_group_count, pins);
 }
+
+/* The Wi-Fi SDIO pins while the module has no power: GPIO inputs without
+ * pull-ups or drive (stock device tree, "usdhc3grp_sleep"). */
+void pinmux_usdhc3_idle(void)
+{
+    static const struct pinmux_pin pins[] = {
+        { 0x224, 0x4ec, 0, 5, 0, 0x000100c1 }, { 0x220, 0x4e8, 0, 5, 0, 0x000100c1 },
+        { 0x228, 0x4f0, 0, 5, 0, 0x000100c1 }, { 0x22c, 0x4f4, 0, 5, 0, 0x000100c1 },
+        { 0x230, 0x4f8, 0, 5, 0, 0x000100c1 }, { 0x234, 0x4fc, 0, 5, 0, 0x000100c1 },
+    };
+    static const struct pinmux_group g = { "usdhc3grp_sleep", pins, 6 };
+    pinmux_apply_group(&g);
+}

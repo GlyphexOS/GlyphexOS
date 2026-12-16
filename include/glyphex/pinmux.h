@@ -27,5 +27,6 @@ extern const unsigned clarahd_pin_group_count;
 void pinmux_apply_group(const struct pinmux_group *g);
 int  pinmux_apply_named(const char *name);
 void pinmux_apply_all(void);
+void pinmux_usdhc3_idle(void);               /* Wi-Fi module without power */
 
 #endif

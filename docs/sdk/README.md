@@ -17,6 +17,7 @@ share. This folder documents everything needed to do that.
 | [lectern.md](lectern.md) | The bundled reading manager, Lectern: features, typesetting, files |
 | [settings.md](settings.md) | The settings registry: every setting, its type, and how to add new ones |
 | [atrium.md](atrium.md) | How the bundled home manager, Atrium, is built (a worked example) |
+| [grayscale.md](grayscale.md) | `gx.gray`: turn colour pictures, and the pictures in books, gray |
 | [simulator.md](simulator.md) | `gxsim`: run and screenshot packages on a PC |
 
 ## Quick start
@@ -51,5 +52,5 @@ under **Apps** in Atrium.
   home manager can do everything Atrium does: library, apps, all settings,
   battery, front light.
 
-API level: **2** (`gx.api`). The runtime refuses packages that need a
+API level: **7** (`gx.api`). The runtime refuses packages that need a
 newer level than the system provides.

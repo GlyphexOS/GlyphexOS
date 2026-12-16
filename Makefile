@@ -57,7 +57,7 @@ C_SRC   := $(FREERTOS_SRC) \
            $(wildcard third_party/libwebp/src/dec/*.c third_party/libwebp/src/dsp/*.c third_party/libwebp/src/utils/*.c) \
            $(wildcard third_party/mbedtls/library/*.c) \
            $(BUILD)/gen/buildinfo.c $(BUILD)/gen/font_data.c
-ASM_SRC := boot/start.S boot/vectors.S $(FREERTOS_ASM)
+ASM_SRC := boot/start.S boot/vectors.S kernel/arch/suspend_low.S $(FREERTOS_ASM)
 
 KOBJS := $(patsubst %.c,$(BUILD)/obj/%.o,$(C_SRC:$(BUILD)/%=%)) \
          $(patsubst %.S,$(BUILD)/obj/%.o,$(ASM_SRC:$(BUILD)/%=%))

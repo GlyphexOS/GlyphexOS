@@ -89,7 +89,7 @@ void wifi_format_ip(uint32_t ip, char *buf, int n);
 /* Listeners: what = "state" (connection state changed) or "scan" (results). */
 void wifi_listen(void (*fn)(const char *what));
 /* Before deep sleep / power off: radio off without changing wifi.enabled. */
-void wifi_suspend(void);
+bool wifi_suspend(void);                     /* false = the module still has power */
 void wifi_resume(void);
 
 #endif

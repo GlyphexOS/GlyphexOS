@@ -249,3 +249,32 @@ const struct doc_ops doc_cbr_ops = {
     .format = "cbr", .open = cbr_open, .close = cbr_close, .page_count = cbr_count,
     .page_size = cbr_size, .render = cbr_render,
 };
+
+/* ------------------------------------------------------------ the pages for the gray converter (grayscale.c) */
+
+struct cbr_pages { struct doc d; };
+
+struct cbr_pages *cbr_pages_open(const char *path, char *err, size_t errlen)
+{
+    struct cbr_pages *c = calloc(1, sizeof(*c));
+    if (!c) return NULL;
+    doc_set(c->d.path, sizeof(c->d.path), path);
+    if (cbr_open(&c->d, err, errlen) < 0) {
+        if (c->d.priv) cbr_close(&c->d);
+        free(c);
+        return NULL;
+    }
+    return c;
+}
+int cbr_pages_count(struct cbr_pages *c) { return cbr_count(&c->d); }
+const char *cbr_pages_name(struct cbr_pages *c, int i)
+{
+    struct rar *r = c->d.priv;
+    return i >= 0 && i < r->npages ? r->e[r->page[i]].name : "";
+}
+void *cbr_pages_read(struct cbr_pages *c, int i, size_t *len)
+{
+    struct rar *r = c->d.priv;
+    return i >= 0 && i < r->npages ? page_data(r, i, len) : NULL;
+}
+void cbr_pages_close(struct cbr_pages *c) { cbr_close(&c->d); free(c); }
