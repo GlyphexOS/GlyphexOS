@@ -164,7 +164,12 @@ message on screen instead of drawing over it.
 | | |
 |---|---|
 | `ui.push_screen(view)` / `ui.pop_screen()` | a whole screen on top of the current one, which comes back exactly as it was |
-| `ui.StatusCluster{x, y, w, h, items={"clock","wifi","light","battery"}}` | right-aligned status icons; tap Wi-Fi = on/off, light/battery = panels |
+| `ui.StatusCluster{x, y, w, h, items={"clock","wifi","light","battery"}}` | right-aligned status icons; tap Wi-Fi = on/off, light/battery = panels. `system = true` (0.11): the items and order the user chose (Settings > Customize > Top bar: `clock`, `bell`, `wifi`, `light`, `battery`, `user`); the gaps shrink to fit |
+| `ui.topbar_items()` (0.11) | that choice, a list of ids |
+| `ui.draw_avatar(user, x, y, size, [ring])` (0.11) | a person's picture (or their initial) as a disc; `user` from `gx.users.current()` (nil: the person using the reader) |
+| `ui.user_popover(anchor)` (0.11) | the top bar's "you": picture, names, Switch user, Lock now, change or remove the picture |
+| `ui.pick_image{title, on_pick=fn(path)}` (0.11) | a page of thumbnails of the pictures in the user's folders (Pictures, Downloads, Sketches, …) |
+| `ui.emoji_picker{on_pick=fn(emoji)}` (0.11) | emoji by category, the recently used first; `ui.edit_text` has a button for it next to Paste |
 | `ui.wifi_toggle()`, `ui.battery_popover(r)`, `ui.light_popover(r)` | the same actions directly |
 | `ui.every_minute(fn)` | for clocks |
 | `ui.icon(name, size)`, `ui.draw_icon(name, x, y, w, h, size, gray)` | system icons from `/usr/share/glyphex/icons` (back, close, wifi, wifi_off, sun, bookmark, note, highlight, dictionary, search, star, pen, eraser, undo, redo, save, trash, plus, folder, lock, usb, computer, shift, backspace, enter …) |

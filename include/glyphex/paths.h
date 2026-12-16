@@ -40,6 +40,6 @@ int         user_set_name(const char *name, char *err, size_t errlen);
 #define GX_SYS_PACKAGES_DIR "/usr/share/glyphex/packages"  /* built-in packages (home, reader, files, store): updated with the system */
 
 #define GX_PACKAGE_EXT   ".gxa"
-#define GX_API_LEVEL     5         /* 2: reading managers, gx.doc, gx.reader, TrueType fonts; 3 (0.8): ui.set_fullscreen, gx.update notices / whats_new; 4 (0.9): gx.alarm, background = auto, gx.time.zones, users and lock; 5 (0.10): gx.clipboard, the clipboard picker */
+#define GX_API_LEVEL     6         /* 2: reading managers, gx.doc, gx.reader, TrueType fonts; 3 (0.8): ui.set_fullscreen, gx.update notices / whats_new; 4 (0.9): gx.alarm, background = auto, gx.time.zones, users and lock; 5 (0.10): gx.clipboard, the clipboard picker; 6 (0.11): users' pictures, gx.users.choose/lock_now, gx.system.screen, img:fade/cover, image_round, ui.emoji_picker, ui.pick_image, configurable top bar */
 
 #endif

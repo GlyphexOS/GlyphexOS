@@ -163,6 +163,7 @@ local function row_for(s, w)
           if s.key == "storage.refresh_library" then ui.toast("Looking for new files…", 800); S.refresh_sync("fast") end
           local ok, err = gx.settings.action(s.key)
           if not ok then ui.toast(err)
+          elseif s.key == "update.check_now" then M.watch_update_check()
           elseif s.key == "storage.refresh_library" then
             local n = #gx.books.list()
             render("text")
@@ -313,6 +314,36 @@ local function section_row(title)
 end
 
 -- "Settings of <reading manager>": the rows below it belong to that package
+-- "Check now" (0.11): say clearly what the check found. The notification of a
+-- new version comes too; this dialog answers the tap itself, and "Up to date"
+-- or an error no longer only changes one gray status line.
+local check_watch
+function M.watch_update_check()
+  if check_watch then ui.cancel(check_watch) end
+  local t0 = gx.uptime()
+  local toast = ui.toast("Looking for updates…", 60000)
+  check_watch = ui.every(1000, function()
+    local u = gx.update and gx.update.status() or {}
+    if u.state == "checking" and gx.uptime() - t0 < 120000 then return end
+    ui.cancel(check_watch); check_watch = nil
+    if toast then ui.close_overlay(toast) end
+    render("text")
+    if u.state == "available" or u.state == "ready" or u.state == "downloading" then
+      local what = u.state == "ready" and "is downloaded and ready to install" or "is available"
+      ui.dialog{ title = "GlyphexOS " .. (u.latest or "") .. " " .. what,
+        text = ((u.notes or "") ~= "" and (u.notes .. "\n\n") or "") .. "You have GlyphexOS " .. (u.current or gx.version) .. ".",
+        buttons = { { label = "Later" }, { label = u.state == "ready" and "Install…" or "Update…", on_tap = ui.software_update } } }
+    elseif u.state == "up_to_date" then
+      local apps = (u.app_updates or 0) > 0 and ("\n\nApp updates: " .. u.app_names .. " (App Store > Updates).") or ""
+      ui.dialog{ title = "GlyphexOS is up to date", text = "You have the newest version, " .. (u.current or gx.version) .. "." .. apps,
+        buttons = { { label = "OK" } } }
+    else
+      ui.dialog{ title = "Could not look for updates", text = (u.error ~= "" and u.error) or "Check Wi-Fi and try again.",
+        buttons = { { label = "OK" } } }
+    end
+  end)
+end
+
 function M.owner_row(id)
   local p = gx.packages.get(id) or { name = id, version = "" }
   local h = 150
@@ -483,6 +514,8 @@ function M.show(a)
   M.custom["@wifi"] = M.custom["@wifi"] or require("wifiui")
   M.custom["@storage"] = M.custom["@storage"] or require("storageui")
   M.custom["@users"] = M.custom["@users"] or require("usersui")
+  local cz = require("customizeui")
+  M.custom["@topbar"], M.custom["@dock"], M.custom["@wallpaper"], M.custom["@screens"] = cz.topbar, cz.dock, cz.wallpaper, cz.screens
   stack = { { build = categories_page, title = "Settings", page = 1 } }
   render("full")
 end

@@ -11,7 +11,9 @@
 #   if present, else a bare ext2 root image is made).
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-QEMU="${QEMU:-$(command -v qemu-system-arm || echo /tmp/claude-1000/s/291908639547/scratchpad/qemu/root/usr/bin/qemu-system-arm)}"
+# the installed QEMU, or one unpacked into build/qemu-host (the qemu-system-arm, qemu-common and
+# qemu-system-arm-firmware packages; no root needed)
+QEMU="${QEMU:-$(command -v qemu-system-arm || echo "$REPO/build/qemu-host/usr/bin/qemu-system-arm")}"
 QEMU_DIR="$(dirname "$(dirname "$QEMU")")"
 SD="${1:-$REPO/build/qemu-sd.img}"
 TIMEOUT="${2:-20}"

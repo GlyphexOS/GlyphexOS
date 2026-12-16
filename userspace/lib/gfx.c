@@ -7,7 +7,9 @@
 #include <glyphex/klog.h>
 #include <glyphex/kprintf.h>
 #include <glyphex/kernel.h>
+#include <glyphex/ttf.h>
 
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
@@ -53,6 +55,50 @@ uint32_t utf8_next(const char **sp)
     *sp = (const char *)s;
     return c;
 }
+
+static const struct pglyph *find_glyph(const struct pfont *f, uint32_t code)
+{
+    int lo = 0, hi = f->count - 1;
+    while (lo <= hi) {
+        int mid = (lo + hi) / 2;
+        uint32_t c = f->glyphs[mid].code;
+        if (c == code) return &f->glyphs[mid];
+        if (c < code) lo = mid + 1; else hi = mid - 1;
+    }
+    return NULL;
+}
+
+/* Characters the built-in bitmap fonts do not have (emoji, symbols, most
+ * scripts) come from the outline fonts: Noto Sans at the same size and its
+ * fallbacks (Noto Sans Symbols 2, Noto Emoji). 0.11: before, every emoji in
+ * a chat or a notification was a "?". */
+#define NXF 24
+static struct { const struct pfont *pf; struct tfont *tf; } xf[NXF];
+static int nxf;
+static kmutex_t xf_lock;
+static struct tfont *xfont(const struct pfont *f)
+{
+    kmutex_lock(&xf_lock);
+    for (int i = 0; i < nxf; i++) if (xf[i].pf == f) { struct tfont *t = xf[i].tf; kmutex_unlock(&xf_lock); return t; }
+    struct tface *face = ttf_face_load(f->bold ? "/usr/share/fonts/NotoSans-Bold.ttf" : "/usr/share/fonts/NotoSans-Regular.ttf", NULL, 0);
+    struct tfont *tf = face ? ttf_font(face, (float)f->size, 0, f->bold ? 1 : 0) : NULL;
+    if (face) ttf_face_unref(face);
+    if (nxf < NXF) { xf[nxf].pf = f; xf[nxf].tf = tf; nxf++; }
+    kmutex_unlock(&xf_lock);
+    return tf;
+}
+/* NULL if the bitmap font has it (or nothing has it: then '?'), else the outline font */
+static struct tfont *outline_for(const struct pfont *f, uint32_t c)
+{
+    if (c < 0x100 || c == 0xFFFD || find_glyph(f, c)) return NULL;
+    struct tfont *tf = xfont(f);
+    return tf && ttf_has_any(tf, c) ? tf : NULL;
+}
+static int outline_draw(int x, int y, const struct pfont *f, struct tfont *tf, const char *s, size_t n, uint8_t gray)
+{
+    return (int)lrintf(ttf_draw(tf, (float)x, y + (int)f->ascent - ttf_ascent(tf), s, n, gray));
+}
+static int outline_width(struct tfont *tf, const char *s, size_t n) { return (int)lrintf(ttf_width(tf, s, n)); }
 
 static const struct pglyph *glyph(const struct pfont *f, uint32_t code)
 {
@@ -101,8 +147,11 @@ int gfx_text_n(int x, int y, const struct pfont *f, const char *s, size_t n, uin
     const char *end = s + n;
     int x0 = x;
     while (s < end && *s) {
+        const char *cs = s;
         uint32_t c = utf8_next(&s);
         if (c == '\n') break;
+        struct tfont *tf = outline_for(f, c);
+        if (tf) { x += outline_draw(x, y, f, tf, cs, (size_t)(s - cs), gray); continue; }
         const struct pglyph *g = glyph(f, c);
         draw_glyph(x, y, f, g, gray);
         x += g->advance;
@@ -122,9 +171,11 @@ int gfx_text_width_n(const struct pfont *f, const char *s, size_t n)
     const char *end = s + n;
     int w = 0;
     while (s < end && *s) {
+        const char *cs = s;
         uint32_t c = utf8_next(&s);
         if (c == '\n') break;
-        w += glyph(f, c)->advance;
+        struct tfont *tf = outline_for(f, c);
+        w += tf ? outline_width(tf, cs, (size_t)(s - cs)) : glyph(f, c)->advance;
     }
     return w;
 }
@@ -142,7 +193,8 @@ size_t gfx_text_fit(const struct pfont *f, const char *s, int max_w)
         const char *prev = s;
         uint32_t c = utf8_next(&s);
         if (c == '\n') return (size_t)(prev - start);
-        w += glyph(f, c)->advance;
+        struct tfont *tf = outline_for(f, c);
+        w += tf ? outline_width(tf, prev, (size_t)(s - prev)) : glyph(f, c)->advance;
         if (w > max_w) return (size_t)(prev - start);
     }
     return (size_t)(s - start);

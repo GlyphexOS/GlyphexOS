@@ -432,7 +432,8 @@ function Pager:cell(i)                    -- i: index on the page, 1-based
 end
 
 function Pager:draw_self()
-  S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+  -- paint_bg(x, y, w, h): a background of the owner's (a wallpaper) instead of white
+  if self.paint_bg then self.paint_bg(self.x, self.y, self.w, self.h) else S.fill(self.x, self.y, self.w, self.h, ui.WHITE) end
   local first = (self.page - 1) * self:per_page()
   for i = 1, self:per_page() do
     local item = self.items[first + i]
@@ -746,9 +747,20 @@ local function dispatch(ev, handlers)
       if not tm.rep then app.timers[ev.id] = nil end
       tm.fn(ev.id)
     end
+  elseif t == "pause" then
+    ui.paused = true                                  -- another app is in front, or we went to the background
+    if handlers.on_pause then handlers.on_pause(ev) end
   elseif t == "resume" then
+    ui.paused = false
     ui.redraw_all("full")
     if handlers.on_resume then handlers.on_resume(ev) end
+    if ui.on_resume_banner then ui.on_resume_banner() end
+  elseif t == "setting" then
+    if ev.key == "users.avatar" and ui.forget_avatars then ui.forget_avatars() end
+    if handlers.on_setting then handlers.on_setting(ev) end
+  elseif t == "sleep" then
+    if ui.close_banner then ui.close_banner() end     -- not drawn again over the lock screen / after waking
+    if handlers.on_sleep then handlers.on_sleep(ev) end
   elseif handlers["on_" .. t] then
     handlers["on_" .. t](ev)
   end

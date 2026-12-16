@@ -40,13 +40,32 @@ local apps = require("apps")
 local settings = require("settingsui")
 local reading = require("reading")
 
-local tabs = {
-  { id = "library", label = "Library", icon = "library", module = library },
-  { id = "reading", label = "Reading", icon = "reading", module = reading },
-  { id = "apps", label = "Apps", icon = "apps", module = apps },
-  { id = "settings", label = "Settings", icon = "settings", module = settings },
+local SECTIONS = {
+  library = { id = "library", label = "Library", icon = "library", module = library },
+  reading = { id = "reading", label = "Reading", icon = "reading", module = reading },
+  apps = { id = "apps", label = "Apps", icon = "apps", module = apps },
+  settings = { id = "settings", label = "Settings", icon = "settings", module = settings },
 }
-local current = 1
+-- 0.11: the bar as the user arranged it (Settings > Customize > Home screen
+-- bar): sections and apps of their choice; Settings is always there.
+local customize = require("customizeui")
+local tabs, current = {}, 1
+local function build_tabs()
+  local keep = tabs[current] and tabs[current].id
+  tabs = {}
+  for _, e in ipairs(customize.dock_entries()) do
+    local app = e:match("^app:(.+)$")
+    if app then
+      local p = gx.packages.get(app)
+      if p then tabs[#tabs + 1] = { id = e, app = app, label = p.name } end
+    elseif SECTIONS[e] then tabs[#tabs + 1] = SECTIONS[e] end
+  end
+  current = 1
+  for i, t in ipairs(tabs) do if t.id == keep then current = i end end
+  if tabs[current].app then for i, t in ipairs(tabs) do if not t.app then current = i break end end end
+end
+build_tabs()
+local function tab_index(id) for i, t in ipairs(tabs) do if t.id == id then return i end end end
 
 -- ---------------------------------------------------------------- top bar
 
@@ -57,7 +76,7 @@ local TopBar = ui.class(ui.View)
 function TopBar:init()
   ui.View.init(self)
   self.status = ui.StatusCluster{ x = A.W // 2, y = 0, w = A.W // 2 - A.M + 10, h = A.TOP_H - 4,
-                                  items = { "clock", "bell", "wifi", "light", "battery" } }
+                                  system = true }   -- the items the user chose (Settings > Customize)
   self.status.on_wifi_long = function() if A.open_wifi then A.open_wifi() end end
   self:add(self.status)
 end
@@ -86,15 +105,21 @@ function Dock:draw_self()
     local x = (i - 1) * tw
     local active = i == current
     if active then S.rrect(x + tw // 2 - 70, y0 + 2, 140, 8, 4, ui.BLACK) end
-    local ic = A.icon(t.icon, 64)
-    if ic then S.image(ic, x + (tw - 64) // 2, y0 + 26, active and ui.BLACK or ui.MID) end
-    local f = ui.font(26, active)
-    S.text(x + (tw - f:width(t.label)) // 2, y0 + 100, t.label, f, active and ui.BLACK or ui.DARK)
+    if t.app then                                    -- an app of the user's choice: its own icon
+      t.img = t.img or gx.image.icon(t.app, 64) or false
+      if t.img then S.image(t.img, x + (tw - t.img:width()) // 2, y0 + 26) end
+    else
+      local ic = A.icon(t.icon, 64)
+      if ic then S.image(ic, x + (tw - 64) // 2, y0 + 26, active and ui.BLACK or ui.MID) end
+    end
+    local f = ui.font(#tabs > 5 and 22 or 26, active)
+    S.text_ellipsis(x + 6 + math.max(0, (tw - 12 - f:width(t.label)) // 2), y0 + 100, t.label, f, tw - 12, active and ui.BLACK or ui.DARK)
   end
 end
 
 function Dock:on_tap(x)
   local i = math.min(#tabs, x // (A.W // #tabs) + 1)
+  if tabs[i].app then ui.launch(tabs[i].app) return end
   if i ~= current then A.show_tab(i)
   elseif tabs[i].module.on_reselect then tabs[i].module.on_reselect() end
 end
@@ -130,12 +155,13 @@ end
 
 -- Settings > Wi-Fi & FTP > Networks (also: long-press the Wi-Fi icon)
 function A.open_wifi()
-  if current ~= 4 then A.show_tab(4) end
+  local si = tab_index("settings")
+  if current ~= si then A.show_tab(si) end
   settings.open_page("@wifi", "Networks")
 end
 
 ui.set_root(root)
-A.show_tab(1)
+A.show_tab(current)           -- the first section of the bar (an app may come first)
 ui.every_minute(function() A.topbar:redraw("text") end)
 -- After a GlyphexOS update: what is new (once); then notices that wait for
 -- the user (a release to avoid, back up first, ...).
@@ -153,9 +179,11 @@ ui.run{
       return
     end
     if ev.key:find("^light%.") or ev.key == "ui.show_battery_percent" or ev.key:find("^time%.") or
-       ev.key == "wifi.enabled" then
+       ev.key == "wifi.enabled" or ev.key == "ui.topbar" or ev.key == "users.avatar" then
       A.topbar:redraw("text")
     end
+    if ev.key == "home.dock" then build_tabs(); A.dock:redraw("text") end
+    if (ev.key == "ui.wallpaper" or ev.key == "ui.wallpaper_fade") and apps.on_wallpaper then apps.on_wallpaper() end
     local m = tabs[current].module
     if m.on_setting then m.on_setting(ev.key) end
   end,

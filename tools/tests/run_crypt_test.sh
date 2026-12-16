@@ -12,7 +12,7 @@ ASAN_OPTIONS=detect_leaks=0 "$OUT/cryptfs_test" "$EX" "$W" 2>/dev/null | grep -v
 echo 4821 > "$W/pw"
 python3 -I "$HERE/../glyphex-crypt.py" extract "$W/home.crypt" "$W/plain-python" --password-file "$W/pw" >/dev/null
 diff -r "$W/plain-expected" "$W/plain-python" && echo "glyphex-crypt.py decrypts the volume written by the device code: identical"
-IMG="$OUT/crypt-ext2.img"; E="$OUT/crypt-ext2-expected"; rm -rf "$IMG" "$E" "$OUT/crypt-ext2-dump"
+IMG="$OUT/crypt-ext2.img"; E="$OUT/crypt-ext2-expected"; rm -rf "$IMG" "$E" "$OUT/crypt-ext2-dump" "$OUT/crypt-ext2-plain"
 truncate -s 64M "$IMG"
 mke2fs -q -F -t ext2 -b 4096 -I 128 -O none,filetype,sparse_super "$IMG"
 "$OUT/crypt_ext2_test" "$IMG" "$E" 2>/dev/null | tail -1

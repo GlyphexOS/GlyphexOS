@@ -1,7 +1,7 @@
 --[[
 Atrium: Settings > Users & lock > Users (the "@users" page).
 
-  YOU          your picture and name, your lock and whether your home folder
+  YOU          your picture (0.11: change or remove it) and name, your lock and whether your home folder
                is encrypted; change the PIN or password, encrypt or decrypt
                the home folder, the recovery key, rename, lock now
   OTHER PEOPLE everyone else on this reader: switch to them, remove them
@@ -20,6 +20,7 @@ local P = {}
 local function initial(u) return ((u.display ~= "" and u.display or u.name):sub(1, 1)):upper() end
 
 local function draw_avatar(cx, cy, r, u, filled)
+  if u.avatar and ui.draw_avatar then ui.draw_avatar(u, cx - r, cy - r, 2 * r, filled and 5 or 3) return end
   if filled then S.circle(cx, cy, r, ui.BLACK) else S.circle(cx, cy, r, ui.WHITE); S.circle(cx, cy, r, ui.BLACK, 4) end
   local f = ui.font(r > 50 and 64 or 40, true)
   local t = initial(u)
@@ -181,6 +182,22 @@ function P.page(M, A)
   if me.encrypted then
     rows[#rows + 1] = action_row("Recovery key", "Opens your files if you forget your PIN or password", function() recovery(M, me) end)
   end
+  rows[#rows + 1] = action_row(me.avatar and "Change my picture" or "Add a picture",
+    "Shown on the lock screen, the list of users and the top bar", function()
+      ui.pick_image{ title = "Your picture", on_pick = function(path)
+        local ok, err = gx.users.set_avatar(me.name, path)
+        if ui.forget_avatars then ui.forget_avatars() end
+        ui.toast(ok and "Picture changed" or tostring(err), 2500)
+        M.rerender("full")
+      end }
+    end)
+  if me.avatar then
+    rows[#rows + 1] = action_row("Remove my picture", "Your initial is shown instead", function()
+      gx.users.set_avatar(me.name, nil)
+      if ui.forget_avatars then ui.forget_avatars() end
+      M.rerender("full")
+    end)
+  end
   rows[#rows + 1] = action_row("Change my name", me.display, function()
     ui.edit_text{ title = "Your name", text = me.display, multiline = false, max_len = 40, allow_empty = false,
       on_done = function(t) gx.users.set_display(me.name, t); M.rerender("full") end }
@@ -206,6 +223,14 @@ function P.page(M, A)
         function v:on_tap()
           self:draw_self(true); S.refresh_sync("fast")
           local items = {
+            { label = u.avatar and "Change their picture" or "Add a picture", icon = "image", fn = function()
+                ui.pick_image{ title = u.display .. "'s picture", on_pick = function(path)
+                  local ok, err = gx.users.set_avatar(u.name, path)
+                  if ui.forget_avatars then ui.forget_avatars() end
+                  ui.toast(ok and "Picture changed" or tostring(err), 2500)
+                  M.rerender("full")
+                end }
+              end },
             { label = "Remove " .. u.display .. "…", icon = "trash", danger = true,
               sub = "Deletes their home folder and everything in it", fn = function()
                 local function go(secret)

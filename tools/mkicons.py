@@ -627,6 +627,14 @@ def sys_paste(c):
         c.d.rectangle(c.p(30, y, 70, y + 5), fill=255)
 
 
+@icon(SYS + "emoji.png")
+def sys_emoji(c):
+    c.ellipse(8, 8, 92, 92, fill=False, width=7)
+    c.ellipse(31, 32, 43, 46)
+    c.ellipse(57, 32, 69, 46)
+    c.arc(26, 30, 74, 76, 20, 160, 7)
+
+
 @icon(SYS + "up.png")
 def sys_up(c):
     c.line([(50, 86), (50, 18)], 9)

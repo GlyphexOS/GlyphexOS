@@ -22,7 +22,7 @@ Conventions:
 | Function | Description |
 |---|---|
 | `gx.version` | system version string, e.g. `"0.2.0"` |
-| `gx.api` | API level (number), `4` (1: first release; 2: reading managers, `gx.doc`, `gx.reader`, TrueType fonts, time zones; 3 (0.8): `ui.set_fullscreen`, update notices; 4 (0.9): `gx.alarm`, `gx.users`, `gx.net.request`, `gx.time.zones`, `background = auto`) |
+| `gx.api` | API level (number), `6` (1: first release; 2: reading managers, `gx.doc`, `gx.reader`, TrueType fonts, time zones; 3 (0.8): `ui.set_fullscreen`, update notices; 4 (0.9): `gx.alarm`, `gx.users`, `gx.net.request`, `gx.time.zones`, `background = auto`; 5 (0.10): `gx.clipboard`; 6 (0.11): users' pictures, `gx.users.choose`/`lock_now`, `gx.system.screen`, `img:cover`/`fade`, `gx.screen.image_round`, the emoji and picture pickers, the configurable top bar; every app also gets the `wake` event when the reader wakes, background apps included) |
 | `gx.log(msg)` / `gx.warn(msg)` | write to the system log (`/var/log/latest.log`) with your package id as tag. `print()` also logs |
 | `gx.exit([result])` | end this process normally. The process below gets a `resume` event with `result` (string, ≤ 47 bytes) |
 | `gx.delay(ms)` | sleep without handling events (≤ 10 s; prefer timers) |
@@ -179,6 +179,9 @@ for book text, 40+ for titles. 1 pt = 4.17 px.
 | `img:bounds([threshold=230])` | x, y, w, h of the content darker than `threshold` (e.g. to trim page margins), `nil` if blank |
 | `img:invert()` | invert in place (dark mode) |
 | `img:save(path)` | write as PNG (relative paths: your data folder) |
+| `img:cover(w, h)` (API 6) | new image exactly w × h, scaled to fill (the middle kept), transparency on white — wallpapers |
+| `img:fade([strength=70])` (API 6) | lighten in place towards white, 0–100 % (a picture behind text) |
+| `gx.screen.image_round(img, x, y, size, [ring])` (API 6) | draw `img` (size × size, e.g. `img:cover(size, size)`) as a disc, with a black ring of `ring` px — users' pictures |
 
 Images are freed by the garbage collector.
 
@@ -325,6 +328,8 @@ Available to every package, meaningful in packages of type `reader`
 | `gx.system.home()` / `set_home(id)` | the default home manager (setting `system.home`) |
 | `gx.system.boot_menu()` | stop all packages and show the boot menu |
 | `gx.system.load()` | `{ cpu (% since the previous call), irq_per_s, tasks = { {name, cpu, stack_free}, ... } }` |
+| `gx.system.screen(which)` (API 6) | the user's own `"sleep"`, `"off"`, `"restart"` or `"lock"` screen: `{ picture = path or nil, text }` (Settings > Customize) |
+| `gx.system.set_screen_picture(which, path or nil)` (API 6) | built-in packages only: copy a picture (scaled to the screen, gray) to `/etc/glyphex/screens/<which>.png`, or remove it. Texts are the settings `screens.<which>.text` |
 
 ## gx.wifi
 
@@ -452,6 +457,10 @@ a notification.
 | `gx.users.list()` | `{ { name, display, lock = "none"\|"pin"\|"password", encrypted, admin, current, unlocked, converting, created }, ... }` |
 | `gx.users.current()` | the same table for the person using the reader now |
 | `gx.users.secret_ok(kind, secret)` | whether a PIN (4 to 12 digits) or password (4 to 128 characters) is acceptable, `true` or `false, reason` |
+| `avatar` (API 6) | in the tables above: the path of the person's picture (`/etc/glyphex/avatars/<name>.png`, 256 × 256 gray), missing when there is none |
+| `gx.users.set_avatar(name, path or nil)` (API 6) | set a picture (any PNG/JPEG/BMP/GIF; the middle square is kept) or remove it. Any app for the person using the reader now; built-in packages for anyone. A `setting` event with key `users.avatar` follows |
+| `gx.users.choose()` (API 6) | the system's "Who is reading?" screen (switching still needs the other person's PIN or password; Cancel returns) |
+| `gx.users.lock_now()` (API 6) | show the lock screen of the person using the reader now |
 
 Creating and removing people, changing locks, switching, locking and
 encrypting homes (`create`, `remove`, `set_lock`, `set_display`, `verify`,

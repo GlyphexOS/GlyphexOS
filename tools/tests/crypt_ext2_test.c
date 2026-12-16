@@ -103,6 +103,39 @@ int main(int argc, char **argv)
     /* stat sizes are plaintext sizes */
     struct stat st;
     CHECK(vfs_stat("/home/alice/notes.txt", &st) == 0 && st.st_size == 10);
+    /* how apps save state (Matrix keys): write <name>.tmp, remove <name>, rename; again and again,
+     * the file growing and shrinking, next to a small key file read every time */
+    {
+        const char *dir = "/home/alice/.local/share/org.example.chat";
+        CHECK(vfs_mkdir_p(dir, 0755) == 0);
+        char key[256], tmp[256], fin[256];
+        snprintf(key, sizeof(key), "%s/pickle.key", dir);
+        snprintf(tmp, sizeof(tmp), "%s/crypto.json.tmp", dir);
+        snprintf(fin, sizeof(fin), "%s/crypto.json", dir);
+        CHECK(vfs_write_file(key, "0123456789abcdef0123456789abcdef0123456789a=", 44, false) == 0);
+        size_t cap = 700000;
+        uint8_t *b = malloc(cap), *r = malloc(cap + 16);
+        int bad = 0;
+        for (int i = 0; i < 120 && !bad; i++) {
+            size_t len = (size_t)(1000 + (i * 7919u) % 600000);
+            pattern(b, len, (uint32_t)i + 100);
+            if (vfs_write_file(tmp, b, len, false) != 0) { bad = 1; break; }
+            vfs_unlink(fin);
+            if (vfs_rename(tmp, fin) != 0) { bad = 2; break; }
+            if (vfs_read_file(fin, r, cap + 16) != (ssize_t)len || memcmp(r, b, len)) bad = 3;
+            char k[64] = { 0 };
+            if (vfs_read_file(key, k, sizeof(k)) != 44 || memcmp(k, "0123456789abcdef", 16)) bad = 4;
+            /* sometimes overwritten in place (O_TRUNC) and renamed over an existing file */
+            if (i % 5 == 0) {
+                if (vfs_write_file(tmp, b, len / 3, false) != 0 || vfs_rename(tmp, fin) != 0) bad = 5;
+                else if (vfs_read_file(fin, r, cap + 16) != (ssize_t)(len / 3) || memcmp(r, b, len / 3)) bad = 6;
+            }
+            if (bad) fprintf(stderr, "app state save pattern: round %d failed (%d)\n", i, bad);
+        }
+        CHECK(bad == 0);
+        free(b); free(r);
+        { struct stat s1; CHECK(vfs_remove_tree("/home/alice/.local") == 0 && vfs_stat("/home/alice/.local", &s1) < 0); }
+    }
     /* busy: cannot unmount with an open file */
     int fd = vfs_open("/home/alice/notes.txt", O_RDONLY, 0);
     CHECK(vfs_umount("/home/alice") == -EBUSY);

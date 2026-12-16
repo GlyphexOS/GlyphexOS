@@ -79,8 +79,19 @@ int zt_close(int fd) { return vfs_close(fd); }
 /* ---- what the updater uses from the rest of the system ---- */
 const char *config_get(const char *k, const char *def) { (void)k; return def; }
 int settings_get_int(const char *k, int def) { (void)k; return def; }
+static int notes_available, notes_ready;
 uint32_t notify_post(const char *a, const char *b, const char *t, const char *body, const char *act)
-{ (void)a; (void)b; (void)body; (void)act; fprintf(stderr, "notification: %s\n", t); return 1; }
+{
+    (void)a; (void)b; (void)body; (void)act;
+    if (strstr(t, "is available")) notes_available++;
+    if (strstr(t, "is ready to install")) notes_ready++;
+    fprintf(stderr, "notification: %s\n", t); return 1;
+}
+/* 0.11: an update notification replaces the previous one, and installed
+ * versions lose theirs (no stale "ready to install") */
+static int update_notes_cleared;
+int notify_clear_action(const char *app, const char *action)
+{ (void)app; if (!strcmp(action, "system:update")) update_notes_cleared++; return 0; }
 void session_broadcast(const struct gx_event *ev) { (void)ev; }
 const struct package *packages_find(const char *id) { (void)id; return NULL; }
 const char *gx_home(void) { return "/home/reader"; }
@@ -225,6 +236,10 @@ int main(int argc, char **argv)
               update_state_name(u.state), u.error);
         /* a second download is refused, the state stays ready */
         CHECK(update_download() < 0, "nothing more to download");
+        CHECK(update_notes_cleared >= 2, "update notifications replaced (%d clears: before \"available\" and \"ready\")",
+              update_notes_cleared);
+        CHECK(notes_available == 1 && notes_ready == 1, "one \"available\" for Check now, one \"ready\" for the download "
+              "(%d, %d)", notes_available, notes_ready);
         update_get(&u);
         CHECK(u.state == UPD_READY, "still ready: %s", update_state_name(u.state));
         test_online = false;

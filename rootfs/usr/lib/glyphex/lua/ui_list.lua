@@ -165,7 +165,7 @@ function ui.menu(o)
   if h > H - 200 then h = H - 200 end
   local ov
   local function draw(r)
-    S.fill(r.x, r.y, r.w, r.h, ui.WHITE)
+    S.rrect(r.x, r.y, r.w, r.h, 20, ui.WHITE)      -- keeps the popover's rounded frame
     local y = r.y + 8
     if o.title then
       S.text_ellipsis(r.x + 30, y + (th - ft:height()) // 2, o.title, ft, r.w - 60, ui.DARK)

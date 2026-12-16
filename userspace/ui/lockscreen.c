@@ -15,6 +15,7 @@
 #define LOG_TAG "lock"
 #include <glyphex/lockscreen.h>
 #include <glyphex/users.h>
+#include <glyphex/screens.h>
 #include <glyphex/ui.h>
 #include <glyphex/fb.h>
 #include <glyphex/gfx.h>
@@ -57,6 +58,8 @@ static struct {
     char key_ch[48][4];
     int nkeys;
     struct rect switch_btn, power_btn, ok_btn, show_btn, cont_btn;
+    bool cancelable;            /* opened from the top bar: Cancel returns LS_CANCEL */
+    bool picture;               /* the user's picture is behind the lock screen (0.11) */
     struct rect user_cards[USERS_MAX];
 } S;
 
@@ -78,6 +81,9 @@ static void draw_header(void)
                                               "September", "October", "November", "December" };
         ksnprintf(date, sizeof(date), "%s, %d %s", days[tm.wday % 7], tm.mday, months[(tm.mon + 11) % 12]);
     }
+    /* 0.11: over the user's lock screen picture the clock sits on a white card */
+    int hy = 36 + gfx_line_height(F(64, true)) + 4 + gfx_line_height(F(28, false));
+    if (S.picture) gfx_fill_rrect(14, 10, W - 28, hy + 14, 26, GRAY_WHITE);
     centered(36, F(64, true), clock, GRAY_BLACK);
     centered(36 + gfx_line_height(F(64, true)) + 4, F(28, false), date, 0x44);
     ui_draw_battery(W - 28, 24);
@@ -85,6 +91,13 @@ static void draw_header(void)
 
 static void avatar(int cx, int cy, int r, const struct user_info *u, bool filled)
 {
+    struct gfx_image *pic = users_avatar_load(u->name, 2 * r);    /* 0.11: the user's picture */
+    if (pic) {
+        fb_fill_circle(cx, cy, r + 6, GRAY_WHITE);
+        users_avatar_draw(pic, cx, cy, r, filled ? 6 : 3);
+        gfx_image_free(pic);
+        return;
+    }
     if (filled) fb_fill_circle(cx, cy, r, GRAY_BLACK);
     else { fb_fill_circle(cx, cy, r, GRAY_WHITE); fb_circle(cx, cy, r, 5, GRAY_BLACK); }
     char ini[4] = { (char)toupper((unsigned char)(u->display[0] ? u->display[0] : u->name[0])), 0 };
@@ -97,6 +110,7 @@ static void text_button(struct rect *r, int x, int y, const char *label, bool ri
     const struct pfont *f = F(28, true);
     int w = gfx_text_width(f, label) + 48;
     r->x = right ? x - w : x; r->y = y; r->w = w; r->h = 76;
+    gfx_fill_rrect(r->x, r->y, r->w, r->h, 38, GRAY_WHITE);          /* readable over a picture */
     gfx_rrect(r->x, r->y, r->w, r->h, 38, 3, GRAY_BLACK);
     gfx_text(r->x + 24, r->y + (r->h - gfx_line_height(f)) / 2, f, label, GRAY_BLACK);
 }
@@ -220,7 +234,10 @@ static void draw_entry_line(void)
     if (u->lock == ULOCK_PIN) {
         /* Dots only: filled for every digit typed, rings for the (at least)
          * 4 a PIN has. Big and pure black/white, the first thing to show. */
-        fb_fill_rect(0, y - 10, W, 100, GRAY_WHITE);
+        /* Only the dots' band (y+16..y+56): 0.10 cleared y-10..y+90, which
+         * reaches into the top row of the pad (its circles start at
+         * PIN_Y0 - PIN_R = y+76) and cut the tops off 1, 2 and 3 on every digit. */
+        fb_fill_rect(36, y, W - 72, PIN_Y0 - PIN_R - 6 - y, GRAY_WHITE);
         int n = S.len > PIN_MIN ? S.len : PIN_MIN, gap = 68, r = 20;
         int x0 = W / 2 - (n - 1) * gap / 2;
         for (int i = 0; i < n; i++) {
@@ -228,7 +245,7 @@ static void draw_entry_line(void)
             else fb_circle(x0 + i * gap, y + 36, r, 3, GRAY_BLACK);
         }
     } else if (u->lock == ULOCK_PASSWORD) {
-        fb_fill_rect(0, y - 10, W, 110, GRAY_WHITE);
+        fb_fill_rect(36, y - 10, W - 72, 110, GRAY_WHITE);
         int bx = 60, bw = W - 120 - 160;
         gfx_rrect(bx, y - 6, bw, 96, 20, 4, GRAY_BLACK);
         if (S.show) {
@@ -252,7 +269,7 @@ static void draw_entry_line(void)
 static void draw_message(void)
 {
     int y = 466;
-    fb_fill_rect(0, y, W, 56, GRAY_WHITE);
+    fb_fill_rect(36, y, W - 72, 56, GRAY_WHITE);
     struct user_info *u = &S.users[S.sel];
     const char *m = S.msg[0] ? S.msg : u->lock == ULOCK_PIN ? "Enter your PIN" : u->lock == ULOCK_PASSWORD ? "Enter your password" : "";
     centered(y + 8, F(28, S.msg_bad), m, S.msg_bad ? GRAY_BLACK : 0x55);
@@ -261,6 +278,9 @@ static void draw_message(void)
 static void draw(void)
 {
     fb_clear(GRAY_WHITE);
+    S.picture = screens_draw_picture("lock", 55);
+    if (S.picture)                                   /* the part that is used: on white */
+        gfx_fill_rrect(30, 200, W - 60, H - 200 - 130, 36, GRAY_WHITE);
     draw_header();
     S.nkeys = 0;
     memset(&S.switch_btn, 0, sizeof(S.switch_btn));
@@ -301,8 +321,21 @@ static void draw(void)
     }
     int by = H - 100;
     if (S.allow_switch && S.nusers > 1 && S.mode == M_ENTER) text_button(&S.switch_btn, 40, by, "Switch user", false);
-    if (S.mode == M_CHOOSE && !S.at_boot) text_button(&S.switch_btn, 40, by, "Back", false);
+    if (S.mode == M_CHOOSE && !S.at_boot) text_button(&S.switch_btn, 40, by, S.cancelable ? "Cancel" : "Back", false);
     text_button(&S.power_btn, W - 40, by, S.at_boot ? "Power off" : "Sleep", true);
+    /* 0.11: the user's own text (Settings > Customize: "If found, please call ..."),
+     * between the buttons, up to two lines */
+    char note[160];
+    screens_text("lock", note, sizeof(note));
+    if (note[0]) {
+        int l = (S.switch_btn.w ? S.switch_btn.x + S.switch_btn.w : 40) + 24, r = S.power_btn.x - 24;
+        const struct pfont *fn = F(22, true);
+        int lines = gfx_text_wrap(0, 0, fn, note, r - l - 24, 2, 2, 0, false);
+        int lh = gfx_line_height(fn) + 2, nh = lines * lh + 16;
+        int ny = by + 38 - nh / 2;
+        gfx_fill_rrect(l, ny, r - l, nh, 16, GRAY_WHITE);
+        gfx_text_wrap(l + 12, ny + 8, fn, note, r - l - 24, 2, 2, GRAY_BLACK, true);
+    }
 }
 
 static void refresh_part(enum fb_refresh_kind k) { fb_refresh(k); }
@@ -366,9 +399,20 @@ static int try_unlock(char *out_user, size_t n, char *secret_out, size_t sn)
 static bool (*power_hook)(const struct input_event *ev);
 void lockscreen_set_power_hook(bool (*hook)(const struct input_event *ev)) { power_hook = hook; }
 
+static bool cancelable_next;
+
+/* "Switch user" from the top bar (0.11): who is reading? Cancel goes back. */
+int lockscreen_choose(char *out_user, size_t n)
+{
+    cancelable_next = true;
+    return lockscreen_run(NULL, false, true, out_user, n, NULL, 0);
+}
+
 int lockscreen_run(const char *user, bool at_boot, bool allow_switch, char *out_user, size_t n, char *secret_out, size_t sn)
 {
     memset(&S, 0, sizeof(S));
+    S.cancelable = cancelable_next;
+    cancelable_next = false;
     S.at_boot = at_boot;
     S.allow_switch = allow_switch;
     S.nusers = users_list(S.users, USERS_MAX);
@@ -415,6 +459,7 @@ int lockscreen_run(const char *user, bool at_boot, bool allow_switch, char *out_
         int x = ev.x, y = ev.y;
         if (ui_hit(&S.power_btn, x, y, 10)) { wipe(); return at_boot ? LS_POWEROFF : LS_SLEEP; }
         if (ui_hit(&S.switch_btn, x, y, 10)) {
+            if (S.cancelable && S.mode == M_CHOOSE) { wipe(); return LS_CANCEL; }
             if (S.mode == M_ENTER) S.mode = M_CHOOSE; else S.mode = M_ENTER;
             wipe();
             draw(); fb_refresh_sync(FB_FULL);
@@ -483,7 +528,7 @@ int lockscreen_run(const char *user, bool at_boot, bool allow_switch, char *out_
                 refresh_part(FB_FAST);
                 if (relayout) {                          /* every key changes: a normal update */
                     S.nkeys = 0;
-                    fb_fill_rect(0, 810, W, H - 810 - 110, GRAY_WHITE);
+                    fb_fill_rect(36, 810, W - 72, H - 810 - 110, GRAY_WHITE);
                     draw_keyboard(-1);
                     refresh_part(FB_TEXT);
                 }

@@ -289,27 +289,37 @@ struct tfont {
     int darken;
     int asc, desc, gap, xh;
     int bold_r;                  /* synthetic bold: dilation radius in px */
-    struct tfont *fallback;
-    bool fallback_tried;
+    struct tfont *fallback[3];   /* NotoSans, symbols, emoji (0.11) */
+    bool fallback_tried[3];
     struct gent *cache;
     int ncache;
     uint8_t gamma[256];
 };
 
-static struct tface *fallback_face;
-static bool fallback_tried;
+/* Characters a font lacks come from these, in order: Latin/Greek/Cyrillic,
+ * then symbols (arrows, stars, chess, dingbats), then emoji (0.11: chats and
+ * web pages showed "?" for every emoji). Monochrome outlines: E Ink is gray. */
+#define NFALLBACK 3
+static const char *const fallback_path[NFALLBACK] = {
+    "/usr/share/fonts/NotoSans-Regular.ttf",
+    "/usr/share/fonts/NotoSansSymbols2-Regular.ttf",
+    "/usr/share/fonts/NotoEmoji-Regular.ttf",
+};
+static struct tface *fallback_face[NFALLBACK];
+static volatile bool fallback_tried[NFALLBACK], fallback_ready[NFALLBACK];
 
-static struct tface *get_fallback(void)
+static struct tface *get_fallback(int i)
 {
     lk();
-    bool tried = fallback_tried;
-    fallback_tried = true;
+    bool tried = fallback_tried[i];
+    fallback_tried[i] = true;
     ulk();
     if (!tried) {
-        fallback_face = ttf_face_load("/usr/share/fonts/NotoSans-Regular.ttf", NULL, 0);
-        if (!fallback_face) LOGW("fallback font /usr/share/fonts/NotoSans-Regular.ttf not found");
+        fallback_face[i] = ttf_face_load(fallback_path[i], NULL, 0);
+        if (!fallback_face[i]) LOGW("fallback font %s not found", fallback_path[i]);
+        fallback_ready[i] = true;
     }
-    return fallback_face;
+    return fallback_ready[i] ? fallback_face[i] : NULL;
 }
 
 struct tfont *ttf_font(struct tface *face, float px, unsigned synth, int darken)
@@ -347,7 +357,7 @@ static void cache_clear(struct tfont *f)
 void ttf_font_free(struct tfont *f)
 {
     if (!f) return;
-    if (f->fallback) ttf_font_free(f->fallback);
+    for (int i = 0; i < NFALLBACK; i++) if (f->fallback[i]) ttf_font_free(f->fallback[i]);
     cache_clear(f);
     free(f->cache);
     ttf_face_unref(f->face);
@@ -361,30 +371,54 @@ int ttf_descent(const struct tfont *f) { return f->desc; }
 int ttf_line_gap(const struct tfont *f) { return f->gap; }
 int ttf_x_height(const struct tfont *f) { return f->xh; }
 
-static struct tfont *fallback_of(struct tfont *f)
+static struct tfont *fallback_of(struct tfont *f, int i)
 {
-    if (!f->fallback_tried) {
-        f->fallback_tried = true;
-        struct tface *fb = get_fallback();
-        if (fb && fb != f->face) f->fallback = ttf_font(fb, f->px, f->synth, f->darken);
+    if (!f->fallback_tried[i]) {
+        struct tface *fb = get_fallback(i);
+        if (!fb && !fallback_ready[i]) return NULL;    /* another task is loading it: next time */
+        f->fallback_tried[i] = true;
+        if (fb && fb != f->face) f->fallback[i] = ttf_font(fb, f->px, f->synth, f->darken);
     }
-    return f->fallback;
+    return f->fallback[i];
+}
+
+/* Zero-width parts of emoji sequences: variation selectors, skin-tone
+ * modifiers (a gray swatch next to the emoji otherwise), tag characters,
+ * the combining keycap. The emoji in a ZWJ sequence are drawn one by one. */
+static bool emoji_invisible(uint32_t cp)
+{
+    return (cp >= 0xFE00 && cp <= 0xFE0F) || (cp >= 0x1F3FB && cp <= 0x1F3FF) ||
+           (cp >= 0xE0020 && cp <= 0xE007F) || cp == 0x20E3 || (cp >= 0xE0100 && cp <= 0xE01EF);
 }
 
 /* Font (this one or its fallback) and glyph for a code point. */
 static struct tfont *resolve(struct tfont *f, uint32_t cp, int *g)
 {
-    if (cp == 0xAD || cp == 0x200B || cp == 0x200C || cp == 0x200D || cp == 0xFEFF) { *g = -1; return f; }
+    if (cp == 0xAD || cp == 0x200B || cp == 0x200C || cp == 0x200D || cp == 0xFEFF || emoji_invisible(cp)) { *g = -1; return f; }
     if (cp == 0xA0 || cp == 0x202F) cp = ' ';
     int gi = stbtt_FindGlyphIndex(&f->face->info, (int)cp);
     if (gi) { *g = gi; return f; }
-    struct tfont *fb = fallback_of(f);
-    if (fb) {
+    for (int i = 0; i < NFALLBACK; i++) {
+        struct tfont *fb = fallback_of(f, i);
+        if (!fb) continue;
         gi = stbtt_FindGlyphIndex(&fb->face->info, (int)cp);
         if (gi) { *g = gi; return fb; }
     }
     *g = 0;                      /* .notdef */
     return f;
+}
+
+/* Can this font or one of its fallbacks show the code point (or is it an
+ * invisible one, like a variation selector)? For the bitmap UI fonts, which
+ * borrow emoji and symbols from here (gfx.c). */
+bool ttf_has_any(struct tfont *f, uint32_t cp)
+{
+    if (!f) return false;
+    lk();
+    int g;
+    resolve(f, cp, &g);
+    ulk();
+    return g != 0;
 }
 
 static float advance(struct tfont *f, int g)

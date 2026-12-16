@@ -13,6 +13,7 @@
 #include <glyphex/fb.h>
 #include <glyphex/crash.h>
 #include <glyphex/gfx.h>
+#include <glyphex/screens.h>
 #include <glyphex/epdc.h>
 #include <glyphex/powermon.h>
 #include <glyphex/frontlight.h>
@@ -722,7 +723,9 @@ static void sleep_screen(void)
      * asleep and never changed (charging included). Updating it would mean
      * waking the SoC and powering the panel - deep sleep wakes only for the
      * power button, the cover and the watchdog guard - so it is left out. */
-    if (!strcmp(mode, "current")) {
+    if (strcmp(mode, "current") && screens_draw("sleep", "Sleeping")) {
+        /* 0.11: the user's own sleep screen (Settings > Customize) */
+    } else if (!strcmp(mode, "current")) {
         const struct pfont *f = gfx_font("sans", 28, true);
         int bh = 76;
         fb_fill_rect(0, h - bh, w, bh, GRAY_BLACK);
@@ -792,7 +795,7 @@ void session_wake(void)
     LOGI("woke up after %lu s", (unsigned long)((uptime_ms() - sleep_since) / 1000));
     session_note_activity();
     struct gx_event ev = { .type = GXE_WAKE, .time = uptime_ms() };
-    deliver(&ev);
+    session_broadcast(&ev);                       /* 0.11: background apps too (chat apps reconnect) */
     ev.type = GXE_RESUME;
     deliver(&ev);
 }

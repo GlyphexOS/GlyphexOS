@@ -61,7 +61,7 @@ function Bar:init()
   self.title = gx.package.name or ""
   self.back_w = math.min(W // 2 - 40, 420)
   self.status = ui.StatusCluster{ x = W // 2, y = 0, w = W // 2 - M + 10, h = BAR_H - 4,
-                                  items = { "clock", "bell", "wifi", "light", "battery" },
+                                  system = true,                 -- the items the user chose
                                   anchor_dy = -BAR_H }
   self.status.parent = self
   -- the cluster redraws itself (Wi-Fi tap, bell): always outside the app's area
@@ -162,6 +162,7 @@ function ui.topbar_event(ev, handlers)
   elseif t == "swipe" then
     if (ev.y0 or 0) < 0 then return true end
   elseif t == "battery" or t == "setting" or t == "wifi" then
+    if t == "setting" and ev.key == "users.avatar" and ui.forget_avatars then ui.forget_avatars() end
     bar.status:redraw("text")
     -- Wi-Fi messages ("connected", "connection lost") like on the home screen,
     -- unless the app shows the Wi-Fi state itself

@@ -74,4 +74,12 @@ int  users_setup_first(const char *name, const char *display, enum user_lock loc
 bool users_secret_ok(enum user_lock lock, const char *secret, char *err, size_t errlen);
 const char *users_lock_name(enum user_lock l);
 
+/* Pictures (0.11, userspace/system/avatar.c): /etc/glyphex/avatars/<name>.png,
+ * readable before the home is unlocked. src NULL removes it. */
+struct gfx_image;
+int  users_avatar_path(const char *name, char *out, size_t n);            /* 0 = there is one */
+int  users_avatar_set(const char *name, const char *src, char *err, size_t errlen);
+struct gfx_image *users_avatar_load(const char *name, int size);          /* size x size, or NULL */
+void users_avatar_draw(const struct gfx_image *img, int cx, int cy, int r, int ring);
+
 #endif
