@@ -2,8 +2,13 @@
 GlyphexOS UI toolkit: status items shared by home and reading managers
 (loaded by ui.lua; use it through `ui`).
 
-  ui.StatusCluster{...}   clock · bell · Wi-Fi · front light · battery, right-aligned;
-                          tapping Wi-Fi turns it on/off, the others open panels
+  ui.StatusCluster{...}   clock · bell · Wi-Fi · front light · battery · user, right-aligned;
+                          tapping Wi-Fi turns it on/off, the others open panels.
+                          system = true: the items and their order the user chose
+                          (Settings > Customize > Top bar, setting ui.topbar)
+  ui.topbar_items()       that choice, as a list of ids
+  ui.draw_avatar(u, x, y, size)   a user's picture (or initial) as a disc
+  ui.user_popover(r)      who is reading: picture, names, switch user, lock, picture
   ui.wifi_toggle()        quick Wi-Fi on/off with a short message
   ui.battery_popover(r)   battery panel (level, time left, learned health)
   ui.light_popover(r)     front light panel (on/off, brightness, colour)
@@ -281,6 +286,159 @@ function ui.light_popover(anchor, on_change)
   }
 end
 
+-- ---------------------------------------------------------------- users (0.11)
+
+ui.TOPBAR_ITEMS = { "clock", "bell", "wifi", "light", "battery", "user" }
+ui.TOPBAR_NAMES = { clock = "Clock", bell = "Notifications", wifi = "Wi-Fi", light = "Front light",
+                    battery = "Battery", user = "User" }
+ui.TOPBAR_DEFAULT = "clock,bell,wifi,light,battery,user"
+
+--- The top bar's items, left to right, as the user arranged them.
+function ui.topbar_items()
+  local v = gx.settings.get("ui.topbar")
+  if type(v) ~= "string" or v == "" then v = ui.TOPBAR_DEFAULT end
+  local t, seen = {}, {}
+  for id in v:gmatch("[%w_]+") do
+    if ui.TOPBAR_NAMES[id] and not seen[id] then t[#t + 1] = id; seen[id] = true end
+  end
+  return t
+end
+
+local avatar_cache = {}          -- "path@size" -> image | false
+function ui.forget_avatars() avatar_cache = {} end
+
+local function current_user()
+  local ok, u = pcall(function() return gx.users and gx.users.current() end)
+  if ok and type(u) == "table" then return u end
+  return { name = gx.paths and gx.paths.user or "reader", display = gx.paths and gx.paths.user or "Reader" }
+end
+ui.current_user = current_user
+
+--- A user's picture as a disc (size x size at x, y); the initial when there is none.
+function ui.draw_avatar(u, x, y, size, ring)
+  u = u or current_user()
+  local img
+  if u.avatar then
+    local k = u.avatar .. "@" .. size
+    img = avatar_cache[k]
+    if img == nil then
+      local src = gx.image.load(u.avatar)
+      img = src and src:fit(size, size) or false
+      avatar_cache[k] = img
+    end
+  end
+  if img and S.image_round then
+    S.image_round(img, x, y, size, ring or 2)
+  else
+    local r = size // 2
+    S.circle(x + r, y + r, r, ui.BLACK)
+    local f = ui.font(size >= 80 and 48 or size >= 48 and 28 or 22, true)
+    local t = ((u.display ~= "" and u.display or u.name or "?"):match("[%w]") or "?"):upper()
+    S.text(x + (size - f:width(t)) // 2, y + (size - f:height()) // 2, t, f, ui.WHITE)
+  end
+end
+
+--- Who is reading: picture, display name, user name; switch user, lock, picture.
+function ui.user_popover(anchor)
+  local u = current_user()
+  local users = (gx.users and gx.users.list and gx.users.list()) or {}
+  local locked = u.lock and u.lock ~= "none"
+  local w, h = 600, 0
+  local acts = {}
+  if #users > 1 then acts[#acts + 1] = { "Switch user", function() gx.users.choose() end } end
+  if locked and gx.users.lock_now then acts[#acts + 1] = { "Lock now", function() gx.users.lock_now() end } end
+  acts[#acts + 1] = { u.avatar and "Change picture" or "Add a picture", function()
+    ui.pick_image{ title = "Your picture", on_pick = function(path)
+      local ok, err = gx.users.set_avatar(u.name, path)
+      ui.forget_avatars()
+      ui.toast(ok and "Picture changed" or tostring(err), 2500)
+    end }
+  end }
+  if u.avatar then acts[#acts + 1] = { "Remove picture", function()
+    gx.users.set_avatar(u.name, nil); ui.forget_avatars(); ui.toast("Picture removed", 2000) end } end
+  local head = 200
+  h = head + #acts * 100 + 24
+  local rects = {}
+  local ov
+  ov = ui.popover{ anchor = anchor, w = w, h = h, draw = function(r)
+    ui.draw_avatar(u, r.x + 30, r.y + 36, 128, 4)
+    local fb, f = ui.font(34, true), ui.font(24)
+    S.text_ellipsis(r.x + 186, r.y + 56, u.display ~= "" and u.display or u.name, fb, r.w - 210)
+    local sub = "@" .. (u.name or "?") .. (locked and ("  ·  " .. (u.lock == "pin" and "PIN" or "password")) or "") ..
+                (u.encrypted and "  ·  encrypted" or "")
+    S.text_ellipsis(r.x + 186, r.y + 64 + fb:height(), sub, f, r.w - 210, ui.DARK)
+    S.fill(r.x + 24, r.y + head - 12, r.w - 48, 2, ui.BLACK)
+    for i, a in ipairs(acts) do
+      local y = r.y + head + (i - 1) * 100
+      rects[i] = { y = y, fn = a[2] }
+      S.text(r.x + 40, y + (100 - ui.font(30, true):height()) // 2, a[1], ui.font(30, true))
+      if i < #acts then S.fill(r.x + 30, y + 99, r.w - 60, 1, ui.LIGHT) end
+    end
+  end, on_tap = function(x, y)
+    for _, rr in ipairs(rects) do
+      if y >= rr.y and y < rr.y + 100 then ui.close_overlay(ov); rr.fn() return true end
+    end
+    return true
+  end }
+  return ov
+end
+
+--[[ ui.pick_image{ title, on_pick = fn(path) }: pictures in the user's folders
+     (Pictures, Downloads, Sketches, the home, Books), a page of thumbnails at a
+     time. Used for a user's picture and the wallpaper/sleep screens. ]]
+local IMG_EXT = { png = true, jpg = true, jpeg = true, bmp = true, gif = true, pgm = true, webp = true }
+function ui.pick_image(o)
+  local home = gx.paths and gx.paths.home or "/home/reader"
+  local found, seen = {}, {}
+  local function scan(dir, depth)
+    if depth > 3 or #found >= 400 then return end
+    local list = gx.fs.list(dir) or {}
+    table.sort(list, function(a, b) return a.name:lower() < b.name:lower() end)
+    for _, e in ipairs(list) do
+      if e.name:sub(1, 1) ~= "." then
+        local p = dir .. "/" .. e.name
+        if e.dir then scan(p, depth + 1)
+        elseif IMG_EXT[(e.name:match("%.([%w]+)$") or ""):lower()] and not seen[p] then
+          seen[p] = true; found[#found + 1] = { path = p, name = e.name }
+        end
+      end
+    end
+  end
+  for _, d in ipairs({ "Pictures", "Downloads", "Sketches", "Screenshots" }) do scan(home .. "/" .. d, 1) end
+  scan(home, 3)
+  local W, H = ui.W, ui.H
+  local scr = ui.View{ x = 0, y = 0, w = W, h = H, bg = ui.WHITE }
+  scr:add(ui.Header{ title = o.title or "Choose a picture", subtitle = #found .. " pictures", back = function() ui.pop_screen() end })
+  if #found == 0 then
+    local Empty = ui.class(ui.View)
+    function Empty:draw_self()
+      S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+      S.text_wrap(60, self.y + 160, "No pictures yet. Copy pictures (PNG or JPEG) into the Pictures folder over USB, " ..
+        "FTP or KDE Connect, then come back here.", ui.font(30), W - 120, 6, 4, ui.DARK)
+    end
+    scr:add(Empty{ x = 0, y = 112, w = W, h = H - 112 })
+    ui.push_screen(scr)
+    return
+  end
+  local thumbs = {}
+  local cell = W // 3
+  local grid = scr:add(ui.Pager{ x = 0, y = 112, w = W, h = H - 112, cols = 3, item_h = cell + 50, items = found,
+    draw_item = function(p, it, x, y, w, h)
+      local t = thumbs[it.path]
+      if t == nil then
+        local img = gx.image.load(it.path)
+        t = img and img:fit(w - 24, w - 24) or false
+        thumbs[it.path] = t
+      end
+      if t then S.image(t, x + (w - t:width()) // 2, y + 12 + (w - 24 - t:height()) // 2)
+      else S.rrect_outline(x + 12, y + 12, w - 24, w - 24, 12, 2, ui.GRAY) end
+      S.text_ellipsis(x + 12, y + w - 4, it.name, ui.font(20), w - 24, ui.DARK)
+    end })
+  grid.press_item = function(p, it, x, y, w, h) S.rrect_outline(x + 4, y + 4, w - 8, h - 8, 14, 4, ui.BLACK) end
+  grid.on_item = function(p, it) ui.pop_screen(); if o.on_pick then o.on_pick(it.path) end end
+  ui.push_screen(scr)
+end
+
 -- ---------------------------------------------------------------- StatusCluster
 
 --[[ StatusCluster{ x, y, w, h, items = {"clock","wifi","light","battery"}, font_size=28,
@@ -292,22 +450,43 @@ ui.StatusCluster = StatusCluster
 
 function StatusCluster:init()
   ui.View.init(self)
+  if self.system then self.items = ui.topbar_items() end
   self.items = self.items or { "clock", "wifi", "light", "battery" }
   self.font_size = self.font_size or 28
   self.rects = {}
 end
 
+-- the width of one item (to fit them all: the gaps shrink when there are many)
+function StatusCluster:item_w(it, icon)
+  if it == "battery" then
+    local w = math.floor(icon * 1.33)
+    local sp = self.show_percent
+    if sp == nil then sp = gx.settings.get("ui.show_battery_percent") ~= false end
+    if sp then w = w + 10 + ui.font(self.font_size, true):width("100%") end
+    return w
+  elseif it == "clock" then return ui.font(self.font_size, false):width(gx.time.clock())
+  elseif it == "user" then return icon + 4 end
+  return icon
+end
+
 function StatusCluster:draw_self()
   local h = self.h
+  if self.system then self.items = ui.topbar_items() end
   S.fill(self.x, self.y, self.w, self.h, self.bg or ui.WHITE)
   local x = self.x + self.w
   local cy = self.y + h // 2
   self.rects = {}
   local icon = math.min(48, h - 24)
+  local need = 0
+  for _, it in ipairs(self.items) do need = need + self:item_w(it, icon) end
+  local gap = #self.items > 1 and math.max(14, math.min(34, (self.w - 10 - need) // (#self.items - 1))) or 34
   for i = #self.items, 1, -1 do
     local it = self.items[i]
     local x1 = x
-    if it == "battery" then
+    if it == "user" then
+      x = x - icon - 4
+      ui.draw_avatar(nil, x, cy - (icon + 4) // 2, icon + 4, 2)
+    elseif it == "battery" then
       local bat = gx.power.battery()
       local pct = bat and bat.percent or 0
       local bw, bh = math.floor(icon * 1.33), icon * 2 // 3
@@ -351,8 +530,8 @@ function StatusCluster:draw_self()
       x = x - fc:width(c)
       S.text(x, cy - fc:height() // 2, c, fc, ui.DARK)
     end
-    self.rects[#self.rects + 1] = { id = it, x = x - 18, w = x1 - x + 36 }
-    x = x - 34
+    self.rects[#self.rects + 1] = { id = it, x = x - gap // 2, w = x1 - x + gap }
+    x = x - gap
   end
   self.left = x
 end
@@ -366,6 +545,7 @@ function StatusCluster:on_tap(x)
         self:redraw("text")
       elseif r.id == "light" then ui.light_popover(a, function() self:redraw("text") end)
       elseif r.id == "battery" then ui.battery_popover(a)
+      elseif r.id == "user" then ui.user_popover(a)
       elseif r.id == "bell" then
         ui.notifications_panel(a)
         self:redraw("text")

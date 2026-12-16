@@ -37,6 +37,7 @@
 #include <glyphex/storage.h>
 #include <glyphex/users.h>
 #include <glyphex/lockscreen.h>
+#include <glyphex/screens.h>
 #include "mbedtls/platform_util.h"
 #include <glyphex/alarms.h>
 #include <glyphex/timezone.h>
@@ -643,7 +644,8 @@ void system_shutdown(const char *why)
     if (display_ok) {
         /* Last image: one full GC16 refresh (leaves every pixel settled and
          * DC-balanced), then wait until the panel is idle before cutting power. */
-        ui_message("Powered off", "GlyphexOS has shut down.", "Press the power button to start.");
+        if (screens_draw("off", "Powered off")) fb_refresh_sync(FB_FULL);      /* 0.11: the user's own */
+        else ui_message("Powered off", "GlyphexOS has shut down.", "Press the power button to start.");
         if (!fb_wait_idle(10000))
             LOGW("display still busy after 10 s");
     }
@@ -675,7 +677,8 @@ void system_restart(void)
     frontlight_off();
     powermon_shutdown();
     if (display_ok) {
-        ui_message("Restarting", "GlyphexOS is restarting.", NULL);
+        if (screens_draw("restart", "Restarting")) fb_refresh_sync(FB_FULL);
+        else ui_message("Restarting", "GlyphexOS is restarting.", NULL);
         fb_wait_idle(10000);
     }
     epdc_power_off_idle();
@@ -987,7 +990,7 @@ static void alarm_check(void)
 /* ------------------------------------------------------------ users: locks, switching, encryption */
 
 static struct {
-    volatile bool switch_req, lock_req, crypt_req;
+    volatile bool switch_req, lock_req, crypt_req, choose_req;
     char user[33];
     char secret[132];
     bool encrypt;
@@ -995,6 +998,9 @@ static struct {
 
 void system_users_switch(const char *name) { ksnprintf(upend.user, sizeof(upend.user), "%s", name); upend.switch_req = true; }
 void system_users_lock(void) { upend.lock_req = true; }
+/* 0.11: the top bar's user button: "who is reading?" (any app may ask: the
+ * lock screen itself guards every account) */
+void system_users_choose(void) { upend.choose_req = true; }
 void system_users_crypt(const char *name, const char *secret, bool on)
 {
     ksnprintf(upend.user, sizeof(upend.user), "%s", name);
@@ -1117,6 +1123,18 @@ static bool wake_guard(uint32_t slept_s)
 /* The session stops for a user change: true when the home manager must restart. */
 static bool handle_user_requests(void)
 {
+    if (upend.choose_req) {
+        upend.choose_req = false;
+        runtime_set_system_ui(true);
+        char who[33] = "";
+        int r = lockscreen_choose(who, sizeof(who));
+        runtime_set_system_ui(false);
+        LOGI("user chooser: %s%s", r == LS_UNLOCKED ? "chose " : r == LS_CANCEL ? "cancelled" : "closed", r == LS_UNLOCKED ? who : "");
+        if (r == LS_UNLOCKED && who[0] && strcmp(who, gx_user())) {
+            upend.switch_req = true;
+            ksnprintf(upend.user, sizeof(upend.user), "%s", who);
+        } else session_resume_top();
+    }
     if (upend.lock_req) {
         upend.lock_req = false;
         struct user_info cur;

@@ -3,6 +3,7 @@
  */
 #define LOG_TAG "lapi"
 #include "runtime_internal.h"
+#include <glyphex/screens.h>
 #include <glyphex/crash.h>
 #include <glyphex/paths.h>
 #include <glyphex/settings.h>
@@ -591,6 +592,31 @@ static int sy_set_user(lua_State *L)
     return 1;
 }
 
+/* gx.system.screen(which) -> { picture = path | nil, text = "" } (0.11): the
+ * user's own "sleep", "off", "restart" or "lock" screen.
+ * gx.system.set_screen_picture(which, path | nil) -> true | nil, err: the
+ * picture is copied (scaled, gray) to /etc/glyphex/screens; the system's own
+ * packages only (Settings > Customize). Texts are settings screens.<which>.text. */
+static int sy_screen(lua_State *L)
+{
+    const char *which = luaL_checkstring(L, 1);
+    char path[96], text[160];
+    lua_createtable(L, 0, 2);
+    if (screens_image_path(which, path, sizeof(path)) == 0) SETF_S("picture", path);
+    screens_text(which, text, sizeof(text));
+    SETF_S("text", text);
+    return 1;
+}
+static int sy_set_screen_picture(lua_State *L)
+{
+    struct gx_proc *p = proc_of(L);
+    if (!p->pkg.system) return fail(L, "only the system's own packages may do this");
+    char err[160] = "";
+    if (screens_set_image(luaL_checkstring(L, 1), luaL_optstring(L, 2, NULL), err, sizeof(err)) < 0) return fail(L, err);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
 /* gx.packages.uninstall(id, [delete_data]) -> true | nil, err
  * Removes an app installed in the user's folders (never a built-in one).
  * delete_data also deletes its ~/.local/share, ~/.config and ~/.cache folders. */
@@ -1107,7 +1133,7 @@ void lapi_open(lua_State *L, struct gx_proc *p)
     static const luaL_Reg system[] = {
         { "info", sy_info }, { "hardware", sy_hardware }, { "boot_menu", sy_boot_menu },
         { "home", sy_home }, { "set_home", sy_set_home }, { "background", sy_background },
-        { "set_user", sy_set_user }, { NULL, NULL } };
+        { "set_user", sy_set_user }, { "screen", sy_screen }, { "set_screen_picture", sy_set_screen_picture }, { NULL, NULL } };
     static const luaL_Reg tm[] = { { "now", tm_now }, { "valid", tm_valid }, { "localtime", tm_local },
                                    { "clock", tm_clock }, { "zones", tm_zones }, { NULL, NULL } };
     static const luaL_Reg books[] = {

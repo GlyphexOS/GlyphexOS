@@ -511,6 +511,15 @@ bool proc_wait_event(struct gx_proc *p, struct gx_event *ev, int timeout_ms)
             *ev = (struct gx_event){ .type = GXE_LIBRARY, .time = t };
             snprintf(ev->key, sizeof(ev->key), "%s", arg);
             return true;
+        } else if (!strcmp(cmd, "wake")) {
+            /* the reader woke from sleep (0.11: every app gets it, background ones too) */
+            *ev = (struct gx_event){ .type = GXE_WAKE, .time = t };
+            return true;
+        } else if (!strcmp(cmd, "resume")) {
+            /* "resume launch:<arg>": the app is opened again (from the background) */
+            *ev = (struct gx_event){ .type = GXE_RESUME, .time = t };
+            if (sscanf(line, "%*s %63s", arg) == 1) snprintf(ev->key, sizeof(ev->key), "%s", arg);
+            return true;
         } else if (!strcmp(cmd, "shot") && sscanf(line, "%*s %63s", arg) == 1) {
             screenshot(arg);
         } else {
@@ -597,6 +606,16 @@ int main(int argc, char **argv)
         void lockscreen_preview(int what);
         lockscreen_preview(atoi(l));
         screenshot("lock");
+        return 0;
+    }
+
+    if (!strcmp(argv[2], "--screen")) {
+        /* Preview the user's own sleep / off / restart screen (0.11): script line 1 = which */
+        char l[16] = "sleep";
+        if (fgets(l, sizeof(l), script)) l[strcspn(l, "\n")] = 0;
+        bool screens_draw(const char *which, const char *def_title);
+        if (!screens_draw(l, "Sleeping")) fprintf(stderr, "no custom %s screen\n", l);
+        screenshot("screen");
         return 0;
     }
 
@@ -719,4 +738,5 @@ const struct mount *vfs_mount_at(int index) { (void)index; return NULL; }
 /* the session's user actions (init.c on the device) */
 void system_users_switch(const char *name) { fprintf(stderr, "[sim] switch to user %s\n", name); }
 void system_users_lock(void) { fprintf(stderr, "[sim] lock now\n"); }
+void system_users_choose(void) { fprintf(stderr, "[sim] choose a user\n"); }
 void system_users_crypt(const char *name, const char *secret, bool on) { (void)secret; fprintf(stderr, "[sim] %s home of %s\n", on ? "encrypt" : "decrypt", name); }

@@ -527,7 +527,7 @@ menu_open = function()
                           style = "filled", font = ui.font(28, true) }
   back.on_tap = function() ui.close_overlay(ov); save_now(); gx.exit() end
   local status = ui.StatusCluster{ x = W // 2 + 20, y = 4, w = W // 2 - 20 - 20, h = TOP1 - 8,
-                                   items = { "clock", "bell", "wifi", "light", "battery" } }
+                                   system = true }
   -- row 2: five tools (the sleep timer is in the bottom bar)
   local tools = {}
   local function tool(label, icon, fn, active)

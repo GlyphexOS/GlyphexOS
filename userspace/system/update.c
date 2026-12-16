@@ -149,10 +149,14 @@ static void load_state(void)
 static uint32_t interval_s(void);
 static uint32_t last_attempt_ms;
 static bool first_tick_done;
+/* "Check now" with Wi-Fi off: asked for, Wi-Fi is being switched on. Shown as
+ * checking until there is an answer (not as the result of the last check). */
+static volatile bool user_check;
 
 void update_get(struct update_info *out)
 {
     *out = info;
+    if (user_check) out->state = UPD_CHECKING;
     ksnprintf(out->current, sizeof(out->current), "%s", GLYPHEX_VERSION);
     out->next_check_s = -1;
     if (settings_get_int("system.update_auto", 1) && first_tick_done) {
@@ -165,6 +169,8 @@ void update_get(struct update_info *out)
 static void add_waiting_notice(const char *id, const char *level, const char *title, const char *body,
                                const char *action);
 
+static void forget_update_notices(void);
+
 static void notify_available(void)
 {
     char title[96], body[400];
@@ -175,6 +181,7 @@ static void notify_available(void)
     ksnprintf(body, sizeof(body), "%s%s%s%s%s", info.backup ? "Back up your files before installing it. " : "",
               info.notice, info.notice[0] ? " " : "", info.notice[0] ? "" : info.notes,
               info.notice[0] || info.notes[0] ? " Tap for details." : "Tap to see what is new and update.");
+    notify_clear_action("org.glyphex.system", "system:update");      /* one update notification at a time */
     notify_post("org.glyphex.system", "GlyphexOS", title, body, "system:update");
     /* the home manager shows releases that matter in a banner as well */
     if (critical || info.backup || info.notice[0]) {
@@ -476,6 +483,25 @@ static void add_waiting_notice(const char *id, const char *level, const char *ti
     session_broadcast(&ev);
 }
 
+/* Update notifications that no longer say anything true: "available" or
+ * "ready to install" for this version or an older one (after the update was
+ * installed, 0.10 and before kept "ready to install" in the list, unread),
+ * and the home screen banner of such a release. */
+static void forget_update_notices(void)
+{
+    notify_clear_action("org.glyphex.system", "system:update");
+    nlock();
+    load_waiting();
+    bool any = false;
+    for (int i = 0; i < nwaiting; i++)
+        if (!strncmp(waiting[i].id, "release-", 8) && version_compare(waiting[i].id + 8, GLYPHEX_VERSION) <= 0) {
+            memmove(waiting + i, waiting + i + 1, sizeof(waiting[0]) * (size_t)(nwaiting - i - 1));
+            nwaiting--; i--; any = true;
+        }
+    if (any) save_waiting();
+    nunlock();
+}
+
 int update_notices(struct update_notice *out, int max)
 {
     nlock();
@@ -675,6 +701,7 @@ static void apply_info(const char *body, const char *request_url, bool by_user)
         info.state = UPD_UP_TO_DATE;
         info.error[0] = 0;
         LOGI("up to date (%s, latest %s)", GLYPHEX_VERSION, info.latest);
+        forget_update_notices();
     } else if (min[0] && version_compare(GLYPHEX_VERSION, min) < 0) {
         info.state = UPD_FAILED;
         ksnprintf(info.error, sizeof(info.error), "GlyphexOS %s needs %s or newer first: flash it from a computer.",
@@ -717,7 +744,14 @@ static int fetch_info(bool by_user)
 static void check_task(void *arg)
 {
     bool by_user = (bool)(uintptr_t)arg;
-    fetch_info(by_user);
+    /* 0.11: "Check now" gets the notification too (automatic checks: once per
+     * version, in apply_info). Here and not in apply_info: a download also looks
+     * at the release again and must not announce it once more. */
+    if (fetch_info(by_user) == 0 && by_user && (info.state == UPD_AVAILABLE || info.state == UPD_READY)) {
+        notified_version_hash = hash32(info.latest);
+        notify_available();
+        save_state();
+    }
     if (!by_user || settings_get_int("update.apps", 1)) {
         if (settings_get_int("update.apps", 1)) check_app_updates(by_user);
         check_notices();
@@ -774,8 +808,17 @@ static uint32_t interval_s(void)
     return (uint32_t)(h < 1 ? 1 : h) * 3600u;
 }
 
+static void user_check_failed(const char *why)
+{
+    if (!user_check) return;
+    user_check = false;
+    info.state = UPD_FAILED;
+    ksnprintf(info.error, sizeof(info.error), "%s", why);
+}
+
 static void job_end(const char *why)
 {
+    user_check_failed("Could not connect to Wi-Fi.");
     if (job_wifi) {
         job_wifi = false;
         info.wifi_for_check = false;
@@ -810,6 +853,7 @@ int update_request_check(void)
         info.state = UPD_FAILED;
         return -1;
     }
+    user_check = true;
     force_check = true;                    /* update_tick switches Wi-Fi on for it */
     return 0;
 }
@@ -893,7 +937,9 @@ void update_tick(void)
     case J_WAIT_WIFI:
         if (https_online() && time_wallclock_valid()) {
             LOGI("background check: online after %lu ms", (unsigned long)(now - job_since_ms));
-            if (update_check(false) == 0) job = J_CHECKING; else job_end("could not start");
+            bool by_user = user_check && !want_download;
+            user_check = false;
+            if (update_check(by_user) == 0) job = J_CHECKING; else job_end("could not start");
         } else if (now - job_since_ms > WIFI_WAIT_MS) {
             LOGW("background check: not online after %u s (saved networks out of reach?)", WIFI_WAIT_MS / 1000);
             job_end("gave up");
@@ -921,6 +967,7 @@ void update_tick(void)
     }
     bool forced = force_check;
     force_check = false;
+    if (busy) user_check = false;          /* a check is running already: its answer counts */
     if (busy || (!forced && !settings_get_int("system.update_auto", 1))) { wake_pending = false; return; }
     bool due = now - last_attempt_ms >= interval_s() * 1000u;
     if (due && info.last_check && time_wallclock_valid() &&
@@ -941,12 +988,15 @@ void update_tick(void)
     if (!due) return;
     last_attempt_ms = now;
     if (session_sleeping() || usbms_state() == USBC_HOST || (!forced && !battery_ok())) {
+        user_check_failed("Not possible now: unplug the USB cable and try again.");
         LOGI("automatic check skipped (%s)", session_sleeping() ? "asleep" : !battery_ok() ? "battery low" : "USB");
         return;
     }
     if (https_online()) {
         if (!time_wallclock_valid()) { job = J_WAIT_WIFI; job_since_ms = now; return; }
-        if (update_check(false) == 0) job = J_CHECKING;
+        bool by_user = user_check && !want_download;
+        user_check = false;
+        if (update_check(by_user) == 0) job = J_CHECKING;
         return;
     }
     struct wifi_status w;
@@ -957,10 +1007,11 @@ void update_tick(void)
         LOGI("automatic check skipped: %s", w.enabled ? "Wi-Fi is on but not connected" :
              strcmp(mode, "auto") ? "Wi-Fi is off (setting update.wifi)" : !w.hardware ? "no Wi-Fi hardware" :
              "no saved Wi-Fi network");
+        user_check_failed("Connect to Wi-Fi to check for updates.");
         return;
     }
     LOGI("automatic check: switching Wi-Fi on for it");
-    if (wifi_background_on() < 0) return;
+    if (wifi_background_on() < 0) { user_check_failed("Could not switch Wi-Fi on."); return; }
     job_wifi = true;
     info.wifi_for_check = true;
     job = J_WAIT_WIFI;
@@ -1016,6 +1067,7 @@ static void download_task(void *arg)
             LOGI("GlyphexOS %s downloaded and verified (%lld bytes)", info.latest, (long long)dl_req.done);
             char t[96];
             ksnprintf(t, sizeof(t), "GlyphexOS %s is ready to install", info.latest);
+            notify_clear_action("org.glyphex.system", "system:update");   /* replaces "is available" */
             notify_post("org.glyphex.system", "GlyphexOS", t,
                         "Tap to install it. It takes a minute and the reader restarts.", "system:update");
             goto out;
@@ -1429,6 +1481,7 @@ void update_boot_notice(void)
     ksnprintf(ver, sizeof(ver), "%.*s", (int)strcspn(to, "\n"), to);
     if (!ver[0]) ksnprintf(ver, sizeof(ver), "%s", GLYPHEX_VERSION);
     LOGI("updated from %s to %s", from[0] ? from : "?", ver);
+    forget_update_notices();
     /* "What's new" for the home manager (shown once, then update_whats_new_done) */
     if (settings_get_int("update.whats_new", 1)) {
         char w[80];

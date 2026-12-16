@@ -151,11 +151,53 @@ end
 
 -- ---------------------------------------------------------------- drawing
 
+-- ---------------------------------------------------------------- wallpaper (0.11)
+
+-- Settings > Customize > Wallpaper: a picture behind the apps, lightened
+-- (ui.wallpaper_fade %) so names stay readable. Made once per change.
+local wall, wall_key
+local function wallpaper()
+  local path = gx.settings.get("ui.wallpaper") or ""
+  local fade = tonumber(gx.settings.get("ui.wallpaper_fade")) or 60
+  local key = path .. "@" .. fade
+  if key ~= wall_key then
+    wall_key, wall = key, false
+    if path ~= "" then
+      local img = gx.image.load(path)
+      local c = img and img:cover(A.CONTENT.w, A.CONTENT.h)
+      if c then c:fade(fade); wall = c end
+    end
+  end
+  return wall or nil
+end
+
+-- the background of a part of the Apps page: the wallpaper's piece, or white
+local function paint_bg(x, y, w, h)
+  local wp = not open_folder and wallpaper()          -- a folder's own page stays white
+  if wp then
+    local part = wp:crop(x - A.CONTENT.x, y - A.CONTENT.y, w, h)
+    if part then S.image(part, x, y) return end
+  end
+  S.fill(x, y, w, h, ui.WHITE)
+end
+
+function M.on_wallpaper()
+  wall_key = nil
+  if A and A.current_module() == M and ui.screen_depth() == 0 then M.reload() end
+end
+
 local function draw_label(text, sub, x, y, w, gray)
   if not conf.labels then return end
   local s = sz()
   local f = ui.font(s.font, true)
   local name_w = math.min(f:width(text), w - 24)
+  local on_wall = not open_folder and wallpaper()
+  if on_wall then                                    -- readable over the wallpaper
+    local fs = ui.font(22, false)
+    local lh = f:height() + ((sub and conf.size == "large") and (fs:height() + 4) or 0)
+    local bw = math.max(name_w, sub and conf.size == "large" and fs:width(sub) or 0) + 24
+    S.rrect(x + (w - bw) // 2, y - 4, bw, lh + 8, 12, ui.WHITE)
+  end
   S.text_ellipsis(x + (w - name_w) // 2, y, text, f, w - 24, gray and ui.GRAY or ui.BLACK)
   if sub and conf.size == "large" then
     local fs = ui.font(22, false)
@@ -167,10 +209,11 @@ local function draw_app(it, x, y, w, h, pressed)
   local p = it.p
   local s = sz()
   local ICON = s.icon
-  S.fill(x, y, w, h, ui.WHITE)
+  paint_bg(x, y, w, h)
   local ix, iy = x + (w - ICON) // 2, y + (conf.labels and 24 or (h - ICON) // 2)
   if pressed then S.rrect(x + 10, y + 8, w - 20, h - 16, 24, ui.LIGHT) end
   if moving == it.key then S.rrect_outline(x + 8, y + 6, w - 16, h - 12, 24, 4, ui.BLACK) end
+  if not open_folder and wallpaper() and not pressed then S.rrect(ix - 10, iy - 10, ICON + 20, ICON + 20, ICON // 5 + 6, ui.WHITE) end
   local ic = icon_of(p, ICON)
   if ic then
     S.image(ic, ix + (ICON - ic:width()) // 2, iy + (ICON - ic:height()) // 2, p.valid and nil or ui.GRAY)
@@ -186,7 +229,7 @@ end
 local function draw_folder(it, x, y, w, h, pressed)
   local s = sz()
   local ICON = s.icon
-  S.fill(x, y, w, h, ui.WHITE)
+  paint_bg(x, y, w, h)
   local ix, iy = x + (w - ICON) // 2, y + (conf.labels and 24 or (h - ICON) // 2)
   if pressed then S.rrect(x + 10, y + 8, w - 20, h - 16, 24, ui.LIGHT) end
   if moving == it.key then S.rrect_outline(x + 8, y + 6, w - 16, h - 12, 24, 4, ui.BLACK) end
@@ -400,7 +443,7 @@ local HEAD_H = 84
 
 local Head = ui.class(ui.View)
 function Head:draw_self()
-  S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+  paint_bg(self.x, self.y, self.w, self.h)
   local f, fb = ui.font(26), ui.font(26, true)
   local bh, by = self.h - 28, self.y + 14
   self.zones = {}
@@ -458,6 +501,7 @@ local function make_pager(x, y, w, h, items, folder)
   local item_h = conf.labels and s.h or (s.icon + 60)
   local p = ui.Pager{ x = x + 16, y = y, w = w - 32, h = h, cols = s.cols, item_h = item_h,
                       items = items, draw_item = draw_entry, page = folder and 1 or M.page or 1 }
+  if not folder and wallpaper() then p.paint_bg = paint_bg end
   p.press_item = function(pg, it, cx, cy, cw, ch) draw_entry(pg, it, cx, cy, cw, ch, 0, true) end
   p.on_item = function(pg, it)
     if not folder then M.page = pg.page end
@@ -503,7 +547,8 @@ local function build()
   local by_id = sync()
   save()
   local items = entries(by_id)
-  M.view = ui.View{ x = c.x, y = c.y, w = c.w, h = c.h, bg = ui.WHITE }
+  M.view = ui.View{ x = c.x, y = c.y, w = c.w, h = c.h, bg = not wallpaper() and ui.WHITE or nil }
+  if wallpaper() then function M.view:draw_self() paint_bg(self.x, self.y, self.w, self.h) end end
   if #items == 0 then
     M.view:add(Empty{ x = c.x, y = c.y, w = c.w, h = c.h })
     pager = nil

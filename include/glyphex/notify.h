@@ -29,6 +29,7 @@ bool     notify_get(uint32_t id, struct notification *out);
 int      notify_unread(void);
 void     notify_mark_read(const uint32_t *ids, int n);         /* n < 0: all */
 void     notify_clear(uint32_t id);                           /* 0: all */
+int      notify_clear_action(const char *app, const char *action);   /* app NULL: any app; returns the number removed */
 void     notify_flush(bool force);                            /* save if changed (periodic / shutdown) */
 int      notify_proc(char *b, size_t n);                      /* /proc/notifications */
 

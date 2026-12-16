@@ -554,6 +554,86 @@ local function insert_pasted(edit, text)
   edit:insert(text)
 end
 
+-- ---------------------------------------------------------------- emoji
+
+-- the last emoji picked, newest first (shared by every app of this user)
+local RECENT = "/home/reader/.local/share/glyphex/emoji-recent.txt"
+local function recent_emoji()
+  local t = {}
+  for e in ((gx.fs.read(RECENT)) or ""):gmatch("[^\n]+") do t[#t + 1] = e end
+  return t
+end
+local function remember_emoji(e)
+  local t = { e }
+  for _, x in ipairs(recent_emoji()) do if x ~= e and #t < 32 then t[#t + 1] = x end end
+  gx.fs.mkdir("/home/reader/.local/share/glyphex")
+  gx.fs.write(RECENT, table.concat(t, "\n") .. "\n")
+end
+
+--[[ ui.emoji_picker{ on_pick = fn(emoji) }: a screen of emoji by category
+     (Recent first), page by page; a tap picks one and closes the screen. The
+     emoji button next to Paste in ui.edit_text opens it. ]]
+function ui.emoji_picker(o)
+  local W, H = ui.W, ui.H
+  local ok, cats = pcall(require, "emoji_list")
+  if not ok or type(cats) ~= "table" then ui.toast("No emoji on this system") return end
+  local list = {}
+  local rec = recent_emoji()
+  if #rec > 0 then list[1] = { name = "Recent", table.unpack(rec) } end
+  for _, c in ipairs(cats) do list[#list + 1] = c end
+  local scr = ui.View{ x = 0, y = 0, w = W, h = H, bg = ui.WHITE }
+  scr:add(ui.Header{ title = "Emoji", back = function() ui.pop_screen() end })
+  local TOP = 112
+  local cur = 1
+  -- the categories: two rows of tabs
+  local Tabs = ui.class(ui.View)
+  local per_row = math.ceil(#list / 2)
+  function Tabs:draw_self()
+    S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+    local tw = self.w // per_row
+    local f, fb = ui.font(22), ui.font(22, true)
+    for i, c in ipairs(list) do
+      local r, col = (i - 1) // per_row, (i - 1) % per_row
+      local x, y = self.x + col * tw, self.y + r * 70
+      local sel = i == cur
+      if sel then S.rrect(x + 4, y + 8, tw - 8, 54, 27, ui.BLACK) end
+      local ff = sel and fb or f
+      S.text_ellipsis(x + 4 + math.max(0, (tw - 8 - ff:width(c.name)) // 2), y + 8 + (54 - ff:height()) // 2, c.name, ff,
+        tw - 8, sel and ui.WHITE or ui.BLACK)
+    end
+    S.fill(self.x, self.y + self.h - 2, self.w, 2, ui.BLACK)
+  end
+  local tabs = scr:add(Tabs{ x = 0, y = TOP, w = W, h = 146 })
+  local grid
+  local function items_of(c)
+    local t = {}
+    for _, e in ipairs(c) do t[#t + 1] = { e = e } end
+    return t
+  end
+  local fe = ui.font(64)
+  grid = scr:add(ui.Pager{ x = 0, y = TOP + 146, w = W, h = H - TOP - 146, item_h = 128, cols = 8, items = items_of(list[1]),
+    draw_item = function(p, it, x, y, w, h)
+      S.text(x + (w - fe:width(it.e)) // 2, y + (h - fe:height()) // 2, it.e, fe, ui.BLACK)
+    end })
+  grid.press_item = function(p, it, x, y, w, h) S.rrect_outline(x + 6, y + 6, w - 12, h - 12, 16, 3, ui.BLACK) end
+  grid.on_item = function(p, it)
+    remember_emoji(it.e)
+    ui.pop_screen()
+    if o and o.on_pick then o.on_pick(it.e) end
+  end
+  function tabs:on_tap(x, y)
+    local tw = self.w // per_row
+    local i = ((y - self.y) // 70) * per_row + (x - self.x) // tw + 1
+    if list[i] and i ~= cur then
+      cur = i
+      grid.page = 1
+      grid:set_items(items_of(list[i]))
+      scr:redraw("text")
+    end
+  end
+  ui.push_screen(scr)
+end
+
 -- Paste into a TextEdit: the current clipboard text.
 local function paste_into(edit)
   local text = gx.clipboard.get()
@@ -599,7 +679,7 @@ function ui.edit_text(o)
     S.fill(0, 0, W, BAR, ui.WHITE)
     S.fill(0, BAR - 2, W, 2, ui.BLACK)
     local f = ui.font(34, true)
-    S.text_ellipsis(220, (BAR - f:height()) // 2, o.title or "", f, W - 440 - 112)
+    S.text_ellipsis(220, (BAR - f:height()) // 2, o.title or "", f, W - 440 - (o.mask and 112 or 224))
   end
   screen:add(Bar{ x = 0, y = 0, w = W, h = BAR })
   local cancel = screen:add(ui.Button{ x = 24, y = 18, w = 180, h = BAR - 36, label = "Cancel" })
@@ -608,6 +688,9 @@ function ui.edit_text(o)
   -- Paste: the clipboard (a tap pastes the newest, holding it lists older ones)
   local paste = screen:add(ui.Button{ x = W - 24 - 180 - 16 - 96, y = 18, w = 96, h = BAR - 36, label = "",
                                      icon = ui.icon("paste", 44) })
+  -- Emoji (0.11): a picker by category, like the clipboard button next to it
+  local emoji = not o.mask and screen:add(ui.Button{ x = W - 24 - 180 - 2 * (16 + 96), y = 18, w = 96, h = BAR - 36,
+                                                     label = "", icon = ui.icon("emoji", 44) })
   local top = BAR + 24
   local extra_h = o.extra_h or 0
   if o.extra then o.extra(screen, { x = 0, y = top, w = W, h = extra_h }); top = top + extra_h end
@@ -655,6 +738,7 @@ function ui.edit_text(o)
   cancel.on_tap = function() finish(false) end
   done.on_tap = try_done
   paste.on_tap = function() paste_into(edit) end
+  if emoji then emoji.on_tap = function() ui.emoji_picker{ on_pick = function(e) edit:insert(e) end } end end
   paste.on_long_press = function() ui.text_menu(edit, paste) end
   local enter_done = not multiline or o.enter_sends
   local kb

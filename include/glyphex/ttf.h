@@ -51,6 +51,7 @@ struct tfont *ttf_font(struct tface *face, float px, unsigned synth, int darken)
 void  ttf_font_free(struct tfont *f);
 float ttf_px(const struct tfont *f);
 bool  ttf_has(const struct tfont *f, uint32_t codepoint);   /* in this face (not the fallback) */
+bool  ttf_has_any(struct tfont *f, uint32_t codepoint);    /* this face or a fallback (emoji, symbols) */
 int   ttf_ascent(const struct tfont *f);       /* px, rounded */
 int   ttf_descent(const struct tfont *f);
 int   ttf_line_gap(const struct tfont *f);

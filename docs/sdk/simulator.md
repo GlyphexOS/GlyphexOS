@@ -8,7 +8,7 @@ simulated: the battery reads 58 % and the display "refreshes" instantly.
 ```bash
 make sim                                     # -> build/sim/gxsim
 tools/sim/mksysroot.py build/sim/sysroot     # rootfs + bundled packages + your stock books
-build/sim/gxsim <sysroot> <package.gxa> <script.txt> <screenshot-dir>
+build/sim/gxsim <sysroot> <package.gxa> <script.txt> <screenshot-dir> [arg]   # arg: gx.package.arg ("background")
 build/sim/gxsim <sysroot> --bootmenu <text.txt> <dir>    # boot menu preview
 ```
 
@@ -32,6 +32,8 @@ One command per line, `#` for comments:
 | `shot <name>` | write `<dir>/<name>.pgm` |
 | `library files` | send a `library` event (what the FTP server sends after uploads) |
 | `sh <command>` | run a host shell command (e.g. copy a book into the sysroot) |
+| `wake` | the reader woke from sleep (`on_wake`) |
+| `resume launch:<arg>` | the app is opened again (from the background); `<arg>` as in `gx.package.arg` |
 
 Wi-Fi goes through the same states as on the device in simulated time:
 switching on takes ~0.8 s, a scan ~1.8 s, connecting ~2.5 s (with the

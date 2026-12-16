@@ -70,7 +70,7 @@ function ui.notifications_panel(anchor)
   local ov
   local rects = {}
   local function draw(r)
-    S.fill(r.x, r.y, r.w, r.h, ui.WHITE)
+    S.rrect(r.x, r.y, r.w, r.h, 20, ui.WHITE)          -- inside the rounded frame (a square fill cut its corners)
     S.text(r.x + 30, r.y + (head - fb:height()) // 2, "Notifications", ui.font(32, true))
     if #list > 0 then
       local t = "Clear all"
@@ -170,6 +170,8 @@ local function close_banner()
   banner_timer = nil
 end
 
+ui.close_banner = close_banner
+
 function ui.notify_banner(id)
   if ui.no_banners or not gx.notify then return end
   local n = gx.notify.get(id)
@@ -226,8 +228,30 @@ local function in_root(v)
   return walk(root)
 end
 
+-- A notification that arrives while a screen of the system is up (the lock
+-- screen after a wake, the update screen) gets no banner then: it would be drawn late, over whatever is there, or stay
+-- half-drawn (0.10 did that after waking with a PIN). The newest of them is
+-- shown when the app is back (ui.on_resume_banner, from the resume event).
+-- With another app in front (ui.paused) that app shows it, so nothing is held.
+ui.paused = (gx.package and gx.package.arg) == "background"
+local held
+function ui.on_resume_banner()
+  if not held then return end
+  local id = held
+  held = nil
+  ui.after(600, function()
+    local n = gx.notify.get(id)
+    if n and not n.read then ui.notify_banner(id) end
+  end)
+end
+
 function ui.on_notify_event(ev)
-  if ev.key == "new" and ev.id and ev.id > 0 then ui.notify_banner(ev.id) end
+  if ev.key == "new" and ev.id and ev.id > 0 then
+    if ui.paused then held = nil
+    elseif S.foreground and not S.foreground() then held = ev.id
+    else ui.notify_banner(ev.id) end
+  end
+  if ev.key == "cleared" and held and gx.notify and not gx.notify.get(held) then held = nil end
   for c in pairs(clusters) do
     if not c.hidden and in_root(c) then c:draw() ui.request_refresh("fast") end
   end

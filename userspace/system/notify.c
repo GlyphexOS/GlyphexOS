@@ -227,6 +227,25 @@ void notify_clear(uint32_t id)
     announce("cleared", id);
 }
 
+/* Remove every notification of an app with this action (0.11: an update that
+ * is installed, or replaced by a newer one, must not stay in the list as
+ * "ready to install"). Returns how many went. */
+int notify_clear_action(const char *app, const char *action)
+{
+    load();
+    int gone = 0;
+    kmutex_lock(&lock);
+    for (int i = 0; i < count; i++) {
+        if (strcmp(ring[i].action, action) || (app && strcmp(ring[i].app, app))) continue;
+        memmove(&ring[i], &ring[i + 1], sizeof(ring[0]) * (size_t)(count - i - 1));
+        count--; i--; gone++;
+    }
+    if (gone) changed();
+    kmutex_unlock(&lock);
+    if (gone) { LOGI("%d old notification(s) \"%s\" removed", gone, action); announce("cleared", 0); }
+    return gone;
+}
+
 int notify_proc(char *b, size_t n)
 {
     load();

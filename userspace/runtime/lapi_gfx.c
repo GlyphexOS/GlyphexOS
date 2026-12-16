@@ -8,6 +8,8 @@
 #include "runtime_internal.h"
 #include <glyphex/fb.h>
 #include <glyphex/gfx.h>
+#include <glyphex/users.h>
+#include <glyphex/screens.h>
 #include <glyphex/ttf.h>
 #include <glyphex/zip.h>
 #include <glyphex/packages.h>
@@ -396,9 +398,34 @@ static int i_invert(lua_State *L)
     return 0;
 }
 
+/* img:fade(strength) (0.11): lighten in place towards white, strength 0..100
+ * (a wallpaper behind icons and text: 70 keeps the picture, text stays readable).
+ * Transparency is flattened onto white first. */
+static int i_fade(lua_State *L)
+{
+    struct gfx_image *im = check_image(L, 1);
+    int k = (int)CLAMP(luaL_optinteger(L, 2, 70), 0, 100);
+    for (size_t i = 0; i < (size_t)im->w * im->h; i++) {
+        int g = im->gray[i];
+        if (im->alpha) g = 255 - (255 - g) * im->alpha[i] / 255;
+        im->gray[i] = (uint8_t)(g + (255 - g) * k / 100);
+    }
+    free(im->alpha);
+    im->alpha = NULL;
+    return 0;
+}
+/* img:cover(w, h) (0.11) -> new image exactly w x h: scaled to fill, the middle kept */
+static int i_cover(lua_State *L)
+{
+    struct gfx_image *out = gfx_image_cover(check_image(L, 1), (int)luaL_checkinteger(L, 2), (int)luaL_checkinteger(L, 3));
+    if (!out) return 0;
+    return lapi_push_image(L, out);
+}
+
 static const luaL_Reg image_methods[] = {
     { "width", i_width }, { "height", i_height }, { "scale", i_scale }, { "fit", i_fit }, { "crop", i_crop },
-    { "bounds", i_bounds }, { "invert", i_invert }, { "save", i_save }, { "rotate", i_rotate }, { NULL, NULL },
+    { "bounds", i_bounds }, { "invert", i_invert }, { "save", i_save }, { "rotate", i_rotate },
+    { "fade", i_fade }, { "cover", i_cover }, { NULL, NULL },
 };
 
 /* gx.image.load(path): "pkg:name" loads from the package archive. */
@@ -572,6 +599,19 @@ static int s_image(lua_State *L)
     return 1;
 }
 
+/* gx.screen.image_round(img, x, y, size, [ring]) (0.11): the picture as a
+ * disc of diameter size at (x, y) (users' pictures); the image should be
+ * size x size (img:fit). ring: a black ring of that thickness. */
+static int s_image_round(lua_State *L)
+{
+    struct gfx_image *img = check_image(L, 1);
+    DRAW_GUARD();
+    int x = IARG(2), y = IARG(3), d = IARG(4), ring = (int)luaL_optinteger(L, 5, 0);
+    users_avatar_draw(img, x + d / 2, y + d / 2, d / 2, ring);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
 static enum fb_refresh_kind kind_arg(lua_State *L, int i)
 {
     static const char *const names[] = { "fast", "text", "full", "typing", "clean", NULL };
@@ -629,7 +669,7 @@ static const luaL_Reg screen_funcs[] = {
     { "invert", s_invert }, { "set_invert", s_set_invert }, { "rect", s_rect }, { "rrect", s_rrect }, { "rrect_outline", s_rrect_outline }, { "line", s_line },
     { "circle", s_circle }, { "triangle", s_triangle }, { "text", s_text },
     { "text_ellipsis", s_text_ellipsis }, { "text_wrap", s_text_wrap }, { "image", s_image },
-    { "refresh", s_refresh }, { "refresh_sync", s_refresh_sync }, { "foreground", s_foreground },
+    { "refresh", s_refresh }, { "refresh_sync", s_refresh_sync }, { "foreground", s_foreground }, { "image_round", s_image_round },
     { "set_viewport", s_set_viewport }, { "viewport", s_viewport },
     { "peek", s_peek }, { "capture", s_capture }, { "save", s_save }, { NULL, NULL },
 };

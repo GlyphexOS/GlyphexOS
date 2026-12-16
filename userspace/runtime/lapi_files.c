@@ -26,6 +26,8 @@
 #include <glyphex/time.h>
 #include <glyphex/handlers.h>
 #include <glyphex/notify.h>
+#include <glyphex/runtime.h>
+#include <glyphex/kernel.h>
 #include <glyphex/packages.h>
 #include <glyphex/vfs.h>
 #include <glyphex/kprintf.h>
@@ -410,6 +412,7 @@ static int al_next(lua_State *L)
 
 void system_users_switch(const char *name);
 void system_users_lock(void);
+void system_users_choose(void);
 void system_users_crypt(const char *name, const char *secret, bool on);
 
 static bool privileged(lua_State *L)
@@ -430,6 +433,8 @@ static void push_user(lua_State *L, const struct user_info *u)
     SETF_S("name", u->name); SETF_S("display", u->display); SETF_S("lock", users_lock_name(u->lock));
     SETF_B("encrypted", u->encrypted); SETF_B("admin", u->admin); SETF_B("current", u->current);
     SETF_B("unlocked", u->unlocked); SETF_B("converting", u->converting); SETF_I("created", u->created);
+    char ap[96];
+    if (users_avatar_path(u->name, ap, sizeof(ap)) == 0) SETF_S("avatar", ap);     /* 0.11: the picture's file */
 }
 
 static int us_list(lua_State *L)
@@ -466,7 +471,28 @@ static int us_remove(lua_State *L)
 {
     NEED_SYSTEM();
     char err[160] = "";
-    return ok_or_err(L, users_remove(luaL_checkstring(L, 1), luaL_optstring(L, 2, ""), err, sizeof(err)), err);
+    const char *name = luaL_checkstring(L, 1);
+    int r = users_remove(name, luaL_optstring(L, 2, ""), err, sizeof(err));
+    if (r == 0) { char e2[8]; users_avatar_set(name, NULL, e2, sizeof(e2)); }
+    return ok_or_err(L, r, err);
+}
+/* gx.users.set_avatar(name, picture_path | nil) -> true | nil, err (0.11).
+ * The system's packages for anyone; other packages only for the user who is
+ * signed in (a profile picture in an app's settings). */
+static int us_set_avatar(lua_State *L)
+{
+    const char *name = luaL_checkstring(L, 1);
+    if (!privileged(L) && strcmp(name, gx_user())) {
+        lua_pushnil(L); lua_pushstring(L, "only for the user who is signed in"); return 2;
+    }
+    char err[160] = "";
+    int r = users_avatar_set(name, luaL_optstring(L, 2, NULL), err, sizeof(err));
+    if (r == 0) {
+        struct gx_event ev = { .type = GXE_SETTING, .time = uptime_ms() };
+        ksnprintf(ev.key, sizeof(ev.key), "users.avatar");               /* top bars redraw the picture */
+        session_broadcast(&ev);
+    }
+    return ok_or_err(L, r, err);
 }
 /* gx.users.set_lock(name, old_secret, "pin"|"password"|"none", new_secret) */
 static int us_set_lock(lua_State *L)
@@ -502,6 +528,11 @@ static int us_recovery(lua_State *L)
 }
 static int us_switch(lua_State *L) { NEED_SYSTEM(); system_users_switch(luaL_checkstring(L, 1)); lua_pushboolean(L, 1); return 1; }
 static int us_lock(lua_State *L) { NEED_SYSTEM(); system_users_lock(); lua_pushboolean(L, 1); return 1; }
+/* gx.users.choose(): the system's "who is reading?" screen (0.11, top bar). Not
+ * privileged: switching still needs the other user's PIN or password. */
+static int us_choose(lua_State *L) { system_users_choose(); lua_pushboolean(L, 1); return 1; }
+/* gx.users.lock_now(): lock the reader (the lock screen of the user signed in), from any app's top bar */
+static int us_lock_now(lua_State *L) { system_users_lock(); lua_pushboolean(L, 1); return 1; }
 /* gx.users.encrypt(name, secret, on): the system encrypts or decrypts the home (its own screen) */
 static int us_encrypt(lua_State *L)
 {
@@ -630,7 +661,7 @@ void lapi_files_open(lua_State *L)
         { "list", us_list }, { "current", us_current }, { "create", us_create }, { "remove", us_remove },
         { "set_lock", us_set_lock }, { "set_display", us_set_display }, { "verify", us_verify },
         { "recovery_key", us_recovery }, { "switch", us_switch }, { "lock", us_lock }, { "encrypt", us_encrypt },
-        { "setup", us_setup }, { "secret_ok", us_secret_ok }, { NULL, NULL } };
+        { "setup", us_setup }, { "secret_ok", us_secret_ok }, { "set_avatar", us_set_avatar }, { "choose", us_choose }, { "lock_now", us_lock_now }, { NULL, NULL } };
     luaL_newlib(L, us);
     lua_setfield(L, -2, "users");
 }
