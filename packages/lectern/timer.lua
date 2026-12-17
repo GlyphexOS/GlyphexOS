@@ -24,7 +24,9 @@ do
   local t = gx.fs.read("timer.txt")
   for line in (t or ""):gmatch("[^\n]+") do
     local k, v = line:match("^([%w_]+)=(.*)$")
-    if k then own[k] = v == "true" and true or v == "false" and false or tonumber(v) or v end
+    if k then
+      if v == "true" or v == "false" then own[k] = v == "true" else own[k] = tonumber(v) or v end
+    end
   end
 end
 local function P(k, d)

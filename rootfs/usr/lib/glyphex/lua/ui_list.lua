@@ -216,7 +216,7 @@ function ui.choose(o)
 end
 
 function ui.confirm(o)
-  ui.dialog{ title = o.title, text = o.text, buttons = { { label = o.cancel or tr("Cancel") },
+  ui.dialog{ title = o.title, text = o.text, buttons = { { label = o.cancel or tr("Cancel"), on_tap = o.on_cancel },
     { label = o.ok or tr("OK"), on_tap = function() if o.on_ok then o.on_ok() end end } } }
 end
 

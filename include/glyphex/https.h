@@ -14,6 +14,7 @@
 #include <stdint.h>
 
 struct https_req {
+    char        answer[2048];    /* out: the header lines of the (last) answer */
     const char *url;
     const char *to_file;         /* write the body here (via <file>.part + rename), or */
     char       *body;            /* ... into memory: malloc'ed, NUL-terminated (free it) */
@@ -51,7 +52,9 @@ bool https_online(void);
  * https_job_status() copies out the state; the job is freed by
  * https_job_forget() (or when its owner forgets it). */
 enum { HJ_RUNNING = 0, HJ_DONE = 1, HJ_FAILED = 2 };
-int  https_job_start(const char *url, const char *to_file, const char *sha256, size_t max_body);
+int  https_job_start(const char *url, const char *to_file, const char *sha256, size_t max_body, const char *headers);   /* headers: "Name: value\r\n"... or NULL */
+/* The answer's header lines (up to 2 KB), "" while there are none. */
+void https_job_headers(int id, char *buf, size_t n);
 bool https_job_status(int id, int *state, int64_t *done, int64_t *total, int *status, char *err, size_t errlen,
                       char **body, size_t *body_len);   /* *body: malloc'ed copy (free it) or NULL */
 /* An API request in the background (gx.net.request): the strings are copied. */

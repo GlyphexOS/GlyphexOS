@@ -287,8 +287,13 @@ def quote(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\t", "\\t") + '"'
 
 
+NOT_TEXT = re.compile(r"^\s*(query|mutation|subscription)\b.*\{|^Mozilla/|^[1-3A-Z][A-Z]{2} \d+:\d+|\{_eq:|\$\w+: |^Bearer |^\w+:\w+:\w+ |^# |"
+                      r"^id title |^<[a-z?!]|^[A-Za-z-]+: [a-z]+/[a-z]|^(Bing|Darby|Geneva|Luther|Byz|Mojeek|Startpage|DuckDuckGo|JavaScript|"
+                      r"King James Version|Wikipedia|GlyphexOS|Wi-Fi|OK)$", re.S)
+
+
 def texty(v, strong):
-    if not re.search(r"[A-Za-z]{2}", v):
+    if not re.search(r"[A-Za-z]{2}", v) or NOT_TEXT.search(v):
         return False
     if re.search(r"^[\w.-]+[/\\][\w./\\-]*$|^https?:|^pkg:|^app:|^system:|^[a-z]+://|\.(png|lua|ini|json|txt|xml|db)$|^\.?/|%[a-z]$^", v):
         return False

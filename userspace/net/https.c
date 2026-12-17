@@ -338,6 +338,15 @@ static int parse_url(const char *url, bool *tls, char *host, size_t hl, int *por
     return 0;
 }
 
+/* Is a header among the caller's own lines? */
+static bool has_header(const char *lines, const char *name)
+{
+    size_t n = strlen(name);
+    for (const char *p = lines; p && *p; p = strchr(p, '\n'), p = p ? p + 1 : NULL)
+        if (!strncasecmp(p, name, n) && p[n] == ':') return true;
+    return false;
+}
+
 /* One request; *location gets a redirect target. 0 ok (2xx, body stored),
  * 1 redirect, -1 error. */
 static int one_request(struct https_req *rq, const char *url, char *location, size_t locn, struct sink *s)
@@ -353,11 +362,16 @@ static int one_request(struct https_req *rq, const char *url, char *location, si
     struct conn *c = conn_open(host, port, tls, rq->err, sizeof(rq->err));
     if (!c) return -1;
     size_t hl = rq->headers ? strlen(rq->headers) : 0;
+    char hostport[12] = "", accept[160];
+    if (port != (tls ? 443 : 80)) ksnprintf(hostport, sizeof(hostport), ":%d", port);
+    ksnprintf(accept, sizeof(accept), "%s\r\n", rq->accept ? rq->accept : "");
     char *req = malloc(URL_MAX + 1024 + hl);
     if (!req) { conn_close(c); ksnprintf(rq->err, sizeof(rq->err), "out of memory"); return -1; }
-    int rl = ksnprintf(req, URL_MAX + 1024 + hl, "%s %s HTTP/1.1\r\nHost: %s\r\nUser-Agent: GlyphexOS/%s (Kobo Clara HD)\r\n"
-                       "Accept: %s\r\nAccept-Encoding: identity\r\nConnection: close\r\n%s",
-                       rq->method ? rq->method : "GET", path, host, GLYPHEX_VERSION, rq->accept ? rq->accept : "*/*",
+    int rl = ksnprintf(req, URL_MAX + 1024 + hl, "%s %s HTTP/1.1\r\nHost: %s%s\r\n%s%s%sAccept-Encoding: identity\r\nConnection: close\r\n%s",
+                       rq->method ? rq->method : "GET", path, host, hostport,
+                       has_header(rq->headers, "User-Agent") ? "" : "User-Agent: GlyphexOS/" GLYPHEX_VERSION " (Kobo Clara HD)\r\n",
+                       has_header(rq->headers, "Accept") ? "" : rq->accept ? "Accept: " : "Accept: */*\r\n",
+                       has_header(rq->headers, "Accept") || !rq->accept ? "" : accept,
                        rq->headers ? rq->headers : "");
     if (rq->req_body || (rq->method && strcmp(rq->method, "GET")))
         rl += ksnprintf(req + rl, URL_MAX + 1024 + hl - (size_t)rl, "Content-Type: %s\r\nContent-Length: %lu\r\n",
@@ -387,6 +401,12 @@ static int one_request(struct https_req *rq, const char *url, char *location, si
     rq->status = 0;
     if (strncmp(buf, "HTTP/", 5) || !strchr(buf, ' ')) { ksnprintf(rq->err, sizeof(rq->err), "%s: not an HTTP answer", host); goto out; }
     rq->status = atoi(strchr(buf, ' ') + 1);
+    {
+        size_t n = (size_t)(body - buf);
+        if (n >= sizeof(rq->answer)) n = sizeof(rq->answer) - 1;
+        memcpy(rq->answer, buf, n);
+        rq->answer[n] = 0;
+    }
     int64_t clen = -1;
     bool chunked = false;
     location[0] = 0;
@@ -634,13 +654,14 @@ static void job_task(void *arg)
     vTaskDelete(NULL);
 }
 
-int https_job_start(const char *url, const char *to_file, const char *sha256, size_t max_body)
+int https_job_start(const char *url, const char *to_file, const char *sha256, size_t max_body, const char *headers)
 {
     struct job *j = calloc(1, sizeof(*j));
     if (!j) return -1;
     ksnprintf(j->url, sizeof(j->url), "%s", url);
     j->rq.url = j->url;
     if (to_file && *to_file) { ksnprintf(j->file, sizeof(j->file), "%s", to_file); j->rq.to_file = j->file; }
+    if (headers && *headers) { j->headers = strdup(headers); j->rq.headers = j->headers; }
     if (sha256 && *sha256) { ksnprintf(j->sha, sizeof(j->sha), "%s", sha256); j->rq.sha256 = j->sha; }
     j->rq.max_body = max_body;
     j->rq.total = -1;
@@ -708,6 +729,14 @@ bool https_job_status(int id, int *state, int64_t *done, int64_t *total, int *st
     }
     junlock();
     return true;
+}
+
+void https_job_headers(int id, char *buf, size_t n)
+{
+    jlock();
+    struct job *j = find(id);
+    ksnprintf(buf, n, "%s", j && j->state != HJ_RUNNING ? j->rq.answer : "");
+    junlock();
 }
 
 void https_job_cancel(int id)

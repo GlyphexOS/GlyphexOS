@@ -42,7 +42,7 @@ background = auto               ; (API 4) start without a screen with every sess
 with every session without a screen, with the argument `"background"`; it
 has timers, the network and events, and is brought to the front like any
 background app when the user opens it. The user can switch this off per app
-(setting `apps.background.<id>`). At most four apps run in the background.
+(setting `apps.background.<id>`). At most eight apps run in the background (four before API 8).
 
 **Where packages live.** Built-in packages (Atrium, Lectern, Files, App
 Store, Setup) are in `/usr/share/glyphex/packages` and are updated with

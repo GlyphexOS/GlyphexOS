@@ -605,11 +605,13 @@ function ui.toast(text, ms)
   end
   local f = ui.font(28, true)
   local w = math.min(ui.W - 80, f:width(text) + 64)
-  local h = f:height() + 40
+  local lines = f:width(text) > w - 64 and math.min(3, f:lines(text, w - 64, 3)) or 1     -- long messages: up to three lines
+  local h = lines * f:height() + 40
   local ov = { x = (ui.W - w) // 2, y = ui.H - 260 - h, w = w, h = h, kind = "toast", passive = true }
   function ov.draw()
-    S.rrect(ov.x, ov.y, w, h, h // 2, ui.BLACK)
-    S.text_ellipsis(ov.x + 32, ov.y + 20, text, f, w - 64, ui.WHITE)
+    S.rrect(ov.x, ov.y, w, h, (f:height() + 40) // 2, ui.BLACK)
+    if lines > 1 then S.text_wrap(ov.x + 32, ov.y + 20, text, f, w - 64, lines, 0, ui.WHITE)
+    else S.text_ellipsis(ov.x + 32, ov.y + 20, text, f, w - 64, ui.WHITE) end
   end
   ui.open_overlay(ov)
   current_toast = ov
@@ -798,6 +800,8 @@ local function dispatch(ev, handlers)
   elseif t == "sleep" then
     if ui.close_banner then ui.close_banner() end     -- not drawn again over the lock screen / after waking
     if handlers.on_sleep then handlers.on_sleep(ev) end
+  elseif t == "async" and package.loaded.http and package.loaded.http.on_async(ev) then -- a request made with http.lua
+    return
   elseif handlers["on_" .. t] then
     handlers["on_" .. t](ev)
   end
