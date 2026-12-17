@@ -1,0 +1,5412 @@
+# GlyphexOS: ru
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=0;\n"
+
+msgid "cannot start"
+msgstr "не может начать"
+
+msgid "%s app"
+msgid_plural "%s apps"
+msgstr[0] "%s апп"
+msgstr[1] "%s приложения"
+msgstr[2] "%s приложений"
+
+msgid ""
+"%sVersion %s%s\n"
+"ID: %s\n"
+"Size: %s%s"
+msgstr ""
+
+msgid " by %s"
+msgstr " написал %s"
+
+msgid ""
+"\n"
+"Built into GlyphexOS"
+msgstr ""
+"\n"
+"Встроен в GlyphexOS"
+
+msgid ""
+"%s\n"
+"\n"
+"Cannot start: %s"
+msgstr ""
+"%s\n"
+"\n"
+"Не удается запустить: %s"
+
+msgid "unknown problem"
+msgstr "неизвестная проблема"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "The %s is part of GlyphexOS and cannot be removed."
+msgstr "%s является частью GlyphexOS и не может быть удален."
+
+msgid "Remove %s?"
+msgstr "Удалить %s?"
+
+msgid "The app is removed from this Kobo. Keep its data (downloads, settings, chats) in case you install it again from the App Store, or delete it too."
+msgstr "Приложение удалено из этого Kobo. Сохраните его данные (загрузки, настройки, чаты) в случае повторной установки из App Store или удалите его тоже."
+
+msgid "Delete all"
+msgstr "Удалить все"
+
+msgid "%s and its data were removed"
+msgstr "%s и содержащиеся в нем данные были удалены"
+
+msgid "Remove"
+msgstr "Убрать"
+
+msgid "%s was removed"
+msgstr "%s удален"
+
+msgid "New folder"
+msgstr "Новая папка"
+
+msgid "Name, e.g. Reading, Tools, Games"
+msgstr ""
+
+msgid "There is already a folder called %s"
+msgstr "Папка с именем %s уже существует"
+
+msgid "Folder “%s” created"
+msgstr "Создана папка “%s"
+
+msgid "%s apps"
+msgstr "%s apps"
+
+msgid "Moved to “%s”"
+msgstr "Перенесено в “%s”"
+
+msgid "New folder…"
+msgstr "Новая папка…"
+
+msgid "Add %s to"
+msgstr "Добавить %s в"
+
+msgid "Rename folder"
+msgstr "Переименование папки"
+
+msgid "That name is taken"
+msgstr "Это имя уже взято"
+
+msgid "Remove the folder “%s”?"
+msgstr "Удалить папку “%s”?"
+
+msgid "Remove folder"
+msgstr "Удалить папку"
+
+msgid "Its apps go back to the Apps page; nothing is uninstalled."
+msgstr "Ее приложения возвращаются на страницу Приложения; ничто не удаляется."
+
+msgid "Tap the apps for the folder first"
+msgstr "Нажмите на приложения для папки в первую очередь"
+
+msgid "in “%s”"
+msgstr "в «%s»"
+
+msgid "Tick the apps that belong in this folder"
+msgstr "Поставьте галочки у приложений, которые должны находиться в этой папке"
+
+msgid "Take out of “%s”"
+msgstr "Выключить из “%s”"
+
+msgid "Remove…"
+msgstr "Удалить…"
+
+msgid "Uninstall it (you can keep its data)"
+msgstr "Удалите его (вы можете сохранить данные)"
+
+msgid "Move"
+msgstr "Переместить"
+
+msgid "Folder"
+msgstr "Папка"
+
+msgid "Version %s"
+msgstr "Версия %s"
+
+msgid "built in"
+msgstr "встроенный"
+
+msgid "Folder · %d app%s"
+msgstr "Папка · %d app%s"
+
+msgid "Add apps"
+msgstr "Добавить приложения"
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "The apps go back to the main page"
+msgstr "Приложения возвращаются на главную страницу"
+
+msgid "Several: on"
+msgstr "Несколько: он"
+
+msgid "Several: off"
+msgstr "Несколько: оф"
+
+msgid "Tap an app to move it"
+msgstr "Нажмите на приложение, чтобы переместить его"
+
+msgid "%s lifted"
+msgid_plural "%s lifted"
+msgstr[0] "%s отменена"
+msgstr[1] "%s сняты"
+msgstr[2] "%s снято"
+
+msgid "Tap its new place"
+msgstr "Нажмите на его новое место"
+
+msgid "Large"
+msgstr "Крупный"
+
+msgid "Medium"
+msgstr "Средний"
+
+msgid "Small"
+msgstr "Мелкий"
+
+msgid "Size: %s"
+msgstr "Размер: %s"
+
+msgid "Names: on"
+msgstr "Имена: он"
+
+msgid "Names: off"
+msgstr "Имена: оф"
+
+msgid "Now tap where they should go"
+msgstr "Теперь нажмите, где они должны пойти"
+
+msgid "No apps installed"
+msgstr "Нет установленных приложений"
+
+msgid "Get apps in the App Store, or copy app packages (.gxa files) into %s on the SD card."
+msgstr "Получите приложения в App Store или скопируйте пакеты приложений (.gxa-файлы) в %s на SD-карте."
+
+msgid "Apps"
+msgstr "Приложения"
+
+msgid "This folder is empty. Tap + to add apps."
+msgstr "Эта папка пуста. Нажмите +."
+
+msgid "This folder is empty. Hold an app on the Apps page and choose “Add to folder”."
+msgstr "Эта папка пуста. Подержите приложение на странице Приложения и выберите «Добавить в папку»."
+
+msgid "App list updated"
+msgstr "Список приложений обновлен"
+
+msgid "Hidden"
+msgstr "Скрыто"
+
+msgid "Left to right, as in the top bar above. Switch an item off to hide it; ‹ and › move it. \"You\" is your picture: tap it in the top bar to switch user, lock the reader or change your picture."
+msgstr "Слева направо, как в верхней панели выше. Выключите элемент, чтобы скрыть его; ‹ и › переместить его. \"Вы\" - это ваша фотография: нажмите ее в верхней панели, чтобы переключиться на другого пользователя, заблокировать считывающее устройство или изменить свою фотографию."
+
+msgid "Shown"
+msgstr "Показано"
+
+msgid "The time. Tap: the calendar"
+msgstr "Время. Нажмите: календарь"
+
+msgid "The day and month. Tap: the calendar"
+msgstr "День и месяц. Нажмите: календарь"
+
+msgid "Tap for your notifications"
+msgstr "Нажмите для уведомлений"
+
+msgid "Tap: on or off. Hold: networks"
+msgstr "Кнопка: включено или выключено. Держите: сети"
+
+msgid "Tap: brightness and colour"
+msgstr "Нажмите: яркость и цвет"
+
+msgid "Tap: level and time left"
+msgstr "Нажмите: уровень и время осталось"
+
+msgid "Your picture: switch user, lock, change picture"
+msgstr "Ваша фотография: переключить пользователя, заблокировать, изменить картинку"
+
+msgid "Back to the usual top bar"
+msgstr "Вернуться к обычной верхней панели"
+
+msgid "Top bar"
+msgstr "Верхний бар"
+
+msgid "Library"
+msgstr "Библиотека"
+
+msgid "Reading"
+msgstr "Чтение"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Left to right, as at the bottom of the home screen. Settings always stays (so you can come back here). Add your favourite apps: a tap on them in the bar opens them. At most 6."
+msgstr "Слева направо, как в нижней части главного экрана. Настройки всегда остаются (так что вы можете вернуться сюда). Добавьте свои любимые приложения: нажмите на них в панели, чтобы открыть их. 6."
+
+msgid "App"
+msgstr "Приложение"
+
+msgid "Section of the home screen"
+msgstr "Секция главного экрана"
+
+msgid "Settings stays in the bar"
+msgstr "Настройки остается в баре"
+
+msgid "+ Add an app"
+msgstr "+ Добавить приложение"
+
+msgid "No more apps to add"
+msgstr "Больше нет приложений"
+
+msgid "Add to the bar"
+msgstr "Добавить в бар"
+
+msgid "Back to the usual bar"
+msgstr "Вернулись в обычный бар"
+
+msgid "Home screen bar"
+msgstr "Панель главного экрана"
+
+msgid "A picture behind your apps on the home screen. It is lightened so the names stay readable; on E Ink a calm picture with few details works best."
+msgstr "Изображение за приложениями на главном экране. Она подсветлена, чтобы имена оставались читаемыми; на E Ink лучше всего работает спокойная картина с небольшим количеством деталей."
+
+msgid "%s %% lighter"
+msgstr "%s%% легче"
+
+msgid "Darker"
+msgstr "Темнее"
+
+msgid "Lighter"
+msgstr "Зажигалка"
+
+msgid "Choose another picture"
+msgstr "Выберите другое изображение"
+
+msgid "Wallpaper"
+msgstr "Обои"
+
+msgid "Cannot open that picture"
+msgstr "Не удается открыть это изображение"
+
+msgid "Could not save the wallpaper"
+msgstr "Не удалось сохранить обои"
+
+msgid "Wallpaper set: see it under Apps"
+msgstr "Набор обоев: смотрите его в разделе Приложения"
+
+msgid "No wallpaper"
+msgstr "Нет обоев"
+
+msgid "Sleep screen"
+msgstr "Экран сна"
+
+msgid "While the reader sleeps (unless Settings > Power keeps the current page)."
+msgstr "В режиме сна (если только в Настройки > Питание не выбрана опция сохранения текущей страницы)."
+
+msgid "Power-off screen"
+msgstr "Экран выключения"
+
+msgid "Stays on the screen after powering off: E Ink needs no power to keep it."
+msgstr "Остается на экране после выключения: E Ink не требует питания, чтобы сохранить его."
+
+msgid "Restart screen"
+msgstr "Перезагрузить экран"
+
+msgid "While GlyphexOS restarts."
+msgstr "Пока GlyphexOS перезагружается."
+
+msgid "Lock screen"
+msgstr "Экран блокировки"
+
+msgid "The picture goes behind the PIN or password (lightened); the text shows under the date, e.g. who to call if it is found."
+msgstr "За PIN-кодом или паролем (подсвеченным) находится изображение; под датой показан текст, например, кому позвонить в случае его обнаружения."
+
+msgid "Your own picture and text on each screen. A picture fills the screen; the text shows on a card over it, or alone in the middle. These pictures are not encrypted: they show before an encrypted home folder is open."
+msgstr "Ваше собственное изображение и текст на каждом экране. Экран заполняется изображением; текст отображается на карте над ним или в одиночку посередине. Эти изображения не зашифрованы: они отображаются перед открытием зашифрованной домашней папки."
+
+msgid "Picture"
+msgstr "Изображение"
+
+msgid "None (the usual screen)"
+msgstr "Нет (обычный экран)"
+
+msgid "Change"
+msgstr "Изменить"
+
+msgid "Choose"
+msgstr "Выбрать"
+
+msgid "Picture set"
+msgstr "Набор картинок"
+
+msgid "None"
+msgstr "Нет"
+
+msgid "Edit"
+msgstr "Изменить"
+
+msgid "%s: text"
+msgstr "%s: текст"
+
+msgid "If found, please call …"
+msgstr "Если найдено, пожалуйста, позвоните…"
+
+msgid "Your text"
+msgstr "Ваш текст"
+
+msgid "Clear"
+msgstr "Очистить"
+
+msgid "Screens"
+msgstr "Экраны"
+
+msgid "All books"
+msgstr "Все книги"
+
+msgid "Books"
+msgstr "Книги"
+
+msgid "Comics"
+msgstr "Комиксы"
+
+msgid "Reading now"
+msgstr "Сейчас читаю"
+
+msgid "Not started"
+msgstr "Не запущен"
+
+msgid "Finished"
+msgstr "Прочитано"
+
+msgid "Recently added"
+msgstr "Недавно добавленные"
+
+msgid "Series"
+msgstr "Серия"
+
+msgid "Title"
+msgstr "Название"
+
+msgid "Author"
+msgstr "Автор"
+
+msgid "Added"
+msgstr "Добавлено"
+
+msgid "Progress"
+msgstr "Прогресс"
+
+msgid "My order"
+msgstr "Мой заказ"
+
+msgid "%s chapter"
+msgid_plural "%s chapters"
+msgstr[0] "%s глава"
+msgstr[1] "%s главы"
+msgstr[2] "%s глав"
+
+msgid "Finished%s"
+msgstr "Готово%s"
+
+msgid "%s%% read"
+msgstr "%s%% прочитано"
+
+msgid "Page %s of %s"
+msgstr "Страница %s из %s"
+
+msgid "New"
+msgstr "Новое"
+
+msgid "All read"
+msgstr "Все прочитано"
+
+msgid "%s of %s read"
+msgstr "%s из %s прочитано"
+
+msgid "%s · next: %s"
+msgstr "%s · следующий: %s"
+
+msgid "%s volume"
+msgid_plural "%s volumes"
+msgstr[0] "%s том"
+msgstr[1] "%s тома"
+msgstr[2] "%s томов"
+
+msgid "Continue reading"
+msgstr "Читать далее"
+
+msgid "%s book  ›"
+msgid_plural "%s books  ›"
+msgstr[0] "%s книга ›"
+msgstr[1] "%s книги"
+msgstr[2] "%s книг ›"
+
+msgid "Cannot open this file"
+msgstr "Не удается открыть этот файл"
+
+msgid "by %s"
+msgstr "написал %s"
+
+msgid "Series: %s%s"
+msgstr "Серия: %s%s"
+
+msgid "Format: %s, %s"
+msgstr "Формат: %s, %s"
+
+msgid "Year: %s"
+msgstr "Год: %s"
+
+msgid "Reading time: %d h %02d min"
+msgstr "Время чтения: %d ч %02d мин"
+
+msgid "Collections: %s"
+msgstr "Коллекции: %s"
+
+msgid "File: %s"
+msgstr "File: %s"
+
+msgid "No reading manager can open this file"
+msgstr "Никакой менеджер чтения не может открыть этот файл"
+
+msgid " (default)"
+msgstr " (по умолчанию)"
+
+msgid "Open with"
+msgstr "Открыть с"
+
+msgid "Reading managers that open %s files. Choose per format in Settings > Reading managers."
+msgstr "Менеджеры чтения, которые открывают файлы %s. Выберите по формату в Настройки > Менеджеры чтения."
+
+msgid "Removed from Favourites"
+msgstr "Удалено из избранного"
+
+msgid "Added to Favourites"
+msgstr "Добавлено в Избранное"
+
+msgid "%s added to Favourites"
+msgstr "%s добавлен в избранное"
+
+msgid "New collection"
+msgstr "Новая коллекция"
+
+msgid "Name, e.g. To read, Summer, Classics"
+msgstr ""
+
+msgid "There is already a collection called %s"
+msgstr "Уже существует коллекция с именем %s"
+
+msgid "Collection “%s” created"
+msgstr "Создана коллекция “%s"
+
+msgid "Already in “%s”"
+msgstr "Уже в “%s”"
+
+msgid "Added to “%s”"
+msgstr "Добавлено в «%s»"
+
+msgid "%s added to “%s”"
+msgstr "%s добавлен в «%s»"
+
+msgid "already in it"
+msgstr "уже в нем"
+
+msgid "New collection…"
+msgstr "Новая коллекция…"
+
+msgid "Add to collection"
+msgstr "Добавить в коллекцию"
+
+msgid "%s files"
+msgstr "%s файлы"
+
+msgid "Delete %s?"
+msgstr "Удалить %s?"
+
+msgid "The file%s deleted from the card and cannot be brought back. Your highlights and notes stay in the Notes folder.%s"
+msgstr ""
+
+msgid " is"
+msgstr " е"
+
+msgid "s are"
+msgstr "р"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Deleted"
+msgstr "Удалено"
+
+msgid "%s files deleted"
+msgstr "%s файлы удалены"
+
+msgid "%s could not be deleted"
+msgstr "%s не удаляется"
+
+msgid "Remove from “%s”"
+msgstr "Удалить из «%s»"
+
+msgid "Move in this collection…"
+msgstr "Перемещение в этой коллекции…"
+
+msgid "Move in “%s”"
+msgstr "Переместить в “%s”"
+
+msgid "To the top"
+msgstr "Наверх"
+
+msgid "Up one"
+msgstr "На один"
+
+msgid "Down one"
+msgstr "Один вниз"
+
+msgid "To the bottom"
+msgstr "Вниз"
+
+msgid "%s read"
+msgstr "%s прочитано"
+
+msgid "not started"
+msgstr "не запущено"
+
+msgid "Open with…"
+msgstr "Открыть в…"
+
+msgid "Mark as unread"
+msgstr "Отметить как непрочитанное"
+
+msgid "Mark as finished"
+msgstr "Отметить как завершенное"
+
+msgid "Start over"
+msgstr "Начать сначала"
+
+msgid "Select several…"
+msgstr "Выбрать несколько…"
+
+msgid "Delete…"
+msgstr "Удалить…"
+
+msgid "Continue"
+msgstr "Продолжить"
+
+msgid "Read"
+msgstr "Читать"
+
+msgid "Collection"
+msgstr "Коллекция"
+
+msgid "Mark all as finished"
+msgstr "Отметить все как сделано"
+
+msgid "Mark all as unread"
+msgstr "Отметить все как непрочитанное"
+
+msgid "Delete the whole series…"
+msgstr "Удалить всю серию…"
+
+msgid "Series · %d book%s · %d finished"
+msgstr "Серия · %d книга%s · %d закончена"
+
+msgid "All of them"
+msgstr "Всех"
+
+msgid "One row"
+msgstr "Один ряд"
+
+msgid "Two rows"
+msgstr "Два ряда"
+
+msgid "Three rows"
+msgstr "Три ряда"
+
+msgid "A category you name yourself and fill with books"
+msgstr "Категория, которую вы сами назвали и заполнили книгами"
+
+msgid "Add a category"
+msgstr "Добавить категорию"
+
+msgid "Categories"
+msgstr "Категории"
+
+msgid "Top to bottom, as in the library"
+msgstr "Сверху вниз, как в библиотеке"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Move up"
+msgstr "Двигайся вверх"
+
+msgid "Move down"
+msgstr "Спуститесь"
+
+msgid "Take it out of the library page"
+msgstr "Выведите его из страницы библиотеки"
+
+msgid "How much of it the library page shows"
+msgstr "Сколько из них показано на странице библиотеки"
+
+msgid "On"
+msgstr "Вкл."
+
+msgid "Off"
+msgstr "Выкл."
+
+msgid "Covers"
+msgstr "Обложки"
+
+msgid "List"
+msgstr "Список"
+
+msgid "Grid"
+msgstr "Сетка"
+
+msgid "Shelves"
+msgstr "Полки"
+
+msgid "Layout"
+msgstr "Макет"
+
+msgid "How the library looks"
+msgstr "Как выглядит библиотека"
+
+msgid "Covers side by side: what you are reading first, then your categories"
+msgstr "Обложки рядом друг с другом: то, что вы читаете в первую очередь, а затем ваши категории"
+
+msgid "One book per line with its details"
+msgstr "Одна книга на строку с ее деталями"
+
+msgid "One section at a time, as large covers"
+msgstr "По одному разделу за раз, как большие обложки"
+
+msgid "One row of covers for each section and collection"
+msgstr "По одному ряду обложек для каждой секции и коллекции"
+
+msgid "What is shown, in which order, and how many rows"
+msgstr "Что показано, в каком порядке и сколько строк"
+
+msgid "Cover size"
+msgstr "Размер обложки"
+
+msgid "%d side by side"
+msgstr "%d рядом"
+
+msgid "Smaller covers fit more books on a page"
+msgstr "На меньшие обложки на одну страницу вписывается больше книг"
+
+msgid "Very large"
+msgstr "Очень большой"
+
+msgid "3 side by side"
+msgstr "3 рядом"
+
+msgid "Larger"
+msgstr "Больше"
+
+msgid "4 side by side"
+msgstr "4 рядом"
+
+msgid "5 side by side"
+msgstr "5 бок о бок"
+
+msgid "6 side by side"
+msgstr "6 бок о бок"
+
+msgid "8 side by side"
+msgstr "8 рядом"
+
+msgid "Titles"
+msgstr "Заголовки"
+
+msgid "%s line"
+msgid_plural "%s lines"
+msgstr[0] "%s строка"
+msgstr[1] "%s линии"
+msgstr[2] "%s линий"
+
+msgid "Under the covers"
+msgstr "Под одеялом"
+
+msgid "Under the title"
+msgstr "Под заголовком"
+
+msgid "Year"
+msgstr "Год"
+
+msgid "The year the book came out"
+msgstr "Год выхода книги"
+
+msgid "File type"
+msgstr "Тип файла"
+
+msgid "EPUB, PDF, CBZ and so on"
+msgstr "EPUB, PDF, CBZ и так далее"
+
+msgid "Each book once"
+msgstr "Каждая книга по одной"
+
+msgid "A book you are reading is not shown again further down"
+msgstr "Книга, которую вы читаете, не показывается снова ниже"
+
+msgid "Author and format"
+msgstr "Автор и формат"
+
+msgid "The second line under titles"
+msgstr "Вторая строка под заголовками"
+
+msgid "Series as one entry"
+msgstr "Серия как одна запись"
+
+msgid "Off: every book of a series on its own"
+msgstr "Выкл: каждая книга серии сама по себе"
+
+msgid "Reading progress"
+msgstr "Прогресс чтения"
+
+msgid "Progress bars on covers and rows"
+msgstr "Отметки прогресса на крышках и рядах"
+
+msgid "Collections"
+msgstr "Коллекции"
+
+msgid "Create, rename, order and delete your own categories"
+msgstr "Создавайте, переименовывайте, упорядочиваете и удаляйте свои собственные категории"
+
+msgid "Screen orientation"
+msgstr "Ориентация экрана"
+
+msgid "Upside down"
+msgstr "Вверх ногами"
+
+msgid "Normal"
+msgstr "Обычный"
+
+msgid "For every screen (Settings > Display & light)"
+msgstr "Для каждого экрана (Настройки > Дисплей и освещение)"
+
+msgid "Portrait"
+msgstr "Портрет"
+
+msgid "Portrait, upside down"
+msgstr "Портрет, вверх дном"
+
+msgid "Cannot change the orientation"
+msgstr "Нельзя изменить ориентацию"
+
+msgid "Library view"
+msgstr "Вид библиотеки"
+
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] "%s запись"
+msgstr[1] "%s записи"
+msgstr[2] "%s записей"
+
+msgid "Show it"
+msgstr "Покажи"
+
+msgid "Rename…"
+msgstr "Переименовать…"
+
+msgid "Rename collection"
+msgstr "Переименование коллекции"
+
+msgid "Delete collection…"
+msgstr "Удалить коллекцию…"
+
+msgid "Delete “%s”?"
+msgstr "Удалить «%s»?"
+
+msgid "Only the collection goes; the books stay in your library."
+msgstr "В библиотеку переходит только коллекция, книги остаются в вашей библиотеке."
+
+msgid "No collections yet. Collections are sections you name yourself: tap New, or hold a book and choose “Add to collection”."
+msgstr "Еще нет коллекций. Коллекции — это разделы, которые вы сами называете: нажмите кнопку Новый или удерживайте книгу и выберите «Добавить в коллекцию»."
+
+msgid "My books"
+msgstr "Мои книги"
+
+msgid "Shown now"
+msgstr "Показано сейчас"
+
+msgid "All categories on one page"
+msgstr "Все категории на одной странице"
+
+msgid "Collection · %s%s"
+msgstr ""
+
+msgid " · shown now"
+msgstr " · показано сейчас"
+
+msgid "Manage collections…"
+msgstr "Управление коллекциями…"
+
+msgid "%s selected"
+msgstr "%s выбран"
+
+msgid "Tap books to select them"
+msgstr "Нажмите книги"
+
+msgid "Current"
+msgstr "Текущий"
+
+msgid "Sort by"
+msgstr "Сортировать по"
+
+msgid "“%s” is empty"
+msgstr "“%s” пуст"
+
+msgid "Hold a book or a series in the library and choose “Add to collection”, or select several and tap Collection."
+msgstr "Подержите книгу или серию в библиотеке и выберите «Добавить в коллекцию» или выберите несколько книг и нажмите Коллекция."
+
+msgid "No favourites yet"
+msgstr "Еще нет избранных"
+
+msgid "Hold a book or a series and choose “Add to Favourites”."
+msgstr "Положите руку на книгу или серию и выберите «Добавить в избранное»."
+
+msgid "Nothing here"
+msgstr "Здесь ничего нет"
+
+msgid "No entries in %s. Tap the section button to show another one."
+msgstr "В %s нет записей. Нажмите кнопку раздела, чтобы показать еще один."
+
+msgid "Your library is empty"
+msgstr "Ваша библиотека пуста"
+
+msgid ""
+"Copy books, comics and documents into the Books folder (%s). EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML and RTF are supported.\n"
+"\n"
+"Put each series in its own folder and number the files: \"Dune/01 - Dune.epub\", \"Snow White/Chapter 04.5.cbz\"."
+msgstr ""
+"Копирование книг, комиксов и документов в папку Books (%s). Поддерживаются EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML и RTF.\n"
+"\n"
+"Поместите каждую серию в отдельную папку и пронумеруйте файлы: \"Dune/01 - Dune.epub\", \"Snow White/Chapter 04.5.cbz\"."
+
+msgid "All other books"
+msgstr "Все остальные книги"
+
+msgid "%s · %s read"
+msgstr "%s · %s прочитано"
+
+msgid "Up next"
+msgstr "Далее"
+
+msgid "Start reading"
+msgstr "Начните читать"
+
+msgid "%d new, %d removed"
+msgstr "%d новых, %d удалены"
+
+msgid "1 new file in your library"
+msgstr "1 новый файл в вашей библиотеке"
+
+msgid "%s new files in your library"
+msgstr "%s новые файлы в вашей библиотеке"
+
+msgid "1 file removed"
+msgstr "1 файл удален"
+
+msgid "%s files removed"
+msgstr "Файлы %s удалены"
+
+msgid "Library is up to date (%s"
+msgstr "Библиотека обновлена (%s"
+
+msgid "%s file)"
+msgid_plural "%s files)"
+msgstr[0] "%s файл"
+msgstr[1] "%s файла"
+msgstr[2] "%s файлов"
+
+msgid "Networks"
+msgstr "Сети"
+
+msgid "The app stopped with an error"
+msgstr "Приложение остановлено с ошибкой"
+
+msgid "Everything"
+msgstr "Всё"
+
+msgid "Comics and manga"
+msgstr "Комиксы и манга"
+
+msgid "Ahead"
+msgstr "Вперед"
+
+msgid "On track"
+msgstr "На пути"
+
+msgid "Behind"
+msgstr "Сзади"
+
+msgid "Upcoming"
+msgstr "Вскоре"
+
+msgid "Ended"
+msgstr "Завершено"
+
+msgid "In progress"
+msgstr "В процессе выполнения"
+
+msgid "Reading time"
+msgstr "Время чтения"
+
+msgid "Sessions"
+msgstr "Сеансы"
+
+msgid "  ·  %s on average"
+msgstr "  ·  %s в среднем"
+
+msgid "Days with this book"
+msgstr "Дни с этой книгой"
+
+msgid "Pages turned"
+msgstr "Переворачиваем страницы"
+
+msgid " of %s"
+msgstr " из %s"
+
+msgid "Reading speed"
+msgstr "Скорость чтения"
+
+msgid "%d words a minute"
+msgstr "%d слов в минуту"
+
+msgid "after a few pages"
+msgstr "через несколько страниц"
+
+msgid "%d pages an hour"
+msgstr "%d страниц в час"
+
+msgid "Longest session"
+msgstr "Самая длинная сессия"
+
+msgid "Started"
+msgstr "Начато"
+
+msgid "Last read"
+msgstr "Последнее чтение"
+
+msgid "Took"
+msgstr "Взял"
+
+msgid "Time left to finish"
+msgstr "Осталось время до окончания"
+
+msgid "Words in the book"
+msgstr "Слова в книге"
+
+msgid "Minutes on each reading day"
+msgstr "Протоколы по каждому дню чтения"
+
+msgid "Open the book"
+msgstr "Открой книгу"
+
+msgid "Finished this day"
+msgstr "Завершили сегодня"
+
+msgid "  ·  %d%% to %d%%"
+msgstr "  ·  %d%% против %d%%"
+
+msgid "You did not read on this day."
+msgstr "Вы не читали в этот день."
+
+msgid "Days read"
+msgstr "Дни читают"
+
+msgid "%d of %d"
+msgstr "%d из %d"
+
+msgid "Average per reading day"
+msgstr "Среднее число чтений за день"
+
+msgid "Pages"
+msgstr "Страницы"
+
+msgid "Best day"
+msgstr "Лучший день"
+
+msgid "Books finished"
+msgstr "Книги закончены"
+
+msgid "e.g. read 25 books in %s"
+msgstr "например, прочитал 25 книг в %s"
+
+msgid "a daily habit"
+msgstr "ежедневная привычка"
+
+msgid "New goal"
+msgstr "Новая цель"
+
+msgid "Target"
+msgstr "Цель"
+
+msgid "Save goal"
+msgstr "Защитите мяч"
+
+msgid "TODAY"
+msgstr "СЕГОДНЯ"
+
+msgid "goal %d min"
+msgstr "goal %d мин"
+
+msgid "STREAK"
+msgstr "ДНЕЙ ПОДРЯД"
+
+msgid "Longest: %s"
+msgstr "Самая длинная: %s"
+
+msgid "Read today to keep it"
+msgstr "Прочитайте сегодня"
+
+msgid "This week"
+msgstr "Эта неделя"
+
+msgid "  ·  %s%d%% vs last week"
+msgstr "  ·  %s%d%% к прошлой неделе"
+
+msgid "%s of %s"
+msgstr "%s из %s"
+
+msgid "No reading goal yet"
+msgstr "Цели чтения пока нет"
+
+msgid "Tap to set one, like 25 books in %s."
+msgstr "Нажмите, чтобы установить одну, например 25 книг в %s."
+
+msgid "Week"
+msgstr "Неделя"
+
+msgid "Month"
+msgstr "Месяц"
+
+msgid "All time"
+msgstr "За всё время"
+
+msgid "%s pages"
+msgstr "%s страниц"
+
+msgid "%s left"
+msgstr "осталось %s"
+
+msgid "%d days  ·  %s  ·  %s"
+msgstr "%d дней  ·  %s  ·  %s"
+
+msgid "Less"
+msgstr "Минус"
+
+msgid "More"
+msgstr "Ещё"
+
+msgid "book finished     tap a day or a month"
+msgstr "книга закончена   нажмите день или месяц"
+
+msgid "Set yourself a goal: a number of books, pages or hours in a year, books every month or minutes every day. GlyphexOS works out the pace you need and tells you whether you are on track."
+msgstr "Поставьте перед собой цель: количество книг, страниц или часов в год, книг каждый месяц или минут каждый день. GlyphexOS определяет необходимый вам темп и сообщает, находитесь ли вы на правильном пути."
+
+msgid "%s of %s  (%d%%)"
+msgstr "%s из %s  (%d%%)"
+
+msgid "Delete this goal?"
+msgstr "Удалить эту цель?"
+
+msgid "Last 30 days"
+msgstr "Последние 30 дней"
+
+msgid "%s  ·  %s days"
+msgstr "%s  ·  %s дней"
+
+msgid "Hours by month, %s"
+msgstr "Часы в месяц, %s"
+
+msgid "Books finished by month"
+msgstr "Книги заканчивались по месяцам"
+
+msgid "When you read"
+msgstr "Когда вы читаете"
+
+msgid "Weekdays"
+msgstr "Бухгалтерские дни"
+
+msgid "Favourite time"
+msgstr "Любимое время"
+
+msgid "Favourite day"
+msgstr "Любимый день"
+
+msgid "Reading speed, books"
+msgstr "Скорость чтения, книги"
+
+msgid "Reading speed, comics"
+msgstr "Скорость чтения, комиксы"
+
+msgid "%d pages an hour  ·  %d s a page"
+msgstr "%d страниц в час  ·  %d"
+
+msgid "Average book"
+msgstr "Средняя книга"
+
+msgid "Average a day this year"
+msgstr "В среднем за день в этом году"
+
+msgid "Days read this year"
+msgstr "Дни читать в этом году"
+
+msgid "%d of %d (%d%%)"
+msgstr "%d из %d (%d%%)"
+
+msgid "Your library"
+msgstr "Ваша библиотека"
+
+msgid "Unread"
+msgstr "Непрочитанное"
+
+msgid "Books in the library"
+msgstr "Книги в библиотеке"
+
+msgid "By kind"
+msgstr "В роде"
+
+msgid "Manga"
+msgstr "Манга"
+
+msgid "Documents"
+msgstr "Документы"
+
+msgid "%d finished of %d"
+msgstr "%d закончил из %d"
+
+msgid "Authors you read most"
+msgstr "Авторы"
+
+msgid "%s  ·  %d of %d read"
+msgstr "%s  ·  %d из %d читают"
+
+msgid "Records"
+msgstr "Записи"
+
+msgid "Most reading in a day"
+msgstr "Больше всего прочитано за день"
+
+msgid "Most pages in a day"
+msgstr "Больше всего страниц за день"
+
+msgid "Best month"
+msgstr "Лучший месяц"
+
+msgid "Longest streak"
+msgstr "Самая длинная серия"
+
+msgid "  ·  until %s"
+msgstr "  ·  до %s"
+
+msgid "Current streak"
+msgstr "Текущая серия"
+
+msgid "Fastest book"
+msgstr "Самая быстрая книга"
+
+msgid "Reading days"
+msgstr "Дни чтения"
+
+msgid "Since"
+msgstr "С тех пор"
+
+msgid "%d%%  ·  %s read%s"
+msgstr "%d%%  ·  %s читает%s"
+
+msgid "  ·  about %s left"
+msgstr "  ·  осталось около %s"
+
+msgid "reading"
+msgstr "чтение"
+
+msgid "finished"
+msgstr "закончено"
+
+msgid "Overview"
+msgstr "Обзор"
+
+msgid "Calendar"
+msgstr "Календарь"
+
+msgid "Goals"
+msgstr "Цели"
+
+msgid "Stats"
+msgstr "Статистика"
+
+msgid "The books you read and finish appear here with their reading time."
+msgstr "Книги, которые вы читаете и заканчиваете, отображаются здесь с указанием времени чтения."
+
+msgid "Used by the reader (coming soon)."
+msgstr "Используется читателем (вскоре)."
+
+msgid "Takes effect after a restart."
+msgstr "Вступает в силу после перезапуска."
+
+msgid "Looking for new files…"
+msgstr "Поиск новых файлов…"
+
+msgid "Library refreshed: %s"
+msgstr "Обновлена библиотека: %s"
+
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] "%s файл"
+msgstr[1] "%s файла"
+msgstr[2] "%s файлов"
+
+msgid "Atrium will close and the GlyphexOS boot menu opens."
+msgstr "Atrium закроется и откроется меню загрузки GlyphexOS."
+
+msgid "Are you sure?"
+msgstr "Вы уверены?"
+
+msgid "Not set"
+msgstr "Не установлено"
+
+msgid "Leave empty for no password"
+msgstr "Оставьте пустым"
+
+msgid " cleared"
+msgstr " очистка"
+
+msgid " saved"
+msgstr " сохранено"
+
+msgid "Looking for updates…"
+msgstr "Поиск обновлений…"
+
+msgid "is downloaded and ready to install"
+msgstr "загружается и готова к установке"
+
+msgid "is available"
+msgstr "доступен"
+
+msgid "GlyphexOS %s %s"
+msgstr "GlyphexOS %s %s"
+
+msgid "%sYou have GlyphexOS %s."
+msgstr "%sУ вас есть GlyphexOS %s."
+
+msgid "Later"
+msgstr "Позже"
+
+msgid "Install…"
+msgstr "Установить…"
+
+msgid "Update…"
+msgstr "Обновление…"
+
+msgid ""
+"\n"
+"\n"
+"App updates: %s (App Store > Updates)."
+msgstr ""
+"\n"
+"\n"
+"Обновления приложений: %s (App Store > Обновления)."
+
+msgid "GlyphexOS is up to date"
+msgstr "GlyphexOS обновлена"
+
+msgid "You have the newest version, %s.%s"
+msgstr ""
+
+msgid "Could not look for updates"
+msgstr "Не удалось найти обновления"
+
+msgid "Check Wi-Fi and try again."
+msgstr "Проверьте Wi-Fi и попробуйте еще раз."
+
+msgid "%s settings"
+msgstr "%s settings"
+
+msgid "From the reading manager chosen above %s"
+msgstr "Из менеджера чтения, выбранного выше %s"
+
+msgid "Other"
+msgstr "Другое"
+
+msgid "%s choice"
+msgid_plural "%s choices"
+msgstr[0] "%s выбор"
+msgstr[1] "%s варианта"
+msgstr[2] "%s вариантов"
+
+msgid "Current: %s"
+msgstr "Current: %s"
+
+msgid "Your books (EPUB, MOBI, FB2, text). Delete what you have read, or keep them on a computer."
+msgstr "Ваши книги (EPUB, MOBI, FB2, текст). Удалить то, что вы читали, или сохранить их на компьютере."
+
+msgid "Comics and manga (CBZ, CBR, folders of pictures). Pictures take a lot of space."
+msgstr "Комиксы и манга (CBZ, CBR, папки с картинками). Фотографии занимают много места."
+
+msgid "PDF and other page documents."
+msgstr "PDF и другие страницы документов."
+
+msgid "Your highlights, notes and their exports. Small, and worth keeping."
+msgstr "Ваши выделения, заметки и их экспорт. Небольшой, но стоит держать."
+
+msgid "Pictures, screenshots and drawings."
+msgstr "Фотографии, скриншоты и рисунки."
+
+msgid "Files apps downloaded (browser, chat, torrents) that are not in your library."
+msgstr "Файлы приложений загруженные (браузер, чат, торренты), которые не в вашей библиотеке."
+
+msgid "The apps themselves. Built-in parts of GlyphexOS cannot be removed."
+msgstr "Сами приложения. Встроенные части GlyphexOS нельзя удалить."
+
+msgid "What apps keep: chat history, offline pages, settings. Clearing it resets the app."
+msgstr "Что сохраняют приложения: история чата, страницы в автономном режиме, настройки. Очистка его сбрасывает приложение."
+
+msgid "Dictionaries you added, and the built-in English one."
+msgstr "Словари вы добавили, и встроенный английский."
+
+msgid "Fonts you added for reading."
+msgstr "Шрифты."
+
+msgid "Your reading sessions (calendar, streaks, time read). How long they are kept is a setting below."
+msgstr "Ваши чтения (календарные, последовательные, время чтения). Как долго они хранятся, можно указать ниже."
+
+msgid "Book covers, web pages and other files apps can make again. Safe to clear at any time."
+msgstr "Обложки книг, веб-страницы и другие файлы приложения могут создавать снова. Безопасный для очистки в любое время."
+
+msgid "What the system writes about itself, to find problems. Limited by the log settings."
+msgstr "Что система пишет о себе, чтобы найти проблемы. Ограничено настройками журнала."
+
+msgid "A downloaded GlyphexOS update. Deleted after it is installed; it is downloaded again if needed."
+msgstr "Загружено обновление GlyphexOS. Удаляется после установки; при необходимости загружается снова."
+
+msgid "GlyphexOS itself: programs, fonts, the built-in packages. Needed to start."
+msgstr "Сама GlyphexOS: программы, шрифты, встроенные пакеты. Нужно было начать."
+
+msgid "The home folders of the other people using this reader."
+msgstr "Домашние папки других пользователей, использующих этот просмотрщик."
+
+msgid "Everything else in your home folder."
+msgstr "Все остальное в вашей домашней папке."
+
+msgid "%s used"
+msgstr "Использовано %s"
+
+msgid "%s free of %s"
+msgstr "%s свободен от %s"
+
+msgid "%s · %s %% of the card"
+msgstr "%s · %s %% карты"
+
+msgid "1 file"
+msgstr "1 файл"
+
+msgid "app %s"
+msgstr "приложение %s"
+
+msgid "data %s"
+msgstr "данные %s"
+
+msgid "cache %s"
+msgstr "кэш %s"
+
+msgid " · %s freed"
+msgstr " · %s освобожден"
+
+msgid "Could not clean up: %s"
+msgstr "Не удалось очистить: %s"
+
+msgid "Clear cache"
+msgstr "Очистить кэш"
+
+msgid "%s · the app makes it again"
+msgstr "%s · приложение делает это снова"
+
+msgid "Clear data…"
+msgstr "Очистить данные…"
+
+msgid "%s · settings, history, sign-ins"
+msgstr "%s · настройки, история, входы"
+
+msgid "Clear the data of %s?"
+msgstr "Очистить данные из %s?"
+
+msgid "%s starts like new: its settings, history and sign-ins are deleted (%s). Your books and files elsewhere are not touched."
+msgstr "%s запускается как новый: его настройки, история и входы удалены (%s). Ваши книги и файлы в других местах не затрагиваются."
+
+msgid "Clear data"
+msgstr "Чистые данные"
+
+msgid "Remove app…"
+msgstr "Удалить приложение…"
+
+msgid "You can install it again from the App Store."
+msgstr "Вы можете установить ее снова из App Store."
+
+msgid "%s removed"
+msgstr "%s удален"
+
+msgid "App %s · data %s · cache %s"
+msgstr "Приложение %s · данные %s · кэш %s"
+
+msgid "Nothing to clean up"
+msgstr "Ничего не нужно чистить"
+
+msgid "It is deleted from the card (%s) and cannot be brought back."
+msgstr "Он удален с карты (%s) и не может быть восстановлен."
+
+msgid "Could not delete it"
+msgstr "Не удалось его удалить"
+
+msgid "This cannot be deleted here"
+msgstr "Здесь это нельзя удалить"
+
+msgid "Clear caches"
+msgstr "Очистка кэшей"
+
+msgid "Delete old logs"
+msgstr "Удаление старых журналов"
+
+msgid "Delete old logs?"
+msgstr "Удалить старые журналы?"
+
+msgid "The log of this start is kept. Logs help find problems if something goes wrong."
+msgstr "Журнал этого запуска сохраняется. Журналы помогают найти проблемы, если что-то пойдет не так."
+
+msgid "Apply limits now"
+msgstr "Применить лимиты сейчас"
+
+msgid "Limits applied"
+msgstr "Применяются лимиты"
+
+msgid "Delete reading statistics…"
+msgstr "Удалить статистику чтения…"
+
+msgid "Delete all reading statistics?"
+msgstr "Удалить всю статистику чтения?"
+
+msgid "The reading calendar, streaks and time read start from zero. Books keep their progress and finished marks. This cannot be undone."
+msgstr "Календарь чтения, прочерки и время чтения начинаются с нуля. Книги сохраняют свои прогресс и законченные оценки. Это нельзя отменить."
+
+msgid "Delete the downloaded update"
+msgstr "Удалите загруженное обновление"
+
+msgid "Apps, biggest first"
+msgstr "Приложения, крупнейшие в первую очередь"
+
+msgid "Biggest files"
+msgstr "Самые большие файлы"
+
+msgid "Nothing to show."
+msgstr "Ничего не показывать."
+
+msgid "Measuring what is on the card…"
+msgstr "Измерение того, что на карте…"
+
+msgid "What uses the space"
+msgstr "Что использует пространство"
+
+msgid "What is on the card"
+msgstr "Что на карте"
+
+msgid "Free up space"
+msgstr "Освободите место"
+
+msgid "Clear caches (%s)"
+msgstr "Очистить кэши (%s)"
+
+msgid "Old logs (%s)"
+msgstr "Старые журналы (%s)"
+
+msgid "The log of this start is kept."
+msgstr "Журнал этого запуска сохраняется."
+
+msgid "Measured %d files and folders in %.1f s. Limits for logs and reading statistics are on the Storage page."
+msgstr "Измерено %d файлов и папок за %.1f с. Ограничения на журналы и статистику чтения можно найти на странице Хранение."
+
+msgid "Measure again"
+msgstr "Измерить снова"
+
+msgid "No lock"
+msgstr "Без замка"
+
+msgid "%s · home folder encrypted"
+msgstr "%s · домашняя папка зашифрована"
+
+msgid "%s · encryption not finished"
+msgstr "%s · шифрование не завершено"
+
+msgid "Your %s"
+msgstr "Ваш %s"
+
+msgid "Your current %s"
+msgstr "Ваша текущая %s"
+
+msgid "Too many tries. Wait %s s."
+msgstr "Слишком много попыток. Подождите %s с."
+
+msgid "That %s is not right"
+msgstr "Этот %s неверен"
+
+msgid "4 to 12 digits on a number pad: quick"
+msgstr "От 4 до 12 цифр на клавиатуре: быстро"
+
+msgid "letters, digits and symbols: stronger"
+msgstr "буквы, цифры и символы: сильнее"
+
+msgid "anyone can open the reader"
+msgstr "любой может открыть читателя"
+
+msgid "New lock"
+msgstr "Новый замок"
+
+msgid "Lock removed"
+msgstr "Блокировка снята"
+
+msgid "New %s"
+msgstr "Новый %s"
+
+msgid "Your %s is set"
+msgstr "Ваш %s установлен"
+
+msgid "Set a lock first"
+msgstr "Сначала установите замок"
+
+msgid "An encrypted home folder opens with your PIN or password. Set one first, then turn encryption on."
+msgstr "Откроется зашифрованная домашняя папка с вашим PIN-кодом или паролем. Сначала установите один, а затем включите шифрование."
+
+msgid "Not now"
+msgstr "Не сейчас"
+
+msgid "Set a lock"
+msgstr "Установить блокировку"
+
+msgid ""
+"Every file in your home folder (books, notes, app data) is encrypted with AES-256, in the gocryptfs format. Without your %s nobody can read them, not even with the card in a computer. On a computer you can open them with gocryptfs and your %s.\n"
+"\n"
+"If you forget it, your files are lost: write down the recovery key afterwards. %sIt takes a few minutes for a big library; keep the reader charged."
+msgstr ""
+
+msgid "A short PIN can be guessed by a computer: use 6 or more digits, or a password. "
+msgstr "Компьютер может угадать короткий ПИН-код: используйте 6 или более цифр, либо пароль. "
+
+msgid "Your files are decrypted and stored as normal files again. It takes a few minutes for a big library."
+msgstr "Ваши файлы расшифрованы и хранятся как обычные файлы. Для большой библиотеки это занимает несколько минут."
+
+msgid "Encrypt your home folder?"
+msgstr "Шифровать домашнюю папку?"
+
+msgid "Turn encryption off?"
+msgstr "Отключить шифрование?"
+
+msgid "Encrypt"
+msgstr "Шифрование"
+
+msgid "Decrypt"
+msgstr "Расшифровка"
+
+msgid "Recovery key"
+msgstr "Ключ восстановления"
+
+msgid ""
+"%s\n"
+"\n"
+"Write it down and keep it safe: with it your home folder opens even without your %s (on a computer: gocryptfs -masterkey=%s-… home/%s.crypt). Anyone with it can read your files."
+msgstr ""
+"%s\n"
+"\n"
+"Записывайте его и храните в безопасности: с ним ваша домашняя папка открывается даже без вашего %s (на компьютере: gocryptfs -masterkey=%s-… home/%s.crypt). Любой, кто имеет его, может читать ваши файлы."
+
+msgid "Name of the new person"
+msgstr "Имя нового лица"
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Lock for %s"
+msgstr "Блокировка для %s"
+
+msgid "%s can use this reader now"
+msgstr "%s может использовать этот просмотрщик теперь"
+
+msgid "%s has their own home folder (books, apps, notes) in /home/%s. Encryption can be turned on in their settings."
+msgstr "У %s есть своя домашняя папка (книги, приложения, заметки) в /home/%s. Шифрование можно включить в их настройках."
+
+msgid "Stay"
+msgstr "Оставайтесь"
+
+msgid "Switch to %s"
+msgstr "Переключиться на %s"
+
+msgid "Users"
+msgstr "Пользователи"
+
+msgid "You"
+msgstr "Вы"
+
+msgid " · first user"
+msgstr " · первый пользователь"
+
+msgid "Set a PIN or password"
+msgstr "Установить PIN-код или пароль"
+
+msgid "Change PIN or password"
+msgstr "Изменить PIN-код или пароль"
+
+msgid "Asked when the reader starts and, if you want, after sleep"
+msgstr "Спросил, когда читатель начинает и, если хотите, после сна"
+
+msgid "Turn encryption off"
+msgstr "Отключить шифрование"
+
+msgid "Encrypt my home folder"
+msgstr "Шифровать мою домашнюю папку"
+
+msgid "Your files are encrypted (AES-256, gocryptfs format)"
+msgstr "Ваши файлы зашифрованы (AES-256, формат gocryptfs)"
+
+msgid "Nobody can read your files without your PIN or password"
+msgstr "Никто не сможет прочитать ваши файлы без вашего PIN-кода или пароля"
+
+msgid "Opens your files if you forget your PIN or password"
+msgstr "Открывает ваши файлы, если вы забыли свой PIN-код или пароль"
+
+msgid "Change my picture"
+msgstr "Изменить мою фотографию"
+
+msgid "Shown on the lock screen, the list of users and the top bar"
+msgstr "Показано на экране блокировки, в списке пользователей и в верхней панели"
+
+msgid "Remove my picture"
+msgstr "Удалить мою фотографию"
+
+msgid "Your initial is shown instead"
+msgstr "Вместо этого отображается ваш инициал"
+
+msgid "Change my name"
+msgstr "Изменить мое имя"
+
+msgid "Your name"
+msgstr "Ваше имя"
+
+msgid "Show the lock screen"
+msgstr "Показать экран блокировки"
+
+msgid "Other people"
+msgstr "Другие люди"
+
+msgid "Change their picture"
+msgstr "Изменить их изображение"
+
+msgid "%s's picture"
+msgstr "Фото %s"
+
+msgid "Remove %s…"
+msgstr "Удалить %s…"
+
+msgid "Deletes their home folder and everything in it"
+msgstr "Удаляет их домашнюю папку и все, что в ней"
+
+msgid "Their books, notes and app data are deleted from this reader. This cannot be undone."
+msgstr "Их книги, заметки и данные приложений удалены из этого устройства. Это нельзя отменить."
+
+msgid "%s · /home/%s"
+msgstr "%s · /home/%s"
+
+msgid "Switch"
+msgstr "Переключатель"
+
+msgid "Only you use this reader. Add people so everyone has their own books, apps, notes and lock."
+msgstr "Только вы используете этот просмотрщик. Добавьте людей, чтобы у каждого была своя книга, приложения, заметки и замок."
+
+msgid "+ Add a person"
+msgstr "+ Добавить человека"
+
+msgid "Name of this VPN"
+msgstr "Имя этой VPN"
+
+msgid "This file cannot be used"
+msgstr "Этот файл не может быть использован"
+
+msgid "Delete the original file?"
+msgstr "Удалить оригинальный файл?"
+
+msgid "Keep"
+msgstr "Держи"
+
+msgid "It contains the secret key of your VPN. GlyphexOS has its own copy now."
+msgstr "В нем содержится секретный ключ вашей VPN. У GlyphexOS теперь есть своя копия."
+
+msgid "Paste from the clipboard"
+msgstr "Вставить из буфера обмена"
+
+msgid "My VPN"
+msgstr "My VPN"
+
+msgid "No VPN file found"
+msgstr "VPN-файл не найден"
+
+msgid "Download a WireGuard file (.conf) from your VPN provider or server and copy it into the VPN folder of the reader, over USB or Wi-Fi. Or copy its text on your computer with KDE Connect, then come back here."
+msgstr "Загрузите файл WireGuard (.conf) с вашего VPN-провайдера или сервера и скопируйте его в папку VPN на считывающем устройстве через USB или Wi-Fi. Или скопируйте его текст на свой компьютер с помощью KDE Connect, а затем вернитесь сюда."
+
+msgid "Add a VPN"
+msgstr "Добавить VPN"
+
+msgid "WireGuard files (.conf)"
+msgstr "Файлы WireGuard ("
+
+msgid "Connected"
+msgstr "Подключено"
+
+msgid "Connecting…"
+msgstr "Подключение…"
+
+msgid "%s  ·  your address there: %s"
+msgstr "%s  ·  ваш адрес там: %s"
+
+msgid "It connects when one of your apps opens"
+msgstr "Он подключается, когда открывается одно из ваших приложений"
+
+msgid "It connects with Wi-Fi"
+msgstr "Он подключается к Wi-Fi"
+
+msgid "Choose below what should go through it"
+msgstr "Выберите ниже, что должно пройти через него"
+
+msgid "Disconnect"
+msgstr "Отключиться"
+
+msgid "Connect"
+msgstr "Подключиться"
+
+msgid "What goes through the VPN"
+msgstr "Что проходит через VPN"
+
+msgid "Nothing"
+msgstr "Ничего"
+
+msgid "The VPN is off"
+msgstr "VPN отключена"
+
+msgid "Only the apps I choose"
+msgstr "Только те приложения"
+
+msgid "Everything else uses Wi-Fi directly"
+msgstr "Все остальное использует Wi-Fi напрямую"
+
+msgid "Except devices in your own network"
+msgstr "За исключением устройств в вашей собственной сети"
+
+msgid "Add a VPN file first"
+msgstr "Сначала добавьте файл VPN"
+
+msgid "VPN files"
+msgstr "VPN файлы"
+
+msgid "In use"
+msgstr "Используется"
+
+msgid "Tap the switch to use it"
+msgstr "Нажмите на переключатель, чтобы использовать его"
+
+msgid "Remove “%s”?"
+msgstr "Удалить “%s”?"
+
+msgid "Its secret key is deleted from this reader."
+msgstr "Его секретный ключ удаляется из этого считывателя."
+
+msgid "GlyphexOS uses WireGuard, which most VPN providers offer (look for “WireGuard” or “router” downloads in your account), or your own server at home."
+msgstr "GlyphexOS использует WireGuard, который предлагают большинство VPN-провайдеров (поищите “WireGuard” или “router” в вашей учетной записи), или ваш собственный сервер дома."
+
+msgid "+ Add a VPN file"
+msgstr "+ Добавить файл VPN"
+
+msgid "Apps that use it"
+msgstr "Приложения"
+
+msgid "How"
+msgstr "Как"
+
+msgid "Connect by itself"
+msgstr "Подключается самостоятельно"
+
+msgid "When a chosen app opens; off again a few minutes after it closes"
+msgstr "Когда открывается выбранное приложение; снова выключено через несколько минут после его закрытия"
+
+msgid "As soon as Wi-Fi is there"
+msgstr "Как только Wi-Fi будет там"
+
+msgid "Never without the VPN"
+msgstr "Никогда без VPN"
+
+msgid "If the VPN is down, these apps get no internet instead of going around it"
+msgstr "Если VPN не работает, эти приложения не получают доступа к Интернету вместо того, чтобы обойти его"
+
+msgid "Could not connect"
+msgstr "Не удалось подключиться"
+
+msgid "The connection could not be started."
+msgstr "Не удалось наладить соединение."
+
+msgid "%s networks are not supported yet. GlyphexOS connects to WPA2 networks (the most common kind) and open networks. Many routers can be set to “WPA2/WPA3 mixed” mode."
+msgstr "Сети %s пока не поддерживаются. GlyphexOS подключается к сетям WPA2 (наиболее распространенный вид) и открытым сетям. Многие маршрутизаторы могут быть настроены на режим «смешанный WPA2/WPA3."
+
+msgid "Enter the password of “%s”. It is saved on this Kobo, so you only type it once."
+msgstr "Введите пароль для «%s». Он сохраняется на этом Kobo, так что вы вводите его только один раз."
+
+msgid "Wi-Fi passwords have at least 8 characters"
+msgstr "Пароли Wi-Fi имеют не менее 8 символов"
+
+msgid "Forget “%s”?"
+msgstr "Забыли «%s»?"
+
+msgid "The saved password is deleted and this Kobo stops connecting to it by itself."
+msgstr "Сохраненный пароль удаляется, и эта Kobo перестает подключаться к нему сама по себе."
+
+msgid "Forget"
+msgstr "Забудь"
+
+msgid "“%s” forgotten"
+msgstr "“%s” забыт"
+
+msgid "Address: %s"
+msgstr "Адрес: %s"
+
+msgid "Router: %s"
+msgstr "Маршрутизатор: %s"
+
+msgid "Signal: %d %% (%d dBm), channel %d"
+msgstr "Сигнал: %d %% (%d дБм), канал %d"
+
+msgid "Not in range right now."
+msgstr "Сейчас нет в диапазоне."
+
+msgid "Security: %s"
+msgstr "Безопасность: %s"
+
+msgid "none (open network)"
+msgstr "нет (открытая сеть)"
+
+msgid "Saved: connects automatically when in range."
+msgstr "Сохранено: подключается автоматически, когда находится в диапазоне."
+
+msgid "Enter password again"
+msgstr "Введите пароль еще раз"
+
+msgid "Try again"
+msgstr "Повторить"
+
+msgid "The connection failed."
+msgstr "Подключение не удалось."
+
+msgid "Connected%s"
+msgstr "Подключено%s"
+
+msgid "Connecting…%s"
+msgstr "Подключение…%s"
+
+msgid "Could not connect: %s"
+msgstr "Не удалось подключиться: %s"
+
+msgid "Saved · not in range"
+msgstr "Сохранено · не в диапазоне"
+
+msgid "Saved · connects automatically · tap to connect now"
+msgstr "Сохранено · подключается автоматически · нажмите, чтобы подключиться сейчас"
+
+msgid "%s · not supported yet"
+msgstr "%s · пока не поддерживается"
+
+msgid "Needs a password"
+msgstr "Требуется пароль"
+
+msgid "Open network (not encrypted)"
+msgstr "Открытая сеть (незашифрованная)"
+
+msgid "Already connecting to %s"
+msgstr "Уже подключен к %s"
+
+msgid "Your networks"
+msgstr "Ваши сети"
+
+msgid "Other networks"
+msgstr "Другие сети"
+
+msgid "Networks in range"
+msgstr "Сети в диапазоне"
+
+msgid "The list fills in after a few seconds."
+msgstr "Список заполняется через несколько секунд."
+
+msgid "No other networks found"
+msgstr "Других сетей не найдено"
+
+msgid "No networks found"
+msgstr "Сети не найдены"
+
+msgid "Move closer to your router, then tap “Scan again”. Networks on 5 GHz only are not visible to this Kobo."
+msgstr "Подойдите ближе к маршрутизатору, а затем нажмите «Сканировать снова». Сети, работающие только на частоте 5 ГГц, не видны для этого Kobo."
+
+msgid "Scanning…"
+msgstr "Сканирование…"
+
+msgid "Scan again"
+msgstr "Сканирование снова"
+
+msgid "Hidden network…"
+msgstr "Скрытая сеть…"
+
+msgid "Network name"
+msgstr "Имя сети"
+
+msgid "Name (SSID)"
+msgstr "Имя (SSID)"
+
+msgid "The exact name of a network that does not show up in the list."
+msgstr "Точное название сети, которое не отображается в списке."
+
+msgid "Does this network have a password?"
+msgstr "Имеется ли у этой сети пароль?"
+
+msgid "No (open)"
+msgstr "Нет (открыто)"
+
+msgid "Yes"
+msgstr "Да"
+
+msgid "Last page in chapter"
+msgstr "Последняя страница главы"
+
+msgid "%s page left in chapter"
+msgid_plural "%s pages left in chapter"
+msgstr[0] "В главе осталась %s страница"
+msgstr[1] "В главе осталось %s страницы"
+msgstr[2] "В главе осталось %s страниц"
+
+msgid "%d / %d in chapter"
+msgstr "%d/%d в главе"
+
+msgid "1 min"
+msgstr "1 мин"
+
+msgid "%s left in chapter"
+msgstr "В главе осталось %s"
+
+msgid "%s left in book"
+msgstr "В книге осталось %s"
+
+msgid "You have finished %s."
+msgstr "Вы закончили %s."
+
+msgid "this book"
+msgstr "эта книга"
+
+msgid ""
+"%s\n"
+"\n"
+"Next in %s: %s%s"
+msgstr ""
+"%s\n"
+"\n"
+"Следующий в %s: %s%s"
+
+msgid "the series"
+msgstr "серия"
+
+msgid "Read next"
+msgstr "Читайте далее"
+
+msgid "Stay here"
+msgstr "Оставайся здесь"
+
+msgid "The end"
+msgstr "Конец"
+
+msgid "This is the first page"
+msgstr "Это первая страница"
+
+msgid "This page"
+msgstr "Эта страница"
+
+msgid "Bookmark it or write a note about it."
+msgstr "Сделайте закладку или напишите о нем заметку."
+
+msgid "Remove bookmark"
+msgstr "Удалить закладку"
+
+msgid "Tight"
+msgstr "Твёрдый"
+
+msgid "Compact"
+msgstr "Компактный"
+
+msgid "Relaxed"
+msgstr "Расслабленный"
+
+msgid "Loose"
+msgstr "Слабо"
+
+msgid "Double"
+msgstr "Двойной"
+
+msgid "Light"
+msgstr "Светлый"
+
+msgid "Dark"
+msgstr "Тёмный"
+
+msgid "Darkest"
+msgstr "Самый темный"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "%s pt"
+msgstr "%s для"
+
+msgid "Darkness"
+msgstr "Тьма"
+
+msgid "Line spacing"
+msgstr "Межстрочный интервал"
+
+msgid "Justify"
+msgstr "Обоснование"
+
+msgid "Hyphenation"
+msgstr "Деление слов"
+
+msgid "Publisher styles"
+msgstr "Стили издательства"
+
+msgid "Dark mode"
+msgstr "Тёмный режим"
+
+msgid "Font"
+msgstr "Шрифт"
+
+msgid "Margins"
+msgstr "Поля"
+
+msgid "Read right to left (manga)"
+msgstr "Читать справа налево (манга)"
+
+msgid "Fit page width (scroll down)"
+msgstr "Встроить в ширину страницы (прокрутка вниз)"
+
+msgid "Flash every page (no ghosting)"
+msgstr "Флеш каждая страница (без душевного)"
+
+msgid "Trim white margins"
+msgstr "Обрезать белые поля"
+
+msgid "Page %d of %d  ·  %d%%"
+msgstr "Страница %d из %d  ·  %d%%"
+
+msgid "%d%% read"
+msgstr "%d%% прочитано"
+
+msgid "Contents"
+msgstr "Содержание"
+
+msgid "View"
+msgstr "Вид"
+
+msgid "Look up"
+msgstr "Найти в словаре"
+
+msgid "‹ Previous"
+msgstr "‹ Предыдущий"
+
+msgid "Timer"
+msgstr "Таймер"
+
+msgid "Next ›"
+msgstr "Далее ›"
+
+msgid "This is the first chapter"
+msgstr "Это первая глава"
+
+msgid "No previous chapter"
+msgstr "Предыдущих глав нет"
+
+msgid "This is the last chapter"
+msgstr "Это последняя глава"
+
+msgid "No next chapter"
+msgstr "Следующей главы нет"
+
+msgid "Page %s"
+msgstr "Страница %s"
+
+msgid "Chapters"
+msgstr "Главы"
+
+msgid "Favourite chapters and chapter notes appear in Notes (here and in the Notes app)."
+msgstr "Избранные главы и примечания к главам появляются в приложении Заметки (здесь и в приложении Заметки)."
+
+msgid "Add note"
+msgstr "Добавить заметку"
+
+msgid "Cannot open this book"
+msgstr "Не удается открыть эту книгу"
+
+msgid "Back to the library"
+msgstr "Вернулась в библиотеку"
+
+msgid "Lectern is a reading manager: open a book from your library."
+msgstr "Lectern - это менеджер чтения: откройте книгу из вашей библиотеки."
+
+msgid "Opening…"
+msgstr "Открытие…"
+
+msgid "Bookmark removed"
+msgstr "Закладка удалена"
+
+msgid "Page bookmarked"
+msgstr "Страница добавлена в закладки"
+
+msgid ""
+"No dictionary is installed.\n"
+"\n"
+"Copy a StarDict dictionary (.ifo, .idx and .dict or .dict.dz files) into the Dictionaries folder on the SD card (/home/reader/Dictionaries) over USB or FTP. GlyphexOS images include the WordNet English dictionary."
+msgstr ""
+"Словарь не установлен.\n"
+"\n"
+"Копирование словаря StarDict (.ifo, .idx и .dict или .dict.dz файлы) в папку Dictionary на SD-карте (/home/reader/Dictionaries) через USB или FTP. Образы GlyphexOS включают английский словарь WordNet."
+
+msgid "Next (%s/%s)"
+msgstr "Следующий (%s/%s)"
+
+msgid "Not found"
+msgstr "Не найдено"
+
+msgid "“%s” is not in %s.%s"
+msgstr ""
+
+msgid "your dictionaries"
+msgstr "ваши словари"
+
+msgid ""
+"\n"
+"\n"
+"Similar words:\n"
+"%s"
+msgstr ""
+"\n"
+"\n"
+"Аналогичные слова:\n"
+"%s"
+
+msgid "Search…"
+msgstr "Поиск…"
+
+msgid "  ·  for “%s”"
+msgstr "  ·  для «%s»"
+
+msgid "Look up a word"
+msgstr "Поиск слов"
+
+msgid "Word"
+msgstr "Слово"
+
+msgid "Write your note…"
+msgstr "Напишите свою записку…"
+
+msgid "Note saved"
+msgstr "Заметка сохранена"
+
+msgid "Note removed"
+msgstr "Примечание удалено"
+
+msgid "Note on this page"
+msgstr "Примечание на этой странице"
+
+msgid "Note on %s"
+msgstr "Примечание по %s"
+
+msgid "this chapter"
+msgstr "данная глава"
+
+msgid "Add a note"
+msgstr "Добавить примечание"
+
+msgid "What is the note about?"
+msgstr "О чем это письмо?"
+
+msgid "Removed from favourites"
+msgstr "Удалено из избранного"
+
+msgid "Chapter added to favourites"
+msgstr "Глава добавлена в избранное"
+
+msgid "Drag, or tap another word, to select more"
+msgstr "Перетащите или нажмите другое слово, чтобы выбрать больше"
+
+msgid "%d words · drag or tap a word to change the end"
+msgstr "%d слов · перетащите или нажмите слово, чтобы изменить конец"
+
+msgid "Highlighted"
+msgstr "Выделено"
+
+msgid "Note on this passage"
+msgstr "Примечание к этому отрывку"
+
+msgid "Saved to favourites"
+msgstr "Сохранено в избранное"
+
+msgid "Favourite highlight"
+msgstr "Любимое событие"
+
+msgid "Edit note"
+msgstr "Отредактируйте примечание"
+
+msgid "Unfavourite"
+msgstr "Нелюбимый"
+
+msgid "Starred"
+msgstr "С участием"
+
+msgid "Unstarred"
+msgstr "Без звезд"
+
+msgid "Highlight removed"
+msgstr "Выделение удалено"
+
+msgid "All"
+msgstr "Все"
+
+msgid "+ Add note"
+msgstr "+ Добавить примечание"
+
+msgid "Nothing saved in this book yet. Hold a word to highlight it, or tap “+ Add note”."
+msgstr "В этой книге еще ничего не сохранено. Удерживайте слово, чтобы выделить его, или нажмите «+ Добавить заметку»."
+
+msgid "Favourite chapter: %s"
+msgstr "Любимая глава: %s"
+
+msgid "%s note%s"
+msgstr "%s примечание%s"
+
+msgid "Favourite · "
+msgstr "Избранное · "
+
+msgid "Go to"
+msgstr "Перейти"
+
+msgid "This page cannot be shown: %s"
+msgstr "Эту страницу нельзя показать: %s"
+
+msgid "Page layout"
+msgstr "Макет страницы"
+
+msgid "Status bar"
+msgstr "Строка состояния"
+
+msgid "Status bar at the bottom"
+msgstr "Сигнализация состояния внизу"
+
+msgid "A thin line under the text of every page. The menu covers it while it is open."
+msgstr "Тонкая линия под текстом каждой страницы. Меню покрывает его, пока оно открыто."
+
+msgid "Left"
+msgstr "Слева"
+
+msgid "none=Nothing | clock=Time | battery=Battery icon | battery_pct=Battery icon and % | clock_battery=Time and battery | book_pct=Percent read | book_pages=Page 12 of 340 | book_pages_pct=Page 12 of 340 · 4% | chapter_left=Pages left in chapter | time_chapter=Time left in chapter | time_book=Time left in book | chapter_pages=Page 3 of 18 in chapter | chapter_title=Chapter title | book_title=Book title | wifi=Wi-Fi icon | light=Front light level"
+msgstr "none=Ничего"
+
+msgid "Middle"
+msgstr "Средний"
+
+msgid "Right"
+msgstr "Да"
+
+msgid "Top of the page"
+msgstr "Вверх страницы"
+
+msgid "none=Nothing | chapter_title=Chapter title | book_title=Book title | time_book=Time left in book | clock=Time | book_pct=Percent read | clock_battery=Time and battery"
+msgstr "none=Ничего"
+
+msgid "Text size"
+msgstr "Размер текста"
+
+msgid "small=Small | normal=Normal | large=Large"
+msgstr "small=Маленькие"
+
+msgid "Turning pages"
+msgstr "Переворачиваем страницы"
+
+msgid "Highlights & notes"
+msgstr "Основные моменты и примечания"
+
+msgid "Highlight style"
+msgstr "Подчеркнуть стиль"
+
+msgid "gray=Gray background | underline=Underline | box=Box around the text"
+msgstr "gray=Серый фон"
+
+msgid "Mark notes in the text"
+msgstr "Марк делает заметки в тексте"
+
+msgid "A small note sign in the margin next to lines that have a note."
+msgstr "Небольшой знак примечания на поле рядом со строками, которые имеют примечание."
+
+msgid "Comics and PDF"
+msgstr "Комиксы и PDF"
+
+msgid "Flash every comic page"
+msgstr "Вспышка каждой комикс страницы"
+
+msgid "A full refresh on every page turn: no ghosting in pictures, a little slower."
+msgstr "Полное обновление при каждом повороте страницы: нет призраков на фотографиях, немного медленнее."
+
+msgid "Trim white PDF margins"
+msgstr "Обрезать белые поля PDF"
+
+msgid "Usual length"
+msgstr "Обычная длина"
+
+msgid "What the reading timer offers first (Timer in the menu while reading)."
+msgstr "Что предлагает таймер чтения в первую очередь (Таймер в меню во время чтения)."
+
+msgid "The picture on the banner that tells you the time is up."
+msgstr "Картинка на баннере, которая говорит вам, что время истекло."
+
+msgid "cat=Sleepy cat | moon=Moon and stars | tea=Cup of tea | worm=Bookworm | sun=Sunny day | plain=Plain"
+msgstr "cat=Спящий кот"
+
+msgid "The big words on the banner."
+msgstr "Большие слова на баннере."
+
+msgid "Smaller words under the message. Leave empty for how long you read."
+msgstr "Меньшие слова под сообщением. Оставьте пустое на столько, сколько вы читаете."
+
+msgid "When the time is up, show the banner at the next page turn instead of in the middle of a page."
+msgstr "Когда время истечет, показывайте баннер на следующей странице вместо того, чтобы появляться в середине страницы."
+
+msgid "Sleepy cat"
+msgstr "Сонная кошка"
+
+msgid "Moon and stars"
+msgstr "Луна и звезды"
+
+msgid "Cup of tea"
+msgstr "Чашка чая"
+
+msgid "Bookworm"
+msgstr "Книжный червь"
+
+msgid "Sunny day"
+msgstr "Солнечный день"
+
+msgid "Plain"
+msgstr "Простое"
+
+msgid "%s minute"
+msgid_plural "%s minutes"
+msgstr[0] "%s минута"
+msgstr[1] "%s минуты"
+msgstr[2] "%s минут"
+
+msgid " %s min"
+msgstr " %s мин"
+
+msgid "Time for a break!"
+msgstr "Время на перерыв!"
+
+msgid "You read for %s"
+msgstr "Вы читаете для %s"
+
+msgid " page"
+msgstr " стр"
+
+msgid " pages"
+msgstr " стр"
+
+msgid "5 more minutes"
+msgstr "Еще 5 минут"
+
+msgid "Reading timer: %s"
+msgstr "Таймер чтения: %s"
+
+msgid "Reading timer stopped"
+msgstr "Таймер чтения остановился"
+
+msgid "Reading timer"
+msgstr "Таймер чтения"
+
+msgid "Running"
+msgstr "Бег"
+
+msgid "Read for"
+msgstr "Читать для"
+
+msgid "When the time is up a banner covers the page until you close it. The timer stops when you close the book or the Kobo goes to sleep."
+msgstr "Когда время истекает баннер покрывает страницу, пока вы не закрыете его. Таймер останавливается, когда вы закрываете книгу или Kobo переходит в спящий режим."
+
+msgid "Banner"
+msgstr "Баннер"
+
+msgid "Message"
+msgstr "Сообщение"
+
+msgid "Second line"
+msgstr "Вторая строка"
+
+msgid "How long you read"
+msgstr "Как долго вы читаете"
+
+msgid "Let me finish the page"
+msgstr "Позвольте мне закончить страницу"
+
+msgid "Banner picture"
+msgstr "Баннерная картинка"
+
+msgid "Empty: how long you read"
+msgstr "Пустое: сколько времени вы читаете"
+
+msgid "Stop timer"
+msgstr "Таймер остановки"
+
+msgid "Preview banner"
+msgstr "Банер предварительного просмотра"
+
+msgid "Restart"
+msgstr "Перезагрузить"
+
+msgid "How should it charge?"
+msgstr "Как он должен заряжаться?"
+
+msgid "A battery that is always charged to the top wears out sooner. If you can plug the reader in now and then, 80 % is the better choice. You can change it any time by tapping the battery at the top of the screen."
+msgstr "Аккумулятор, который всегда заряжается до верхней точки, износится быстрее. Если вы можете подключать считывающее устройство время от времени, 80% - это лучший выбор. Вы можете изменить его в любое время, нажав на батарею в верхней части экрана."
+
+msgid "Up to 80 %"
+msgstr "До 80 %"
+
+msgid "The battery stays good for more years"
+msgstr "Аккумулятор сохраняет свою работоспособность в течение многих лет"
+
+msgid "Up to 100 %"
+msgstr "До 100 %"
+
+msgid "The longest time between charges"
+msgstr "Самое долгое время между зарядками"
+
+msgid "Welcome to GlyphexOS"
+msgstr "Добро пожаловать в GlyphexOS"
+
+msgid "First, the front light. It is on so you can see what you are doing; switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
+msgstr "Во-первых, передний фонарь. Он включен, чтобы вы могли видеть, что вы делаете; выключите его, если комната светлая. Вы можете изменить его в любое время с солнцем в верхней части экрана."
+
+msgid "Colour"
+msgstr "Цвет"
+
+msgid "Cool (white)"
+msgstr "Холодный (белый)"
+
+msgid "Warm (amber)"
+msgstr "Теплый (янтарный)"
+
+msgid "What is your name?"
+msgstr "Как вас зовут?"
+
+msgid "It is shown on the lock screen and in your settings. Your books, notes and apps are kept in a folder named after you, which you see when you copy books from a computer."
+msgstr "Он отображается на экране блокировки и в ваших настройках. Ваши книги, заметки и приложения хранятся в папке с вашим именем, которую вы видите при копировании книг с компьютера."
+
+msgid "Tap to type your name"
+msgstr "Нажмите"
+
+msgid "Folder: /home/%s"
+msgstr "Папка: /home/%s"
+
+msgid "Change the folder name"
+msgstr "Измените имя папки"
+
+msgid "Folder name"
+msgstr "Имя папки"
+
+msgid "reader"
+msgstr "читатель"
+
+msgid "Small letters and digits; '.', '-' and '_' too. No spaces."
+msgstr "Стройные буквы и цифры; '.', '-' и '_' также. Без пробелов."
+
+msgid "Use small letters and digits (no spaces)"
+msgstr "Используйте строчные буквы и цифры (без пробелов)"
+
+msgid "Lock your reader?"
+msgstr "Заблокировали считывающее устройство?"
+
+msgid "Asked when the reader starts and, if you want, when it wakes up. Each person who uses this reader can have their own."
+msgstr "Спросите, когда запускается считывающий устройства и, если вы хотите, когда он пробуждается. Каждый человек, который использует этот читатель может иметь свой собственный."
+
+msgid "Choose a PIN"
+msgstr "Выберите PIN-код"
+
+msgid "Choose a password"
+msgstr "Выберите пароль"
+
+msgid "4 to 12 digits (6 or more is safer)"
+msgstr "От 4 до 12 цифр (6 и более безопаснее)"
+
+msgid "Anyone can open the reader"
+msgstr "Любой может открыть приложение для чтения"
+
+msgid "  ·  set"
+msgstr "  ·  сент"
+
+msgid "Digits on a round number pad, quick to type"
+msgstr "Цифры на круглой клавиатуре, быстрый ввод"
+
+msgid "Password%s"
+msgstr "Пароль%s"
+
+msgid "Letters, digits and symbols: the strongest"
+msgstr "Буквы, цифры и символы: самые сильные"
+
+msgid "Your books, notes and app data are encrypted (AES-256, in the open gocryptfs format). Without your %s nobody can read them, not even with the card in a computer. On your own computer you can open them with gocryptfs and the same %s."
+msgstr "Ваши книги, заметки и данные приложений зашифрованы (AES-256, в открытом формате gocryptfs). Без вашего %s никто не сможет их прочитать, даже если карта в компьютере. На своем компьютере вы можете открыть их с помощью gocryptfs и той же %s."
+
+msgid "Encrypt it"
+msgstr "Зашифруйте его"
+
+msgid "Recommended with a lock. If you forget the %s, the files are lost: Settings shows a recovery key to write down."
+msgstr "Рекомендуется с замком. Если вы забудете %s, файлы будут потеряны: В настройках отображается ключ восстановления для записи."
+
+msgid "Do not encrypt"
+msgstr "Не шифровать"
+
+msgid "The lock keeps people out of the reader, but the files on the card stay readable"
+msgstr "Замок не позволяет людям подключаться к считывателю, но файлы на карте остаются читаемыми"
+
+msgid "A short PIN can be guessed by a computer that has the card. Use 6 or more digits, or a password, for strong protection."
+msgstr "Короткий ПИН-код может быть угадан компьютером, который имеет карту. Используйте 6 или более цифр, либо пароль для надежной защиты."
+
+msgid "Where are you?"
+msgstr "Где ты?"
+
+msgid "The clock, reading statistics and alarms follow your time zone."
+msgstr "Часы, статистика чтения и сигналы тревоги следуют вашему часовому поясу."
+
+msgid "Choose your city"
+msgstr "Выберите город"
+
+msgid "It is %s there now · tap to change"
+msgstr "Сейчас там %s · нажмите, чтобы изменить"
+
+msgid "Could not set the time zone: %s"
+msgstr "Не удалось установить часовой пояс: %s"
+
+msgid "Region"
+msgstr "Район"
+
+msgid "24-hour clock"
+msgstr "24-часовые часы"
+
+msgid "13:00 instead of 1:00 PM"
+msgstr "1:00 PM → 13:00"
+
+msgid "Update GlyphexOS automatically"
+msgstr "Обновление GlyphexOS автоматически"
+
+msgid "Look for new versions and download them; you choose when to install"
+msgstr "Поиск новых версий и их загрузка; вы сами выбираете, когда устанавливать"
+
+msgid "Update apps automatically"
+msgstr "Обновление приложений автоматически"
+
+msgid "App Store apps update by themselves"
+msgstr "Приложения App Store обновляются сами по себе"
+
+msgid "Connect to Wi-Fi"
+msgstr "Подключитесь к Wi-Fi"
+
+msgid "Wi-Fi lets you get apps from the App Store and GlyphexOS updates, and some apps need it (Browser, Matrix chat, Downloads). It also lets you copy books from a computer over FTP. You can skip this and connect later in Settings > Wi-Fi & FTP; Wi-Fi off saves battery."
+msgstr "Wi-Fi позволяет получать приложения из App Store и обновления GlyphexOS, а некоторые приложения нуждаются в этом (Браузер, чат Matrix, Загрузки). Он также позволяет копировать книги с компьютера через FTP. Вы можете пропустить это и подключиться позже в Настройки > Wi-Fi и FTP; выключение Wi-Fi экономит батарею."
+
+msgid "Open network"
+msgstr "Открытая сеть"
+
+msgid "The password of “%s”. It is saved on this Kobo."
+msgstr "Пароль для «%s». Он сохранен на этом Kobo."
+
+msgid "Skip"
+msgstr "Пропустить"
+
+msgid "Name: %s  (folder /home/%s)"
+msgstr "Название: %s  (папка /home/%s)"
+
+msgid "Lock: %s"
+msgstr "Замок: %s"
+
+msgid "none"
+msgstr "нет"
+
+msgid "Home folder: %s"
+msgstr "Домашняя папка: %s"
+
+msgid "encrypted after you tap Start (a few seconds)"
+msgstr "шифруется после нажатия кнопки «Пуск» (несколько секунд)"
+
+msgid "not encrypted"
+msgstr "не зашифрован"
+
+msgid "connected"
+msgstr "подключен"
+
+msgid "not connected yet"
+msgstr "еще не подключен"
+
+msgid "Ready"
+msgstr "Готово"
+
+msgid ""
+"Copy books into the Books folder from a computer (USB cable or FTP), or open the App Store for apps like the Browser, a dictionary, games or Hardcover.\n"
+"\n"
+"Press the power button briefly to let the reader sleep; hold it to switch it off."
+msgstr ""
+"Скопируйте книги в папку Books с компьютера (USB-кабель или FTP) или откройте App Store для приложений, таких как браузер, словарь, игры или Hardcover.\n"
+"\n"
+"Ненадолго нажмите кнопку питания, чтобы считыватель перешел в спящий режим; удерживайте ее, чтобы выключить его."
+
+msgid "Could not finish"
+msgstr "Не удалось закончить"
+
+msgid "Connect to Wi-Fi to see the apps (Settings > Wi-Fi & FTP)."
+msgstr "Подключитесь к Wi-Fi, чтобы увидеть приложения (Настройки > Wi-Fi и FTP)."
+
+msgid "Offline: showing the apps from last time"
+msgstr "В автономном режиме: показ приложений с последнего раза"
+
+msgid "not reachable"
+msgstr "недоступно"
+
+msgid "Could not load the apps: %s"
+msgstr "Не удалось загрузить приложения: %s"
+
+msgid "%s is installed"
+msgstr "%s установлен"
+
+msgid "Could not install %s"
+msgstr "Не удалось установить %s"
+
+msgid "Install from “%s”?"
+msgstr "Установить из “%s”?"
+
+msgid "%s comes from a source you added (%s), not from GlyphexOS. Apps run with the same rights as the built-in ones: only install apps from people you trust."
+msgstr "%s поступает из источника, который вы добавили (%s), а не из GlyphexOS. Приложения запускаются с теми же правами, что и встроенные: устанавливайте только приложения от людей, которым вы доверяете."
+
+msgid "Install"
+msgstr "Установить"
+
+msgid "Connect to Wi-Fi first"
+msgstr "Сначала подключитесь к Wi-Fi"
+
+msgid "This version of %s needs GlyphexOS %s or newer. Update GlyphexOS first (Settings > Updates)."
+msgstr "Эта версия %s требует GlyphexOS %s или более позднего. Сначала обновите GlyphexOS (Настройки > Обновления)."
+
+msgid "with API level %s"
+msgstr "с уровнем API %s"
+
+msgid "%s needs %s: installing it too"
+msgstr "%s требуется %s: установка также"
+
+msgid "%s was updated to %s"
+msgstr "%s обновлен до версии %s"
+
+msgid "From version %s."
+msgstr "С версии %s."
+
+msgid "%s app installed"
+msgid_plural "%s apps installed"
+msgstr[0] "%s приложение установлено"
+msgstr[1] "%s установленных приложения"
+msgstr[2] "%s установленных приложений"
+
+msgid "Waiting"
+msgstr "Жду"
+
+msgid "The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you install it again, or delete it too."
+msgstr "Приложение удалено из этого Kobo. Вы можете сохранить его данные (загрузки, настройки, чаты) в случае повторной установки или удалить его."
+
+msgid "Remove app"
+msgstr "Удалить приложение"
+
+msgid "From %s"
+msgstr "От %s"
+
+msgid "“%s” (not from GlyphexOS)"
+msgstr "“%s” (не из GlyphexOS)"
+
+msgid "Uses"
+msgstr "Применение"
+
+msgid "What's new in %s"
+msgstr "Что нового в %s"
+
+msgid "Part of GlyphexOS: it is updated with the system and cannot be removed."
+msgstr "Часть GlyphexOS: она обновляется вместе с системой и не может быть удалена."
+
+msgid "Get  ·  %s"
+msgstr "Загрузить  ·  %s"
+
+msgid "Update"
+msgstr "Обновить"
+
+msgid "Installing…"
+msgstr "Установка…"
+
+msgid "Get"
+msgstr "Загрузить"
+
+msgid "Built in"
+msgstr "Встроенная"
+
+msgid "  ·  %s available"
+msgstr "  ·  %s доступен"
+
+msgid "needs a newer GlyphexOS"
+msgstr "нужна новая GlyphexOS"
+
+msgid "Not reachable: %s"
+msgstr "Недоступно: %s"
+
+msgid "Not loaded yet"
+msgstr "Еще не загружено"
+
+msgid "GlyphexOS (official)"
+msgstr "GlyphexOS (официально)"
+
+msgid "Turn off"
+msgstr "Выключить"
+
+msgid "Turn on"
+msgstr "Включите"
+
+msgid "Refresh"
+msgstr "Обновить"
+
+msgid "Refreshing…"
+msgstr "Освежающее…"
+
+msgid "About this source"
+msgstr "Об этом источнике"
+
+msgid ""
+"\n"
+"\n"
+"Maintained by %s"
+msgstr ""
+"\n"
+"\n"
+"Содержится %s"
+
+msgid "“%s” removed. Apps you installed from it stay."
+msgstr "“%s” удален. Приложения, которые вы установили с него остаются."
+
+msgid "Add a source"
+msgstr "Добавить источник"
+
+msgid "The address of an app repository (the folder with its index.ini), or a GitHub repository as owner/name."
+msgstr "Адрес хранилища приложения (папки с файлом index.ini) или хранилища GitHub в виде owner/name."
+
+msgid "Sources must use https://"
+msgstr "Источники должны использовать https://"
+
+msgid "This source is already in the list"
+msgstr "Этот источник уже в списке"
+
+msgid "Reading %sindex.ini…"
+msgstr "Чтение %sindex"
+
+msgid "Not an app repository"
+msgstr "Не хранилище приложений"
+
+msgid "Could not read %sindex.ini: %s"
+msgstr "Не удалось прочитать %sindex %s"
+
+msgid "No apps found"
+msgstr "Приложений не найдено"
+
+msgid "%sindex.ini has no apps in the GlyphexOS format (docs/sdk/app-repositories.md)."
+msgstr "В %sindex.ini нет приложений в формате GlyphexOS (docs/sdk/app-repositories.md)."
+
+msgid "Add “%s”?"
+msgstr "Добавить “%s”?"
+
+msgid ""
+"%s. %s\n"
+"\n"
+"Apps from added sources are not checked by GlyphexOS. Add only sources you trust."
+msgstr ""
+"%s. %s\n"
+"\n"
+"Приложения из добавленных источников не проверяются GlyphexOS. Добавляйте только те источники, которым вы доверяете."
+
+msgid "“%s” added"
+msgstr "Добавлено «%s"
+
+msgid "Sources"
+msgstr "Источники"
+
+msgid "Where apps come from"
+msgstr "Откуда берутся приложения"
+
+msgid "Internet"
+msgstr "Интернет"
+
+msgid "Writing"
+msgstr "Письменность"
+
+msgid "Drawing"
+msgstr "Рисунок"
+
+msgid "Games"
+msgstr "Игры"
+
+msgid "Tools"
+msgstr "Инструменты"
+
+msgid "Faith"
+msgstr "Вера"
+
+msgid "Category"
+msgstr "Категория"
+
+msgid "Installed"
+msgstr "Установлено"
+
+msgid "Updates"
+msgstr "Обновления"
+
+msgid "Loading the apps…"
+msgstr "Загрузить приложения…"
+
+msgid "No apps found."
+msgstr "Приложений не найдено."
+
+msgid "Nothing found for “%s”."
+msgstr "Ничего не найдено для “%s”."
+
+msgid "No apps in “%s”."
+msgstr "В “%s” нет приложений."
+
+msgid "Every app is up to date."
+msgstr "Каждое приложение обновлено."
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Choose several"
+msgstr "Выбрать несколько"
+
+msgid "Search the App Store"
+msgstr "Поиск в App Store"
+
+msgid "Name or what it does"
+msgstr "Название или что это делает"
+
+msgid "Update %s app"
+msgid_plural "Update all %s apps"
+msgstr[0] "Обновление %s приложение"
+msgstr[1] "Обновите все %s приложения"
+msgstr[2] "Обновить все %s приложений"
+
+msgid "Tap the apps you want"
+msgstr "Нажмите на нужные приложения"
+
+msgid "Install %s app"
+msgid_plural "Install %s apps"
+msgstr[0] "Установка %s приложения"
+msgstr[1] "Установка %s приложений"
+msgstr[2] "Установка %s приложений"
+
+msgid "Already installed"
+msgstr "Уже установлен"
+
+msgid "Untitled"
+msgstr "Без названия"
+
+msgid "page %s"
+msgstr "страница %s"
+
+msgid "Highlight"
+msgstr "Выделение"
+
+msgid "Note"
+msgstr "Заметка"
+
+msgid "Bookmark"
+msgstr "Закладка"
+
+msgid "Favourite"
+msgstr "Избранное"
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "Page"
+msgstr "Страница"
+
+msgid "Chapter"
+msgstr "Глава"
+
+msgid "Whole book"
+msgstr "Весь том"
+
+msgid "Book"
+msgstr "Книга"
+
+msgid "Notes on the whole book"
+msgstr "Заметки по всей книге"
+
+msgid "Favourites"
+msgstr "Избранное"
+
+msgid "Highlights"
+msgstr "Выделения"
+
+msgid "Notes"
+msgstr "Заметки"
+
+msgid "Bookmarks"
+msgstr "Закладки"
+
+msgid "January"
+msgstr "Январь"
+
+msgid "February"
+msgstr "Февраль"
+
+msgid "March"
+msgstr "Март"
+
+msgid "April"
+msgstr "Апрель"
+
+msgid "May"
+msgstr "Май"
+
+msgid "June"
+msgstr "Июнь"
+
+msgid "July"
+msgstr "Июль"
+
+msgid "August"
+msgstr "Август"
+
+msgid "September"
+msgstr "Сентябрь"
+
+msgid "October"
+msgstr "Октябрь"
+
+msgid "November"
+msgstr "Ноябрь"
+
+msgid "December"
+msgstr "Декабрь"
+
+msgid "{month}:January"
+msgstr "января"
+
+msgid "{month}:February"
+msgstr "февраля"
+
+msgid "{month}:March"
+msgstr "марта"
+
+msgid "{month}:April"
+msgstr "апреля"
+
+msgid "{month}:May"
+msgstr "мая"
+
+msgid "{month}:June"
+msgstr "июня"
+
+msgid "{month}:July"
+msgstr "июля"
+
+msgid "{month}:August"
+msgstr "августа"
+
+msgid "{month}:September"
+msgstr "сентября"
+
+msgid "{month}:October"
+msgstr "октября"
+
+msgid "{month}:November"
+msgstr "ноября"
+
+msgid "{month}:December"
+msgstr "декабря"
+
+msgid "Jan"
+msgstr "янв"
+
+msgid "Feb"
+msgstr "февр"
+
+msgid "Mar"
+msgstr "мар"
+
+msgid "Apr"
+msgstr "апр"
+
+msgid "May "
+msgstr "мая "
+
+msgid "Jun"
+msgstr "июн"
+
+msgid "Jul"
+msgstr "июл"
+
+msgid "Aug"
+msgstr "авг"
+
+msgid "Sep"
+msgstr "сент"
+
+msgid "Oct"
+msgstr "окт"
+
+msgid "Nov"
+msgstr "нояб"
+
+msgid "Dec"
+msgstr "дек"
+
+msgid "Sunday"
+msgstr "воскресенье"
+
+msgid "Monday"
+msgstr "понедельник"
+
+msgid "Tuesday"
+msgstr "вторник"
+
+msgid "Wednesday"
+msgstr "среда"
+
+msgid "Thursday"
+msgstr "четверг"
+
+msgid "Friday"
+msgstr "пятница"
+
+msgid "Saturday"
+msgstr "суббота"
+
+msgid "Sun"
+msgstr "вс"
+
+msgid "Mon"
+msgstr "пн"
+
+msgid "Tue"
+msgstr "вт"
+
+msgid "Wed"
+msgstr "ср"
+
+msgid "Thu"
+msgstr "чт"
+
+msgid "Fri"
+msgstr "пт"
+
+msgid "Sat"
+msgstr "сб"
+
+msgid "Su"
+msgstr "вс"
+
+msgid "Mo"
+msgstr "пн"
+
+msgid "Tu"
+msgstr "вт"
+
+msgid "We"
+msgstr "ср"
+
+msgid "Th"
+msgstr "чт"
+
+msgid "Fr"
+msgstr "пт"
+
+msgid "Sa"
+msgstr "сб"
+
+msgid "{weekday}, {day} {month} {year}"
+msgstr "{weekday}, {day} {month} {year} г."
+
+msgid "{weekday}, {day} {month}"
+msgstr "{weekday}, {day} {month}"
+
+msgid "{day} {month} {year}"
+msgstr "{day} {month} {year} г."
+
+msgid "{day} {mon}"
+msgstr "{day} {mon}"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "today"
+msgstr "сегодня"
+
+msgid "yesterday"
+msgstr "вчера"
+
+msgid "%s day ago"
+msgid_plural "%s days ago"
+msgstr[0] "%s день назад"
+msgstr[1] "%s дня назад"
+msgstr[2] "%s дней назад"
+
+msgid "%s month ago"
+msgid_plural "%s months ago"
+msgstr[0] "%s месяц назад"
+msgstr[1] "%s месяца назад"
+msgstr[2] "%s месяцев назад"
+
+msgid "%s year ago"
+msgid_plural "%s years ago"
+msgstr[0] "%s год назад"
+msgstr[1] "%s года назад"
+msgstr[2] "%s лет назад"
+
+msgid "Smileys"
+msgstr "Смайлики"
+
+msgid "People"
+msgstr "Люди"
+
+msgid "Hearts"
+msgstr "Черва"
+
+msgid "Animals"
+msgstr "Животные"
+
+msgid "Weather"
+msgstr "Погода"
+
+msgid "Food"
+msgstr "Питание"
+
+msgid "Activities"
+msgstr "Деятельность"
+
+msgid "Travel"
+msgstr "Путешествия"
+
+msgid "Objects"
+msgstr "Объекты"
+
+msgid "Symbols"
+msgstr "Символы"
+
+msgid "Page %d of %d"
+msgstr "Страница %d из %d"
+
+msgid "Last page"
+msgstr "Последняя страница"
+
+msgid "%d page left"
+msgid_plural "%d pages left"
+msgstr[0] "Осталась %d страница"
+msgstr[1] "Осталось %d страницы"
+msgstr[2] "Осталось %d страниц"
+
+msgid "The last page"
+msgstr "Последняя страница"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "New game"
+msgstr "Новая игра"
+
+msgid "Start"
+msgstr "Начать"
+
+msgid "%d won  ·  %d lost"
+msgstr "%d вон  ·  %d проиграно"
+
+msgid "%d drawn"
+msgstr "%d матчей сыграны"
+
+msgid "Look at the board"
+msgstr "Посмотрите на доску"
+
+msgid "no memory"
+msgstr "нет памяти"
+
+msgid "no connection"
+msgstr "подключения нет"
+
+msgid "the request was lost"
+msgstr "запрос был потерян"
+
+msgid "the server answered %d"
+msgstr "сервер ответил %d"
+
+msgid "the answer is not readable"
+msgstr "ответ неразборчив"
+
+msgid "<1 min"
+msgstr "<1 мин"
+
+msgid "0 min"
+msgstr "0 мин"
+
+msgid "%s min"
+msgstr "%s мин"
+
+msgid "%d h"
+msgstr "%d h"
+
+msgid "%d h %02d"
+msgstr "%d h %02d"
+
+msgid "%.1f h"
+msgstr "%.1f h"
+
+msgid "%s page"
+msgid_plural "%s pages"
+msgstr[0] "%s стр"
+msgstr[1] "%s стр"
+msgstr[2] "%s стр"
+
+msgid "%s session"
+msgid_plural "%s sessions"
+msgstr[0] "%s сессия"
+msgstr[1] "%s занятия"
+msgstr[2] "%s занятий"
+
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s день"
+msgstr[1] "%s дня"
+msgstr[2] "%s дней"
+
+msgid "%s book"
+msgid_plural "%s books"
+msgstr[0] "%s книга"
+msgstr[1] "%s книги"
+msgstr[2] "%s книг"
+
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] "%s час"
+msgstr[1] "%s часа"
+msgstr[2] "%s часов"
+
+msgid "Books in a year"
+msgstr "Книги за год"
+
+msgid "Pages in a year"
+msgstr "Страницы за год"
+
+msgid "Hours in a year"
+msgstr "Часов в год"
+
+msgid "Books every month"
+msgstr "Книги каждый месяц"
+
+msgid "Minutes every day"
+msgstr "Минуты каждый день"
+
+msgid "Read %s in %d"
+msgstr "Прочитать %s в %d"
+
+msgid "Read %s pages in %d"
+msgstr "Прочитано %s страниц в %d"
+
+msgid "Read %s every month"
+msgstr "Читайте %s каждый месяц"
+
+msgid "Read %d minutes every day"
+msgstr "Читайте %d минут каждый день"
+
+msgid "%.1f hours"
+msgstr ""
+
+msgid " book"
+msgstr " книга"
+
+msgid " books"
+msgstr " книги"
+
+msgid "Done for today: %s minutes."
+msgstr "Сделано на сегодня: %s минут."
+
+msgid "%d of %d minutes today: %d to go."
+msgstr "%d из %d минут сегодня: Осталось %d."
+
+msgid "Met on %d of %d days this year (%d this week)."
+msgstr "Встречался %d из %d дней в этом году (%d на этой неделе)."
+
+msgid "%d days in a row."
+msgstr "%d дней подряд."
+
+msgid "Starts in %s."
+msgstr "Начинается в %s."
+
+msgid "That is one book every %.1f days (%.1f a month)."
+msgstr "Это одна книга каждые %.1f дней (%.1f в месяц)."
+
+msgid "Your books take you about %s each, so plan on %s a day."
+msgstr "Каждая из ваших книг займет у вас около %s, так что планируйте по %s в день."
+
+msgid "That is %d pages a day."
+msgstr "Это %d страниц в день."
+
+msgid "That is %s a day."
+msgstr "Это %s в день."
+
+msgid "Goal reached: %s."
+msgstr "Достигнуто: %s."
+
+msgid "Ended at %s of %s (%d%%)."
+msgstr "Закончено на %s из %s (%d%%)."
+
+msgid "Goal reached with %s to spare."
+msgstr "Цель достигнута, когда осталось %s."
+
+msgid "Ahead of schedule by %s."
+msgstr "Опередил график на %s."
+
+msgid "On track: %s by today keeps the pace."
+msgstr "На пути: %s к сегодняшнему дню не отстает."
+
+msgid "Behind by %s: by today you would have read %s."
+msgstr "Отставание на %s: к сегодняшнему дню вы прочли бы %s."
+
+msgid "%s to go in %s: one book every %.1f days."
+msgstr "%s будет в %s: одна книга каждые %.1f день."
+
+msgid "A book takes you about %s, so that is %s a day. Over the last 30 days you read %s a day%s"
+msgstr "На прочтение книги уходит около %s, то есть %s в день. За последние 30 дней вы читали %s в день%s"
+
+msgid " - enough."
+msgstr " - Довольно."
+
+msgid " - a little more is needed."
+msgstr " - нужно немного больше."
+
+msgid "%s pages to go: %d a day (%d a week)."
+msgstr "%s страниц до начала: %d в день (%d в неделю)."
+
+msgid "%.1f hours to go: %s a day."
+msgstr ""
+
+msgid "At your pace so far you would end at %s (%d%% of the goal)."
+msgstr "При вашем темпе вы закончите на %s (%d%% от цели)."
+
+msgid "%d d %d h %02d min"
+msgstr ""
+
+msgid "%d h %02d min %02d s"
+msgstr ""
+
+msgid "%d h %02d min"
+msgstr "%d ч %02d мин"
+
+msgid "%d min %02d s"
+msgstr ""
+
+msgid "%d min"
+msgstr "%d мин"
+
+msgid "%.1f MB"
+msgstr ""
+
+msgid "%.0f KB"
+msgstr ""
+
+msgid "AM"
+msgstr "АМ"
+
+msgid "PM"
+msgstr "PM"
+
+msgid "The clock is not set yet (Settings > Language & time)"
+msgstr "Часы еще не установлены (Настройки > Язык и время)"
+
+msgid "tomorrow"
+msgstr "завтра"
+
+msgid "in %s day"
+msgid_plural "in %s days"
+msgstr[0] "в %s день"
+msgstr[1] "через %s дня"
+msgstr[2] "через %s дней"
+
+msgid "%s  ·  day %d of the year"
+msgstr "%s  ·  день %d года"
+
+msgid "Nothing planned"
+msgstr "Ничего не запланировано"
+
+msgid "All day"
+msgstr "Весь день"
+
+msgid "and %d more"
+msgstr "и %d больше"
+
+msgid "Today"
+msgstr "Сегодня"
+
+msgid "Open the calendar"
+msgstr "Откройте календарь"
+
+msgid "Get the Calendar app"
+msgstr "Получить приложение Календарь"
+
+msgid "This picture cannot be shown."
+msgstr "Это изображение не может быть показано."
+
+msgid "No picture"
+msgstr "Фотографии нет"
+
+msgid "Fit"
+msgstr "Пригодно"
+
+msgid "Saved"
+msgstr "Сохранено"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "%d × %d pixels"
+msgstr "%d × %d пикселей"
+
+msgid "About this picture"
+msgstr "О картинке"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "This picture has no file to save."
+msgstr "Это изображение не имеет файла для сохранения."
+
+msgid "Already in Pictures"
+msgstr "Уже в фотографиях"
+
+msgid "Saved to Pictures"
+msgstr "Сохранено в Фотографии"
+
+msgid "Could not save: %s"
+msgstr "Не удалось сохранить: %s"
+
+msgid "the card is full?"
+msgstr "карта полна?"
+
+msgid "Last picture"
+msgstr "Последнее фото"
+
+msgid "First picture"
+msgstr "Первая фотография"
+
+msgid "Save to Pictures"
+msgstr "Сохранить в Фотографии"
+
+msgid "Turn right"
+msgstr "Поверните направо"
+
+msgid "Turn left"
+msgstr "Поверните налево"
+
+msgid "Fit to screen"
+msgstr "Размер экрана"
+
+msgid "Nothing here yet."
+msgstr "Здесь еще ничего нет."
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "OK"
+msgstr "Ладно"
+
+msgid "Cannot open %s"
+msgstr "Не удается открыть %s"
+
+msgid "%s keeps stopping"
+msgstr "%s продолжает останавливаться"
+
+msgid ""
+"%s stopped working the last %s times it was used%s\n"
+"\n"
+"Resetting it starts it like new. Its data (downloads, settings) is moved aside, not deleted."
+msgstr ""
+"%s перестал работать за последние %s раза, когда он использовался%s\n"
+"\n"
+"Сброс запускает его как новый. Его данные (загрузки, настройки) отбрасываются в сторону, а не удаляются."
+
+msgid "Open anyway"
+msgstr "Откройте в любом случае"
+
+msgid "Reset"
+msgstr "Сбросить"
+
+msgid "%s was reset"
+msgstr "%s был сброшен"
+
+msgid "The update screen is not available"
+msgstr "Экран обновления недоступен"
+
+msgid "Notifications"
+msgstr "Уведомления"
+
+msgid "Clear all"
+msgstr "Очистить все"
+
+msgid "Nothing here. Apps you use can send notifications."
+msgstr "Здесь ничего нет. Используемые вами приложения могут отправлять уведомления."
+
+msgid "Notifications are turned off (Settings > Files & apps)."
+msgstr "Уведомления отключены (Настройки > Файлы и приложения)."
+
+msgid "%s more  ·  Show all"
+msgstr "%s больше  ·  Показать все"
+
+msgid "Notifications cleared"
+msgstr "Уведомления очистлены"
+
+msgid "No notifications."
+msgstr "Уведомлений нет."
+
+msgid "%s  ·  now"
+msgstr "%s  ·  сейчас"
+
+msgid "Enter it once more"
+msgstr "Введите его еще раз"
+
+msgid "4 to 12 digits"
+msgstr "От 4 до 12 цифр"
+
+msgid "Confirm"
+msgstr "Подтвердить"
+
+msgid "PIN"
+msgstr "ПИН"
+
+msgid "A PIN has at least 4 digits"
+msgstr "ПИН-код состоит из не менее 4 цифр"
+
+msgid "They do not match. Try again."
+msgstr "Они не совпадают. Попробуйте еще раз."
+
+msgid "Confirm the password"
+msgstr "Подтвердите пароль"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "The same password again"
+msgstr "Опять тот же пароль"
+
+msgid "At least 4 characters"
+msgstr "Не менее 4 символов"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "Use at least 4 characters"
+msgstr "Используйте не менее 4 символов"
+
+msgid "The passwords do not match"
+msgstr "Пароли не совпадают"
+
+msgid " Trying your saved networks again…"
+msgstr " Попробуйте снова использовать сохраненные сети…"
+
+msgid " Next try in about %s s."
+msgstr " Затем попробуйте через около %s с."
+
+msgid " Next try in about %s min."
+msgstr " Следующая попытка через %s мин."
+
+msgid "Wi-Fi is not working"
+msgstr "Wi-Fi не работает"
+
+msgid "%s Restart the Kobo and try again."
+msgstr "%s Перезапустите устройство Kobo и попробуйте еще раз."
+
+msgid "No Wi-Fi hardware was found."
+msgstr "Нет аппаратного обеспечения Wi-Fi."
+
+msgid "Turning Wi-Fi off…"
+msgstr "Выключение Wi-Fi…"
+
+msgid "Wi-Fi is off"
+msgstr "Wi-Fi выключен"
+
+msgid "Turn it on to connect. Off saves battery."
+msgstr "Включите его. Выкл."
+
+msgid "Turning Wi-Fi on…"
+msgstr "Включение Wi-Fi…"
+
+msgid "This takes a few seconds."
+msgstr "Это займет несколько секунд."
+
+msgid "Connecting to %s…"
+msgstr "Подключение к %s…"
+
+msgid "the network"
+msgstr "сети"
+
+msgid "Signal %s %%"
+msgstr "Сигнал %s %%"
+
+msgid "%s · address %s"
+msgstr "%s · адрес %s"
+
+msgid "Connected to %s"
+msgstr "Подключено к %s"
+
+msgid "Looking for networks…"
+msgstr "Поиск сетей…"
+
+msgid "Your saved networks are connected automatically."
+msgstr "Ваши сохраненные сети подключаются автоматически."
+
+msgid "Choose one below when the list appears."
+msgstr "Выберите один из них ниже, когда появится список."
+
+msgid "Could not connect to %s"
+msgstr "Не удалось подключиться к %s"
+
+msgid "Something went wrong."
+msgstr "Что-то пошло не так."
+
+msgid "Not connected"
+msgstr "Не подключен"
+
+msgid "Choose a network below."
+msgstr "Выберите сеть ниже."
+
+msgid "None of your saved networks is in range.%s"
+msgstr ""
+
+msgid "Wi-Fi could not start: %s"
+msgstr "Не удалось запустить Wi-Fi: %s"
+
+msgid "unknown error"
+msgstr "неизвестная ошибка"
+
+msgid "Could not connect to %s: %s"
+msgstr "Не удалось подключиться к %s: %s"
+
+msgid "Wi-Fi connection lost. Reconnecting…"
+msgstr "Подключение Wi-Fi прервано. Переподключение…"
+
+msgid "Wi-Fi connection lost"
+msgstr "Подключение Wi-Fi прервано"
+
+msgid "Wi-Fi: turning off…"
+msgstr "Wi-Fi: выключение…"
+
+msgid "Wi-Fi off"
+msgstr "Wi-Fi выключен"
+
+msgid "Wi-Fi: %s"
+msgstr "Wi-Fi: %s"
+
+msgid "Wi-Fi: turning on…"
+msgstr "Wi-Fi: включение…"
+
+msgid "Wi-Fi: looking for networks…"
+msgstr "Wi-Fi: поиск сетей…"
+
+msgid "Wi-Fi: connecting to %s"
+msgstr "Wi-Fi: подключение к %s"
+
+msgid "Wi-Fi: not connected"
+msgstr "Wi-Fi: не подключено"
+
+msgid "Wi-Fi on, not connected"
+msgstr "Wi-Fi включен, но не подключен"
+
+msgid "Wi-Fi is not available"
+msgstr "Wi-Fi отсутствует"
+
+msgid "No Wi-Fi hardware found"
+msgstr "Нет аппаратного обеспечения Wi-Fi"
+
+msgid "Wi-Fi could not be switched"
+msgstr "Не удалось переключиться на Wi-Fi"
+
+msgid "Wi-Fi is on. Choose a network in Settings > Wi-Fi & FTP"
+msgstr "Wi-Fi включен. Выберите сеть в Настройки > Wi-Fi и FTP"
+
+msgid "Disconnecting from %s…"
+msgstr "Отключение от %s…"
+
+msgid "The battery cannot be read."
+msgstr "Данные об батарее не считываются."
+
+msgid "Charging. It reaches %d %% in about %s."
+msgstr "Зарядка. Она достигает %d %% в приблизительно %s."
+
+msgid "Charging."
+msgstr "Зарядка."
+
+msgid "Full. You can unplug the charger."
+msgstr "Пол. Вы можете отключить зарядное устройство."
+
+msgid "Plugged in, not charging."
+msgstr "Подключен к сети, не заряжается."
+
+msgid "Enough for about %s of reading."
+msgstr "Достаточно для около %s чтения."
+
+msgid "Not plugged in."
+msgstr "Не подключен к сети."
+
+msgid "If it only sleeps"
+msgstr "Если он только спит"
+
+msgid "about %s"
+msgstr "о %s"
+
+msgid "Reading uses"
+msgstr "Чтение использует"
+
+msgid "%.1f %% an hour"
+msgstr ""
+
+msgid "Battery condition"
+msgstr "Состояние батареи"
+
+msgid "good"
+msgstr "хорошо"
+
+msgid "a little worn"
+msgstr "немного изношен"
+
+msgid "worn"
+msgstr "износ"
+
+msgid "It still holds"
+msgstr "Это до сих пор верно"
+
+msgid "%d %% of what it did when new"
+msgstr "%d %% от того, что он делал, когда был новым"
+
+msgid "known after a few charges"
+msgstr "известно после нескольких зарядов"
+
+msgid "%d %%"
+msgstr "%d %%"
+
+msgid "Charge up to"
+msgstr "Зарядка до"
+
+msgid "80 %, lasts longer"
+msgstr "80 %, длится дольше"
+
+msgid "100 %"
+msgstr ""
+
+msgid "Front light"
+msgstr "Подсветка"
+
+msgid "Brightness"
+msgstr "Яркость"
+
+msgid "Color temperature"
+msgstr "Цветовая температура"
+
+msgid "Cool"
+msgstr "Холодный"
+
+msgid "Warm"
+msgstr "Тёплый"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Clock"
+msgstr "Часы"
+
+msgid "Battery"
+msgstr "Батарея"
+
+msgid "User"
+msgstr "Пользователь"
+
+msgid "Reader"
+msgstr "Читатель"
+
+msgid "Switch user"
+msgstr "Переключить пользователя"
+
+msgid "Lock now"
+msgstr "Заблокировать"
+
+msgid "Change picture"
+msgstr "Смена картинки"
+
+msgid "Add a picture"
+msgstr "Добавить фотографию"
+
+msgid "Your picture"
+msgstr "Ваша фотография"
+
+msgid "Picture changed"
+msgstr "Изменился снимок"
+
+msgid "Remove picture"
+msgstr "Удалить картинку"
+
+msgid "Picture removed"
+msgstr "Фото удалено"
+
+msgid "  ·  encrypted"
+msgstr "  ·  зашифрован"
+
+msgid "Pictures"
+msgstr "Изображения"
+
+msgid "Downloads"
+msgstr "Загрузки"
+
+msgid "Sketches"
+msgstr "Наброски"
+
+msgid "Screenshots"
+msgstr "Скриншоты"
+
+msgid "Choose a picture"
+msgstr "Выберите картинку"
+
+msgid "%s pictures"
+msgstr "%s картинки"
+
+msgid "No pictures yet. Copy pictures (PNG or JPEG) into the Pictures folder over USB, FTP or KDE Connect, then come back here."
+msgstr "Фотографий пока нет. Скопируйте изображения (PNG или JPEG) в папку Pictures через USB, FTP или KDE Connect, а затем вернуться сюда."
+
+msgid "space"
+msgstr "пробел"
+
+msgid "just now"
+msgstr "только что"
+
+msgid "%s min ago"
+msgstr "%s минут назад"
+
+msgid "%s h ago"
+msgstr "%s ч назад"
+
+msgid "%s days ago"
+msgstr "%s дней назад"
+
+msgid "(spaces only)"
+msgstr "(только пробелы)"
+
+msgid "Paste"
+msgstr "Вставить"
+
+msgid "Nothing copied yet. Copy text in an app, or from a computer with the KDE Connect app."
+msgstr "Ничего еще не скопировано. Копирование текста в приложении или с компьютера с помощью приложения KDE Connect."
+
+msgid "This field is full"
+msgstr "Это поле заполнено"
+
+msgid "Only the start fitted into this field"
+msgstr "Только старт вписывался в это поле"
+
+msgid "No emoji on this system"
+msgstr "В этой системе нет эмоджи"
+
+msgid "Recent"
+msgstr "Недавние"
+
+msgid "Emoji"
+msgstr "Эмодзи"
+
+msgid "Nothing copied yet"
+msgstr "Ничего еще не скопировано"
+
+msgid "Paste something copied earlier…"
+msgstr "Вставить что-то скопированное ранее…"
+
+msgid "Copy all"
+msgstr "Копировать все"
+
+msgid "Copied"
+msgstr "Скопировано"
+
+msgid "Cut all"
+msgstr "Отрезать все"
+
+msgid "Cut"
+msgstr "Вырезать"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Show"
+msgstr "Показать"
+
+msgid "Hide"
+msgstr "Скрыть"
+
+msgid "Please type something first"
+msgstr "Пожалуйста"
+
+msgid "GlyphexOS %s."
+msgstr "GlyphexOS %s."
+
+msgid "UPDATED"
+msgstr "ОБНОВЛЕНО"
+
+msgid "WHAT'S NEW"
+msgstr "ЧТО НОВОГО"
+
+msgid "GlyphexOS %s"
+msgstr "GlyphexOS %s"
+
+msgid "You are on the newest version, updated from %s. Your books, apps, notes and settings were kept."
+msgstr "Вы используете новейшую версию, обновленную с %s. Ваши книги, приложения, заметки и настройки были сохранены."
+
+msgid "The version on this reader and what changed in it."
+msgstr "Версия на этом сканере и что изменилось в нем."
+
+msgid "Details"
+msgstr "Подробности"
+
+msgid "URGENT  ·  GLYPHEXOS"
+msgstr "СРОЧНО  ·  ГЛИФЕКС"
+
+msgid "IMPORTANT  ·  GLYPHEXOS"
+msgstr "ВАЖНО  ·  ГЛИФЕКС"
+
+msgid "This is not a WireGuard file: it has no PrivateKey."
+msgstr "Это не файл WireGuard: в нем нет PrivateKey."
+
+msgid "The file has no server (PublicKey in [Peer])."
+msgstr "У файла нет сервера (PublicKey в [Peer])."
+
+msgid "The file has no IPv4 address. GlyphexOS does not use IPv6."
+msgstr "Файл не имеет IPv4-адреса. GlyphexOS не использует IPv6."
+
+msgid "The file has no usable server address (Endpoint)."
+msgstr "Файл не имеет используемого адреса сервера (конечная точка)."
+
+msgid "The PresharedKey in the file is damaged."
+msgstr "Прерывистый ключ PresharedKey в файле поврежден."
+
+msgid "Choose a VPN file first (Settings > Wi-Fi & FTP > VPN)."
+msgstr "Сначала выберите файл VPN (Настройки > Wi-Fi и FTP > VPN)."
+
+msgid "This file is too large for a VPN file."
+msgstr "Этот файл слишком большой для VPN-файла."
+
+msgid "Give it a short name without slashes."
+msgstr "Дайте ему короткое имя без косых черт."
+
+msgid "Could not write the file."
+msgstr "Не удалось записать файл."
+
+msgid "The clock is not set yet; the VPN needs the right time."
+msgstr "Часы еще не установлены; VPN-серверу необходимо правильное время."
+
+msgid "The VPN server %s was not found."
+msgstr "VPN-сервер %s не найден."
+
+msgid "The VPN could not be started."
+msgstr "Не удалось запустить VPN."
+
+msgid "The VPN server does not answer. Check the file, or try another server."
+msgstr "VPN-сервер не отвечает. Проверьте файл или попробуйте другой сервер."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Сначала подключитесь к Wi-Fi."
+
+msgid "Display & light"
+msgstr "Экран и подсветка"
+
+msgid "Front light, screen refresh and orientation"
+msgstr "Передняя подсветка, обновление экрана и ориентация"
+
+msgid "Reading manager and how books look: fonts, layout, status bar"
+msgstr "Менеджер чтения и как выглядят книги: шрифты, макет, строка состояния"
+
+msgid "Wi-Fi & FTP"
+msgstr "Wi-Fi и FTP"
+
+msgid "Wireless networks and file access from a computer"
+msgstr "Беспроводные сети и доступ к файлам с компьютера"
+
+msgid "Computer connection"
+msgstr "Подключение к компьютеру"
+
+msgid "Using the USB cable to copy books"
+msgstr "Использование USB-кабеля для копирования книг"
+
+msgid "Power & battery"
+msgstr "Питание и батарея"
+
+msgid "Sleep, power off, battery life and health"
+msgstr "Спящий режим, выключение, время работы батареи и здоровье"
+
+msgid "Language & time"
+msgstr "Язык и время"
+
+msgid "Language, clock, time zone and calendar"
+msgstr "Язык, часы, часовой пояс и календарь"
+
+msgid "Home manager, touch screen, restart"
+msgstr "Домашний менеджер, сенсорный экран, перезагрузка"
+
+msgid "Users & lock"
+msgstr "Пользователи и блокировка"
+
+msgid "Who uses this reader, PIN or password, encrypted home folders"
+msgstr "Кто использует этот считыватель, PIN или пароль, зашифрованные домашние папки"
+
+msgid "Customize"
+msgstr "Оформление"
+
+msgid "Top bar, home screen bar, wallpaper, sleep, power-off and lock screens"
+msgstr ""
+
+msgid "Files & apps"
+msgstr "Файлы и приложения"
+
+msgid "File manager, the apps that open each kind of file, notifications"
+msgstr "Диспетчер файлов, приложения, которые открывают каждый тип файла, уведомления"
+
+msgid "Storage"
+msgstr "Хранилище"
+
+msgid "Space used by books and apps"
+msgstr "Пространство, используемое книгами и приложениями"
+
+msgid "GlyphexOS and app updates, when to check, notices"
+msgstr "GlyphexOS и обновления приложений, когда проверять, уведомления"
+
+msgid "Software and hardware information"
+msgstr "Информация о программном и аппаратном обеспечении"
+
+msgid "Full"
+msgstr "Пол"
+
+msgid "Charging"
+msgstr "Заряжается"
+
+msgid "Plugged in, not charging"
+msgstr "Подключен к сети, не заряжается"
+
+msgid "About %d h %02d min left if you keep using it like now"
+msgstr "Около %d ч %02d мин осталось, если вы продолжаете использовать его как сейчас"
+
+msgid "Not plugged in"
+msgstr "Не подключено к питанию"
+
+msgid "Not known yet: it shows after a few charges (%d %% done)"
+msgstr "Еще неизвестно: это показано после нескольких зарядов (%d %% сделано)"
+
+msgid "Good"
+msgstr "Хорошее"
+
+msgid "A little worn"
+msgstr "Немного изношена"
+
+msgid "Worn: it holds much less than when new"
+msgstr "Изношенный: он содержит гораздо меньше, чем новый"
+
+msgid "%s. Holds %d %% of what it did when new"
+msgstr "%s. Содержит %d%% того, что он делал, когда был новым"
+
+msgid "Not known yet: GlyphexOS watches how you use it (%d %% done)"
+msgstr "Еще неизвестно: GlyphexOS следит за тем, как вы ее используете (%d %% выполнено)"
+
+msgid "About %d h of reading left"
+msgstr "Осталось около %d ч"
+
+msgid "(or %d days if it only sleeps)"
+msgstr "(или %d дней, если он только спит)"
+
+msgid "daylight saving time"
+msgstr "летнее время"
+
+msgid "Every page"
+msgstr "Каждая страница"
+
+msgid "Every 2 pages"
+msgstr "Каждые 2 страницы"
+
+msgid "Every 3 pages"
+msgstr "Каждые 3 страницы"
+
+msgid "Every 4 pages"
+msgstr "Каждые 4 страницы"
+
+msgid "Every 5 pages"
+msgstr "Каждые 5 страниц"
+
+msgid "Every 6 pages"
+msgstr "Каждые 6 страниц"
+
+msgid "Every 10 pages"
+msgstr "Каждые 10 страниц"
+
+msgid "Every 20 pages"
+msgstr "Каждые 20 страниц"
+
+msgid "Never"
+msgstr "Никогда"
+
+msgid "Every time it wakes up"
+msgstr "Каждый раз"
+
+msgid "After 1 minute asleep"
+msgstr "После 1 минуты спит"
+
+msgid "After 5 minutes asleep"
+msgstr "Спустя 5 минут заснул"
+
+msgid "After 15 minutes asleep"
+msgstr "Через 15 минут заснул"
+
+msgid "After 30 minutes asleep"
+msgstr "Через 30 минут спал"
+
+msgid "After 1 hour asleep"
+msgstr "Спустя 1 час спал"
+
+msgid "After 4 hours asleep"
+msgstr "После 4 часов сна"
+
+msgid "As usual for the language"
+msgstr "Как обычно для языка"
+
+msgid "Nothing (VPN off)"
+msgstr "Ничего (VPN выключен)"
+
+msgid "Connected (%s)"
+msgstr "Подключено (%s)"
+
+msgid "Connects with Wi-Fi"
+msgstr "Подключается к Wi-Fi"
+
+msgid "Connects when a chosen app opens"
+msgstr "Подключается при открытии выбранного приложения"
+
+msgid "5 MB"
+msgstr "5 МБ"
+
+msgid "10 MB"
+msgstr "10 МБ"
+
+msgid "20 MB (recommended)"
+msgstr "20 МБ (рекомендуется)"
+
+msgid "50 MB"
+msgstr "50 МБ"
+
+msgid "100 MB"
+msgstr "100 МБ"
+
+msgid "250 MB"
+msgstr "250 МБ"
+
+msgid "No size limit"
+msgstr "Без ограничения размера"
+
+msgid "Only this start"
+msgstr "Только это начало"
+
+msgid "The last 2 starts"
+msgstr "Последние 2 старта"
+
+msgid "The last 3 starts (recommended)"
+msgstr "Последние 3 старта (рекомендуется)"
+
+msgid "The last 5 starts"
+msgstr "Последние 5 стартов"
+
+msgid "The last 10 starts"
+msgstr "Последние 10 стартов"
+
+msgid "The last 25 starts"
+msgstr "Последние 25 стартов"
+
+msgid "The last 50 starts"
+msgstr "Последние 50 стартов"
+
+msgid "Any number (size limit only)"
+msgstr "Любое число (только предельный размер)"
+
+msgid "Forever (recommended)"
+msgstr "Навсегда (рекомендуется)"
+
+msgid "2 years"
+msgstr "2 года"
+
+msgid "1 year"
+msgstr "1 год"
+
+msgid "6 months"
+msgstr "6 месяцев"
+
+msgid "3 months"
+msgstr "3 месяца"
+
+msgid "30 days"
+msgstr "30 дней"
+
+msgid "7 days"
+msgstr "7 дней"
+
+msgid "Under 100 MB free"
+msgstr "До 100 МБ бесплатно"
+
+msgid "Under 200 MB free (recommended)"
+msgstr "Менее 200 МБ свободного (рекомендуется)"
+
+msgid "Under 500 MB free"
+msgstr "До 500 МБ бесплатно"
+
+msgid "Under 1 GB free"
+msgstr "Менее 1 ГБ свободного"
+
+msgid "Automatic (right to left for manga)"
+msgstr "Автоматическая (справа налево для манги)"
+
+msgid "Left to right"
+msgstr "Слева направо"
+
+msgid "Right to left (manga)"
+msgstr "Справа налево (манга)"
+
+msgid "Whole page"
+msgstr "Полная страница"
+
+msgid "Fit width (scroll down)"
+msgstr "Вставить в ширину (прокрутить вниз)"
+
+msgid "Narrow"
+msgstr "Узкая"
+
+msgid "Wide"
+msgstr "Широкий"
+
+msgid "Tap left/right edge"
+msgstr "Нажмите левый/правый край"
+
+msgid "Tap anywhere, left half goes back"
+msgstr "Нажмите в любом месте, левая половина идет назад"
+
+msgid "Swipe only"
+msgstr "Только скольжение"
+
+msgid "After 2 minutes"
+msgstr "Через 2 минуты"
+
+msgid "After 5 minutes"
+msgstr "Через 5 минут"
+
+msgid "After 10 minutes"
+msgstr "Через 10 минут"
+
+msgid "After 15 minutes"
+msgstr "Через 15 минут"
+
+msgid "After 30 minutes"
+msgstr "Через 30 минут"
+
+msgid "After 1 hour"
+msgstr "Через 1 час"
+
+msgid "After 6 hours asleep"
+msgstr "После 6 часов сна"
+
+msgid "After 1 day asleep"
+msgstr "После 1 дня спал"
+
+msgid "After 3 days asleep"
+msgstr "После 3 дней спал"
+
+msgid "After 1 week asleep"
+msgstr "Через 1 неделю спал"
+
+msgid "GlyphexOS logo"
+msgstr "Логотип GlyphexOS"
+
+msgid "Keep the current page"
+msgstr "Сохранить текущую страницу"
+
+msgid "Blank"
+msgstr "Пустое поле"
+
+msgid "Automatic"
+msgstr "Автоматически"
+
+msgid "The deepest one that works on this reader, tested after every update"
+msgstr "Самый глубокий, который работает на этом читателе, тестируется после каждого обновления"
+
+msgid "Lighter (STOP: a few days of standby)"
+msgstr "Зажигалка (СТОП: несколько дней в режиме ожидания)"
+
+msgid "Lightest (WAIT: less than a day of standby)"
+msgstr "Самый легкий (ЖДАТЬ: менее дня в режиме ожидания)"
+
+msgid "Only to find out whether sleep causes a problem"
+msgstr "Только чтобы выяснить, не вызывает ли сон проблем"
+
+msgid "On and off together with Wi-Fi"
+msgstr "Включается и выключается вместе с Wi-Fi"
+
+msgid "Recommended"
+msgstr "Рекомендуется"
+
+msgid "Always on when Wi-Fi is connected"
+msgstr "Всегда включено при подключении к Wi-Fi"
+
+msgid "The switch below cannot turn it off"
+msgstr "Переключатель ниже не может его выключить"
+
+msgid "Off with Wi-Fi, on only by hand"
+msgstr "Выкл"
+
+msgid "Turning Wi-Fi on again does not start it"
+msgstr "Включение Wi-Fi снова не запускает его"
+
+msgid "Always off"
+msgstr "Всегда выключен"
+
+msgid "No file access over Wi-Fi"
+msgstr "Нет доступа к файлам через Wi-Fi"
+
+msgid "21 (standard)"
+msgstr "21 (стандарт)"
+
+msgid "Kinder to the battery: it stays good for more years"
+msgstr "Более бережлив к батарее: она сохраняет свою работоспособность в течение многих лет"
+
+msgid "Start immediately"
+msgstr "Начните немедленно"
+
+msgid "2 seconds"
+msgstr "2 секунды"
+
+msgid "3 seconds"
+msgstr "3 секунды"
+
+msgid "5 seconds"
+msgstr "5 секунд"
+
+msgid "10 seconds"
+msgstr "10 секунд"
+
+msgid "Always wait"
+msgstr "Всегда жди"
+
+msgid "Every hour"
+msgstr "Каждый час"
+
+msgid "Every 3 hours"
+msgstr "Каждые 3 часа"
+
+msgid "Every 6 hours"
+msgstr "Каждые 6 часов"
+
+msgid "Once a day"
+msgstr "Раз в день"
+
+msgid "Once a week"
+msgstr "Раз в неделю"
+
+msgid "Switch Wi-Fi on briefly"
+msgstr "Включите Wi-Fi на короткое время"
+
+msgid "Off again after the check (10-20 s with a saved network)"
+msgstr "Выключается снова после проверки (10-20 с со сохраненной сетью)"
+
+msgid "Only when Wi-Fi is on anyway"
+msgstr "Только когда Wi-Fi в любом случае включено"
+
+msgid "When Wi-Fi is on anyway"
+msgstr "Когда Wi-Fi в любом случае включено"
+
+msgid "Recommended: installing still waits for you"
+msgstr "Рекомендуется: установка все еще ждет вас"
+
+msgid "Always"
+msgstr "Всегда"
+
+msgid "Keeps Wi-Fi on until the download is done"
+msgstr "Остает Wi-Fi включенным до завершения загрузки"
+
+msgid "Only when I tap Download"
+msgstr "Только когда я нажимаю Скачать"
+
+msgid "Tell me; I update them in the App Store"
+msgstr "Скажи мне; Я обновляю их в App Store"
+
+msgid "Install them automatically"
+msgstr "Установите их автоматически"
+
+msgid "An app that is open is updated the next time"
+msgstr "Приложение, которое открыто, обновляется в следующий раз"
+
+msgid "Straight to the newest"
+msgstr "Прямо к новому"
+
+msgid "One version after the other"
+msgstr "Одна версия за другой"
+
+msgid "At any battery level"
+msgstr "При любом уровне заряда батареи"
+
+msgid "Not below 15 %"
+msgstr "Не менее 15%"
+
+msgid "Not below 30 %"
+msgstr "Не менее 30%"
+
+msgid "Not below 50 %"
+msgstr "Не менее 50%"
+
+msgid "All news"
+msgstr "Все новости"
+
+msgid "Important and urgent only"
+msgstr "Только важные и срочные"
+
+msgid "Urgent only"
+msgstr "Только срочные"
+
+msgid "Emergencies, such as a release to avoid"
+msgstr "Чрезвычайные ситуации, такие как выпуск, чтобы избежать"
+
+msgid "Turn the ComfortLight PRO front light on or off."
+msgstr "Включите или выключите передний фонарь ComfortLight PRO."
+
+msgid "Front light level. Low values are very dim for reading in the dark."
+msgstr "Уровень переднего света. Низкие значения очень тусклые для чтения в темноте."
+
+msgid "0 % is cool white, 100 % is warm amber light (easier on the eyes at night)."
+msgstr "0 % — холодный белый свет, 100 % — теплый янтарный свет (легче для глаз ночью)."
+
+msgid "Full page refresh"
+msgstr "Обновление всей страницы"
+
+msgid "How often the screen flashes to remove ghosting (Kobo's default is every 6 pages)."
+msgstr "Как часто экран мигает для устранения дублирования (по умолчанию в Kobo это каждые 6 страниц)."
+
+msgid "Fast black-and-white updates"
+msgstr "Быстрые черно-белые обновления"
+
+msgid "Use the fastest waveforms for pen strokes and button presses."
+msgstr "Используйте самые быстрые формы сигналов для хода ручки и нажатия кнопок."
+
+msgid "Turn the picture upside down."
+msgstr "Переверните картину вверх ногами."
+
+msgid "Battery percentage in the top bar"
+msgstr "Процент заряда батареи в верхней строке"
+
+msgid "Show the number next to the battery icon."
+msgstr "Показать число рядом с значком батареи."
+
+msgid "Panel power-off delay"
+msgstr "Задержка выключения панели"
+
+msgid "How long the display's high-voltage supply stays on after an update."
+msgstr "Как долго после обновления остается включенным источник питания высокого напряжения дисплея."
+
+msgid "Typeface for book text. Add your own TTF/OTF fonts to the Fonts folder."
+msgstr "Шрифт для книжного текста. Добавьте свои собственные шрифты TTF/OTF в папку Шрифты."
+
+msgid "Font size"
+msgstr "Размер шрифта"
+
+msgid "Size of book text in points."
+msgstr "Размер текста книги в пунктах."
+
+msgid "Font darkness"
+msgstr "Тёмность шрифта"
+
+msgid "Makes thin letters heavier and blacker on E Ink."
+msgstr "Делает тонкие буквы на E Ink более тяжелыми и черными."
+
+msgid "Space between lines."
+msgstr "Пробел между строками."
+
+msgid "Space around the text."
+msgstr "Пространство вокруг текста."
+
+msgid "Justify text"
+msgstr "Разверните текст"
+
+msgid "Align both edges of paragraphs."
+msgstr "Выравнивайте оба края абзацов."
+
+msgid "Break long words at line ends (English)."
+msgstr "Перерыв длинных слов в конце строки (на английском языке)."
+
+msgid "Use the book's own alignment, indents and spacing. Turn off for plain, uniform text."
+msgstr "Используйте собственные для книги выравнивание, отступы и пробел. Выключите для простого, единообразного текста."
+
+msgid "Page turning"
+msgstr "Переворачивание страниц"
+
+msgid "How to turn pages. The middle of the screen always opens the menu."
+msgstr "Как переворачивать страницы. В середине экрана всегда открывается меню."
+
+msgid "Show reading progress"
+msgstr "Показать прогресс чтения"
+
+msgid "Page numbers and chapter progress at the bottom."
+msgstr "Номера страниц и ход главы в нижней части."
+
+msgid "White text on a black page."
+msgstr "Белый текст на черной странице."
+
+msgid "Comic and manga page order"
+msgstr "Порядок страниц комиксов и манги"
+
+msgid "Which way pages turn. Automatic reads manga (marked in the file, or kept in a Manga folder) right to left."
+msgstr "Направление. Автоматическое чтение манги (отметенной в файле или хранящейся в папке Manga) справа налево."
+
+msgid "Comic page size"
+msgstr "Размер страницы комикса"
+
+msgid "Show whole pages, or fill the screen width and scroll."
+msgstr "Показывать целые страницы или заполнять ширину экрана и прокрутки."
+
+msgid "Continue the series"
+msgstr "Продолжаем серию"
+
+msgid "At the end of a chapter or book, offer the next one in the series (manga chapters open directly)."
+msgstr "В конце главы или книги предлагайте следующую в серии (главы манги открываются напрямую)."
+
+msgid "Reading manager"
+msgstr "Приложение для чтения"
+
+msgid "Opens your books. The settings below belong to it and change when you choose another one."
+msgstr "Открывает ваши книги. Нижеприведенные настройки относятся к нему и изменяются, когда вы выбираете другой."
+
+msgid "Reading manager per file type"
+msgstr "Менеджер чтения по типу файла"
+
+msgid "Open some kinds of files with a different reading manager."
+msgstr "Открывать некоторые виды файлов с другим менеджером чтения."
+
+msgid "Installed reading managers"
+msgstr "Установленные менеджеры чтения"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
+msgstr "Нажмите на значок Wi-Fi в верхней панели, чтобы переключить его, удерживайте его, чтобы выбрать сеть. Выкл."
+
+msgid "Status"
+msgstr "Состояние"
+
+msgid "Connect to a network, add a hidden one, forget saved ones."
+msgstr "Подключаться к сети, добавлять скрытые сети, забывать сохраненные."
+
+msgid "Connection details"
+msgstr "Подробности подключения"
+
+msgid "IP address, router, signal, MAC address."
+msgstr "IP-адрес, маршрутизатор, сигнал, MAC-адрес."
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
+msgstr "Отправляйте все или только выбранные вами приложения через WireGuard VPN."
+
+msgid "IP address"
+msgstr "IP-адрес"
+
+msgid "Router"
+msgstr "Маршрутизатор"
+
+msgid "Signal"
+msgstr "Сигнал"
+
+msgid "MAC address"
+msgstr "MAC-адрес"
+
+msgid "Traffic"
+msgstr "Дорожное движение"
+
+msgid "Address for your computer"
+msgstr "Адрес для вашего компьютера"
+
+msgid "FTP server (files over Wi-Fi)"
+msgstr "FTP-сервер (файлы через Wi-Fi)"
+
+msgid "FTP server"
+msgstr "FTP-сервер"
+
+msgid "Lets a computer on the same network read and change the files on the SD card."
+msgstr "Позволяет компьютеру в той же сети читать и изменять файлы на SD-карте."
+
+msgid "Server status"
+msgstr "Состояние сервера"
+
+msgid "When Wi-Fi turns on or off"
+msgstr "Когда Wi-Fi включается или выключается"
+
+msgid "What happens to the FTP server when you switch Wi-Fi on or off."
+msgstr "Что происходит с FTP-сервером, когда вы включаете или отключаете Wi-Fi."
+
+msgid "Empty: no password (anyone on your network can connect). Set one on shared networks."
+msgstr "Пустое: без пароля (любой пользователь сети может подключиться). Настройте один в общих сетях."
+
+msgid "Port"
+msgstr "Порт"
+
+msgid "How to connect"
+msgstr "Как подключиться"
+
+msgid "USB"
+msgstr "USB"
+
+msgid "Ask before connecting"
+msgstr "Спросить перед подключением"
+
+msgid "When the cable is plugged into a computer, ask whether to share the SD card. Off: share it automatically every time."
+msgstr "Когда кабель подключен к компьютеру, спросите, хотите ли вы поделиться SD-картой. Выкл: автоматически делиться им каждый раз."
+
+msgid "About"
+msgstr "О программе"
+
+msgid "VPN file"
+msgstr "VPN файл"
+
+msgid "Apps that use the VPN"
+msgstr "Приложения"
+
+msgid "Connect the VPN automatically"
+msgstr "Автоматическое подключение к VPN"
+
+msgid "No connection without the VPN"
+msgstr "Без VPN подключение невозможно"
+
+msgid "How long it lasts"
+msgstr "Как долго это длится"
+
+msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
+msgstr "Аккумулятор, который не заряжен до верхней точки, износится медленнее. Зарядка до 100% перед поездкой."
+
+msgid "Go to sleep"
+msgstr "Иди спать"
+
+msgid "Sleep after this long without use. Press the power button to wake."
+msgstr "Спать после этого долго без использования. Нажмите кнопку питания, чтобы разбудить."
+
+msgid "Power off"
+msgstr "Выключить"
+
+msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
+msgstr "Полностью отключитесь после такого длительного сна. В спящем режиме используется очень мало батареи, а при почти разряженном аккумуляторе считыватель выключается сам по себе."
+
+msgid "Sleep cover"
+msgstr "Спальная подушка"
+
+msgid "Sleep when a magnetic cover is closed and wake when it opens."
+msgstr "Спить, когда магнитная крышка закрыта и просыпается, когда она открывается."
+
+msgid "What the screen shows while sleeping."
+msgstr "Что показывает экран во время сна."
+
+msgid "Measurements"
+msgstr "Измерения"
+
+msgid "Deep sleep"
+msgstr "Глубокий сон"
+
+msgid "While sleeping, stop the processor and keep only the memory alive (weeks of standby). Turn off only if waking up fails."
+msgstr "Во время сна, остановить процессор и сохранять только память живым (недели в режиме ожидания). Выключайте только в том случае, если пробуждение не удалось."
+
+msgid "Deep sleep depth"
+msgstr "Глубина глубокого сна"
+
+msgid "If the reader ever fails to wake, GlyphexOS restarts it by itself and uses a lighter sleep until the next update."
+msgstr "Если считывающее устройство не пробуждается, GlyphexOS перезапускает его самостоятельно и использует более легкий сон до следующего обновления."
+
+msgid "Status LED heartbeat"
+msgstr "Светодиодный индикатор состояния"
+
+msgid "Blink the white LED every 3 s while running (diagnostics, costs a little battery)."
+msgstr "Белый светодиод мигает каждые 3 с во время работы (диагностика, немного стоит батарея)."
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "The language of GlyphexOS and of the apps that are translated. The home screen starts again when you change it."
+msgstr "Язык GlyphexOS и приложений, которые переводятся. При смене главного экрана он запускается снова."
+
+msgid "Current time"
+msgstr "Текущее время"
+
+msgid "Show 13:00 instead of 1:00 PM."
+msgstr "1:00 PM → 13:00"
+
+msgid "First day of the week"
+msgstr "Первый день недели"
+
+msgid "Used by calendars and reading statistics."
+msgstr "Используется календарями и статистикой чтения."
+
+msgid "Time zone"
+msgstr "Часовой пояс"
+
+msgid "Choose your region, then the nearest city. Daylight saving time changes automatically."
+msgstr "Выберите регион, затем ближайший город. Летнее время меняется автоматически."
+
+msgid "Day"
+msgstr "День"
+
+msgid "Hour"
+msgstr "Час"
+
+msgid "Minute"
+msgstr "Минута"
+
+msgid "Home manager"
+msgstr "Главный экран"
+
+msgid "The user interface started at boot (installed in /home/reader/Homes)."
+msgstr "Пользовательский интерфейс запускается при загрузке (установлен в /home/reader/Homes)."
+
+msgid "Boot menu countdown"
+msgstr "Обратный отсчет в загрузочном меню"
+
+msgid "How long the boot menu waits before starting the home manager."
+msgstr "Как долго загрузочное меню ждет перед запуском домашнего менеджера."
+
+msgid "Calibrate touch screen"
+msgstr "Калибровка сенсорного экрана"
+
+msgid "Run the touch test and orientation calibration."
+msgstr "Запустите тест на касание и калибровку ориентации."
+
+msgid "Open boot menu"
+msgstr "Открыть загрузочное меню"
+
+msgid "Leave the home manager: hardware status, choose a home manager."
+msgstr "Выйти из домашнего менеджера: состояние оборудования, выбрать домашний менеджер."
+
+msgid "File manager"
+msgstr "Файльный менеджер"
+
+msgid "Browses, moves and opens your files, and picks files for other apps (attachments)."
+msgstr "Просмотр, перемещение и открытие файлов, а также выбор файлов для других приложений (вложения)."
+
+msgid "Open text files with"
+msgstr "Открывать текстовые файлы с"
+
+msgid "JSON, code, notes, logs and other text. In the file manager, \"Open with\" can remember another app per file type."
+msgstr "JSON, код, заметки, журналы и другие текстовые файлы. В файловом менеджере «Открыть в» может запоминать другое приложение для каждого типа файлов."
+
+msgid "Default apps"
+msgstr "Приложения по умолчанию"
+
+msgid "Open pictures with"
+msgstr "Открыть картинки с"
+
+msgid "Messages from apps (downloads finished, chat messages). They appear briefly below the top bar and stay in the list behind the bell. Off: apps cannot send any."
+msgstr "Сообщения из приложений (завершенные загрузки, сообщения в чате). Они ненадолго появляются под верхней строкой и остаются в списке за колокольчиком. Отключено: приложения не могут отправлять сообщения."
+
+msgid "Send a test notification"
+msgstr "Отправить тестовое уведомление"
+
+msgid "Shows how notifications look."
+msgstr "Показывает."
+
+msgid "Clipboard history"
+msgstr "История буфера обмена"
+
+msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
+msgstr "Сохранить то, что вы скопировали ранее, чтобы вставить его позже (сохраняется в вашей домашней папке; зашифрованное, если ваша домашняя папка). Выкл: только последнее, что вы скопировали, и только до перезапуска."
+
+msgid "Clipboard"
+msgstr "Буфер обмена"
+
+msgid "Entries to keep"
+msgstr "Записи"
+
+msgid "Pinned entries are kept in addition."
+msgstr "Прищепки сохраняются дополнительно."
+
+msgid "Clear the clipboard history"
+msgstr "Очистить историю буфера обмена"
+
+msgid "Pinned entries stay."
+msgstr "Прикрепленные записи остаются."
+
+msgid "Books, apps, logs, statistics, caches: how much each takes, the biggest files, and cleaning up."
+msgstr "Книги, приложения, журналы, статистика, кэши: сколько занимает каждый из них, самые большие файлы и уборка."
+
+msgid "Refresh library"
+msgstr "Обновить библиотеку"
+
+msgid "Look for books, comics and documents added or removed over FTP, USB or the web browser. This also happens by itself; use it if something is missing."
+msgstr "Поиск книг, комиксов и документов, добавленных или удаленных через FTP, USB или веб-браузер. Это также происходит само по себе; используйте его, если чего-то не хватает."
+
+msgid "Warn me when the card is almost full"
+msgstr "Предупреждать, когда карта почти полна"
+
+msgid "A notification when free space drops under this."
+msgstr "Уведомление, когда свободное пространство падает ниже этого."
+
+msgid "Space"
+msgstr "Космос"
+
+msgid "Book covers, web pages and other files apps can make again. Nothing of yours is deleted."
+msgstr "Обложки книг, веб-страницы и другие файлы приложения могут создавать снова. Ничто из вашего не удаляется."
+
+msgid "What the top bar shows, and in which order: clock, notifications, Wi-Fi, light, battery, you."
+msgstr "Что показывает верхняя панель и в каком порядке: часы, уведомления, Wi-Fi, свет, батарея, вы."
+
+msgid "The bar at the bottom of the home screen: which sections, in which order, and apps of your choice."
+msgstr "Панель в нижней части главного экрана: какие разделы, в каком порядке и приложения по вашему выбору."
+
+msgid "App folders open as a pop-up"
+msgstr "Папки приложений открываются во всплывающем окне"
+
+msgid "A card over the Apps page, like on a phone. Off: a folder opens as a page of its own."
+msgstr "Карта на странице приложений, как на телефоне. Выкл."
+
+msgid "A picture behind your apps on the home screen."
+msgstr "Изображение за приложениями на главном экране."
+
+msgid "Sleep, power-off, restart and lock screens"
+msgstr "Спящий режим, выключение, перезагрузка и блокировка экранов"
+
+msgid "Your own picture and text on each of them."
+msgstr "Ваше собственное изображение и текст на каждом из них."
+
+msgid "Top bar items"
+msgstr "Верхние элементы панели"
+
+msgid "Home screen bar items"
+msgstr "Элементы панели главного экрана"
+
+msgid "Wallpaper picture"
+msgstr "Обои картинка"
+
+msgid "Wallpaper brightness"
+msgstr "Яркость обоев"
+
+msgid "Sleep screen text"
+msgstr "Текст экрана сна"
+
+msgid "Power-off screen text"
+msgstr "Текст экрана выключения"
+
+msgid "Restart screen text"
+msgstr "Перезапустить экранный текст"
+
+msgid "Lock screen text"
+msgstr "Текст экрана блокировки"
+
+msgid "Add people, change your PIN or password, encrypt your home folder, switch user."
+msgstr "Добавляйте пользователей, меняйте PIN-код или пароль, шифруйте домашнюю папку, переключайтесь между пользователями."
+
+msgid "Number of notifications on the lock screen"
+msgstr "Количество уведомлений на экране блокировки"
+
+msgid "Only how many there are; what they say shows after unlocking."
+msgstr "Только сколько их там; что они говорят, показывает после разблокировки."
+
+msgid "Ask for the PIN or password after sleep"
+msgstr "Попросите PIN-код или пароль после сна"
+
+msgid "Always asked when the reader starts."
+msgstr "Всегда спрашивает, когда запускается чтение."
+
+msgid "Lock"
+msgstr "Заблокировать"
+
+msgid "Ask after sleep"
+msgstr "Спросите после сна"
+
+msgid "A short nap does not need the PIN again."
+msgstr "Для короткой дрочки не нужно вводить PIN-код снова."
+
+msgid "Ask who is reading at start"
+msgstr "Спросите, кто читает в начале"
+
+msgid "With several users, the reader starts on a screen to choose (users without a lock tap their name)."
+msgstr "При наличии нескольких пользователей считывание начинается на экране, чтобы выбрать (пользователи без блокировки нажмите свое имя)."
+
+msgid "Logs now"
+msgstr "Сейчас"
+
+msgid "Logs"
+msgstr "Журналы"
+
+msgid "Keep logs up to"
+msgstr "Ведите журналы до"
+
+msgid "All logs together. When they grow past this, the oldest are deleted, a little at a time."
+msgstr "Все бревен вместе. Когда они вырастают до этого уровня, старейшие из них удаляются постепенно."
+
+msgid "Keep the logs of"
+msgstr "Сохраняйте журналы"
+
+msgid "Each start of the reader writes a new log. Whichever limit is reached first applies."
+msgstr "Каждый запуск считывателя записывает новый журнал. Применяется тот предел, который будет достигнут первым."
+
+msgid "Apply the limits now"
+msgstr "Примените лимиты сейчас"
+
+msgid "Otherwise they are applied at every start and every few minutes."
+msgstr "В противном случае они применяются при каждом запуске и каждые несколько минут."
+
+msgid "Everything except the log of this start (which is needed if something goes wrong now)."
+msgstr "Все, кроме журнала этого запуска (который нужен на случай, если сейчас что-то пойдет не так)."
+
+msgid "Keep reading statistics"
+msgstr "Продолжайте читать статистику"
+
+msgid "Reading sessions older than this are removed from the statistics (calendar, streaks, time read). Your books' progress and finished marks are kept either way."
+msgstr "Сеансы чтения, которые старше этого срока, удаляются из статистики (календаря, серии, времени чтения). В любом случае, прогресс и отметки по завершенным книгам сохраняются."
+
+msgid "Reading statistics"
+msgstr "Статистика чтения"
+
+msgid "Software"
+msgstr "Программное обеспечение"
+
+msgid "User name"
+msgstr "Имя пользователя"
+
+msgid "Chosen in the first-start setup: the home folder is /home/<name>."
+msgstr "Выбранный при установке первого запуска: домашняя папка - /home/<имя>."
+
+msgid "First-start setup done"
+msgstr "Настройка первого запуска завершена"
+
+msgid "Software update"
+msgstr "Обновление системы"
+
+msgid "Check for, download and install a new GlyphexOS (a screen of the system itself)."
+msgstr "Проверьте, загрузите и установите новую GlyphexOS (экран самой системы)."
+
+msgid "Check now"
+msgstr "Проверить сейчас"
+
+msgid "GlyphexOS, your apps and notices. Switches Wi-Fi on for it if needed."
+msgstr "GlyphexOS, ваши приложения и уведомления. Включает Wi-Fi для него, если это необходимо."
+
+msgid "What's new in this version"
+msgstr "Что нового в этой версии"
+
+msgid "The changes of the GlyphexOS version you have."
+msgstr "Изменения версии GlyphexOS, которые у вас есть."
+
+msgid "Check for updates automatically"
+msgstr "Автоматическая проверка обновлений"
+
+msgid "A notification tells you when something new is out. GlyphexOS itself is never installed without asking."
+msgstr "Уведомление сообщает вам, когда что-то новое выходит. Сама GlyphexOS никогда не устанавливается без запроса."
+
+msgid "Automatic checks"
+msgstr "Автоматические проверки"
+
+msgid "How often"
+msgstr "Как часто"
+
+msgid "While the reader is in use. A sleeping reader does not check (it stays in deep sleep)."
+msgstr "Во время использования считывателя. Спящий считывающий устройства не проверяет (он остается в глубоком сне)."
+
+msgid "Check when the reader wakes up"
+msgstr "Проверьте, когда просыпается считывающее устройство"
+
+msgid "If the last check is at least 30 minutes old. Runs in the background while you read."
+msgstr "Если последней проверке не менее 30 минут. Работает в фоновом режиме, пока вы читаете."
+
+msgid "When Wi-Fi is off"
+msgstr "Когда Wi-Fi выключен"
+
+msgid "Needs a saved network. File access (FTP) does not start for a check."
+msgstr "Нужна сохраненная сеть. Доступ к файлам (FTP) не запускается для проверки."
+
+msgid "No automatic checks below this level, unless the reader is charging."
+msgstr "Никаких автоматических проверок ниже этого уровня, если только считыватель не заряжается."
+
+msgid "Check apps too"
+msgstr "Проверьте приложения тоже"
+
+msgid "Apps, home managers and reading managers from the App Store's sources."
+msgstr "Приложения, домашние менеджеры и менеджеры чтения из источников App Store."
+
+msgid "What happens"
+msgstr "Что происходит"
+
+msgid "App updates"
+msgstr "Обновления приложений"
+
+msgid "Tell me about new apps"
+msgstr "Расскажите мне о новых приложениях"
+
+msgid "A notification when an app is added to the App Store."
+msgstr "Уведомление о том, что приложение добавлено в App Store."
+
+msgid "When several versions behind"
+msgstr "Когда несколько версий позади"
+
+msgid "Every GlyphexOS release is complete, so the newest can be installed at once. Where a version in between is needed first, it is installed on the way by itself."
+msgstr "Каждый выпуск GlyphexOS является полным, поэтому новейший может быть установлен сразу. Если сначала требуется промежуточная версия, она устанавливается по пути сама собой."
+
+msgid "Download new GlyphexOS versions"
+msgstr "Загрузить новые версии GlyphexOS"
+
+msgid "In the background, verified. You choose when to install (App Store > Updates)."
+msgstr "На фоне, проверено. Вы сами выбираете, когда устанавливать (App Store > Обновления)."
+
+msgid "Show what's new after an update"
+msgstr "Показать, что нового после обновления"
+
+msgid "Once, when the home screen appears after GlyphexOS was updated."
+msgstr "Один раз, когда появляется главный экран после обновления GlyphexOS."
+
+msgid "Notices"
+msgstr "Уведомления"
+
+msgid "Notices from GlyphexOS"
+msgstr "Уведомления от GlyphexOS"
+
+msgid "News and warnings about GlyphexOS, for example when a release should be skipped or you should back up first. Important ones also appear on the home screen until you tap OK."
+msgstr "Новости и предупреждения о GlyphexOS, например, когда следует пропустить релиз или сначала сделать резервную копию. Важные сообщения также появляются на главном экране, пока вы не нажмете ОК."
+
+msgid "Build"
+msgstr "Строительство"
+
+msgid "Device"
+msgstr "Устройство"
+
+msgid "Display"
+msgstr "Дисплей"
+
+msgid "Memory"
+msgstr "Память"
+
+msgid "Running for"
+msgstr "Бег за"
+
+msgid "Unique ID"
+msgstr "Уникальный идентификатор"
+
+msgid "Important update: GlyphexOS %s"
+msgstr "Важное обновление: GlyphexOS %s"
+
+msgid "GlyphexOS %s is available (recommended)"
+msgstr "GlyphexOS %s доступен (рекомендуется)"
+
+msgid "GlyphexOS %s is available"
+msgstr "Доступна GlyphexOS %s"
+
+msgid "Back up your files before installing it. "
+msgstr "Перед установкой создайте резервную копию своих файлов. "
+
+msgid " Tap for details."
+msgstr " Нажмите для подробностей."
+
+msgid "Tap to see what is new and update."
+msgstr "Нажмите, чтобы увидеть, что нового и обновить."
+
+msgid "New in the App Store: %s"
+msgstr "Новое в App Store: %s"
+
+msgid "%d new apps in the App Store"
+msgstr "%d новых приложений в App Store"
+
+msgid "An update for %s"
+msgstr "Обновление для %s"
+
+msgid "Updates for %d apps"
+msgstr "Обновления для %d приложений"
+
+msgid "%s. Tap to update them in the App Store."
+msgstr "%s. Нажмите, чтобы обновить их в App Store."
+
+msgid "The update information is incomplete."
+msgstr "Информация об обновлении неполная."
+
+msgid "GlyphexOS %s needs %s or newer first, and the list of versions in between could not be read. Try again later."
+msgstr "GlyphexOS %s сначала требуется версия %s или более новая, и список версий между ними не может быть прочитан. Попробуйте снова позже."
+
+msgid "No release has been published yet."
+msgstr "Пока не опубликовано никаких релизов."
+
+msgid "Connect to Wi-Fi to check for updates."
+msgstr "Подключитесь к Wi-Fi, чтобы проверить наличие обновлений."
+
+msgid "Could not connect to Wi-Fi."
+msgstr "Не удалось подключиться к Wi-Fi."
+
+msgid "Updated: %s"
+msgstr "Обновлено: %s"
+
+msgid "%d apps were updated"
+msgstr "Были обновлены %d приложений"
+
+msgid "Installed automatically (Settings > Updates)."
+msgstr "Устанавливается автоматически (Настройки > Обновления)."
+
+msgid "Not possible now: unplug the USB cable and try again."
+msgstr "Сейчас это невозможно: отсоедините USB-кабель и попробуйте снова."
+
+msgid "Could not switch Wi-Fi on."
+msgstr "Не удалось включить Wi-Fi."
+
+msgid "The update information is incomplete: check again."
+msgstr "Информация об обновлении неполная: проверьте еще раз."
+
+msgid "GlyphexOS %s is ready to install"
+msgstr "GlyphexOS %s готов к установке"
+
+msgid "Tap to install it. It takes a minute and the reader restarts."
+msgstr "Нажмите. Это займет минуту, и считывающее устройство перезагрузится."
+
+msgid "Download failed: %s"
+msgstr "Загрузка не удалась: %s"
+
+msgid "The download stopped. Try again."
+msgstr "Загрузка остановилась. Попробуйте еще раз."
+
+msgid "Not enough free space on the card (needs %lld MB)."
+msgstr "Недостаточно свободного места на карте (требуется %lld МБ)."
+
+msgid "Not enough memory to start the download."
+msgstr "Недостаточно памяти для начала загрузки."
+
+msgid "No update has been downloaded."
+msgstr "Обновление не загружено."
+
+msgid "The battery is at %d%%. Charge it to at least 20%% or connect the cable first."
+msgstr "Заряд батареи %d%%. Зареждите ее по крайней мере до 20%% или сначала подключите кабель."
+
+msgid "Do not switch the reader off."
+msgstr "Не выключать считыватель."
+
+msgid "Updating GlyphexOS"
+msgstr "Обновление GlyphexOS"
+
+msgid "Checking the update…"
+msgstr "Проверка обновления…"
+
+msgid "The update file is damaged. Download it again."
+msgstr "Файл обновления поврежден. Загрузите его снова."
+
+msgid "Copying the new system…"
+msgstr "Копирование новой системы…"
+
+msgid "Update not finished"
+msgstr "Обновление не завершено"
+
+msgid "Restarting, then %d more to go…"
+msgstr "Перезагрузка, затем %d осталось…"
+
+msgid "GlyphexOS updated"
+msgstr "GlyphexOS обновлена"
+
+msgid "Restarting…"
+msgstr "Перезапуск…"
+
+msgid "Update failed"
+msgstr "Обновление не удалось"
+
+msgid "GlyphexOS was updated to %s"
+msgstr "GlyphexOS обновлена до %s"
+
+msgid "Your books, apps and settings were kept. Tap to see what is new."
+msgstr "Ваши книги, приложения и настройки были сохранены. Нажмите, чтобы увидеть, что нового."
+
+msgid "never"
+msgstr "никогда"
+
+msgid "%lu min ago"
+msgstr "%lu мин назад"
+
+msgid "%lu h ago"
+msgstr "%lu ч назад"
+
+msgid "%lu days ago"
+msgstr "%lu дней назад"
+
+msgid "Checking now (Wi-Fi on for it)"
+msgstr "Проверка сейчас (Wi-Fi включен для этого)"
+
+msgid "Checking now"
+msgstr "Проверка"
+
+msgid "Downloading GlyphexOS %s"
+msgstr "Загрузка GlyphexOS %s"
+
+msgid "Last check failed: %s"
+msgstr "Последняя проверка не удалась: %s"
+
+msgid "GlyphexOS %s is up to date"
+msgstr "GlyphexOS %s обновлена"
+
+msgid "%s. Last checked: %s."
+msgstr "%s. Последняя проверка: %s."
+
+msgid " App updates: %s."
+msgstr " Обновления приложений: %s."
+
+msgid " Next check: in a moment."
+msgstr " Следующая проверка: через минуту."
+
+msgid " Next check in %ld min."
+msgstr " Следующая проверка через %ld мин."
+
+msgid " Next check in %ld h."
+msgstr " Следующая проверка через %ld ч."
+
+msgid " Automatic checks are off."
+msgstr " Автоматические проверки отключены."
+
+msgid "1 new notification"
+msgstr "1 новое уведомление"
+
+msgid "%d new notifications"
+msgstr "%d новых уведомлений"
+
+msgid "Enter your PIN"
+msgstr "Введите PIN-код"
+
+msgid "Enter your password"
+msgstr "Введите пароль"
+
+msgid "Who is reading?"
+msgstr "Кто читает?"
+
+msgid "PIN or password · encrypted"
+msgstr "ПИН или пароль · зашифрован"
+
+msgid "locked"
+msgstr "заблокирован"
+
+msgid "PIN · encrypted"
+msgstr "ПИН · зашифрован"
+
+msgid "Password · encrypted"
+msgstr "Пароль · зашифрован"
+
+msgid "Sleep"
+msgstr "Сон"
+
+msgid "Too many wrong tries. Try again in %lu %s."
+msgstr ""
+
+msgid "min"
+msgstr "мин"
+
+msgid "Opening your home…"
+msgstr "Открывая свой дом…"
+
+msgid "Checking…"
+msgstr "Проверка…"
+
+msgid "%s %d %s before a pause."
+msgstr "%s %d %s перед паузой."
+
+msgid "try"
+msgstr "попробуйте"
+
+msgid "tries"
+msgstr "tries"
+
+msgid "A PIN has at least %d digits"
+msgstr "ПИН-код состоит по крайней мере из %d цифр"
+
+msgid "Update to the newest"
+msgstr "Обновление до последней версии"
+
+msgid "Download"
+msgstr "Скачать"
+
+msgid "Install now"
+msgstr "Установить сейчас"
+
+msgid "This reader: GlyphexOS %s"
+msgstr "Этот считывающий устройства: GlyphexOS %s"
+
+msgid "Looking for updates (Wi-Fi is on for it)..."
+msgstr "Поиск обновлений (для этого включена сеть Wi-Fi)..."
+
+msgid "Looking for updates..."
+msgstr "Поиск обновлений..."
+
+msgid "Installing..."
+msgstr "Установка..."
+
+msgid "The update could not be downloaded"
+msgstr "Загрузить обновление не удалось"
+
+msgid "Tap Check now to look for a new GlyphexOS"
+msgstr "Нажмите Проверить сейчас, чтобы найти новую GlyphexOS"
+
+msgid "%d%%  (%lld of %lld MB)"
+msgstr ""
+
+msgid "The newest is GlyphexOS %s. It takes %d updates from here; each one is installed by itself, with a restart in between."
+msgstr "Самая новая — GlyphexOS %s. Отсюда требуется %d обновлений; каждое из них устанавливается само по себе, с перезагрузкой между ними."
+
+msgid "IMPORTANT UPDATE"
+msgstr "ВАЖНОЕ ОБНОВЛЕНИЕ"
+
+msgid "RECOMMENDED"
+msgstr "РЕКОМЕНДУЕТСЯ"
+
+msgid "Back up your files before installing (USB cable or FTP). "
+msgstr "Перед установкой создайте резервную копию файлов (USB-кабель или FTP). "
+
+msgid "What is new"
+msgstr "Что нового"
+
+msgid "Download: %lld MB. Your books, apps, notes and settings are kept."
+msgstr "Скачать: %lld МБ. Ваши книги, приложения, заметки и настройки сохранены."
+
+msgid "Installing takes about a minute; every app closes and the reader restarts. A power cut cannot break it: the next start finishes or undoes it."
+msgstr "Установка занимает около минуты; все приложения закрываются, а считывающее устройство перезагружается. Отключение питания не может его нарушить: следующий запуск завершает или отменяет его."
+
+msgid "Automatic checks, Wi-Fi and app updates: Settings > Updates"
+msgstr "Автоматическая проверка, Wi-Fi и обновления приложений: Настройки > Обновления"
+
+msgid "Connect to Wi-Fi first (Settings > Wi-Fi & FTP)."
+msgstr "Сначала подключитесь к Wi-Fi (Настройки > Wi-Fi и FTP)."
+
+msgid "The download could not start."
+msgstr "Загрузка не удалась."
+
+msgid "Switching Wi-Fi on for the download..."
+msgstr "Включение Wi-Fi для загрузки..."

@@ -1,0 +1,5362 @@
+# GlyphexOS: id
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "cannot start"
+msgstr "tidak dapat dimulai"
+
+msgid "%s app"
+msgid_plural "%s apps"
+msgstr[0] "%s aplikasi"
+
+msgid ""
+"%sVersion %s%s\n"
+"ID: %s\n"
+"Size: %s%s"
+msgstr ""
+
+msgid " by %s"
+msgstr " oleh %s"
+
+msgid ""
+"\n"
+"Built into GlyphexOS"
+msgstr ""
+"\n"
+"Terpasang dalam GlyphexOS"
+
+msgid ""
+"%s\n"
+"\n"
+"Cannot start: %s"
+msgstr ""
+"%s\n"
+"\n"
+"Tidak dapat dimulai: %s"
+
+msgid "unknown problem"
+msgstr "masalah tidak diketahui"
+
+msgid "Open"
+msgstr "Buka"
+
+msgid "The %s is part of GlyphexOS and cannot be removed."
+msgstr "%s adalah bagian dari GlyphexOS dan tidak dapat dihilangkan."
+
+msgid "Remove %s?"
+msgstr "Buang %s?"
+
+msgid "The app is removed from this Kobo. Keep its data (downloads, settings, chats) in case you install it again from the App Store, or delete it too."
+msgstr "Aplikasi ini telah dihapus dari Kobo ini. Simpan datanya (download, pengaturan, obrolan) jika Anda menginstalnya lagi dari App Store, atau hapus juga."
+
+msgid "Delete all"
+msgstr "Hapus semuanya"
+
+msgid "%s and its data were removed"
+msgstr "%s dan datanya telah dihapus"
+
+msgid "Remove"
+msgstr "Hilangkan"
+
+msgid "%s was removed"
+msgstr "%s telah dihapus"
+
+msgid "New folder"
+msgstr "Folder baru"
+
+msgid "Name, e.g. Reading, Tools, Games"
+msgstr "Nama, e.g. Membaca, Alat, Permainan"
+
+msgid "There is already a folder called %s"
+msgstr "Folder bernama %s sudah ada"
+
+msgid "Folder “%s” created"
+msgstr "Folder “%s” telah dibuat"
+
+msgid "%s apps"
+msgstr "%s apps"
+
+msgid "Moved to “%s”"
+msgstr "Dipindahkan ke “%s”"
+
+msgid "New folder…"
+msgstr "Folder baru…"
+
+msgid "Add %s to"
+msgstr "Tambahkan %s ke"
+
+msgid "Rename folder"
+msgstr "Namakan ulang folder"
+
+msgid "That name is taken"
+msgstr "Nama itu sudah diambil"
+
+msgid "Remove the folder “%s”?"
+msgstr "Menghapus folder “%s”?"
+
+msgid "Remove folder"
+msgstr "Buang folder"
+
+msgid "Its apps go back to the Apps page; nothing is uninstalled."
+msgstr "Aplikasinya kembali ke halaman Apps; tidak ada yang diuninstall."
+
+msgid "Tap the apps for the folder first"
+msgstr "Pertama, ketuk aplikasi untuk folder tersebut"
+
+msgid "in “%s”"
+msgstr "dalam “%s”"
+
+msgid "Tick the apps that belong in this folder"
+msgstr "Tandai aplikasi yang berada di folder ini"
+
+msgid "Take out of “%s”"
+msgstr "Keluarkan dari “%s”"
+
+msgid "Remove…"
+msgstr "Buang…"
+
+msgid "Uninstall it (you can keep its data)"
+msgstr "Uninstall (anda dapat menyimpan datanya)"
+
+msgid "Move"
+msgstr "Pindahkan"
+
+msgid "Folder"
+msgstr "Folder"
+
+msgid "Version %s"
+msgstr "Versi %s"
+
+msgid "built in"
+msgstr "built in"
+
+msgid "Folder · %d app%s"
+msgstr "Folder · %d aplikasi%s"
+
+msgid "Add apps"
+msgstr "Tambahkan aplikasi"
+
+msgid "Rename"
+msgstr "Ganti nama"
+
+msgid "The apps go back to the main page"
+msgstr "Aplikasi-aplikasi kembali ke halaman utama"
+
+msgid "Several: on"
+msgstr "Beberapa: on"
+
+msgid "Several: off"
+msgstr "Beberapa: off"
+
+msgid "Tap an app to move it"
+msgstr "Tekan aplikasi untuk memindahkannya"
+
+msgid "%s lifted"
+msgid_plural "%s lifted"
+msgstr[0] "%s diturunkan"
+
+msgid "Tap its new place"
+msgstr "Tekan tempat barunya"
+
+msgid "Large"
+msgstr "Besar"
+
+msgid "Medium"
+msgstr "Sedang"
+
+msgid "Small"
+msgstr "Kecil"
+
+msgid "Size: %s"
+msgstr "Ukuran: %s"
+
+msgid "Names: on"
+msgstr "Nama: on"
+
+msgid "Names: off"
+msgstr "Nama: off"
+
+msgid "Now tap where they should go"
+msgstr "Sekarang ketuk di mana mereka harus pergi"
+
+msgid "No apps installed"
+msgstr "Tidak ada aplikasi yang terinstal"
+
+msgid "Get apps in the App Store, or copy app packages (.gxa files) into %s on the SD card."
+msgstr "Dapatkan aplikasi di App Store, atau salin paket aplikasi (berkas .gxa) ke %s pada kartu SD."
+
+msgid "Apps"
+msgstr "Aplikasi"
+
+msgid "This folder is empty. Tap + to add apps."
+msgstr "Folder ini kosong. Tekan + untuk menambahkan aplikasi."
+
+msgid "This folder is empty. Hold an app on the Apps page and choose “Add to folder”."
+msgstr "Folder ini kosong. Pegang aplikasi di halaman Aplikasi dan pilih “Tambah ke folder”."
+
+msgid "App list updated"
+msgstr "Daftar aplikasi diperbarui"
+
+msgid "Hidden"
+msgstr "Tersembunyi"
+
+msgid "Left to right, as in the top bar above. Switch an item off to hide it; ‹ and › move it. \"You\" is your picture: tap it in the top bar to switch user, lock the reader or change your picture."
+msgstr "Kiri ke kanan, seperti pada bar atas di atas. Matikan sebuah item untuk menyembunyikannya; ‹ dan › pindahkan. \"Kau\" adalah gambarmu: tekan di bar atas untuk beralih pengguna, mengunci pembaca atau mengubah gambarmu."
+
+msgid "Shown"
+msgstr "Dilihat"
+
+msgid "The time. Tap: the calendar"
+msgstr "Waktu. Tap: kalender"
+
+msgid "The day and month. Tap: the calendar"
+msgstr "Hari dan bulan. Tap: kalender"
+
+msgid "Tap for your notifications"
+msgstr "Tekan untuk notifikasi Anda"
+
+msgid "Tap: on or off. Hold: networks"
+msgstr "Tap: menyala atau mati. Jakarta: PT"
+
+msgid "Tap: brightness and colour"
+msgstr "Tap: kecerahan dan warna"
+
+msgid "Tap: level and time left"
+msgstr "Tap: level dan waktu yang tersisa"
+
+msgid "Your picture: switch user, lock, change picture"
+msgstr "Gambar Anda: ganti pengguna, kunci, ganti gambar"
+
+msgid "Back to the usual top bar"
+msgstr "Kembali ke bar atas biasa"
+
+msgid "Top bar"
+msgstr "Bar atas"
+
+msgid "Library"
+msgstr "Perpustakaan"
+
+msgid "Reading"
+msgstr "Membaca"
+
+msgid "Settings"
+msgstr "Pengaturan"
+
+msgid "Left to right, as at the bottom of the home screen. Settings always stays (so you can come back here). Add your favourite apps: a tap on them in the bar opens them. At most 6."
+msgstr "Kiri ke kanan, seperti di bagian bawah layar utama. Pengaturan selalu tetap (agar Anda dapat kembali ke sini). Tambahkan aplikasi favorit Anda: tekan padanya di bar untuk membukanya. Paling banyak 6."
+
+msgid "App"
+msgstr "App"
+
+msgid "Section of the home screen"
+msgstr "Bagian dari layar utama"
+
+msgid "Settings stays in the bar"
+msgstr "Pengaturan tetap berada di bar"
+
+msgid "+ Add an app"
+msgstr "+ Tambahkan aplikasi"
+
+msgid "No more apps to add"
+msgstr "Tidak ada lagi aplikasi yang harus ditambahkan"
+
+msgid "Add to the bar"
+msgstr "Tambahkan ke bar"
+
+msgid "Back to the usual bar"
+msgstr "Kembali ke bar biasa"
+
+msgid "Home screen bar"
+msgstr "Bar layar utama"
+
+msgid "A picture behind your apps on the home screen. It is lightened so the names stay readable; on E Ink a calm picture with few details works best."
+msgstr "Gambar di belakang aplikasi Anda pada layar utama. Gambarnya diringankan sehingga nama-nama tetap dapat dibaca; pada E Ink, gambar yang tenang dengan sedikit detail bekerja terbaik."
+
+msgid "%s %% lighter"
+msgstr "%s%% lebih ringan"
+
+msgid "Darker"
+msgstr "Lebih gelap"
+
+msgid "Lighter"
+msgstr "Lebih ringan"
+
+msgid "Choose another picture"
+msgstr "Pilih gambar lain"
+
+msgid "Wallpaper"
+msgstr "Wallpaper"
+
+msgid "Cannot open that picture"
+msgstr "Tidak bisa membuka gambar itu"
+
+msgid "Could not save the wallpaper"
+msgstr "Tidak dapat menyimpan wallpaper"
+
+msgid "Wallpaper set: see it under Apps"
+msgstr "Set wallpaper: lihat di bawah Aplikasi"
+
+msgid "No wallpaper"
+msgstr "Tidak ada wallpaper"
+
+msgid "Sleep screen"
+msgstr "Layar tidur"
+
+msgid "While the reader sleeps (unless Settings > Power keeps the current page)."
+msgstr "Ketika pembaca tidur (kecuali Pengaturan > Daya menjaga halaman saat ini)."
+
+msgid "Power-off screen"
+msgstr "Layar mati"
+
+msgid "Stays on the screen after powering off: E Ink needs no power to keep it."
+msgstr "Tetap di layar setelah dimatikan: E Ink tidak memerlukan daya untuk tetap berada di layar."
+
+msgid "Restart screen"
+msgstr "Mulai ulang layar"
+
+msgid "While GlyphexOS restarts."
+msgstr "Sementara GlyphexOS distart ulang."
+
+msgid "Lock screen"
+msgstr "Layar terkunci"
+
+msgid "The picture goes behind the PIN or password (lightened); the text shows under the date, e.g. who to call if it is found."
+msgstr "Gambarnya berada di belakang PIN atau sandi (merah); teksnya ditampilkan di bawah tanggal, misalnya siapa yang harus dihubungi jika ditemukan."
+
+msgid "Your own picture and text on each screen. A picture fills the screen; the text shows on a card over it, or alone in the middle. These pictures are not encrypted: they show before an encrypted home folder is open."
+msgstr "Gambar dan teks Anda sendiri pada setiap layar. Sebuah gambar mengisi layar; teks ditampilkan pada kartu di atasnya, atau sendirian di tengah. Gambar-gambar ini tidak terenkripsi: mereka ditampilkan sebelum folder home yang terenkripsi dibuka."
+
+msgid "Picture"
+msgstr "Gambar"
+
+msgid "None (the usual screen)"
+msgstr "Tidak ada (layar biasa)"
+
+msgid "Change"
+msgstr "Ubah"
+
+msgid "Choose"
+msgstr "Pilih"
+
+msgid "Picture set"
+msgstr "Gambar set"
+
+msgid "None"
+msgstr "Tidak ada"
+
+msgid "Edit"
+msgstr "Sunting"
+
+msgid "%s: text"
+msgstr "%s: teks"
+
+msgid "If found, please call …"
+msgstr "Jika ditemukan, silakan hubungi…"
+
+msgid "Your text"
+msgstr "Teks Anda"
+
+msgid "Clear"
+msgstr "Bersihkan"
+
+msgid "Screens"
+msgstr "Layar"
+
+msgid "All books"
+msgstr "Semua buku"
+
+msgid "Books"
+msgstr "Buku"
+
+msgid "Comics"
+msgstr "Komik"
+
+msgid "Reading now"
+msgstr "Sedang dibaca"
+
+msgid "Not started"
+msgstr "Belum dimulai"
+
+msgid "Finished"
+msgstr "Selesai"
+
+msgid "Recently added"
+msgstr "Baru-baru ini ditambahkan"
+
+msgid "Series"
+msgstr "Seri"
+
+msgid "Title"
+msgstr "Judul"
+
+msgid "Author"
+msgstr "Penulis"
+
+msgid "Added"
+msgstr "Ditambah"
+
+msgid "Progress"
+msgstr "Progress"
+
+msgid "My order"
+msgstr "Pesanku"
+
+msgid "%s chapter"
+msgid_plural "%s chapters"
+msgstr[0] "%s bab"
+
+msgid "Finished%s"
+msgstr "Selesai%s"
+
+msgid "%s%% read"
+msgstr "%s%% dibaca"
+
+msgid "Page %s of %s"
+msgstr "Halaman %s dari %s"
+
+msgid "New"
+msgstr "Baru"
+
+msgid "All read"
+msgstr "Semuanya sudah dibaca"
+
+msgid "%s of %s read"
+msgstr "%s dari %s dibaca"
+
+msgid "%s · next: %s"
+msgstr "%s · berikutnya: %s"
+
+msgid "%s volume"
+msgid_plural "%s volumes"
+msgstr[0] "%s volume"
+
+msgid "Continue reading"
+msgstr "Baca terus"
+
+msgid "%s book  ›"
+msgid_plural "%s books  ›"
+msgstr[0] "%s buku"
+
+msgid "Cannot open this file"
+msgstr "Tidak dapat membuka berkas ini"
+
+msgid "by %s"
+msgstr "oleh %s"
+
+msgid "Series: %s%s"
+msgstr "Seri: %s%s"
+
+msgid "Format: %s, %s"
+msgstr "Format: %s, %s"
+
+msgid "Year: %s"
+msgstr "Tahun: %s"
+
+msgid "Reading time: %d h %02d min"
+msgstr "Waktu membaca: %d j %02d mnt"
+
+msgid "Collections: %s"
+msgstr "Koleksi: %s"
+
+msgid "File: %s"
+msgstr "File: %s"
+
+msgid "No reading manager can open this file"
+msgstr "Tidak ada manajer bacaan yang dapat membuka berkas ini"
+
+msgid " (default)"
+msgstr " (default)"
+
+msgid "Open with"
+msgstr "Buka dengan"
+
+msgid "Reading managers that open %s files. Choose per format in Settings > Reading managers."
+msgstr "Membaca manajer yang membuka berkas %s. Pilih per format di Pengaturan > Manajer Bacaan."
+
+msgid "Removed from Favourites"
+msgstr "Dibuang dari Favorit"
+
+msgid "Added to Favourites"
+msgstr "Ditambahkan ke Favorit"
+
+msgid "%s added to Favourites"
+msgstr "%s ditambahkan ke Favorit"
+
+msgid "New collection"
+msgstr "Koleksi baru"
+
+msgid "Name, e.g. To read, Summer, Classics"
+msgstr "Nama, e.g. Untuk membaca, musim panas, klasik"
+
+msgid "There is already a collection called %s"
+msgstr "Koleksi yang bernama %s sudah ada"
+
+msgid "Collection “%s” created"
+msgstr "Koleksi “%s” telah dibuat"
+
+msgid "Already in “%s”"
+msgstr "Sudah ada di “%s”"
+
+msgid "Added to “%s”"
+msgstr "Ditambahkan ke “%s”"
+
+msgid "%s added to “%s”"
+msgstr "%s ditambahkan ke “%s”"
+
+msgid "already in it"
+msgstr "sudah ada di dalamnya"
+
+msgid "New collection…"
+msgstr "Koleksi baru…"
+
+msgid "Add to collection"
+msgstr "Tambahkan ke koleksi"
+
+msgid "%s files"
+msgstr "Berkas %s"
+
+msgid "Delete %s?"
+msgstr "Hapus %s?"
+
+msgid "The file%s deleted from the card and cannot be brought back. Your highlights and notes stay in the Notes folder.%s"
+msgstr ""
+
+msgid " is"
+msgstr " is"
+
+msgid "s are"
+msgstr "s are"
+
+msgid "Delete"
+msgstr "Hapus"
+
+msgid "Deleted"
+msgstr "Dihapus"
+
+msgid "%s files deleted"
+msgstr "Berkas %s dihapus"
+
+msgid "%s could not be deleted"
+msgstr "%s tidak dapat dihapus"
+
+msgid "Remove from “%s”"
+msgstr "Buang dari “%s”"
+
+msgid "Move in this collection…"
+msgstr "Pindah dalam koleksi ini…"
+
+msgid "Move in “%s”"
+msgstr "Pergi ke “%s”"
+
+msgid "To the top"
+msgstr "Ke atas"
+
+msgid "Up one"
+msgstr "Satu"
+
+msgid "Down one"
+msgstr "Satu jatuh"
+
+msgid "To the bottom"
+msgstr "Ke bawah"
+
+msgid "%s read"
+msgstr "%s dibaca"
+
+msgid "not started"
+msgstr "belum dimulai"
+
+msgid "Open with…"
+msgstr "Buka dengan…"
+
+msgid "Mark as unread"
+msgstr "Tandai sebagai belum dibaca"
+
+msgid "Mark as finished"
+msgstr "Tandai sebagai selesai"
+
+msgid "Start over"
+msgstr "Mulai lagi"
+
+msgid "Select several…"
+msgstr "Pilih beberapa…"
+
+msgid "Delete…"
+msgstr "Hapus…"
+
+msgid "Continue"
+msgstr "Lanjutkan"
+
+msgid "Read"
+msgstr "Baca"
+
+msgid "Collection"
+msgstr "Koleksi"
+
+msgid "Mark all as finished"
+msgstr "Tandai semuanya sebagai selesai"
+
+msgid "Mark all as unread"
+msgstr "Tandai semua sebagai belum dibaca"
+
+msgid "Delete the whole series…"
+msgstr "Hapus seluruh seri…"
+
+msgid "Series · %d book%s · %d finished"
+msgstr "Seri · %d buku%s · %d selesai"
+
+msgid "All of them"
+msgstr "Semuanya"
+
+msgid "One row"
+msgstr "Satu baris"
+
+msgid "Two rows"
+msgstr "Dua baris"
+
+msgid "Three rows"
+msgstr "Tiga baris"
+
+msgid "A category you name yourself and fill with books"
+msgstr "Kategori yang Anda beri nama sendiri dan isi dengan buku"
+
+msgid "Add a category"
+msgstr "Tambahkan kategori"
+
+msgid "Categories"
+msgstr "Kategori"
+
+msgid "Top to bottom, as in the library"
+msgstr "Dari atas ke bawah, seperti di perpustakaan"
+
+msgid "Add"
+msgstr "Tambah"
+
+msgid "Move up"
+msgstr "Bergerak ke atas"
+
+msgid "Move down"
+msgstr "Turun"
+
+msgid "Take it out of the library page"
+msgstr "Keluarkan dari halaman perpustakaan"
+
+msgid "How much of it the library page shows"
+msgstr "Berapa banyak yang ditampilkan di halaman perpustakaan"
+
+msgid "On"
+msgstr "Nyala"
+
+msgid "Off"
+msgstr "Mati"
+
+msgid "Covers"
+msgstr "Sampul"
+
+msgid "List"
+msgstr "Daftar"
+
+msgid "Grid"
+msgstr "Kisi"
+
+msgid "Shelves"
+msgstr "Rak"
+
+msgid "Layout"
+msgstr "Tata letak"
+
+msgid "How the library looks"
+msgstr "Seperti apa perpustakaan itu"
+
+msgid "Covers side by side: what you are reading first, then your categories"
+msgstr "Sampul berdampingan: apa yang Anda baca terlebih dahulu, lalu kategori Anda"
+
+msgid "One book per line with its details"
+msgstr "Satu buku per baris dengan rinciannya"
+
+msgid "One section at a time, as large covers"
+msgstr "Satu bagian dalam satu waktu, sebagai sampul besar"
+
+msgid "One row of covers for each section and collection"
+msgstr "Satu baris sampul untuk setiap bagian dan koleksi"
+
+msgid "What is shown, in which order, and how many rows"
+msgstr "Apa yang ditampilkan, dalam urutan apa, dan berapa banyak baris"
+
+msgid "Cover size"
+msgstr "Ukuran sampul"
+
+msgid "%d side by side"
+msgstr "%d berdampingan"
+
+msgid "Smaller covers fit more books on a page"
+msgstr "Sampul yang lebih kecil bisa menampung lebih banyak buku pada satu halaman"
+
+msgid "Very large"
+msgstr "Sangat besar"
+
+msgid "3 side by side"
+msgstr "3 berdampingan"
+
+msgid "Larger"
+msgstr "Lebih besar"
+
+msgid "4 side by side"
+msgstr "4 berdampingan"
+
+msgid "5 side by side"
+msgstr "5 berdampingan"
+
+msgid "6 side by side"
+msgstr "6 berdampingan"
+
+msgid "8 side by side"
+msgstr "8 berdampingan"
+
+msgid "Titles"
+msgstr "Judul"
+
+msgid "%s line"
+msgid_plural "%s lines"
+msgstr[0] "%s baris"
+
+msgid "Under the covers"
+msgstr "Di bawah selimut"
+
+msgid "Under the title"
+msgstr "Dibawah judul"
+
+msgid "Year"
+msgstr "Tahun"
+
+msgid "The year the book came out"
+msgstr "Tahun buku itu diterbitkan"
+
+msgid "File type"
+msgstr "Tipe berkas"
+
+msgid "EPUB, PDF, CBZ and so on"
+msgstr "EPUB, PDF, CBZ dan sebagainya"
+
+msgid "Each book once"
+msgstr "Setiap buku sekali"
+
+msgid "A book you are reading is not shown again further down"
+msgstr "Buku yang sedang Anda baca tidak akan ditampilkan lagi di bagian bawah"
+
+msgid "Author and format"
+msgstr "Pengarang dan format"
+
+msgid "The second line under titles"
+msgstr "Baris kedua di bawah judul"
+
+msgid "Series as one entry"
+msgstr "Serial sebagai satu entri"
+
+msgid "Off: every book of a series on its own"
+msgstr "Off: setiap buku dari seri sendiri"
+
+msgid "Reading progress"
+msgstr "Membaca kemajuan"
+
+msgid "Progress bars on covers and rows"
+msgstr "Bar kemajuan pada sampul dan baris"
+
+msgid "Collections"
+msgstr "Koleksi"
+
+msgid "Create, rename, order and delete your own categories"
+msgstr "Buat, beri nama baru, uraikan dan hapus kategori Anda sendiri"
+
+msgid "Screen orientation"
+msgstr "Orientasi layar"
+
+msgid "Upside down"
+msgstr "Terbalik"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "For every screen (Settings > Display & light)"
+msgstr "Untuk setiap layar (Settings > Display & light)"
+
+msgid "Portrait"
+msgstr "Potret"
+
+msgid "Portrait, upside down"
+msgstr "Potret, terbalik"
+
+msgid "Cannot change the orientation"
+msgstr "Tidak dapat mengubah orientasi"
+
+msgid "Library view"
+msgstr "Pemandangan perpustakaan"
+
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] "%s entri"
+
+msgid "Show it"
+msgstr "Tunjukkan"
+
+msgid "Rename…"
+msgstr "Namakan Semula…"
+
+msgid "Rename collection"
+msgstr "Namakan ulang koleksi"
+
+msgid "Delete collection…"
+msgstr "Hapus koleksi…"
+
+msgid "Delete “%s”?"
+msgstr "Hapus “%s”?"
+
+msgid "Only the collection goes; the books stay in your library."
+msgstr "Hanya koleksi yang dipindah; buku-buku tetap berada di perpustakaan Anda."
+
+msgid "No collections yet. Collections are sections you name yourself: tap New, or hold a book and choose “Add to collection”."
+msgstr "Belum ada koleksi. Koleksi adalah bagian yang Anda beri nama sendiri: tekan Baru, atau pegang buku dan pilih “Tambah ke koleksi”."
+
+msgid "My books"
+msgstr "Buku saya"
+
+msgid "Shown now"
+msgstr "Diperlihatkan sekarang"
+
+msgid "All categories on one page"
+msgstr "Semua kategori pada satu halaman"
+
+msgid "Collection · %s%s"
+msgstr ""
+
+msgid " · shown now"
+msgstr " · ditunjukkan sekarang"
+
+msgid "Manage collections…"
+msgstr "Manage collections… Mengelola koleksi…"
+
+msgid "%s selected"
+msgstr "%s dipilih"
+
+msgid "Tap books to select them"
+msgstr "Tekan buku untuk memilihnya"
+
+msgid "Current"
+msgstr "Arus"
+
+msgid "Sort by"
+msgstr "Isi oleh"
+
+msgid "“%s” is empty"
+msgstr "“%s” kosong"
+
+msgid "Hold a book or a series in the library and choose “Add to collection”, or select several and tap Collection."
+msgstr "Pegang sebuah buku atau seri di perpustakaan dan pilih “Tambah ke koleksi”, atau pilih beberapa dan tekan Koleksi."
+
+msgid "No favourites yet"
+msgstr "Belum ada favorit"
+
+msgid "Hold a book or a series and choose “Add to Favourites”."
+msgstr "Pegang buku atau serial dan pilih “Tambah ke Favorit”."
+
+msgid "Nothing here"
+msgstr "Tidak ada apa-apa di sini"
+
+msgid "No entries in %s. Tap the section button to show another one."
+msgstr "Tidak ada entri di %s. Sentuh tombol bagian untuk menunjukkan yang lain."
+
+msgid "Your library is empty"
+msgstr "Perpustakaan Anda kosong"
+
+msgid ""
+"Copy books, comics and documents into the Books folder (%s). EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML and RTF are supported.\n"
+"\n"
+"Put each series in its own folder and number the files: \"Dune/01 - Dune.epub\", \"Snow White/Chapter 04.5.cbz\"."
+msgstr ""
+"Salin buku, komik dan dokumen ke folder Buku (%s). EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML dan RTF didukung.\n"
+"\n"
+"Letakkan setiap seri di foldernya sendiri dan beri nomor berkas: \"Dune/01 - Dune.epub\", \"Snow White/Chapter 04.5.cbz\"."
+
+msgid "All other books"
+msgstr "Semua buku lainnya"
+
+msgid "%s · %s read"
+msgstr "%s · baca %s"
+
+msgid "Up next"
+msgstr "Berikutnya"
+
+msgid "Start reading"
+msgstr "Mulailah membaca"
+
+msgid "%d new, %d removed"
+msgstr "%d baru, %d dihapus"
+
+msgid "1 new file in your library"
+msgstr "1 berkas baru di pustaka Anda"
+
+msgid "%s new files in your library"
+msgstr "%s berkas baru di pustaka Anda"
+
+msgid "1 file removed"
+msgstr "1 berkas dihapus"
+
+msgid "%s files removed"
+msgstr "Berkas %s dihapus"
+
+msgid "Library is up to date (%s"
+msgstr "Pustakanya sudah terkini (%s"
+
+msgid "%s file)"
+msgid_plural "%s files)"
+msgstr[0] "%s file"
+
+msgid "Networks"
+msgstr "Jaringan"
+
+msgid "The app stopped with an error"
+msgstr "Aplikasi ini berhenti dengan sebuah kesalahan"
+
+msgid "Everything"
+msgstr "Semuanya"
+
+msgid "Comics and manga"
+msgstr "Komik dan manga"
+
+msgid "Ahead"
+msgstr "Maju"
+
+msgid "On track"
+msgstr "Di jalur"
+
+msgid "Behind"
+msgstr "Dibelakang"
+
+msgid "Upcoming"
+msgstr "Akan segera dirilis"
+
+msgid "Ended"
+msgstr "Berakhir"
+
+msgid "In progress"
+msgstr "Dalam proses"
+
+msgid "Reading time"
+msgstr "Waktu membaca"
+
+msgid "Sessions"
+msgstr "Sesi"
+
+msgid "  ·  %s on average"
+msgstr "  ·  %s rata-rata"
+
+msgid "Days with this book"
+msgstr "Hari-hari dengan buku ini"
+
+msgid "Pages turned"
+msgstr "Halaman-halaman berbalik"
+
+msgid " of %s"
+msgstr " dari %s"
+
+msgid "Reading speed"
+msgstr "Kecepatan membaca"
+
+msgid "%d words a minute"
+msgstr "%d kata per menit"
+
+msgid "after a few pages"
+msgstr "setelah beberapa halaman"
+
+msgid "%d pages an hour"
+msgstr "%d halaman per jam"
+
+msgid "Longest session"
+msgstr "Sesi terpanjang"
+
+msgid "Started"
+msgstr "Dimulai"
+
+msgid "Last read"
+msgstr "Bacaan terakhir"
+
+msgid "Took"
+msgstr "Ya"
+
+msgid "Time left to finish"
+msgstr "Waktu tersisa untuk menyelesaikan"
+
+msgid "Words in the book"
+msgstr "Kata-kata dalam buku"
+
+msgid "Minutes on each reading day"
+msgstr "Peringatan pada setiap hari membaca"
+
+msgid "Open the book"
+msgstr "Buka bukunya"
+
+msgid "Finished this day"
+msgstr "Selesai hari ini"
+
+msgid "  ·  %d%% to %d%%"
+msgstr "  ·  %d%% hingga %d%%"
+
+msgid "You did not read on this day."
+msgstr "Kau tidak membaca pada hari ini."
+
+msgid "Days read"
+msgstr "Hari-hari berlalu"
+
+msgid "%d of %d"
+msgstr "%d dari %d"
+
+msgid "Average per reading day"
+msgstr "Rata-rata per hari membaca"
+
+msgid "Pages"
+msgstr "Halaman"
+
+msgid "Best day"
+msgstr "Hari terbaik"
+
+msgid "Books finished"
+msgstr "Buku-buku selesai"
+
+msgid "e.g. read 25 books in %s"
+msgstr "contohnya, baca 25 buku dalam %s"
+
+msgid "a daily habit"
+msgstr "kebiasaan sehari-hari"
+
+msgid "New goal"
+msgstr "Target baru"
+
+msgid "Target"
+msgstr "Target"
+
+msgid "Save goal"
+msgstr "Selamatkan gol"
+
+msgid "TODAY"
+msgstr "HARI INI"
+
+msgid "goal %d min"
+msgstr "target %d min"
+
+msgid "STREAK"
+msgstr "HARI BERUNTUN"
+
+msgid "Longest: %s"
+msgstr "Terpanjang: %s"
+
+msgid "Read today to keep it"
+msgstr "Bacalah hari ini untuk menyimpannya"
+
+msgid "This week"
+msgstr "Minggu ini"
+
+msgid "  ·  %s%d%% vs last week"
+msgstr "  ·  %s%d%% dari minggu lalu"
+
+msgid "%s of %s"
+msgstr "%s dari %s"
+
+msgid "No reading goal yet"
+msgstr "Belum ada target membaca"
+
+msgid "Tap to set one, like 25 books in %s."
+msgstr "Tekan untuk menetapkan satu, seperti 25 buku dalam %s."
+
+msgid "Week"
+msgstr "Minggu"
+
+msgid "Month"
+msgstr "Bulan"
+
+msgid "All time"
+msgstr "Sepanjang waktu"
+
+msgid "%s pages"
+msgstr "%s halaman"
+
+msgid "%s left"
+msgstr "sisa %s"
+
+msgid "%d days  ·  %s  ·  %s"
+msgstr "%d hari  ·  %s  ·  %s"
+
+msgid "Less"
+msgstr "Kurang"
+
+msgid "More"
+msgstr "Lainnya"
+
+msgid "book finished     tap a day or a month"
+msgstr "buku selesai    tap hari atau bulan"
+
+msgid "Set yourself a goal: a number of books, pages or hours in a year, books every month or minutes every day. GlyphexOS works out the pace you need and tells you whether you are on track."
+msgstr "Tetapkan tujuan: jumlah buku, halaman atau jam dalam setahun, buku setiap bulan atau menit setiap hari. GlyphexOS bekerja pada kecepatan yang Anda butuhkan dan memberi tahu Anda apakah Anda berada di jalur yang benar."
+
+msgid "%s of %s  (%d%%)"
+msgstr "%s dari %s  (%d%%)"
+
+msgid "Delete this goal?"
+msgstr "Hapus tujuan ini?"
+
+msgid "Last 30 days"
+msgstr "30 hari terakhir"
+
+msgid "%s  ·  %s days"
+msgstr "%s  ·  %s hari"
+
+msgid "Hours by month, %s"
+msgstr "Jam per bulan, %s"
+
+msgid "Books finished by month"
+msgstr "Buku-buku selesai setiap bulannya"
+
+msgid "When you read"
+msgstr "Ketika kamu membaca"
+
+msgid "Weekdays"
+msgstr "Hari kerja"
+
+msgid "Favourite time"
+msgstr "Waktu favorit"
+
+msgid "Favourite day"
+msgstr "Hari kesukaan"
+
+msgid "Reading speed, books"
+msgstr "Kecepatan membaca, buku"
+
+msgid "Reading speed, comics"
+msgstr "Kecepatan membaca, komik"
+
+msgid "%d pages an hour  ·  %d s a page"
+msgstr "%d halaman per jam  ·  %d adalah halaman"
+
+msgid "Average book"
+msgstr "Buku rata-rata"
+
+msgid "Average a day this year"
+msgstr "Rata-rata satu hari tahun ini"
+
+msgid "Days read this year"
+msgstr "Hari membaca tahun ini"
+
+msgid "%d of %d (%d%%)"
+msgstr "%d dari %d (%d%%)"
+
+msgid "Your library"
+msgstr "Perpustakaanmu"
+
+msgid "Unread"
+msgstr "Belum dibaca"
+
+msgid "Books in the library"
+msgstr "Buku-buku di perpustakaan"
+
+msgid "By kind"
+msgstr "Dengan sejenis"
+
+msgid "Manga"
+msgstr "Manga"
+
+msgid "Documents"
+msgstr "Dokumen"
+
+msgid "%d finished of %d"
+msgstr "%d selesai dari %d"
+
+msgid "Authors you read most"
+msgstr "Penulis yang paling sering Anda baca"
+
+msgid "%s  ·  %d of %d read"
+msgstr "%s  ·  %d dari %d baca"
+
+msgid "Records"
+msgstr "Records"
+
+msgid "Most reading in a day"
+msgstr "Kebanyakan membaca dalam sehari"
+
+msgid "Most pages in a day"
+msgstr "Jumlah halaman terbanyak dalam satu hari"
+
+msgid "Best month"
+msgstr "Bulan terbaik"
+
+msgid "Longest streak"
+msgstr "Seri terpanjang"
+
+msgid "  ·  until %s"
+msgstr "  ·  sampai %s"
+
+msgid "Current streak"
+msgstr "Kekalahan beruntun"
+
+msgid "Fastest book"
+msgstr "Buku tercepat"
+
+msgid "Reading days"
+msgstr "Hari-hari membaca"
+
+msgid "Since"
+msgstr "Sejak"
+
+msgid "%d%%  ·  %s read%s"
+msgstr "%d%%  ·  %s membaca%s"
+
+msgid "  ·  about %s left"
+msgstr "  ·  sekitar %s tersisa"
+
+msgid "reading"
+msgstr "membaca"
+
+msgid "finished"
+msgstr "selesai"
+
+msgid "Overview"
+msgstr "Ringkasan"
+
+msgid "Calendar"
+msgstr "Kalender"
+
+msgid "Goals"
+msgstr "Target"
+
+msgid "Stats"
+msgstr "Statistik"
+
+msgid "The books you read and finish appear here with their reading time."
+msgstr "Buku-buku yang Anda baca dan selesaikan muncul di sini dengan waktu membacanya."
+
+msgid "Used by the reader (coming soon)."
+msgstr "Digunakan oleh pembaca (segera)."
+
+msgid "Takes effect after a restart."
+msgstr "Berlaku setelah restart."
+
+msgid "Looking for new files…"
+msgstr "Mencari berkas baru…"
+
+msgid "Library refreshed: %s"
+msgstr "Perpustakaan diperbarui: %s"
+
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] "%s berkas"
+
+msgid "Atrium will close and the GlyphexOS boot menu opens."
+msgstr "Atrium akan ditutup dan menu boot GlyphexOS akan terbuka."
+
+msgid "Are you sure?"
+msgstr "Apakah kau yakin?"
+
+msgid "Not set"
+msgstr "Belum ditetapkan"
+
+msgid "Leave empty for no password"
+msgstr "Tinggalkan kosong jika tidak ada sandi"
+
+msgid " cleared"
+msgstr " dibebaskan"
+
+msgid " saved"
+msgstr " disimpan"
+
+msgid "Looking for updates…"
+msgstr "Mencari pembaruan…"
+
+msgid "is downloaded and ready to install"
+msgstr "telah diunduh dan siap untuk dipasang"
+
+msgid "is available"
+msgstr "tersedia"
+
+msgid "GlyphexOS %s %s"
+msgstr "GlyphexOS %s %s"
+
+msgid "%sYou have GlyphexOS %s."
+msgstr "%sAnda memiliki GlyphexOS %s."
+
+msgid "Later"
+msgstr "Nanti"
+
+msgid "Install…"
+msgstr "Pasang…"
+
+msgid "Update…"
+msgstr "Update…"
+
+msgid ""
+"\n"
+"\n"
+"App updates: %s (App Store > Updates)."
+msgstr ""
+"\n"
+"\n"
+"Update aplikasi: %s (App Store > Update)."
+
+msgid "GlyphexOS is up to date"
+msgstr "GlyphexOS sudah up to date"
+
+msgid "You have the newest version, %s.%s"
+msgstr ""
+
+msgid "Could not look for updates"
+msgstr "Tidak dapat mencari pembaruan"
+
+msgid "Check Wi-Fi and try again."
+msgstr "Periksa Wi-Fi dan coba lagi."
+
+msgid "%s settings"
+msgstr "%s settings"
+
+msgid "From the reading manager chosen above %s"
+msgstr "Dari manajer baca yang dipilih di atas %s"
+
+msgid "Other"
+msgstr "Lainnya"
+
+msgid "%s choice"
+msgid_plural "%s choices"
+msgstr[0] "%s pilihan"
+
+msgid "Current: %s"
+msgstr "Current: %s"
+
+msgid "Your books (EPUB, MOBI, FB2, text). Delete what you have read, or keep them on a computer."
+msgstr "Buku-buku Anda (EPUB, MOBI, FB2, teks). Hapus apa yang telah Anda baca, atau simpan di komputer."
+
+msgid "Comics and manga (CBZ, CBR, folders of pictures). Pictures take a lot of space."
+msgstr "Komik dan manga (CBZ, CBR, folder gambar). Gambar mengambil banyak ruang."
+
+msgid "PDF and other page documents."
+msgstr "PDF dan dokumen halaman lainnya."
+
+msgid "Your highlights, notes and their exports. Small, and worth keeping."
+msgstr "Penyorotan, catatan dan ekspornya. Kecil, dan layak dipelihara."
+
+msgid "Pictures, screenshots and drawings."
+msgstr "Gambar, screenshot dan gambar."
+
+msgid "Files apps downloaded (browser, chat, torrents) that are not in your library."
+msgstr "Berkas aplikasi yang diunduh (browser, chat, torrent) yang tidak ada di perpustakaan Anda."
+
+msgid "The apps themselves. Built-in parts of GlyphexOS cannot be removed."
+msgstr "Aplikasi itu sendiri. Bagian tertanam dari GlyphexOS tidak dapat dihilangkan."
+
+msgid "What apps keep: chat history, offline pages, settings. Clearing it resets the app."
+msgstr "Apa yang dijaga oleh aplikasi: sejarah obrolan, halaman offline, pengaturan. Menghapusnya akan mereset aplikasi."
+
+msgid "Dictionaries you added, and the built-in English one."
+msgstr "Kamus yang Anda tambahkan, dan kamus Inggris tertanam."
+
+msgid "Fonts you added for reading."
+msgstr "Fonta yang Anda tambahkan untuk dibaca."
+
+msgid "Your reading sessions (calendar, streaks, time read). How long they are kept is a setting below."
+msgstr "Sesi membaca Anda (kalender, streaks, waktu baca). Berapa lama mereka disimpan adalah pengaturan di bawah."
+
+msgid "Book covers, web pages and other files apps can make again. Safe to clear at any time."
+msgstr "Sampul buku, halaman web dan berkas lainnya yang dapat dibuat kembali. Aman untuk dihilangkan kapanpun."
+
+msgid "What the system writes about itself, to find problems. Limited by the log settings."
+msgstr "Apa yang ditulis sistem tentang dirinya sendiri, untuk menemukan masalah. Terbatas oleh pengaturan log."
+
+msgid "A downloaded GlyphexOS update. Deleted after it is installed; it is downloaded again if needed."
+msgstr "Sebuah update GlyphexOS yang telah diunduh. Dihapus setelah diinstal; diunduh kembali jika diperlukan."
+
+msgid "GlyphexOS itself: programs, fonts, the built-in packages. Needed to start."
+msgstr "GlyphexOS sendiri: program, font, paket tertanam. Harus dimulai."
+
+msgid "The home folders of the other people using this reader."
+msgstr "Folder home orang lain yang menggunakan pembaca ini."
+
+msgid "Everything else in your home folder."
+msgstr "Semua hal lain di folder home Anda."
+
+msgid "%s used"
+msgstr "%s digunakan"
+
+msgid "%s free of %s"
+msgstr "%s bebas dari %s"
+
+msgid "%s · %s %% of the card"
+msgstr "%s · %s %% dari kartu"
+
+msgid "1 file"
+msgstr "1 berkas"
+
+msgid "app %s"
+msgstr "aplikasi %s"
+
+msgid "data %s"
+msgstr "data %s"
+
+msgid "cache %s"
+msgstr "cache %s"
+
+msgid " · %s freed"
+msgstr " · %s dibebaskan"
+
+msgid "Could not clean up: %s"
+msgstr "Tidak dapat membersihkan: %s"
+
+msgid "Clear cache"
+msgstr "Kosongkan cache"
+
+msgid "%s · the app makes it again"
+msgstr "%s · aplikasinya membuatnya lagi"
+
+msgid "Clear data…"
+msgstr "Kosongkan data…"
+
+msgid "%s · settings, history, sign-ins"
+msgstr "%s · pengaturan, sejarah, log-in"
+
+msgid "Clear the data of %s?"
+msgstr "Menghapus data dari %s?"
+
+msgid "%s starts like new: its settings, history and sign-ins are deleted (%s). Your books and files elsewhere are not touched."
+msgstr "%s dimulai seperti baru: pengaturan, sejarah dan log-innya dihapus (%s). Buku-buku dan berkas Anda di tempat lain tidak disentuh."
+
+msgid "Clear data"
+msgstr "Kosongkan data"
+
+msgid "Remove app…"
+msgstr "Hapus aplikasi…"
+
+msgid "You can install it again from the App Store."
+msgstr "Anda dapat menginstalnya lagi dari App Store."
+
+msgid "%s removed"
+msgstr "%s dihilangkan"
+
+msgid "App %s · data %s · cache %s"
+msgstr "Aplikasi %s · data %s · cache %s"
+
+msgid "Nothing to clean up"
+msgstr "Tidak ada yang perlu dibersihkan"
+
+msgid "It is deleted from the card (%s) and cannot be brought back."
+msgstr "Foto tersebut telah dihapus dari kartu (%s) dan tidak dapat dipulihkan."
+
+msgid "Could not delete it"
+msgstr "Tidak dapat dihapus"
+
+msgid "This cannot be deleted here"
+msgstr "Ini tidak dapat dihapus di sini"
+
+msgid "Clear caches"
+msgstr "Kosongkan cache"
+
+msgid "Delete old logs"
+msgstr "Hapus log lama"
+
+msgid "Delete old logs?"
+msgstr "Hapus log lama?"
+
+msgid "The log of this start is kept. Logs help find problems if something goes wrong."
+msgstr "Log dari peluncuran ini disimpan. Log membantu menemukan masalah jika ada yang salah."
+
+msgid "Apply limits now"
+msgstr "Terapkan batas sekarang"
+
+msgid "Limits applied"
+msgstr "Batas diterapkan"
+
+msgid "Delete reading statistics…"
+msgstr "Hapus statistik membaca…"
+
+msgid "Delete all reading statistics?"
+msgstr "Hapus semua statistik bacaan?"
+
+msgid "The reading calendar, streaks and time read start from zero. Books keep their progress and finished marks. This cannot be undone."
+msgstr "Kalender bacaan, garis dan waktu membaca dimulai dari nol. Buku-buku menyimpan kemajuan dan nilai akhir mereka. Ini tidak dapat dibatalkan."
+
+msgid "Delete the downloaded update"
+msgstr "Hapus update yang diunduh"
+
+msgid "Apps, biggest first"
+msgstr "Aplikasi, terbesar pertama"
+
+msgid "Biggest files"
+msgstr "Berkas terbesar"
+
+msgid "Nothing to show."
+msgstr "Tidak ada yang perlu ditunjukkan."
+
+msgid "Measuring what is on the card…"
+msgstr "Mengukur apa yang ada di kartu…"
+
+msgid "What uses the space"
+msgstr "Apa yang menggunakan ruang"
+
+msgid "What is on the card"
+msgstr "Apa yang ada di kartu"
+
+msgid "Free up space"
+msgstr "Bebaskan ruang"
+
+msgid "Clear caches (%s)"
+msgstr "Kosongkan cache (%s)"
+
+msgid "Old logs (%s)"
+msgstr "Log lama (%s)"
+
+msgid "The log of this start is kept."
+msgstr "Log dari peluncuran ini disimpan."
+
+msgid "Measured %d files and folders in %.1f s. Limits for logs and reading statistics are on the Storage page."
+msgstr "Diukur %d berkas dan folder dalam %.1f detik. Batas untuk log dan statistik bacaan ada di halaman Penyimpanan."
+
+msgid "Measure again"
+msgstr "Uji lagi"
+
+msgid "No lock"
+msgstr "Tidak ada kunci"
+
+msgid "%s · home folder encrypted"
+msgstr "%s · folder home terenkripsi"
+
+msgid "%s · encryption not finished"
+msgstr "%s · enkripsi belum selesai"
+
+msgid "Your %s"
+msgstr "%s-mu"
+
+msgid "Your current %s"
+msgstr "%s Anda saat ini"
+
+msgid "Too many tries. Wait %s s."
+msgstr "Terlalu banyak upaya. Tunggu %s detik."
+
+msgid "That %s is not right"
+msgstr "%s itu tidak benar"
+
+msgid "4 to 12 digits on a number pad: quick"
+msgstr "4 sampai 12 digit pada sebuah angka pad: cepat"
+
+msgid "letters, digits and symbols: stronger"
+msgstr "huruf, angka dan simbol: lebih kuat"
+
+msgid "anyone can open the reader"
+msgstr "semua orang dapat membuka pembaca"
+
+msgid "New lock"
+msgstr "Kunci baru"
+
+msgid "Lock removed"
+msgstr "Kunci dikeluarkan"
+
+msgid "New %s"
+msgstr "Baru %s"
+
+msgid "Your %s is set"
+msgstr "%s Anda telah ditetapkan"
+
+msgid "Set a lock first"
+msgstr "Tetapkan kunci terlebih dahulu"
+
+msgid "An encrypted home folder opens with your PIN or password. Set one first, then turn encryption on."
+msgstr "Folder home yang terenkripsi akan dibuka dengan PIN atau sandi Anda. Tetapkan satu terlebih dahulu, lalu nyalakan enkripsi."
+
+msgid "Not now"
+msgstr "Jangan sekarang"
+
+msgid "Set a lock"
+msgstr "Tetapkan kunci"
+
+msgid ""
+"Every file in your home folder (books, notes, app data) is encrypted with AES-256, in the gocryptfs format. Without your %s nobody can read them, not even with the card in a computer. On a computer you can open them with gocryptfs and your %s.\n"
+"\n"
+"If you forget it, your files are lost: write down the recovery key afterwards. %sIt takes a few minutes for a big library; keep the reader charged."
+msgstr ""
+
+msgid "A short PIN can be guessed by a computer: use 6 or more digits, or a password. "
+msgstr "PIN pendek dapat ditebak oleh komputer: gunakan 6 digit atau lebih, atau sandi. "
+
+msgid "Your files are decrypted and stored as normal files again. It takes a few minutes for a big library."
+msgstr "Berkas Anda akan dienkripsi dan disimpan sebagai berkas normal lagi. Memakan waktu beberapa menit untuk perpustakaan besar."
+
+msgid "Encrypt your home folder?"
+msgstr "Enkripsi folder home Anda?"
+
+msgid "Turn encryption off?"
+msgstr "Matikan enkripsi?"
+
+msgid "Encrypt"
+msgstr "Enkripsi"
+
+msgid "Decrypt"
+msgstr "Dekripsi"
+
+msgid "Recovery key"
+msgstr "Kunci pemulihan"
+
+msgid ""
+"%s\n"
+"\n"
+"Write it down and keep it safe: with it your home folder opens even without your %s (on a computer: gocryptfs -masterkey=%s-… home/%s.crypt). Anyone with it can read your files."
+msgstr ""
+"%s\n"
+"\n"
+"Tulis dan simpan dengan aman: dengannya folder home Anda akan terbuka bahkan tanpa %s (di komputer: gocryptfs -masterkey=%s-… home/%s.crypt). Siapapun yang memilikinya dapat membaca berkas Anda."
+
+msgid "Name of the new person"
+msgstr "Nama orang baru"
+
+msgid "Name"
+msgstr "Nama"
+
+msgid "Lock for %s"
+msgstr "Terkunci untuk %s"
+
+msgid "%s can use this reader now"
+msgstr "%s dapat menggunakan pembaca ini sekarang"
+
+msgid "%s has their own home folder (books, apps, notes) in /home/%s. Encryption can be turned on in their settings."
+msgstr "%s memiliki folder home sendiri (buku, aplikasi, catatan) di /home/%s. Enkripsi dapat diaktifkan dalam pengaturan mereka."
+
+msgid "Stay"
+msgstr "Tetaplah"
+
+msgid "Switch to %s"
+msgstr "Berubah ke %s"
+
+msgid "Users"
+msgstr "Pengguna"
+
+msgid "You"
+msgstr "Anda"
+
+msgid " · first user"
+msgstr " · pengguna pertama"
+
+msgid "Set a PIN or password"
+msgstr "Tetapkan PIN atau sandi"
+
+msgid "Change PIN or password"
+msgstr "Ubah PIN atau sandi"
+
+msgid "Asked when the reader starts and, if you want, after sleep"
+msgstr "Ditanyakan ketika pembaca dimulai dan, jika Anda ingin, setelah tidur"
+
+msgid "Turn encryption off"
+msgstr "Matikan enkripsi"
+
+msgid "Encrypt my home folder"
+msgstr "Enkripsikan folder home saya"
+
+msgid "Your files are encrypted (AES-256, gocryptfs format)"
+msgstr "Berkas Anda dienkripsi (AES-256, format gocryptfs)"
+
+msgid "Nobody can read your files without your PIN or password"
+msgstr "Tidak ada yang dapat membaca berkas Anda tanpa PIN atau sandi Anda"
+
+msgid "Opens your files if you forget your PIN or password"
+msgstr "Membuka berkas Anda jika Anda lupa PIN atau sandi Anda"
+
+msgid "Change my picture"
+msgstr "Ubah gambarku"
+
+msgid "Shown on the lock screen, the list of users and the top bar"
+msgstr "Dilihat pada layar kunci, daftar pengguna dan bar atas"
+
+msgid "Remove my picture"
+msgstr "Hapus gambarku"
+
+msgid "Your initial is shown instead"
+msgstr "Inisial Anda akan ditampilkan sebagai gantinya"
+
+msgid "Change my name"
+msgstr "Ubah namaku"
+
+msgid "Your name"
+msgstr "Namamu"
+
+msgid "Show the lock screen"
+msgstr "Tampilkan layar kunci"
+
+msgid "Other people"
+msgstr "Orang lain"
+
+msgid "Change their picture"
+msgstr "Ubah gambar mereka"
+
+msgid "%s's picture"
+msgstr "Gambar %s"
+
+msgid "Remove %s…"
+msgstr "Buang %s…"
+
+msgid "Deletes their home folder and everything in it"
+msgstr "Membuang folder home mereka dan semua yang ada di dalamnya"
+
+msgid "Their books, notes and app data are deleted from this reader. This cannot be undone."
+msgstr "Buku, catatan dan data aplikasi mereka dihapus dari pembaca ini. Ini tidak dapat dibatalkan."
+
+msgid "%s · /home/%s"
+msgstr "%s · /home/%s"
+
+msgid "Switch"
+msgstr "Switch"
+
+msgid "Only you use this reader. Add people so everyone has their own books, apps, notes and lock."
+msgstr "Hanya kamu yang menggunakan pembaca ini. Tambahkan orang-orang sehingga setiap orang memiliki buku, aplikasi, catatan dan kunci mereka sendiri."
+
+msgid "+ Add a person"
+msgstr "+ Tambahkan orang"
+
+msgid "Name of this VPN"
+msgstr "Nama VPN ini"
+
+msgid "This file cannot be used"
+msgstr "Berkas ini tidak dapat digunakan"
+
+msgid "Delete the original file?"
+msgstr "Hapus berkas asli?"
+
+msgid "Keep"
+msgstr "Simpan"
+
+msgid "It contains the secret key of your VPN. GlyphexOS has its own copy now."
+msgstr "Ini berisi kunci rahasia VPN Anda. GlyphexOS memiliki salinan sendiri sekarang."
+
+msgid "Paste from the clipboard"
+msgstr "Tepek dari papan klip"
+
+msgid "My VPN"
+msgstr "My VPN"
+
+msgid "No VPN file found"
+msgstr "Tidak ada berkas VPN yang ditemukan"
+
+msgid "Download a WireGuard file (.conf) from your VPN provider or server and copy it into the VPN folder of the reader, over USB or Wi-Fi. Or copy its text on your computer with KDE Connect, then come back here."
+msgstr "Unduh berkas WireGuard (.conf) dari penyedia atau server VPN Anda dan salin ke folder VPN pada pembaca, melalui USB atau Wi-Fi. Atau salin teksnya ke komputer Anda dengan KDE Connect, lalu kembali ke sini."
+
+msgid "Add a VPN"
+msgstr "Tambahkan VPN"
+
+msgid "WireGuard files (.conf)"
+msgstr "Berkas WireGuard ("
+
+msgid "Connected"
+msgstr "Terhubung"
+
+msgid "Connecting…"
+msgstr "Menghubungkan…"
+
+msgid "%s  ·  your address there: %s"
+msgstr "%s  ·  alamat Anda di sana: %s"
+
+msgid "It connects when one of your apps opens"
+msgstr "Ini terhubung ketika salah satu aplikasi Anda dibuka"
+
+msgid "It connects with Wi-Fi"
+msgstr "Ini terhubung dengan Wi-Fi"
+
+msgid "Choose below what should go through it"
+msgstr "Pilih di bawah apa yang harus melewatinya"
+
+msgid "Disconnect"
+msgstr "Putuskan"
+
+msgid "Connect"
+msgstr "Hubungkan"
+
+msgid "What goes through the VPN"
+msgstr "Apa yang melalui VPN"
+
+msgid "Nothing"
+msgstr "Tidak ada"
+
+msgid "The VPN is off"
+msgstr "VPN dimatikan"
+
+msgid "Only the apps I choose"
+msgstr "Hanya aplikasi yang kupilih"
+
+msgid "Everything else uses Wi-Fi directly"
+msgstr "Segalanya menggunakan Wi-Fi secara langsung"
+
+msgid "Except devices in your own network"
+msgstr "Kecuali perangkat di jaringan Anda sendiri"
+
+msgid "Add a VPN file first"
+msgstr "Tambahkan berkas VPN terlebih dahulu"
+
+msgid "VPN files"
+msgstr "Berkas VPN"
+
+msgid "In use"
+msgstr "Digunakan"
+
+msgid "Tap the switch to use it"
+msgstr "Tekan tombol untuk menggunakannya"
+
+msgid "Remove “%s”?"
+msgstr "Buang “%s”?"
+
+msgid "Its secret key is deleted from this reader."
+msgstr "Kunci rahasianya dihapus dari pembaca ini."
+
+msgid "GlyphexOS uses WireGuard, which most VPN providers offer (look for “WireGuard” or “router” downloads in your account), or your own server at home."
+msgstr "GlyphexOS menggunakan WireGuard, yang kebanyakan penyedia VPN tawarkan (cari “WireGuard” atau “router” di akun Anda), atau server Anda sendiri di rumah."
+
+msgid "+ Add a VPN file"
+msgstr "+ Tambahkan berkas VPN"
+
+msgid "Apps that use it"
+msgstr "Aplikasi yang menggunakannya"
+
+msgid "How"
+msgstr "Bagaimana"
+
+msgid "Connect by itself"
+msgstr "Terhubung sendiri"
+
+msgid "When a chosen app opens; off again a few minutes after it closes"
+msgstr "Ketika aplikasi yang dipilih dibuka; mati lagi beberapa menit setelah ditutup"
+
+msgid "As soon as Wi-Fi is there"
+msgstr "Segera setelah Wi-Fi disediakan, Anda dapat mengaksesnya"
+
+msgid "Never without the VPN"
+msgstr "Tidak pernah tanpa VPN"
+
+msgid "If the VPN is down, these apps get no internet instead of going around it"
+msgstr "Jika VPN tidak berfungsi, aplikasi-aplikasi ini tidak akan dapat mengakses internet dan harus melewatinya"
+
+msgid "Could not connect"
+msgstr "Tidak dapat terhubung"
+
+msgid "The connection could not be started."
+msgstr "Sambungan tidak dapat dimulai."
+
+msgid "%s networks are not supported yet. GlyphexOS connects to WPA2 networks (the most common kind) and open networks. Many routers can be set to “WPA2/WPA3 mixed” mode."
+msgstr "Jaringan %s belum didukung. GlyphexOS terhubung ke jaringan WPA2 (jenis yang paling umum) dan jaringan terbuka. Banyak router dapat diatur ke mode “WPA2/WPA3 campuran."
+
+msgid "Enter the password of “%s”. It is saved on this Kobo, so you only type it once."
+msgstr "Masukkan sandi untuk “%s”. Buku tersebut disimpan di Kobo ini, jadi Anda hanya perlu mengetiknya sekali."
+
+msgid "Wi-Fi passwords have at least 8 characters"
+msgstr "Kata sandi Wi-Fi memiliki setidaknya 8 karakter"
+
+msgid "Forget “%s”?"
+msgstr "Lupa “%s”?"
+
+msgid "The saved password is deleted and this Kobo stops connecting to it by itself."
+msgstr "Kata sandi yang disimpan dihapus dan Kobo ini berhenti terhubung kenya dengan sendirinya."
+
+msgid "Forget"
+msgstr "Lupakan saja"
+
+msgid "“%s” forgotten"
+msgstr "“%s” dilupakan"
+
+msgid "Address: %s"
+msgstr "Alamat: %s"
+
+msgid "Router: %s"
+msgstr "Router: %s"
+
+msgid "Signal: %d %% (%d dBm), channel %d"
+msgstr "Sinyal: %d %% (%d dBm), saluran %d"
+
+msgid "Not in range right now."
+msgstr "Tidak ada di jangkauan saat ini."
+
+msgid "Security: %s"
+msgstr "Keamanan: %s"
+
+msgid "none (open network)"
+msgstr "tidak ada (jaringan terbuka)"
+
+msgid "Saved: connects automatically when in range."
+msgstr "Di simpan: terhubung secara otomatis ketika dalam jangkauan."
+
+msgid "Enter password again"
+msgstr "Masukkan sandi lagi"
+
+msgid "Try again"
+msgstr "Coba lagi"
+
+msgid "The connection failed."
+msgstr "Sambungan gagal."
+
+msgid "Connected%s"
+msgstr "Terhubung%s"
+
+msgid "Connecting…%s"
+msgstr "Menghubungkan…%s"
+
+msgid "Could not connect: %s"
+msgstr "Tidak dapat terhubung: %s"
+
+msgid "Saved · not in range"
+msgstr "Simpan · tidak dalam rentang"
+
+msgid "Saved · connects automatically · tap to connect now"
+msgstr "Di simpan · terhubung secara otomatis · tap untuk terhubung sekarang"
+
+msgid "%s · not supported yet"
+msgstr "%s · belum didukung"
+
+msgid "Needs a password"
+msgstr "Perlu kata sandi"
+
+msgid "Open network (not encrypted)"
+msgstr "Jaringan terbuka (tidak terenkripsi)"
+
+msgid "Already connecting to %s"
+msgstr "Sudah terhubung ke %s"
+
+msgid "Your networks"
+msgstr "Jaringan Anda"
+
+msgid "Other networks"
+msgstr "Jaringan lain"
+
+msgid "Networks in range"
+msgstr "Jaringan dalam jangkauan"
+
+msgid "The list fills in after a few seconds."
+msgstr "Daftar akan diisi setelah beberapa detik."
+
+msgid "No other networks found"
+msgstr "Tidak ada jaringan lain yang ditemukan"
+
+msgid "No networks found"
+msgstr "Tidak ada jaringan"
+
+msgid "Move closer to your router, then tap “Scan again”. Networks on 5 GHz only are not visible to this Kobo."
+msgstr "Mendekatkan diri ke router, lalu tekan “Scan again”. Jaringan pada 5 GHz hanya tidak terlihat oleh Kobo ini."
+
+msgid "Scanning…"
+msgstr "Mengimbas…"
+
+msgid "Scan again"
+msgstr "Periksa lagi"
+
+msgid "Hidden network…"
+msgstr "Jaringan tersembunyi…"
+
+msgid "Network name"
+msgstr "Nama jaringan"
+
+msgid "Name (SSID)"
+msgstr "Nama (SSID)"
+
+msgid "The exact name of a network that does not show up in the list."
+msgstr "Nama tepat dari jaringan yang tidak muncul di daftar."
+
+msgid "Does this network have a password?"
+msgstr "Apakah jaringan ini memiliki sandi?"
+
+msgid "No (open)"
+msgstr "Tidak (terbuka)"
+
+msgid "Yes"
+msgstr "Ya"
+
+msgid "Last page in chapter"
+msgstr "Halaman terakhir dalam bab"
+
+msgid "%s page left in chapter"
+msgid_plural "%s pages left in chapter"
+msgstr[0] "%s halaman tersisa dalam bab"
+
+msgid "%d / %d in chapter"
+msgstr "%d / %d dalam bab"
+
+msgid "1 min"
+msgstr "1 menit"
+
+msgid "%s left in chapter"
+msgstr "%s tersisa di bab"
+
+msgid "%s left in book"
+msgstr "%s tersisa di buku"
+
+msgid "You have finished %s."
+msgstr "Anda telah selesai %s."
+
+msgid "this book"
+msgstr "buku ini"
+
+msgid ""
+"%s\n"
+"\n"
+"Next in %s: %s%s"
+msgstr ""
+"%s\n"
+"\n"
+"Berikutnya di %s: %s%s"
+
+msgid "the series"
+msgstr "seri"
+
+msgid "Read next"
+msgstr "Baca selanjutnya"
+
+msgid "Stay here"
+msgstr "Tetap di sini"
+
+msgid "The end"
+msgstr "Akhir"
+
+msgid "This is the first page"
+msgstr "Ini adalah halaman pertama"
+
+msgid "This page"
+msgstr "Halaman ini"
+
+msgid "Bookmark it or write a note about it."
+msgstr "Bookmark atau tuliskan catatan tentang hal itu."
+
+msgid "Remove bookmark"
+msgstr "Buang tanda buku"
+
+msgid "Tight"
+msgstr "Ketat"
+
+msgid "Compact"
+msgstr "Kompakt"
+
+msgid "Relaxed"
+msgstr "Relaks"
+
+msgid "Loose"
+msgstr "Lepaskan"
+
+msgid "Double"
+msgstr "Double"
+
+msgid "Light"
+msgstr "Terang"
+
+msgid "Dark"
+msgstr "Gelap"
+
+msgid "Darkest"
+msgstr "Tergelap"
+
+msgid "Size"
+msgstr "Ukuran"
+
+msgid "%s pt"
+msgstr "%s untuk"
+
+msgid "Darkness"
+msgstr "Kegelapan"
+
+msgid "Line spacing"
+msgstr "Spasi baris"
+
+msgid "Justify"
+msgstr "Membuktikan"
+
+msgid "Hyphenation"
+msgstr "Penghijrahan"
+
+msgid "Publisher styles"
+msgstr "Gaya penerbit"
+
+msgid "Dark mode"
+msgstr "Mode gelap"
+
+msgid "Font"
+msgstr "Fon"
+
+msgid "Margins"
+msgstr "Margin"
+
+msgid "Read right to left (manga)"
+msgstr "Baca dari kanan ke kiri (manga)"
+
+msgid "Fit page width (scroll down)"
+msgstr "Sesuai lebar halaman (scrolling down)"
+
+msgid "Flash every page (no ghosting)"
+msgstr "Flash setiap halaman (tidak ghosting)"
+
+msgid "Trim white margins"
+msgstr "Potong marjin putih"
+
+msgid "Page %d of %d  ·  %d%%"
+msgstr "Halaman %d dari %d  ·  %d%%"
+
+msgid "%d%% read"
+msgstr "%d%% baca"
+
+msgid "Contents"
+msgstr "Daftar isi"
+
+msgid "View"
+msgstr "Pemandangan"
+
+msgid "Look up"
+msgstr "Cari kata"
+
+msgid "‹ Previous"
+msgstr "‹ Sebelumnya"
+
+msgid "Timer"
+msgstr "Pengatur waktu"
+
+msgid "Next ›"
+msgstr "Selanjutnya ›"
+
+msgid "This is the first chapter"
+msgstr "Ini adalah bab pertama"
+
+msgid "No previous chapter"
+msgstr "Tidak ada bab sebelumnya"
+
+msgid "This is the last chapter"
+msgstr "Ini adalah bab terakhir"
+
+msgid "No next chapter"
+msgstr "Tidak ada bab berikutnya"
+
+msgid "Page %s"
+msgstr "Halaman %s"
+
+msgid "Chapters"
+msgstr "Bab"
+
+msgid "Favourite chapters and chapter notes appear in Notes (here and in the Notes app)."
+msgstr "Bab dan catatan bab favorit muncul di Catatan (di sini dan di aplikasi Catatan)."
+
+msgid "Add note"
+msgstr "Tambah catatan"
+
+msgid "Cannot open this book"
+msgstr "Tidak dapat membuka buku ini"
+
+msgid "Back to the library"
+msgstr "Kembali ke perpustakaan"
+
+msgid "Lectern is a reading manager: open a book from your library."
+msgstr "Lectern adalah manajer bacaan: buka buku dari perpustakaan Anda."
+
+msgid "Opening…"
+msgstr "Membuka…"
+
+msgid "Bookmark removed"
+msgstr "Tanda buku dihapus"
+
+msgid "Page bookmarked"
+msgstr "Halaman telah dibukukan"
+
+msgid ""
+"No dictionary is installed.\n"
+"\n"
+"Copy a StarDict dictionary (.ifo, .idx and .dict or .dict.dz files) into the Dictionaries folder on the SD card (/home/reader/Dictionaries) over USB or FTP. GlyphexOS images include the WordNet English dictionary."
+msgstr ""
+"Tidak ada kamus yang terinstal.\n"
+"\n"
+"Salin kamus StarDict (berkas .ifo, .idx dan .dict atau .dict.dz) ke folder Kamus pada kartu SD (/home/reader/Dictionaries) melalui USB atau FTP. Gambar GlyphexOS termasuk kamus bahasa Inggris WordNet."
+
+msgid "Next (%s/%s)"
+msgstr "Berikutnya (%s/%s)"
+
+msgid "Not found"
+msgstr "Tidak ditemukan"
+
+msgid "“%s” is not in %s.%s"
+msgstr ""
+
+msgid "your dictionaries"
+msgstr "kamus Anda"
+
+msgid ""
+"\n"
+"\n"
+"Similar words:\n"
+"%s"
+msgstr ""
+"\n"
+"\n"
+"Kata serupa:\n"
+"%s"
+
+msgid "Search…"
+msgstr "Cari…"
+
+msgid "  ·  for “%s”"
+msgstr "  ·  untuk “%s”"
+
+msgid "Look up a word"
+msgstr "Cari kata"
+
+msgid "Word"
+msgstr "Kata"
+
+msgid "Write your note…"
+msgstr "Tulis catatan Anda…"
+
+msgid "Note saved"
+msgstr "Catatan disimpan"
+
+msgid "Note removed"
+msgstr "Catatan dihapus"
+
+msgid "Note on this page"
+msgstr "Catatan pada halaman ini"
+
+msgid "Note on %s"
+msgstr "Catatan pada %s"
+
+msgid "this chapter"
+msgstr "bab ini"
+
+msgid "Add a note"
+msgstr "Tambahkan catatan"
+
+msgid "What is the note about?"
+msgstr "Apa isinya?"
+
+msgid "Removed from favourites"
+msgstr "Dibuang dari Favorit"
+
+msgid "Chapter added to favourites"
+msgstr "Bab ditambahkan ke Favorit"
+
+msgid "Drag, or tap another word, to select more"
+msgstr "Seret, atau ketuk kata lain, untuk memilih lebih banyak"
+
+msgid "%d words · drag or tap a word to change the end"
+msgstr "%d kata · seret atau ketuk sebuah kata untuk mengubah akhir"
+
+msgid "Highlighted"
+msgstr "Ditandai"
+
+msgid "Note on this passage"
+msgstr "Catatan pada bagian ini"
+
+msgid "Saved to favourites"
+msgstr "Di simpan ke Favorit"
+
+msgid "Favourite highlight"
+msgstr "Kegemaranku"
+
+msgid "Edit note"
+msgstr "Edit catatan"
+
+msgid "Unfavourite"
+msgstr "Tidak disukai"
+
+msgid "Starred"
+msgstr "Berbintang"
+
+msgid "Unstarred"
+msgstr "Tanpa bintang"
+
+msgid "Highlight removed"
+msgstr "Penandaan dihapus"
+
+msgid "All"
+msgstr "Semua"
+
+msgid "+ Add note"
+msgstr "+ Tambahkan catatan"
+
+msgid "Nothing saved in this book yet. Hold a word to highlight it, or tap “+ Add note”."
+msgstr "Belum ada yang disimpan di buku ini. Pegang kata untuk menyorotnya, atau tekan “+ Tambahkan catatan”."
+
+msgid "Favourite chapter: %s"
+msgstr "Bab Kegemaran: %s"
+
+msgid "%s note%s"
+msgstr "%s catatan%s"
+
+msgid "Favourite · "
+msgstr "Favorit · "
+
+msgid "Go to"
+msgstr "Buka"
+
+msgid "This page cannot be shown: %s"
+msgstr "Halaman ini tidak dapat ditampilkan: %s"
+
+msgid "Page layout"
+msgstr "Tata letak halaman"
+
+msgid "Status bar"
+msgstr "Bilah status"
+
+msgid "Status bar at the bottom"
+msgstr "Bar status di bagian bawah"
+
+msgid "A thin line under the text of every page. The menu covers it while it is open."
+msgstr "Garis tipis di bawah teks setiap halaman. Menu menutupinya saat terbuka."
+
+msgid "Left"
+msgstr "Kiri"
+
+msgid "none=Nothing | clock=Time | battery=Battery icon | battery_pct=Battery icon and % | clock_battery=Time and battery | book_pct=Percent read | book_pages=Page 12 of 340 | book_pages_pct=Page 12 of 340 · 4% | chapter_left=Pages left in chapter | time_chapter=Time left in chapter | time_book=Time left in book | chapter_pages=Page 3 of 18 in chapter | chapter_title=Chapter title | book_title=Book title | wifi=Wi-Fi icon | light=Front light level"
+msgstr "none=Tidak ada"
+
+msgid "Middle"
+msgstr "Tengah"
+
+msgid "Right"
+msgstr "Benar"
+
+msgid "Top of the page"
+msgstr "Atas halaman"
+
+msgid "none=Nothing | chapter_title=Chapter title | book_title=Book title | time_book=Time left in book | clock=Time | book_pct=Percent read | clock_battery=Time and battery"
+msgstr "none=Tidak ada"
+
+msgid "Text size"
+msgstr "Ukuran teks"
+
+msgid "small=Small | normal=Normal | large=Large"
+msgstr "small=Kecil"
+
+msgid "Turning pages"
+msgstr "Mengubah halaman"
+
+msgid "Highlights & notes"
+msgstr "Highlights & notes"
+
+msgid "Highlight style"
+msgstr "Gaya penyorotan"
+
+msgid "gray=Gray background | underline=Underline | box=Box around the text"
+msgstr "gray=Latar belakang abu-abu"
+
+msgid "Mark notes in the text"
+msgstr "Tandai catatan di dalam teks"
+
+msgid "A small note sign in the margin next to lines that have a note."
+msgstr "Tanda catatan kecil di margin sebelah baris yang memiliki catatan."
+
+msgid "Comics and PDF"
+msgstr "Komik dan PDF"
+
+msgid "Flash every comic page"
+msgstr "Flash setiap halaman komik"
+
+msgid "A full refresh on every page turn: no ghosting in pictures, a little slower."
+msgstr "Sebuah refresh penuh pada setiap putaran halaman: tidak ada ghosting di gambar, sedikit lebih lambat."
+
+msgid "Trim white PDF margins"
+msgstr "Potong marjin putih PDF"
+
+msgid "Usual length"
+msgstr "Panjang biasa"
+
+msgid "What the reading timer offers first (Timer in the menu while reading)."
+msgstr "Apa yang ditawarkan oleh timer bacaan pertama (Timer dalam menu saat membaca)."
+
+msgid "The picture on the banner that tells you the time is up."
+msgstr "Gambar pada spanduk yang memberitahu Anda waktu sudah habis."
+
+msgid "cat=Sleepy cat | moon=Moon and stars | tea=Cup of tea | worm=Bookworm | sun=Sunny day | plain=Plain"
+msgstr "cat=Kucing tidur"
+
+msgid "The big words on the banner."
+msgstr "Kata-kata besar di atas spanduk."
+
+msgid "Smaller words under the message. Leave empty for how long you read."
+msgstr "Kata-kata yang lebih kecil di bawah pesan. Biarkan kosong untuk berapa lama Anda membaca."
+
+msgid "When the time is up, show the banner at the next page turn instead of in the middle of a page."
+msgstr "Ketika waktu habis, tunjukkan banner pada halaman berikutnya bukannya di tengah-tengah halaman."
+
+msgid "Sleepy cat"
+msgstr "Kucing tidur"
+
+msgid "Moon and stars"
+msgstr "Bulan dan bintang-bintang"
+
+msgid "Cup of tea"
+msgstr "Secangkir teh"
+
+msgid "Bookworm"
+msgstr "Bookworm"
+
+msgid "Sunny day"
+msgstr "Hari yang cerah"
+
+msgid "Plain"
+msgstr "Sederhana"
+
+msgid "%s minute"
+msgid_plural "%s minutes"
+msgstr[0] "%s menit"
+
+msgid " %s min"
+msgstr " %s mnt"
+
+msgid "Time for a break!"
+msgstr "Waktunya istirahat!"
+
+msgid "You read for %s"
+msgstr "Anda membaca untuk %s"
+
+msgid " page"
+msgstr " page"
+
+msgid " pages"
+msgstr " halaman"
+
+msgid "5 more minutes"
+msgstr "5 menit lagi"
+
+msgid "Reading timer: %s"
+msgstr "Reading timer: %s"
+
+msgid "Reading timer stopped"
+msgstr "Pembacaan timer berhenti"
+
+msgid "Reading timer"
+msgstr "Timer membaca"
+
+msgid "Running"
+msgstr "Berlari"
+
+msgid "Read for"
+msgstr "Baca untuk"
+
+msgid "When the time is up a banner covers the page until you close it. The timer stops when you close the book or the Kobo goes to sleep."
+msgstr "Ketika waktu habis, sebuah banner akan menampilkan halaman sampai Anda menutupnya. Timer berhenti ketika Anda menutup buku atau Kobo masuk ke mode tidur."
+
+msgid "Banner"
+msgstr "Banner"
+
+msgid "Message"
+msgstr "Pesan"
+
+msgid "Second line"
+msgstr "Baris kedua"
+
+msgid "How long you read"
+msgstr "Berapa lama kau membaca"
+
+msgid "Let me finish the page"
+msgstr "Biar kuakhiri halaman ini"
+
+msgid "Banner picture"
+msgstr "Gambar banner"
+
+msgid "Empty: how long you read"
+msgstr "Kosong: berapa lama Anda membaca"
+
+msgid "Stop timer"
+msgstr "Hentikan timer"
+
+msgid "Preview banner"
+msgstr "Preview banner"
+
+msgid "Restart"
+msgstr "Mulai ulang"
+
+msgid "How should it charge?"
+msgstr "Bagaimana cara mengisi dayanya?"
+
+msgid "A battery that is always charged to the top wears out sooner. If you can plug the reader in now and then, 80 % is the better choice. You can change it any time by tapping the battery at the top of the screen."
+msgstr "Baterai yang selalu diisi penuh akan cepat habis. Jika Anda dapat menyambungkan pembaca dari waktu ke waktu, 80% adalah pilihan yang lebih baik. Anda dapat mengubahnya kapan saja dengan menekan baterai di bagian atas layar."
+
+msgid "Up to 80 %"
+msgstr "Hingga 80%"
+
+msgid "The battery stays good for more years"
+msgstr "Baterai tetap baik untuk lebih banyak tahun"
+
+msgid "Up to 100 %"
+msgstr "Hingga 100%"
+
+msgid "The longest time between charges"
+msgstr "Waktu terpanjang antara pengisian"
+
+msgid "Welcome to GlyphexOS"
+msgstr "Selamat datang di GlyphexOS"
+
+msgid "First, the front light. It is on so you can see what you are doing; switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
+msgstr "Pertama, lampu depan. Lampu ini menyala sehingga Anda dapat melihat apa yang sedang Anda lakukan; matikan jika ruangannya terang. Anda dapat mengubahnya kapan saja dengan matahari di bagian atas layar."
+
+msgid "Colour"
+msgstr "Warna"
+
+msgid "Cool (white)"
+msgstr "Dingin (putih)"
+
+msgid "Warm (amber)"
+msgstr "Panas (amber)"
+
+msgid "What is your name?"
+msgstr "Siapa namamu?"
+
+msgid "It is shown on the lock screen and in your settings. Your books, notes and apps are kept in a folder named after you, which you see when you copy books from a computer."
+msgstr "Ini ditampilkan di layar kunci dan dalam pengaturan Anda. Buku, catatan dan aplikasi Anda disimpan dalam folder yang dinamai sesuai dengan nama Anda, yang dapat Anda lihat ketika Anda menyalin buku dari komputer."
+
+msgid "Tap to type your name"
+msgstr "Tekan untuk menaip nama Anda"
+
+msgid "Folder: /home/%s"
+msgstr "Folder: /home/%s"
+
+msgid "Change the folder name"
+msgstr "Ubah nama folder"
+
+msgid "Folder name"
+msgstr "Nama folder"
+
+msgid "reader"
+msgstr "reader"
+
+msgid "Small letters and digits; '.', '-' and '_' too. No spaces."
+msgstr "Huruf kecil dan angka; '.', '-' dan '_' juga. Tidak ada ruang kosong."
+
+msgid "Use small letters and digits (no spaces)"
+msgstr "Gunakan huruf kecil dan angka (tanpa ruang)"
+
+msgid "Lock your reader?"
+msgstr "Kunci pembacamu?"
+
+msgid "Asked when the reader starts and, if you want, when it wakes up. Each person who uses this reader can have their own."
+msgstr "Ditanyakan kapan pembaca dimulai dan, jika Anda ingin, kapan ia bangun. Setiap orang yang menggunakan pembaca ini dapat memilikinya sendiri."
+
+msgid "Choose a PIN"
+msgstr "Pilih PIN"
+
+msgid "Choose a password"
+msgstr "Pilih sandi"
+
+msgid "4 to 12 digits (6 or more is safer)"
+msgstr "4 sampai 12 digit (6 atau lebih adalah lebih aman)"
+
+msgid "Anyone can open the reader"
+msgstr "Siapapun dapat membuka pembaca"
+
+msgid "  ·  set"
+msgstr ""
+
+msgid "Digits on a round number pad, quick to type"
+msgstr "Digit pada sebuah papan angka bulat, cepat untuk mengetik"
+
+msgid "Password%s"
+msgstr "Kata sandi%s"
+
+msgid "Letters, digits and symbols: the strongest"
+msgstr "Huruf, angka dan simbol: yang paling kuat"
+
+msgid "Your books, notes and app data are encrypted (AES-256, in the open gocryptfs format). Without your %s nobody can read them, not even with the card in a computer. On your own computer you can open them with gocryptfs and the same %s."
+msgstr "Buku, catatan dan data aplikasi Anda dienkripsi (AES-256, dalam format gocryptfs terbuka). Tanpa %s Anda tidak ada yang dapat membacanya, bahkan dengan kartu di komputer. Di komputer Anda sendiri, Anda dapat membukanya dengan gocryptfs dan %s yang sama."
+
+msgid "Encrypt it"
+msgstr "Enkripsinya"
+
+msgid "Recommended with a lock. If you forget the %s, the files are lost: Settings shows a recovery key to write down."
+msgstr "Direkomendasikan dengan kunci. Jika Anda lupa %s, berkas-berkas akan hilang: Setingan menunjukkan kunci pemulihan untuk dituliskan."
+
+msgid "Do not encrypt"
+msgstr "Jangan enkripsi"
+
+msgid "The lock keeps people out of the reader, but the files on the card stay readable"
+msgstr "Kuncinya mencegah orang-orang masuk ke pembaca, tetapi file pada kartu tetap dapat dibaca"
+
+msgid "A short PIN can be guessed by a computer that has the card. Use 6 or more digits, or a password, for strong protection."
+msgstr "PIN pendek dapat ditebak oleh komputer yang memiliki kartu. Gunakan 6 digit atau lebih, atau sandi, untuk perlindungan yang kuat."
+
+msgid "Where are you?"
+msgstr "Dimana kau?"
+
+msgid "The clock, reading statistics and alarms follow your time zone."
+msgstr "Jam, statistik bacaan dan alarm mengikuti zona waktu Anda."
+
+msgid "Choose your city"
+msgstr "Pilih kota Anda"
+
+msgid "It is %s there now · tap to change"
+msgstr "Sekarang ada %s di sana · tekan untuk mengubah"
+
+msgid "Could not set the time zone: %s"
+msgstr "Tidak dapat mengatur zona waktu: %s"
+
+msgid "Region"
+msgstr "Wilayah"
+
+msgid "24-hour clock"
+msgstr "Jam 24"
+
+msgid "13:00 instead of 1:00 PM"
+msgstr "1:00 PM → 13:00"
+
+msgid "Update GlyphexOS automatically"
+msgstr "Update GlyphexOS secara otomatis"
+
+msgid "Look for new versions and download them; you choose when to install"
+msgstr "Cari versi baru dan unduh; Anda memilih kapan menginstal"
+
+msgid "Update apps automatically"
+msgstr "Update aplikasi secara otomatis"
+
+msgid "App Store apps update by themselves"
+msgstr "Aplikasi App Store di-update sendiri"
+
+msgid "Connect to Wi-Fi"
+msgstr "Sambungkan ke Wi-Fi"
+
+msgid "Wi-Fi lets you get apps from the App Store and GlyphexOS updates, and some apps need it (Browser, Matrix chat, Downloads). It also lets you copy books from a computer over FTP. You can skip this and connect later in Settings > Wi-Fi & FTP; Wi-Fi off saves battery."
+msgstr "Wi-Fi memungkinkan Anda mendapatkan aplikasi dari App Store dan pembaruan GlyphexOS, dan beberapa aplikasi membutuhkannya (Peramban, Chat Matrix, Unduh). Anda juga dapat menyalin buku dari komputer melalui FTP. Anda dapat melewati ini dan terhubung kemudian di Pengaturan > Wi-Fi & FTP; Wi-Fi off menyelamatkan baterai."
+
+msgid "Open network"
+msgstr "Buka jaringan"
+
+msgid "The password of “%s”. It is saved on this Kobo."
+msgstr "Sandi dari “%s”. Buku tersebut disimpan di Kobo ini."
+
+msgid "Skip"
+msgstr "Lewati"
+
+msgid "Name: %s  (folder /home/%s)"
+msgstr "Nama: %s  (folder /home/%s)"
+
+msgid "Lock: %s"
+msgstr "Kunci: %s"
+
+msgid "none"
+msgstr "tidak ada"
+
+msgid "Home folder: %s"
+msgstr "Folder home: %s"
+
+msgid "encrypted after you tap Start (a few seconds)"
+msgstr "anda dapat melihatnya setelah Anda menekan Start (beberapa detik)"
+
+msgid "not encrypted"
+msgstr "tidak dienkripsi"
+
+msgid "connected"
+msgstr "terhubung"
+
+msgid "not connected yet"
+msgstr "belum terhubung"
+
+msgid "Ready"
+msgstr "Siap"
+
+msgid ""
+"Copy books into the Books folder from a computer (USB cable or FTP), or open the App Store for apps like the Browser, a dictionary, games or Hardcover.\n"
+"\n"
+"Press the power button briefly to let the reader sleep; hold it to switch it off."
+msgstr ""
+"Salin buku ke folder Buku dari komputer (kabel USB atau FTP), atau buka App Store untuk aplikasi seperti Browser, kamus, permainan atau Hardcover.\n"
+"\n"
+"Tekan tombol power untuk sementara waktu agar pembaca tidur; tahan untuk mematikannya."
+
+msgid "Could not finish"
+msgstr "Tidak dapat diselesaikan"
+
+msgid "Connect to Wi-Fi to see the apps (Settings > Wi-Fi & FTP)."
+msgstr "Sambungkan ke Wi-Fi untuk melihat aplikasi (Settings > Wi-Fi & FTP)."
+
+msgid "Offline: showing the apps from last time"
+msgstr "Offline: menampilkan aplikasi dari kali terakhir"
+
+msgid "not reachable"
+msgstr "tidak dapat dijangkau"
+
+msgid "Could not load the apps: %s"
+msgstr "Tidak dapat memuat aplikasi: %s"
+
+msgid "%s is installed"
+msgstr "%s telah terinstal"
+
+msgid "Could not install %s"
+msgstr "Tidak dapat menginstal %s"
+
+msgid "Install from “%s”?"
+msgstr "Pasang dari “%s”?"
+
+msgid "%s comes from a source you added (%s), not from GlyphexOS. Apps run with the same rights as the built-in ones: only install apps from people you trust."
+msgstr "%s berasal dari sumber yang Anda tambahkan (%s), bukan dari GlyphexOS. Aplikasi berjalan dengan hak yang sama seperti aplikasi tertanam: hanya pasang aplikasi dari orang yang Anda percayai."
+
+msgid "Install"
+msgstr "Pasang"
+
+msgid "Connect to Wi-Fi first"
+msgstr "Pertama-tama"
+
+msgid "This version of %s needs GlyphexOS %s or newer. Update GlyphexOS first (Settings > Updates)."
+msgstr "Versi %s ini membutuhkan GlyphexOS %s atau yang lebih baru. Perbarui GlyphexOS terlebih dahulu (Settings > Updates)."
+
+msgid "with API level %s"
+msgstr "dengan tingkat API %s"
+
+msgid "%s needs %s: installing it too"
+msgstr "%s membutuhkan %s: menginstalnya juga"
+
+msgid "%s was updated to %s"
+msgstr "%s telah diperbarui menjadi %s"
+
+msgid "From version %s."
+msgstr "Dari versi %s."
+
+msgid "%s app installed"
+msgid_plural "%s apps installed"
+msgstr[0] "%s aplikasi terinstal"
+
+msgid "Waiting"
+msgstr "Tunggu"
+
+msgid "The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you install it again, or delete it too."
+msgstr "Aplikasi ini telah dihapus dari Kobo ini. Anda dapat menyimpan datanya (download, pengaturan, obrolan) jika Anda menginstalnya lagi, atau menghapusnya juga."
+
+msgid "Remove app"
+msgstr "Hapus aplikasi"
+
+msgid "From %s"
+msgstr "Dari %s"
+
+msgid "“%s” (not from GlyphexOS)"
+msgstr "“%s” (bukan dari GlyphexOS)"
+
+msgid "Uses"
+msgstr "Penggunaan"
+
+msgid "What's new in %s"
+msgstr "Apa yang baru di %s"
+
+msgid "Part of GlyphexOS: it is updated with the system and cannot be removed."
+msgstr "Bagian dari GlyphexOS: diperbarui bersama dengan sistem dan tidak dapat dihilangkan."
+
+msgid "Get  ·  %s"
+msgstr "Ambil  ·  %s"
+
+msgid "Update"
+msgstr "Perbarui"
+
+msgid "Installing…"
+msgstr "Memasang…"
+
+msgid "Get"
+msgstr "Ambil"
+
+msgid "Built in"
+msgstr "Terpasang"
+
+msgid "  ·  %s available"
+msgstr "  ·  %s tersedia"
+
+msgid "needs a newer GlyphexOS"
+msgstr "perlu GlyphexOS yang lebih baru"
+
+msgid "Not reachable: %s"
+msgstr "Tidak dapat dicapai: %s"
+
+msgid "Not loaded yet"
+msgstr "Belum dimuat"
+
+msgid "GlyphexOS (official)"
+msgstr "GlyphexOS (official)"
+
+msgid "Turn off"
+msgstr "Matikan"
+
+msgid "Turn on"
+msgstr "Nyalakan"
+
+msgid "Refresh"
+msgstr "Segarkan"
+
+msgid "Refreshing…"
+msgstr "Menyegarkan…"
+
+msgid "About this source"
+msgstr "Tentang sumber ini"
+
+msgid ""
+"\n"
+"\n"
+"Maintained by %s"
+msgstr ""
+"\n"
+"\n"
+"Dipertahankan oleh %s"
+
+msgid "“%s” removed. Apps you installed from it stay."
+msgstr "“%s” telah dihapus. Aplikasi yang Anda instal darinya tetap ada."
+
+msgid "Add a source"
+msgstr "Tambahkan sumber"
+
+msgid "The address of an app repository (the folder with its index.ini), or a GitHub repository as owner/name."
+msgstr "Alamat repositori aplikasi (folder dengan index.ini), atau repositori GitHub sebagai owner/name."
+
+msgid "Sources must use https://"
+msgstr "Sumber harus menggunakan https://"
+
+msgid "This source is already in the list"
+msgstr "Sumber ini sudah ada dalam daftar"
+
+msgid "Reading %sindex.ini…"
+msgstr "Membaca %sindex"
+
+msgid "Not an app repository"
+msgstr "Bukan repositori aplikasi"
+
+msgid "Could not read %sindex.ini: %s"
+msgstr "Tidak dapat membaca %sindex %s"
+
+msgid "No apps found"
+msgstr "Tidak ada aplikasi yang ditemukan"
+
+msgid "%sindex.ini has no apps in the GlyphexOS format (docs/sdk/app-repositories.md)."
+msgstr "%sindex.ini tidak memiliki aplikasi dalam format GlyphexOS (docs/sdk/app-repositories.md)."
+
+msgid "Add “%s”?"
+msgstr "Tambahkan “%s”?"
+
+msgid ""
+"%s. %s\n"
+"\n"
+"Apps from added sources are not checked by GlyphexOS. Add only sources you trust."
+msgstr ""
+"%s. %s\n"
+"\n"
+"Aplikasi dari sumber-sumber yang ditambahkan tidak diperiksa oleh GlyphexOS. Tambahkan hanya sumber-sumber yang Anda percayai."
+
+msgid "“%s” added"
+msgstr "“%s” ditambahkan"
+
+msgid "Sources"
+msgstr "Sumber"
+
+msgid "Where apps come from"
+msgstr "Dari mana aplikasi berasal"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Writing"
+msgstr "Menulis"
+
+msgid "Drawing"
+msgstr "Menggambar"
+
+msgid "Games"
+msgstr "Permainan"
+
+msgid "Tools"
+msgstr "Alat"
+
+msgid "Faith"
+msgstr "Kepercayaan"
+
+msgid "Category"
+msgstr "Kategori"
+
+msgid "Installed"
+msgstr "Terpasang"
+
+msgid "Updates"
+msgstr "Pembaruan"
+
+msgid "Loading the apps…"
+msgstr "Memuat aplikasi…"
+
+msgid "No apps found."
+msgstr "Tidak ada aplikasi yang ditemukan."
+
+msgid "Nothing found for “%s”."
+msgstr "Tidak ada yang ditemukan untuk “%s”."
+
+msgid "No apps in “%s”."
+msgstr "Tidak ada aplikasi di “%s”."
+
+msgid "Every app is up to date."
+msgstr "Setiap aplikasinya selalu up to date."
+
+msgid "Search"
+msgstr "Cari"
+
+msgid "Choose several"
+msgstr "Pilih beberapa"
+
+msgid "Search the App Store"
+msgstr "Cari di App Store"
+
+msgid "Name or what it does"
+msgstr "Nama atau apa yang dilakukannya"
+
+msgid "Update %s app"
+msgid_plural "Update all %s apps"
+msgstr[0] "Update semua %s aplikasi"
+
+msgid "Tap the apps you want"
+msgstr "Tekan aplikasi yang Anda inginkan"
+
+msgid "Install %s app"
+msgid_plural "Install %s apps"
+msgstr[0] "Pasang %s aplikasi"
+
+msgid "Already installed"
+msgstr "Sudah terinstal"
+
+msgid "Untitled"
+msgstr "Tanpa judul"
+
+msgid "page %s"
+msgstr "halaman %s"
+
+msgid "Highlight"
+msgstr "Highlight"
+
+msgid "Note"
+msgstr "Catatan"
+
+msgid "Bookmark"
+msgstr "Markah"
+
+msgid "Favourite"
+msgstr "Kesukaan"
+
+msgid "Text"
+msgstr "Teks"
+
+msgid "Page"
+msgstr "Halaman"
+
+msgid "Chapter"
+msgstr "Bab"
+
+msgid "Whole book"
+msgstr "Seluruh bukunya"
+
+msgid "Book"
+msgstr "Buku"
+
+msgid "Notes on the whole book"
+msgstr "Catatan tentang seluruh buku"
+
+msgid "Favourites"
+msgstr "Favorit"
+
+msgid "Highlights"
+msgstr "Sorotan"
+
+msgid "Notes"
+msgstr "Catatan"
+
+msgid "Bookmarks"
+msgstr "Markah"
+
+msgid "January"
+msgstr "Januari"
+
+msgid "February"
+msgstr "Februari"
+
+msgid "March"
+msgstr "Maret"
+
+msgid "April"
+msgstr "April"
+
+msgid "May"
+msgstr "Mei"
+
+msgid "June"
+msgstr "Juni"
+
+msgid "July"
+msgstr "Juli"
+
+msgid "August"
+msgstr "Agustus"
+
+msgid "September"
+msgstr "September"
+
+msgid "October"
+msgstr "Oktober"
+
+msgid "November"
+msgstr "November"
+
+msgid "December"
+msgstr "Desember"
+
+msgid "{month}:January"
+msgstr "Januari"
+
+msgid "{month}:February"
+msgstr "Februari"
+
+msgid "{month}:March"
+msgstr "Maret"
+
+msgid "{month}:April"
+msgstr "April"
+
+msgid "{month}:May"
+msgstr "Mei"
+
+msgid "{month}:June"
+msgstr "Juni"
+
+msgid "{month}:July"
+msgstr "Juli"
+
+msgid "{month}:August"
+msgstr "Agustus"
+
+msgid "{month}:September"
+msgstr "September"
+
+msgid "{month}:October"
+msgstr "Oktober"
+
+msgid "{month}:November"
+msgstr "November"
+
+msgid "{month}:December"
+msgstr "Desember"
+
+msgid "Jan"
+msgstr "Jan"
+
+msgid "Feb"
+msgstr "Feb"
+
+msgid "Mar"
+msgstr "Mar"
+
+msgid "Apr"
+msgstr "Apr"
+
+msgid "May "
+msgstr "Mei "
+
+msgid "Jun"
+msgstr "Jun"
+
+msgid "Jul"
+msgstr "Jul"
+
+msgid "Aug"
+msgstr "Agu"
+
+msgid "Sep"
+msgstr "Sep"
+
+msgid "Oct"
+msgstr "Okt"
+
+msgid "Nov"
+msgstr "Nov"
+
+msgid "Dec"
+msgstr "Des"
+
+msgid "Sunday"
+msgstr "Minggu"
+
+msgid "Monday"
+msgstr "Senin"
+
+msgid "Tuesday"
+msgstr "Selasa"
+
+msgid "Wednesday"
+msgstr "Rabu"
+
+msgid "Thursday"
+msgstr "Kamis"
+
+msgid "Friday"
+msgstr "Jumat"
+
+msgid "Saturday"
+msgstr "Sabtu"
+
+msgid "Sun"
+msgstr "Min"
+
+msgid "Mon"
+msgstr "Sen"
+
+msgid "Tue"
+msgstr "Sel"
+
+msgid "Wed"
+msgstr "Rab"
+
+msgid "Thu"
+msgstr "Kam"
+
+msgid "Fri"
+msgstr "Jum"
+
+msgid "Sat"
+msgstr "Sab"
+
+msgid "Su"
+msgstr "Min"
+
+msgid "Mo"
+msgstr "Sen"
+
+msgid "Tu"
+msgstr "Sel"
+
+msgid "We"
+msgstr "Rab"
+
+msgid "Th"
+msgstr "Kam"
+
+msgid "Fr"
+msgstr "Jum"
+
+msgid "Sa"
+msgstr "Sab"
+
+msgid "{weekday}, {day} {month} {year}"
+msgstr "{weekday}, {day} {month} {year}"
+
+msgid "{weekday}, {day} {month}"
+msgstr "{weekday}, {day} {month}"
+
+msgid "{day} {month} {year}"
+msgstr "{day} {month} {year}"
+
+msgid "{day} {mon}"
+msgstr "{day} {mon}"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "today"
+msgstr "hari ini"
+
+msgid "yesterday"
+msgstr "kemarin"
+
+msgid "%s day ago"
+msgid_plural "%s days ago"
+msgstr[0] "%s hari yang lalu"
+
+msgid "%s month ago"
+msgid_plural "%s months ago"
+msgstr[0] "%s bulan yang lalu"
+
+msgid "%s year ago"
+msgid_plural "%s years ago"
+msgstr[0] "%s tahun yang lalu"
+
+msgid "Smileys"
+msgstr "Smileys"
+
+msgid "People"
+msgstr "Orang-orang"
+
+msgid "Hearts"
+msgstr "hati"
+
+msgid "Animals"
+msgstr "Hewan"
+
+msgid "Weather"
+msgstr "Cuaca"
+
+msgid "Food"
+msgstr "Makanan"
+
+msgid "Activities"
+msgstr "Aktivitas"
+
+msgid "Travel"
+msgstr "Travel"
+
+msgid "Objects"
+msgstr "Objek"
+
+msgid "Symbols"
+msgstr "Simbol"
+
+msgid "Page %d of %d"
+msgstr "Halaman %d dari %d"
+
+msgid "Last page"
+msgstr "Halaman terakhir"
+
+msgid "%d page left"
+msgid_plural "%d pages left"
+msgstr[0] "%d halaman tersisa"
+
+msgid "The last page"
+msgstr "Halaman terakhir"
+
+msgid "Back"
+msgstr "Kembali"
+
+msgid "New game"
+msgstr "Permainan baru"
+
+msgid "Start"
+msgstr "Mulai"
+
+msgid "%d won  ·  %d lost"
+msgstr "%d menang  ·  %d kalah"
+
+msgid "%d drawn"
+msgstr "%d ditarik"
+
+msgid "Look at the board"
+msgstr "Lihatlah papan itu"
+
+msgid "no memory"
+msgstr "tidak ada memori"
+
+msgid "no connection"
+msgstr "tidak ada koneksi"
+
+msgid "the request was lost"
+msgstr "permintaan hilang"
+
+msgid "the server answered %d"
+msgstr "server menjawab %d"
+
+msgid "the answer is not readable"
+msgstr "jawabannya tidak dapat dibaca"
+
+msgid "<1 min"
+msgstr "<1 min"
+
+msgid "0 min"
+msgstr "0 menit"
+
+msgid "%s min"
+msgstr "%s mnt"
+
+msgid "%d h"
+msgstr "%d h"
+
+msgid "%d h %02d"
+msgstr "%d h %02d"
+
+msgid "%.1f h"
+msgstr "%.1f h"
+
+msgid "%s page"
+msgid_plural "%s pages"
+msgstr[0] "%s halaman"
+
+msgid "%s session"
+msgid_plural "%s sessions"
+msgstr[0] "%s sesi"
+
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s hari"
+
+msgid "%s book"
+msgid_plural "%s books"
+msgstr[0] "%s buku"
+
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] "%s jam"
+
+msgid "Books in a year"
+msgstr "Buku dalam setahun"
+
+msgid "Pages in a year"
+msgstr "Halaman dalam setahun"
+
+msgid "Hours in a year"
+msgstr "Jam dalam setahun"
+
+msgid "Books every month"
+msgstr "Buku-buku setiap bulan"
+
+msgid "Minutes every day"
+msgstr "Menit setiap hari"
+
+msgid "Read %s in %d"
+msgstr "Membaca %s dalam %d"
+
+msgid "Read %s pages in %d"
+msgstr "Baca %s halaman dalam %d"
+
+msgid "Read %s every month"
+msgstr "Baca %s setiap bulan"
+
+msgid "Read %d minutes every day"
+msgstr "Baca %d menit setiap hari"
+
+msgid "%.1f hours"
+msgstr ""
+
+msgid " book"
+msgstr " buku"
+
+msgid " books"
+msgstr " books"
+
+msgid "Done for today: %s minutes."
+msgstr "Selesai untuk hari ini: %s menit."
+
+msgid "%d of %d minutes today: %d to go."
+msgstr "%d dari %d menit hari ini: %d tersisa."
+
+msgid "Met on %d of %d days this year (%d this week)."
+msgstr "Ditemu pada %d dari %d hari tahun ini (%d minggu ini)."
+
+msgid "%d days in a row."
+msgstr "%d hari berturut-turut."
+
+msgid "Starts in %s."
+msgstr "Dimulai di %s."
+
+msgid "That is one book every %.1f days (%.1f a month)."
+msgstr "Itu berarti satu buku setiap %.1f hari (%.1f per bulan)."
+
+msgid "Your books take you about %s each, so plan on %s a day."
+msgstr "Buku-buku Anda membutuhkan sekitar %s per lembar, jadi jadwalkan membaca %s per hari."
+
+msgid "That is %d pages a day."
+msgstr "Itu adalah %d halaman per hari."
+
+msgid "That is %s a day."
+msgstr "Itu adalah %s per hari."
+
+msgid "Goal reached: %s."
+msgstr "Target tercapai: %s."
+
+msgid "Ended at %s of %s (%d%%)."
+msgstr "Berakhir pada %s dari %s (%d%%)."
+
+msgid "Goal reached with %s to spare."
+msgstr "Target tercapai dengan %s tersisa."
+
+msgid "Ahead of schedule by %s."
+msgstr "Awal jadwal oleh %s."
+
+msgid "On track: %s by today keeps the pace."
+msgstr "On track: %s by today menjaga laju."
+
+msgid "Behind by %s: by today you would have read %s."
+msgstr "Dibelakang oleh %s: hari ini Anda akan telah membaca %s."
+
+msgid "%s to go in %s: one book every %.1f days."
+msgstr "%s untuk pergi dalam %s: satu buku setiap %.1f hari."
+
+msgid "A book takes you about %s, so that is %s a day. Over the last 30 days you read %s a day%s"
+msgstr "Sebuah buku membutuhkan waktu sekitar %s, jadi itu adalah %s per hari. Selama 30 hari terakhir Anda membaca %s per hari%s"
+
+msgid " - enough."
+msgstr " - cukup."
+
+msgid " - a little more is needed."
+msgstr " - Sedikit lebih diperlukan."
+
+msgid "%s pages to go: %d a day (%d a week)."
+msgstr "%s halaman untuk dijalankan: %d per hari (%d per minggu)."
+
+msgid "%.1f hours to go: %s a day."
+msgstr ""
+
+msgid "At your pace so far you would end at %s (%d%% of the goal)."
+msgstr "Dengan lajumu sejauh ini, kamu akan berakhir di %s (%d%% dari target)."
+
+msgid "%d d %d h %02d min"
+msgstr "%d jam %d menit %02d detik"
+
+msgid "%d h %02d min %02d s"
+msgstr ""
+
+msgid "%d h %02d min"
+msgstr "%d j %02d mnt"
+
+msgid "%d min %02d s"
+msgstr "%d menit %02d detik"
+
+msgid "%d min"
+msgstr "%d mnt"
+
+msgid "%.1f MB"
+msgstr ""
+
+msgid "%.0f KB"
+msgstr ""
+
+msgid "AM"
+msgstr "AM"
+
+msgid "PM"
+msgstr "PM"
+
+msgid "The clock is not set yet (Settings > Language & time)"
+msgstr "Jam belum diatur (Settings > Bahasa & waktu)"
+
+msgid "tomorrow"
+msgstr "besok"
+
+msgid "in %s day"
+msgid_plural "in %s days"
+msgstr[0] "dalam %s hari"
+
+msgid "%s  ·  day %d of the year"
+msgstr "%s  ·  hari %d dari tahun"
+
+msgid "Nothing planned"
+msgstr "Tidak ada rencana"
+
+msgid "All day"
+msgstr "Sepanjang hari"
+
+msgid "and %d more"
+msgstr "dan %d lagi"
+
+msgid "Today"
+msgstr "Hari ini"
+
+msgid "Open the calendar"
+msgstr "Buka kalender"
+
+msgid "Get the Calendar app"
+msgstr "Dapatkan aplikasi Kalender"
+
+msgid "This picture cannot be shown."
+msgstr "Gambar ini tidak dapat ditampilkan."
+
+msgid "No picture"
+msgstr "Tidak ada gambar"
+
+msgid "Fit"
+msgstr "Fit"
+
+msgid "Saved"
+msgstr "Tersimpan"
+
+msgid "Save"
+msgstr "Simpan"
+
+msgid "%d × %d pixels"
+msgstr "%d × %d piksel"
+
+msgid "About this picture"
+msgstr "Tentang gambar ini"
+
+msgid "Close"
+msgstr "Tutup"
+
+msgid "This picture has no file to save."
+msgstr "Gambar ini tidak memiliki berkas untuk disimpan."
+
+msgid "Already in Pictures"
+msgstr "Sudah dalam Gambar"
+
+msgid "Saved to Pictures"
+msgstr "Simpan ke Gambar"
+
+msgid "Could not save: %s"
+msgstr "Tidak dapat menyimpan: %s"
+
+msgid "the card is full?"
+msgstr "kartunya penuh?"
+
+msgid "Last picture"
+msgstr "Gambar terakhir"
+
+msgid "First picture"
+msgstr "Gambar pertama"
+
+msgid "Save to Pictures"
+msgstr "Simpan ke Gambar"
+
+msgid "Turn right"
+msgstr "Belok kanan"
+
+msgid "Turn left"
+msgstr "Belok kiri"
+
+msgid "Fit to screen"
+msgstr "Sesuai dengan layar"
+
+msgid "Nothing here yet."
+msgstr "Belum ada apa-apa di sini."
+
+msgid "Cancel"
+msgstr "Batal"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cannot open %s"
+msgstr "Tidak dapat membuka %s"
+
+msgid "%s keeps stopping"
+msgstr "%s terus berhenti"
+
+msgid ""
+"%s stopped working the last %s times it was used%s\n"
+"\n"
+"Resetting it starts it like new. Its data (downloads, settings) is moved aside, not deleted."
+msgstr ""
+"%s berhenti bekerja pada %s kali terakhir digunakan%s\n"
+"\n"
+"Reset akan memulainya seperti baru. Datanya (download, pengaturan) dipindah ke samping, tidak dihapus."
+
+msgid "Open anyway"
+msgstr "Buka saja"
+
+msgid "Reset"
+msgstr "Atur ulang"
+
+msgid "%s was reset"
+msgstr "%s telah diset ulang"
+
+msgid "The update screen is not available"
+msgstr "Layar pembaruan tidak tersedia"
+
+msgid "Notifications"
+msgstr "Notifikasi"
+
+msgid "Clear all"
+msgstr "Bersihkan semuanya"
+
+msgid "Nothing here. Apps you use can send notifications."
+msgstr "Tidak ada apa-apa di sini. Aplikasi yang Anda gunakan dapat mengirimkan notifikasi."
+
+msgid "Notifications are turned off (Settings > Files & apps)."
+msgstr "Notifikasi dimatikan (Settings > Files & apps)."
+
+msgid "%s more  ·  Show all"
+msgstr "%s lagi  ·  Tampilkan semuanya"
+
+msgid "Notifications cleared"
+msgstr "Notifikasi dihapus"
+
+msgid "No notifications."
+msgstr "Tidak ada notifikasi."
+
+msgid "%s  ·  now"
+msgstr "%s  ·  sekarang"
+
+msgid "Enter it once more"
+msgstr "Masukkan lagi"
+
+msgid "4 to 12 digits"
+msgstr "4 sampai 12 digit"
+
+msgid "Confirm"
+msgstr "Konfirmasi"
+
+msgid "PIN"
+msgstr "PIN"
+
+msgid "A PIN has at least 4 digits"
+msgstr "Sebuah PIN memiliki setidaknya 4 digit"
+
+msgid "They do not match. Try again."
+msgstr "Mereka tidak cocok. Coba lagi."
+
+msgid "Confirm the password"
+msgstr "Konfirmasikan sandi"
+
+msgid "Password"
+msgstr "Kata sandi"
+
+msgid "The same password again"
+msgstr "Sandi yang sama lagi"
+
+msgid "At least 4 characters"
+msgstr "Setidaknya 4 karakter"
+
+msgid "Next"
+msgstr "Berikutnya"
+
+msgid "Use at least 4 characters"
+msgstr "Gunakan setidaknya 4 karakter"
+
+msgid "The passwords do not match"
+msgstr "Sandi tidak cocok"
+
+msgid " Trying your saved networks again…"
+msgstr " Mecoba jaringan yang telah Anda simpan lagi…"
+
+msgid " Next try in about %s s."
+msgstr " Berikutnya coba dalam sekitar %s s."
+
+msgid " Next try in about %s min."
+msgstr " Coba lagi dalam %s menit."
+
+msgid "Wi-Fi is not working"
+msgstr "Wi-Fi tidak bekerja"
+
+msgid "%s Restart the Kobo and try again."
+msgstr "%s Mulai ulang Kobo dan coba lagi."
+
+msgid "No Wi-Fi hardware was found."
+msgstr "Tidak ada perangkat keras Wi-Fi yang ditemukan."
+
+msgid "Turning Wi-Fi off…"
+msgstr "Mematikan Wi-Fi…"
+
+msgid "Wi-Fi is off"
+msgstr "Wi-Fi mati"
+
+msgid "Turn it on to connect. Off saves battery."
+msgstr "Hidupkan untuk terhubung. Matikan untuk menghemat baterai."
+
+msgid "Turning Wi-Fi on…"
+msgstr "Menyalakan Wi-Fi…"
+
+msgid "This takes a few seconds."
+msgstr "Ini akan memakan waktu beberapa detik."
+
+msgid "Connecting to %s…"
+msgstr "Menghubungkan ke %s…"
+
+msgid "the network"
+msgstr "jaringan"
+
+msgid "Signal %s %%"
+msgstr "Sinyal %s %%"
+
+msgid "%s · address %s"
+msgstr "%s · alamat %s"
+
+msgid "Connected to %s"
+msgstr "Tersambung ke %s"
+
+msgid "Looking for networks…"
+msgstr "Mencari jaringan…"
+
+msgid "Your saved networks are connected automatically."
+msgstr "Jaringan yang Anda simpan akan terhubung secara otomatis."
+
+msgid "Choose one below when the list appears."
+msgstr "Pilih salah satu di bawah ini ketika daftar muncul."
+
+msgid "Could not connect to %s"
+msgstr "Tidak dapat terhubung ke %s"
+
+msgid "Something went wrong."
+msgstr "Sesuatu yang salah."
+
+msgid "Not connected"
+msgstr "Tidak terhubung"
+
+msgid "Choose a network below."
+msgstr "Pilih jaringan di bawah ini."
+
+msgid "None of your saved networks is in range.%s"
+msgstr ""
+
+msgid "Wi-Fi could not start: %s"
+msgstr "Wi-Fi tidak dapat dimulai: %s"
+
+msgid "unknown error"
+msgstr "kesalahan tidak diketahui"
+
+msgid "Could not connect to %s: %s"
+msgstr "Tidak dapat terhubung ke %s: %s"
+
+msgid "Wi-Fi connection lost. Reconnecting…"
+msgstr "Sambungan Wi-Fi hilang. Menghubungkan kembali…"
+
+msgid "Wi-Fi connection lost"
+msgstr "Sambungan Wi-Fi hilang"
+
+msgid "Wi-Fi: turning off…"
+msgstr "Wi-Fi: mematikan…"
+
+msgid "Wi-Fi off"
+msgstr "Wi-Fi mati"
+
+msgid "Wi-Fi: %s"
+msgstr "Wi-Fi: %s"
+
+msgid "Wi-Fi: turning on…"
+msgstr "Wi-Fi: menyalakan…"
+
+msgid "Wi-Fi: looking for networks…"
+msgstr "Wi-Fi: mencari jaringan…"
+
+msgid "Wi-Fi: connecting to %s"
+msgstr "Wi-Fi: menghubungkan ke %s"
+
+msgid "Wi-Fi: not connected"
+msgstr "Wi-Fi: tidak terhubung"
+
+msgid "Wi-Fi on, not connected"
+msgstr "Wi-Fi menyala, tidak terhubung"
+
+msgid "Wi-Fi is not available"
+msgstr "Wi-Fi tidak tersedia"
+
+msgid "No Wi-Fi hardware found"
+msgstr "Tidak ditemukan perangkat keras Wi-Fi"
+
+msgid "Wi-Fi could not be switched"
+msgstr "Wi-Fi tidak dapat dialihkan"
+
+msgid "Wi-Fi is on. Choose a network in Settings > Wi-Fi & FTP"
+msgstr "Wi-Fi diaktifkan. Pilih jaringan di Pengaturan > Wi-Fi & FTP"
+
+msgid "Disconnecting from %s…"
+msgstr "Memutuskan sambungan dari %s…"
+
+msgid "The battery cannot be read."
+msgstr "Baterai tidak dapat dibaca."
+
+msgid "Charging. It reaches %d %% in about %s."
+msgstr "Mengisi daya. Jumlah ini mencapai %d%% pada sekitar %s."
+
+msgid "Charging."
+msgstr "Mengisi daya."
+
+msgid "Full. You can unplug the charger."
+msgstr "Full. Anda dapat mematikan pengisi daya."
+
+msgid "Plugged in, not charging."
+msgstr "Disambungkan, tidak mengisi daya."
+
+msgid "Enough for about %s of reading."
+msgstr "Cukup untuk membaca sekitar %s."
+
+msgid "Not plugged in."
+msgstr "Tidak tersambung."
+
+msgid "If it only sleeps"
+msgstr "Jika hanya tidur"
+
+msgid "about %s"
+msgstr "tentang %s"
+
+msgid "Reading uses"
+msgstr "Membaca digunakan"
+
+msgid "%.1f %% an hour"
+msgstr ""
+
+msgid "Battery condition"
+msgstr "Kondisi baterai"
+
+msgid "good"
+msgstr "baik"
+
+msgid "a little worn"
+msgstr "sedikit rusak"
+
+msgid "worn"
+msgstr "terpakai"
+
+msgid "It still holds"
+msgstr "Masih ada"
+
+msgid "%d %% of what it did when new"
+msgstr "%d%% dari apa yang dilakukannya ketika baru"
+
+msgid "known after a few charges"
+msgstr "diketahui setelah beberapa tuntutan"
+
+msgid "%d %%"
+msgstr "%d %%"
+
+msgid "Charge up to"
+msgstr "Isi ulang hingga"
+
+msgid "80 %, lasts longer"
+msgstr "80%, tahan lebih lama"
+
+msgid "100 %"
+msgstr ""
+
+msgid "Front light"
+msgstr "Lampu depan"
+
+msgid "Brightness"
+msgstr "Kecerahan"
+
+msgid "Color temperature"
+msgstr "Suhu warna"
+
+msgid "Cool"
+msgstr "Dingin"
+
+msgid "Warm"
+msgstr "Hangat"
+
+msgid "Date"
+msgstr "Tanggal"
+
+msgid "Clock"
+msgstr "Jam"
+
+msgid "Battery"
+msgstr "Baterai"
+
+msgid "User"
+msgstr "User"
+
+msgid "Reader"
+msgstr "Reader"
+
+msgid "Switch user"
+msgstr "Ganti pengguna"
+
+msgid "Lock now"
+msgstr "Kunci sekarang"
+
+msgid "Change picture"
+msgstr "Ganti gambar"
+
+msgid "Add a picture"
+msgstr "Tambahkan gambar"
+
+msgid "Your picture"
+msgstr "Fotomu"
+
+msgid "Picture changed"
+msgstr "Gambar berubah"
+
+msgid "Remove picture"
+msgstr "Buang gambar"
+
+msgid "Picture removed"
+msgstr "Gambar dihapus"
+
+msgid "  ·  encrypted"
+msgstr "  ·  enkripsi"
+
+msgid "Pictures"
+msgstr "Gambar"
+
+msgid "Downloads"
+msgstr "Unduhan"
+
+msgid "Sketches"
+msgstr "Sketsa"
+
+msgid "Screenshots"
+msgstr "Screenshots"
+
+msgid "Choose a picture"
+msgstr "Pilih gambar"
+
+msgid "%s pictures"
+msgstr "%s gambar"
+
+msgid "No pictures yet. Copy pictures (PNG or JPEG) into the Pictures folder over USB, FTP or KDE Connect, then come back here."
+msgstr "Belum ada gambar. Salin gambar (PNG atau JPEG) ke folder Gambar melalui USB, FTP atau KDE Connect, lalu kembali ke sini."
+
+msgid "space"
+msgstr "spasi"
+
+msgid "just now"
+msgstr "baru saja"
+
+msgid "%s min ago"
+msgstr "%s menit yang lalu"
+
+msgid "%s h ago"
+msgstr "%s jam yang lalu"
+
+msgid "%s days ago"
+msgstr "%s hari yang lalu"
+
+msgid "(spaces only)"
+msgstr "(hanya ruang)"
+
+msgid "Paste"
+msgstr "Tempel"
+
+msgid "Nothing copied yet. Copy text in an app, or from a computer with the KDE Connect app."
+msgstr "Belum ada yang disalin. Salin teks dalam aplikasi, atau dari komputer dengan aplikasi KDE Connect."
+
+msgid "This field is full"
+msgstr "Medan ini penuh"
+
+msgid "Only the start fitted into this field"
+msgstr "Hanya awal yang cocok di bidang ini"
+
+msgid "No emoji on this system"
+msgstr "Tidak ada emoji pada sistem ini"
+
+msgid "Recent"
+msgstr "Terbaru"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "Nothing copied yet"
+msgstr "Belum ada yang disalin"
+
+msgid "Paste something copied earlier…"
+msgstr "Tepek sesuatu yang telah disalin sebelumnya…"
+
+msgid "Copy all"
+msgstr "Dimengerti semua"
+
+msgid "Copied"
+msgstr "Disalin"
+
+msgid "Cut all"
+msgstr "Potong semuanya"
+
+msgid "Cut"
+msgstr "Potong"
+
+msgid "Done"
+msgstr "Selesai"
+
+msgid "Show"
+msgstr "Tampilkan"
+
+msgid "Hide"
+msgstr "Sembunyikan"
+
+msgid "Please type something first"
+msgstr "Silakan ketik sesuatu terlebih dahulu"
+
+msgid "GlyphexOS %s."
+msgstr "GlyphexOS %s."
+
+msgid "UPDATED"
+msgstr "DIPERBARUI"
+
+msgid "WHAT'S NEW"
+msgstr "APA YANG BARU"
+
+msgid "GlyphexOS %s"
+msgstr "GlyphexOS %s"
+
+msgid "You are on the newest version, updated from %s. Your books, apps, notes and settings were kept."
+msgstr "Anda menggunakan versi terbaru, diperbarui dari %s. Buku-buku, aplikasi, catatan dan pengaturan Anda tetap tersimpan."
+
+msgid "The version on this reader and what changed in it."
+msgstr "Versi pada pembaca ini dan apa yang berubah di dalamnya."
+
+msgid "Details"
+msgstr "Detail"
+
+msgid "URGENT  ·  GLYPHEXOS"
+msgstr "DARURAT  ·  GLYPHEXOS"
+
+msgid "IMPORTANT  ·  GLYPHEXOS"
+msgstr "PENTING  ·  GLYPHEXOS"
+
+msgid "This is not a WireGuard file: it has no PrivateKey."
+msgstr "Ini bukan berkas WireGuard: tidak memiliki PrivateKey."
+
+msgid "The file has no server (PublicKey in [Peer])."
+msgstr "Berkas ini tidak memiliki server (PublicKey di [Peer])."
+
+msgid "The file has no IPv4 address. GlyphexOS does not use IPv6."
+msgstr "Berkas ini tidak memiliki alamat IPv4. GlyphexOS tidak menggunakan IPv6."
+
+msgid "The file has no usable server address (Endpoint)."
+msgstr "Berkas ini tidak memiliki alamat server yang dapat digunakan (Endpoint)."
+
+msgid "The PresharedKey in the file is damaged."
+msgstr "PresharedKey dalam berkas tersebut rusak."
+
+msgid "Choose a VPN file first (Settings > Wi-Fi & FTP > VPN)."
+msgstr "Pertama pilih berkas VPN (Settings > Wi-Fi & FTP > VPN)."
+
+msgid "This file is too large for a VPN file."
+msgstr "Berkas ini terlalu besar untuk berkas VPN."
+
+msgid "Give it a short name without slashes."
+msgstr "Berikan nama singkat tanpa slashes."
+
+msgid "Could not write the file."
+msgstr "Tidak dapat menulis ke berkas."
+
+msgid "The clock is not set yet; the VPN needs the right time."
+msgstr "Jam belum diatur; VPN membutuhkan waktu yang tepat."
+
+msgid "The VPN server %s was not found."
+msgstr "Server VPN %s tidak ditemukan."
+
+msgid "The VPN could not be started."
+msgstr "VPN tidak dapat dimulai."
+
+msgid "The VPN server does not answer. Check the file, or try another server."
+msgstr "Server VPN tidak menjawab. Periksa berkasnya, atau coba server lain."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Pertama-tama."
+
+msgid "Display & light"
+msgstr "Layar & cahaya"
+
+msgid "Front light, screen refresh and orientation"
+msgstr "Cahaya depan, refresh layar dan orientasi"
+
+msgid "Reading manager and how books look: fonts, layout, status bar"
+msgstr "Manajer bacaan dan bagaimana tampilan buku: fonta, tata letak, status bar"
+
+msgid "Wi-Fi & FTP"
+msgstr "Wi-Fi & FTP"
+
+msgid "Wireless networks and file access from a computer"
+msgstr "Jaringan nirkabel dan akses berkas dari komputer"
+
+msgid "Computer connection"
+msgstr "Sambungan komputer"
+
+msgid "Using the USB cable to copy books"
+msgstr "Menggunakan kabel USB untuk menyalin buku"
+
+msgid "Power & battery"
+msgstr "Daya & baterai"
+
+msgid "Sleep, power off, battery life and health"
+msgstr "Tidur, matikan, umur baterai dan kesehatan"
+
+msgid "Language & time"
+msgstr "Bahasa & waktu"
+
+msgid "Language, clock, time zone and calendar"
+msgstr "Bahasa, jam, zona waktu dan kalender"
+
+msgid "Home manager, touch screen, restart"
+msgstr "Manajer rumah, layar sentuh, restart"
+
+msgid "Users & lock"
+msgstr "Pengguna & kunci"
+
+msgid "Who uses this reader, PIN or password, encrypted home folders"
+msgstr "Siapa yang menggunakan pembaca ini, PIN atau sandi, folder home terenkripsi"
+
+msgid "Customize"
+msgstr "Sesuaikan"
+
+msgid "Top bar, home screen bar, wallpaper, sleep, power-off and lock screens"
+msgstr "Top bar, bar layar utama, wallpaper, tidur, power-off dan lock screen"
+
+msgid "Files & apps"
+msgstr "Berkas & aplikasi"
+
+msgid "File manager, the apps that open each kind of file, notifications"
+msgstr "Manajer berkas, aplikasi yang membuka setiap jenis berkas, notifikasi"
+
+msgid "Storage"
+msgstr "Penyimpanan"
+
+msgid "Space used by books and apps"
+msgstr "Ruang yang digunakan oleh buku dan aplikasi"
+
+msgid "GlyphexOS and app updates, when to check, notices"
+msgstr "GlyphexOS dan update aplikasi, kapan untuk memeriksa, pemberitahuan"
+
+msgid "Software and hardware information"
+msgstr "Informasi perangkat lunak dan perangkat keras"
+
+msgid "Full"
+msgstr "Full"
+
+msgid "Charging"
+msgstr "Mengisi daya"
+
+msgid "Plugged in, not charging"
+msgstr "Disambungkan, tidak mengisi daya"
+
+msgid "About %d h %02d min left if you keep using it like now"
+msgstr "Sekitar %d jam %02d menit tersisa jika Anda terus menggunakannya seperti sekarang"
+
+msgid "Not plugged in"
+msgstr "Tidak dicolokkan"
+
+msgid "Not known yet: it shows after a few charges (%d %% done)"
+msgstr "Belum diketahui: akan terlihat setelah beberapa pengisian (%d %% selesai)"
+
+msgid "Good"
+msgstr "Baik"
+
+msgid "A little worn"
+msgstr "Sedikit rusak"
+
+msgid "Worn: it holds much less than when new"
+msgstr "Terpakai: ukurannya jauh lebih kecil dibandingkan ketika baru"
+
+msgid "%s. Holds %d %% of what it did when new"
+msgstr "%s. Menyimpan %d%% dari apa yang dilakukannya ketika baru"
+
+msgid "Not known yet: GlyphexOS watches how you use it (%d %% done)"
+msgstr "Belum diketahui: GlyphexOS mengawasi bagaimana Anda menggunakannya (%d %% selesai)"
+
+msgid "About %d h of reading left"
+msgstr "Sekitar %d jam bacaan tersisa"
+
+msgid "(or %d days if it only sleeps)"
+msgstr "(atau %d hari jika hanya tidur)"
+
+msgid "daylight saving time"
+msgstr "waktu musim panas"
+
+msgid "Every page"
+msgstr "Setiap halaman"
+
+msgid "Every 2 pages"
+msgstr "Setiap 2 halaman"
+
+msgid "Every 3 pages"
+msgstr "Setiap 3 halaman"
+
+msgid "Every 4 pages"
+msgstr "Setiap 4 halaman"
+
+msgid "Every 5 pages"
+msgstr "Setiap 5 halaman"
+
+msgid "Every 6 pages"
+msgstr "Setiap 6 halaman"
+
+msgid "Every 10 pages"
+msgstr "Setiap 10 halaman"
+
+msgid "Every 20 pages"
+msgstr "Setiap 20 halaman"
+
+msgid "Never"
+msgstr "Tidak pernah"
+
+msgid "Every time it wakes up"
+msgstr "Setiap kali dia bangun"
+
+msgid "After 1 minute asleep"
+msgstr "Setelah 1 menit tidur"
+
+msgid "After 5 minutes asleep"
+msgstr "Setelah 5 menit tidur"
+
+msgid "After 15 minutes asleep"
+msgstr "Setelah 15 menit tidur"
+
+msgid "After 30 minutes asleep"
+msgstr "Setelah 30 menit tidur"
+
+msgid "After 1 hour asleep"
+msgstr "Setelah 1 jam tidur"
+
+msgid "After 4 hours asleep"
+msgstr "Setelah 4 jam tidur"
+
+msgid "As usual for the language"
+msgstr "Seperti biasa untuk bahasa"
+
+msgid "Nothing (VPN off)"
+msgstr "Tidak ada (VPN mati)"
+
+msgid "Connected (%s)"
+msgstr "Terhubung (%s)"
+
+msgid "Connects with Wi-Fi"
+msgstr "Terhubung dengan Wi-Fi"
+
+msgid "Connects when a chosen app opens"
+msgstr "Terhubung ketika aplikasi yang dipilih dibuka"
+
+msgid "5 MB"
+msgstr "5 MB"
+
+msgid "10 MB"
+msgstr "10 MB"
+
+msgid "20 MB (recommended)"
+msgstr "20 MB (dianjurkan)"
+
+msgid "50 MB"
+msgstr "50 MB"
+
+msgid "100 MB"
+msgstr "100 MB"
+
+msgid "250 MB"
+msgstr "250 MB"
+
+msgid "No size limit"
+msgstr "Tidak ada batasan ukuran"
+
+msgid "Only this start"
+msgstr "Hanya ini yang dimulai"
+
+msgid "The last 2 starts"
+msgstr "2 kali start terakhir"
+
+msgid "The last 3 starts (recommended)"
+msgstr "3 start terakhir (dianjurkan)"
+
+msgid "The last 5 starts"
+msgstr "5 start terakhir"
+
+msgid "The last 10 starts"
+msgstr "10 start terakhir"
+
+msgid "The last 25 starts"
+msgstr "25 start terakhir"
+
+msgid "The last 50 starts"
+msgstr "50 start terakhir"
+
+msgid "Any number (size limit only)"
+msgstr "Nomor apapun (hanya batas ukuran)"
+
+msgid "Forever (recommended)"
+msgstr "Selamanya (dianjurkan)"
+
+msgid "2 years"
+msgstr "2 tahun"
+
+msgid "1 year"
+msgstr "1 tahun"
+
+msgid "6 months"
+msgstr "6 bulan"
+
+msgid "3 months"
+msgstr "3 bulan"
+
+msgid "30 days"
+msgstr "30 hari"
+
+msgid "7 days"
+msgstr "7 hari"
+
+msgid "Under 100 MB free"
+msgstr "Dibawah 100 MB gratis"
+
+msgid "Under 200 MB free (recommended)"
+msgstr "Dibawah 200 MB gratis (dianjurkan)"
+
+msgid "Under 500 MB free"
+msgstr "Dibawah 500 MB gratis"
+
+msgid "Under 1 GB free"
+msgstr "Dibawah 1 GB gratis"
+
+msgid "Automatic (right to left for manga)"
+msgstr "Otomatis (kanan ke kiri untuk manga)"
+
+msgid "Left to right"
+msgstr "Kiri ke kanan"
+
+msgid "Right to left (manga)"
+msgstr "Kanan ke kiri (manga)"
+
+msgid "Whole page"
+msgstr "Seluruh halaman"
+
+msgid "Fit width (scroll down)"
+msgstr "Sesuai lebar (scrolling down)"
+
+msgid "Narrow"
+msgstr "Kecil"
+
+msgid "Wide"
+msgstr "Lebar"
+
+msgid "Tap left/right edge"
+msgstr "Tekan tepi kiri/kanan"
+
+msgid "Tap anywhere, left half goes back"
+msgstr "Tekan di mana saja, setengah kiri kembali"
+
+msgid "Swipe only"
+msgstr "Hanya swipe"
+
+msgid "After 2 minutes"
+msgstr "Setelah 2 menit"
+
+msgid "After 5 minutes"
+msgstr "Setelah 5 menit"
+
+msgid "After 10 minutes"
+msgstr "Setelah 10 menit"
+
+msgid "After 15 minutes"
+msgstr "Setelah 15 menit"
+
+msgid "After 30 minutes"
+msgstr "Setelah 30 menit"
+
+msgid "After 1 hour"
+msgstr "Setelah 1 jam"
+
+msgid "After 6 hours asleep"
+msgstr "Setelah 6 jam tidur"
+
+msgid "After 1 day asleep"
+msgstr "Setelah 1 hari tidur"
+
+msgid "After 3 days asleep"
+msgstr "Setelah 3 hari tidur"
+
+msgid "After 1 week asleep"
+msgstr "Setelah 1 minggu tidur"
+
+msgid "GlyphexOS logo"
+msgstr "Logo GlyphexOS"
+
+msgid "Keep the current page"
+msgstr "Simpan halaman saat ini"
+
+msgid "Blank"
+msgstr "Kosong"
+
+msgid "Automatic"
+msgstr "Otomatis"
+
+msgid "The deepest one that works on this reader, tested after every update"
+msgstr "Yang terdalam yang bekerja pada pembaca ini, diuji setelah setiap update"
+
+msgid "Lighter (STOP: a few days of standby)"
+msgstr "Lebih ringan (STOP: beberapa hari standby)"
+
+msgid "Lightest (WAIT: less than a day of standby)"
+msgstr "Terringan (WAIT: kurang dari satu hari standby)"
+
+msgid "Only to find out whether sleep causes a problem"
+msgstr "Hanya untuk mengetahui apakah tidur menyebabkan masalah"
+
+msgid "On and off together with Wi-Fi"
+msgstr "Dinyalakan dan dimatikan bersama dengan Wi-Fi"
+
+msgid "Recommended"
+msgstr "Direkomendasikan"
+
+msgid "Always on when Wi-Fi is connected"
+msgstr "Selalu menyala ketika Wi-Fi terhubung"
+
+msgid "The switch below cannot turn it off"
+msgstr "Saklar di bawah tidak dapat mematikannya"
+
+msgid "Off with Wi-Fi, on only by hand"
+msgstr "Mati dengan Wi-Fi, nyalakan hanya dengan tangan"
+
+msgid "Turning Wi-Fi on again does not start it"
+msgstr "Menyalakan Wi-Fi lagi tidak akan memulainya"
+
+msgid "Always off"
+msgstr "Selalu mati"
+
+msgid "No file access over Wi-Fi"
+msgstr "Tidak ada akses berkas melalui Wi-Fi"
+
+msgid "21 (standard)"
+msgstr "21 (standar)"
+
+msgid "Kinder to the battery: it stays good for more years"
+msgstr "Lebih ramah terhadap baterai: tetap baik untuk lebih banyak tahun"
+
+msgid "Start immediately"
+msgstr "Mulailah segera"
+
+msgid "2 seconds"
+msgstr "2 detik"
+
+msgid "3 seconds"
+msgstr "3 detik"
+
+msgid "5 seconds"
+msgstr "5 detik"
+
+msgid "10 seconds"
+msgstr "10 detik"
+
+msgid "Always wait"
+msgstr "Selalu tunggu"
+
+msgid "Every hour"
+msgstr "Setiap jam"
+
+msgid "Every 3 hours"
+msgstr "Setiap 3 jam"
+
+msgid "Every 6 hours"
+msgstr "Setiap 6 jam"
+
+msgid "Once a day"
+msgstr "Sekali sehari"
+
+msgid "Once a week"
+msgstr "Sehari seminggu"
+
+msgid "Switch Wi-Fi on briefly"
+msgstr "Hidupkan Wi-Fi untuk sementara waktu"
+
+msgid "Off again after the check (10-20 s with a saved network)"
+msgstr "Matikan lagi setelah periksa (10-20 detik dengan jaringan yang tersimpan)"
+
+msgid "Only when Wi-Fi is on anyway"
+msgstr "Hanya ketika Wi-Fi diaktifkan"
+
+msgid "When Wi-Fi is on anyway"
+msgstr "Ketika Wi-Fi sudah diaktifkan"
+
+msgid "Recommended: installing still waits for you"
+msgstr "Direkomendasikan: pemasangan masih menunggu Anda"
+
+msgid "Always"
+msgstr "Selalu"
+
+msgid "Keeps Wi-Fi on until the download is done"
+msgstr "Mempertahankan Wi-Fi sampai proses download selesai"
+
+msgid "Only when I tap Download"
+msgstr "Hanya ketika aku menekan Download"
+
+msgid "Tell me; I update them in the App Store"
+msgstr "Katakan padaku; aku memperbaruinya di App Store"
+
+msgid "Install them automatically"
+msgstr "Pasang secara otomatis"
+
+msgid "An app that is open is updated the next time"
+msgstr "Sebuah aplikasi yang terbuka akan diperbarui pada saat berikutnya"
+
+msgid "Straight to the newest"
+msgstr "Langsung ke yang terbaru"
+
+msgid "One version after the other"
+msgstr "Satu versi setelah yang lain"
+
+msgid "At any battery level"
+msgstr "Pada tingkat baterai apapun"
+
+msgid "Not below 15 %"
+msgstr "Tidak di bawah 15%"
+
+msgid "Not below 30 %"
+msgstr "Tidak di bawah 30%"
+
+msgid "Not below 50 %"
+msgstr "Tidak di bawah 50%"
+
+msgid "All news"
+msgstr "Semua berita"
+
+msgid "Important and urgent only"
+msgstr "Hanya penting dan mendesak"
+
+msgid "Urgent only"
+msgstr "Hanya darurat"
+
+msgid "Emergencies, such as a release to avoid"
+msgstr "Darurat, seperti rilis untuk menghindari"
+
+msgid "Turn the ComfortLight PRO front light on or off."
+msgstr "Hidupkan atau matikan lampu depan ComfortLight PRO."
+
+msgid "Front light level. Low values are very dim for reading in the dark."
+msgstr "Tingkat cahaya depan. Nilai yang rendah sangat redup untuk membaca di dalam gelap."
+
+msgid "0 % is cool white, 100 % is warm amber light (easier on the eyes at night)."
+msgstr "0% adalah putih dingin, 100% adalah cahaya amber hangat (lebih nyaman untuk mata di malam hari)."
+
+msgid "Full page refresh"
+msgstr "Segarkan halaman penuh"
+
+msgid "How often the screen flashes to remove ghosting (Kobo's default is every 6 pages)."
+msgstr "Berapa sering layar berkedip untuk menghilangkan ghosting (standar Kobo adalah setiap 6 halaman)."
+
+msgid "Fast black-and-white updates"
+msgstr "Perubahan hitam-putih cepat"
+
+msgid "Use the fastest waveforms for pen strokes and button presses."
+msgstr "Gunakan bentuk gelombang tercepat untuk gerakan pena dan menekan tombol."
+
+msgid "Turn the picture upside down."
+msgstr "Putar gambar ke atas-bawah."
+
+msgid "Battery percentage in the top bar"
+msgstr "Persentase baterai pada bar atas"
+
+msgid "Show the number next to the battery icon."
+msgstr "Tampilkan angka di sebelah ikon baterai."
+
+msgid "Panel power-off delay"
+msgstr "Panel power-off delay"
+
+msgid "How long the display's high-voltage supply stays on after an update."
+msgstr "Berapa lama daya tegangan tinggi layar tetap menyala setelah di-update."
+
+msgid "Typeface for book text. Add your own TTF/OTF fonts to the Fonts folder."
+msgstr "Tipe huruf untuk teks buku. Tambahkan fonta TTF/OTF Anda sendiri ke folder Fonts."
+
+msgid "Font size"
+msgstr "Ukuran huruf"
+
+msgid "Size of book text in points."
+msgstr "Ukuran teks buku dalam poin."
+
+msgid "Font darkness"
+msgstr "Font gelap"
+
+msgid "Makes thin letters heavier and blacker on E Ink."
+msgstr "Membuat huruf tipis lebih berat dan hitam pada E Ink."
+
+msgid "Space between lines."
+msgstr "Jarak antara baris."
+
+msgid "Space around the text."
+msgstr "Ruang di sekeliling teks."
+
+msgid "Justify text"
+msgstr "Justifikasi teks"
+
+msgid "Align both edges of paragraphs."
+msgstr "Jajarkan kedua tepi paragraf."
+
+msgid "Break long words at line ends (English)."
+msgstr "Break long words at line ends (dalam bahasa Inggris)."
+
+msgid "Use the book's own alignment, indents and spacing. Turn off for plain, uniform text."
+msgstr "Gunakan penyelarasan, indentasi dan jarak buku sendiri. Matikan untuk teks sederhana dan seragam."
+
+msgid "Page turning"
+msgstr "Berbalik halaman"
+
+msgid "How to turn pages. The middle of the screen always opens the menu."
+msgstr "Bagaimana cara membalik halaman. Menu selalu terbuka di tengah layar."
+
+msgid "Show reading progress"
+msgstr "Tampilkan kemajuan membaca"
+
+msgid "Page numbers and chapter progress at the bottom."
+msgstr "Nomor halaman dan perkembangan bab di bagian bawah."
+
+msgid "White text on a black page."
+msgstr "Teks putih di atas halaman hitam."
+
+msgid "Comic and manga page order"
+msgstr "Urutan halaman komik dan manga"
+
+msgid "Which way pages turn. Automatic reads manga (marked in the file, or kept in a Manga folder) right to left."
+msgstr "Ke mana arah halaman berputar. Manga dibaca secara otomatis (ditandai dalam berkas, atau disimpan di folder Manga) dari kanan ke kiri."
+
+msgid "Comic page size"
+msgstr "Ukuran halaman komik"
+
+msgid "Show whole pages, or fill the screen width and scroll."
+msgstr "Tampilkan seluruh halaman, atau isi lebar layar dan scroll."
+
+msgid "Continue the series"
+msgstr "Lanjutkan seri ini"
+
+msgid "At the end of a chapter or book, offer the next one in the series (manga chapters open directly)."
+msgstr "Di akhir sebuah bab atau buku, berikan yang berikutnya dalam seri (bab manga langsung dibuka)."
+
+msgid "Reading manager"
+msgstr "Aplikasi baca"
+
+msgid "Opens your books. The settings below belong to it and change when you choose another one."
+msgstr "Buka buku-bukumu. Pengaturan di bawah ini termasuk ke dalamnya dan berubah ketika Anda memilih yang lain."
+
+msgid "Reading manager per file type"
+msgstr "Membaca manager per jenis berkas"
+
+msgid "Open some kinds of files with a different reading manager."
+msgstr "Buka beberapa jenis berkas dengan pembaca manajer yang berbeda."
+
+msgid "Installed reading managers"
+msgstr "Manajer bacaan terpasang"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
+msgstr "Tombol Wi-Fi pada bar atas untuk menyalakan dan mematikannya, tahan untuk memilih jaringan. Matikan untuk menghemat baterai."
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Connect to a network, add a hidden one, forget saved ones."
+msgstr "Terhubung ke jaringan, tambahkan yang tersembunyi, lupakan yang tersimpan."
+
+msgid "Connection details"
+msgstr "Rincian koneksi"
+
+msgid "IP address, router, signal, MAC address."
+msgstr "Alamat IP, router, sinyal, alamat MAC."
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
+msgstr "Kirim semua, atau hanya aplikasi yang Anda pilih, melalui WireGuard VPN."
+
+msgid "IP address"
+msgstr "Alamat IP"
+
+msgid "Router"
+msgstr "Router"
+
+msgid "Signal"
+msgstr "Sinyal"
+
+msgid "MAC address"
+msgstr "Alamat MAC"
+
+msgid "Traffic"
+msgstr "Kemacetan"
+
+msgid "Address for your computer"
+msgstr "Alamat untuk komputer Anda"
+
+msgid "FTP server (files over Wi-Fi)"
+msgstr "Server FTP (berkas melalui Wi-Fi)"
+
+msgid "FTP server"
+msgstr "Server FTP"
+
+msgid "Lets a computer on the same network read and change the files on the SD card."
+msgstr "Memungkinkan komputer di jaringan yang sama untuk membaca dan mengubah berkas pada kartu SD."
+
+msgid "Server status"
+msgstr "Status server"
+
+msgid "When Wi-Fi turns on or off"
+msgstr "Ketika Wi-Fi dinyalakan atau dimatikan"
+
+msgid "What happens to the FTP server when you switch Wi-Fi on or off."
+msgstr "Apa yang terjadi pada server FTP ketika Anda menyalakan atau mematikan Wi-Fi."
+
+msgid "Empty: no password (anyone on your network can connect). Set one on shared networks."
+msgstr "Kosong: tidak ada sandi (siapapun di jaringan Anda dapat terhubung). Tetapkan satu pada jaringan yang dibagikan."
+
+msgid "Port"
+msgstr "Port"
+
+msgid "How to connect"
+msgstr "Cara menghubungkan"
+
+msgid "USB"
+msgstr "USB"
+
+msgid "Ask before connecting"
+msgstr "Tanya sebelum terhubung"
+
+msgid "When the cable is plugged into a computer, ask whether to share the SD card. Off: share it automatically every time."
+msgstr "Ketika kabel disambungkan ke komputer, tanyakan apakah Anda ingin berbagi kartu SD. Mati: bagikan secara otomatis setiap kali."
+
+msgid "About"
+msgstr "Tentang"
+
+msgid "VPN file"
+msgstr "Berkas VPN"
+
+msgid "Apps that use the VPN"
+msgstr "Aplikasi yang menggunakan VPN"
+
+msgid "Connect the VPN automatically"
+msgstr "Koneksi VPN secara otomatis"
+
+msgid "No connection without the VPN"
+msgstr "Tidak ada koneksi tanpa VPN"
+
+msgid "How long it lasts"
+msgstr "Berapa lamakah"
+
+msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
+msgstr ""
+
+msgid "Go to sleep"
+msgstr "Tidurlah"
+
+msgid "Sleep after this long without use. Press the power button to wake."
+msgstr "Tidur setelah lama tidak digunakan. Tekan tombol daya untuk bangun."
+
+msgid "Power off"
+msgstr "Matikan"
+
+msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
+msgstr "Matikan sepenuhnya setelah tidur selama ini. Tidur menggunakan baterai yang sangat sedikit, dan dengan baterai hampir kosong pembaca akan mati sendiri."
+
+msgid "Sleep cover"
+msgstr "Penutup tidur"
+
+msgid "Sleep when a magnetic cover is closed and wake when it opens."
+msgstr "Tidur ketika tutup magnetik tertutup dan bangun saat dibuka."
+
+msgid "What the screen shows while sleeping."
+msgstr "Apa yang ditampilkan layar saat tidur."
+
+msgid "Measurements"
+msgstr "Pengukuran"
+
+msgid "Deep sleep"
+msgstr "Tidur dalam"
+
+msgid "While sleeping, stop the processor and keep only the memory alive (weeks of standby). Turn off only if waking up fails."
+msgstr "Ketika tidur, matikan prosesor dan hanya simpan memori hidup (minggu-minggu standby). Matikan hanya jika bangun gagal."
+
+msgid "Deep sleep depth"
+msgstr "Tidur dalam"
+
+msgid "If the reader ever fails to wake, GlyphexOS restarts it by itself and uses a lighter sleep until the next update."
+msgstr "Jika pembaca tidak pernah berhasil bangun, GlyphexOS memulainya kembali dengan sendirinya dan menggunakan tidur yang lebih ringan sampai update berikutnya."
+
+msgid "Status LED heartbeat"
+msgstr "Status LED detak jantung"
+
+msgid "Blink the white LED every 3 s while running (diagnostics, costs a little battery)."
+msgstr "Kelipkan LED putih setiap 3 detik saat berjalan (diagnostik, membutuhkan sedikit baterai)."
+
+msgid "Language"
+msgstr "Bahasa"
+
+msgid "The language of GlyphexOS and of the apps that are translated. The home screen starts again when you change it."
+msgstr "Bahasa GlyphexOS dan aplikasi yang diterjemahkan. Layar home akan kembali muncul ketika Anda mengubahnya."
+
+msgid "Current time"
+msgstr "Waktu saat ini"
+
+msgid "Show 13:00 instead of 1:00 PM."
+msgstr "1:00 PM → 13:00"
+
+msgid "First day of the week"
+msgstr "Hari pertama dalam seminggu"
+
+msgid "Used by calendars and reading statistics."
+msgstr "Digunakan oleh kalender dan statistik membaca."
+
+msgid "Time zone"
+msgstr "Zona waktu"
+
+msgid "Choose your region, then the nearest city. Daylight saving time changes automatically."
+msgstr "Pilih daerah Anda, lalu kota terdekat. Waktu musim panas berubah secara otomatis."
+
+msgid "Day"
+msgstr "Hari"
+
+msgid "Hour"
+msgstr "Jam"
+
+msgid "Minute"
+msgstr "Sebentar"
+
+msgid "Home manager"
+msgstr "Aplikasi layar utama"
+
+msgid "The user interface started at boot (installed in /home/reader/Homes)."
+msgstr "Interface pengguna dimulai pada boot (diinstal di /home/reader/Homes)."
+
+msgid "Boot menu countdown"
+msgstr "Menu boot menghitung mundur"
+
+msgid "How long the boot menu waits before starting the home manager."
+msgstr "Berapa lama menu boot menunggu sebelum memulai manajer home."
+
+msgid "Calibrate touch screen"
+msgstr "Kalibrasi layar sentuh"
+
+msgid "Run the touch test and orientation calibration."
+msgstr "Jalankan tes sentuhan dan kalibrasi orientasi."
+
+msgid "Open boot menu"
+msgstr "Buka menu boot"
+
+msgid "Leave the home manager: hardware status, choose a home manager."
+msgstr "Tinggalkan manajer rumah: status perangkat keras, pilih manajer rumah."
+
+msgid "File manager"
+msgstr "Manajer berkas"
+
+msgid "Browses, moves and opens your files, and picks files for other apps (attachments)."
+msgstr "Melihat, memindahkan dan membuka berkas-berkas Anda, dan memilih berkas untuk aplikasi lain (lampiran)."
+
+msgid "Open text files with"
+msgstr "Buka berkas teks dengan"
+
+msgid "JSON, code, notes, logs and other text. In the file manager, \"Open with\" can remember another app per file type."
+msgstr "JSON, kode, catatan, log dan teks lainnya. Dalam manajer berkas, \"Buka dengan\" dapat mengingat aplikasi lain per jenis berkas."
+
+msgid "Default apps"
+msgstr "Aplikasi default"
+
+msgid "Open pictures with"
+msgstr "Buka gambar dengan"
+
+msgid "Messages from apps (downloads finished, chat messages). They appear briefly below the top bar and stay in the list behind the bell. Off: apps cannot send any."
+msgstr "Pesan dari aplikasi (download selesai, pesan chat). Mereka muncul sebentar di bawah bar atas dan tetap berada dalam daftar di belakang lonceng. Mati: aplikasi tidak dapat mengirimkan apapun."
+
+msgid "Send a test notification"
+msgstr "Kirim notifikasi uji"
+
+msgid "Shows how notifications look."
+msgstr "Tampilkan tampilan notifikasi."
+
+msgid "Clipboard history"
+msgstr "Sejarah papan klip"
+
+msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
+msgstr "Simpan apa yang Anda salin sebelumnya, untuk menempelkannya lagi nanti (di simpan di folder home Anda; terenkripsi jika folder home Anda). Mati: hanya hal terakhir yang Anda salin, dan hanya sampai Anda memulai ulang."
+
+msgid "Clipboard"
+msgstr "Papan klip"
+
+msgid "Entries to keep"
+msgstr "Entri untuk disimpan"
+
+msgid "Pinned entries are kept in addition."
+msgstr "Entri yang ditempelkan juga disimpan."
+
+msgid "Clear the clipboard history"
+msgstr "Kosongkan sejarah papan klip"
+
+msgid "Pinned entries stay."
+msgstr "Entri yang ditempel tetap ada."
+
+msgid "Books, apps, logs, statistics, caches: how much each takes, the biggest files, and cleaning up."
+msgstr "Buku, aplikasi, log, statistik, cache: berapa banyak yang dibutuhkan setiap satunya, file terbesar, dan membersihkan."
+
+msgid "Refresh library"
+msgstr "Segarkan pustaka"
+
+msgid "Look for books, comics and documents added or removed over FTP, USB or the web browser. This also happens by itself; use it if something is missing."
+msgstr "Lihatlah buku, komik dan dokumen yang ditambahkan atau dihapus melalui FTP, USB atau browser web. Hal ini juga terjadi dengan sendirinya; gunakan jika ada sesuatu yang hilang."
+
+msgid "Warn me when the card is almost full"
+msgstr "Peringatkan aku ketika kartu hampir penuh"
+
+msgid "A notification when free space drops under this."
+msgstr "Sebuah notifikasi ketika ruang bebas turun di bawah ini."
+
+msgid "Space"
+msgstr "Ruang"
+
+msgid "Book covers, web pages and other files apps can make again. Nothing of yours is deleted."
+msgstr "Sampul buku, halaman web dan berkas lainnya yang dapat dibuat kembali. Tidak ada yang milikmu dihapus."
+
+msgid "What the top bar shows, and in which order: clock, notifications, Wi-Fi, light, battery, you."
+msgstr "Apa yang ditampilkan pada bar atas, dan dalam urutan apa: jam, notifikasi, Wi-Fi, lampu, baterai, Anda."
+
+msgid "The bar at the bottom of the home screen: which sections, in which order, and apps of your choice."
+msgstr "Bar di bagian bawah layar utama: bagian mana, dalam urutan apa, dan aplikasi yang Anda pilih."
+
+msgid "App folders open as a pop-up"
+msgstr "Folder aplikasi dibuka sebagai pop-up"
+
+msgid "A card over the Apps page, like on a phone. Off: a folder opens as a page of its own."
+msgstr "Sebuah kartu di atas halaman Aplikasi, seperti pada ponsel. Mati: folder dibuka sebagai halaman sendiri."
+
+msgid "A picture behind your apps on the home screen."
+msgstr "Gambar di belakang aplikasi Anda pada layar utama."
+
+msgid "Sleep, power-off, restart and lock screens"
+msgstr "Tidur, power-off, restart dan layar kunci"
+
+msgid "Your own picture and text on each of them."
+msgstr "Gambar dan teks Anda sendiri pada masing-masing."
+
+msgid "Top bar items"
+msgstr "Item bar atas"
+
+msgid "Home screen bar items"
+msgstr "Item bar layar utama"
+
+msgid "Wallpaper picture"
+msgstr "Gambar wallpaper"
+
+msgid "Wallpaper brightness"
+msgstr "Kecerahan wallpaper"
+
+msgid "Sleep screen text"
+msgstr "Teks layar tidur"
+
+msgid "Power-off screen text"
+msgstr "Teks layar matikan daya"
+
+msgid "Restart screen text"
+msgstr "Mulai ulang teks layar"
+
+msgid "Lock screen text"
+msgstr "Teks layar kunci"
+
+msgid "Add people, change your PIN or password, encrypt your home folder, switch user."
+msgstr "Tambahkan orang, ganti PIN atau sandi Anda, enkripsi folder home Anda, ganti pengguna."
+
+msgid "Number of notifications on the lock screen"
+msgstr "Jumlah notifikasi pada layar kunci"
+
+msgid "Only how many there are; what they say shows after unlocking."
+msgstr "Hanya berapa banyak yang ada; apa yang mereka katakan menunjukkan setelah diunlock."
+
+msgid "Ask for the PIN or password after sleep"
+msgstr "Minta PIN atau sandi setelah tidur"
+
+msgid "Always asked when the reader starts."
+msgstr "Selalu ditanyakan ketika pembaca dimulai."
+
+msgid "Lock"
+msgstr "Kunci"
+
+msgid "Ask after sleep"
+msgstr "Tanyalah setelah tidur"
+
+msgid "A short nap does not need the PIN again."
+msgstr "Sebuah tidur pendek tidak memerlukan PIN lagi."
+
+msgid "Ask who is reading at start"
+msgstr "Tanya siapa yang membaca di awal"
+
+msgid "With several users, the reader starts on a screen to choose (users without a lock tap their name)."
+msgstr "Dengan beberapa pengguna, pembaca dimulai pada layar untuk memilih (pengguna tanpa kunci tekan nama mereka)."
+
+msgid "Logs now"
+msgstr "Log sekarang"
+
+msgid "Logs"
+msgstr "Log"
+
+msgid "Keep logs up to"
+msgstr "Jaga log sampai"
+
+msgid "All logs together. When they grow past this, the oldest are deleted, a little at a time."
+msgstr "Semua kayu dikumpulkan. Ketika mereka tumbuh melewati ini, yang tertua dihapus, sedikit demi sedikit."
+
+msgid "Keep the logs of"
+msgstr "Simpan log-nya"
+
+msgid "Each start of the reader writes a new log. Whichever limit is reached first applies."
+msgstr "Setiap kali pembaca dimulai, sebuah log baru ditulis. Apapun batas yang dicapai pertama berlaku."
+
+msgid "Apply the limits now"
+msgstr "Terapkan batasnya sekarang"
+
+msgid "Otherwise they are applied at every start and every few minutes."
+msgstr "Jika tidak, mereka diterapkan pada setiap start dan setiap beberapa menit."
+
+msgid "Everything except the log of this start (which is needed if something goes wrong now)."
+msgstr "Semuanya kecuali log dari awal ini (yang diperlukan jika ada yang salah sekarang)."
+
+msgid "Keep reading statistics"
+msgstr "Terus baca statistiknya"
+
+msgid "Reading sessions older than this are removed from the statistics (calendar, streaks, time read). Your books' progress and finished marks are kept either way."
+msgstr "Sesi baca yang lebih tua dari ini akan dihapus dari statistik (kalender, streaks, waktu membaca). Progres buku-buku Anda dan nilai akhir tetap terjaga."
+
+msgid "Reading statistics"
+msgstr "Membaca statistik"
+
+msgid "Software"
+msgstr "Perangkat Lunak"
+
+msgid "User name"
+msgstr "Nama pengguna"
+
+msgid "Chosen in the first-start setup: the home folder is /home/<name>."
+msgstr "Dipilih dalam konfigurasi pertama-mula: folder home adalah /home/<name>."
+
+msgid "First-start setup done"
+msgstr "Konfigurasi pertama-mula selesai"
+
+msgid "Software update"
+msgstr "Pembaruan sistem"
+
+msgid "Check for, download and install a new GlyphexOS (a screen of the system itself)."
+msgstr "Periksa, unduh dan pasang GlyphexOS baru (layar dari sistem itu sendiri)."
+
+msgid "Check now"
+msgstr "Periksa sekarang"
+
+msgid "GlyphexOS, your apps and notices. Switches Wi-Fi on for it if needed."
+msgstr "GlyphexOS, aplikasi dan pemberitahuan Anda. Menyalakan Wi-Fi untuknya jika diperlukan."
+
+msgid "What's new in this version"
+msgstr "Apa yang baru dalam versi ini"
+
+msgid "The changes of the GlyphexOS version you have."
+msgstr "Perubahan versi GlyphexOS yang Anda miliki."
+
+msgid "Check for updates automatically"
+msgstr "Periksa apakah ada pembaruan secara otomatis"
+
+msgid "A notification tells you when something new is out. GlyphexOS itself is never installed without asking."
+msgstr "Notifikasi akan memberitahukan Anda ketika ada sesuatu yang baru. GlyphexOS sendiri tidak pernah diinstal tanpa meminta."
+
+msgid "Automatic checks"
+msgstr "Pemeriksaan otomatis"
+
+msgid "How often"
+msgstr "Seberapa sering"
+
+msgid "While the reader is in use. A sleeping reader does not check (it stays in deep sleep)."
+msgstr "Saat pembaca sedang digunakan. Pembaca tidur tidak memeriksa (dia tetap dalam tidur mendalam)."
+
+msgid "Check when the reader wakes up"
+msgstr "Periksa kapan pembacanya bangun"
+
+msgid "If the last check is at least 30 minutes old. Runs in the background while you read."
+msgstr "Jika periksa terakhir setidaknya berusia 30 menit. Berjalan di latar belakang saat Anda membaca."
+
+msgid "When Wi-Fi is off"
+msgstr "Ketika Wi-Fi dimatikan"
+
+msgid "Needs a saved network. File access (FTP) does not start for a check."
+msgstr "Perlu jaringan yang disimpan. Akses berkas (FTP) tidak dimulai untuk pemeriksaan."
+
+msgid "No automatic checks below this level, unless the reader is charging."
+msgstr "Tidak ada periksa otomatis di bawah tingkat ini, kecuali pembaca sedang mengisi daya."
+
+msgid "Check apps too"
+msgstr "Periksa aplikasi juga"
+
+msgid "Apps, home managers and reading managers from the App Store's sources."
+msgstr "Aplikasi, manajer rumah dan manajer membaca dari sumber-sumber App Store."
+
+msgid "What happens"
+msgstr "Apa yang terjadi"
+
+msgid "App updates"
+msgstr "Update aplikasi"
+
+msgid "Tell me about new apps"
+msgstr "Beritahu aku tentang aplikasi baru"
+
+msgid "A notification when an app is added to the App Store."
+msgstr "Notifikasi ketika sebuah aplikasi ditambahkan ke App Store."
+
+msgid "When several versions behind"
+msgstr "Ketika beberapa versi di belakang"
+
+msgid "Every GlyphexOS release is complete, so the newest can be installed at once. Where a version in between is needed first, it is installed on the way by itself."
+msgstr "Setiap rilis GlyphexOS adalah lengkap, sehingga yang terbaru dapat diinstal dengan segera. Di mana versi di antara diperlukan terlebih dahulu, itu akan terinstal sendiri."
+
+msgid "Download new GlyphexOS versions"
+msgstr "Unduh versi baru GlyphexOS"
+
+msgid "In the background, verified. You choose when to install (App Store > Updates)."
+msgstr "Di latar belakang, diverifikasi. Anda memilih kapan untuk menginstal (App Store > Update)."
+
+msgid "Show what's new after an update"
+msgstr "Tampilkan apa yang baru setelah update"
+
+msgid "Once, when the home screen appears after GlyphexOS was updated."
+msgstr "Sekali, ketika layar utama muncul setelah GlyphexOS diperbarui."
+
+msgid "Notices"
+msgstr "Peringatan"
+
+msgid "Notices from GlyphexOS"
+msgstr "\"Notices from GlyphexOS"
+
+msgid "News and warnings about GlyphexOS, for example when a release should be skipped or you should back up first. Important ones also appear on the home screen until you tap OK."
+msgstr "Berita dan peringatan tentang GlyphexOS, misalnya kapan rilis harus dilewatkan atau Anda harus melakukan backup terlebih dahulu. Yang penting juga muncul di layar utama sampai Anda menekan OK."
+
+msgid "Build"
+msgstr "Build"
+
+msgid "Device"
+msgstr "Perangkat"
+
+msgid "Display"
+msgstr "Tampilan"
+
+msgid "Memory"
+msgstr "Memori"
+
+msgid "Running for"
+msgstr "Lari untuk"
+
+msgid "Unique ID"
+msgstr "ID unik"
+
+msgid "Important update: GlyphexOS %s"
+msgstr "Perbaruan penting: GlyphexOS %s"
+
+msgid "GlyphexOS %s is available (recommended)"
+msgstr "GlyphexOS %s tersedia (direkomendasikan)"
+
+msgid "GlyphexOS %s is available"
+msgstr "GlyphexOS %s tersedia"
+
+msgid "Back up your files before installing it. "
+msgstr "Buatlah salinan cadangan dari berkas-berkas Anda sebelum menginstalnya. "
+
+msgid " Tap for details."
+msgstr " Tekan untuk rincian."
+
+msgid "Tap to see what is new and update."
+msgstr "Tekan untuk melihat apa yang baru dan update."
+
+msgid "New in the App Store: %s"
+msgstr "Yang Baru di App Store: %s"
+
+msgid "%d new apps in the App Store"
+msgstr "%d aplikasi baru di App Store"
+
+msgid "An update for %s"
+msgstr "Sebuah pembaruan untuk %s"
+
+msgid "Updates for %d apps"
+msgstr "Update untuk %d aplikasi"
+
+msgid "%s. Tap to update them in the App Store."
+msgstr "%s. Tekan untuk memperbaruinya di App Store."
+
+msgid "The update information is incomplete."
+msgstr "Informasi pembaruan tidak lengkap."
+
+msgid "GlyphexOS %s needs %s or newer first, and the list of versions in between could not be read. Try again later."
+msgstr "GlyphexOS %s memerlukan %s atau yang lebih baru terlebih dahulu, dan daftar versi di antara tidak dapat dibaca. Coba lagi nanti."
+
+msgid "No release has been published yet."
+msgstr "Belum ada rilis yang diterbitkan."
+
+msgid "Connect to Wi-Fi to check for updates."
+msgstr "Sambungkan ke Wi-Fi untuk memeriksa adanya pembaruan."
+
+msgid "Could not connect to Wi-Fi."
+msgstr "Tidak dapat terhubung ke Wi-Fi."
+
+msgid "Updated: %s"
+msgstr "Diperbarui: %s"
+
+msgid "%d apps were updated"
+msgstr "%d aplikasi telah diperbarui"
+
+msgid "Installed automatically (Settings > Updates)."
+msgstr "Diinstal secara otomatis (Settings > Updates)."
+
+msgid "Not possible now: unplug the USB cable and try again."
+msgstr "Tidak mungkin sekarang: lepaskan kabel USB dan coba lagi."
+
+msgid "Could not switch Wi-Fi on."
+msgstr "Tidak dapat menyalakan Wi-Fi."
+
+msgid "The update information is incomplete: check again."
+msgstr "Informasi update tidak lengkap: periksa lagi."
+
+msgid "GlyphexOS %s is ready to install"
+msgstr "GlyphexOS %s siap untuk diinstal"
+
+msgid "Tap to install it. It takes a minute and the reader restarts."
+msgstr "Tekan untuk menginstalnya. Dibutuhkan waktu satu menit dan pembaca akan distart kembali."
+
+msgid "Download failed: %s"
+msgstr "Gagal mengunduh: %s"
+
+msgid "The download stopped. Try again."
+msgstr "Unduh berhenti. Coba lagi."
+
+msgid "Not enough free space on the card (needs %lld MB)."
+msgstr "Tidak cukup ruang bebas di kartu (perlu %lld MB)."
+
+msgid "Not enough memory to start the download."
+msgstr "Tidak cukup memori untuk memulai unduhan."
+
+msgid "No update has been downloaded."
+msgstr "Tidak ada pembaruan yang telah diunduh."
+
+msgid "The battery is at %d%%. Charge it to at least 20%% or connect the cable first."
+msgstr "Baterai berada pada %d%%. Isikan setidaknya 20%% atau sambungkan kabel terlebih dahulu."
+
+msgid "Do not switch the reader off."
+msgstr "Jangan matikan pembaca."
+
+msgid "Updating GlyphexOS"
+msgstr "Memperbarui GlyphexOS"
+
+msgid "Checking the update…"
+msgstr "Memastikan update…"
+
+msgid "The update file is damaged. Download it again."
+msgstr "Berkas update rusak. Unduh lagi."
+
+msgid "Copying the new system…"
+msgstr "Menyalin sistem baru…"
+
+msgid "Update not finished"
+msgstr "Update belum selesai"
+
+msgid "Restarting, then %d more to go…"
+msgstr "Memulai kembali, lalu %d lagi untuk pergi…"
+
+msgid "GlyphexOS updated"
+msgstr "GlyphexOS diperbarui"
+
+msgid "Restarting…"
+msgstr "Memulai ulang…"
+
+msgid "Update failed"
+msgstr "Update gagal"
+
+msgid "GlyphexOS was updated to %s"
+msgstr "GlyphexOS telah diperbarui ke %s"
+
+msgid "Your books, apps and settings were kept. Tap to see what is new."
+msgstr "Buku, aplikasi dan pengaturan Anda tetap tersimpan. Tekan untuk melihat apa yang baru."
+
+msgid "never"
+msgstr "tidak pernah"
+
+msgid "%lu min ago"
+msgstr "%lu min ago"
+
+msgid "%lu h ago"
+msgstr "%lu jam yang lalu"
+
+msgid "%lu days ago"
+msgstr "%lu hari yang lalu"
+
+msgid "Checking now (Wi-Fi on for it)"
+msgstr "Periksa sekarang (Wi-Fi diaktifkan untuk itu)"
+
+msgid "Checking now"
+msgstr "Periksa sekarang"
+
+msgid "Downloading GlyphexOS %s"
+msgstr "Mengunduh GlyphexOS %s"
+
+msgid "Last check failed: %s"
+msgstr "Pemeriksaan terakhir gagal: %s"
+
+msgid "GlyphexOS %s is up to date"
+msgstr "GlyphexOS %s sudah terupdate"
+
+msgid "%s. Last checked: %s."
+msgstr "%s. Terakhir diperiksa: %s."
+
+msgid " App updates: %s."
+msgstr " Update aplikasi: %s."
+
+msgid " Next check: in a moment."
+msgstr " Pemeriksaan berikutnya: sebentar lagi."
+
+msgid " Next check in %ld min."
+msgstr " Pemeriksaan berikutnya dalam %ld min."
+
+msgid " Next check in %ld h."
+msgstr " Pemeriksaan berikutnya dalam %ld h."
+
+msgid " Automatic checks are off."
+msgstr " Pemeriksaan otomatis dimatikan."
+
+msgid "1 new notification"
+msgstr "1 notifikasi baru"
+
+msgid "%d new notifications"
+msgstr "%d notifikasi baru"
+
+msgid "Enter your PIN"
+msgstr "Masukkan PIN Anda"
+
+msgid "Enter your password"
+msgstr "Masukkan kata sandi Anda"
+
+msgid "Who is reading?"
+msgstr "Siapa yang membaca?"
+
+msgid "PIN or password · encrypted"
+msgstr "PIN atau sandi · terenkripsi"
+
+msgid "locked"
+msgstr "terkunci"
+
+msgid "PIN · encrypted"
+msgstr "PIN · enkripsi"
+
+msgid "Password · encrypted"
+msgstr "· enkripsi"
+
+msgid "Sleep"
+msgstr "Tidur"
+
+msgid "Too many wrong tries. Try again in %lu %s."
+msgstr ""
+
+msgid "min"
+msgstr "min"
+
+msgid "Opening your home…"
+msgstr "Membuka rumah Anda…"
+
+msgid "Checking…"
+msgstr "Periksa…"
+
+msgid "%s %d %s before a pause."
+msgstr "%s %d %s sebelum jeda."
+
+msgid "try"
+msgstr "cobalah"
+
+msgid "tries"
+msgstr "tries"
+
+msgid "A PIN has at least %d digits"
+msgstr "Sebuah PIN memiliki setidaknya %d digit"
+
+msgid "Update to the newest"
+msgstr "Update ke versi terbaru"
+
+msgid "Download"
+msgstr "Unduh"
+
+msgid "Install now"
+msgstr "Pasang sekarang"
+
+msgid "This reader: GlyphexOS %s"
+msgstr "Pembaca ini: GlyphexOS %s"
+
+msgid "Looking for updates (Wi-Fi is on for it)..."
+msgstr "Melihat untuk update (Wi-Fi diaktifkan untuk itu)..."
+
+msgid "Looking for updates..."
+msgstr "Mencari pembaruan..."
+
+msgid "Installing..."
+msgstr "Memasang..."
+
+msgid "The update could not be downloaded"
+msgstr "Update tidak dapat diunduh"
+
+msgid "Tap Check now to look for a new GlyphexOS"
+msgstr "Tekan Periksa sekarang untuk mencari GlyphexOS baru"
+
+msgid "%d%%  (%lld of %lld MB)"
+msgstr ""
+
+msgid "The newest is GlyphexOS %s. It takes %d updates from here; each one is installed by itself, with a restart in between."
+msgstr "Yang terbaru adalah GlyphexOS %s. Diperlukan %d update dari sini; masing-masing diinstal sendiri, dengan restart di antaranya."
+
+msgid "IMPORTANT UPDATE"
+msgstr "UPDATE PENTING"
+
+msgid "RECOMMENDED"
+msgstr "DIREKOMENDASIKAN"
+
+msgid "Back up your files before installing (USB cable or FTP). "
+msgstr "Buatlah salinan cadangan berkas-berkas Anda sebelum menginstal (kabel USB atau FTP). "
+
+msgid "What is new"
+msgstr "Apa yang baru"
+
+msgid "Download: %lld MB. Your books, apps, notes and settings are kept."
+msgstr "Download: %lld MB. Buku, aplikasi, catatan dan pengaturan Anda tetap tersimpan."
+
+msgid "Installing takes about a minute; every app closes and the reader restarts. A power cut cannot break it: the next start finishes or undoes it."
+msgstr "Memasangnya memakan waktu sekitar satu menit; setiap aplikasi akan ditutup dan pembaca akan distart ulang. Pemotongan listrik tidak dapat merusaknya: peluncuran berikutnya menyelesaikan atau membatalkannya."
+
+msgid "Automatic checks, Wi-Fi and app updates: Settings > Updates"
+msgstr "Pemeriksaan otomatis, Wi-Fi dan pembaruan aplikasi: Pengaturan > Pembaruan"
+
+msgid "Connect to Wi-Fi first (Settings > Wi-Fi & FTP)."
+msgstr "Pertama, sambungkan ke Wi-Fi (Settings > Wi-Fi & FTP)."
+
+msgid "The download could not start."
+msgstr "Unduh tidak dapat dimulai."
+
+msgid "Switching Wi-Fi on for the download..."
+msgstr "Menyalakan Wi-Fi untuk unduhan..."

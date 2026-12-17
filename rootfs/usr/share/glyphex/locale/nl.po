@@ -1,0 +1,5387 @@
+# GlyphexOS: nl
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "cannot start"
+msgstr "kan niet starten"
+
+msgid "%s app"
+msgid_plural "%s apps"
+msgstr[0] "%s app"
+msgstr[1] "%s apps"
+
+msgid ""
+"%sVersion %s%s\n"
+"ID: %s\n"
+"Size: %s%s"
+msgstr ""
+
+msgid " by %s"
+msgstr " door %s"
+
+msgid ""
+"\n"
+"Built into GlyphexOS"
+msgstr ""
+"\n"
+"Ingebouwd in GlyphexOS"
+
+msgid ""
+"%s\n"
+"\n"
+"Cannot start: %s"
+msgstr ""
+"%s\n"
+"\n"
+"Kan niet starten: %s"
+
+msgid "unknown problem"
+msgstr "onbekend probleem"
+
+msgid "Open"
+msgstr "Openen"
+
+msgid "The %s is part of GlyphexOS and cannot be removed."
+msgstr "De %s is onderdeel van GlyphexOS en kan niet worden verwijderd."
+
+msgid "Remove %s?"
+msgstr "%s verwijderen?"
+
+msgid "The app is removed from this Kobo. Keep its data (downloads, settings, chats) in case you install it again from the App Store, or delete it too."
+msgstr "De app is verwijderd van deze Kobo. Bewaar de gegevens (downloads, instellingen, chats) voor het geval je het opnieuw installeert vanuit de App Store of verwijder het ook."
+
+msgid "Delete all"
+msgstr "Alles verwijderen"
+
+msgid "%s and its data were removed"
+msgstr "%s en de bijbehorende gegevens zijn verwijderd"
+
+msgid "Remove"
+msgstr "Verwijderen"
+
+msgid "%s was removed"
+msgstr "%s is verwijderd"
+
+msgid "New folder"
+msgstr "Nieuwe map"
+
+msgid "Name, e.g. Reading, Tools, Games"
+msgstr "Naam, bijv. Lezen, hulpmiddelen, spelletjes"
+
+msgid "There is already a folder called %s"
+msgstr "Er bestaat al een map met de naam %s"
+
+msgid "Folder “%s” created"
+msgstr "Map “%s” aangemaakt"
+
+msgid "%s apps"
+msgstr "%s apps"
+
+msgid "Moved to “%s”"
+msgstr "Verplaatst naar “%s”"
+
+msgid "New folder…"
+msgstr "Nieuwe map…"
+
+msgid "Add %s to"
+msgstr "Voeg %s toe aan"
+
+msgid "Rename folder"
+msgstr "De naam van de map wijzigen"
+
+msgid "That name is taken"
+msgstr "Die naam is al bezet"
+
+msgid "Remove the folder “%s”?"
+msgstr "Verwijder de map “%s”?"
+
+msgid "Remove folder"
+msgstr "Verwijder de map"
+
+msgid "Its apps go back to the Apps page; nothing is uninstalled."
+msgstr "De apps gaan terug naar de pagina Apps."
+
+msgid "Tap the apps for the folder first"
+msgstr "Tik eerst op de apps voor de map"
+
+msgid "in “%s”"
+msgstr "in “%s”"
+
+msgid "Tick the apps that belong in this folder"
+msgstr "Vink de apps aan die in deze map horen"
+
+msgid "Take out of “%s”"
+msgstr "Uit “%s” halen"
+
+msgid "Remove…"
+msgstr "Verwijderen…"
+
+msgid "Uninstall it (you can keep its data)"
+msgstr "Verwijder het (u kunt de gegevens behouden)"
+
+msgid "Move"
+msgstr "Verplaatsen"
+
+msgid "Folder"
+msgstr "Map"
+
+msgid "Version %s"
+msgstr "Versie %s"
+
+msgid "built in"
+msgstr "ingebouwd"
+
+msgid "Folder · %d app%s"
+msgstr "Map · %d app%s"
+
+msgid "Add apps"
+msgstr "Apps toevoegen"
+
+msgid "Rename"
+msgstr "Naam wijzigen"
+
+msgid "The apps go back to the main page"
+msgstr ""
+
+msgid "Several: on"
+msgstr "Verschillende: aan"
+
+msgid "Several: off"
+msgstr "Verschillende: uit"
+
+msgid "Tap an app to move it"
+msgstr "Tik op een app om deze te verplaatsen"
+
+msgid "%s lifted"
+msgid_plural "%s lifted"
+msgstr[0] "%s opgeheven"
+msgstr[1] "%s opgeheven"
+
+msgid "Tap its new place"
+msgstr "Tik op de nieuwe plaats"
+
+msgid "Large"
+msgstr "Groot"
+
+msgid "Medium"
+msgstr "Gemiddeld"
+
+msgid "Small"
+msgstr "Klein"
+
+msgid "Size: %s"
+msgstr "Maat: %s"
+
+msgid "Names: on"
+msgstr "Namen: op"
+
+msgid "Names: off"
+msgstr "Namen: off"
+
+msgid "Now tap where they should go"
+msgstr "Tik nu op waar ze naartoe moeten"
+
+msgid "No apps installed"
+msgstr "Geen apps geïnstalleerd"
+
+msgid "Get apps in the App Store, or copy app packages (.gxa files) into %s on the SD card."
+msgstr "Download apps in de App Store of kopieer app-pakketten (.gxa-bestanden) naar %s op de SD-kaart."
+
+msgid "Apps"
+msgstr "Apps"
+
+msgid "This folder is empty. Tap + to add apps."
+msgstr "Deze map is leeg. Tik op + om apps toe te voegen."
+
+msgid "This folder is empty. Hold an app on the Apps page and choose “Add to folder”."
+msgstr "Deze map is leeg. Houd een app op de pagina Apps ingedrukt en kies “Toevoegen aan map”."
+
+msgid "App list updated"
+msgstr "De lijst met apps is bijgewerkt"
+
+msgid "Hidden"
+msgstr "Verborgen"
+
+msgid "Left to right, as in the top bar above. Switch an item off to hide it; ‹ and › move it. \"You\" is your picture: tap it in the top bar to switch user, lock the reader or change your picture."
+msgstr "Van links naar rechts, zoals in de bovenste balk hierboven. Schakel een item uit om het te verbergen; ‹ en › verplaats het. \"Jij\" is jouw foto: tik erop in de bovenste balk om van gebruiker te wisselen, de lezer te vergrendelen of je foto te wijzigen."
+
+msgid "Shown"
+msgstr "Getoond"
+
+msgid "The time. Tap: the calendar"
+msgstr "De tijd. Tik op: de agenda"
+
+msgid "The day and month. Tap: the calendar"
+msgstr "De dag en de maand. Tik op: de agenda"
+
+msgid "Tap for your notifications"
+msgstr "Tik op voor uw meldingen"
+
+msgid "Tap: on or off. Hold: networks"
+msgstr "Tik: aan of uit. Houdt vast: netwerken"
+
+msgid "Tap: brightness and colour"
+msgstr "Tik op: helderheid en kleur"
+
+msgid "Tap: level and time left"
+msgstr "Tik op: level en tijd over"
+
+msgid "Your picture: switch user, lock, change picture"
+msgstr "Uw foto: gebruiker wisselen, vergrendelen, foto wijzigen"
+
+msgid "Back to the usual top bar"
+msgstr "Terug naar de gebruikelijke bovenste balk"
+
+msgid "Top bar"
+msgstr "Bovenste bar"
+
+msgid "Library"
+msgstr "Bibliotheek"
+
+msgid "Reading"
+msgstr "Lezen"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Left to right, as at the bottom of the home screen. Settings always stays (so you can come back here). Add your favourite apps: a tap on them in the bar opens them. At most 6."
+msgstr "Van links naar rechts, zoals onderaan het startscherm. Instellingen blijven altijd behouden (dus je kunt hier terugkomen). Voeg je favoriete apps toe: tik erop in de balk om ze te openen. Hooguit 6."
+
+msgid "App"
+msgstr "App"
+
+msgid "Section of the home screen"
+msgstr "Deel van het startscherm"
+
+msgid "Settings stays in the bar"
+msgstr "Instellingen blijft in de balk"
+
+msgid "+ Add an app"
+msgstr "+ Voeg een app toe"
+
+msgid "No more apps to add"
+msgstr "Geen apps meer om toe te voegen"
+
+msgid "Add to the bar"
+msgstr "Voeg toe aan de bar"
+
+msgid "Back to the usual bar"
+msgstr "Terug naar de gebruikelijke bar"
+
+msgid "Home screen bar"
+msgstr "Startschermbalk"
+
+msgid "A picture behind your apps on the home screen. It is lightened so the names stay readable; on E Ink a calm picture with few details works best."
+msgstr "Een afbeelding achter je apps op het startscherm. Het is lichter gemaakt zodat de namen leesbaar blijven."
+
+msgid "%s %% lighter"
+msgstr "%s%% lichter"
+
+msgid "Darker"
+msgstr "Donkerder"
+
+msgid "Lighter"
+msgstr "Aansteker"
+
+msgid "Choose another picture"
+msgstr "Kies een andere afbeelding"
+
+msgid "Wallpaper"
+msgstr "Achtergrond"
+
+msgid "Cannot open that picture"
+msgstr "Kan die afbeelding niet openen"
+
+msgid "Could not save the wallpaper"
+msgstr "Kan de achtergrond niet opslaan"
+
+msgid "Wallpaper set: see it under Apps"
+msgstr "Achtergrondset: zie het onder Apps"
+
+msgid "No wallpaper"
+msgstr "Geen achtergrond"
+
+msgid "Sleep screen"
+msgstr "Slaapscherm"
+
+msgid "While the reader sleeps (unless Settings > Power keeps the current page)."
+msgstr "Terwijl de lezer in slaapstand staat (tenzij Instellingen > Energie de huidige pagina behoudt)."
+
+msgid "Power-off screen"
+msgstr "Het scherm wordt uitgeschakeld"
+
+msgid "Stays on the screen after powering off: E Ink needs no power to keep it."
+msgstr "Blijft op het scherm staan na uitschakelen: E Ink heeft geen stroom nodig om op het scherm te blijven staan."
+
+msgid "Restart screen"
+msgstr "Het scherm opnieuw opstarten"
+
+msgid "While GlyphexOS restarts."
+msgstr "Terwijl GlyphexOS opnieuw wordt opgestart."
+
+msgid "Lock screen"
+msgstr "Vergrendelscherm"
+
+msgid "The picture goes behind the PIN or password (lightened); the text shows under the date, e.g. who to call if it is found."
+msgstr "De afbeelding gaat achter de pincode of het wachtwoord (verlicht); de tekst wordt onder de datum weergegeven, bijvoorbeeld wie te bellen als deze is gevonden."
+
+msgid "Your own picture and text on each screen. A picture fills the screen; the text shows on a card over it, or alone in the middle. These pictures are not encrypted: they show before an encrypted home folder is open."
+msgstr "Je eigen afbeelding en tekst op elk scherm, met je eigen tekst. Een afbeelding vult het scherm; de tekst wordt op een kaart erboven of alleen in het midden weergegeven. Deze foto's zijn niet versleuteld: ze worden weergegeven voordat een gecodeerde homemap wordt geopend."
+
+msgid "Picture"
+msgstr "Afbeelding"
+
+msgid "None (the usual screen)"
+msgstr "Geen (het gebruikelijke scherm)"
+
+msgid "Change"
+msgstr "Wijzigen"
+
+msgid "Choose"
+msgstr "Kiezen"
+
+msgid "Picture set"
+msgstr "Foto set"
+
+msgid "None"
+msgstr "Geen"
+
+msgid "Edit"
+msgstr "Bewerken"
+
+msgid "%s: text"
+msgstr "%s: tekst"
+
+msgid "If found, please call …"
+msgstr "Als u het gevonden hebt, bel dan…"
+
+msgid "Your text"
+msgstr "Uw tekst"
+
+msgid "Clear"
+msgstr "Wissen"
+
+msgid "Screens"
+msgstr "Schermen"
+
+msgid "All books"
+msgstr "Alle boeken"
+
+msgid "Books"
+msgstr "Boeken"
+
+msgid "Comics"
+msgstr "Strips"
+
+msgid "Reading now"
+msgstr "Nu aan het lezen"
+
+msgid "Not started"
+msgstr "Niet gestart"
+
+msgid "Finished"
+msgstr "Uit"
+
+msgid "Recently added"
+msgstr "Recent toegevoegd"
+
+msgid "Series"
+msgstr "Reeks"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Author"
+msgstr "Auteur"
+
+msgid "Added"
+msgstr "Toegevoegd"
+
+msgid "Progress"
+msgstr "Vooruitgang"
+
+msgid "My order"
+msgstr "Mijn bestelling"
+
+msgid "%s chapter"
+msgid_plural "%s chapters"
+msgstr[0] "%s hoofdstuk"
+msgstr[1] "%s hoofdstukken"
+
+msgid "Finished%s"
+msgstr "%s voltooid"
+
+msgid "%s%% read"
+msgstr "%s%% gelezen"
+
+msgid "Page %s of %s"
+msgstr "Pagina %s van %s"
+
+msgid "New"
+msgstr "Nieuw"
+
+msgid "All read"
+msgstr "Allemaal gelezen"
+
+msgid "%s of %s read"
+msgstr "%s van %s gelezen"
+
+msgid "%s · next: %s"
+msgstr "%s · volgende: %s"
+
+msgid "%s volume"
+msgid_plural "%s volumes"
+msgstr[0] "%s volume"
+msgstr[1] "%s delen"
+
+msgid "Continue reading"
+msgstr "Lees verder"
+
+msgid "%s book  ›"
+msgid_plural "%s books  ›"
+msgstr[0] "%s boek ›"
+msgstr[1] "%s boeken ›"
+
+msgid "Cannot open this file"
+msgstr "Kan dit bestand niet openen"
+
+msgid "by %s"
+msgstr "door %s"
+
+msgid "Series: %s%s"
+msgstr "Reeks: %s%s"
+
+msgid "Format: %s, %s"
+msgstr "Formaat: %s, %s"
+
+msgid "Year: %s"
+msgstr "Jaar: %s"
+
+msgid "Reading time: %d h %02d min"
+msgstr "Leestijd: %d u %02d min"
+
+msgid "Collections: %s"
+msgstr "Collecties: %s"
+
+msgid "File: %s"
+msgstr "Bestand: %s"
+
+msgid "No reading manager can open this file"
+msgstr "Geen enkele leesmanager kan dit bestand openen"
+
+msgid " (default)"
+msgstr " (standaard)"
+
+msgid "Open with"
+msgstr "Openen met"
+
+msgid "Reading managers that open %s files. Choose per format in Settings > Reading managers."
+msgstr "Leesmanagers die %s-bestanden openen. Kies per formaat in Instellingen > Leesmanagers."
+
+msgid "Removed from Favourites"
+msgstr "Uit favorieten verwijderd"
+
+msgid "Added to Favourites"
+msgstr "Toegevoegd aan Favorieten"
+
+msgid "%s added to Favourites"
+msgstr "%s toegevoegd aan Favorieten"
+
+msgid "New collection"
+msgstr "Nieuwe collectie"
+
+msgid "Name, e.g. To read, Summer, Classics"
+msgstr "Naam, bijv. Om te lezen, Zomer, Klassiekers"
+
+msgid "There is already a collection called %s"
+msgstr "Er bestaat al een collectie met de naam %s"
+
+msgid "Collection “%s” created"
+msgstr "Verzameling “%s” aangemaakt"
+
+msgid "Already in “%s”"
+msgstr "Al in “%s”"
+
+msgid "Added to “%s”"
+msgstr "Toegevoegd aan “%s”"
+
+msgid "%s added to “%s”"
+msgstr "%s toegevoegd aan “%s”"
+
+msgid "already in it"
+msgstr "ik zit er al in"
+
+msgid "New collection…"
+msgstr "Nieuwe collectie…"
+
+msgid "Add to collection"
+msgstr "Voeg toe aan de collectie"
+
+msgid "%s files"
+msgstr "%s-bestanden"
+
+msgid "Delete %s?"
+msgstr "%s verwijderen?"
+
+msgid "The file%s deleted from the card and cannot be brought back. Your highlights and notes stay in the Notes folder.%s"
+msgstr ""
+
+msgid " is"
+msgstr " is"
+
+msgid "s are"
+msgstr "s are"
+
+msgid "Delete"
+msgstr "Verwijderen"
+
+msgid "Deleted"
+msgstr "Verwijderd"
+
+msgid "%s files deleted"
+msgstr "%s bestanden verwijderd"
+
+msgid "%s could not be deleted"
+msgstr "%s kon niet worden verwijderd"
+
+msgid "Remove from “%s”"
+msgstr "Verwijderen uit “%s”"
+
+msgid "Move in this collection…"
+msgstr "Beweeg in deze collectie…"
+
+msgid "Move in “%s”"
+msgstr "Verplaats in “%s”"
+
+msgid "To the top"
+msgstr "Naar de top"
+
+msgid "Up one"
+msgstr "Eentje omhoog"
+
+msgid "Down one"
+msgstr "Eén neer"
+
+msgid "To the bottom"
+msgstr "Naar de bodem"
+
+msgid "%s read"
+msgstr "%s gelezen"
+
+msgid "not started"
+msgstr "niet gestart"
+
+msgid "Open with…"
+msgstr "Openen met…"
+
+msgid "Mark as unread"
+msgstr "Markeer als ongelezen"
+
+msgid "Mark as finished"
+msgstr "Markeer als klaar"
+
+msgid "Start over"
+msgstr "Opnieuw beginnen"
+
+msgid "Select several…"
+msgstr "Selecteer meerdere…"
+
+msgid "Delete…"
+msgstr "Verwijderen…"
+
+msgid "Continue"
+msgstr "Doorgaan"
+
+msgid "Read"
+msgstr "Lezen"
+
+msgid "Collection"
+msgstr "Verzameling"
+
+msgid "Mark all as finished"
+msgstr "Markeer alles als klaar"
+
+msgid "Mark all as unread"
+msgstr "Alles als ongelezen markeren"
+
+msgid "Delete the whole series…"
+msgstr "Verwijder de hele serie…"
+
+msgid "Series · %d book%s · %d finished"
+msgstr "Reeks · %d boek%s · %d voltooid"
+
+msgid "All of them"
+msgstr "Allemaal"
+
+msgid "One row"
+msgstr "Eén rij"
+
+msgid "Two rows"
+msgstr "Twee rijen"
+
+msgid "Three rows"
+msgstr "Drie rijen"
+
+msgid "A category you name yourself and fill with books"
+msgstr "Een categorie die je zelf benoemt en vult met boeken, zoals ik het noem"
+
+msgid "Add a category"
+msgstr "Voeg een categorie toe"
+
+msgid "Categories"
+msgstr "Categorieën"
+
+msgid "Top to bottom, as in the library"
+msgstr "Van boven naar beneden, zoals in de bibliotheek"
+
+msgid "Add"
+msgstr "Toevoegen"
+
+msgid "Move up"
+msgstr "Ga omhoog"
+
+msgid "Move down"
+msgstr "Ga naar beneden"
+
+msgid "Take it out of the library page"
+msgstr "Haal het uit de bibliotheekpagina"
+
+msgid "How much of it the library page shows"
+msgstr "Hoeveel ervan de bibliotheekpagina laat zien"
+
+msgid "On"
+msgstr "Aan"
+
+msgid "Off"
+msgstr "Uit"
+
+msgid "Covers"
+msgstr "Omslagen"
+
+msgid "List"
+msgstr "Lijst"
+
+msgid "Grid"
+msgstr "Raster"
+
+msgid "Shelves"
+msgstr "Planken"
+
+msgid "Layout"
+msgstr "Indeling"
+
+msgid "How the library looks"
+msgstr "Hoe de bibliotheek eruit ziet"
+
+msgid "Covers side by side: what you are reading first, then your categories"
+msgstr "Omslagen naast elkaar: wat je eerst leest, dan je categorieën"
+
+msgid "One book per line with its details"
+msgstr "Eén boek per regel met de details, één boek per regel met de details"
+
+msgid "One section at a time, as large covers"
+msgstr "Een sectie tegelijk, als grote covers"
+
+msgid "One row of covers for each section and collection"
+msgstr "Eén rij omslagen voor elke afdeling en collectie, één rij omslagen voor elke sectie en collectie"
+
+msgid "What is shown, in which order, and how many rows"
+msgstr "Wat wordt er getoond, in welke volgorde en hoeveel rijen"
+
+msgid "Cover size"
+msgstr "Omslagformaat"
+
+msgid "%d side by side"
+msgstr "%d naast elkaar"
+
+msgid "Smaller covers fit more books on a page"
+msgstr ""
+
+msgid "Very large"
+msgstr "Zeer groot"
+
+msgid "3 side by side"
+msgstr "3 naast elkaar"
+
+msgid "Larger"
+msgstr "Groter"
+
+msgid "4 side by side"
+msgstr "4 naast elkaar"
+
+msgid "5 side by side"
+msgstr "5 naast elkaar"
+
+msgid "6 side by side"
+msgstr "6 naast elkaar"
+
+msgid "8 side by side"
+msgstr "8 naast elkaar"
+
+msgid "Titles"
+msgstr "Titels"
+
+msgid "%s line"
+msgid_plural "%s lines"
+msgstr[0] "%s regel"
+msgstr[1] "%s lijnen"
+
+msgid "Under the covers"
+msgstr "Onder de dekens"
+
+msgid "Under the title"
+msgstr "Onder de titel"
+
+msgid "Year"
+msgstr "Jaar"
+
+msgid "The year the book came out"
+msgstr "Het jaar waarin het boek verscheen"
+
+msgid "File type"
+msgstr "Bestandstype"
+
+msgid "EPUB, PDF, CBZ and so on"
+msgstr "EPUB, PDF, CBZ enzovoort"
+
+msgid "Each book once"
+msgstr "Elk boek een keer"
+
+msgid "A book you are reading is not shown again further down"
+msgstr "Een boek dat je aan het lezen bent, wordt niet verderop weergegeven"
+
+msgid "Author and format"
+msgstr "Auteur en formaat"
+
+msgid "The second line under titles"
+msgstr "De tweede regel onder de titels"
+
+msgid "Series as one entry"
+msgstr "Serie als één inzending"
+
+msgid "Off: every book of a series on its own"
+msgstr "Uit: elk boek van een serie op zich, dus niet alle boeken tegelijk"
+
+msgid "Reading progress"
+msgstr "Voortgang lezen"
+
+msgid "Progress bars on covers and rows"
+msgstr "Voortgangsbalken op deksel en rijen"
+
+msgid "Collections"
+msgstr "Verzamelingen"
+
+msgid "Create, rename, order and delete your own categories"
+msgstr "Je kunt je eigen categorieën aanmaken, hernoemen, sorteren en verwijderen"
+
+msgid "Screen orientation"
+msgstr "Schermrichting"
+
+msgid "Upside down"
+msgstr "Ondersteboven"
+
+msgid "Normal"
+msgstr "Normaal"
+
+msgid "For every screen (Settings > Display & light)"
+msgstr "Voor elk scherm (Instellingen > Beeldscherm en verlichting)"
+
+msgid "Portrait"
+msgstr "Portret"
+
+msgid "Portrait, upside down"
+msgstr "Portret, ondersteboven"
+
+msgid "Cannot change the orientation"
+msgstr "Kan de oriëntatie niet wijzigen"
+
+msgid "Library view"
+msgstr "Bibliotheekweergave"
+
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] "%s vermelding"
+msgstr[1] "%s inzendingen"
+
+msgid "Show it"
+msgstr "Laat het zien"
+
+msgid "Rename…"
+msgstr "Naam wijzigen…"
+
+msgid "Rename collection"
+msgstr "Verander de naam van de collectie"
+
+msgid "Delete collection…"
+msgstr "Verzameling verwijderen…"
+
+msgid "Delete “%s”?"
+msgstr "“%s” verwijderen?"
+
+msgid "Only the collection goes; the books stay in your library."
+msgstr "Alleen de collectie gaat mee, de boeken blijven in uw bibliotheek."
+
+msgid "No collections yet. Collections are sections you name yourself: tap New, or hold a book and choose “Add to collection”."
+msgstr "Nog geen collecties. Verzamelingen zijn secties die je zelf een naam geeft: tik op Nieuw, of houd een boek vast en kies “Toevoegen aan verzameling”."
+
+msgid "My books"
+msgstr "Mijn boeken"
+
+msgid "Shown now"
+msgstr "Nu te zien"
+
+msgid "All categories on one page"
+msgstr "Alle categorieën op één pagina"
+
+msgid "Collection · %s%s"
+msgstr ""
+
+msgid " · shown now"
+msgstr " · nu getoond"
+
+msgid "Manage collections…"
+msgstr "Verzamelingen beheren…"
+
+msgid "%s selected"
+msgstr "%s geselecteerd"
+
+msgid "Tap books to select them"
+msgstr "Tik op boeken om ze te selecteren"
+
+msgid "Current"
+msgstr "Huidig"
+
+msgid "Sort by"
+msgstr "Sorteer op"
+
+msgid "“%s” is empty"
+msgstr "“%s” is leeg"
+
+msgid "Hold a book or a series in the library and choose “Add to collection”, or select several and tap Collection."
+msgstr "Houd een boek of serie in de bibliotheek en kies 'Toevoegen aan collectie'."
+
+msgid "No favourites yet"
+msgstr "Nog geen favorieten"
+
+msgid "Hold a book or a series and choose “Add to Favourites”."
+msgstr "Houd een boek of serie vast en kies “Toevoegen aan favorieten” of “Toevoegen aan favorieten”."
+
+msgid "Nothing here"
+msgstr "Hier is niets"
+
+msgid "No entries in %s. Tap the section button to show another one."
+msgstr "Geen vermeldingen in %s. Tik op de sectieknop om een andere sectie te tonen."
+
+msgid "Your library is empty"
+msgstr "Je bibliotheek is leeg"
+
+msgid ""
+"Copy books, comics and documents into the Books folder (%s). EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML and RTF are supported.\n"
+"\n"
+"Put each series in its own folder and number the files: \"Dune/01 - Dune.epub\", \"Snow White/Chapter 04.5.cbz\"."
+msgstr ""
+"Kopieer boeken, strips en documenten naar de map Boeken (%s). Ondersteunde bestandsformaten zijn EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML en RTF.\n"
+"\n"
+"Zet elke serie in een eigen map en nummer de bestanden: \"Duin/01 - Duin.epub\", \"Sneeuwwitje/Hoofdstuk 04.5.cbz\"."
+
+msgid "All other books"
+msgstr "Alle andere boeken"
+
+msgid "%s · %s read"
+msgstr "%s · %s gelezen"
+
+msgid "Up next"
+msgstr "Als volgende"
+
+msgid "Start reading"
+msgstr "Begin met lezen"
+
+msgid "%d new, %d removed"
+msgstr "%d nieuwe, %d verwijderd"
+
+msgid "1 new file in your library"
+msgstr "1 nieuw bestand in je bibliotheek"
+
+msgid "%s new files in your library"
+msgstr "%s nieuwe bestanden in uw bibliotheek"
+
+msgid "1 file removed"
+msgstr "1 bestand verwijderd"
+
+msgid "%s files removed"
+msgstr "%s bestanden verwijderd"
+
+msgid "Library is up to date (%s"
+msgstr "De bibliotheek is up-to-date (%s"
+
+msgid "%s file)"
+msgid_plural "%s files)"
+msgstr[0] "%s bestand"
+msgstr[1] "%s bestanden"
+
+msgid "Networks"
+msgstr "Netwerken"
+
+msgid "The app stopped with an error"
+msgstr "De app is gestopt met een foutmelding"
+
+msgid "Everything"
+msgstr "Alles"
+
+msgid "Comics and manga"
+msgstr "Strips en manga"
+
+msgid "Ahead"
+msgstr "Vooruit"
+
+msgid "On track"
+msgstr "Op schema"
+
+msgid "Behind"
+msgstr "Achter"
+
+msgid "Upcoming"
+msgstr "Binnenkort"
+
+msgid "Ended"
+msgstr "Einde"
+
+msgid "In progress"
+msgstr "In uitvoering"
+
+msgid "Reading time"
+msgstr "Leestijd"
+
+msgid "Sessions"
+msgstr "Sessies"
+
+msgid "  ·  %s on average"
+msgstr "  ·  %s gemiddeld"
+
+msgid "Days with this book"
+msgstr "Ik heb een paar dagen met dit boek doorgebracht"
+
+msgid "Pages turned"
+msgstr "Bladzijden omgeschoven"
+
+msgid " of %s"
+msgstr " van %s"
+
+msgid "Reading speed"
+msgstr "Leessnelheid"
+
+msgid "%d words a minute"
+msgstr "%d woorden per minuut"
+
+msgid "after a few pages"
+msgstr "na een paar pagina's"
+
+msgid "%d pages an hour"
+msgstr "%d pagina's per uur"
+
+msgid "Longest session"
+msgstr "Langste sessie"
+
+msgid "Started"
+msgstr "Gestart"
+
+msgid "Last read"
+msgstr "Laatste keer gelezen"
+
+msgid "Took"
+msgstr "Ja"
+
+msgid "Time left to finish"
+msgstr "Tijd om af te maken"
+
+msgid "Words in the book"
+msgstr "Woorden in het boek"
+
+msgid "Minutes on each reading day"
+msgstr "Notulen van elke leesdag"
+
+msgid "Open the book"
+msgstr "Open het boek en lees het"
+
+msgid "Finished this day"
+msgstr "Deze dag klaar"
+
+msgid "  ·  %d%% to %d%%"
+msgstr "  ·  %d%% tot %d%%"
+
+msgid "You did not read on this day."
+msgstr "Je hebt deze dag niet gelezen, dus je bent er niet."
+
+msgid "Days read"
+msgstr "Dagen worden afgelezen"
+
+msgid "%d of %d"
+msgstr "%d van %d"
+
+msgid "Average per reading day"
+msgstr "Gemiddeld per leesdag"
+
+msgid "Pages"
+msgstr "Pagina's"
+
+msgid "Best day"
+msgstr "Beste dag"
+
+msgid "Books finished"
+msgstr "Boeken klaar"
+
+msgid "e.g. read 25 books in %s"
+msgstr ""
+
+msgid "a daily habit"
+msgstr "een dagelijkse gewoonte"
+
+msgid "New goal"
+msgstr "Nieuw doel"
+
+msgid "Target"
+msgstr "Doelwit"
+
+msgid "Save goal"
+msgstr "Doelpunt redden"
+
+msgid "TODAY"
+msgstr "VANDAAG"
+
+msgid "goal %d min"
+msgstr "goal %d min"
+
+msgid "STREAK"
+msgstr "REEKS"
+
+msgid "Longest: %s"
+msgstr "Langste: %s"
+
+msgid "Read today to keep it"
+msgstr "Lees het vandaag nog om het te behouden"
+
+msgid "This week"
+msgstr "Deze week"
+
+msgid "  ·  %s%d%% vs last week"
+msgstr "  ·  %s%d%% t.o.v. vorige week"
+
+msgid "%s of %s"
+msgstr "%s van %s"
+
+msgid "No reading goal yet"
+msgstr "Nog geen leesdoel"
+
+msgid "Tap to set one, like 25 books in %s."
+msgstr "Tik erop om er één in te stellen, bijvoorbeeld 25 boeken in %s."
+
+msgid "Week"
+msgstr "Week"
+
+msgid "Month"
+msgstr "Maand"
+
+msgid "All time"
+msgstr "Totaal"
+
+msgid "%s pages"
+msgstr "%s pagina's"
+
+msgid "%s left"
+msgstr "nog %s"
+
+msgid "%d days  ·  %s  ·  %s"
+msgstr "%d dagen  ·  %s  ·  %s"
+
+msgid "Less"
+msgstr "Minder"
+
+msgid "More"
+msgstr "Meer"
+
+msgid "book finished     tap a day or a month"
+msgstr "tik op een dag of maand"
+
+msgid "Set yourself a goal: a number of books, pages or hours in a year, books every month or minutes every day. GlyphexOS works out the pace you need and tells you whether you are on track."
+msgstr "Stel jezelf een doel: een aantal boeken, pagina's of uren per jaar, boeken per maand of minuten per dag. GlyphexOS berekent het tempo dat je nodig hebt en vertelt je of je op koers bent."
+
+msgid "%s of %s  (%d%%)"
+msgstr "%s van %s  (%d%%)"
+
+msgid "Delete this goal?"
+msgstr "Dit doel verwijderen?"
+
+msgid "Last 30 days"
+msgstr "Laatste 30 dagen"
+
+msgid "%s  ·  %s days"
+msgstr "%s  ·  %s dagen"
+
+msgid "Hours by month, %s"
+msgstr "Uren per maand, %s"
+
+msgid "Books finished by month"
+msgstr "Boeken per maand afgemaakt"
+
+msgid "When you read"
+msgstr "Als je leest"
+
+msgid "Weekdays"
+msgstr "Doordeweeks"
+
+msgid "Favourite time"
+msgstr "Favoriete tijd"
+
+msgid "Favourite day"
+msgstr "Favoriete dag"
+
+msgid "Reading speed, books"
+msgstr "Leessnelheid, boeken"
+
+msgid "Reading speed, comics"
+msgstr "Leessnelheid, strips"
+
+msgid "%d pages an hour  ·  %d s a page"
+msgstr "%d pagina's per uur  ·  %d is een pagina"
+
+msgid "Average book"
+msgstr "Gemiddeld boek"
+
+msgid "Average a day this year"
+msgstr "Gemiddeld een dag dit jaar"
+
+msgid "Days read this year"
+msgstr "Dagen lezen dit jaar"
+
+msgid "%d of %d (%d%%)"
+msgstr "%d van de %d (%d%%)"
+
+msgid "Your library"
+msgstr "Uw bibliotheek"
+
+msgid "Unread"
+msgstr "Ongelezen"
+
+msgid "Books in the library"
+msgstr "Boeken in de bibliotheek"
+
+msgid "By kind"
+msgstr "In natura"
+
+msgid "Manga"
+msgstr "Manga"
+
+msgid "Documents"
+msgstr "Documenten"
+
+msgid "%d finished of %d"
+msgstr "%d eindigde van de %d"
+
+msgid "Authors you read most"
+msgstr "Auteurs die je het meest leest"
+
+msgid "%s  ·  %d of %d read"
+msgstr "%s  ·  %d van %d gelezen"
+
+msgid "Records"
+msgstr "Records"
+
+msgid "Most reading in a day"
+msgstr "Meeste gelezen in een dag"
+
+msgid "Most pages in a day"
+msgstr "Meeste pagina's in een dag"
+
+msgid "Best month"
+msgstr "Beste maand"
+
+msgid "Longest streak"
+msgstr "Langste reeks"
+
+msgid "  ·  until %s"
+msgstr "  ·  tot %s"
+
+msgid "Current streak"
+msgstr "Huidige reeks"
+
+msgid "Fastest book"
+msgstr "Snelste boek"
+
+msgid "Reading days"
+msgstr "Leesdagen"
+
+msgid "Since"
+msgstr "Sinds"
+
+msgid "%d%%  ·  %s read%s"
+msgstr "%d%%  ·  %s leest%s"
+
+msgid "  ·  about %s left"
+msgstr "  ·  ongeveer %s over"
+
+msgid "reading"
+msgstr "lezen"
+
+msgid "finished"
+msgstr "klaar"
+
+msgid "Overview"
+msgstr "Overzicht"
+
+msgid "Calendar"
+msgstr "Agenda"
+
+msgid "Goals"
+msgstr "Doelen"
+
+msgid "Stats"
+msgstr "Statistieken"
+
+msgid "The books you read and finish appear here with their reading time."
+msgstr "De boeken die je hebt gelezen en afgemaakt, worden hier weergegeven met hun leestijd."
+
+msgid "Used by the reader (coming soon)."
+msgstr "Gebruikt door de lezer (binnenkort)."
+
+msgid "Takes effect after a restart."
+msgstr "Wordt van kracht na een herstart."
+
+msgid "Looking for new files…"
+msgstr "Op zoek naar nieuwe bestanden…"
+
+msgid "Library refreshed: %s"
+msgstr "Bibliotheek vernieuwd: %s"
+
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] "%s bestand"
+msgstr[1] "%s mappen"
+
+msgid "Atrium will close and the GlyphexOS boot menu opens."
+msgstr "Atrium wordt afgesloten en het GlyphexOS-opstartmenu wordt geopend."
+
+msgid "Are you sure?"
+msgstr "Weet je het zeker?"
+
+msgid "Not set"
+msgstr "Niet ingesteld"
+
+msgid "Leave empty for no password"
+msgstr "Laat leeg als u geen wachtwoord wilt"
+
+msgid " cleared"
+msgstr " vrijgegeven"
+
+msgid " saved"
+msgstr " opgeslagen"
+
+msgid "Looking for updates…"
+msgstr "Op zoek naar updates…"
+
+msgid "is downloaded and ready to install"
+msgstr "Het programma is gedownload en klaar om te installeren"
+
+msgid "is available"
+msgstr "is beschikbaar"
+
+msgid "GlyphexOS %s %s"
+msgstr "GlyphexOS %s %s"
+
+msgid "%sYou have GlyphexOS %s."
+msgstr "%sU hebt GlyphexOS %s."
+
+msgid "Later"
+msgstr "Later"
+
+msgid "Install…"
+msgstr "Installeren…"
+
+msgid "Update…"
+msgstr "Update…"
+
+msgid ""
+"\n"
+"\n"
+"App updates: %s (App Store > Updates)."
+msgstr ""
+"\n"
+"\n"
+"App-updates: %s (App Store > updates)."
+
+msgid "GlyphexOS is up to date"
+msgstr "GlyphexOS is up-to-date"
+
+msgid "You have the newest version, %s.%s"
+msgstr ""
+
+msgid "Could not look for updates"
+msgstr "Kan niet controleren op updates"
+
+msgid "Check Wi-Fi and try again."
+msgstr "Controleer Wi-Fi en probeer het opnieuw."
+
+msgid "%s settings"
+msgstr "%s instellingen"
+
+msgid "From the reading manager chosen above %s"
+msgstr "Van de hierboven gekozen leesmanager %s"
+
+msgid "Other"
+msgstr "Overige"
+
+msgid "%s choice"
+msgid_plural "%s choices"
+msgstr[0] "%s keuze"
+msgstr[1] "%s keuzes"
+
+msgid "Current: %s"
+msgstr "Current: %s"
+
+msgid "Your books (EPUB, MOBI, FB2, text). Delete what you have read, or keep them on a computer."
+msgstr "Uw boeken (EPUB, MOBI, FB2, tekst). Verwijder wat je hebt gelezen, of bewaar ze op een computer."
+
+msgid "Comics and manga (CBZ, CBR, folders of pictures). Pictures take a lot of space."
+msgstr "Strips en manga (CBZ, CBR, mappen met foto's). Foto's nemen veel ruimte in beslag."
+
+msgid "PDF and other page documents."
+msgstr "PDF en andere paginadocumenten."
+
+msgid "Your highlights, notes and their exports. Small, and worth keeping."
+msgstr "Uw markeringen, notities en de export daarvan. Klein, en het behouden waard."
+
+msgid "Pictures, screenshots and drawings."
+msgstr "Foto's, screenshots en tekeningen."
+
+msgid "Files apps downloaded (browser, chat, torrents) that are not in your library."
+msgstr "Bestanden apps gedownload (browser, chat, torrents) die niet in uw bibliotheek staan."
+
+msgid "The apps themselves. Built-in parts of GlyphexOS cannot be removed."
+msgstr "De apps zelf. Ingebouwde onderdelen van GlyphexOS kunnen niet worden verwijderd, dus ook niet de kernel."
+
+msgid "What apps keep: chat history, offline pages, settings. Clearing it resets the app."
+msgstr "Wat apps bewaren: chatgeschiedenis, offline pagina's, instellingen. Als u deze wist."
+
+msgid "Dictionaries you added, and the built-in English one."
+msgstr "De woordenboeken die je hebt toegevoegd, en het ingebouwde Engelse woordenboek, dat ook in de app zit."
+
+msgid "Fonts you added for reading."
+msgstr "Lettertypen die u hebt toegevoegd voor het lezen."
+
+msgid "Your reading sessions (calendar, streaks, time read). How long they are kept is a setting below."
+msgstr "Je leessessies (kalender, strepen, tijd gelezen). Hoe lang ze bewaard blijven is een instelling hieronder."
+
+msgid "Book covers, web pages and other files apps can make again. Safe to clear at any time."
+msgstr "Boekomslagen, webpagina's en andere bestanden die apps opnieuw kunnen maken. Veilig op elk moment te wissen."
+
+msgid "What the system writes about itself, to find problems. Limited by the log settings."
+msgstr "Wat het systeem over zichzelf schrijft, om problemen te vinden. Beperkt door de logbestandeninstellingen."
+
+msgid "A downloaded GlyphexOS update. Deleted after it is installed; it is downloaded again if needed."
+msgstr "Een gedownloade GlyphexOS-update. Wordt verwijderd nadat het is geïnstalleerd."
+
+msgid "GlyphexOS itself: programs, fonts, the built-in packages. Needed to start."
+msgstr "GlyphexOS zelf: programma's, lettertypen, de ingebouwde pakketten. Moest beginnen."
+
+msgid "The home folders of the other people using this reader."
+msgstr "De thuismappen van de andere mensen die deze lezer gebruiken."
+
+msgid "Everything else in your home folder."
+msgstr "Al het andere in je thuismap."
+
+msgid "%s used"
+msgstr "%s gebruikt"
+
+msgid "%s free of %s"
+msgstr "%s vrij van %s"
+
+msgid "%s · %s %% of the card"
+msgstr "%s · %s %% van de kaart"
+
+msgid "1 file"
+msgstr "1 bestand"
+
+msgid "app %s"
+msgstr "app %s"
+
+msgid "data %s"
+msgstr "gegevens %s"
+
+msgid "cache %s"
+msgstr "cache %s"
+
+msgid " · %s freed"
+msgstr " · %s bevrijd"
+
+msgid "Could not clean up: %s"
+msgstr "Kan niet opruimen: %s"
+
+msgid "Clear cache"
+msgstr "Cache wissen"
+
+msgid "%s · the app makes it again"
+msgstr "%s · de app maakt het opnieuw"
+
+msgid "Clear data…"
+msgstr "Gegevens wissen…"
+
+msgid "%s · settings, history, sign-ins"
+msgstr "%s · instellingen, geschiedenis, aanmeldingen"
+
+msgid "Clear the data of %s?"
+msgstr "Gegevens van %s wissen?"
+
+msgid "%s starts like new: its settings, history and sign-ins are deleted (%s). Your books and files elsewhere are not touched."
+msgstr "%s start als nieuw: de instellingen, geschiedenis en aanmeldingen worden verwijderd (%s). Uw boeken en bestanden elders worden niet aangeraakt, maar wel opgeslagen in de cloud."
+
+msgid "Clear data"
+msgstr "Duidelijke gegevens"
+
+msgid "Remove app…"
+msgstr "Verwijder app…"
+
+msgid "You can install it again from the App Store."
+msgstr "U kunt het opnieuw installeren vanuit de App Store, of"
+
+msgid "%s removed"
+msgstr "%s verwijderd"
+
+msgid "App %s · data %s · cache %s"
+msgstr "App %s · gegevens %s · cache %s"
+
+msgid "Nothing to clean up"
+msgstr "Niets op te ruimen"
+
+msgid "It is deleted from the card (%s) and cannot be brought back."
+msgstr "Het is verwijderd van de kaart (%s) en kan niet worden hersteld."
+
+msgid "Could not delete it"
+msgstr "Kan het niet verwijderen"
+
+msgid "This cannot be deleted here"
+msgstr "Dit kan hier niet worden verwijderd"
+
+msgid "Clear caches"
+msgstr "Caches wissen"
+
+msgid "Delete old logs"
+msgstr "Verwijder oude logs"
+
+msgid "Delete old logs?"
+msgstr "Oude logs verwijderen?"
+
+msgid "The log of this start is kept. Logs help find problems if something goes wrong."
+msgstr "Het logboek van deze start wordt bijgehouden. Logboeken helpen problemen op te sporen als er iets mis gaat."
+
+msgid "Apply limits now"
+msgstr "Pas nu limieten toe"
+
+msgid "Limits applied"
+msgstr "Limieten van toepassing"
+
+msgid "Delete reading statistics…"
+msgstr "Leesstatistieken verwijderen…"
+
+msgid "Delete all reading statistics?"
+msgstr "Alle leesstatistieken verwijderen?"
+
+msgid "The reading calendar, streaks and time read start from zero. Books keep their progress and finished marks. This cannot be undone."
+msgstr "De leeskalender, strepen en tijdlezen beginnen vanaf nul. Boeken behouden hun voortgang en afgeronde cijfers. Dit kan niet ongedaan worden gemaakt."
+
+msgid "Delete the downloaded update"
+msgstr "Verwijder de gedownloade update"
+
+msgid "Apps, biggest first"
+msgstr "Apps, grootste eerst"
+
+msgid "Biggest files"
+msgstr "Grootste bestanden"
+
+msgid "Nothing to show."
+msgstr "Niets te laten zien."
+
+msgid "Measuring what is on the card…"
+msgstr "Meten wat er op de kaart staat…"
+
+msgid "What uses the space"
+msgstr "Wat gebruikt de ruimte"
+
+msgid "What is on the card"
+msgstr "Wat staat er op de kaart"
+
+msgid "Free up space"
+msgstr "Maak ruimte vrij"
+
+msgid "Clear caches (%s)"
+msgstr "Caches wissen (%s)"
+
+msgid "Old logs (%s)"
+msgstr "Oude logboeken (%s)"
+
+msgid "The log of this start is kept."
+msgstr "Het logboek van deze start wordt bijgehouden."
+
+msgid "Measured %d files and folders in %.1f s. Limits for logs and reading statistics are on the Storage page."
+msgstr "Gemeten %d bestanden en mappen in %.1f s. De limieten voor logs en leesstatistieken vindt u op de pagina Opslag."
+
+msgid "Measure again"
+msgstr "Meet opnieuw"
+
+msgid "No lock"
+msgstr "Geen slot"
+
+msgid "%s · home folder encrypted"
+msgstr "%s · thuismap versleuteld"
+
+msgid "%s · encryption not finished"
+msgstr "%s · versleuteling niet voltooid"
+
+msgid "Your %s"
+msgstr "Jouw %s"
+
+msgid "Your current %s"
+msgstr "Uw huidige %s"
+
+msgid "Too many tries. Wait %s s."
+msgstr "Te veel pogingen. Wacht %s s."
+
+msgid "That %s is not right"
+msgstr "Die %s klopt niet"
+
+msgid "4 to 12 digits on a number pad: quick"
+msgstr "4 tot 12 cijfers op een numeriek toetsenblok: snel"
+
+msgid "letters, digits and symbols: stronger"
+msgstr "letters, cijfers en symbolen: sterker"
+
+msgid "anyone can open the reader"
+msgstr "iedereen kan de reader openen"
+
+msgid "New lock"
+msgstr "Nieuw slot"
+
+msgid "Lock removed"
+msgstr "Vergrendeling verwijderd"
+
+msgid "New %s"
+msgstr "Nieuwe %s"
+
+msgid "Your %s is set"
+msgstr "Uw %s is ingesteld"
+
+msgid "Set a lock first"
+msgstr "Stel eerst een slot in"
+
+msgid "An encrypted home folder opens with your PIN or password. Set one first, then turn encryption on."
+msgstr "Er wordt een versleutelde startmap geopend met uw pincode of wachtwoord en de gebruiker kan deze map openen. Stel er eerst een in en schakel vervolgens de versleuteling in."
+
+msgid "Not now"
+msgstr "Niet nu"
+
+msgid "Set a lock"
+msgstr "Zet een slot op"
+
+msgid ""
+"Every file in your home folder (books, notes, app data) is encrypted with AES-256, in the gocryptfs format. Without your %s nobody can read them, not even with the card in a computer. On a computer you can open them with gocryptfs and your %s.\n"
+"\n"
+"If you forget it, your files are lost: write down the recovery key afterwards. %sIt takes a few minutes for a big library; keep the reader charged."
+msgstr ""
+
+msgid "A short PIN can be guessed by a computer: use 6 or more digits, or a password. "
+msgstr "Een korte pincode kan door een computer worden geraden: gebruik 6 of meer cijfers, of een wachtwoord. "
+
+msgid "Your files are decrypted and stored as normal files again. It takes a few minutes for a big library."
+msgstr "Uw bestanden worden gedecodeerd en weer opgeslagen als normale bestanden. Voor een grote bibliotheek duurt het een paar minuten, voor een kleine bibliotheek een paar minuten"
+
+msgid "Encrypt your home folder?"
+msgstr "Uw thuismap versleutelen?"
+
+msgid "Turn encryption off?"
+msgstr "Versleuteling uitschakelen?"
+
+msgid "Encrypt"
+msgstr "Versleutelen"
+
+msgid "Decrypt"
+msgstr "Ontcijferen"
+
+msgid "Recovery key"
+msgstr "Herstelsleutel"
+
+msgid ""
+"%s\n"
+"\n"
+"Write it down and keep it safe: with it your home folder opens even without your %s (on a computer: gocryptfs -masterkey=%s-… home/%s.crypt). Anyone with it can read your files."
+msgstr ""
+"%s\n"
+"\n"
+"Schrijf het op en bewaar het veilig: hiermee wordt uw thuismap geopend, zelfs zonder uw %s (op een computer: gocryptfs -masterkey=%s-… home/%s.crypt). Iedereen met een wachtwoord kan uw bestanden lezen en ze opslaan."
+
+msgid "Name of the new person"
+msgstr "Naam van de nieuwe persoon"
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Lock for %s"
+msgstr "Vergrendel voor %s"
+
+msgid "%s can use this reader now"
+msgstr "%s kan deze lezer nu gebruiken"
+
+msgid "%s has their own home folder (books, apps, notes) in /home/%s. Encryption can be turned on in their settings."
+msgstr "%s heeft zijn eigen thuismap (boeken, apps, notities) in /home/%s. Encryptie kan worden ingeschakeld in de instellingen van de VPN-provider."
+
+msgid "Stay"
+msgstr "Blijf"
+
+msgid "Switch to %s"
+msgstr "Schakel over naar %s"
+
+msgid "Users"
+msgstr "Gebruikers"
+
+msgid "You"
+msgstr "Jij"
+
+msgid " · first user"
+msgstr " · eerste gebruiker"
+
+msgid "Set a PIN or password"
+msgstr "Stel een pincode of wachtwoord in"
+
+msgid "Change PIN or password"
+msgstr "Wijzig pincode of wachtwoord"
+
+msgid "Asked when the reader starts and, if you want, after sleep"
+msgstr "Wordt gevraagd wanneer de lezer start en, als je wilt, na het slapen"
+
+msgid "Turn encryption off"
+msgstr "Schakel de versleuteling uit"
+
+msgid "Encrypt my home folder"
+msgstr "Mijn thuismap versleutelen"
+
+msgid "Your files are encrypted (AES-256, gocryptfs format)"
+msgstr "Uw bestanden worden versleuteld (AES-256, gocryptfs formaat)"
+
+msgid "Nobody can read your files without your PIN or password"
+msgstr "Niemand kan uw bestanden lezen zonder uw pincode of wachtwoord, dus zorg ervoor dat u uw bestanden veilig bewaart"
+
+msgid "Opens your files if you forget your PIN or password"
+msgstr ""
+
+msgid "Change my picture"
+msgstr "Mijn foto wijzigen"
+
+msgid "Shown on the lock screen, the list of users and the top bar"
+msgstr "Wordt weergegeven op het vergrendelingsscherm, de lijst met gebruikers en in de bovenste balk"
+
+msgid "Remove my picture"
+msgstr "Verwijder mijn foto"
+
+msgid "Your initial is shown instead"
+msgstr "In plaats daarvan wordt uw initialen weergegeven"
+
+msgid "Change my name"
+msgstr "Verander mijn naam"
+
+msgid "Your name"
+msgstr "Jouw naam"
+
+msgid "Show the lock screen"
+msgstr "Het vergrendelingsscherm weergeven"
+
+msgid "Other people"
+msgstr "Andere mensen"
+
+msgid "Change their picture"
+msgstr "Wijzig hun foto"
+
+msgid "%s's picture"
+msgstr "De foto van %s"
+
+msgid "Remove %s…"
+msgstr "Verwijder %s…"
+
+msgid "Deletes their home folder and everything in it"
+msgstr "Verwijdert de thuismap en alles wat daarin staat, inclusief alle bestanden"
+
+msgid "Their books, notes and app data are deleted from this reader. This cannot be undone."
+msgstr "Hun boeken, notities en app-gegevens worden van deze lezer verwijderd. Dit kan niet ongedaan worden gemaakt."
+
+msgid "%s · /home/%s"
+msgstr "%s · /home/%s"
+
+msgid "Switch"
+msgstr "Schakelaar"
+
+msgid "Only you use this reader. Add people so everyone has their own books, apps, notes and lock."
+msgstr "Alleen jij gebruikt deze lezer. Voeg mensen toe zodat iedereen zijn eigen boeken, apps, notities en slot heeft."
+
+msgid "+ Add a person"
+msgstr "+ Voeg een persoon toe"
+
+msgid "Name of this VPN"
+msgstr "Naam van deze VPN"
+
+msgid "This file cannot be used"
+msgstr "Dit bestand kan niet worden gebruikt"
+
+msgid "Delete the original file?"
+msgstr "Het originele bestand verwijderen?"
+
+msgid "Keep"
+msgstr "Hou het vol"
+
+msgid "It contains the secret key of your VPN. GlyphexOS has its own copy now."
+msgstr "Het bevat de geheime sleutel van uw VPN. GlyphexOS heeft nu een eigen kopie."
+
+msgid "Paste from the clipboard"
+msgstr "Plakken vanaf het klembord"
+
+msgid "My VPN"
+msgstr "Mijn VPN"
+
+msgid "No VPN file found"
+msgstr "Geen VPN-bestand gevonden"
+
+msgid "Download a WireGuard file (.conf) from your VPN provider or server and copy it into the VPN folder of the reader, over USB or Wi-Fi. Or copy its text on your computer with KDE Connect, then come back here."
+msgstr "Download een WireGuard-bestand (.conf) van uw VPN-provider of -server en kopieer het via USB of Wi-Fi naar de VPN-map van de lezer. Of kopieer de tekst op je computer met KDE Connect en kom hier terug."
+
+msgid "Add a VPN"
+msgstr "Voeg een VPN toe"
+
+msgid "WireGuard files (.conf)"
+msgstr "WireGuard-bestanden ("
+
+msgid "Connected"
+msgstr "Verbonden"
+
+msgid "Connecting…"
+msgstr "Verbinden…"
+
+msgid "%s  ·  your address there: %s"
+msgstr "%s  ·  uw adres daar: %s"
+
+msgid "It connects when one of your apps opens"
+msgstr ""
+
+msgid "It connects with Wi-Fi"
+msgstr "Het maakt verbinding met Wi-Fi"
+
+msgid "Choose below what should go through it"
+msgstr "Kies hieronder wat er doorheen moet"
+
+msgid "Disconnect"
+msgstr "Verbinding verbreken"
+
+msgid "Connect"
+msgstr "Verbinden"
+
+msgid "What goes through the VPN"
+msgstr "Wat gaat er door de VPN"
+
+msgid "Nothing"
+msgstr "Niets"
+
+msgid "The VPN is off"
+msgstr "De VPN is uitgeschakeld"
+
+msgid "Only the apps I choose"
+msgstr "Alleen de apps die ik zelf kies"
+
+msgid "Everything else uses Wi-Fi directly"
+msgstr "Al het andere werkt via wifi"
+
+msgid "Except devices in your own network"
+msgstr "Behalve apparaten in uw eigen netwerk"
+
+msgid "Add a VPN file first"
+msgstr "Voeg eerst een VPN-bestand toe"
+
+msgid "VPN files"
+msgstr "VPN-bestanden"
+
+msgid "In use"
+msgstr "In gebruik"
+
+msgid "Tap the switch to use it"
+msgstr "Tik op de schakelaar om deze te gebruiken"
+
+msgid "Remove “%s”?"
+msgstr "Verwijder “%s”?"
+
+msgid "Its secret key is deleted from this reader."
+msgstr "De geheime sleutel van deze lezer wordt van deze lezer verwijderd."
+
+msgid "GlyphexOS uses WireGuard, which most VPN providers offer (look for “WireGuard” or “router” downloads in your account), or your own server at home."
+msgstr "GlyphexOS maakt gebruik van WireGuard, dat de meeste VPN-providers aanbieden (zoek naar “WireGuard” of “router” downloads in uw account), of uw eigen server thuis."
+
+msgid "+ Add a VPN file"
+msgstr "+ Voeg een VPN-bestand toe"
+
+msgid "Apps that use it"
+msgstr "Apps die het gebruiken"
+
+msgid "How"
+msgstr "Hoe"
+
+msgid "Connect by itself"
+msgstr "Maak vanzelf verbinding"
+
+msgid "When a chosen app opens; off again a few minutes after it closes"
+msgstr "Wanneer een gekozen app wordt geopend; weer uit enkele minuten nadat deze is gesloten"
+
+msgid "As soon as Wi-Fi is there"
+msgstr "Zodra er wifi is"
+
+msgid "Never without the VPN"
+msgstr "Nooit zonder VPN"
+
+msgid "If the VPN is down, these apps get no internet instead of going around it"
+msgstr "Als de VPN uitvalt, krijgen deze apps geen internet in plaats van het te omzeilen"
+
+msgid "Could not connect"
+msgstr "Kan geen verbinding maken"
+
+msgid "The connection could not be started."
+msgstr "De verbinding kon niet worden gestart."
+
+msgid "%s networks are not supported yet. GlyphexOS connects to WPA2 networks (the most common kind) and open networks. Many routers can be set to “WPA2/WPA3 mixed” mode."
+msgstr "%s-netwerken worden nog niet ondersteund. GlyphexOS maakt verbinding met WPA2-netwerken (het meest voorkomende type) en open netwerken. Veel routers kunnen worden ingesteld op de “WPA2/WPA3 gemengde” modus."
+
+msgid "Enter the password of “%s”. It is saved on this Kobo, so you only type it once."
+msgstr "Voer het wachtwoord van “%s” in. Het wordt opgeslagen op deze Kobo, dus je typt het maar één keer in."
+
+msgid "Wi-Fi passwords have at least 8 characters"
+msgstr "Wi-Fi wachtwoorden hebben minimaal 8 tekens en zijn dus veilig"
+
+msgid "Forget “%s”?"
+msgstr "Vergeten “%s”?"
+
+msgid "The saved password is deleted and this Kobo stops connecting to it by itself."
+msgstr "Het opgeslagen wachtwoord wordt verwijderd en deze Kobo maakt niet langer vanzelf verbinding met het wachtwoord."
+
+msgid "Forget"
+msgstr "Vergeet het maar"
+
+msgid "“%s” forgotten"
+msgstr "“%s” vergeten"
+
+msgid "Address: %s"
+msgstr "Adres: %s"
+
+msgid "Router: %s"
+msgstr "Router: %s"
+
+msgid "Signal: %d %% (%d dBm), channel %d"
+msgstr "Signaal: %d %% (%d dBm), kanaal %d"
+
+msgid "Not in range right now."
+msgstr "Momenteel niet bereikbaar."
+
+msgid "Security: %s"
+msgstr "Beveiliging: %s"
+
+msgid "none (open network)"
+msgstr "geen (open netwerk)"
+
+msgid "Saved: connects automatically when in range."
+msgstr "Opgeslagen: maakt automatisch verbinding wanneer binnen bereik."
+
+msgid "Enter password again"
+msgstr "Voer het wachtwoord nogmaals in"
+
+msgid "Try again"
+msgstr "Opnieuw proberen"
+
+msgid "The connection failed."
+msgstr "De verbinding is mislukt."
+
+msgid "Connected%s"
+msgstr "Verbonden met %s"
+
+msgid "Connecting…%s"
+msgstr "Verbinding maken…%s"
+
+msgid "Could not connect: %s"
+msgstr "Kan geen verbinding maken: %s"
+
+msgid "Saved · not in range"
+msgstr "Opgeslagen · niet in bereik"
+
+msgid "Saved · connects automatically · tap to connect now"
+msgstr "Opgeslagen · verbindt automatisch · tik om nu te verbinden"
+
+msgid "%s · not supported yet"
+msgstr "%s · nog niet ondersteund"
+
+msgid "Needs a password"
+msgstr "Een wachtwoord is vereist"
+
+msgid "Open network (not encrypted)"
+msgstr "Open netwerk (niet versleuteld)"
+
+msgid "Already connecting to %s"
+msgstr "Er wordt al verbinding gemaakt met %s"
+
+msgid "Your networks"
+msgstr "Uw netwerken"
+
+msgid "Other networks"
+msgstr "Andere netwerken"
+
+msgid "Networks in range"
+msgstr "Netwerken binnen bereik"
+
+msgid "The list fills in after a few seconds."
+msgstr "De lijst wordt na een paar seconden gevuld, de lijst wordt gevuld."
+
+msgid "No other networks found"
+msgstr "Geen andere netwerken gevonden"
+
+msgid "No networks found"
+msgstr "Geen netwerken gevonden"
+
+msgid "Move closer to your router, then tap “Scan again”. Networks on 5 GHz only are not visible to this Kobo."
+msgstr "Ga dichter bij uw router staan en tik op “Opnieuw scannen”. Netwerken die alleen op 5 GHz werken, zijn niet zichtbaar voor deze Kobo, dus deze Kobo is niet geschikt voor"
+
+msgid "Scanning…"
+msgstr "Bezig met scannen…"
+
+msgid "Scan again"
+msgstr "Scan nogmaals"
+
+msgid "Hidden network…"
+msgstr "Verborgen netwerk…"
+
+msgid "Network name"
+msgstr "Netwerknaam"
+
+msgid "Name (SSID)"
+msgstr "Naam (SSID)"
+
+msgid "The exact name of a network that does not show up in the list."
+msgstr "De exacte naam van een netwerk dat niet in de lijst verschijnt."
+
+msgid "Does this network have a password?"
+msgstr "Heeft dit netwerk een wachtwoord?"
+
+msgid "No (open)"
+msgstr "Nee (open)"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "Last page in chapter"
+msgstr "Laatste pagina in hoofdstuk"
+
+msgid "%s page left in chapter"
+msgid_plural "%s pages left in chapter"
+msgstr[0] "%s pagina over in hoofdstuk"
+msgstr[1] "%s pagina's over in hoofdstuk"
+
+msgid "%d / %d in chapter"
+msgstr "%d / %d in hoofdstuk"
+
+msgid "1 min"
+msgstr "1 min"
+
+msgid "%s left in chapter"
+msgstr "%s over in hoofdstuk"
+
+msgid "%s left in book"
+msgstr "%s over in boek"
+
+msgid "You have finished %s."
+msgstr "Je bent klaar met %s."
+
+msgid "this book"
+msgstr "dit boek"
+
+msgid ""
+"%s\n"
+"\n"
+"Next in %s: %s%s"
+msgstr ""
+"%s\n"
+"\n"
+"Volgende in %s: %s%s"
+
+msgid "the series"
+msgstr "de serie"
+
+msgid "Read next"
+msgstr "Lees verder"
+
+msgid "Stay here"
+msgstr "Blijf hier"
+
+msgid "The end"
+msgstr "Het einde"
+
+msgid "This is the first page"
+msgstr "Dit is de eerste pagina"
+
+msgid "This page"
+msgstr "Deze pagina"
+
+msgid "Bookmark it or write a note about it."
+msgstr "Maak er een bladwijzer van of schrijf er een notitie over."
+
+msgid "Remove bookmark"
+msgstr "Verwijder bladwijzer"
+
+msgid "Tight"
+msgstr "Strak"
+
+msgid "Compact"
+msgstr "Compact"
+
+msgid "Relaxed"
+msgstr "Ontspannen"
+
+msgid "Loose"
+msgstr "Los"
+
+msgid "Double"
+msgstr "Dubbel"
+
+msgid "Light"
+msgstr "Licht"
+
+msgid "Dark"
+msgstr "Donker"
+
+msgid "Darkest"
+msgstr "Het donkerste"
+
+msgid "Size"
+msgstr "Grootte"
+
+msgid "%s pt"
+msgstr "%s voor"
+
+msgid "Darkness"
+msgstr "Duisternis"
+
+msgid "Line spacing"
+msgstr "Regelafstand"
+
+msgid "Justify"
+msgstr "Verantwoord"
+
+msgid "Hyphenation"
+msgstr "Afbreking"
+
+msgid "Publisher styles"
+msgstr "Publisher-stijlen"
+
+msgid "Dark mode"
+msgstr "Donkere modus"
+
+msgid "Font"
+msgstr "Lettertype"
+
+msgid "Margins"
+msgstr "Marges"
+
+msgid "Read right to left (manga)"
+msgstr "Lees van rechts naar links (manga)"
+
+msgid "Fit page width (scroll down)"
+msgstr "Aanpassen aan paginabreedte (scroll naar beneden)"
+
+msgid "Flash every page (no ghosting)"
+msgstr "Elke pagina flitsert (geen ghosting)"
+
+msgid "Trim white margins"
+msgstr "Snijd de witte randen bij"
+
+msgid "Page %d of %d  ·  %d%%"
+msgstr "Pagina %d van %d  ·  %d%%"
+
+msgid "%d%% read"
+msgstr "%d%% gelezen"
+
+msgid "Contents"
+msgstr "Inhoud"
+
+msgid "View"
+msgstr "Uitzicht"
+
+msgid "Look up"
+msgstr "Opzoeken"
+
+msgid "‹ Previous"
+msgstr "‹ Vorige"
+
+msgid "Timer"
+msgstr "Timer"
+
+msgid "Next ›"
+msgstr "Volgende ›"
+
+msgid "This is the first chapter"
+msgstr "Dit is het eerste hoofdstuk"
+
+msgid "No previous chapter"
+msgstr "Geen vorig hoofdstuk"
+
+msgid "This is the last chapter"
+msgstr "Dit is het laatste hoofdstuk"
+
+msgid "No next chapter"
+msgstr "Geen volgende hoofdstuk"
+
+msgid "Page %s"
+msgstr "Pagina %s"
+
+msgid "Chapters"
+msgstr "Hoofdstukken"
+
+msgid "Favourite chapters and chapter notes appear in Notes (here and in the Notes app)."
+msgstr "Favoriete hoofdstukken en hoofdstuknotities worden weergegeven in Notities (hier en in de app Notities)."
+
+msgid "Add note"
+msgstr "Notitie toevoegen"
+
+msgid "Cannot open this book"
+msgstr "Kan dit boek niet openen"
+
+msgid "Back to the library"
+msgstr "Terug naar de bibliotheek"
+
+msgid "Lectern is a reading manager: open a book from your library."
+msgstr "Lectern is een leesmanager: open een boek uit je bibliotheek, of kies een ander boek in de bibliotheek."
+
+msgid "Opening…"
+msgstr "Opening…"
+
+msgid "Bookmark removed"
+msgstr "Bladwijzer verwijderd"
+
+msgid "Page bookmarked"
+msgstr "De pagina is toegevoegd aan de favorieten"
+
+msgid ""
+"No dictionary is installed.\n"
+"\n"
+"Copy a StarDict dictionary (.ifo, .idx and .dict or .dict.dz files) into the Dictionaries folder on the SD card (/home/reader/Dictionaries) over USB or FTP. GlyphexOS images include the WordNet English dictionary."
+msgstr ""
+"Er is geen woordenboek geïnstalleerd.\n"
+"\n"
+"Kopieer een StarDict-woordenboek (.ifo, .idx en .dict of .dict.dz bestanden) naar de map Woordenboeken op de SD-kaart (/home/reader/Woordenboeken) via USB of FTP GlyphexOS images bevatten het WordNet Engels woordenboek."
+
+msgid "Next (%s/%s)"
+msgstr "Volgende (%s/%s)"
+
+msgid "Not found"
+msgstr "Niet gevonden"
+
+msgid "“%s” is not in %s.%s"
+msgstr ""
+
+msgid "your dictionaries"
+msgstr "uw woordenboeken"
+
+msgid ""
+"\n"
+"\n"
+"Similar words:\n"
+"%s"
+msgstr ""
+"\n"
+"\n"
+"Vergelijkbare woorden:\n"
+"%s"
+
+msgid "Search…"
+msgstr "Zoeken…"
+
+msgid "  ·  for “%s”"
+msgstr "  ·  voor “%s”"
+
+msgid "Look up a word"
+msgstr "Zoek een woord op"
+
+msgid "Word"
+msgstr "Woord"
+
+msgid "Write your note…"
+msgstr "Schrijf uw notitie…"
+
+msgid "Note saved"
+msgstr "Opmerking opgeslagen"
+
+msgid "Note removed"
+msgstr "Opmerking verwijderd"
+
+msgid "Note on this page"
+msgstr "Opmerking op deze pagina"
+
+msgid "Note on %s"
+msgstr "Opmerking over %s"
+
+msgid "this chapter"
+msgstr "dit hoofdstuk"
+
+msgid "Add a note"
+msgstr "Voeg een notitie toe"
+
+msgid "What is the note about?"
+msgstr "Waar gaat de brief over?"
+
+msgid "Removed from favourites"
+msgstr "Uit favorieten verwijderd"
+
+msgid "Chapter added to favourites"
+msgstr "Hoofdstuk toegevoegd aan favorieten"
+
+msgid "Drag, or tap another word, to select more"
+msgstr "Sleep of tik op een ander woord om meer te selecteren"
+
+msgid "%d words · drag or tap a word to change the end"
+msgstr "%d woorden · sleep of tik op een woord om het einde te wijzigen"
+
+msgid "Highlighted"
+msgstr "Gemarkeerd"
+
+msgid "Note on this passage"
+msgstr "Opmerking bij deze passage"
+
+msgid "Saved to favourites"
+msgstr "Opgeslagen in favorieten"
+
+msgid "Favourite highlight"
+msgstr "Favoriete hoogtepunt"
+
+msgid "Edit note"
+msgstr "Notitie bewerken"
+
+msgid "Unfavourite"
+msgstr "Ongeliefd"
+
+msgid "Starred"
+msgstr "Met sterren"
+
+msgid "Unstarred"
+msgstr "Zonder sterren"
+
+msgid "Highlight removed"
+msgstr "Markering verwijderd"
+
+msgid "All"
+msgstr "Alles"
+
+msgid "+ Add note"
+msgstr "+ Voeg notitie toe"
+
+msgid "Nothing saved in this book yet. Hold a word to highlight it, or tap “+ Add note”."
+msgstr "Nog niets opgeslagen in dit boek. Houd een woord ingedrukt om het te markeren, of tik op “+ Notitie toevoegen”."
+
+msgid "Favourite chapter: %s"
+msgstr "Favoriete hoofdstuk: %s"
+
+msgid "%s note%s"
+msgstr "%s opmerking%s"
+
+msgid "Favourite · "
+msgstr "Favoriet · "
+
+msgid "Go to"
+msgstr "Ga naar"
+
+msgid "This page cannot be shown: %s"
+msgstr "Deze pagina kan niet worden weergegeven: %s"
+
+msgid "Page layout"
+msgstr "Pagina-indeling"
+
+msgid "Status bar"
+msgstr "Statusbalk"
+
+msgid "Status bar at the bottom"
+msgstr "Statusbalk onderaan"
+
+msgid "A thin line under the text of every page. The menu covers it while it is open."
+msgstr "Een dunne lijn onder de tekst van elke pagina. Het menu bedekt het zolang het geopend is."
+
+msgid "Left"
+msgstr "Links"
+
+msgid "none=Nothing | clock=Time | battery=Battery icon | battery_pct=Battery icon and % | clock_battery=Time and battery | book_pct=Percent read | book_pages=Page 12 of 340 | book_pages_pct=Page 12 of 340 · 4% | chapter_left=Pages left in chapter | time_chapter=Time left in chapter | time_book=Time left in book | chapter_pages=Page 3 of 18 in chapter | chapter_title=Chapter title | book_title=Book title | wifi=Wi-Fi icon | light=Front light level"
+msgstr "none=Niets"
+
+msgid "Middle"
+msgstr "Midden"
+
+msgid "Right"
+msgstr "Juist"
+
+msgid "Top of the page"
+msgstr "Bovenkant van de pagina"
+
+msgid "none=Nothing | chapter_title=Chapter title | book_title=Book title | time_book=Time left in book | clock=Time | book_pct=Percent read | clock_battery=Time and battery"
+msgstr "none=Niets"
+
+msgid "Text size"
+msgstr "Tekstgrootte"
+
+msgid "small=Small | normal=Normal | large=Large"
+msgstr "small=Klein"
+
+msgid "Turning pages"
+msgstr "Het omslaan van pagina's"
+
+msgid "Highlights & notes"
+msgstr "Hoogtepunten & notities"
+
+msgid "Highlight style"
+msgstr "Accentueer de stijl"
+
+msgid "gray=Gray background | underline=Underline | box=Box around the text"
+msgstr "gray=Grijze achtergrond"
+
+msgid "Mark notes in the text"
+msgstr "Markeer aantekeningen in de tekst"
+
+msgid "A small note sign in the margin next to lines that have a note."
+msgstr "Een klein notitieteken in de marge naast regels die een noot hebben."
+
+msgid "Comics and PDF"
+msgstr "Strips en PDF"
+
+msgid "Flash every comic page"
+msgstr "Flash elke strippagina"
+
+msgid "A full refresh on every page turn: no ghosting in pictures, a little slower."
+msgstr "Een volledige verversing bij elke pagina: geen ghosting in foto's, iets langzamer."
+
+msgid "Trim white PDF margins"
+msgstr "Snijd witte PDF-marges bij"
+
+msgid "Usual length"
+msgstr "Gebruikelijke lengte"
+
+msgid "What the reading timer offers first (Timer in the menu while reading)."
+msgstr "Wat de leestimer eerst aanbiedt (Tijdopnemer in het menu tijdens het lezen) en wat de leestimer niet biedt."
+
+msgid "The picture on the banner that tells you the time is up."
+msgstr "De afbeelding op de banner die je vertelt dat de tijd om is, is weg."
+
+msgid "cat=Sleepy cat | moon=Moon and stars | tea=Cup of tea | worm=Bookworm | sun=Sunny day | plain=Plain"
+msgstr "kat=Slapende kat"
+
+msgid "The big words on the banner."
+msgstr "De grote woorden op de spandoek."
+
+msgid "Smaller words under the message. Leave empty for how long you read."
+msgstr "Kleinere woorden onder het bericht. Laat leeg voor hoe lang je leest."
+
+msgid "When the time is up, show the banner at the next page turn instead of in the middle of a page."
+msgstr "Als de tijd om is, laat je de banner dan zien bij de volgende paginaslag in plaats van midden op een pagina."
+
+msgid "Sleepy cat"
+msgstr "Slaperig kat"
+
+msgid "Moon and stars"
+msgstr "Maan en sterren"
+
+msgid "Cup of tea"
+msgstr "Een kopje thee"
+
+msgid "Bookworm"
+msgstr "Boekenworm"
+
+msgid "Sunny day"
+msgstr "Zonnige dag"
+
+msgid "Plain"
+msgstr "Eenvoudig"
+
+msgid "%s minute"
+msgid_plural "%s minutes"
+msgstr[0] "%s minuut"
+msgstr[1] "%s minuten"
+
+msgid " %s min"
+msgstr " %s min"
+
+msgid "Time for a break!"
+msgstr "Tijd voor een pauze!"
+
+msgid "You read for %s"
+msgstr "Je leest voor %s"
+
+msgid " page"
+msgstr " pagina"
+
+msgid " pages"
+msgstr ""
+
+msgid "5 more minutes"
+msgstr "Nog 5 minuten"
+
+msgid "Reading timer: %s"
+msgstr "Leestijd: %s"
+
+msgid "Reading timer stopped"
+msgstr "De leestimer is gestopt"
+
+msgid "Reading timer"
+msgstr "Leestijd"
+
+msgid "Running"
+msgstr "Hardlopen"
+
+msgid "Read for"
+msgstr "Lees voor"
+
+msgid "When the time is up a banner covers the page until you close it. The timer stops when you close the book or the Kobo goes to sleep."
+msgstr "Als de tijd om is, verschijnt er een banner op de pagina totdat u deze sluit. De timer stopt wanneer u het boek sluit of de Kobo in slaapstand gaat."
+
+msgid "Banner"
+msgstr "Banner"
+
+msgid "Message"
+msgstr "Bericht"
+
+msgid "Second line"
+msgstr "Tweede regel"
+
+msgid "How long you read"
+msgstr "Hoe lang je leest"
+
+msgid "Let me finish the page"
+msgstr "Laat me de pagina afmaken"
+
+msgid "Banner picture"
+msgstr "Banner afbeelding"
+
+msgid "Empty: how long you read"
+msgstr "Leeg: hoe lang je hebt gelezen"
+
+msgid "Stop timer"
+msgstr "Stop timer"
+
+msgid "Preview banner"
+msgstr "Voorbeeldbanner"
+
+msgid "Restart"
+msgstr "Opnieuw opstarten"
+
+msgid "How should it charge?"
+msgstr "Hoe moet het worden opgeladen?"
+
+msgid "A battery that is always charged to the top wears out sooner. If you can plug the reader in now and then, 80 % is the better choice. You can change it any time by tapping the battery at the top of the screen."
+msgstr "Een accu die altijd tot de bovenkant is opgeladen, slijt sneller. Als u de lezer af en toe kunt aansluiten, is 80% een betere keuze, maar. Je kunt het op elk moment wijzigen door bovenaan het scherm op de batterij te tikken."
+
+msgid "Up to 80 %"
+msgstr "Tot 80%"
+
+msgid "The battery stays good for more years"
+msgstr "De batterij blijft jarenlang goed, dus de accu gaat niet snel leeg"
+
+msgid "Up to 100 %"
+msgstr "Tot 100 %"
+
+msgid "The longest time between charges"
+msgstr "De langste tijd tussen het opladen"
+
+msgid "Welcome to GlyphexOS"
+msgstr "Welkom bij GlyphexOS"
+
+msgid "First, the front light. It is on so you can see what you are doing; switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
+msgstr "Eerst het voorlicht, de lamp aan de voorzijde. Het is aan zodat je kunt zien wat je doet. Je kunt het op elk moment wijzigen met de zon bovenaan het scherm."
+
+msgid "Colour"
+msgstr "Kleur"
+
+msgid "Cool (white)"
+msgstr "Koel (wit)"
+
+msgid "Warm (amber)"
+msgstr "Warm (oranje)"
+
+msgid "What is your name?"
+msgstr "Hoe heet je?"
+
+msgid "It is shown on the lock screen and in your settings. Your books, notes and apps are kept in a folder named after you, which you see when you copy books from a computer."
+msgstr "Het wordt weergegeven op het vergrendelingsscherm en in uw instellingen. Uw boeken, notities en apps worden bewaard in een map met uw naam."
+
+msgid "Tap to type your name"
+msgstr "Tik op om uw naam in te voeren"
+
+msgid "Folder: /home/%s"
+msgstr "Map: /home/%s"
+
+msgid "Change the folder name"
+msgstr "Wijzig de naam van de map"
+
+msgid "Folder name"
+msgstr "Naam van de map"
+
+msgid "reader"
+msgstr "lezer"
+
+msgid "Small letters and digits; '.', '-' and '_' too. No spaces."
+msgstr "Kleine letters en cijfers; ook '.', '-' en '_'. Geen spaties."
+
+msgid "Use small letters and digits (no spaces)"
+msgstr "Gebruik kleine letters en cijfers (geen spaties)"
+
+msgid "Lock your reader?"
+msgstr "Vergrendel je lezer?"
+
+msgid "Asked when the reader starts and, if you want, when it wakes up. Each person who uses this reader can have their own."
+msgstr "Gevraagd wanneer de lezer start en, als je wilt, wanneer hij wakker wordt. Iedereen die deze lezer gebruikt kan er eentje hebben, dus iedereen kan er eentje hebben."
+
+msgid "Choose a PIN"
+msgstr "Kies een pincode"
+
+msgid "Choose a password"
+msgstr "Kies een wachtwoord"
+
+msgid "4 to 12 digits (6 or more is safer)"
+msgstr "4 tot 12 cijfers (6 of meer is veiliger)"
+
+msgid "Anyone can open the reader"
+msgstr "Iedereen kan de reader openen"
+
+msgid "  ·  set"
+msgstr "  ·  sep"
+
+msgid "Digits on a round number pad, quick to type"
+msgstr "Cijfers op een rond cijferblok, snel te typen, met een lichte en zachte touch"
+
+msgid "Password%s"
+msgstr "Wachtwoord %s"
+
+msgid "Letters, digits and symbols: the strongest"
+msgstr "Letters, cijfers en symbolen: de sterkste"
+
+msgid "Your books, notes and app data are encrypted (AES-256, in the open gocryptfs format). Without your %s nobody can read them, not even with the card in a computer. On your own computer you can open them with gocryptfs and the same %s."
+msgstr "Uw boeken, notities en app-gegevens worden versleuteld (AES-256, in het open gocryptfs-formaat). Zonder uw %s kan niemand ze lezen, zelfs niet met de kaart in een computer. Op uw eigen computer kunt u ze openen met gocryptfs en hetzelfde %s."
+
+msgid "Encrypt it"
+msgstr "Versleutel het"
+
+msgid "Recommended with a lock. If you forget the %s, the files are lost: Settings shows a recovery key to write down."
+msgstr "Aanbevolen met slot. Als u de %s vergeet, gaan de bestanden verloren: Instellingen toont een herstelsleutel die u moet opschrijven."
+
+msgid "Do not encrypt"
+msgstr "Niet versleutelen"
+
+msgid "The lock keeps people out of the reader, but the files on the card stay readable"
+msgstr "Het slot houdt mensen buiten de lezer, maar de bestanden op de kaart blijven leesbaar"
+
+msgid "A short PIN can be guessed by a computer that has the card. Use 6 or more digits, or a password, for strong protection."
+msgstr "Een korte pincode kan worden geraadpleegd door een computer die de kaart heeft. Gebruik 6 of meer cijfers, of een wachtwoord voor een sterke bescherming."
+
+msgid "Where are you?"
+msgstr "Waar ben je?"
+
+msgid "The clock, reading statistics and alarms follow your time zone."
+msgstr "De klok, de statistieken en het alarm volgen uw tijdzone."
+
+msgid "Choose your city"
+msgstr "Kies uw stad"
+
+msgid "It is %s there now · tap to change"
+msgstr "Het is nu %s · tik om te wijzigen"
+
+msgid "Could not set the time zone: %s"
+msgstr "Kan de tijdzone niet instellen: %s"
+
+msgid "Region"
+msgstr "Regio"
+
+msgid "24-hour clock"
+msgstr "24-uurs klok"
+
+msgid "13:00 instead of 1:00 PM"
+msgstr "1:00 PM → 13:00"
+
+msgid "Update GlyphexOS automatically"
+msgstr "GlyphexOS automatisch bijwerken"
+
+msgid "Look for new versions and download them; you choose when to install"
+msgstr "Zoek naar nieuwe versies en download ze"
+
+msgid "Update apps automatically"
+msgstr "Apps automatisch bijwerken"
+
+msgid "App Store apps update by themselves"
+msgstr "App Store-apps worden vanzelf bijgewerkt"
+
+msgid "Connect to Wi-Fi"
+msgstr "Maak verbinding met Wi-Fi"
+
+msgid "Wi-Fi lets you get apps from the App Store and GlyphexOS updates, and some apps need it (Browser, Matrix chat, Downloads). It also lets you copy books from a computer over FTP. You can skip this and connect later in Settings > Wi-Fi & FTP; Wi-Fi off saves battery."
+msgstr "Met Wi-Fi kunt u apps uit de App Store en GlyphexOS-updates downloaden. U kunt ook boeken kopiëren van een computer via FTP.U kunt dit overslaan en later verbinding maken in Instellingen > Wi-Fi & FTP; Wi-Fi uitschakelen spaart batterij."
+
+msgid "Open network"
+msgstr "Open netwerk"
+
+msgid "The password of “%s”. It is saved on this Kobo."
+msgstr "Het wachtwoord van ‘%s’. Het is opgeslagen op deze Kobo."
+
+msgid "Skip"
+msgstr "Overslaan"
+
+msgid "Name: %s  (folder /home/%s)"
+msgstr "Naam: %s  (map /home/%s)"
+
+msgid "Lock: %s"
+msgstr "Slot: %s"
+
+msgid "none"
+msgstr "geen"
+
+msgid "Home folder: %s"
+msgstr "Home folder: %s"
+
+msgid "encrypted after you tap Start (a few seconds)"
+msgstr "nadat u op Start hebt getikt (een paar seconden), wordt uw bericht versleuteld"
+
+msgid "not encrypted"
+msgstr "niet gecodeerd"
+
+msgid "connected"
+msgstr "verbonden"
+
+msgid "not connected yet"
+msgstr "nog niet verbonden"
+
+msgid "Ready"
+msgstr "Klaar"
+
+msgid ""
+"Copy books into the Books folder from a computer (USB cable or FTP), or open the App Store for apps like the Browser, a dictionary, games or Hardcover.\n"
+"\n"
+"Press the power button briefly to let the reader sleep; hold it to switch it off."
+msgstr ""
+"Kopieer boeken vanaf een computer naar de map Boeken (USB-kabel of FTP) of open de App Store voor apps zoals de Browser, een woordenboek, spelletjes of Hardcover.\n"
+"\n"
+"Druk kort op de aan/uit-knop om de lezer in slaapstand te zetten."
+
+msgid "Could not finish"
+msgstr "Kan niet afmaken"
+
+msgid "Connect to Wi-Fi to see the apps (Settings > Wi-Fi & FTP)."
+msgstr "Maak verbinding met Wi-Fi om de apps te zien (Instellingen > Wi-Fi & FTP)."
+
+msgid "Offline: showing the apps from last time"
+msgstr "Offline: de apps van de vorige keer worden weergegeven"
+
+msgid "not reachable"
+msgstr "niet bereikbaar"
+
+msgid "Could not load the apps: %s"
+msgstr "Kan de apps niet laden: %s"
+
+msgid "%s is installed"
+msgstr "%s is geïnstalleerd"
+
+msgid "Could not install %s"
+msgstr "Kan %s niet installeren"
+
+msgid "Install from “%s”?"
+msgstr "Installeren vanuit “%s”?"
+
+msgid "%s comes from a source you added (%s), not from GlyphexOS. Apps run with the same rights as the built-in ones: only install apps from people you trust."
+msgstr "%s komt van een bron die u hebt toegevoegd (%s), niet van GlyphexOS. Apps worden uitgevoerd met dezelfde rechten als de ingebouwde apps: installeer alleen apps van mensen die u vertrouwt."
+
+msgid "Install"
+msgstr "Installeren"
+
+msgid "Connect to Wi-Fi first"
+msgstr "Maak eerst verbinding met wifi"
+
+msgid "This version of %s needs GlyphexOS %s or newer. Update GlyphexOS first (Settings > Updates)."
+msgstr "Voor deze versie van %s is GlyphexOS %s of hoger vereist. Werk GlyphexOS eerst bij (Instellingen > Updates)."
+
+msgid "with API level %s"
+msgstr "met API-niveau %s"
+
+msgid "%s needs %s: installing it too"
+msgstr "%s heeft %s nodig: het wordt ook geïnstalleerd"
+
+msgid "%s was updated to %s"
+msgstr "%s is bijgewerkt naar %s"
+
+msgid "From version %s."
+msgstr "Vanaf versie %s."
+
+msgid "%s app installed"
+msgid_plural "%s apps installed"
+msgstr[0] "%s app geïnstalleerd"
+msgstr[1] "%s apps geïnstalleerd"
+
+msgid "Waiting"
+msgstr "Wachten"
+
+msgid "The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you install it again, or delete it too."
+msgstr "De app is verwijderd van deze Kobo. Je kunt de gegevens (downloads, instellingen, chats) behouden voor het geval je het opnieuw installeert of je kunt het ook verwijderen."
+
+msgid "Remove app"
+msgstr "Verwijder app"
+
+msgid "From %s"
+msgstr "Van %s"
+
+msgid "“%s” (not from GlyphexOS)"
+msgstr "“%s” (niet van GlyphexOS)"
+
+msgid "Uses"
+msgstr "Gebruik"
+
+msgid "What's new in %s"
+msgstr "Wat is er nieuw in %s"
+
+msgid "Part of GlyphexOS: it is updated with the system and cannot be removed."
+msgstr "Onderdeel van GlyphexOS: wordt bijgewerkt met het systeem en kan niet worden verwijderd."
+
+msgid "Get  ·  %s"
+msgstr "Ophalen  ·  %s"
+
+msgid "Update"
+msgstr "Bijwerken"
+
+msgid "Installing…"
+msgstr "Installeren…"
+
+msgid "Get"
+msgstr "Ophalen"
+
+msgid "Built in"
+msgstr "Ingebouwd"
+
+msgid "  ·  %s available"
+msgstr "  ·  %s beschikbaar"
+
+msgid "needs a newer GlyphexOS"
+msgstr "een nieuwere GlyphexOS nodig"
+
+msgid "Not reachable: %s"
+msgstr "Niet bereikbaar: %s"
+
+msgid "Not loaded yet"
+msgstr "Nog niet geladen"
+
+msgid "GlyphexOS (official)"
+msgstr "GlyphexOS (officieel)"
+
+msgid "Turn off"
+msgstr "Zet het uit"
+
+msgid "Turn on"
+msgstr "Zet hem aan"
+
+msgid "Refresh"
+msgstr "Vernieuwen"
+
+msgid "Refreshing…"
+msgstr "Verfrissend…"
+
+msgid "About this source"
+msgstr "Over deze bron"
+
+msgid ""
+"\n"
+"\n"
+"Maintained by %s"
+msgstr ""
+"\n"
+"\n"
+"Onderhouden door %s"
+
+msgid "“%s” removed. Apps you installed from it stay."
+msgstr "“%s” verwijderd. Apps die je ervan hebt geïnstalleerd blijven."
+
+msgid "Add a source"
+msgstr "Voeg een bron toe"
+
+msgid "The address of an app repository (the folder with its index.ini), or a GitHub repository as owner/name."
+msgstr "Het adres van een app-repository (de map met de index.ini), of een GitHub-repository als eigenaar/naam."
+
+msgid "Sources must use https://"
+msgstr "Bronnen moeten https:// gebruiken"
+
+msgid "This source is already in the list"
+msgstr "Deze bron staat al in de lijst"
+
+msgid "Reading %sindex.ini…"
+msgstr "%sindex"
+
+msgid "Not an app repository"
+msgstr "Geen app-repository"
+
+msgid "Could not read %sindex.ini: %s"
+msgstr "Kan %sindex %s"
+
+msgid "No apps found"
+msgstr "Geen apps gevonden"
+
+msgid "%sindex.ini has no apps in the GlyphexOS format (docs/sdk/app-repositories.md)."
+msgstr "%sindex.ini bevat geen apps in het GlyphexOS-formaat (docs/sdk/app-repositories.md)."
+
+msgid "Add “%s”?"
+msgstr "“%s” toevoegen?"
+
+msgid ""
+"%s. %s\n"
+"\n"
+"Apps from added sources are not checked by GlyphexOS. Add only sources you trust."
+msgstr ""
+"%s. %s\n"
+"\n"
+"Apps van toegevoegde bronnen worden niet gecontroleerd door GlyphexOS.Voeg alleen bronnen toe die u vertrouwt.Voeg alleen bronnen toe die u vertrouwt."
+
+msgid "“%s” added"
+msgstr "“%s” toegevoegd"
+
+msgid "Sources"
+msgstr "Bronnen"
+
+msgid "Where apps come from"
+msgstr "Waar apps vandaan komen"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Writing"
+msgstr "Schrijven"
+
+msgid "Drawing"
+msgstr "Tekening"
+
+msgid "Games"
+msgstr "Spellen"
+
+msgid "Tools"
+msgstr "Hulpmiddelen"
+
+msgid "Faith"
+msgstr "Geloof"
+
+msgid "Category"
+msgstr "Categorie"
+
+msgid "Installed"
+msgstr "Geïnstalleerd"
+
+msgid "Updates"
+msgstr "Updates"
+
+msgid "Loading the apps…"
+msgstr "De apps worden geladen…"
+
+msgid "No apps found."
+msgstr "Geen apps gevonden."
+
+msgid "Nothing found for “%s”."
+msgstr "Niets gevonden voor “%s”."
+
+msgid "No apps in “%s”."
+msgstr "Geen apps in “%s”."
+
+msgid "Every app is up to date."
+msgstr "Elke app is up-to-date en alle apps zijn volledig compatibel."
+
+msgid "Search"
+msgstr "Zoeken"
+
+msgid "Choose several"
+msgstr "Meerdere kiezen"
+
+msgid "Search the App Store"
+msgstr "Zoek in de App Store"
+
+msgid "Name or what it does"
+msgstr "Naam of wat het doet"
+
+msgid "Update %s app"
+msgid_plural "Update all %s apps"
+msgstr[0] "Update %s app"
+msgstr[1] "Update alle %s apps"
+
+msgid "Tap the apps you want"
+msgstr "Tik op de gewenste apps"
+
+msgid "Install %s app"
+msgid_plural "Install %s apps"
+msgstr[0] "Installeer %s app"
+msgstr[1] "Installeer %s apps"
+
+msgid "Already installed"
+msgstr "Al geïnstalleerd"
+
+msgid "Untitled"
+msgstr "Zonder titel"
+
+msgid "page %s"
+msgstr "pagina %s"
+
+msgid "Highlight"
+msgstr "Markeren"
+
+msgid "Note"
+msgstr "Notitie"
+
+msgid "Bookmark"
+msgstr "Bladwijzer"
+
+msgid "Favourite"
+msgstr "Favoriet"
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "Page"
+msgstr "Pagina"
+
+msgid "Chapter"
+msgstr "Hoofdstuk"
+
+msgid "Whole book"
+msgstr "Hele boek"
+
+msgid "Book"
+msgstr "Boek"
+
+msgid "Notes on the whole book"
+msgstr "Aantekeningen bij het hele boek"
+
+msgid "Favourites"
+msgstr "Favorieten"
+
+msgid "Highlights"
+msgstr "Markeringen"
+
+msgid "Notes"
+msgstr "Notities"
+
+msgid "Bookmarks"
+msgstr "Bladwijzers"
+
+msgid "January"
+msgstr "Januari"
+
+msgid "February"
+msgstr "Februari"
+
+msgid "March"
+msgstr "Maart"
+
+msgid "April"
+msgstr "April"
+
+msgid "May"
+msgstr "Mei"
+
+msgid "June"
+msgstr "Juni"
+
+msgid "July"
+msgstr "Juli"
+
+msgid "August"
+msgstr "Augustus"
+
+msgid "September"
+msgstr "September"
+
+msgid "October"
+msgstr "Oktober"
+
+msgid "November"
+msgstr "November"
+
+msgid "December"
+msgstr "December"
+
+msgid "{month}:January"
+msgstr "januari"
+
+msgid "{month}:February"
+msgstr "februari"
+
+msgid "{month}:March"
+msgstr "maart"
+
+msgid "{month}:April"
+msgstr "april"
+
+msgid "{month}:May"
+msgstr "mei"
+
+msgid "{month}:June"
+msgstr "juni"
+
+msgid "{month}:July"
+msgstr "juli"
+
+msgid "{month}:August"
+msgstr "augustus"
+
+msgid "{month}:September"
+msgstr "september"
+
+msgid "{month}:October"
+msgstr "oktober"
+
+msgid "{month}:November"
+msgstr "november"
+
+msgid "{month}:December"
+msgstr "december"
+
+msgid "Jan"
+msgstr "jan"
+
+msgid "Feb"
+msgstr "feb"
+
+msgid "Mar"
+msgstr "mrt"
+
+msgid "Apr"
+msgstr "apr"
+
+msgid "May "
+msgstr "mei "
+
+msgid "Jun"
+msgstr "jun"
+
+msgid "Jul"
+msgstr "jul"
+
+msgid "Aug"
+msgstr "aug"
+
+msgid "Sep"
+msgstr "sep"
+
+msgid "Oct"
+msgstr "okt"
+
+msgid "Nov"
+msgstr "nov"
+
+msgid "Dec"
+msgstr "dec"
+
+msgid "Sunday"
+msgstr "zondag"
+
+msgid "Monday"
+msgstr "maandag"
+
+msgid "Tuesday"
+msgstr "dinsdag"
+
+msgid "Wednesday"
+msgstr "woensdag"
+
+msgid "Thursday"
+msgstr "donderdag"
+
+msgid "Friday"
+msgstr "vrijdag"
+
+msgid "Saturday"
+msgstr "zaterdag"
+
+msgid "Sun"
+msgstr "zo"
+
+msgid "Mon"
+msgstr "ma"
+
+msgid "Tue"
+msgstr "di"
+
+msgid "Wed"
+msgstr "wo"
+
+msgid "Thu"
+msgstr "do"
+
+msgid "Fri"
+msgstr "vr"
+
+msgid "Sat"
+msgstr "za"
+
+msgid "Su"
+msgstr "zo"
+
+msgid "Mo"
+msgstr "ma"
+
+msgid "Tu"
+msgstr "di"
+
+msgid "We"
+msgstr "wo"
+
+msgid "Th"
+msgstr "do"
+
+msgid "Fr"
+msgstr "vr"
+
+msgid "Sa"
+msgstr "za"
+
+msgid "{weekday}, {day} {month} {year}"
+msgstr "{weekday} {day} {month} {year}"
+
+msgid "{weekday}, {day} {month}"
+msgstr "{weekday} {day} {month}"
+
+msgid "{day} {month} {year}"
+msgstr "{day} {month} {year}"
+
+msgid "{day} {mon}"
+msgstr "{day} {mon}"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "today"
+msgstr "vandaag"
+
+msgid "yesterday"
+msgstr "gisteren"
+
+msgid "%s day ago"
+msgid_plural "%s days ago"
+msgstr[0] "%s dag geleden"
+msgstr[1] "%s dagen geleden"
+
+msgid "%s month ago"
+msgid_plural "%s months ago"
+msgstr[0] "%s maand geleden"
+msgstr[1] "%s maanden geleden"
+
+msgid "%s year ago"
+msgid_plural "%s years ago"
+msgstr[0] "%s jaar geleden"
+msgstr[1] "%s jaar geleden"
+
+msgid "Smileys"
+msgstr "Smileys"
+
+msgid "People"
+msgstr "Mensen"
+
+msgid "Hearts"
+msgstr "Harten"
+
+msgid "Animals"
+msgstr "Dieren"
+
+msgid "Weather"
+msgstr "Weer"
+
+msgid "Food"
+msgstr "Eten"
+
+msgid "Activities"
+msgstr "Activiteiten"
+
+msgid "Travel"
+msgstr "Reizen"
+
+msgid "Objects"
+msgstr "Voorwerpen"
+
+msgid "Symbols"
+msgstr "Symbolen"
+
+msgid "Page %d of %d"
+msgstr "Pagina %d van %d"
+
+msgid "Last page"
+msgstr "Laatste pagina"
+
+msgid "%d page left"
+msgid_plural "%d pages left"
+msgstr[0] "%d pagina over"
+msgstr[1] "%d pagina's over"
+
+msgid "The last page"
+msgstr "De laatste pagina"
+
+msgid "Back"
+msgstr "Terug"
+
+msgid "New game"
+msgstr "Nieuw spel"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "%d won  ·  %d lost"
+msgstr "%d gewonnen  ·  %d verloren"
+
+msgid "%d drawn"
+msgstr "%d getrokken"
+
+msgid "Look at the board"
+msgstr "Kijk naar het bord"
+
+msgid "no memory"
+msgstr "geen geheugen"
+
+msgid "no connection"
+msgstr "geen verbinding"
+
+msgid "the request was lost"
+msgstr "het verzoek is verloren gegaan"
+
+msgid "the server answered %d"
+msgstr "de server heeft geantwoord met %d"
+
+msgid "the answer is not readable"
+msgstr "het antwoord is niet leesbaar"
+
+msgid "<1 min"
+msgstr "<1 min"
+
+msgid "0 min"
+msgstr "0 min"
+
+msgid "%s min"
+msgstr "%s min"
+
+msgid "%d h"
+msgstr "%d h"
+
+msgid "%d h %02d"
+msgstr "%d h %02d"
+
+msgid "%.1f h"
+msgstr "%.1f h"
+
+msgid "%s page"
+msgid_plural "%s pages"
+msgstr[0] "%s pagina"
+msgstr[1] "%s pagina's"
+
+msgid "%s session"
+msgid_plural "%s sessions"
+msgstr[0] "%s sessie"
+msgstr[1] "%s sessies"
+
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s dag"
+msgstr[1] "%s dagen"
+
+msgid "%s book"
+msgid_plural "%s books"
+msgstr[0] "%s boek"
+msgstr[1] "%s boeken"
+
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] "%s uur"
+msgstr[1] "%s uur"
+
+msgid "Books in a year"
+msgstr "Boeken in een jaar"
+
+msgid "Pages in a year"
+msgstr "Pagina's in een jaar"
+
+msgid "Hours in a year"
+msgstr "Uren in een jaar"
+
+msgid "Books every month"
+msgstr "Elke maand boeken"
+
+msgid "Minutes every day"
+msgstr "Elke dag minuten"
+
+msgid "Read %s in %d"
+msgstr "%s gelezen in %d"
+
+msgid "Read %s pages in %d"
+msgstr "%s pagina's in %d"
+
+msgid "Read %s every month"
+msgstr "Lees elke maand %s"
+
+msgid "Read %d minutes every day"
+msgstr "Lees elke dag %d minuten"
+
+msgid "%.1f hours"
+msgstr ""
+
+msgid " book"
+msgstr " boek"
+
+msgid " books"
+msgstr " boeken"
+
+msgid "Done for today: %s minutes."
+msgstr "Gereed voor vandaag: %s minuten."
+
+msgid "%d of %d minutes today: %d to go."
+msgstr "%d van de %d minuten vandaag: %d te gaan."
+
+msgid "Met on %d of %d days this year (%d this week)."
+msgstr ""
+
+msgid "%d days in a row."
+msgstr "%d dagen op rij."
+
+msgid "Starts in %s."
+msgstr "Begint in %s."
+
+msgid "That is one book every %.1f days (%.1f a month)."
+msgstr ""
+
+msgid "Your books take you about %s each, so plan on %s a day."
+msgstr "Je boeken kosten je elk ongeveer %s, dus plan voor %s per dag."
+
+msgid "That is %d pages a day."
+msgstr "Dat is %d pagina's per dag."
+
+msgid "That is %s a day."
+msgstr "Dat is %s per dag."
+
+msgid "Goal reached: %s."
+msgstr "Doel bereikt: %s."
+
+msgid "Ended at %s of %s (%d%%)."
+msgstr "Eindigde op %s van %s (%d%%)."
+
+msgid "Goal reached with %s to spare."
+msgstr "Doel bereikt met %s over."
+
+msgid "Ahead of schedule by %s."
+msgstr "Vooruit op schema met %s."
+
+msgid "On track: %s by today keeps the pace."
+msgstr "Op schema: %s by today houdt het tempo."
+
+msgid "Behind by %s: by today you would have read %s."
+msgstr "Achter %s: tegen vandaag zou je %s hebben gelezen."
+
+msgid "%s to go in %s: one book every %.1f days."
+msgstr "%s om te gaan in %s: één boek per %.1f dagen."
+
+msgid "A book takes you about %s, so that is %s a day. Over the last 30 days you read %s a day%s"
+msgstr "Een boek kost je ongeveer %s, dus dat is %s per dag. In de afgelopen 30 dagen hebt u %s per dag gelezen%s"
+
+msgid " - enough."
+msgstr " - Genoeg."
+
+msgid " - a little more is needed."
+msgstr " - er is iets meer nodig."
+
+msgid "%s pages to go: %d a day (%d a week)."
+msgstr "%s pagina's te gaan: %d per dag (%d per week)."
+
+msgid "%.1f hours to go: %s a day."
+msgstr ""
+
+msgid "At your pace so far you would end at %s (%d%% of the goal)."
+msgstr "Op je tempo tot nu toe zou je eindigen op %s (%d%% van het doel)."
+
+msgid "%d d %d h %02d min"
+msgstr "%d d %d u %02d min"
+
+msgid "%d h %02d min %02d s"
+msgstr "%d uur %02d minuten en %02d seconden"
+
+msgid "%d h %02d min"
+msgstr "%d u %02d min"
+
+msgid "%d min %02d s"
+msgstr ""
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%.1f MB"
+msgstr ""
+
+msgid "%.0f KB"
+msgstr ""
+
+msgid "AM"
+msgstr "AM"
+
+msgid "PM"
+msgstr "PM"
+
+msgid "The clock is not set yet (Settings > Language & time)"
+msgstr "De klok is nog niet ingesteld (Instellingen > Taal en tijd) en de klok wordt automatisch ingesteld"
+
+msgid "tomorrow"
+msgstr "morgen"
+
+msgid "in %s day"
+msgid_plural "in %s days"
+msgstr[0] "in %s dag"
+msgstr[1] "in %s dagen"
+
+msgid "%s  ·  day %d of the year"
+msgstr "%s  ·  dag %d van het jaar"
+
+msgid "Nothing planned"
+msgstr "Niets gepland"
+
+msgid "All day"
+msgstr "Hele dag"
+
+msgid "and %d more"
+msgstr "en %d meer"
+
+msgid "Today"
+msgstr "Vandaag"
+
+msgid "Open the calendar"
+msgstr "Open de agenda en klik op 'Agenda'"
+
+msgid "Get the Calendar app"
+msgstr "Download de Agenda-app"
+
+msgid "This picture cannot be shown."
+msgstr "Deze foto kan niet worden getoond."
+
+msgid "No picture"
+msgstr "Geen foto"
+
+msgid "Fit"
+msgstr "Pasvorm"
+
+msgid "Saved"
+msgstr "Opgeslagen"
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "%d × %d pixels"
+msgstr ""
+
+msgid "About this picture"
+msgstr "Over deze foto"
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "This picture has no file to save."
+msgstr "Deze afbeelding heeft geen bestand om op te slaan."
+
+msgid "Already in Pictures"
+msgstr "Alvast in beeld"
+
+msgid "Saved to Pictures"
+msgstr "Opgeslagen in Afbeeldingen"
+
+msgid "Could not save: %s"
+msgstr "Kan niet opslaan: %s"
+
+msgid "the card is full?"
+msgstr "de kaart is vol?"
+
+msgid "Last picture"
+msgstr "Laatste foto"
+
+msgid "First picture"
+msgstr "Eerste foto"
+
+msgid "Save to Pictures"
+msgstr "Opslaan in Afbeeldingen"
+
+msgid "Turn right"
+msgstr "Sla rechtsaf"
+
+msgid "Turn left"
+msgstr "Sla linksaf"
+
+msgid "Fit to screen"
+msgstr "Past op het scherm"
+
+msgid "Nothing here yet."
+msgstr "Er is hier nog niets."
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "OK"
+msgstr "Oké"
+
+msgid "Cannot open %s"
+msgstr "Kan %s niet openen"
+
+msgid "%s keeps stopping"
+msgstr "%s blijft stoppen"
+
+msgid ""
+"%s stopped working the last %s times it was used%s\n"
+"\n"
+"Resetting it starts it like new. Its data (downloads, settings) is moved aside, not deleted."
+msgstr ""
+"%s werkte niet meer de laatste %s keer dat het werd gebruikt%s\n"
+"\n"
+"Door het opnieuw in te stellen start het als nieuw. De gegevens (downloads, instellingen) worden opzij geschoven, niet verwijderd."
+
+msgid "Open anyway"
+msgstr "Open toch"
+
+msgid "Reset"
+msgstr "Herstellen"
+
+msgid "%s was reset"
+msgstr "%s is gereset"
+
+msgid "The update screen is not available"
+msgstr "Het updatescherm is niet beschikbaar"
+
+msgid "Notifications"
+msgstr "Meldingen"
+
+msgid "Clear all"
+msgstr "Alles wissen"
+
+msgid "Nothing here. Apps you use can send notifications."
+msgstr "Hier is niets. Apps die je gebruikt kunnen meldingen verzenden."
+
+msgid "Notifications are turned off (Settings > Files & apps)."
+msgstr "Meldingen zijn uitgeschakeld (Instellingen > Bestanden en apps)."
+
+msgid "%s more  ·  Show all"
+msgstr "%s meer  ·  Alles weergeven"
+
+msgid "Notifications cleared"
+msgstr "Meldingen gewist"
+
+msgid "No notifications."
+msgstr "Geen meldingen."
+
+msgid "%s  ·  now"
+msgstr "%s  ·  nu"
+
+msgid "Enter it once more"
+msgstr "Voer het nogmaals in en voer de code opnieuw in"
+
+msgid "4 to 12 digits"
+msgstr "4 tot 12 cijfers"
+
+msgid "Confirm"
+msgstr "Bevestigen"
+
+msgid "PIN"
+msgstr "PIN"
+
+msgid "A PIN has at least 4 digits"
+msgstr ""
+
+msgid "They do not match. Try again."
+msgstr "Ze komen niet overeen. Probeer het opnieuw."
+
+msgid "Confirm the password"
+msgstr "Bevestig het wachtwoord"
+
+msgid "Password"
+msgstr "Wachtwoord"
+
+msgid "The same password again"
+msgstr "Hetzelfde wachtwoord"
+
+msgid "At least 4 characters"
+msgstr "Minimaal 4 tekens"
+
+msgid "Next"
+msgstr "Volgende"
+
+msgid "Use at least 4 characters"
+msgstr "Gebruik minimaal 4 tekens"
+
+msgid "The passwords do not match"
+msgstr "De wachtwoorden komen niet overeen"
+
+msgid " Trying your saved networks again…"
+msgstr " Opnieuw proberen met uw opgeslagen netwerken…"
+
+msgid " Next try in about %s s."
+msgstr " Probeer het vervolgens in ongeveer %s s."
+
+msgid " Next try in about %s min."
+msgstr " Probeer het over ongeveer %s min."
+
+msgid "Wi-Fi is not working"
+msgstr "Wifi werkt niet"
+
+msgid "%s Restart the Kobo and try again."
+msgstr "%s Start de Kobo opnieuw en probeer het nogmaals."
+
+msgid "No Wi-Fi hardware was found."
+msgstr "Er is geen Wi-Fi hardware gevonden."
+
+msgid "Turning Wi-Fi off…"
+msgstr "Wi-Fi uitschakelen…"
+
+msgid "Wi-Fi is off"
+msgstr "Wifi staat uit"
+
+msgid "Turn it on to connect. Off saves battery."
+msgstr "Zet hem aan om verbinding te maken. Uit staat voor batterijbesparing."
+
+msgid "Turning Wi-Fi on…"
+msgstr "Wi-Fi inschakelen…"
+
+msgid "This takes a few seconds."
+msgstr "Dit duurt enkele seconden en is niet noodzakelijk."
+
+msgid "Connecting to %s…"
+msgstr "Verbinding maken met %s…"
+
+msgid "the network"
+msgstr "het netwerk"
+
+msgid "Signal %s %%"
+msgstr "Signaal %s %%"
+
+msgid "%s · address %s"
+msgstr "%s · adres %s"
+
+msgid "Connected to %s"
+msgstr "Verbonden met %s"
+
+msgid "Looking for networks…"
+msgstr "Op zoek naar netwerken…"
+
+msgid "Your saved networks are connected automatically."
+msgstr "Uw opgeslagen netwerken worden automatisch verbonden."
+
+msgid "Choose one below when the list appears."
+msgstr "Kies er een uit de lijst hieronder en klik op 'Volgende'."
+
+msgid "Could not connect to %s"
+msgstr "Kan geen verbinding maken met %s"
+
+msgid "Something went wrong."
+msgstr "Er is iets misgegaan."
+
+msgid "Not connected"
+msgstr "Niet verbonden"
+
+msgid "Choose a network below."
+msgstr "Kies hieronder een netwerk."
+
+msgid "None of your saved networks is in range.%s"
+msgstr ""
+
+msgid "Wi-Fi could not start: %s"
+msgstr "Wi-Fi kon niet starten: %s"
+
+msgid "unknown error"
+msgstr "onbekende fout"
+
+msgid "Could not connect to %s: %s"
+msgstr "Kan geen verbinding maken met %s: %s"
+
+msgid "Wi-Fi connection lost. Reconnecting…"
+msgstr "Wi-Fi-verbinding verbroken. Opnieuw verbinden…"
+
+msgid "Wi-Fi connection lost"
+msgstr "Wi-Fi-verbinding verbroken"
+
+msgid "Wi-Fi: turning off…"
+msgstr "Wi-Fi: uitschakelen…"
+
+msgid "Wi-Fi off"
+msgstr "Wi-Fi uit"
+
+msgid "Wi-Fi: %s"
+msgstr "Wi-Fi: %s"
+
+msgid "Wi-Fi: turning on…"
+msgstr "Wi-Fi: aan het inschakelen…"
+
+msgid "Wi-Fi: looking for networks…"
+msgstr "Wi-Fi: op zoek naar netwerken…"
+
+msgid "Wi-Fi: connecting to %s"
+msgstr "Wi-Fi: verbinding met %s"
+
+msgid "Wi-Fi: not connected"
+msgstr "Wi-Fi: niet verbonden"
+
+msgid "Wi-Fi on, not connected"
+msgstr "Wi-Fi aan, niet verbonden"
+
+msgid "Wi-Fi is not available"
+msgstr "Wi-Fi is niet beschikbaar"
+
+msgid "No Wi-Fi hardware found"
+msgstr "Geen Wi-Fi hardware gevonden"
+
+msgid "Wi-Fi could not be switched"
+msgstr "Wi-Fi kon niet worden geschakeld"
+
+msgid "Wi-Fi is on. Choose a network in Settings > Wi-Fi & FTP"
+msgstr "Wi-Fi is ingeschakeld. Kies een netwerk in Instellingen > Wi-Fi & FTP en selecteer Wi-Fi & FTP"
+
+msgid "Disconnecting from %s…"
+msgstr "De verbinding met %s wordt verbroken…"
+
+msgid "The battery cannot be read."
+msgstr "De batterij kan niet worden gelezen."
+
+msgid "Charging. It reaches %d %% in about %s."
+msgstr "Opladen. Het bereikt %d %% in ongeveer %s."
+
+msgid "Charging."
+msgstr "Opladen."
+
+msgid "Full. You can unplug the charger."
+msgstr "Vol. U kunt de lader uit het stopcontact halen."
+
+msgid "Plugged in, not charging."
+msgstr "Aansluiting, niet opladen."
+
+msgid "Enough for about %s of reading."
+msgstr "Genoeg voor ongeveer %s aan lezen."
+
+msgid "Not plugged in."
+msgstr "Niet aangesloten."
+
+msgid "If it only sleeps"
+msgstr "Als hij alleen maar slaapt"
+
+msgid "about %s"
+msgstr "over %s"
+
+msgid "Reading uses"
+msgstr "Het lezen gebruikt"
+
+msgid "%.1f %% an hour"
+msgstr ""
+
+msgid "Battery condition"
+msgstr "Batterijconditie"
+
+msgid "good"
+msgstr "goed"
+
+msgid "a little worn"
+msgstr "een beetje versleten"
+
+msgid "worn"
+msgstr "versleten"
+
+msgid "It still holds"
+msgstr "Het is nog steeds waar"
+
+msgid "%d %% of what it did when new"
+msgstr "%d %% van wat het deed toen het nieuw was"
+
+msgid "known after a few charges"
+msgstr "bekend na een paar ladingen"
+
+msgid "%d %%"
+msgstr "%d %%"
+
+msgid "Charge up to"
+msgstr "Opladen tot"
+
+msgid "80 %, lasts longer"
+msgstr "80 %, gaat langer mee"
+
+msgid "100 %"
+msgstr ""
+
+msgid "Front light"
+msgstr "Verlichting"
+
+msgid "Brightness"
+msgstr "Helderheid"
+
+msgid "Color temperature"
+msgstr "Kleurtemperatuur"
+
+msgid "Cool"
+msgstr "Koel"
+
+msgid "Warm"
+msgstr "Warm"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Clock"
+msgstr "Klok"
+
+msgid "Battery"
+msgstr "Batterij"
+
+msgid "User"
+msgstr "Gebruiker"
+
+msgid "Reader"
+msgstr "Reader"
+
+msgid "Switch user"
+msgstr "Gebruikersnaam wijzigen"
+
+msgid "Lock now"
+msgstr "Nu vergrendelen"
+
+msgid "Change picture"
+msgstr "Wijzig foto"
+
+msgid "Add a picture"
+msgstr "Voeg een foto toe"
+
+msgid "Your picture"
+msgstr "Jouw foto"
+
+msgid "Picture changed"
+msgstr "De foto is veranderd"
+
+msgid "Remove picture"
+msgstr "Verwijder de foto"
+
+msgid "Picture removed"
+msgstr "Afbeelding verwijderd"
+
+msgid "  ·  encrypted"
+msgstr "  ·  versleuteld"
+
+msgid "Pictures"
+msgstr "Afbeeldingen"
+
+msgid "Downloads"
+msgstr "Downloads"
+
+msgid "Sketches"
+msgstr "Schetsen"
+
+msgid "Screenshots"
+msgstr "Screenshots"
+
+msgid "Choose a picture"
+msgstr "Kies een afbeelding"
+
+msgid "%s pictures"
+msgstr "%s afbeeldingen"
+
+msgid "No pictures yet. Copy pictures (PNG or JPEG) into the Pictures folder over USB, FTP or KDE Connect, then come back here."
+msgstr "Nog geen foto's. Kopieer afbeeldingen (PNG of JPEG) naar de map Afbeeldingen via USB, FTP of KDE Connect en kom hier terug."
+
+msgid "space"
+msgstr "spatie"
+
+msgid "just now"
+msgstr "zojuist"
+
+msgid "%s min ago"
+msgstr "%s min geleden"
+
+msgid "%s h ago"
+msgstr "%s uur geleden"
+
+msgid "%s days ago"
+msgstr "%s dagen geleden"
+
+msgid "(spaces only)"
+msgstr "(alleen spaties)"
+
+msgid "Paste"
+msgstr "Plakken"
+
+msgid "Nothing copied yet. Copy text in an app, or from a computer with the KDE Connect app."
+msgstr "Nog niets gekopieerd. Kopieer tekst in een app, of vanaf een computer met de KDE Connect-app."
+
+msgid "This field is full"
+msgstr "Dit veld is niet gevuld"
+
+msgid "Only the start fitted into this field"
+msgstr "Alleen de start paste in dit veld"
+
+msgid "No emoji on this system"
+msgstr "Geen emoji op dit systeem"
+
+msgid "Recent"
+msgstr "Recent"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "Nothing copied yet"
+msgstr "Nog niets gekopieerd"
+
+msgid "Paste something copied earlier…"
+msgstr "Iets plakken dat eerder is gekopieerd…"
+
+msgid "Copy all"
+msgstr "Alles gekopieerd"
+
+msgid "Copied"
+msgstr "Gekopieerd"
+
+msgid "Cut all"
+msgstr "Alles afknippen"
+
+msgid "Cut"
+msgstr "Knippen"
+
+msgid "Done"
+msgstr "Klaar"
+
+msgid "Show"
+msgstr "Tonen"
+
+msgid "Hide"
+msgstr "Verbergen"
+
+msgid "Please type something first"
+msgstr "Typ eerst iets"
+
+msgid "GlyphexOS %s."
+msgstr "GlyphexOS %s."
+
+msgid "UPDATED"
+msgstr "BIJGEWERKT"
+
+msgid "WHAT'S NEW"
+msgstr "WAT IS ER NIEUW"
+
+msgid "GlyphexOS %s"
+msgstr "GlyphexOS %s"
+
+msgid "You are on the newest version, updated from %s. Your books, apps, notes and settings were kept."
+msgstr "U gebruikt de nieuwste versie, bijgewerkt vanaf %s. Uw boeken, apps, notities en instellingen zijn behouden."
+
+msgid "The version on this reader and what changed in it."
+msgstr "De versie op deze reader en wat erin veranderd is."
+
+msgid "Details"
+msgstr "Details"
+
+msgid "URGENT  ·  GLYPHEXOS"
+msgstr "HET IS DRINGEND  ·  GLYPHEXOS"
+
+msgid "IMPORTANT  ·  GLYPHEXOS"
+msgstr "BELANGRIJK  ·  GLYPHEXOS"
+
+msgid "This is not a WireGuard file: it has no PrivateKey."
+msgstr "Dit is geen WireGuard-bestand: het heeft geen PrivateKey en is dus geen WireGuard-bestand."
+
+msgid "The file has no server (PublicKey in [Peer])."
+msgstr "Het bestand heeft geen server (PublicKey in [Peer]) en is niet gekoppeld aan een netwerk."
+
+msgid "The file has no IPv4 address. GlyphexOS does not use IPv6."
+msgstr "Het bestand heeft geen IPv4-adres. GlyphexOS maakt geen gebruik van IPv6."
+
+msgid "The file has no usable server address (Endpoint)."
+msgstr "Het bestand heeft geen bruikbaar serveradres (Endpoint) en is niet gekoppeld aan een netwerk."
+
+msgid "The PresharedKey in the file is damaged."
+msgstr "De PresharedKey in het bestand is beschadigd."
+
+msgid "Choose a VPN file first (Settings > Wi-Fi & FTP > VPN)."
+msgstr "Kies eerst een VPN-bestand (Instellingen > Wifi & FTP > VPN) en kies vervolgens de gewenste VPN-verbinding."
+
+msgid "This file is too large for a VPN file."
+msgstr "Dit bestand is te groot voor een VPN-bestand, dus moet je het zelf maken."
+
+msgid "Give it a short name without slashes."
+msgstr ""
+
+msgid "Could not write the file."
+msgstr "Kan het bestand niet schrijven."
+
+msgid "The clock is not set yet; the VPN needs the right time."
+msgstr "De klok is nog niet ingesteld."
+
+msgid "The VPN server %s was not found."
+msgstr "De VPN-server %s is niet gevonden."
+
+msgid "The VPN could not be started."
+msgstr "De VPN kan niet worden gestart."
+
+msgid "The VPN server does not answer. Check the file, or try another server."
+msgstr "De VPN-server reageert niet. Controleer het bestand of probeer een andere server."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Maak eerst verbinding met wifi."
+
+msgid "Display & light"
+msgstr "Scherm en licht"
+
+msgid "Front light, screen refresh and orientation"
+msgstr "Voorverlichting, scherm vernieuwen en oriëntatie"
+
+msgid "Reading manager and how books look: fonts, layout, status bar"
+msgstr "Leesbeheer en hoe boeken eruitzien: lettertypen, lay-out, statusbalk, leestijd, etc"
+
+msgid "Wi-Fi & FTP"
+msgstr "Wifi en FTP"
+
+msgid "Wireless networks and file access from a computer"
+msgstr "Draadloze netwerken en bestandstoegang vanaf een computer"
+
+msgid "Computer connection"
+msgstr "Verbinding met computer"
+
+msgid "Using the USB cable to copy books"
+msgstr "De USB-kabel gebruiken om boeken te kopiëren"
+
+msgid "Power & battery"
+msgstr "Energie en batterij"
+
+msgid "Sleep, power off, battery life and health"
+msgstr "Slaapstand, uitschakelen, batterijduur en gezondheid"
+
+msgid "Language & time"
+msgstr "Taal en tijd"
+
+msgid "Language, clock, time zone and calendar"
+msgstr "Taal, klok, tijdzone en kalender"
+
+msgid "Home manager, touch screen, restart"
+msgstr "Home manager, touchscreen, opnieuw opstarten"
+
+msgid "Users & lock"
+msgstr "Gebruikers en vergrendeling"
+
+msgid "Who uses this reader, PIN or password, encrypted home folders"
+msgstr "Wie deze lezer gebruikt, pincode of wachtwoord, versleutelde thuismappen"
+
+msgid "Customize"
+msgstr "Aanpassen"
+
+msgid "Top bar, home screen bar, wallpaper, sleep, power-off and lock screens"
+msgstr "Bovenaan de balk, startschermbalk, achtergrond, slaap-, uitschakel- en vergrendelingsschermen"
+
+msgid "Files & apps"
+msgstr "Bestanden en apps"
+
+msgid "File manager, the apps that open each kind of file, notifications"
+msgstr "Bestandsbeheer, de apps die elk type bestand openen, meldingen, etc"
+
+msgid "Storage"
+msgstr "Opslag"
+
+msgid "Space used by books and apps"
+msgstr "Ruimte gebruikt door boeken en apps"
+
+msgid "GlyphexOS and app updates, when to check, notices"
+msgstr "GlyphexOS en app updates, wanneer te controleren, meldingen"
+
+msgid "Software and hardware information"
+msgstr "Informatie over software en hardware"
+
+msgid "Full"
+msgstr "Vol"
+
+msgid "Charging"
+msgstr "Wordt opgeladen"
+
+msgid "Plugged in, not charging"
+msgstr "Aansluiting, niet opladen"
+
+msgid "About %d h %02d min left if you keep using it like now"
+msgstr "Ongeveer %d uur en %02d minuten over als je het zo blijft gebruiken als nu"
+
+msgid "Not plugged in"
+msgstr "Niet aangesloten"
+
+msgid "Not known yet: it shows after a few charges (%d %% done)"
+msgstr "Nog niet bekend: het wordt na een paar keer opladen zichtbaar (%d %% voltooid)"
+
+msgid "Good"
+msgstr "Goed"
+
+msgid "A little worn"
+msgstr "Een beetje versleten"
+
+msgid "Worn: it holds much less than when new"
+msgstr "Versleten: het houdt veel minder dan wanneer het nieuw is"
+
+msgid "%s. Holds %d %% of what it did when new"
+msgstr "%s. Behoudt %d%% van wat het deed toen het nieuw was"
+
+msgid "Not known yet: GlyphexOS watches how you use it (%d %% done)"
+msgstr "Nog niet bekend: GlyphexOS houdt in de gaten hoe je het gebruikt (%d %% gedaan)"
+
+msgid "About %d h of reading left"
+msgstr "Ongeveer %d h te lezen"
+
+msgid "(or %d days if it only sleeps)"
+msgstr "(of %d dagen als het alleen slaapt)"
+
+msgid "daylight saving time"
+msgstr "zomertijd"
+
+msgid "Every page"
+msgstr "Elke pagina"
+
+msgid "Every 2 pages"
+msgstr "Elke 2 pagina's"
+
+msgid "Every 3 pages"
+msgstr "Elke 3 pagina's"
+
+msgid "Every 4 pages"
+msgstr "Elke 4 pagina's"
+
+msgid "Every 5 pages"
+msgstr "Elke 5 pagina's"
+
+msgid "Every 6 pages"
+msgstr "Elke 6 pagina's"
+
+msgid "Every 10 pages"
+msgstr "Elke 10 pagina's"
+
+msgid "Every 20 pages"
+msgstr "Elke 20 pagina's"
+
+msgid "Never"
+msgstr "Nooit"
+
+msgid "Every time it wakes up"
+msgstr "Elke keer als hij wakker wordt"
+
+msgid "After 1 minute asleep"
+msgstr "Na 1 minuut in slaap"
+
+msgid "After 5 minutes asleep"
+msgstr "Na 5 minuten in slaap"
+
+msgid "After 15 minutes asleep"
+msgstr "Na 15 minuten in slaap"
+
+msgid "After 30 minutes asleep"
+msgstr "Na 30 minuten in slaap"
+
+msgid "After 1 hour asleep"
+msgstr "Na 1 uur slapen"
+
+msgid "After 4 hours asleep"
+msgstr "Na 4 uur slapen"
+
+msgid "As usual for the language"
+msgstr "Zoals gebruikelijk voor de taal"
+
+msgid "Nothing (VPN off)"
+msgstr "Niets (VPN uit)"
+
+msgid "Connected (%s)"
+msgstr "Verbonden (%s)"
+
+msgid "Connects with Wi-Fi"
+msgstr "Maakt verbinding met Wi-Fi"
+
+msgid "Connects when a chosen app opens"
+msgstr "Maakt verbinding wanneer een gekozen app wordt geopend"
+
+msgid "5 MB"
+msgstr "5 MB"
+
+msgid "10 MB"
+msgstr "10 MB"
+
+msgid "20 MB (recommended)"
+msgstr "20 MB (aanbevolen)"
+
+msgid "50 MB"
+msgstr "50 MB"
+
+msgid "100 MB"
+msgstr "100 MB"
+
+msgid "250 MB"
+msgstr "250 MB"
+
+msgid "No size limit"
+msgstr "Geen groottelimiet"
+
+msgid "Only this start"
+msgstr "Alleen dit begin"
+
+msgid "The last 2 starts"
+msgstr "De laatste 2 starten"
+
+msgid "The last 3 starts (recommended)"
+msgstr "De laatste 3 starts (aanbevolen)"
+
+msgid "The last 5 starts"
+msgstr "De laatste 5 starts"
+
+msgid "The last 10 starts"
+msgstr "De laatste 10 starts"
+
+msgid "The last 25 starts"
+msgstr "De laatste 25 starts"
+
+msgid "The last 50 starts"
+msgstr "De laatste 50 starts"
+
+msgid "Any number (size limit only)"
+msgstr "Elk willekeurig aantal (alleen groottelimiet)"
+
+msgid "Forever (recommended)"
+msgstr "Voor altijd (aanbevolen)"
+
+msgid "2 years"
+msgstr "2 jaar"
+
+msgid "1 year"
+msgstr "1 jaar"
+
+msgid "6 months"
+msgstr "6 maanden"
+
+msgid "3 months"
+msgstr "3 maanden"
+
+msgid "30 days"
+msgstr "30 dagen"
+
+msgid "7 days"
+msgstr "7 dagen"
+
+msgid "Under 100 MB free"
+msgstr "Minder dan 100 MB gratis"
+
+msgid "Under 200 MB free (recommended)"
+msgstr "Minder dan 200 MB gratis (aanbevolen)"
+
+msgid "Under 500 MB free"
+msgstr "Minder dan 500 MB gratis"
+
+msgid "Under 1 GB free"
+msgstr "Minder dan 1 GB gratis"
+
+msgid "Automatic (right to left for manga)"
+msgstr "Automatisch (van rechts naar links voor manga)"
+
+msgid "Left to right"
+msgstr "Van links naar rechts"
+
+msgid "Right to left (manga)"
+msgstr "Van rechts naar links (manga)"
+
+msgid "Whole page"
+msgstr "Volledige pagina"
+
+msgid "Fit width (scroll down)"
+msgstr "Breedte aanpassen (scroll naar beneden)"
+
+msgid "Narrow"
+msgstr "Smal"
+
+msgid "Wide"
+msgstr "Breed"
+
+msgid "Tap left/right edge"
+msgstr "Tik op de linker/rechter rand"
+
+msgid "Tap anywhere, left half goes back"
+msgstr "Tik ergens op, de linkerhelft gaat terug"
+
+msgid "Swipe only"
+msgstr "Alleen vegen"
+
+msgid "After 2 minutes"
+msgstr "Na 2 minuten"
+
+msgid "After 5 minutes"
+msgstr "Na 5 minuten"
+
+msgid "After 10 minutes"
+msgstr "Na 10 minuten"
+
+msgid "After 15 minutes"
+msgstr "Na 15 minuten"
+
+msgid "After 30 minutes"
+msgstr "Na 30 minuten"
+
+msgid "After 1 hour"
+msgstr "Na 1 uur"
+
+msgid "After 6 hours asleep"
+msgstr "Na 6 uur slapen"
+
+msgid "After 1 day asleep"
+msgstr "Na 1 dag slapen"
+
+msgid "After 3 days asleep"
+msgstr "Na 3 dagen slapen"
+
+msgid "After 1 week asleep"
+msgstr "Na 1 week slapen"
+
+msgid "GlyphexOS logo"
+msgstr "GlyphexOS-logo"
+
+msgid "Keep the current page"
+msgstr "De huidige pagina behouden"
+
+msgid "Blank"
+msgstr "Leeg"
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "The deepest one that works on this reader, tested after every update"
+msgstr "De diepste versie die op deze lezer werkt, getest na elke update"
+
+msgid "Lighter (STOP: a few days of standby)"
+msgstr "Aansteker (STOP: een paar dagen stand-by)"
+
+msgid "Lightest (WAIT: less than a day of standby)"
+msgstr "Lichtste (WACHT: minder dan een dag stand-by)"
+
+msgid "Only to find out whether sleep causes a problem"
+msgstr "Alleen om erachter te komen of slaap een probleem veroorzaakt, maar dat is niet het geval"
+
+msgid "On and off together with Wi-Fi"
+msgstr "Samen met Wi-Fi aan en uit"
+
+msgid "Recommended"
+msgstr "Aan te bevelen"
+
+msgid "Always on when Wi-Fi is connected"
+msgstr "Altijd aan als er een wifi-verbinding is"
+
+msgid "The switch below cannot turn it off"
+msgstr "Met de schakelaar hieronder kan het apparaat niet worden uitgeschakeld"
+
+msgid "Off with Wi-Fi, on only by hand"
+msgstr "Uit bij wifi, alleen met de hand aan"
+
+msgid "Turning Wi-Fi on again does not start it"
+msgstr "Als je Wi-Fi weer inschakelt, wordt het apparaat niet gestart"
+
+msgid "Always off"
+msgstr "Altijd uit"
+
+msgid "No file access over Wi-Fi"
+msgstr "Geen toegang tot bestanden via Wi-Fi"
+
+msgid "21 (standard)"
+msgstr "21 (standaard)"
+
+msgid "Kinder to the battery: it stays good for more years"
+msgstr "Beter voor de batterij: deze blijft langere tijd goed"
+
+msgid "Start immediately"
+msgstr "Start meteen"
+
+msgid "2 seconds"
+msgstr "2 seconden"
+
+msgid "3 seconds"
+msgstr "3 seconden"
+
+msgid "5 seconds"
+msgstr "5 seconden"
+
+msgid "10 seconds"
+msgstr "10 seconden"
+
+msgid "Always wait"
+msgstr "Wacht altijd"
+
+msgid "Every hour"
+msgstr "Elk uur"
+
+msgid "Every 3 hours"
+msgstr "Elke 3 uur"
+
+msgid "Every 6 hours"
+msgstr "Elke 6 uur"
+
+msgid "Once a day"
+msgstr "Eenmaal per dag"
+
+msgid "Once a week"
+msgstr "Eenmaal per week"
+
+msgid "Switch Wi-Fi on briefly"
+msgstr "Schakel Wi-Fi kort in"
+
+msgid "Off again after the check (10-20 s with a saved network)"
+msgstr "Na de controle weer uitzetten (10-20 s met een opgeslagen netwerk)"
+
+msgid "Only when Wi-Fi is on anyway"
+msgstr "Alleen als wifi toch is ingeschakeld"
+
+msgid "When Wi-Fi is on anyway"
+msgstr "Als wifi toch aan staat"
+
+msgid "Recommended: installing still waits for you"
+msgstr "Aanbevolen: installatie wacht nog steeds op u"
+
+msgid "Always"
+msgstr "Altijd"
+
+msgid "Keeps Wi-Fi on until the download is done"
+msgstr "Hiermee blijft Wi-Fi ingeschakeld totdat de download is voltooid"
+
+msgid "Only when I tap Download"
+msgstr "Alleen als ik op Downloaden tik"
+
+msgid "Tell me; I update them in the App Store"
+msgstr "Vertel het me; ik update ze in de App Store, en ik update ze in de App Store"
+
+msgid "Install them automatically"
+msgstr "Installeer ze automatisch"
+
+msgid "An app that is open is updated the next time"
+msgstr ""
+
+msgid "Straight to the newest"
+msgstr "Direct naar de nieuwste"
+
+msgid "One version after the other"
+msgstr "De ene versie na de andere"
+
+msgid "At any battery level"
+msgstr "Bij elk batterijniveau"
+
+msgid "Not below 15 %"
+msgstr "Niet lager dan 15 %"
+
+msgid "Not below 30 %"
+msgstr "Niet minder dan 30 %"
+
+msgid "Not below 50 %"
+msgstr "Niet minder dan 50 %"
+
+msgid "All news"
+msgstr "Alle nieuws"
+
+msgid "Important and urgent only"
+msgstr "Alleen belangrijke en dringende berichten"
+
+msgid "Urgent only"
+msgstr "Alleen dringend"
+
+msgid "Emergencies, such as a release to avoid"
+msgstr "Noodsituaties, zoals een vrijlating te vermijden"
+
+msgid "Turn the ComfortLight PRO front light on or off."
+msgstr "Schakel het ComfortLight PRO-voorlicht in of uit en schakel de lichtbron in."
+
+msgid "Front light level. Low values are very dim for reading in the dark."
+msgstr "Voorlichtniveau. Lage waarden zijn erg zwak voor het lezen in het donker, en een hoge waarde is zeer helder."
+
+msgid "0 % is cool white, 100 % is warm amber light (easier on the eyes at night)."
+msgstr "0% is koel wit, 100% is warm oranje licht ('s nachts aangenamer voor de ogen)."
+
+msgid "Full page refresh"
+msgstr "Volledige pagina vernieuwen"
+
+msgid "How often the screen flashes to remove ghosting (Kobo's default is every 6 pages)."
+msgstr "Hoe vaak het scherm knippert om ghosting te verwijderen (Kobo's standaard is elke 6 pagina's)."
+
+msgid "Fast black-and-white updates"
+msgstr "Snelle zwart-wit updates"
+
+msgid "Use the fastest waveforms for pen strokes and button presses."
+msgstr "Gebruik de snelste golfvormen voor penstreken en knopdrukken, zodat je altijd de juiste toets kunt indrukken."
+
+msgid "Turn the picture upside down."
+msgstr "Draai de foto ondersteboven."
+
+msgid "Battery percentage in the top bar"
+msgstr "Batterijpercentage in de bovenste balk"
+
+msgid "Show the number next to the battery icon."
+msgstr "Het getal naast het batterijpictogram wordt weergegeven."
+
+msgid "Panel power-off delay"
+msgstr "Uitschakelvertraging van het paneel"
+
+msgid "How long the display's high-voltage supply stays on after an update."
+msgstr "Hoe lang de hoogspanningsvoeding van het scherm aan blijft na een update."
+
+msgid "Typeface for book text. Add your own TTF/OTF fonts to the Fonts folder."
+msgstr "Lettertype voor boektekst. Voeg uw eigen TTF/OTF lettertypen toe aan de map Lettertypen en klik op het tabblad Fonts."
+
+msgid "Font size"
+msgstr "Tekengrootte"
+
+msgid "Size of book text in points."
+msgstr "Grootte van de boektekst in punten."
+
+msgid "Font darkness"
+msgstr "Lettertype duisternis"
+
+msgid "Makes thin letters heavier and blacker on E Ink."
+msgstr "Maakt dunne letters zwaarder en zwart op E Ink."
+
+msgid "Space between lines."
+msgstr "Ruimte tussen de regels."
+
+msgid "Space around the text."
+msgstr "Ruimte om de tekst."
+
+msgid "Justify text"
+msgstr "Tekst uitvullen"
+
+msgid "Align both edges of paragraphs."
+msgstr "Lijn beide randen van alinea's uit."
+
+msgid "Break long words at line ends (English)."
+msgstr "Afbreken van lange woorden aan het einde van de regel (Engels)."
+
+msgid "Use the book's own alignment, indents and spacing. Turn off for plain, uniform text."
+msgstr "Gebruik de uitlijning, inspringingen en afstanden van het boek. Schakel uit voor eenvoudige, uniforme tekst."
+
+msgid "Page turning"
+msgstr "Het blad omslaan"
+
+msgid "How to turn pages. The middle of the screen always opens the menu."
+msgstr "Hoe bladzijden om te slaan. In het midden van het scherm wordt altijd het menu geopend."
+
+msgid "Show reading progress"
+msgstr "Toon leesvoortgang"
+
+msgid "Page numbers and chapter progress at the bottom."
+msgstr "Paginanummers en hoofdstukvoortgang onderaan, paginanummers en hoofdstukvoortgang bovenaan."
+
+msgid "White text on a black page."
+msgstr "Witte tekst op een zwarte pagina."
+
+msgid "Comic and manga page order"
+msgstr "Strip- en mangapagina volgorde"
+
+msgid "Which way pages turn. Automatic reads manga (marked in the file, or kept in a Manga folder) right to left."
+msgstr "Welke kant de pagina's op gaan. Automatisch leest manga (gemarkeerd in het bestand, of bewaard in een Manga map) van rechts naar links."
+
+msgid "Comic page size"
+msgstr "Strippaginaformaat"
+
+msgid "Show whole pages, or fill the screen width and scroll."
+msgstr "Toon hele pagina's, of vul de schermbreedte en scroll."
+
+msgid "Continue the series"
+msgstr "Ga verder met de serie"
+
+msgid "At the end of a chapter or book, offer the next one in the series (manga chapters open directly)."
+msgstr "Aan het einde van een hoofdstuk of boek, bied je de volgende in de serie aan (manga hoofdstukken openen direct)."
+
+msgid "Reading manager"
+msgstr "Lees-app"
+
+msgid "Opens your books. The settings below belong to it and change when you choose another one."
+msgstr "Hiermee opent u uw boeken. De onderstaande instellingen zijn van deze en worden gewijzigd wanneer u een andere instelling kiest."
+
+msgid "Reading manager per file type"
+msgstr "Leesbeheer per bestandstype"
+
+msgid "Open some kinds of files with a different reading manager."
+msgstr "Open sommige soorten bestanden met een andere leesmanager, zoals de Reader of het Acrobat-programma."
+
+msgid "Installed reading managers"
+msgstr "Geïnstalleerde leesmanagers"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
+msgstr "Tik op het Wi-Fi-pictogram in de bovenste balk om over te schakelen. Uit staat voor batterijbesparing."
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Connect to a network, add a hidden one, forget saved ones."
+msgstr "Maak verbinding met een netwerk, voeg een verborgen netwerk toe, vergeet opgeslagen netwerken."
+
+msgid "Connection details"
+msgstr "Verbindingsgegevens"
+
+msgid "IP address, router, signal, MAC address."
+msgstr "IP-adres, router, signaal, MAC-adres."
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
+msgstr "Verstuur alles, of alleen de apps van uw keuze via een WireGuard VPN."
+
+msgid "IP address"
+msgstr "IP-adres"
+
+msgid "Router"
+msgstr "Router"
+
+msgid "Signal"
+msgstr "Signaal"
+
+msgid "MAC address"
+msgstr "MAC-adres"
+
+msgid "Traffic"
+msgstr "Verkeer"
+
+msgid "Address for your computer"
+msgstr "Adres voor uw computer"
+
+msgid "FTP server (files over Wi-Fi)"
+msgstr "FTP-server (bestanden via Wi-Fi)"
+
+msgid "FTP server"
+msgstr "FTP-server"
+
+msgid "Lets a computer on the same network read and change the files on the SD card."
+msgstr "Hiermee kan een computer op hetzelfde netwerk de bestanden op de SD-kaart lezen en wijzigen."
+
+msgid "Server status"
+msgstr "Serverstatus"
+
+msgid "When Wi-Fi turns on or off"
+msgstr "Wanneer wifi wordt in- of uitgeschakeld"
+
+msgid "What happens to the FTP server when you switch Wi-Fi on or off."
+msgstr "Wat gebeurt er met de FTP-server als u Wi-Fi in- of uitschakelt."
+
+msgid "Empty: no password (anyone on your network can connect). Set one on shared networks."
+msgstr "Leeg: geen wachtwoord (iedereen in uw netwerk kan verbinding maken). Stel er een in op gedeelde netwerken."
+
+msgid "Port"
+msgstr "Haven"
+
+msgid "How to connect"
+msgstr "Hoe verbinding te maken"
+
+msgid "USB"
+msgstr "USB"
+
+msgid "Ask before connecting"
+msgstr "Vraag voordat u verbinding maakt"
+
+msgid "When the cable is plugged into a computer, ask whether to share the SD card. Off: share it automatically every time."
+msgstr "Wanneer de kabel is aangesloten op een computer, vraagt u of u de SD-kaart wilt delen. Uit: telkens automatisch delen."
+
+msgid "About"
+msgstr "Over"
+
+msgid "VPN file"
+msgstr "VPN-bestand"
+
+msgid "Apps that use the VPN"
+msgstr "Apps die gebruik maken van de VPN"
+
+msgid "Connect the VPN automatically"
+msgstr "Maak automatisch verbinding met de VPN"
+
+msgid "No connection without the VPN"
+msgstr "Geen verbinding zonder VPN"
+
+msgid "How long it lasts"
+msgstr "Hoe lang het duurt"
+
+msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
+msgstr "Een accu die niet helemaal is opgeladen, slijt langzamer en wordt dus minder snel leeg. Laad de accu voor een rit op tot 100%."
+
+msgid "Go to sleep"
+msgstr "Ga slapen"
+
+msgid "Sleep after this long without use. Press the power button to wake."
+msgstr "Slaap na zo lang zonder gebruik. Druk op de aan/uit-knop om het apparaat te activeren."
+
+msgid "Power off"
+msgstr "Uitschakelen"
+
+msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
+msgstr "Schakel volledig uit na zo lang slapen. In slaapstand verbruikt de e-reader zeer weinig batterij."
+
+msgid "Sleep cover"
+msgstr "Slaapdeksel"
+
+msgid "Sleep when a magnetic cover is closed and wake when it opens."
+msgstr "Slaap wanneer een magnetische cover is gesloten en word wakker als deze opengaat."
+
+msgid "What the screen shows while sleeping."
+msgstr "Wat het scherm toont tijdens het slapen."
+
+msgid "Measurements"
+msgstr "Metingen"
+
+msgid "Deep sleep"
+msgstr "Diepe slaap"
+
+msgid "While sleeping, stop the processor and keep only the memory alive (weeks of standby). Turn off only if waking up fails."
+msgstr "Als je slaapt, zet dan de processor uit en houd alleen het geheugen in leven (weken standby). Schakel alleen uit als het niet lukt om wakker te worden."
+
+msgid "Deep sleep depth"
+msgstr "Diepe slaapdiepte"
+
+msgid "If the reader ever fails to wake, GlyphexOS restarts it by itself and uses a lighter sleep until the next update."
+msgstr "Als de lezer ooit niet uit de slaapstand wordt gehaald, start GlyphexOS hem vanzelf opnieuw op en gebruikt een lichtere slaapstand tot de volgende update."
+
+msgid "Status LED heartbeat"
+msgstr "Status LED hartslag"
+
+msgid "Blink the white LED every 3 s while running (diagnostics, costs a little battery)."
+msgstr "Knipper de witte LED elke 3 s tijdens het draaien (diagnose, kost een beetje batterij)."
+
+msgid "Language"
+msgstr "Taal"
+
+msgid "The language of GlyphexOS and of the apps that are translated. The home screen starts again when you change it."
+msgstr "De taal van GlyphexOS en de apps die worden vertaald, is Engels. Het startscherm wordt opnieuw gestart als u het wijzigt."
+
+msgid "Current time"
+msgstr "Huidige tijd"
+
+msgid "Show 13:00 instead of 1:00 PM."
+msgstr "1:00 PM → 13:00"
+
+msgid "First day of the week"
+msgstr "De eerste dag van de week"
+
+msgid "Used by calendars and reading statistics."
+msgstr "Wordt gebruikt door kalenders en leesstatistieken."
+
+msgid "Time zone"
+msgstr "Tijdzone"
+
+msgid "Choose your region, then the nearest city. Daylight saving time changes automatically."
+msgstr "Kies uw regio, dan de dichtstbijzijnde stad. De zomertijd wordt automatisch gewijzigd."
+
+msgid "Day"
+msgstr "Dag"
+
+msgid "Hour"
+msgstr "Uur"
+
+msgid "Minute"
+msgstr "Een minuut"
+
+msgid "Home manager"
+msgstr "Startscherm-app"
+
+msgid "The user interface started at boot (installed in /home/reader/Homes)."
+msgstr "De gebruikersinterface werd gestart bij het opstarten (geïnstalleerd in /home/reader/Homes)."
+
+msgid "Boot menu countdown"
+msgstr "Aftellen van het opstartmenu"
+
+msgid "How long the boot menu waits before starting the home manager."
+msgstr "Hoe lang het opstartmenu wacht voordat de home manager wordt gestart."
+
+msgid "Calibrate touch screen"
+msgstr "Kalibreer het touchscreen"
+
+msgid "Run the touch test and orientation calibration."
+msgstr "Voer de aanrakingstest en oriëntatiekalibratie uit."
+
+msgid "Open boot menu"
+msgstr "Open het opstartmenu"
+
+msgid "Leave the home manager: hardware status, choose a home manager."
+msgstr "Verlaat de home manager: hardware status, kies een home manager."
+
+msgid "File manager"
+msgstr "Bestandsbeheer"
+
+msgid "Browses, moves and opens your files, and picks files for other apps (attachments)."
+msgstr "Hiermee kunt u door uw bestanden bladeren, deze verplaatsen en openen."
+
+msgid "Open text files with"
+msgstr "Open tekstbestanden met"
+
+msgid "JSON, code, notes, logs and other text. In the file manager, \"Open with\" can remember another app per file type."
+msgstr "JSON, code, notities, logs en andere tekst. In de bestandsbeheerder kan \"Openen met\" een andere app per bestandstype onthouden."
+
+msgid "Default apps"
+msgstr "Standaard apps"
+
+msgid "Open pictures with"
+msgstr "Open afbeeldingen met"
+
+msgid "Messages from apps (downloads finished, chat messages). They appear briefly below the top bar and stay in the list behind the bell. Off: apps cannot send any."
+msgstr "Berichten van apps (downloads voltooid, chatberichten). Ze verschijnen kort onder de bovenste balk en blijven in de lijst achter de bel. Uit: apps kunnen geen berichten verzenden."
+
+msgid "Send a test notification"
+msgstr "Stuur een testmelding"
+
+msgid "Shows how notifications look."
+msgstr "Hiermee kunt u zien hoe meldingen eruitzien."
+
+msgid "Clipboard history"
+msgstr "Klembordgeschiedenis"
+
+msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
+msgstr "Bewaar wat je eerder hebt gekopieerd, om het later opnieuw te plakken (bewaard in je thuismap; versleuteld als je thuismap dat is). Uit: alleen het laatste dat je hebt gekopieerd, en alleen totdat je opnieuw start."
+
+msgid "Clipboard"
+msgstr "Klembord"
+
+msgid "Entries to keep"
+msgstr "Inzendingen te houden"
+
+msgid "Pinned entries are kept in addition."
+msgstr "Vastgemaakte items worden bovendien bewaard."
+
+msgid "Clear the clipboard history"
+msgstr "De klembordgeschiedenis wissen"
+
+msgid "Pinned entries stay."
+msgstr "Vastgemaakte items blijven staan."
+
+msgid "Books, apps, logs, statistics, caches: how much each takes, the biggest files, and cleaning up."
+msgstr "Boeken, apps, logs, statistieken, caches: hoeveel elk in beslag neemt, de grootste bestanden en opruimen."
+
+msgid "Refresh library"
+msgstr "Vernieuw bibliotheek"
+
+msgid "Look for books, comics and documents added or removed over FTP, USB or the web browser. This also happens by itself; use it if something is missing."
+msgstr "Zoek naar boeken, strips en documenten die zijn toegevoegd of verwijderd via FTP, USB of de webbrowser. Dit gebeurt ook vanzelf; gebruik het als er iets ontbreekt."
+
+msgid "Warn me when the card is almost full"
+msgstr "Waarschuw me wanneer de kaart bijna vol is"
+
+msgid "A notification when free space drops under this."
+msgstr "Een melding wanneer de vrije ruimte onder dit niveau daalt."
+
+msgid "Space"
+msgstr "Ruimte"
+
+msgid "Book covers, web pages and other files apps can make again. Nothing of yours is deleted."
+msgstr "Boekomslagen, webpagina's en andere bestanden die apps opnieuw kunnen maken. Niets van jou wordt verwijderd."
+
+msgid "What the top bar shows, and in which order: clock, notifications, Wi-Fi, light, battery, you."
+msgstr "Wat de bovenste balk toont, en in welke volgorde: klok, meldingen, wifi, licht, batterij, u."
+
+msgid "The bar at the bottom of the home screen: which sections, in which order, and apps of your choice."
+msgstr "De balk onderaan het startscherm: welke secties, in welke volgorde en apps van uw keuze."
+
+msgid "App folders open as a pop-up"
+msgstr "App-mappen worden geopend als een pop-up"
+
+msgid "A card over the Apps page, like on a phone. Off: a folder opens as a page of its own."
+msgstr "Een kaart over de Apps-pagina, net als op een telefoon. Uit: een map wordt als een aparte pagina geopend."
+
+msgid "A picture behind your apps on the home screen."
+msgstr "Een afbeelding achter je apps op het startscherm."
+
+msgid "Sleep, power-off, restart and lock screens"
+msgstr "Slaapstand, uitschakelen, opnieuw opstarten en vergrendelen van schermen"
+
+msgid "Your own picture and text on each of them."
+msgstr "Je eigen afbeelding en tekst op elk van hen, met je eigen foto en tekst erop."
+
+msgid "Top bar items"
+msgstr "Topbalk items"
+
+msgid "Home screen bar items"
+msgstr "Startschermbalk-items"
+
+msgid "Wallpaper picture"
+msgstr "Behang foto"
+
+msgid "Wallpaper brightness"
+msgstr "Helderheid van het behang"
+
+msgid "Sleep screen text"
+msgstr "Slaapschermtekst"
+
+msgid "Power-off screen text"
+msgstr "Uitschakelschermtekst"
+
+msgid "Restart screen text"
+msgstr "Start de schermtekst opnieuw"
+
+msgid "Lock screen text"
+msgstr "Vergrendelschermtekst"
+
+msgid "Add people, change your PIN or password, encrypt your home folder, switch user."
+msgstr "Personen toevoegen, pincode of wachtwoord wijzigen, thuismap versleutelen, gebruikers wisselen."
+
+msgid "Number of notifications on the lock screen"
+msgstr "Aantal meldingen op het vergrendelingsscherm"
+
+msgid "Only how many there are; what they say shows after unlocking."
+msgstr "Alleen hoeveel er zijn; wat ze zeggen, zie je na het ontgrendelen."
+
+msgid "Ask for the PIN or password after sleep"
+msgstr "Vraag na het slapen om de pincode of het wachtwoord en vraag deze opnieuw aan"
+
+msgid "Always asked when the reader starts."
+msgstr "Wordt altijd gevraagd als de lezer start."
+
+msgid "Lock"
+msgstr "Vergrendelen"
+
+msgid "Ask after sleep"
+msgstr "Vraag het na de slaap"
+
+msgid "A short nap does not need the PIN again."
+msgstr "Een kort dutje hoeft niet meer, de pincode is dan ook niet nodig."
+
+msgid "Ask who is reading at start"
+msgstr "Vraag aan het begin wie er leest"
+
+msgid "With several users, the reader starts on a screen to choose (users without a lock tap their name)."
+msgstr "Bij meerdere gebruikers begint de lezer op een scherm om te kiezen (gebruikers zonder slot tikken hun naam)."
+
+msgid "Logs now"
+msgstr "Logs nu"
+
+msgid "Logs"
+msgstr "Logs"
+
+msgid "Keep logs up to"
+msgstr "Houd logs bijgewerkt tot"
+
+msgid "All logs together. When they grow past this, the oldest are deleted, a little at a time."
+msgstr "Alle logs bij elkaar. Als ze daar voorbij groeien, worden de oudste beetje bij beetje verwijderd."
+
+msgid "Keep the logs of"
+msgstr "Bewaar de logs van"
+
+msgid "Each start of the reader writes a new log. Whichever limit is reached first applies."
+msgstr "Bij elke start van de lezer wordt een nieuw logboek geschreven. Welke limiet als eerste wordt bereikt, is van toepassing."
+
+msgid "Apply the limits now"
+msgstr "Pas de limieten nu toe"
+
+msgid "Otherwise they are applied at every start and every few minutes."
+msgstr "Zo niet, dan worden ze bij elke start en om de paar minuten toegepast."
+
+msgid "Everything except the log of this start (which is needed if something goes wrong now)."
+msgstr "Alles behalve het logboek van deze start (dat nodig is als er nu iets mis gaat)."
+
+msgid "Keep reading statistics"
+msgstr "Blijf de statistieken lezen"
+
+msgid "Reading sessions older than this are removed from the statistics (calendar, streaks, time read). Your books' progress and finished marks are kept either way."
+msgstr "Leessessies die ouder zijn dan deze tijd worden verwijderd uit de statistieken (kalender, streaks, tijd gelezen). De voortgang en de cijfers van je boeken blijven hoe dan ook behouden."
+
+msgid "Reading statistics"
+msgstr "Statistieken lezen"
+
+msgid "Software"
+msgstr "Software"
+
+msgid "User name"
+msgstr "Gebruikersnaam"
+
+msgid "Chosen in the first-start setup: the home folder is /home/<name>."
+msgstr "Gekozen in de eerste opstartconfiguratie: de homemap is /home/<naam>."
+
+msgid "First-start setup done"
+msgstr "Eerste start-instelling voltooid"
+
+msgid "Software update"
+msgstr "Systeemupdate"
+
+msgid "Check for, download and install a new GlyphexOS (a screen of the system itself)."
+msgstr "Controleer op een nieuw GlyphexOS (een scherm van het systeem zelf), download en installeer dit."
+
+msgid "Check now"
+msgstr "Nu controleren"
+
+msgid "GlyphexOS, your apps and notices. Switches Wi-Fi on for it if needed."
+msgstr "GlyphexOS, uw apps en meldingen. Schakelt indien nodig wifi in."
+
+msgid "What's new in this version"
+msgstr "Wat is nieuw in deze versie"
+
+msgid "The changes of the GlyphexOS version you have."
+msgstr "De wijzigingen van de GlyphexOS-versie die u hebt."
+
+msgid "Check for updates automatically"
+msgstr "Controleer automatisch op updates"
+
+msgid "A notification tells you when something new is out. GlyphexOS itself is never installed without asking."
+msgstr "Een melding laat je weten wanneer er iets nieuws uitkomt, zoals een nieuwe game of een nieuwe app. GlyphexOS zelf wordt nooit geïnstalleerd zonder dat je het vraagt."
+
+msgid "Automatic checks"
+msgstr "Automatische controles"
+
+msgid "How often"
+msgstr "Hoe vaak"
+
+msgid "While the reader is in use. A sleeping reader does not check (it stays in deep sleep)."
+msgstr "Terwijl de lezer in gebruik is. Een slapende lezer controleert niet (blijft in diepe slaap) en blijft dus ook niet controleren."
+
+msgid "Check when the reader wakes up"
+msgstr "Controleer wanneer de lezer wakker wordt"
+
+msgid "If the last check is at least 30 minutes old. Runs in the background while you read."
+msgstr "Als de laatste controle tenminste 30 minuten geleden is uitgevoerd. Wordt op de achtergrond uitgevoerd terwijl u leest."
+
+msgid "When Wi-Fi is off"
+msgstr "Wanneer wifi is uitgeschakeld"
+
+msgid "Needs a saved network. File access (FTP) does not start for a check."
+msgstr "Vereist een opgeslagen netwerk. Bestandstoegang (FTP) start niet voor een controle."
+
+msgid "No automatic checks below this level, unless the reader is charging."
+msgstr "Er worden geen automatische controles onder dit niveau uitgevoerd, tenzij de kaartlezer wordt opgeladen."
+
+msgid "Check apps too"
+msgstr "Controleer ook de apps"
+
+msgid "Apps, home managers and reading managers from the App Store's sources."
+msgstr "Apps, home managers en leesmanagers uit de bronnen van de App Store."
+
+msgid "What happens"
+msgstr "Wat gebeurt er"
+
+msgid "App updates"
+msgstr "App-updates"
+
+msgid "Tell me about new apps"
+msgstr "Vertel me over nieuwe apps"
+
+msgid "A notification when an app is added to the App Store."
+msgstr "Een melding wanneer een app wordt toegevoegd aan de App Store."
+
+msgid "When several versions behind"
+msgstr "Toen een aantal versies achter"
+
+msgid "Every GlyphexOS release is complete, so the newest can be installed at once. Where a version in between is needed first, it is installed on the way by itself."
+msgstr "Elke GlyphexOS-release is compleet, dus de nieuwste kan meteen worden geïnstalleerd. Als er eerst een versie tussenin nodig is, wordt deze onderweg vanzelf geïnstalleerd."
+
+msgid "Download new GlyphexOS versions"
+msgstr "Download nieuwe versies van GlyphexOS"
+
+msgid "In the background, verified. You choose when to install (App Store > Updates)."
+msgstr "Op de achtergrond, geverifieerd. U kiest zelf wanneer u updates wilt installeren (App Store > Updates)."
+
+msgid "Show what's new after an update"
+msgstr "Toon wat er nieuw is na een update"
+
+msgid "Once, when the home screen appears after GlyphexOS was updated."
+msgstr ""
+
+msgid "Notices"
+msgstr "Mededelingen"
+
+msgid "Notices from GlyphexOS"
+msgstr "Mededelingen van GlyphexOS"
+
+msgid "News and warnings about GlyphexOS, for example when a release should be skipped or you should back up first. Important ones also appear on the home screen until you tap OK."
+msgstr "Nieuws en waarschuwingen over GlyphexOS, bijvoorbeeld wanneer een release moet worden overgeslagen of u eerst een back-up moet maken. Belangrijke berichten verschijnen ook op het startscherm totdat u op OK tikt."
+
+msgid "Build"
+msgstr "Bouw"
+
+msgid "Device"
+msgstr "Apparaat"
+
+msgid "Display"
+msgstr "Display"
+
+msgid "Memory"
+msgstr "Geheugen"
+
+msgid "Running for"
+msgstr "Vooruitlopen"
+
+msgid "Unique ID"
+msgstr "Unieke ID"
+
+msgid "Important update: GlyphexOS %s"
+msgstr "Belangrijke update: GlyphexOS %s"
+
+msgid "GlyphexOS %s is available (recommended)"
+msgstr "GlyphexOS %s is beschikbaar (aanbevolen)"
+
+msgid "GlyphexOS %s is available"
+msgstr "GlyphexOS %s is beschikbaar"
+
+msgid "Back up your files before installing it. "
+msgstr "Maak een back-up van uw bestanden voordat u het programma installeert. "
+
+msgid " Tap for details."
+msgstr " Tik op voor meer informatie."
+
+msgid "Tap to see what is new and update."
+msgstr "Tik op om te zien wat er nieuw is en updaten."
+
+msgid "New in the App Store: %s"
+msgstr "Nieuw in de App Store: %s"
+
+msgid "%d new apps in the App Store"
+msgstr "%d nieuwe apps in de App Store"
+
+msgid "An update for %s"
+msgstr "Een update voor %s"
+
+msgid "Updates for %d apps"
+msgstr "Updates voor %d apps"
+
+msgid "%s. Tap to update them in the App Store."
+msgstr "%s. Tik op om ze bij te werken in de App Store."
+
+msgid "The update information is incomplete."
+msgstr "De update-informatie is onvolledig."
+
+msgid "GlyphexOS %s needs %s or newer first, and the list of versions in between could not be read. Try again later."
+msgstr "GlyphexOS %s heeft eerst %s of nieuwer nodig en de lijst met versies daartussen kon niet worden gelezen. Probeer het later nog eens."
+
+msgid "No release has been published yet."
+msgstr "Er is nog geen release gepubliceerd."
+
+msgid "Connect to Wi-Fi to check for updates."
+msgstr "Maak verbinding met wifi om te controleren op updates."
+
+msgid "Could not connect to Wi-Fi."
+msgstr "Kan geen verbinding maken met Wi-Fi."
+
+msgid "Updated: %s"
+msgstr "Bijgewerkt: %s"
+
+msgid "%d apps were updated"
+msgstr "%d apps zijn bijgewerkt"
+
+msgid "Installed automatically (Settings > Updates)."
+msgstr "Wordt automatisch geïnstalleerd (Instellingen > Updates)."
+
+msgid "Not possible now: unplug the USB cable and try again."
+msgstr "Nu niet mogelijk: koppel de USB-kabel los en probeer het opnieuw."
+
+msgid "Could not switch Wi-Fi on."
+msgstr "Wi-Fi kon niet worden ingeschakeld."
+
+msgid "The update information is incomplete: check again."
+msgstr "De update-informatie is onvolledig: controleer opnieuw."
+
+msgid "GlyphexOS %s is ready to install"
+msgstr "GlyphexOS %s is klaar voor installatie"
+
+msgid "Tap to install it. It takes a minute and the reader restarts."
+msgstr "Tik op de app om deze te installeren. Het duurt een minuut en de kaartlezer start opnieuw op, waarna de kaartlezer opnieuw wordt opgestart"
+
+msgid "Download failed: %s"
+msgstr "Downloaden mislukt: %s"
+
+msgid "The download stopped. Try again."
+msgstr "De download is gestopt. Probeer het opnieuw."
+
+msgid "Not enough free space on the card (needs %lld MB)."
+msgstr "Er is niet genoeg vrije ruimte op de kaart (%lld MB nodig)."
+
+msgid "Not enough memory to start the download."
+msgstr "Onvoldoende geheugen om de download te starten."
+
+msgid "No update has been downloaded."
+msgstr "Er is geen update gedownload."
+
+msgid "The battery is at %d%%. Charge it to at least 20%% or connect the cable first."
+msgstr "De batterij staat op %d%%. Laad de accu tot minstens 20%% of sluit eerst de kabel aan."
+
+msgid "Do not switch the reader off."
+msgstr "Schakel de kaartlezer niet uit."
+
+msgid "Updating GlyphexOS"
+msgstr "GlyphexOS wordt bijgewerkt"
+
+msgid "Checking the update…"
+msgstr "De update wordt gecontroleerd…"
+
+msgid "The update file is damaged. Download it again."
+msgstr "Het updatebestand is beschadigd. Download het opnieuw en probeer het nogmaals."
+
+msgid "Copying the new system…"
+msgstr "Het nieuwe systeem wordt gekopieerd…"
+
+msgid "Update not finished"
+msgstr "De update is niet voltooid"
+
+msgid "Restarting, then %d more to go…"
+msgstr "Opnieuw opstarten, dan nog %d te gaan…"
+
+msgid "GlyphexOS updated"
+msgstr "GlyphexOS bijgewerkt"
+
+msgid "Restarting…"
+msgstr "Start opnieuw op…"
+
+msgid "Update failed"
+msgstr "De update is mislukt"
+
+msgid "GlyphexOS was updated to %s"
+msgstr "GlyphexOS is bijgewerkt naar %s"
+
+msgid "Your books, apps and settings were kept. Tap to see what is new."
+msgstr "Uw boeken, apps en instellingen zijn behouden. Tik om te zien wat er nieuw is."
+
+msgid "never"
+msgstr "nooit"
+
+msgid "%lu min ago"
+msgstr "%lu min ago"
+
+msgid "%lu h ago"
+msgstr "%lu uur geleden"
+
+msgid "%lu days ago"
+msgstr "%lu dagen geleden"
+
+msgid "Checking now (Wi-Fi on for it)"
+msgstr "Nu aan het controleren (Wi-Fi is er voor ingeschakeld)"
+
+msgid "Checking now"
+msgstr "Nu aan het controleren"
+
+msgid "Downloading GlyphexOS %s"
+msgstr "GlyphexOS %s wordt gedownload"
+
+msgid "Last check failed: %s"
+msgstr "Laatste controle mislukt: %s"
+
+msgid "GlyphexOS %s is up to date"
+msgstr "GlyphexOS %s is up-to-date"
+
+msgid "%s. Last checked: %s."
+msgstr "%s. Laatst gecontroleerd: %s."
+
+msgid " App updates: %s."
+msgstr " App-updates: %s."
+
+msgid " Next check: in a moment."
+msgstr " Volgende controle: over een ogenblik."
+
+msgid " Next check in %ld min."
+msgstr " Volgende check-in in %ld min."
+
+msgid " Next check in %ld h."
+msgstr " Volgende check in %ld h."
+
+msgid " Automatic checks are off."
+msgstr " Automatische controles zijn uitgeschakeld."
+
+msgid "1 new notification"
+msgstr "1 nieuwe melding"
+
+msgid "%d new notifications"
+msgstr "%d nieuwe meldingen"
+
+msgid "Enter your PIN"
+msgstr "Voer je pincode in"
+
+msgid "Enter your password"
+msgstr "Voer je wachtwoord in"
+
+msgid "Who is reading?"
+msgstr "Wie leest er?"
+
+msgid "PIN or password · encrypted"
+msgstr "PIN of wachtwoord · versleuteld"
+
+msgid "locked"
+msgstr "vergrendeld"
+
+msgid "PIN · encrypted"
+msgstr "PIN · versleuteld"
+
+msgid "Password · encrypted"
+msgstr "Wachtwoord · versleuteld"
+
+msgid "Sleep"
+msgstr "Slaapstand"
+
+msgid "Too many wrong tries. Try again in %lu %s."
+msgstr ""
+
+msgid "min"
+msgstr "min"
+
+msgid "Opening your home…"
+msgstr "Uw huis openen…"
+
+msgid "Checking…"
+msgstr "Aan het controleren…"
+
+msgid "%s %d %s before a pause."
+msgstr "%s %d %s voor een pauze."
+
+msgid "try"
+msgstr "probeer het eens"
+
+msgid "tries"
+msgstr "tries"
+
+msgid "A PIN has at least %d digits"
+msgstr "Een pincode heeft ten minste %d cijfers"
+
+msgid "Update to the newest"
+msgstr "Update naar de nieuwste versie"
+
+msgid "Download"
+msgstr "Downloaden"
+
+msgid "Install now"
+msgstr "Nu installeren"
+
+msgid "This reader: GlyphexOS %s"
+msgstr "Deze lezer: GlyphexOS %s"
+
+msgid "Looking for updates (Wi-Fi is on for it)..."
+msgstr "Op zoek naar updates (Wi-Fi is daarvoor ingeschakeld)..."
+
+msgid "Looking for updates..."
+msgstr "Op zoek naar updates..."
+
+msgid "Installing..."
+msgstr "Installeren..."
+
+msgid "The update could not be downloaded"
+msgstr "De update kon niet worden gedownload"
+
+msgid "Tap Check now to look for a new GlyphexOS"
+msgstr "Tik op Nu controleren om te zoeken naar een nieuw GlyphexOS en klik op Volgende"
+
+msgid "%d%%  (%lld of %lld MB)"
+msgstr ""
+
+msgid "The newest is GlyphexOS %s. It takes %d updates from here; each one is installed by itself, with a restart in between."
+msgstr "De nieuwste is GlyphexOS %s. Het duurt %d updates vanaf hier; elk wordt op zichzelf geïnstalleerd, met een herstart ertussenin."
+
+msgid "IMPORTANT UPDATE"
+msgstr "BELANGRIJKE UPDATE"
+
+msgid "RECOMMENDED"
+msgstr "AAN TE BEVELEN"
+
+msgid "Back up your files before installing (USB cable or FTP). "
+msgstr "Maak een back-up van uw bestanden voordat u de installatie uitvoert (USB-kabel of FTP). "
+
+msgid "What is new"
+msgstr "Wat is er nieuw"
+
+msgid "Download: %lld MB. Your books, apps, notes and settings are kept."
+msgstr "Download: %lld MB. Uw boeken, apps, notities en instellingen blijven behouden."
+
+msgid "Installing takes about a minute; every app closes and the reader restarts. A power cut cannot break it: the next start finishes or undoes it."
+msgstr "De installatie duurt ongeveer een minuut; alle apps worden gesloten en de lezer wordt opnieuw opgestart. Een stroomuitval kan het niet breken: de volgende start maakt het af of ongedaan."
+
+msgid "Automatic checks, Wi-Fi and app updates: Settings > Updates"
+msgstr "Automatische controles, wifi en app-updates: Instellingen > Updates"
+
+msgid "Connect to Wi-Fi first (Settings > Wi-Fi & FTP)."
+msgstr "Maak eerst verbinding met Wi-Fi (Instellingen > Wi-Fi en FTP)."
+
+msgid "The download could not start."
+msgstr "De download kan niet worden gestart."
+
+msgid "Switching Wi-Fi on for the download..."
+msgstr "Wi-Fi inschakelen voor het downloaden..."

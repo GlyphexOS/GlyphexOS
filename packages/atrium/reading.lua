@@ -397,7 +397,7 @@ local function overview_draw(self)
   local fh, fv, fs = font(22, true), font(30, true), font(22)
   for i, col in ipairs(cols) do
     local cx = x0 + (i - 1) * cw
-    center_text(cx, cw, y, col[1]:upper(), fh, ui.DARK)
+    center_text(cx, cw, y, ui.upper(col[1]), fh, ui.DARK)
     center_text(cx, cw, y + 34, RS.hours(col[2].seconds), fv)
     center_text(cx, cw, y + 76, trf("%s pages", RS.num(col[2].pages)), fs, ui.DARK)
     center_text(cx, cw, y + 104, RS.plural(col[3], "book"), fs, ui.DARK)

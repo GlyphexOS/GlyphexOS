@@ -911,6 +911,28 @@ function ui.duration_text(sec, with_seconds)
 end
 
 --- Format a byte count: 1536 -> "1.5 KB"
+--- Capitals, also for letters with accents, Greek and Cyrillic (string.upper
+--- knows only a to z).
+function ui.upper(s)
+  return (s:upper():gsub("[\xC3-\xD1][\x80-\xBF]", function(c)
+    local u = utf8.codepoint(c)
+    if u >= 0xE0 and u <= 0xFE and u ~= 0xF7 then u = u - 32
+    elseif u == 0xFF then u = 0x178
+    elseif u >= 0x100 and u <= 0x17F then
+      -- pairs of capital and small letter; which one is even changes twice
+      if u == 0x131 then u = 0x49
+      elseif (u >= 0x139 and u <= 0x148) or u >= 0x179 and u <= 0x17E then if u % 2 == 0 then u = u - 1 end
+      elseif u ~= 0x138 and u ~= 0x149 and u < 0x178 and u % 2 == 1 then u = u - 1 end
+    elseif u >= 0x3B1 and u <= 0x3CB then u = u == 0x3C2 and 0x3A3 or u - 32
+    else
+      -- Greek capitals are written without the accent
+      u = ({ [0x3AC] = 0x391, [0x3AD] = 0x395, [0x3AE] = 0x397, [0x3AF] = 0x399, [0x3CC] = 0x39F, [0x3CD] = 0x3A5, [0x3CE] = 0x3A9 })[u] or u
+      if u >= 0x430 and u <= 0x44F then u = u - 32 elseif u >= 0x450 and u <= 0x45F then u = u - 80 elseif u == 0x491 then u = 0x490 end
+    end
+    return utf8.char(u)
+  end))
+end
+
 function ui.size_text(n)
   if n >= 1048576 then return trf("%.1f MB", n / 1048576) end
   if n >= 1024 then return trf("%.0f KB", n / 1024) end

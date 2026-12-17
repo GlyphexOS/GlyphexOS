@@ -1,0 +1,5362 @@
+# GlyphexOS: vi
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "cannot start"
+msgstr "không thể khởi động"
+
+msgid "%s app"
+msgid_plural "%s apps"
+msgstr[0] "%s ứng dụng"
+
+msgid ""
+"%sVersion %s%s\n"
+"ID: %s\n"
+"Size: %s%s"
+msgstr ""
+
+msgid " by %s"
+msgstr " bởi %s"
+
+msgid ""
+"\n"
+"Built into GlyphexOS"
+msgstr ""
+"\n"
+"Tạo trong GlyphexOS"
+
+msgid ""
+"%s\n"
+"\n"
+"Cannot start: %s"
+msgstr ""
+"%s\n"
+"\n"
+"Không thể khởi động: %s"
+
+msgid "unknown problem"
+msgstr "rắc rối chưa biết"
+
+msgid "Open"
+msgstr "Mở"
+
+msgid "The %s is part of GlyphexOS and cannot be removed."
+msgstr "%s là một phần của GlyphexOS và không thể gỡ bỏ."
+
+msgid "Remove %s?"
+msgstr "Xoá %s?"
+
+msgid "The app is removed from this Kobo. Keep its data (downloads, settings, chats) in case you install it again from the App Store, or delete it too."
+msgstr "Ứng dụng đã được gỡ bỏ khỏi Kobo này. Giữ dữ liệu của nó (tải về, cài đặt, trò chuyện) trong trường hợp bạn cài đặt lại từ App Store, hoặc xóa nó cũng."
+
+msgid "Delete all"
+msgstr "Xoá hết"
+
+msgid "%s and its data were removed"
+msgstr "%s và dữ liệu của nó đã được gỡ bỏ"
+
+msgid "Remove"
+msgstr "Gỡ bỏ"
+
+msgid "%s was removed"
+msgstr "%s đã được gỡ bỏ"
+
+msgid "New folder"
+msgstr "Thư mục mới"
+
+msgid "Name, e.g. Reading, Tools, Games"
+msgstr "Tên, ví dụ. Đọc, công cụ, trò chơi"
+
+msgid "There is already a folder called %s"
+msgstr "Một thư mục có tên %s đã tồn tại"
+
+msgid "Folder “%s” created"
+msgstr "Thư mục “%s” đã được tạo"
+
+msgid "%s apps"
+msgstr "%s apps"
+
+msgid "Moved to “%s”"
+msgstr "Đã di chuyển đến “%s”"
+
+msgid "New folder…"
+msgstr "Thư mục mới…"
+
+msgid "Add %s to"
+msgstr "Thêm %s vào"
+
+msgid "Rename folder"
+msgstr "Đổi tên thư mục"
+
+msgid "That name is taken"
+msgstr "Tên đó đã được sử dụng rồi"
+
+msgid "Remove the folder “%s”?"
+msgstr "Xoá thư mục “%s”?"
+
+msgid "Remove folder"
+msgstr "Xoá thư mục"
+
+msgid "Its apps go back to the Apps page; nothing is uninstalled."
+msgstr "Các ứng dụng của nó quay trở lại trang Ứng dụng; không có gì được gỡ cài đặt."
+
+msgid "Tap the apps for the folder first"
+msgstr "Nhấn vào các ứng dụng cho thư mục trước"
+
+msgid "in “%s”"
+msgstr "trong “%s”"
+
+msgid "Tick the apps that belong in this folder"
+msgstr "Xem xét các ứng dụng thuộc về thư mục này"
+
+msgid "Take out of “%s”"
+msgstr "Lấy ra khỏi “%s”"
+
+msgid "Remove…"
+msgstr "Xoá…"
+
+msgid "Uninstall it (you can keep its data)"
+msgstr "Xóa nó (Bạn có thể giữ dữ liệu của nó)"
+
+msgid "Move"
+msgstr "Di chuyển"
+
+msgid "Folder"
+msgstr "Thư mục"
+
+msgid "Version %s"
+msgstr "Phiên bản %s"
+
+msgid "built in"
+msgstr "tích hợp"
+
+msgid "Folder · %d app%s"
+msgstr "Thư mục · %d app%s"
+
+msgid "Add apps"
+msgstr "Thêm ứng dụng"
+
+msgid "Rename"
+msgstr "Đổi tên"
+
+msgid "The apps go back to the main page"
+msgstr "Các ứng dụng trở lại trang chủ"
+
+msgid "Several: on"
+msgstr "Nhiều: bật"
+
+msgid "Several: off"
+msgstr "Nhiều: tắt"
+
+msgid "Tap an app to move it"
+msgstr "Nhấn vào một ứng dụng để di chuyển nó"
+
+msgid "%s lifted"
+msgid_plural "%s lifted"
+msgstr[0] "%s người được thả"
+
+msgid "Tap its new place"
+msgstr "Nhấn vào vị trí mới của nó"
+
+msgid "Large"
+msgstr "Lớn"
+
+msgid "Medium"
+msgstr "Vừa"
+
+msgid "Small"
+msgstr "Nhỏ"
+
+msgid "Size: %s"
+msgstr "Cỡ: %s"
+
+msgid "Names: on"
+msgstr "Tên: on"
+
+msgid "Names: off"
+msgstr "Tên: off"
+
+msgid "Now tap where they should go"
+msgstr "Bây giờ nhấn vào nơi chúng nên đi"
+
+msgid "No apps installed"
+msgstr "Không có ứng dụng nào được cài đặt"
+
+msgid "Get apps in the App Store, or copy app packages (.gxa files) into %s on the SD card."
+msgstr "Tải ứng dụng từ App Store, hoặc sao chép các gói ứng dụng (tập tin .gxa) vào %s trên thẻ SD."
+
+msgid "Apps"
+msgstr "Ứng dụng"
+
+msgid "This folder is empty. Tap + to add apps."
+msgstr "Thư mục này trống. Nhấn + để thêm ứng dụng."
+
+msgid "This folder is empty. Hold an app on the Apps page and choose “Add to folder”."
+msgstr "Thư mục này trống. Nhấn vào một ứng dụng trên trang Ứng dụng và chọn “Thêm vào thư mục”."
+
+msgid "App list updated"
+msgstr "Danh sách ứng dụng được cập nhật"
+
+msgid "Hidden"
+msgstr "Đã ẩn"
+
+msgid "Left to right, as in the top bar above. Switch an item off to hide it; ‹ and › move it. \"You\" is your picture: tap it in the top bar to switch user, lock the reader or change your picture."
+msgstr "Từ trái sang phải, như thanh trên cùng bên trên. Tắt một mục để ẩn nó; ‹ và › di chuyển nó. \"Bạn\" là hình ảnh của bạn: nhấn vào nó ở thanh trên cùng để chuyển người dùng, khóa trình đọc hoặc thay đổi hình ảnh của bạn."
+
+msgid "Shown"
+msgstr "Được hiển thị"
+
+msgid "The time. Tap: the calendar"
+msgstr "Thời gian. Nhấn: lịch"
+
+msgid "The day and month. Tap: the calendar"
+msgstr "Ngày và tháng. Nhấn: lịch"
+
+msgid "Tap for your notifications"
+msgstr "Nhấn vào để nhận thông báo"
+
+msgid "Tap: on or off. Hold: networks"
+msgstr "Nhấn: bật hoặc tắt. Chờ: networks"
+
+msgid "Tap: brightness and colour"
+msgstr "Nhấn: độ sáng và màu sắc"
+
+msgid "Tap: level and time left"
+msgstr "Nhấn: cấp độ và thời gian còn lại"
+
+msgid "Your picture: switch user, lock, change picture"
+msgstr "Hình ảnh của bạn: thay đổi người dùng, khóa, thay đổi"
+
+msgid "Back to the usual top bar"
+msgstr "Trở lại thanh trên cùng như thường lệ"
+
+msgid "Top bar"
+msgstr "Đường dẫn trên cùng"
+
+msgid "Library"
+msgstr "Thư viện"
+
+msgid "Reading"
+msgstr "Đọc"
+
+msgid "Settings"
+msgstr "Cài đặt"
+
+msgid "Left to right, as at the bottom of the home screen. Settings always stays (so you can come back here). Add your favourite apps: a tap on them in the bar opens them. At most 6."
+msgstr "Từ trái sang phải, như ở dưới cùng màn hình chính. Thiết lập luôn được giữ lại (vì vậy bạn có thể quay trở lại đây). Thêm các ứng dụng yêu thích của bạn: nhấn vào chúng trong thanh sẽ mở chúng. Tối đa 6."
+
+msgid "App"
+msgstr "Phần mềm"
+
+msgid "Section of the home screen"
+msgstr "Phần của màn hình chính"
+
+msgid "Settings stays in the bar"
+msgstr "Thiết lập vẫn ở trong thanh"
+
+msgid "+ Add an app"
+msgstr "+ Thêm ứng dụng"
+
+msgid "No more apps to add"
+msgstr "Không còn ứng dụng nào để thêm nữa"
+
+msgid "Add to the bar"
+msgstr "Thêm vào thanh"
+
+msgid "Back to the usual bar"
+msgstr "Trở lại quán bar thường ngày"
+
+msgid "Home screen bar"
+msgstr "Thanh màn hình chính"
+
+msgid "A picture behind your apps on the home screen. It is lightened so the names stay readable; on E Ink a calm picture with few details works best."
+msgstr "Một bức ảnh ở phía sau các ứng dụng của bạn trên màn hình chính. Nó được làm sáng để các tên vẫn có thể đọc được; trên E Ink, một bức ảnh yên tĩnh với ít chi tiết nhất là tốt nhất."
+
+msgid "%s %% lighter"
+msgstr "Nhẹ hơn %s%%"
+
+msgid "Darker"
+msgstr "Mờ hơn"
+
+msgid "Lighter"
+msgstr "Bật lửa đi"
+
+msgid "Choose another picture"
+msgstr "Chọn một bức ảnh khác"
+
+msgid "Wallpaper"
+msgstr "Hình nền"
+
+msgid "Cannot open that picture"
+msgstr "Không thể mở ảnh đó"
+
+msgid "Could not save the wallpaper"
+msgstr "Không thể lưu hình nền"
+
+msgid "Wallpaper set: see it under Apps"
+msgstr "Tập nền: xem dưới mục Ứng dụng"
+
+msgid "No wallpaper"
+msgstr "Không có nền"
+
+msgid "Sleep screen"
+msgstr "Màn hình ngủ"
+
+msgid "While the reader sleeps (unless Settings > Power keeps the current page)."
+msgstr "Trong khi máy đọc đang ngủ (trừ khi Settings > Power giữ trang hiện tại)."
+
+msgid "Power-off screen"
+msgstr "Màn hình tắt"
+
+msgid "Stays on the screen after powering off: E Ink needs no power to keep it."
+msgstr "Ở lại trên màn hình sau khi tắt: E Ink không cần điện để giữ nó."
+
+msgid "Restart screen"
+msgstr "Khởi động lại màn hình"
+
+msgid "While GlyphexOS restarts."
+msgstr "Trong khi GlyphexOS khởi động lại."
+
+msgid "Lock screen"
+msgstr "Màn hình khóa"
+
+msgid "The picture goes behind the PIN or password (lightened); the text shows under the date, e.g. who to call if it is found."
+msgstr "Bức ảnh ở phía sau mã PIN hoặc mật khẩu (bật sáng); văn bản được hiển thị bên dưới ngày, ví dụ ai nên gọi nếu nó được tìm thấy."
+
+msgid "Your own picture and text on each screen. A picture fills the screen; the text shows on a card over it, or alone in the middle. These pictures are not encrypted: they show before an encrypted home folder is open."
+msgstr "Ảnh và văn bản của bạn trên từng màn hình. Một bức ảnh lấp đầy màn hình; văn bản được hiển thị trên một thẻ ở phía trên nó, hoặc đơn độc ở giữa. Những bức ảnh này không được mã hóa: chúng xuất hiện trước khi mở thư mục home đã mã hóa."
+
+msgid "Picture"
+msgstr "Hình ảnh"
+
+msgid "None (the usual screen)"
+msgstr "Không có (bộ màn hình thông thường)"
+
+msgid "Change"
+msgstr "Thay đổi"
+
+msgid "Choose"
+msgstr "Chọn"
+
+msgid "Picture set"
+msgstr "Bộ ảnh"
+
+msgid "None"
+msgstr "Không có"
+
+msgid "Edit"
+msgstr "Sửa"
+
+msgid "%s: text"
+msgstr "%s: văn bản"
+
+msgid "If found, please call …"
+msgstr "Nếu tìm thấy, xin gọi…"
+
+msgid "Your text"
+msgstr "Tin nhắn của anh"
+
+msgid "Clear"
+msgstr "Xóa sạch"
+
+msgid "Screens"
+msgstr "Màn hình"
+
+msgid "All books"
+msgstr "Tất cả sách"
+
+msgid "Books"
+msgstr "Sách"
+
+msgid "Comics"
+msgstr "Truyện tranh"
+
+msgid "Reading now"
+msgstr "Đang đọc"
+
+msgid "Not started"
+msgstr "Chưa bắt đầu"
+
+msgid "Finished"
+msgstr "Đã đọc xong"
+
+msgid "Recently added"
+msgstr "Được thêm vào gần đây"
+
+msgid "Series"
+msgstr "Bộ sách"
+
+msgid "Title"
+msgstr "Tiêu đề"
+
+msgid "Author"
+msgstr "Tác giả"
+
+msgid "Added"
+msgstr "Đã thêm"
+
+msgid "Progress"
+msgstr "Tiến bộ"
+
+msgid "My order"
+msgstr "Mệnh lệnh của tôi"
+
+msgid "%s chapter"
+msgid_plural "%s chapters"
+msgstr[0] "%s chương"
+
+msgid "Finished%s"
+msgstr "Hoàn tất%s"
+
+msgid "%s%% read"
+msgstr "%s%% đọc"
+
+msgid "Page %s of %s"
+msgstr "Trang %s / %s"
+
+msgid "New"
+msgstr "Mới"
+
+msgid "All read"
+msgstr "Tất cả đọc"
+
+msgid "%s of %s read"
+msgstr "Đọc được %s trong %s"
+
+msgid "%s · next: %s"
+msgstr "%s · tiếp theo: %s"
+
+msgid "%s volume"
+msgid_plural "%s volumes"
+msgstr[0] "%s tập"
+
+msgid "Continue reading"
+msgstr "Đọc tiếp"
+
+msgid "%s book  ›"
+msgid_plural "%s books  ›"
+msgstr[0] "%s cuốn sách"
+
+msgid "Cannot open this file"
+msgstr "Không thể mở tập tin này"
+
+msgid "by %s"
+msgstr "bởi %s"
+
+msgid "Series: %s%s"
+msgstr "Series: %s%s"
+
+msgid "Format: %s, %s"
+msgstr "Dạng thức: %s, %s"
+
+msgid "Year: %s"
+msgstr "Năm: %s"
+
+msgid "Reading time: %d h %02d min"
+msgstr "Thời gian đọc: %d giờ %02d phút"
+
+msgid "Collections: %s"
+msgstr "Tập hợp: %s"
+
+msgid "File: %s"
+msgstr "File: %s"
+
+msgid "No reading manager can open this file"
+msgstr "Không có trình quản lý đọc nào có thể mở tập tin này"
+
+msgid " (default)"
+msgstr " (mặc định)"
+
+msgid "Open with"
+msgstr "Mở bằng"
+
+msgid "Reading managers that open %s files. Choose per format in Settings > Reading managers."
+msgstr "Đọc trình quản lý mở các tập tin %s. Chọn theo định dạng trong Thiết lập > Quản lý đọc."
+
+msgid "Removed from Favourites"
+msgstr "Bỏ khỏi Favorites"
+
+msgid "Added to Favourites"
+msgstr "Đã thêm vào Favorites"
+
+msgid "%s added to Favourites"
+msgstr "%s đã được thêm vào Ưa thích"
+
+msgid "New collection"
+msgstr "Bộ sưu tập mới"
+
+msgid "Name, e.g. To read, Summer, Classics"
+msgstr "Tên, ví dụ. Đọc, mùa hè, kinh điển"
+
+msgid "There is already a collection called %s"
+msgstr "Một bộ sưu tập có tên %s đã tồn tại"
+
+msgid "Collection “%s” created"
+msgstr "Bộ sưu tập “%s” được tạo"
+
+msgid "Already in “%s”"
+msgstr "Đã có trong “%s”"
+
+msgid "Added to “%s”"
+msgstr "Đã thêm vào “%s”"
+
+msgid "%s added to “%s”"
+msgstr "%s được thêm vào “%s”"
+
+msgid "already in it"
+msgstr "đã có trong đó"
+
+msgid "New collection…"
+msgstr "Bộ sưu tập mới…"
+
+msgid "Add to collection"
+msgstr "Thêm vào bộ sưu tập"
+
+msgid "%s files"
+msgstr "%s files"
+
+msgid "Delete %s?"
+msgstr "Xoá %s?"
+
+msgid "The file%s deleted from the card and cannot be brought back. Your highlights and notes stay in the Notes folder.%s"
+msgstr ""
+
+msgid " is"
+msgstr " is"
+
+msgid "s are"
+msgstr "s are"
+
+msgid "Delete"
+msgstr "Xóa"
+
+msgid "Deleted"
+msgstr "Đã xóa"
+
+msgid "%s files deleted"
+msgstr "Tập tin %s đã bị xóa"
+
+msgid "%s could not be deleted"
+msgstr "Không thể xóa %s"
+
+msgid "Remove from “%s”"
+msgstr "Xoá khỏi “%s”"
+
+msgid "Move in this collection…"
+msgstr "Di chuyển trong bộ sưu tập này…"
+
+msgid "Move in “%s”"
+msgstr "Đi vào “%s”"
+
+msgid "To the top"
+msgstr "Đến đỉnh"
+
+msgid "Up one"
+msgstr "Đứng lên một"
+
+msgid "Down one"
+msgstr "Một người chết"
+
+msgid "To the bottom"
+msgstr "Đến đáy"
+
+msgid "%s read"
+msgstr "%s đọc"
+
+msgid "not started"
+msgstr "chưa bắt đầu"
+
+msgid "Open with…"
+msgstr "Mở bằng…"
+
+msgid "Mark as unread"
+msgstr "Đánh dấu chưa đọc"
+
+msgid "Mark as finished"
+msgstr "Đánh dấu là hoàn thành"
+
+msgid "Start over"
+msgstr "Bắt đầu lại"
+
+msgid "Select several…"
+msgstr "Chọn nhiều…"
+
+msgid "Delete…"
+msgstr "Xoá…"
+
+msgid "Continue"
+msgstr "Tiếp tục"
+
+msgid "Read"
+msgstr "Đọc"
+
+msgid "Collection"
+msgstr "Bộ sưu tập"
+
+msgid "Mark all as finished"
+msgstr "Đánh dấu tất cả là hoàn thành"
+
+msgid "Mark all as unread"
+msgstr "Đánh dấu tất cả là chưa đọc"
+
+msgid "Delete the whole series…"
+msgstr "Xoá toàn bộ chuỗi…"
+
+msgid "Series · %d book%s · %d finished"
+msgstr "Series · %d book%s · %d đã hoàn thành"
+
+msgid "All of them"
+msgstr "Tất cả chúng"
+
+msgid "One row"
+msgstr "Một hàng"
+
+msgid "Two rows"
+msgstr "Hai hàng"
+
+msgid "Three rows"
+msgstr "Ba hàng"
+
+msgid "A category you name yourself and fill with books"
+msgstr "Một danh mục mà bạn đặt tên cho mình và lấp đầy với sách"
+
+msgid "Add a category"
+msgstr "Thêm một danh mục"
+
+msgid "Categories"
+msgstr "Danh mục"
+
+msgid "Top to bottom, as in the library"
+msgstr "Từ trên xuống dưới, như trong thư viện"
+
+msgid "Add"
+msgstr "Thêm"
+
+msgid "Move up"
+msgstr "Đi lên"
+
+msgid "Move down"
+msgstr "Di chuyển xuống"
+
+msgid "Take it out of the library page"
+msgstr "Đưa nó ra khỏi trang thư viện"
+
+msgid "How much of it the library page shows"
+msgstr "Thư viện có bao nhiêu trang hiển thị"
+
+msgid "On"
+msgstr "Bật"
+
+msgid "Off"
+msgstr "Tắt"
+
+msgid "Covers"
+msgstr "Bìa"
+
+msgid "List"
+msgstr "Danh sách"
+
+msgid "Grid"
+msgstr "Lưới"
+
+msgid "Shelves"
+msgstr "Kệ"
+
+msgid "Layout"
+msgstr "Bố cục"
+
+msgid "How the library looks"
+msgstr "Thư viện trông như thế nào"
+
+msgid "Covers side by side: what you are reading first, then your categories"
+msgstr "Mặt trước và mặt sau: thứ bạn đang đọc trước, rồi các danh mục"
+
+msgid "One book per line with its details"
+msgstr "Mỗi dòng một cuốn sách với chi tiết của nó"
+
+msgid "One section at a time, as large covers"
+msgstr "Mỗi lần một phần, như các trang bìa lớn"
+
+msgid "One row of covers for each section and collection"
+msgstr "Một hàng bìa cho mỗi phần và bộ sưu tập"
+
+msgid "What is shown, in which order, and how many rows"
+msgstr "Điều gì được hiển thị, theo thứ tự nào và bao nhiêu hàng"
+
+msgid "Cover size"
+msgstr "Kích thước bìa"
+
+msgid "%d side by side"
+msgstr "%d kề bên nhau"
+
+msgid "Smaller covers fit more books on a page"
+msgstr "Mặt bìa nhỏ hơn để chứa nhiều cuốn sách trên một trang"
+
+msgid "Very large"
+msgstr "Rất lớn"
+
+msgid "3 side by side"
+msgstr "3 bên cạnh nhau"
+
+msgid "Larger"
+msgstr "Nhiều hơn"
+
+msgid "4 side by side"
+msgstr "4 bên cạnh nhau"
+
+msgid "5 side by side"
+msgstr "5 bên cạnh nhau"
+
+msgid "6 side by side"
+msgstr "6 bên cạnh nhau"
+
+msgid "8 side by side"
+msgstr "8 bên cạnh nhau"
+
+msgid "Titles"
+msgstr "Tiêu đề"
+
+msgid "%s line"
+msgid_plural "%s lines"
+msgstr[0] "%s dòng"
+
+msgid "Under the covers"
+msgstr "Dưới tấm chăn"
+
+msgid "Under the title"
+msgstr "Dưới tiêu đề"
+
+msgid "Year"
+msgstr "Năm"
+
+msgid "The year the book came out"
+msgstr "Năm cuốn sách được xuất bản"
+
+msgid "File type"
+msgstr "Kiểu file"
+
+msgid "EPUB, PDF, CBZ and so on"
+msgstr ""
+
+msgid "Each book once"
+msgstr "Mỗi cuốn một lần"
+
+msgid "A book you are reading is not shown again further down"
+msgstr "Một cuốn sách bạn đang đọc không được hiển thị lại ở phía dưới"
+
+msgid "Author and format"
+msgstr "Tác giả và định dạng"
+
+msgid "The second line under titles"
+msgstr "Đường thứ hai dưới tiêu đề"
+
+msgid "Series as one entry"
+msgstr "Loạt như một mục"
+
+msgid "Off: every book of a series on its own"
+msgstr "Off: mỗi cuốn sách trong một loạt sách riêng biệt"
+
+msgid "Reading progress"
+msgstr "Đang đọc"
+
+msgid "Progress bars on covers and rows"
+msgstr "Thanh tiến độ trên các lớp và hàng"
+
+msgid "Collections"
+msgstr "Bộ sưu tập"
+
+msgid "Create, rename, order and delete your own categories"
+msgstr "Tạo, đổi tên, sắp xếp và xóa các danh mục của riêng bạn"
+
+msgid "Screen orientation"
+msgstr "Phương hướng màn hình"
+
+msgid "Upside down"
+msgstr "Lật ngược lại"
+
+msgid "Normal"
+msgstr "Bình thường"
+
+msgid "For every screen (Settings > Display & light)"
+msgstr "Cho mỗi màn hình (Cài đặt > Hình ảnh và ánh sáng)"
+
+msgid "Portrait"
+msgstr "Bức chân dung"
+
+msgid "Portrait, upside down"
+msgstr "Thẳng đứng, lật ngược"
+
+msgid "Cannot change the orientation"
+msgstr "Không thể thay đổi hướng"
+
+msgid "Library view"
+msgstr "Thư viện"
+
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] "%s entry"
+
+msgid "Show it"
+msgstr "Cho tôi xem đi"
+
+msgid "Rename…"
+msgstr "Đổi tên…"
+
+msgid "Rename collection"
+msgstr "Đổi tên bộ sưu tập"
+
+msgid "Delete collection…"
+msgstr "Xoá bộ sưu tập…"
+
+msgid "Delete “%s”?"
+msgstr "Xoá “%s”?"
+
+msgid "Only the collection goes; the books stay in your library."
+msgstr "Chỉ bộ sưu tập được chuyển đi; các cuốn sách vẫn ở trong thư viện của bạn."
+
+msgid "No collections yet. Collections are sections you name yourself: tap New, or hold a book and choose “Add to collection”."
+msgstr "Vẫn chưa có bộ sưu tập. Bộ sưu tập là các phần bạn tự đặt tên: nhấn vào New, hoặc giữ một cuốn sách và chọn “Add to collection”."
+
+msgid "My books"
+msgstr "Sách của tôi"
+
+msgid "Shown now"
+msgstr "Hiện nay đã được trình bày"
+
+msgid "All categories on one page"
+msgstr "Tất cả các loại trên một trang"
+
+msgid "Collection · %s%s"
+msgstr ""
+
+msgid " · shown now"
+msgstr " · hiện giờ"
+
+msgid "Manage collections…"
+msgstr "Quản lý bộ sưu tập…"
+
+msgid "%s selected"
+msgstr "%s đã được chọn"
+
+msgid "Tap books to select them"
+msgstr "Nhấn vào sách để chọn chúng"
+
+msgid "Current"
+msgstr "Điện"
+
+msgid "Sort by"
+msgstr "Xếp theo"
+
+msgid "“%s” is empty"
+msgstr "“%s” rỗng"
+
+msgid "Hold a book or a series in the library and choose “Add to collection”, or select several and tap Collection."
+msgstr "Giữ một cuốn sách hoặc loạt sách trong thư viện và chọn “Thêm vào bộ sưu tập”, hoặc chọn nhiều cuốn và nhấn vào Collection."
+
+msgid "No favourites yet"
+msgstr "Vẫn chưa có người yêu thích"
+
+msgid "Hold a book or a series and choose “Add to Favourites”."
+msgstr "Giữ một cuốn sách hoặc loạt sách và chọn “Thêm vào Ưu thích”."
+
+msgid "Nothing here"
+msgstr "Không có gì cả"
+
+msgid "No entries in %s. Tap the section button to show another one."
+msgstr "Không có mục trong %s. Nhấn vào nút phần để hiển thị một phần khác."
+
+msgid "Your library is empty"
+msgstr "Thư viện của bạn trống rỗng"
+
+msgid ""
+"Copy books, comics and documents into the Books folder (%s). EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML and RTF are supported.\n"
+"\n"
+"Put each series in its own folder and number the files: \"Dune/01 - Dune.epub\", \"Snow White/Chapter 04.5.cbz\"."
+msgstr ""
+"Sao chép sách, truyện tranh và tài liệu vào thư mục Books (%s). Hỗ trợ các định dạng EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML và RTF.\n"
+"\n"
+"Đặt mỗi tập phim trong thư mục riêng và đánh số các tập tin: \"Dune/01 - Dune.epub\", \"Snow White/Chapter 04.5.cbz\"."
+
+msgid "All other books"
+msgstr "Tất cả sách khác"
+
+msgid "%s · %s read"
+msgstr "%s · đọc %s"
+
+msgid "Up next"
+msgstr "Tiếp theo"
+
+msgid "Start reading"
+msgstr "Bắt đầu đọc đi"
+
+msgid "%d new, %d removed"
+msgstr "%d mới, %d bị gỡ bỏ"
+
+msgid "1 new file in your library"
+msgstr "1 tập tin mới trong thư viện của bạn"
+
+msgid "%s new files in your library"
+msgstr "%s tập tin mới trong thư viện của bạn"
+
+msgid "1 file removed"
+msgstr "1 tập tin đã được gỡ bỏ"
+
+msgid "%s files removed"
+msgstr "Tập tin %s đã được gỡ bỏ"
+
+msgid "Library is up to date (%s"
+msgstr "Thư viện đã được cập nhật (%s"
+
+msgid "%s file)"
+msgid_plural "%s files)"
+msgstr[0] "%s files"
+
+msgid "Networks"
+msgstr "Mạng"
+
+msgid "The app stopped with an error"
+msgstr "Ứng dụng đã ngừng hoạt động và báo lỗi"
+
+msgid "Everything"
+msgstr "Mọi thứ"
+
+msgid "Comics and manga"
+msgstr "Truyện tranh và manga"
+
+msgid "Ahead"
+msgstr "Tiếp đi"
+
+msgid "On track"
+msgstr "Đang trên đường"
+
+msgid "Behind"
+msgstr "Phía sau"
+
+msgid "Upcoming"
+msgstr "Sắp tới"
+
+msgid "Ended"
+msgstr "Kết thúc"
+
+msgid "In progress"
+msgstr "Đang tiến hành"
+
+msgid "Reading time"
+msgstr "Thời gian đọc"
+
+msgid "Sessions"
+msgstr "Các phiên họp"
+
+msgid "  ·  %s on average"
+msgstr "  ·  %s trung bình"
+
+msgid "Days with this book"
+msgstr "Những ngày với cuốn sách"
+
+msgid "Pages turned"
+msgstr "Lật trang"
+
+msgid " of %s"
+msgstr " của %s"
+
+msgid "Reading speed"
+msgstr "Tốc độ đọc"
+
+msgid "%d words a minute"
+msgstr "%d từ một phút"
+
+msgid "after a few pages"
+msgstr "sau vài trang"
+
+msgid "%d pages an hour"
+msgstr "%d trang mỗi giờ"
+
+msgid "Longest session"
+msgstr "Giai đoạn dài nhất"
+
+msgid "Started"
+msgstr "Bắt đầu"
+
+msgid "Last read"
+msgstr "Đọc lần cuối"
+
+msgid "Took"
+msgstr "Được rồi"
+
+msgid "Time left to finish"
+msgstr "Còn thời gian để hoàn thành"
+
+msgid "Words in the book"
+msgstr "Những từ trong cuốn sách"
+
+msgid "Minutes on each reading day"
+msgstr "Tập trung vào từng phút trong mỗi ngày đọc"
+
+msgid "Open the book"
+msgstr "Mở cuốn sách ra"
+
+msgid "Finished this day"
+msgstr "Ngày hôm nay xong rồi"
+
+msgid "  ·  %d%% to %d%%"
+msgstr "  ·  %d%% đến %d%%"
+
+msgid "You did not read on this day."
+msgstr "Ngày hôm nay anh chưa đọc gì cả."
+
+msgid "Days read"
+msgstr "Ngày trôi qua"
+
+msgid "%d of %d"
+msgstr "%d trong số %d"
+
+msgid "Average per reading day"
+msgstr "Trung bình mỗi ngày đọc"
+
+msgid "Pages"
+msgstr "Trang"
+
+msgid "Best day"
+msgstr "Ngày tốt nhất"
+
+msgid "Books finished"
+msgstr "Sách đã hoàn thành"
+
+msgid "e.g. read 25 books in %s"
+msgstr "ví dụ đọc 25 cuốn sách trong %s"
+
+msgid "a daily habit"
+msgstr "một thói quen hằng ngày"
+
+msgid "New goal"
+msgstr "Một bàn thắng mới"
+
+msgid "Target"
+msgstr "Mục tiêu"
+
+msgid "Save goal"
+msgstr "Giữ sạch lưới"
+
+msgid "TODAY"
+msgstr "HÔM NAY"
+
+msgid "goal %d min"
+msgstr "%d min"
+
+msgid "STREAK"
+msgstr "NGÀY LIÊN TIẾP"
+
+msgid "Longest: %s"
+msgstr "Dài nhất: %s"
+
+msgid "Read today to keep it"
+msgstr "Đọc hôm nay để giữ nó"
+
+msgid "This week"
+msgstr "Tuần này"
+
+msgid "  ·  %s%d%% vs last week"
+msgstr "  ·  %s%d%% so với tuần trước"
+
+msgid "%s of %s"
+msgstr "%s trong %s"
+
+msgid "No reading goal yet"
+msgstr "Chưa có mục tiêu đọc"
+
+msgid "Tap to set one, like 25 books in %s."
+msgstr "Nhấn để thiết lập một, ví dụ như 25 cuốn sách trong %s."
+
+msgid "Week"
+msgstr "Tuần"
+
+msgid "Month"
+msgstr "Tháng"
+
+msgid "All time"
+msgstr "Tổng cộng"
+
+msgid "%s pages"
+msgstr "%s trang"
+
+msgid "%s left"
+msgstr "còn %s"
+
+msgid "%d days  ·  %s  ·  %s"
+msgstr "%d ngày  ·  %s  ·  %s"
+
+msgid "Less"
+msgstr "Ít"
+
+msgid "More"
+msgstr "Thêm nữa"
+
+msgid "book finished     tap a day or a month"
+msgstr "book finished    nhấn một ngày hoặc tháng"
+
+msgid "Set yourself a goal: a number of books, pages or hours in a year, books every month or minutes every day. GlyphexOS works out the pace you need and tells you whether you are on track."
+msgstr "Đặt cho mình một mục tiêu: số lượng sách, trang hoặc giờ trong một năm, sách mỗi tháng hoặc phút mỗi ngày. GlyphexOS tính toán tốc độ bạn cần và cho biết bạn có đang trên đường đi hay không."
+
+msgid "%s of %s  (%d%%)"
+msgstr "%s trong %s  (%d%%)"
+
+msgid "Delete this goal?"
+msgstr "Xoá mục tiêu này?"
+
+msgid "Last 30 days"
+msgstr "30 ngày qua"
+
+msgid "%s  ·  %s days"
+msgstr "%s  ·  %s ngày"
+
+msgid "Hours by month, %s"
+msgstr "Giờ mỗi tháng, %s"
+
+msgid "Books finished by month"
+msgstr "Sách được hoàn thành theo tháng"
+
+msgid "When you read"
+msgstr "Khi bạn đọc"
+
+msgid "Weekdays"
+msgstr "Ngày làm việc"
+
+msgid "Favourite time"
+msgstr "Thời điểm yêu thích"
+
+msgid "Favourite day"
+msgstr "Ngày yêu thích"
+
+msgid "Reading speed, books"
+msgstr "Tốc độ đọc, sách"
+
+msgid "Reading speed, comics"
+msgstr "Tốc độ đọc, truyện tranh"
+
+msgid "%d pages an hour  ·  %d s a page"
+msgstr "%d trang mỗi giờ  ·  %d là một trang"
+
+msgid "Average book"
+msgstr "Quyển sách trung bình"
+
+msgid "Average a day this year"
+msgstr "Trung bình một ngày trong năm nay"
+
+msgid "Days read this year"
+msgstr "Ngày đọc sách trong năm nay"
+
+msgid "%d of %d (%d%%)"
+msgstr "%d trong số %d (%d%%)"
+
+msgid "Your library"
+msgstr "Thư viện của anh"
+
+msgid "Unread"
+msgstr "Chưa đọc"
+
+msgid "Books in the library"
+msgstr "Sách trong thư viện"
+
+msgid "By kind"
+msgstr "Với loại"
+
+msgid "Manga"
+msgstr "Manga"
+
+msgid "Documents"
+msgstr "Tài liệu"
+
+msgid "%d finished of %d"
+msgstr "%d người hoàn thành trong số %d"
+
+msgid "Authors you read most"
+msgstr "Tác giả bạn đọc nhiều nhất"
+
+msgid "%s  ·  %d of %d read"
+msgstr "%s  ·  %d trong số %d đọc"
+
+msgid "Records"
+msgstr "Đĩa nhạc"
+
+msgid "Most reading in a day"
+msgstr "Đọc nhiều nhất trong một ngày"
+
+msgid "Most pages in a day"
+msgstr "Hầu hết các trang trong một ngày"
+
+msgid "Best month"
+msgstr "Tháng tốt nhất"
+
+msgid "Longest streak"
+msgstr "Trận đấu liên tiếp dài nhất"
+
+msgid "  ·  until %s"
+msgstr "  ·  cho đến %s"
+
+msgid "Current streak"
+msgstr "Sự kiện hiện tại"
+
+msgid "Fastest book"
+msgstr "Sách nhanh nhất"
+
+msgid "Reading days"
+msgstr "Ngày đọc sách"
+
+msgid "Since"
+msgstr "Từ đó"
+
+msgid "%d%%  ·  %s read%s"
+msgstr "%d%%  ·  %s đọc%s"
+
+msgid "  ·  about %s left"
+msgstr "  ·  còn khoảng %s"
+
+msgid "reading"
+msgstr "đọc"
+
+msgid "finished"
+msgstr "xong"
+
+msgid "Overview"
+msgstr "Tổng quan"
+
+msgid "Calendar"
+msgstr "Lịch"
+
+msgid "Goals"
+msgstr "Mục tiêu"
+
+msgid "Stats"
+msgstr "Thống kê"
+
+msgid "The books you read and finish appear here with their reading time."
+msgstr "Những cuốn sách bạn đọc và hoàn thành sẽ xuất hiện ở đây với thời gian đọc của chúng."
+
+msgid "Used by the reader (coming soon)."
+msgstr "Dùng bởi người đọc (sớm tới)."
+
+msgid "Takes effect after a restart."
+msgstr "Thực hiện sau khi khởi động lại."
+
+msgid "Looking for new files…"
+msgstr "Đang tìm tập tin mới…"
+
+msgid "Library refreshed: %s"
+msgstr "Thư viện được cập nhật: %s"
+
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] "%s tập tin"
+
+msgid "Atrium will close and the GlyphexOS boot menu opens."
+msgstr "Atrium sẽ đóng lại và trình đơn khởi động GlyphexOS mở ra."
+
+msgid "Are you sure?"
+msgstr "Anh chắc chứ?"
+
+msgid "Not set"
+msgstr "Không định sẵn"
+
+msgid "Leave empty for no password"
+msgstr "Để trống nếu không có mật khẩu"
+
+msgid " cleared"
+msgstr " sạch"
+
+msgid " saved"
+msgstr " đã được lưu"
+
+msgid "Looking for updates…"
+msgstr "Đang tìm kiếm cập nhật…"
+
+msgid "is downloaded and ready to install"
+msgstr "đã được tải về và sẵn sàng để cài đặt"
+
+msgid "is available"
+msgstr "có sẵn"
+
+msgid "GlyphexOS %s %s"
+msgstr "GlyphexOS %s %s"
+
+msgid "%sYou have GlyphexOS %s."
+msgstr "%sBạn có GlyphexOS %s."
+
+msgid "Later"
+msgstr "Để sau"
+
+msgid "Install…"
+msgstr "Cài đặt…"
+
+msgid "Update…"
+msgstr "Cập nhật…"
+
+msgid ""
+"\n"
+"\n"
+"App updates: %s (App Store > Updates)."
+msgstr ""
+"\n"
+"\n"
+"Cập nhật ứng dụng: %s (App Store > Cập nhật)."
+
+msgid "GlyphexOS is up to date"
+msgstr "GlyphexOS đã được cập nhật"
+
+msgid "You have the newest version, %s.%s"
+msgstr ""
+
+msgid "Could not look for updates"
+msgstr "Không thể kiểm tra cập nhật"
+
+msgid "Check Wi-Fi and try again."
+msgstr "Kiểm tra Wi-Fi và thử lại."
+
+msgid "%s settings"
+msgstr "%s settings"
+
+msgid "From the reading manager chosen above %s"
+msgstr "Từ trình quản lý đọc được chọn ở trên %s"
+
+msgid "Other"
+msgstr "Khác"
+
+msgid "%s choice"
+msgid_plural "%s choices"
+msgstr[0] "%s lựa chọn"
+
+msgid "Current: %s"
+msgstr "Current: %s"
+
+msgid "Your books (EPUB, MOBI, FB2, text). Delete what you have read, or keep them on a computer."
+msgstr "Sách của bạn (EPUB, MOBI, FB2, văn bản). Xóa những gì bạn đã đọc, hoặc giữ chúng trên máy tính."
+
+msgid "Comics and manga (CBZ, CBR, folders of pictures). Pictures take a lot of space."
+msgstr "Truyện tranh và manga (CBZ, CBR, thư mục hình ảnh). Bức ảnh chiếm rất nhiều không gian."
+
+msgid "PDF and other page documents."
+msgstr "PDF và các tài liệu trang khác."
+
+msgid "Your highlights, notes and their exports. Small, and worth keeping."
+msgstr "Điểm nhấn, ghi chú và xuất của bạn. Nó nhỏ, và đáng để giữ."
+
+msgid "Pictures, screenshots and drawings."
+msgstr ""
+
+msgid "Files apps downloaded (browser, chat, torrents) that are not in your library."
+msgstr "Tập tin ứng dụng đã tải về (trình duyệt, chat, torrent) mà không có trong thư viện của bạn."
+
+msgid "The apps themselves. Built-in parts of GlyphexOS cannot be removed."
+msgstr "Các ứng dụng. Các phần được tích hợp của GlyphexOS không thể bị gỡ bỏ."
+
+msgid "What apps keep: chat history, offline pages, settings. Clearing it resets the app."
+msgstr "Những ứng dụng gì lưu trữ: lịch sử chat, các trang offline. Xoá nó sẽ khởi động lại ứng dụng."
+
+msgid "Dictionaries you added, and the built-in English one."
+msgstr "Từ điển bạn đã thêm, và từ điển tiếng Anh được tích hợp."
+
+msgid "Fonts you added for reading."
+msgstr "Bạn đã thêm phông chữ để đọc."
+
+msgid "Your reading sessions (calendar, streaks, time read). How long they are kept is a setting below."
+msgstr "Các phiên đọc của bạn (lịch, dải, thời gian đọc). Bạn có thể đặt thời gian lưu trữ ở dưới."
+
+msgid "Book covers, web pages and other files apps can make again. Safe to clear at any time."
+msgstr "Phần bìa sách, trang web và các tập tin khác mà ứng dụng có thể tạo lại. Có thể xóa an toàn bất cứ lúc nào."
+
+msgid "What the system writes about itself, to find problems. Limited by the log settings."
+msgstr "Những gì hệ thống viết về chính nó, để tìm ra các vấn đề. Giới hạn bởi các cài đặt ghi nhật ký."
+
+msgid "A downloaded GlyphexOS update. Deleted after it is installed; it is downloaded again if needed."
+msgstr "Một bản cập nhật GlyphexOS đã được tải về. Bỏ qua sau khi cài đặt; nếu cần thiết, nó sẽ được tải về lại."
+
+msgid "GlyphexOS itself: programs, fonts, the built-in packages. Needed to start."
+msgstr "Bản thân GlyphexOS: các chương trình, phông chữ, các gói được tích hợp. Phải bắt đầu."
+
+msgid "The home folders of the other people using this reader."
+msgstr "Thư mục chủ của những người khác đang sử dụng trình đọc này."
+
+msgid "Everything else in your home folder."
+msgstr "Mọi thứ khác trong thư mục home của bạn."
+
+msgid "%s used"
+msgstr "%s đã được sử dụng"
+
+msgid "%s free of %s"
+msgstr "%s không còn %s"
+
+msgid "%s · %s %% of the card"
+msgstr "%s · %s %% của thẻ"
+
+msgid "1 file"
+msgstr "1 tập tin"
+
+msgid "app %s"
+msgstr "ứng dụng %s"
+
+msgid "data %s"
+msgstr "dữ liệu %s"
+
+msgid "cache %s"
+msgstr "cache %s"
+
+msgid " · %s freed"
+msgstr " · %s được giải phóng"
+
+msgid "Could not clean up: %s"
+msgstr "Không thể dọn dẹp: %s"
+
+msgid "Clear cache"
+msgstr "Xoá bộ nhớ đệm"
+
+msgid "%s · the app makes it again"
+msgstr "%s · ứng dụng đã làm lại"
+
+msgid "Clear data…"
+msgstr "Xoá dữ liệu…"
+
+msgid "%s · settings, history, sign-ins"
+msgstr "%s · thiết lập, lịch sử, đăng nhập"
+
+msgid "Clear the data of %s?"
+msgstr "Xoá dữ liệu của %s?"
+
+msgid "%s starts like new: its settings, history and sign-ins are deleted (%s). Your books and files elsewhere are not touched."
+msgstr "%s khởi động như mới: cài đặt, lịch sử và đăng nhập của nó đã bị xóa (%s). Sách và tập tin của bạn ở nơi khác không bị ảnh hưởng."
+
+msgid "Clear data"
+msgstr "Xoá dữ liệu"
+
+msgid "Remove app…"
+msgstr "Xoá ứng dụng…"
+
+msgid "You can install it again from the App Store."
+msgstr "Bạn có thể cài đặt lại nó từ App Store."
+
+msgid "%s removed"
+msgstr "%s đã được gỡ bỏ"
+
+msgid "App %s · data %s · cache %s"
+msgstr "Ứng dụng %s · dữ liệu %s · bộ nhớ đệm %s"
+
+msgid "Nothing to clean up"
+msgstr "Không có gì để dọn dẹp cả"
+
+msgid "It is deleted from the card (%s) and cannot be brought back."
+msgstr "Nó đã bị xóa khỏi thẻ (%s) và không thể được khôi phục."
+
+msgid "Could not delete it"
+msgstr "Không thể xóa nó"
+
+msgid "This cannot be deleted here"
+msgstr "Không thể xóa nó ở đây"
+
+msgid "Clear caches"
+msgstr "Xoá cache"
+
+msgid "Delete old logs"
+msgstr "Xoá các bản ghi cũ"
+
+msgid "Delete old logs?"
+msgstr "Xóa lịch sử cũ?"
+
+msgid "The log of this start is kept. Logs help find problems if something goes wrong."
+msgstr "Bảng ghi của khởi động này được lưu lại. Đăng ký giúp tìm ra các vấn đề nếu có điều gì sai."
+
+msgid "Apply limits now"
+msgstr "Ứng dụng giới hạn ngay"
+
+msgid "Limits applied"
+msgstr "Giới hạn áp dụng"
+
+msgid "Delete reading statistics…"
+msgstr "Xoá thống kê đọc…"
+
+msgid "Delete all reading statistics?"
+msgstr "Xoá tất cả thống kê đọc?"
+
+msgid "The reading calendar, streaks and time read start from zero. Books keep their progress and finished marks. This cannot be undone."
+msgstr "Lịch đọc, dải và thời gian đọc bắt đầu từ số không. Sách giữ được tiến độ và điểm số hoàn thành. Việc này không thể hủy bỏ được."
+
+msgid "Delete the downloaded update"
+msgstr "Xoá bản cập nhật đã tải về"
+
+msgid "Apps, biggest first"
+msgstr "Ứng dụng, lớn nhất trước"
+
+msgid "Biggest files"
+msgstr "Tập tin lớn nhất"
+
+msgid "Nothing to show."
+msgstr "Không có gì để cho thấy cả."
+
+msgid "Measuring what is on the card…"
+msgstr "Đo những gì có trên thẻ…"
+
+msgid "What uses the space"
+msgstr "Những gì sử dụng không gian"
+
+msgid "What is on the card"
+msgstr "Cái gì trên thẻ"
+
+msgid "Free up space"
+msgstr "Tự do không gian"
+
+msgid "Clear caches (%s)"
+msgstr "Xoá cache (%s)"
+
+msgid "Old logs (%s)"
+msgstr "Bản ghi cũ (%s)"
+
+msgid "The log of this start is kept."
+msgstr "Bảng ghi của khởi động này được lưu lại."
+
+msgid "Measured %d files and folders in %.1f s. Limits for logs and reading statistics are on the Storage page."
+msgstr "Đo %d tập tin và thư mục trong %.1f giây. Các giới hạn cho các bản ghi và thống kê đọc có sẵn trên trang Nhà kho."
+
+msgid "Measure again"
+msgstr "Đo lại"
+
+msgid "No lock"
+msgstr "Không khóa"
+
+msgid "%s · home folder encrypted"
+msgstr "%s · thư mục home đã được mã hóa"
+
+msgid "%s · encryption not finished"
+msgstr "%s · việc mã hóa chưa hoàn tất"
+
+msgid "Your %s"
+msgstr "%s của anh"
+
+msgid "Your current %s"
+msgstr "%s hiện tại của bạn"
+
+msgid "Too many tries. Wait %s s."
+msgstr "Quá nhiều lần thử. Chờ %s giây."
+
+msgid "That %s is not right"
+msgstr "%s đó không đúng"
+
+msgid "4 to 12 digits on a number pad: quick"
+msgstr "4 đến 12 chữ số trên bàn phím số: nhanh"
+
+msgid "letters, digits and symbols: stronger"
+msgstr "chữ cái, số và ký hiệu: mạnh hơn"
+
+msgid "anyone can open the reader"
+msgstr "bất kỳ ai cũng có thể mở trình đọc"
+
+msgid "New lock"
+msgstr "Khóa mới"
+
+msgid "Lock removed"
+msgstr "Bỏ khóa"
+
+msgid "New %s"
+msgstr "%s mới"
+
+msgid "Your %s is set"
+msgstr "%s của bạn đã được đặt"
+
+msgid "Set a lock first"
+msgstr "Đặt khóa trước"
+
+msgid "An encrypted home folder opens with your PIN or password. Set one first, then turn encryption on."
+msgstr "Một thư mục home được mã hóa sẽ mở với PIN hoặc mật khẩu của bạn. Đặt một đầu tiên, sau đó bật mã hóa."
+
+msgid "Not now"
+msgstr "Không phải bây giờ"
+
+msgid "Set a lock"
+msgstr "Đặt khóa"
+
+msgid ""
+"Every file in your home folder (books, notes, app data) is encrypted with AES-256, in the gocryptfs format. Without your %s nobody can read them, not even with the card in a computer. On a computer you can open them with gocryptfs and your %s.\n"
+"\n"
+"If you forget it, your files are lost: write down the recovery key afterwards. %sIt takes a few minutes for a big library; keep the reader charged."
+msgstr ""
+
+msgid "A short PIN can be guessed by a computer: use 6 or more digits, or a password. "
+msgstr "Một PIN ngắn có thể được máy tính đoán: sử dụng 6 hoặc nhiều chữ số, hoặc một mật khẩu. "
+
+msgid "Your files are decrypted and stored as normal files again. It takes a few minutes for a big library."
+msgstr "Tập tin của bạn sẽ được giải mã và lưu trữ như các tập tin bình thường một lần nữa. Chỉ mất vài phút cho một thư viện lớn."
+
+msgid "Encrypt your home folder?"
+msgstr "Mật mã thư mục chủ?"
+
+msgid "Turn encryption off?"
+msgstr "Tắt mã hóa?"
+
+msgid "Encrypt"
+msgstr "Mật mã"
+
+msgid "Decrypt"
+msgstr "Đánh mật mã"
+
+msgid "Recovery key"
+msgstr "Chìa khóa khôi phục"
+
+msgid ""
+"%s\n"
+"\n"
+"Write it down and keep it safe: with it your home folder opens even without your %s (on a computer: gocryptfs -masterkey=%s-… home/%s.crypt). Anyone with it can read your files."
+msgstr ""
+"%s\n"
+"\n"
+"Ghi lại và giữ an toàn: với nó, thư mục home của bạn sẽ mở ngay cả khi không có %s (trên máy tính: gocryptfs -masterkey=%s-… home/%s.crypt). Bất kỳ ai có nó đều có thể đọc các tập tin của bạn."
+
+msgid "Name of the new person"
+msgstr "Tên người mới"
+
+msgid "Name"
+msgstr "Tên"
+
+msgid "Lock for %s"
+msgstr "Đóng cho %s"
+
+msgid "%s can use this reader now"
+msgstr "%s có thể sử dụng trình đọc này bây giờ"
+
+msgid "%s has their own home folder (books, apps, notes) in /home/%s. Encryption can be turned on in their settings."
+msgstr "%s có thư mục home riêng (sách, ứng dụng, ghi chú) trong /home/%s. Có thể bật mã hóa trong các cài đặt của họ."
+
+msgid "Stay"
+msgstr "Ở lại"
+
+msgid "Switch to %s"
+msgstr "Chuyển sang %s"
+
+msgid "Users"
+msgstr "Người dùng"
+
+msgid "You"
+msgstr "Bạn"
+
+msgid " · first user"
+msgstr " · người dùng đầu tiên"
+
+msgid "Set a PIN or password"
+msgstr "Đặt PIN hoặc mật khẩu"
+
+msgid "Change PIN or password"
+msgstr "Thay đổi mã PIN hoặc mật khẩu"
+
+msgid "Asked when the reader starts and, if you want, after sleep"
+msgstr "Được hỏi khi chương trình đọc bắt đầu và, nếu bạn muốn, sau khi ngủ"
+
+msgid "Turn encryption off"
+msgstr "Tắt mã hóa"
+
+msgid "Encrypt my home folder"
+msgstr "Mật mã thư mục nhà của tôi"
+
+msgid "Your files are encrypted (AES-256, gocryptfs format)"
+msgstr "Tập tin của bạn đã được mã hóa (AES-256, định dạng gocryptfs)"
+
+msgid "Nobody can read your files without your PIN or password"
+msgstr "Không ai có thể đọc các tập tin của bạn mà không có PIN hoặc mật khẩu"
+
+msgid "Opens your files if you forget your PIN or password"
+msgstr "Mở các tập tin của bạn nếu bạn quên PIN hoặc mật khẩu"
+
+msgid "Change my picture"
+msgstr "Thay đổi hình ảnh của tôi"
+
+msgid "Shown on the lock screen, the list of users and the top bar"
+msgstr "Tính năng này được hiển thị trên màn hình khóa, danh sách người dùng và thanh bên trên"
+
+msgid "Remove my picture"
+msgstr "Lấy hình tôi đi"
+
+msgid "Your initial is shown instead"
+msgstr "Thay vào đó"
+
+msgid "Change my name"
+msgstr "Thay đổi tên tôi đi"
+
+msgid "Your name"
+msgstr "Tên anh"
+
+msgid "Show the lock screen"
+msgstr "Hiện màn hình khóa"
+
+msgid "Other people"
+msgstr "Người khác"
+
+msgid "Change their picture"
+msgstr "Thay đổi hình ảnh của họ"
+
+msgid "%s's picture"
+msgstr "Bức ảnh của %s"
+
+msgid "Remove %s…"
+msgstr "Xoá %s…"
+
+msgid "Deletes their home folder and everything in it"
+msgstr "Xóa thư mục home của họ và mọi thứ trong đó"
+
+msgid "Their books, notes and app data are deleted from this reader. This cannot be undone."
+msgstr "Sách, ghi chú và dữ liệu ứng dụng của họ sẽ bị xóa khỏi trình đọc này. Việc này không thể hủy bỏ được."
+
+msgid "%s · /home/%s"
+msgstr "%s · /home/%s"
+
+msgid "Switch"
+msgstr "Chuyển đổi"
+
+msgid "Only you use this reader. Add people so everyone has their own books, apps, notes and lock."
+msgstr "Chỉ có anh mới dùng cái đọc sách này. Thêm người để mọi người có sách, ứng dụng, ghi chú và khóa riêng của mình."
+
+msgid "+ Add a person"
+msgstr "+ Thêm người"
+
+msgid "Name of this VPN"
+msgstr "Tên của VPN này"
+
+msgid "This file cannot be used"
+msgstr "Tập tin này không thể sử dụng được"
+
+msgid "Delete the original file?"
+msgstr "Xóa tập tin gốc?"
+
+msgid "Keep"
+msgstr "Giữ lấy"
+
+msgid "It contains the secret key of your VPN. GlyphexOS has its own copy now."
+msgstr "Nó chứa chìa khóa bí mật của VPN của bạn. GlyphexOS hiện có bản sao riêng của."
+
+msgid "Paste from the clipboard"
+msgstr "dán từ bảng tạm"
+
+msgid "My VPN"
+msgstr "My VPN"
+
+msgid "No VPN file found"
+msgstr "Không tìm thấy tập tin VPN"
+
+msgid "Download a WireGuard file (.conf) from your VPN provider or server and copy it into the VPN folder of the reader, over USB or Wi-Fi. Or copy its text on your computer with KDE Connect, then come back here."
+msgstr "Tải về một tập tin WireGuard (.conf) từ nhà cung cấp hoặc máy chủ VPN của bạn và sao chép nó vào thư mục VPN của trình đọc, qua USB hoặc Wi-Fi. Hoặc sao chép văn bản của nó vào máy tính của bạn với KDE Connect, sau đó quay lại đây."
+
+msgid "Add a VPN"
+msgstr "Thêm VPN"
+
+msgid "WireGuard files (.conf)"
+msgstr "Tập tin WireGuard ("
+
+msgid "Connected"
+msgstr "Đã kết nối"
+
+msgid "Connecting…"
+msgstr "Đang kết nối…"
+
+msgid "%s  ·  your address there: %s"
+msgstr "%s  ·  địa chỉ của bạn ở đó: %s"
+
+msgid "It connects when one of your apps opens"
+msgstr "Nó kết nối khi một trong những ứng dụng của bạn mở"
+
+msgid "It connects with Wi-Fi"
+msgstr "Nó kết nối với Wi-Fi"
+
+msgid "Choose below what should go through it"
+msgstr "Bạn có thể chọn ở dưới những gì nên đi qua nó"
+
+msgid "Disconnect"
+msgstr "Ngắt kết nối"
+
+msgid "Connect"
+msgstr "Kết nối"
+
+msgid "What goes through the VPN"
+msgstr "Những gì đi qua VPN"
+
+msgid "Nothing"
+msgstr "Không có gì cả"
+
+msgid "The VPN is off"
+msgstr "VPN đã tắt"
+
+msgid "Only the apps I choose"
+msgstr "Chỉ những ứng dụng tôi chọn"
+
+msgid "Everything else uses Wi-Fi directly"
+msgstr "Mọi thứ khác sử dụng Wi-Fi trực tiếp"
+
+msgid "Except devices in your own network"
+msgstr "Ngoại trừ các thiết bị trong mạng của bạn"
+
+msgid "Add a VPN file first"
+msgstr "Đầu tiên"
+
+msgid "VPN files"
+msgstr "Tập tin VPN"
+
+msgid "In use"
+msgstr "Dùng"
+
+msgid "Tap the switch to use it"
+msgstr "Nhấn vào công tắc để sử dụng nó"
+
+msgid "Remove “%s”?"
+msgstr "Xoá “%s”?"
+
+msgid "Its secret key is deleted from this reader."
+msgstr "Chìa khóa bí mật của nó sẽ bị xóa khỏi máy đọc."
+
+msgid "GlyphexOS uses WireGuard, which most VPN providers offer (look for “WireGuard” or “router” downloads in your account), or your own server at home."
+msgstr "GlyphexOS sử dụng WireGuard, mà hầu hết các nhà cung cấp VPN cung cấp (kiếm tìm “WireGuard” hoặc “router” trong tài khoản của bạn), hoặc máy chủ riêng tại nhà."
+
+msgid "+ Add a VPN file"
+msgstr "+ Thêm tập tin VPN"
+
+msgid "Apps that use it"
+msgstr "Applikationer som bruger det"
+
+msgid "How"
+msgstr "Làm thế nào"
+
+msgid "Connect by itself"
+msgstr "Nó tự kết nối"
+
+msgid "When a chosen app opens; off again a few minutes after it closes"
+msgstr "Khi một ứng dụng đã chọn được mở; tắt lại vài phút sau khi nó đóng"
+
+msgid "As soon as Wi-Fi is there"
+msgstr "Ngay khi có Wi-Fi, tôi sẽ đăng ký"
+
+msgid "Never without the VPN"
+msgstr "Không bao giờ không có VPN"
+
+msgid "If the VPN is down, these apps get no internet instead of going around it"
+msgstr "Nếu VPN bị tắt, các ứng dụng này sẽ không được kết nối internet thay vì tránh nó"
+
+msgid "Could not connect"
+msgstr "Không thể kết nối"
+
+msgid "The connection could not be started."
+msgstr "Không thể khởi động kết nối."
+
+msgid "%s networks are not supported yet. GlyphexOS connects to WPA2 networks (the most common kind) and open networks. Many routers can be set to “WPA2/WPA3 mixed” mode."
+msgstr "Các mạng %s vẫn chưa được hỗ trợ. GlyphexOS kết nối với mạng WPA2 (loại phổ biến nhất) và mạng mở. Nhiều router có thể được đặt vào chế độ “WPA2/WPA3 hỗn hợp."
+
+msgid "Enter the password of “%s”. It is saved on this Kobo, so you only type it once."
+msgstr "Nhập mật khẩu của “%s”. Nó được lưu trữ trên Kobo này, vì vậy bạn chỉ cần gõ nó một lần."
+
+msgid "Wi-Fi passwords have at least 8 characters"
+msgstr "Mật khẩu Wi-Fi có ít nhất 8 ký tự"
+
+msgid "Forget “%s”?"
+msgstr "Quên “%s” chưa?"
+
+msgid "The saved password is deleted and this Kobo stops connecting to it by itself."
+msgstr "Mật khẩu đã lưu sẽ bị xóa và Kobo này sẽ tự động ngừng kết nối với nó."
+
+msgid "Forget"
+msgstr "Quên đi"
+
+msgid "“%s” forgotten"
+msgstr "“%s” bị quên"
+
+msgid "Address: %s"
+msgstr "Địa chỉ: %s"
+
+msgid "Router: %s"
+msgstr "Router: %s"
+
+msgid "Signal: %d %% (%d dBm), channel %d"
+msgstr "Sign: %d %% (%d dBm), kênh %d"
+
+msgid "Not in range right now."
+msgstr "Không có tầm bắn lúc này."
+
+msgid "Security: %s"
+msgstr "An ninh: %s"
+
+msgid "none (open network)"
+msgstr "không (mở mạng)"
+
+msgid "Saved: connects automatically when in range."
+msgstr "Saved: tự động kết nối khi trong tầm."
+
+msgid "Enter password again"
+msgstr "Nhập mật khẩu lại"
+
+msgid "Try again"
+msgstr "Thử lại"
+
+msgid "The connection failed."
+msgstr "Kết nối thất bại."
+
+msgid "Connected%s"
+msgstr "Đã kết nối với%s"
+
+msgid "Connecting…%s"
+msgstr "Đang kết nối…%s"
+
+msgid "Could not connect: %s"
+msgstr "Không thể kết nối: %s"
+
+msgid "Saved · not in range"
+msgstr "Lưu · không trong phạm vi"
+
+msgid "Saved · connects automatically · tap to connect now"
+msgstr "Lưu · kết nối tự động · nhấn để kết nối ngay"
+
+msgid "%s · not supported yet"
+msgstr "%s · chưa được hỗ trợ"
+
+msgid "Needs a password"
+msgstr "Cần mật khẩu"
+
+msgid "Open network (not encrypted)"
+msgstr "Mạng mở (không mã hóa)"
+
+msgid "Already connecting to %s"
+msgstr "Đã kết nối với %s"
+
+msgid "Your networks"
+msgstr "Mạng lưới của bạn"
+
+msgid "Other networks"
+msgstr "Các mạng lưới khác"
+
+msgid "Networks in range"
+msgstr "Mạng trong tầm"
+
+msgid "The list fills in after a few seconds."
+msgstr "Danh sách sẽ được lấp đầy sau vài giây."
+
+msgid "No other networks found"
+msgstr "Không tìm thấy mạng lưới nào khác"
+
+msgid "No networks found"
+msgstr "Không tìm thấy mạng nào"
+
+msgid "Move closer to your router, then tap “Scan again”. Networks on 5 GHz only are not visible to this Kobo."
+msgstr "Đi gần hơn đến đường dẫn của bạn, sau đó nhấn “Scan again”. Mạng chỉ trên 5 GHz không thể thấy được bởi Kobo này."
+
+msgid "Scanning…"
+msgstr "Đang quét…"
+
+msgid "Scan again"
+msgstr "Skan lại"
+
+msgid "Hidden network…"
+msgstr "Mạng ẩn…"
+
+msgid "Network name"
+msgstr "Tên mạng"
+
+msgid "Name (SSID)"
+msgstr "Tên (SSID)"
+
+msgid "The exact name of a network that does not show up in the list."
+msgstr "Tên chính xác của một mạng không xuất hiện trong danh sách."
+
+msgid "Does this network have a password?"
+msgstr "Mạng lưới này có mật khẩu không?"
+
+msgid "No (open)"
+msgstr "Không (mở)"
+
+msgid "Yes"
+msgstr "Có"
+
+msgid "Last page in chapter"
+msgstr "Trang cuối cùng trong chương"
+
+msgid "%s page left in chapter"
+msgid_plural "%s pages left in chapter"
+msgstr[0] "%s trang còn lại trong chương"
+
+msgid "%d / %d in chapter"
+msgstr "%d / %d trong chương"
+
+msgid "1 min"
+msgstr "1 min"
+
+msgid "%s left in chapter"
+msgstr "%s còn lại trong chương"
+
+msgid "%s left in book"
+msgstr "Còn %s trong sách"
+
+msgid "You have finished %s."
+msgstr "Bạn đã hoàn thành %s."
+
+msgid "this book"
+msgstr "cuốn sách này"
+
+msgid ""
+"%s\n"
+"\n"
+"Next in %s: %s%s"
+msgstr ""
+"%s\n"
+"\n"
+"Tiếp theo trong %s: %s%s"
+
+msgid "the series"
+msgstr "loạt phim"
+
+msgid "Read next"
+msgstr "Đọc tiếp"
+
+msgid "Stay here"
+msgstr "Ở lại đây"
+
+msgid "The end"
+msgstr "Kết thúc"
+
+msgid "This is the first page"
+msgstr "Đây là trang đầu tiên"
+
+msgid "This page"
+msgstr "Trang này"
+
+msgid "Bookmark it or write a note about it."
+msgstr "Đặt nó vào sách lưu hoặc viết một ghi chú về nó."
+
+msgid "Remove bookmark"
+msgstr "Xoá trang nhớ"
+
+msgid "Tight"
+msgstr "Khá chặt"
+
+msgid "Compact"
+msgstr "Thiết kế nhỏ gọn"
+
+msgid "Relaxed"
+msgstr "Thư giãn"
+
+msgid "Loose"
+msgstr "Lỏng lẻo"
+
+msgid "Double"
+msgstr "Hai lần"
+
+msgid "Light"
+msgstr "Sáng"
+
+msgid "Dark"
+msgstr "Tối"
+
+msgid "Darkest"
+msgstr "Đen tối nhất"
+
+msgid "Size"
+msgstr "Kích thước"
+
+msgid "%s pt"
+msgstr "%s cho"
+
+msgid "Darkness"
+msgstr "Bóng tối"
+
+msgid "Line spacing"
+msgstr "Giãn dòng"
+
+msgid "Justify"
+msgstr "Biện minh"
+
+msgid "Hyphenation"
+msgstr "Hệ thống chữ cái"
+
+msgid "Publisher styles"
+msgstr "Kiểu dáng của nhà xuất bản"
+
+msgid "Dark mode"
+msgstr "Chế độ tối"
+
+msgid "Font"
+msgstr "Phông chữ"
+
+msgid "Margins"
+msgstr "Lề"
+
+msgid "Read right to left (manga)"
+msgstr "Đọc từ phải sang trái (manga)"
+
+msgid "Fit page width (scroll down)"
+msgstr "Đúng với bề rộng trang (quẩy xuống)"
+
+msgid "Flash every page (no ghosting)"
+msgstr "Flash mỗi trang (không có bóng)"
+
+msgid "Trim white margins"
+msgstr "Cắt lề trắng"
+
+msgid "Page %d of %d  ·  %d%%"
+msgstr "Trang %d / %d  ·  %d%%"
+
+msgid "%d%% read"
+msgstr "%d%% đọc"
+
+msgid "Contents"
+msgstr "Mục lục"
+
+msgid "View"
+msgstr "Hình ảnh"
+
+msgid "Look up"
+msgstr "Tra từ"
+
+msgid "‹ Previous"
+msgstr "‹ Trước"
+
+msgid "Timer"
+msgstr "Hẹn giờ"
+
+msgid "Next ›"
+msgstr "Tiếp theo ›"
+
+msgid "This is the first chapter"
+msgstr "Đây là chương đầu tiên"
+
+msgid "No previous chapter"
+msgstr "Không có chương trước"
+
+msgid "This is the last chapter"
+msgstr "Đây là chương cuối cùng"
+
+msgid "No next chapter"
+msgstr "Không có chương tiếp theo"
+
+msgid "Page %s"
+msgstr "Trang %s"
+
+msgid "Chapters"
+msgstr "Chương"
+
+msgid "Favourite chapters and chapter notes appear in Notes (here and in the Notes app)."
+msgstr "Các chương và ghi chú thích nhất xuất hiện trong Ghi chú (trong đây và trong ứng dụng Ghi chú)."
+
+msgid "Add note"
+msgstr "Thêm ghi chú"
+
+msgid "Cannot open this book"
+msgstr "Không thể mở cuốn sách này"
+
+msgid "Back to the library"
+msgstr "Trở lại thư viện"
+
+msgid "Lectern is a reading manager: open a book from your library."
+msgstr "Lectern là một trình quản lý đọc sách: mở một cuốn sách từ thư viện của bạn."
+
+msgid "Opening…"
+msgstr "Đang mở…"
+
+msgid "Bookmark removed"
+msgstr "Đánh dấu đã được gỡ bỏ"
+
+msgid "Page bookmarked"
+msgstr "Trang đã được lưu vào sách"
+
+msgid ""
+"No dictionary is installed.\n"
+"\n"
+"Copy a StarDict dictionary (.ifo, .idx and .dict or .dict.dz files) into the Dictionaries folder on the SD card (/home/reader/Dictionaries) over USB or FTP. GlyphexOS images include the WordNet English dictionary."
+msgstr ""
+"Không có từ điển nào được cài đặt.\n"
+"\n"
+"Sao chép một từ điển StarDict (tập tin .ifo, .idx và .dict hoặc .dict.dz) vào thư mục Dictionaries trên thẻ SD (/home/reader/Dictionaries) qua USB hoặc FTP. Các hình ảnh GlyphexOS bao gồm từ điển tiếng Anh WordNet."
+
+msgid "Next (%s/%s)"
+msgstr "Tiếp theo (%s/%s)"
+
+msgid "Not found"
+msgstr "Không tìm thấy"
+
+msgid "“%s” is not in %s.%s"
+msgstr ""
+
+msgid "your dictionaries"
+msgstr "từ điển của bạn"
+
+msgid ""
+"\n"
+"\n"
+"Similar words:\n"
+"%s"
+msgstr ""
+"\n"
+"\n"
+"Từ tương tự:\n"
+"%s"
+
+msgid "Search…"
+msgstr "Tìm kiếm…"
+
+msgid "  ·  for “%s”"
+msgstr "  ·  cho “%s”"
+
+msgid "Look up a word"
+msgstr "Tìm kiếm một từ"
+
+msgid "Word"
+msgstr "Từ"
+
+msgid "Write your note…"
+msgstr "Hãy viết ghi chú của bạn…"
+
+msgid "Note saved"
+msgstr "Ghi chú đã được lưu"
+
+msgid "Note removed"
+msgstr "Ghi chú đã được gỡ bỏ"
+
+msgid "Note on this page"
+msgstr "Ghi chú trên trang này"
+
+msgid "Note on %s"
+msgstr "Ghi chú về %s"
+
+msgid "this chapter"
+msgstr "chương này"
+
+msgid "Add a note"
+msgstr "Đăng ghi chú"
+
+msgid "What is the note about?"
+msgstr "- Tờ giấy nói về chuyện gì?"
+
+msgid "Removed from favourites"
+msgstr "Bỏ khỏi danh sách ưa thích"
+
+msgid "Chapter added to favourites"
+msgstr "Chương đã được thêm vào danh sách ưa thích"
+
+msgid "Drag, or tap another word, to select more"
+msgstr "Kéo, hoặc nhấn vào một từ khác để chọn thêm"
+
+msgid "%d words · drag or tap a word to change the end"
+msgstr "%d words · kéo hoặc nhấn vào một từ để thay đổi kết thúc"
+
+msgid "Highlighted"
+msgstr "Đóng"
+
+msgid "Note on this passage"
+msgstr "Ghi chú về đoạn văn này"
+
+msgid "Saved to favourites"
+msgstr "Lưu vào mục ưa thích"
+
+msgid "Favourite highlight"
+msgstr "Điểm nhấn ưa thích"
+
+msgid "Edit note"
+msgstr "Sửa ghi chú"
+
+msgid "Unfavourite"
+msgstr "Không được ưa chuộng"
+
+msgid "Starred"
+msgstr "Được đánh giá"
+
+msgid "Unstarred"
+msgstr "Không có sao"
+
+msgid "Highlight removed"
+msgstr "Đặc điểm được gỡ bỏ"
+
+msgid "All"
+msgstr "Tất cả"
+
+msgid "+ Add note"
+msgstr "+ Thêm ghi chú"
+
+msgid "Nothing saved in this book yet. Hold a word to highlight it, or tap “+ Add note”."
+msgstr "Chưa có gì được lưu trong cuốn sách này. Nhấn giữ một từ để tô đậm nó, hoặc nhấn vào “+ Add note”."
+
+msgid "Favourite chapter: %s"
+msgstr "Chương yêu thích: %s"
+
+msgid "%s note%s"
+msgstr "%s ghi chú%s"
+
+msgid "Favourite · "
+msgstr "Ưa thích · "
+
+msgid "Go to"
+msgstr "Đi tới"
+
+msgid "This page cannot be shown: %s"
+msgstr "Trang này không thể hiển thị: %s"
+
+msgid "Page layout"
+msgstr "Bố trí trang"
+
+msgid "Status bar"
+msgstr "Thanh trạng thái"
+
+msgid "Status bar at the bottom"
+msgstr "Thanh trạng thái ở dưới cùng"
+
+msgid "A thin line under the text of every page. The menu covers it while it is open."
+msgstr "Một đường mỏng dưới văn bản của mỗi trang. Thực đơn che nó khi nó mở."
+
+msgid "Left"
+msgstr "Trái"
+
+msgid "none=Nothing | clock=Time | battery=Battery icon | battery_pct=Battery icon and % | clock_battery=Time and battery | book_pct=Percent read | book_pages=Page 12 of 340 | book_pages_pct=Page 12 of 340 · 4% | chapter_left=Pages left in chapter | time_chapter=Time left in chapter | time_book=Time left in book | chapter_pages=Page 3 of 18 in chapter | chapter_title=Chapter title | book_title=Book title | wifi=Wi-Fi icon | light=Front light level"
+msgstr "none=Không gì"
+
+msgid "Middle"
+msgstr "Trung tâm"
+
+msgid "Right"
+msgstr "Đúng rồi"
+
+msgid "Top of the page"
+msgstr "Trên cùng trang"
+
+msgid "none=Nothing | chapter_title=Chapter title | book_title=Book title | time_book=Time left in book | clock=Time | book_pct=Percent read | clock_battery=Time and battery"
+msgstr "none=Không gì"
+
+msgid "Text size"
+msgstr "Cỡ chữ"
+
+msgid "small=Small | normal=Normal | large=Large"
+msgstr "small=Nhỏ"
+
+msgid "Turning pages"
+msgstr "Lật trang"
+
+msgid "Highlights & notes"
+msgstr "Điểm nhấn và ghi chú"
+
+msgid "Highlight style"
+msgstr "Phong cách tô sáng"
+
+msgid "gray=Gray background | underline=Underline | box=Box around the text"
+msgstr "gray=Nền xám"
+
+msgid "Mark notes in the text"
+msgstr "Mark ghi chú trong văn bản"
+
+msgid "A small note sign in the margin next to lines that have a note."
+msgstr "Một dấu ghi chú nhỏ ở lề bên cạnh các dòng có ghi chú."
+
+msgid "Comics and PDF"
+msgstr "Truyện tranh và PDF"
+
+msgid "Flash every comic page"
+msgstr "Flash mọi trang truyện tranh"
+
+msgid "A full refresh on every page turn: no ghosting in pictures, a little slower."
+msgstr "Một bản cập nhật đầy đủ trên mỗi trang: không có bóng trong hình ảnh, chậm hơn một chút."
+
+msgid "Trim white PDF margins"
+msgstr "Cắt lề PDF màu trắng"
+
+msgid "Usual length"
+msgstr "Chiều dài bình thường"
+
+msgid "What the reading timer offers first (Timer in the menu while reading)."
+msgstr "Những gì đồng hồ đếm thời gian đọc cung cấp trước tiên (Điều khiển trong thực đơn khi đọc)."
+
+msgid "The picture on the banner that tells you the time is up."
+msgstr "Bức ảnh trên tấm biển cho bạn biết thời gian đã hết."
+
+msgid "cat=Sleepy cat | moon=Moon and stars | tea=Cup of tea | worm=Bookworm | sun=Sunny day | plain=Plain"
+msgstr "cat=Meo ngủ say"
+
+msgid "The big words on the banner."
+msgstr "Những từ lớn trên tấm biển."
+
+msgid "Smaller words under the message. Leave empty for how long you read."
+msgstr "Từ ngữ nhỏ hơn bên dưới thông điệp. Để trống cho bao lâu bạn đọc."
+
+msgid "When the time is up, show the banner at the next page turn instead of in the middle of a page."
+msgstr "Khi thời gian đã hết, hiển thị cờ ở trang kế tiếp thay vì ở giữa một trang."
+
+msgid "Sleepy cat"
+msgstr "Mèo ngủ say"
+
+msgid "Moon and stars"
+msgstr "Mặt trăng và các vì sao"
+
+msgid "Cup of tea"
+msgstr "Một cốc trà"
+
+msgid "Bookworm"
+msgstr "Đuôi chuột"
+
+msgid "Sunny day"
+msgstr "Một ngày nắng đẹp"
+
+msgid "Plain"
+msgstr "Đơn giản"
+
+msgid "%s minute"
+msgid_plural "%s minutes"
+msgstr[0] "%s phút"
+
+msgid " %s min"
+msgstr " %s phút"
+
+msgid "Time for a break!"
+msgstr "Đến lúc nghỉ ngơi rồi!"
+
+msgid "You read for %s"
+msgstr "Bạn đang đọc cho %s"
+
+msgid " page"
+msgstr " page"
+
+msgid " pages"
+msgstr " trang"
+
+msgid "5 more minutes"
+msgstr "5 phút nữa"
+
+msgid "Reading timer: %s"
+msgstr "Thời gian đọc: %s"
+
+msgid "Reading timer stopped"
+msgstr "Đọc đồng hồ đếm ngược dừng lại"
+
+msgid "Reading timer"
+msgstr "Thời gian đọc"
+
+msgid "Running"
+msgstr "Chạy"
+
+msgid "Read for"
+msgstr "Đọc cho"
+
+msgid "When the time is up a banner covers the page until you close it. The timer stops when you close the book or the Kobo goes to sleep."
+msgstr "Khi thời gian đã hết, một tấm biển sẽ hiển thị trên trang cho đến khi bạn đóng nó. Thời gian dừng khi bạn đóng cuốn sách hoặc Kobo đi ngủ."
+
+msgid "Banner"
+msgstr "Cờ"
+
+msgid "Message"
+msgstr "Tin nhắn"
+
+msgid "Second line"
+msgstr "Đường thứ hai"
+
+msgid "How long you read"
+msgstr "Anh đọc bao lâu rồi"
+
+msgid "Let me finish the page"
+msgstr "Để tôi viết xong trang này"
+
+msgid "Banner picture"
+msgstr "Hình quảng cáo"
+
+msgid "Empty: how long you read"
+msgstr "Trống: bạn đọc bao lâu"
+
+msgid "Stop timer"
+msgstr "Dừng đồng hồ"
+
+msgid "Preview banner"
+msgstr "Xem trước cờ"
+
+msgid "Restart"
+msgstr "Khởi động lại"
+
+msgid "How should it charge?"
+msgstr "Nó phải sạc như thế nào?"
+
+msgid "A battery that is always charged to the top wears out sooner. If you can plug the reader in now and then, 80 % is the better choice. You can change it any time by tapping the battery at the top of the screen."
+msgstr "Một pin luôn được sạc đến mức tối đa sẽ bị hao mòn sớm hơn. Nếu bạn có thể thỉnh thoảng cắm vào máy đọc, 80% là lựa chọn tốt hơn. Bạn có thể thay đổi nó bất cứ lúc nào bằng cách nhấn vào pin ở phía trên màn hình."
+
+msgid "Up to 80 %"
+msgstr "Tới 80%"
+
+msgid "The battery stays good for more years"
+msgstr "Pin vẫn hoạt động tốt trong nhiều năm"
+
+msgid "Up to 100 %"
+msgstr "Tối đa 100%"
+
+msgid "The longest time between charges"
+msgstr "Thời gian dài nhất giữa các lần sạc"
+
+msgid "Welcome to GlyphexOS"
+msgstr "Chào mừng đến với GlyphexOS"
+
+msgid "First, the front light. It is on so you can see what you are doing; switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
+msgstr "Đầu tiên là đèn trước. Nó được bật để bạn có thể thấy những gì mình đang làm; tắt nó nếu phòng sáng. Bạn có thể thay đổi nó bất cứ lúc nào với mặt trời ở phía trên màn hình."
+
+msgid "Colour"
+msgstr "Màu sắc"
+
+msgid "Cool (white)"
+msgstr "Lạnh (trắng)"
+
+msgid "Warm (amber)"
+msgstr "Nhiệt (hồng)"
+
+msgid "What is your name?"
+msgstr "- Tên anh là gì?"
+
+msgid "It is shown on the lock screen and in your settings. Your books, notes and apps are kept in a folder named after you, which you see when you copy books from a computer."
+msgstr "Nó được hiển thị trên màn hình khóa và trong các cài đặt của bạn. Sách, ghi chú và ứng dụng của bạn được lưu trong một thư mục có tên theo tên của bạn, mà bạn thấy khi sao chép sách từ máy tính."
+
+msgid "Tap to type your name"
+msgstr "Nhấn để gõ tên của bạn"
+
+msgid "Folder: /home/%s"
+msgstr "Thư mục: /home/%s"
+
+msgid "Change the folder name"
+msgstr "Thay đổi tên thư mục"
+
+msgid "Folder name"
+msgstr "Tên thư mục"
+
+msgid "reader"
+msgstr "đọc"
+
+msgid "Small letters and digits; '.', '-' and '_' too. No spaces."
+msgstr "Chữ cái và số nhỏ; '.', '-' và '_' cũng được. Không dấu cách."
+
+msgid "Use small letters and digits (no spaces)"
+msgstr "Dùng chữ cái và số nhỏ (không có khoảng trống)"
+
+msgid "Lock your reader?"
+msgstr "Đóng máy đọc sách của anh chưa?"
+
+msgid "Asked when the reader starts and, if you want, when it wakes up. Each person who uses this reader can have their own."
+msgstr "Nghe khi trình đọc bắt đầu và, nếu bạn muốn, khi nó thức dậy. Mỗi người dùng trình đọc này có thể có riêng mình."
+
+msgid "Choose a PIN"
+msgstr "Chọn một mã PIN"
+
+msgid "Choose a password"
+msgstr "Chọn mật khẩu"
+
+msgid "4 to 12 digits (6 or more is safer)"
+msgstr "4 đến 12 chữ số (6 hoặc nhiều hơn là an toàn hơn)"
+
+msgid "Anyone can open the reader"
+msgstr "Bất kỳ ai cũng có thể mở đọc sách"
+
+msgid "  ·  set"
+msgstr ""
+
+msgid "Digits on a round number pad, quick to type"
+msgstr "Các con số trên một bàn phím số tròn, gõ nhanh"
+
+msgid "Password%s"
+msgstr "Mật khẩu%s"
+
+msgid "Letters, digits and symbols: the strongest"
+msgstr "Chữ cái, số và ký hiệu: mạnh nhất"
+
+msgid "Your books, notes and app data are encrypted (AES-256, in the open gocryptfs format). Without your %s nobody can read them, not even with the card in a computer. On your own computer you can open them with gocryptfs and the same %s."
+msgstr "Sách, ghi chú và dữ liệu ứng dụng của bạn được mã hóa (AES-256, trong định dạng mở gocryptfs). Không có %s của bạn thì không ai có thể đọc được chúng, ngay cả khi thẻ nhớ đã được gắn vào máy tính. Trên máy tính của mình, bạn có thể mở chúng với gocryptfs và cùng %s."
+
+msgid "Encrypt it"
+msgstr "Mật mã nó"
+
+msgid "Recommended with a lock. If you forget the %s, the files are lost: Settings shows a recovery key to write down."
+msgstr "Khuyến cáo sử dụng khóa. Nếu bạn quên %s, các tập tin sẽ bị mất: Cài đặt cho thấy một chìa khóa khôi phục để ghi lại."
+
+msgid "Do not encrypt"
+msgstr "Đừng mã hóa"
+
+msgid "The lock keeps people out of the reader, but the files on the card stay readable"
+msgstr "Khóa giữ người dùng khỏi máy đọc, nhưng các tập tin trên thẻ vẫn có thể đọc được"
+
+msgid "A short PIN can be guessed by a computer that has the card. Use 6 or more digits, or a password, for strong protection."
+msgstr "Một mã PIN ngắn có thể được đoán bởi một máy tính có thẻ. Dùng 6 chữ số hoặc nhiều hơn, hoặc mật khẩu, để bảo vệ mạnh."
+
+msgid "Where are you?"
+msgstr "Anh đang ở đâu?"
+
+msgid "The clock, reading statistics and alarms follow your time zone."
+msgstr "Đồng hồ, đọc thống kê và báo thức theo múi giờ của bạn."
+
+msgid "Choose your city"
+msgstr "Chọn thành phố của bạn"
+
+msgid "It is %s there now · tap to change"
+msgstr "Bây giờ là %s ở đó · nhấn để thay đổi"
+
+msgid "Could not set the time zone: %s"
+msgstr "Không thể thiết lập múi giờ: %s"
+
+msgid "Region"
+msgstr "Vùng"
+
+msgid "24-hour clock"
+msgstr "Đồng hồ 24 giờ"
+
+msgid "13:00 instead of 1:00 PM"
+msgstr "1:00 PM → 13:00"
+
+msgid "Update GlyphexOS automatically"
+msgstr "Cập nhật GlyphexOS tự động"
+
+msgid "Look for new versions and download them; you choose when to install"
+msgstr "Tìm kiếm các phiên bản mới và tải chúng về; bạn chọn khi nào cài đặt"
+
+msgid "Update apps automatically"
+msgstr "Cập nhật ứng dụng tự động"
+
+msgid "App Store apps update by themselves"
+msgstr "Các ứng dụng App Store tự cập nhật"
+
+msgid "Connect to Wi-Fi"
+msgstr "Kết nối với Wi-Fi"
+
+msgid "Wi-Fi lets you get apps from the App Store and GlyphexOS updates, and some apps need it (Browser, Matrix chat, Downloads). It also lets you copy books from a computer over FTP. You can skip this and connect later in Settings > Wi-Fi & FTP; Wi-Fi off saves battery."
+msgstr "Wi-Fi cho phép bạn tải các ứng dụng từ App Store và cập nhật GlyphexOS, và một số ứng dụng cần nó (Browser, Matrix chat, Downloads). Bạn có thể bỏ qua và kết nối sau đó trong Settings > Wi-Fi & FTP; tắt Wi-Fi sẽ tiết kiệm pin."
+
+msgid "Open network"
+msgstr "Mở mạng"
+
+msgid "The password of “%s”. It is saved on this Kobo."
+msgstr "Mật khẩu của “%s”. Nó được lưu trữ trên Kobo này."
+
+msgid "Skip"
+msgstr "Bỏ qua"
+
+msgid "Name: %s  (folder /home/%s)"
+msgstr "Tên: %s  (thư mục /home/%s)"
+
+msgid "Lock: %s"
+msgstr "Lock: %s"
+
+msgid "none"
+msgstr "không có"
+
+msgid "Home folder: %s"
+msgstr "Thư mục chính: %s"
+
+msgid "encrypted after you tap Start (a few seconds)"
+msgstr "được mã hóa sau khi bạn nhấn vào Start (vài giây)"
+
+msgid "not encrypted"
+msgstr "không mã hóa"
+
+msgid "connected"
+msgstr "kết nối"
+
+msgid "not connected yet"
+msgstr "chưa kết nối"
+
+msgid "Ready"
+msgstr "Sẵn sàng"
+
+msgid ""
+"Copy books into the Books folder from a computer (USB cable or FTP), or open the App Store for apps like the Browser, a dictionary, games or Hardcover.\n"
+"\n"
+"Press the power button briefly to let the reader sleep; hold it to switch it off."
+msgstr ""
+"Sao chép sách vào thư mục Books từ máy tính (cây cáp USB hoặc FTP), hoặc mở App Store để tìm các ứng dụng như trình duyệt, từ điển, trò chơi hay Hardcover.\n"
+"\n"
+"Nhấn nút nguồn một lúc ngắn để cho máy đọc ngủ; giữ nó để tắt nó."
+
+msgid "Could not finish"
+msgstr "Không thể hoàn thành"
+
+msgid "Connect to Wi-Fi to see the apps (Settings > Wi-Fi & FTP)."
+msgstr "Kết nối với Wi-Fi để xem các ứng dụng (Cài đặt > Wi-Fi và FTP)."
+
+msgid "Offline: showing the apps from last time"
+msgstr "Trên mạng: hiển thị các ứng dụng từ lần cuối"
+
+msgid "not reachable"
+msgstr "không thể tiếp cận được"
+
+msgid "Could not load the apps: %s"
+msgstr "Không thể tải các ứng dụng: %s"
+
+msgid "%s is installed"
+msgstr "%s đã được cài đặt"
+
+msgid "Could not install %s"
+msgstr "Không thể cài đặt %s"
+
+msgid "Install from “%s”?"
+msgstr "Cài đặt từ “%s”?"
+
+msgid "%s comes from a source you added (%s), not from GlyphexOS. Apps run with the same rights as the built-in ones: only install apps from people you trust."
+msgstr "%s đến từ một nguồn mà bạn đã thêm (%s), không phải từ GlyphexOS. Các ứng dụng chạy với quyền tương tự như các ứng dụng được tích hợp: chỉ cài đặt các ứng dụng từ những người bạn tin tưởng."
+
+msgid "Install"
+msgstr "Cài đặt"
+
+msgid "Connect to Wi-Fi first"
+msgstr "Đầu tiên"
+
+msgid "This version of %s needs GlyphexOS %s or newer. Update GlyphexOS first (Settings > Updates)."
+msgstr "Phiên bản %s này cần GlyphexOS %s hoặc mới hơn. Cập nhật GlyphexOS trước (Cài đặt > Cập nhật)."
+
+msgid "with API level %s"
+msgstr "với cấp độ API %s"
+
+msgid "%s needs %s: installing it too"
+msgstr "%s cần %s: cũng đang cài đặt nó"
+
+msgid "%s was updated to %s"
+msgstr "%s đã được cập nhật thành %s"
+
+msgid "From version %s."
+msgstr "Từ phiên bản %s."
+
+msgid "%s app installed"
+msgid_plural "%s apps installed"
+msgstr[0] "%s ứng dụng đã được cài đặt"
+
+msgid "Waiting"
+msgstr "Chờ đợi"
+
+msgid "The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you install it again, or delete it too."
+msgstr "Ứng dụng đã được gỡ bỏ khỏi Kobo này. Bạn có thể giữ dữ liệu của nó (tải xuống, cài đặt, trò chuyện) trong trường hợp bạn cài đặt lại nó, hoặc xóa nó cũng."
+
+msgid "Remove app"
+msgstr "Xóa ứng dụng"
+
+msgid "From %s"
+msgstr "Từ %s"
+
+msgid "“%s” (not from GlyphexOS)"
+msgstr "“%s” (không phải từ GlyphexOS)"
+
+msgid "Uses"
+msgstr "Dùng"
+
+msgid "What's new in %s"
+msgstr "Những điều mới trong %s"
+
+msgid "Part of GlyphexOS: it is updated with the system and cannot be removed."
+msgstr "Một phần của GlyphexOS: nó được cập nhật cùng với hệ thống và không thể bị gỡ bỏ."
+
+msgid "Get  ·  %s"
+msgstr "Nhận  ·  %s"
+
+msgid "Update"
+msgstr "Cập nhật"
+
+msgid "Installing…"
+msgstr "Đang cài đặt…"
+
+msgid "Get"
+msgstr "Nhận"
+
+msgid "Built in"
+msgstr "Tự động"
+
+msgid "  ·  %s available"
+msgstr "  ·  %s sẵn sàng"
+
+msgid "needs a newer GlyphexOS"
+msgstr "cần một GlyphexOS mới hơn"
+
+msgid "Not reachable: %s"
+msgstr "Không thể tiếp cận: %s"
+
+msgid "Not loaded yet"
+msgstr "Chưa tải"
+
+msgid "GlyphexOS (official)"
+msgstr "GlyphexOS (official)"
+
+msgid "Turn off"
+msgstr "Tắt đi"
+
+msgid "Turn on"
+msgstr "Bật lên"
+
+msgid "Refresh"
+msgstr "Làm mới"
+
+msgid "Refreshing…"
+msgstr "Thư giãn…"
+
+msgid "About this source"
+msgstr "Về nguồn này"
+
+msgid ""
+"\n"
+"\n"
+"Maintained by %s"
+msgstr ""
+"\n"
+"\n"
+"Bảo trì bởi %s"
+
+msgid "“%s” removed. Apps you installed from it stay."
+msgstr "“%s” đã được gỡ bỏ. Ứng dụng bạn cài đặt từ nó sẽ ở lại."
+
+msgid "Add a source"
+msgstr "Thêm nguồn"
+
+msgid "The address of an app repository (the folder with its index.ini), or a GitHub repository as owner/name."
+msgstr "Địa chỉ của một kho ứng dụng (thư mục với index.ini), hoặc một kho GitHub như owner/name."
+
+msgid "Sources must use https://"
+msgstr "Nguồn gốc phải sử dụng https://"
+
+msgid "This source is already in the list"
+msgstr "Nguồn này đã có trong danh sách"
+
+msgid "Reading %sindex.ini…"
+msgstr "Đang đọc %sindex"
+
+msgid "Not an app repository"
+msgstr "Không phải là kho ứng dụng"
+
+msgid "Could not read %sindex.ini: %s"
+msgstr "Không thể đọc %sindex %s"
+
+msgid "No apps found"
+msgstr "Không tìm thấy ứng dụng"
+
+msgid "%sindex.ini has no apps in the GlyphexOS format (docs/sdk/app-repositories.md)."
+msgstr "%sindex.ini không có ứng dụng nào trong định dạng GlyphexOS (docs/sdk/app-repositories.md)."
+
+msgid "Add “%s”?"
+msgstr "Thêm “%s”?"
+
+msgid ""
+"%s. %s\n"
+"\n"
+"Apps from added sources are not checked by GlyphexOS. Add only sources you trust."
+msgstr ""
+"%s. %s\n"
+"\n"
+"GlyphexOS không kiểm tra các ứng dụng từ các nguồn được thêm vào. Chỉ thêm các nguồn bạn tin tưởng."
+
+msgid "“%s” added"
+msgstr "“%s” được thêm vào"
+
+msgid "Sources"
+msgstr "Nguồn"
+
+msgid "Where apps come from"
+msgstr "Ứng dụng đến từ đâu"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Writing"
+msgstr "Viết"
+
+msgid "Drawing"
+msgstr "Vẽ"
+
+msgid "Games"
+msgstr "Trò chơi"
+
+msgid "Tools"
+msgstr "Công cụ"
+
+msgid "Faith"
+msgstr "Đức tin"
+
+msgid "Category"
+msgstr "Danh mục"
+
+msgid "Installed"
+msgstr "Đã cài đặt"
+
+msgid "Updates"
+msgstr "Cập nhật"
+
+msgid "Loading the apps…"
+msgstr "Đang tải các ứng dụng…"
+
+msgid "No apps found."
+msgstr "Không tìm thấy ứng dụng."
+
+msgid "Nothing found for “%s”."
+msgstr "Không tìm thấy gì cho “%s”."
+
+msgid "No apps in “%s”."
+msgstr "Không có ứng dụng nào trong “%s”."
+
+msgid "Every app is up to date."
+msgstr "Mỗi ứng dụng đều được cập nhật."
+
+msgid "Search"
+msgstr "Tìm kiếm"
+
+msgid "Choose several"
+msgstr "Chọn nhiều"
+
+msgid "Search the App Store"
+msgstr "Tìm kiếm trên App Store"
+
+msgid "Name or what it does"
+msgstr "Tên hay chức năng của nó"
+
+msgid "Update %s app"
+msgid_plural "Update all %s apps"
+msgstr[0] "Cập nhật tất cả %s ứng dụng"
+
+msgid "Tap the apps you want"
+msgstr "Nhấn vào các ứng dụng bạn muốn"
+
+msgid "Install %s app"
+msgid_plural "Install %s apps"
+msgstr[0] "Cài đặt %s ứng dụng"
+
+msgid "Already installed"
+msgstr "Đã được cài đặt"
+
+msgid "Untitled"
+msgstr "Không có tiêu đề"
+
+msgid "page %s"
+msgstr "trang %s"
+
+msgid "Highlight"
+msgstr "Đặc biệt"
+
+msgid "Note"
+msgstr "Ghi chú"
+
+msgid "Bookmark"
+msgstr "Dấu trang"
+
+msgid "Favourite"
+msgstr "Ưa thích"
+
+msgid "Text"
+msgstr "Văn bản"
+
+msgid "Page"
+msgstr "Trang"
+
+msgid "Chapter"
+msgstr "Chương"
+
+msgid "Whole book"
+msgstr "Toàn bộ cuốn sách"
+
+msgid "Book"
+msgstr "Sách"
+
+msgid "Notes on the whole book"
+msgstr "Ghi chú về toàn bộ cuốn sách"
+
+msgid "Favourites"
+msgstr "Yêu thích"
+
+msgid "Highlights"
+msgstr "Đánh dấu"
+
+msgid "Notes"
+msgstr "Ghi chú"
+
+msgid "Bookmarks"
+msgstr "Dấu trang"
+
+msgid "January"
+msgstr "Tháng 1"
+
+msgid "February"
+msgstr "Tháng 2"
+
+msgid "March"
+msgstr "Tháng 3"
+
+msgid "April"
+msgstr "Tháng 4"
+
+msgid "May"
+msgstr "Tháng 5"
+
+msgid "June"
+msgstr "Tháng 6"
+
+msgid "July"
+msgstr "Tháng 7"
+
+msgid "August"
+msgstr "Tháng 8"
+
+msgid "September"
+msgstr "Tháng 9"
+
+msgid "October"
+msgstr "Tháng 10"
+
+msgid "November"
+msgstr "Tháng 11"
+
+msgid "December"
+msgstr "Tháng 12"
+
+msgid "{month}:January"
+msgstr "tháng 1"
+
+msgid "{month}:February"
+msgstr "tháng 2"
+
+msgid "{month}:March"
+msgstr "tháng 3"
+
+msgid "{month}:April"
+msgstr "tháng 4"
+
+msgid "{month}:May"
+msgstr "tháng 5"
+
+msgid "{month}:June"
+msgstr "tháng 6"
+
+msgid "{month}:July"
+msgstr "tháng 7"
+
+msgid "{month}:August"
+msgstr "tháng 8"
+
+msgid "{month}:September"
+msgstr "tháng 9"
+
+msgid "{month}:October"
+msgstr "tháng 10"
+
+msgid "{month}:November"
+msgstr "tháng 11"
+
+msgid "{month}:December"
+msgstr "tháng 12"
+
+msgid "Jan"
+msgstr "thg 1"
+
+msgid "Feb"
+msgstr "thg 2"
+
+msgid "Mar"
+msgstr "thg 3"
+
+msgid "Apr"
+msgstr "thg 4"
+
+msgid "May "
+msgstr "thg 5 "
+
+msgid "Jun"
+msgstr "thg 6"
+
+msgid "Jul"
+msgstr "thg 7"
+
+msgid "Aug"
+msgstr "thg 8"
+
+msgid "Sep"
+msgstr "thg 9"
+
+msgid "Oct"
+msgstr "thg 10"
+
+msgid "Nov"
+msgstr "thg 11"
+
+msgid "Dec"
+msgstr "thg 12"
+
+msgid "Sunday"
+msgstr "Chủ Nhật"
+
+msgid "Monday"
+msgstr "Thứ Hai"
+
+msgid "Tuesday"
+msgstr "Thứ Ba"
+
+msgid "Wednesday"
+msgstr "Thứ Tư"
+
+msgid "Thursday"
+msgstr "Thứ Năm"
+
+msgid "Friday"
+msgstr "Thứ Sáu"
+
+msgid "Saturday"
+msgstr "Thứ Bảy"
+
+msgid "Sun"
+msgstr "CN"
+
+msgid "Mon"
+msgstr "Thứ 2"
+
+msgid "Tue"
+msgstr "Thứ 3"
+
+msgid "Wed"
+msgstr "Thứ 4"
+
+msgid "Thu"
+msgstr "Thứ 5"
+
+msgid "Fri"
+msgstr "Thứ 6"
+
+msgid "Sat"
+msgstr "Thứ 7"
+
+msgid "Su"
+msgstr "CN"
+
+msgid "Mo"
+msgstr "T2"
+
+msgid "Tu"
+msgstr "T3"
+
+msgid "We"
+msgstr "T4"
+
+msgid "Th"
+msgstr "T5"
+
+msgid "Fr"
+msgstr "T6"
+
+msgid "Sa"
+msgstr "T7"
+
+msgid "{weekday}, {day} {month} {year}"
+msgstr "{weekday}, {day} {month}, {year}"
+
+msgid "{weekday}, {day} {month}"
+msgstr "{weekday}, {day} {month}"
+
+msgid "{day} {month} {year}"
+msgstr "{day} {month}, {year}"
+
+msgid "{day} {mon}"
+msgstr "{day} {mon}"
+
+msgid "{month} {year}"
+msgstr "{month}, {year}"
+
+msgid "today"
+msgstr "hôm nay"
+
+msgid "yesterday"
+msgstr "hôm qua"
+
+msgid "%s day ago"
+msgid_plural "%s days ago"
+msgstr[0] "%s ngày trước"
+
+msgid "%s month ago"
+msgid_plural "%s months ago"
+msgstr[0] "%s tháng trước"
+
+msgid "%s year ago"
+msgid_plural "%s years ago"
+msgstr[0] "%s năm trước"
+
+msgid "Smileys"
+msgstr "Smileys"
+
+msgid "People"
+msgstr "Con người"
+
+msgid "Hearts"
+msgstr "Cà rốt"
+
+msgid "Animals"
+msgstr "Động vật"
+
+msgid "Weather"
+msgstr "Thời tiết"
+
+msgid "Food"
+msgstr "Thức ăn"
+
+msgid "Activities"
+msgstr "Các hoạt động"
+
+msgid "Travel"
+msgstr "Du lịch"
+
+msgid "Objects"
+msgstr "Vật thể"
+
+msgid "Symbols"
+msgstr "Biểu tượng"
+
+msgid "Page %d of %d"
+msgstr "Trang %d / %d"
+
+msgid "Last page"
+msgstr "Trang cuối"
+
+msgid "%d page left"
+msgid_plural "%d pages left"
+msgstr[0] "%d trang còn lại"
+
+msgid "The last page"
+msgstr "Trang cuối cùng"
+
+msgid "Back"
+msgstr "Quay lại"
+
+msgid "New game"
+msgstr "Ván mới"
+
+msgid "Start"
+msgstr "Bắt đầu"
+
+msgid "%d won  ·  %d lost"
+msgstr "%d thắng  ·  %d thua"
+
+msgid "%d drawn"
+msgstr "%d hòa"
+
+msgid "Look at the board"
+msgstr "Nhìn bảng này xem"
+
+msgid "no memory"
+msgstr "không còn ký ức"
+
+msgid "no connection"
+msgstr "không kết nối"
+
+msgid "the request was lost"
+msgstr "yêu cầu bị mất"
+
+msgid "the server answered %d"
+msgstr "máy chủ trả lời %d"
+
+msgid "the answer is not readable"
+msgstr "câu trả lời không đọc được"
+
+msgid "<1 min"
+msgstr "<1 min"
+
+msgid "0 min"
+msgstr "0 min"
+
+msgid "%s min"
+msgstr "%s phút"
+
+msgid "%d h"
+msgstr "%d h"
+
+msgid "%d h %02d"
+msgstr "%d h %02d"
+
+msgid "%.1f h"
+msgstr "%.1f h"
+
+msgid "%s page"
+msgid_plural "%s pages"
+msgstr[0] "%s trang"
+
+msgid "%s session"
+msgid_plural "%s sessions"
+msgstr[0] "%s buổi"
+
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s ngày"
+
+msgid "%s book"
+msgid_plural "%s books"
+msgstr[0] "%s cuốn sách"
+
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] "%s giờ"
+
+msgid "Books in a year"
+msgstr "Sách trong một năm"
+
+msgid "Pages in a year"
+msgstr "Hàng ngàn trang trong một năm"
+
+msgid "Hours in a year"
+msgstr "Giờ trong một năm"
+
+msgid "Books every month"
+msgstr "Sách mỗi tháng"
+
+msgid "Minutes every day"
+msgstr "Mỗi ngày"
+
+msgid "Read %s in %d"
+msgstr "Đọc %s trong %d"
+
+msgid "Read %s pages in %d"
+msgstr "Đọc %s trang trong %d"
+
+msgid "Read %s every month"
+msgstr "Đọc %s mỗi tháng"
+
+msgid "Read %d minutes every day"
+msgstr "Đọc %d phút mỗi ngày"
+
+msgid "%.1f hours"
+msgstr ""
+
+msgid " book"
+msgstr " sách"
+
+msgid " books"
+msgstr " books"
+
+msgid "Done for today: %s minutes."
+msgstr "Đã hoàn thành cho hôm nay: %s phút."
+
+msgid "%d of %d minutes today: %d to go."
+msgstr "%d trong %d phút ngày hôm nay: Còn %d."
+
+msgid "Met on %d of %d days this year (%d this week)."
+msgstr "Hội nghị được tổ chức %d trong số %d ngày năm nay (%d tuần này)."
+
+msgid "%d days in a row."
+msgstr "%d ngày liên tiếp."
+
+msgid "Starts in %s."
+msgstr "Bắt đầu trong %s."
+
+msgid "That is one book every %.1f days (%.1f a month)."
+msgstr "Cứ %.1f ngày là một cuốn sách (%.1f cuốn/tháng)."
+
+msgid "Your books take you about %s each, so plan on %s a day."
+msgstr "Mỗi cuốn sách của bạn sẽ tốn khoảng %s, vì vậy hãy lên kế hoạch %s mỗi ngày."
+
+msgid "That is %d pages a day."
+msgstr "Đó là %d trang mỗi ngày."
+
+msgid "That is %s a day."
+msgstr "Đó là %s mỗi ngày."
+
+msgid "Goal reached: %s."
+msgstr "Mục tiêu đạt được: %s."
+
+msgid "Ended at %s of %s (%d%%)."
+msgstr "Kết thúc ở %s trong %s (%d%%)."
+
+msgid "Goal reached with %s to spare."
+msgstr "Mục tiêu đã đạt được với %s còn lại."
+
+msgid "Ahead of schedule by %s."
+msgstr "Sớm hơn kế hoạch %s."
+
+msgid "On track: %s by today keeps the pace."
+msgstr "Trên đường: %s by today giữ được tốc độ."
+
+msgid "Behind by %s: by today you would have read %s."
+msgstr "Còn %s: đến hôm nay bạn đã đọc xong %s."
+
+msgid "%s to go in %s: one book every %.1f days."
+msgstr "%s sẽ đi vào %s: một cuốn sách mỗi %.1f ngày."
+
+msgid "A book takes you about %s, so that is %s a day. Over the last 30 days you read %s a day%s"
+msgstr "Một quyển sách sẽ mất khoảng %s, tức là %s mỗi ngày. Trong 30 ngày qua, bạn đã đọc %s một ngày%s"
+
+msgid " - enough."
+msgstr " - Đủ rồi."
+
+msgid " - a little more is needed."
+msgstr " - Cần thêm một chút nữa."
+
+msgid "%s pages to go: %d a day (%d a week)."
+msgstr "%s trang còn lại: %d ngày (%d tuần)."
+
+msgid "%.1f hours to go: %s a day."
+msgstr ""
+
+msgid "At your pace so far you would end at %s (%d%% of the goal)."
+msgstr "Với tốc độ của bạn đến nay, bạn sẽ kết thúc ở %s (%d%% mục tiêu)."
+
+msgid "%d d %d h %02d min"
+msgstr "%d giờ %d phút %02d giây"
+
+msgid "%d h %02d min %02d s"
+msgstr "%d giờ %02d phút %02d giây"
+
+msgid "%d h %02d min"
+msgstr "%d giờ %02d phút"
+
+msgid "%d min %02d s"
+msgstr "%d phút %02d giây"
+
+msgid "%d min"
+msgstr "%d phút"
+
+msgid "%.1f MB"
+msgstr ""
+
+msgid "%.0f KB"
+msgstr ""
+
+msgid "AM"
+msgstr "AM"
+
+msgid "PM"
+msgstr "PM"
+
+msgid "The clock is not set yet (Settings > Language & time)"
+msgstr "Đồng hồ vẫn chưa được đặt (Cài đặt > Ngôn ngữ và thời gian)"
+
+msgid "tomorrow"
+msgstr "ngày mai"
+
+msgid "in %s day"
+msgid_plural "in %s days"
+msgstr[0] "trong %s ngày"
+
+msgid "%s  ·  day %d of the year"
+msgstr "%s  ·  ngày %d của năm"
+
+msgid "Nothing planned"
+msgstr "Không có kế hoạch"
+
+msgid "All day"
+msgstr "Cả ngày"
+
+msgid "and %d more"
+msgstr "và %d nữa"
+
+msgid "Today"
+msgstr "Hôm nay"
+
+msgid "Open the calendar"
+msgstr "Mở lịch"
+
+msgid "Get the Calendar app"
+msgstr "Tải ứng dụng Lịch"
+
+msgid "This picture cannot be shown."
+msgstr "Bức ảnh này không thể hiển thị."
+
+msgid "No picture"
+msgstr "Không có hình ảnh"
+
+msgid "Fit"
+msgstr "Đẹp"
+
+msgid "Saved"
+msgstr "Đã lưu"
+
+msgid "Save"
+msgstr "Lưu"
+
+msgid "%d × %d pixels"
+msgstr "%d × %d điểm ảnh"
+
+msgid "About this picture"
+msgstr "Về bức ảnh này"
+
+msgid "Close"
+msgstr "Đóng"
+
+msgid "This picture has no file to save."
+msgstr "Bức ảnh này không có tập tin để lưu."
+
+msgid "Already in Pictures"
+msgstr "Đã có hình ảnh"
+
+msgid "Saved to Pictures"
+msgstr "Lưu vào Pictures"
+
+msgid "Could not save: %s"
+msgstr "Không thể lưu: %s"
+
+msgid "the card is full?"
+msgstr "thẻ đã đầy chưa?"
+
+msgid "Last picture"
+msgstr "Bức ảnh cuối cùng"
+
+msgid "First picture"
+msgstr "Bức ảnh đầu tiên"
+
+msgid "Save to Pictures"
+msgstr "Lưu vào hình ảnh"
+
+msgid "Turn right"
+msgstr "Rẽ phải"
+
+msgid "Turn left"
+msgstr "Rẽ trái"
+
+msgid "Fit to screen"
+msgstr "Đặt vào màn hình"
+
+msgid "Nothing here yet."
+msgstr "Vẫn chưa có gì ở đây."
+
+msgid "Cancel"
+msgstr "Hủy"
+
+msgid "OK"
+msgstr "Được rồi"
+
+msgid "Cannot open %s"
+msgstr "Không thể mở %s"
+
+msgid "%s keeps stopping"
+msgstr "%s cứ dừng lại"
+
+msgid ""
+"%s stopped working the last %s times it was used%s\n"
+"\n"
+"Resetting it starts it like new. Its data (downloads, settings) is moved aside, not deleted."
+msgstr ""
+"%s ngừng hoạt động trong %s lần cuối nó được sử dụng%s\n"
+"\n"
+"Đặt lại nó sẽ khởi động như mới. Dữ liệu của nó (tải về, cài đặt) được di chuyển sang một bên, không bị xóa."
+
+msgid "Open anyway"
+msgstr "Mở ra đi"
+
+msgid "Reset"
+msgstr "Đặt lại"
+
+msgid "%s was reset"
+msgstr "%s đã được khởi động lại"
+
+msgid "The update screen is not available"
+msgstr "Không có màn hình cập nhật"
+
+msgid "Notifications"
+msgstr "Thông báo"
+
+msgid "Clear all"
+msgstr "Rửa sạch mọi thứ"
+
+msgid "Nothing here. Apps you use can send notifications."
+msgstr "Không có gì cả. Các ứng dụng bạn sử dụng có thể gửi thông báo."
+
+msgid "Notifications are turned off (Settings > Files & apps)."
+msgstr "Các thông báo được tắt (Cài đặt > Tập tin và ứng dụng)."
+
+msgid "%s more  ·  Show all"
+msgstr "Còn %s nữa  ·  Hiện tất cả"
+
+msgid "Notifications cleared"
+msgstr "Thông báo đã được xóa"
+
+msgid "No notifications."
+msgstr "Không có thông báo."
+
+msgid "%s  ·  now"
+msgstr "%s  ·  bây giờ"
+
+msgid "Enter it once more"
+msgstr "Nhập lại lần nữa"
+
+msgid "4 to 12 digits"
+msgstr "4 đến 12 chữ số"
+
+msgid "Confirm"
+msgstr "Kiểm tra lại"
+
+msgid "PIN"
+msgstr "Mã PIN"
+
+msgid "A PIN has at least 4 digits"
+msgstr "Một mã PIN có ít nhất 4 chữ số"
+
+msgid "They do not match. Try again."
+msgstr "Chúng không giống nhau. Hãy thử lại."
+
+msgid "Confirm the password"
+msgstr "Kiểm tra lại mật khẩu"
+
+msgid "Password"
+msgstr "Mật khẩu"
+
+msgid "The same password again"
+msgstr "Lại mật khẩu cũ"
+
+msgid "At least 4 characters"
+msgstr "Ít nhất 4 ký tự"
+
+msgid "Next"
+msgstr "Tiếp"
+
+msgid "Use at least 4 characters"
+msgstr "Dùng ít nhất 4 ký tự"
+
+msgid "The passwords do not match"
+msgstr "Mật khẩu không trùng nhau"
+
+msgid " Trying your saved networks again…"
+msgstr " Đang thử mạng lưới đã lưu lại một lần nữa…"
+
+msgid " Next try in about %s s."
+msgstr " Tiếp theo thử trong khoảng %s s."
+
+msgid " Next try in about %s min."
+msgstr " Thử tiếp trong khoảng %s phút."
+
+msgid "Wi-Fi is not working"
+msgstr "Wi-Fi không hoạt động"
+
+msgid "%s Restart the Kobo and try again."
+msgstr "%s Khởi động lại Kobo và thử lại."
+
+msgid "No Wi-Fi hardware was found."
+msgstr "Không tìm thấy phần cứng Wi-Fi."
+
+msgid "Turning Wi-Fi off…"
+msgstr "Đang tắt Wi-Fi…"
+
+msgid "Wi-Fi is off"
+msgstr "Wi-Fi đang tắt"
+
+msgid "Turn it on to connect. Off saves battery."
+msgstr "Bật nó lên để kết nối. Bật tắt để tiết kiệm pin."
+
+msgid "Turning Wi-Fi on…"
+msgstr "Đang bật Wi-Fi…"
+
+msgid "This takes a few seconds."
+msgstr "Việc này mất vài giây."
+
+msgid "Connecting to %s…"
+msgstr "Đang kết nối với %s…"
+
+msgid "the network"
+msgstr "mạng"
+
+msgid "Signal %s %%"
+msgstr "Tín hiệu %s %%"
+
+msgid "%s · address %s"
+msgstr "%s · địa chỉ %s"
+
+msgid "Connected to %s"
+msgstr "Đã kết nối với %s"
+
+msgid "Looking for networks…"
+msgstr "Tìm kiếm mạng lưới…"
+
+msgid "Your saved networks are connected automatically."
+msgstr "Các mạng đã lưu của bạn sẽ được kết nối tự động."
+
+msgid "Choose one below when the list appears."
+msgstr "Khi danh sách xuất hiện, hãy chọn một trong các tùy chọn dưới đây."
+
+msgid "Could not connect to %s"
+msgstr "Không thể kết nối với %s"
+
+msgid "Something went wrong."
+msgstr "Có gì đó không ổn."
+
+msgid "Not connected"
+msgstr "Không kết nối"
+
+msgid "Choose a network below."
+msgstr "Chọn một mạng ở dưới."
+
+msgid "None of your saved networks is in range.%s"
+msgstr ""
+
+msgid "Wi-Fi could not start: %s"
+msgstr "Không thể khởi động Wi-Fi: %s"
+
+msgid "unknown error"
+msgstr "lỗi không rõ"
+
+msgid "Could not connect to %s: %s"
+msgstr "Không thể kết nối với %s: %s"
+
+msgid "Wi-Fi connection lost. Reconnecting…"
+msgstr "Mất kết nối Wi-Fi. Đang kết nối lại…"
+
+msgid "Wi-Fi connection lost"
+msgstr "Mất kết nối Wi-Fi"
+
+msgid "Wi-Fi: turning off…"
+msgstr "Wi-Fi: đang tắt…"
+
+msgid "Wi-Fi off"
+msgstr "Tắt Wi-Fi"
+
+msgid "Wi-Fi: %s"
+msgstr "Wi-Fi: %s"
+
+msgid "Wi-Fi: turning on…"
+msgstr "Wi-Fi: đang bật…"
+
+msgid "Wi-Fi: looking for networks…"
+msgstr "Wi-Fi: đang tìm kiếm mạng…"
+
+msgid "Wi-Fi: connecting to %s"
+msgstr "Wi-Fi: đang kết nối với %s"
+
+msgid "Wi-Fi: not connected"
+msgstr "Wi-Fi: không kết nối"
+
+msgid "Wi-Fi on, not connected"
+msgstr "Wi-Fi bật, không kết nối"
+
+msgid "Wi-Fi is not available"
+msgstr "Không có Wi-Fi"
+
+msgid "No Wi-Fi hardware found"
+msgstr "Không tìm thấy phần cứng Wi-Fi"
+
+msgid "Wi-Fi could not be switched"
+msgstr "Không thể chuyển đổi Wi-Fi"
+
+msgid "Wi-Fi is on. Choose a network in Settings > Wi-Fi & FTP"
+msgstr "Wi-Fi đã được bật. Chọn một mạng trong Settings > Wi-Fi & FTP"
+
+msgid "Disconnecting from %s…"
+msgstr "Đang cắt kết nối từ %s…"
+
+msgid "The battery cannot be read."
+msgstr "Không thể đọc được pin."
+
+msgid "Charging. It reaches %d %% in about %s."
+msgstr "Đang sạc. Nó đạt %d%% trong khoảng %s."
+
+msgid "Charging."
+msgstr "Đang sạc."
+
+msgid "Full. You can unplug the charger."
+msgstr "Tập. Bạn có thể tháo cắm sạc."
+
+msgid "Plugged in, not charging."
+msgstr "Đóng cắm, không sạc."
+
+msgid "Enough for about %s of reading."
+msgstr "Đủ cho khoảng %s đọc."
+
+msgid "Not plugged in."
+msgstr "Không cắm vào."
+
+msgid "If it only sleeps"
+msgstr "Nếu nó chỉ ngủ thôi"
+
+msgid "about %s"
+msgstr "về %s"
+
+msgid "Reading uses"
+msgstr "Đọc sách"
+
+msgid "%.1f %% an hour"
+msgstr ""
+
+msgid "Battery condition"
+msgstr "Tình trạng pin"
+
+msgid "good"
+msgstr "tốt"
+
+msgid "a little worn"
+msgstr ""
+
+msgid "worn"
+msgstr "mới"
+
+msgid "It still holds"
+msgstr "Nó vẫn còn đó"
+
+msgid "%d %% of what it did when new"
+msgstr "%d%% của những gì nó làm khi mới"
+
+msgid "known after a few charges"
+msgstr "được biết đến sau một vài lần bị bắt"
+
+msgid "%d %%"
+msgstr "%d %%"
+
+msgid "Charge up to"
+msgstr "Sạc đến"
+
+msgid "80 %, lasts longer"
+msgstr "80%, kéo dài hơn"
+
+msgid "100 %"
+msgstr ""
+
+msgid "Front light"
+msgstr "Đèn nền"
+
+msgid "Brightness"
+msgstr "Độ sáng"
+
+msgid "Color temperature"
+msgstr "Nhiệt độ màu"
+
+msgid "Cool"
+msgstr "Lạnh"
+
+msgid "Warm"
+msgstr "Ấm"
+
+msgid "Date"
+msgstr "Ngày"
+
+msgid "Clock"
+msgstr "Đồng hồ"
+
+msgid "Battery"
+msgstr "Pin"
+
+msgid "User"
+msgstr "Người dùng"
+
+msgid "Reader"
+msgstr "Đọc sách"
+
+msgid "Switch user"
+msgstr "Thay đổi người dùng"
+
+msgid "Lock now"
+msgstr "Khóa ngay"
+
+msgid "Change picture"
+msgstr "Thay đổi hình ảnh"
+
+msgid "Add a picture"
+msgstr "Thêm hình ảnh"
+
+msgid "Your picture"
+msgstr "Bức ảnh của anh"
+
+msgid "Picture changed"
+msgstr "Hình ảnh thay đổi"
+
+msgid "Remove picture"
+msgstr "Lấy hình"
+
+msgid "Picture removed"
+msgstr "Bức ảnh đã được gỡ bỏ"
+
+msgid "  ·  encrypted"
+msgstr "  ·  được mã hóa"
+
+msgid "Pictures"
+msgstr "Hình ảnh"
+
+msgid "Downloads"
+msgstr "Tải xuống"
+
+msgid "Sketches"
+msgstr "Sơ đồ"
+
+msgid "Screenshots"
+msgstr "Hình ảnh"
+
+msgid "Choose a picture"
+msgstr "Chọn một bức ảnh"
+
+msgid "%s pictures"
+msgstr "%s pictures"
+
+msgid "No pictures yet. Copy pictures (PNG or JPEG) into the Pictures folder over USB, FTP or KDE Connect, then come back here."
+msgstr "Vẫn chưa có hình ảnh. Sao chép ảnh (PNG hoặc JPEG) vào thư mục Pictures qua USB, FTP hoặc KDE Connect, sau đó trở lại đây."
+
+msgid "space"
+msgstr "dấu cách"
+
+msgid "just now"
+msgstr "vừa xong"
+
+msgid "%s min ago"
+msgstr "%s phút trước"
+
+msgid "%s h ago"
+msgstr ""
+
+msgid "%s days ago"
+msgstr "%s ngày trước"
+
+msgid "(spaces only)"
+msgstr "(chỉ dấu trống)"
+
+msgid "Paste"
+msgstr "Dán"
+
+msgid "Nothing copied yet. Copy text in an app, or from a computer with the KDE Connect app."
+msgstr "Chưa sao chép gì hết. Sao chép văn bản trong một ứng dụng, hoặc từ máy tính với ứng dụng KDE Connect."
+
+msgid "This field is full"
+msgstr "Đây là một trường trống"
+
+msgid "Only the start fitted into this field"
+msgstr "Chỉ có khởi đầu phù hợp với trường này"
+
+msgid "No emoji on this system"
+msgstr "Không có biểu tượng cảm xúc trên hệ thống này"
+
+msgid "Recent"
+msgstr "Gần đây"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "Nothing copied yet"
+msgstr "Chưa có gì được sao chép"
+
+msgid "Paste something copied earlier…"
+msgstr "dán cái gì đó đã sao chép trước đây…"
+
+msgid "Copy all"
+msgstr "Rõ"
+
+msgid "Copied"
+msgstr "Đã sao chép"
+
+msgid "Cut all"
+msgstr "Cắt hết"
+
+msgid "Cut"
+msgstr "Cắt"
+
+msgid "Done"
+msgstr "Xong"
+
+msgid "Show"
+msgstr "Hiện"
+
+msgid "Hide"
+msgstr "Ẩn"
+
+msgid "Please type something first"
+msgstr "Xin hãy gõ gì đó trước"
+
+msgid "GlyphexOS %s."
+msgstr "GlyphexOS %s."
+
+msgid "UPDATED"
+msgstr "CẬP NHẬT"
+
+msgid "WHAT'S NEW"
+msgstr "CÓ GÌ MỚI"
+
+msgid "GlyphexOS %s"
+msgstr "GlyphexOS %s"
+
+msgid "You are on the newest version, updated from %s. Your books, apps, notes and settings were kept."
+msgstr "Bạn đang sử dụng phiên bản mới nhất, cập nhật từ %s. Sách, ứng dụng, ghi chú và các cài đặt của bạn được giữ lại."
+
+msgid "The version on this reader and what changed in it."
+msgstr "Phiên bản trên máy đọc này và những gì đã thay đổi trong nó."
+
+msgid "Details"
+msgstr "Chi tiết"
+
+msgid "URGENT  ·  GLYPHEXOS"
+msgstr "KHẨN CẤP  ·  GLYPHEXOS"
+
+msgid "IMPORTANT  ·  GLYPHEXOS"
+msgstr "QUAN TRỌNG  ·  GLYPHEXOS"
+
+msgid "This is not a WireGuard file: it has no PrivateKey."
+msgstr "Đây không phải là một tập tin WireGuard: nó không có PrivateKey."
+
+msgid "The file has no server (PublicKey in [Peer])."
+msgstr "Tập tin không có máy chủ (PublicKey trong [Peer])."
+
+msgid "The file has no IPv4 address. GlyphexOS does not use IPv6."
+msgstr "Tập tin không có địa chỉ IPv4. GlyphexOS không sử dụng IPv6."
+
+msgid "The file has no usable server address (Endpoint)."
+msgstr "Tập tin không có địa chỉ máy chủ (điểm cuối) có thể sử dụng."
+
+msgid "The PresharedKey in the file is damaged."
+msgstr "PresharedKey trong tập tin bị hư hại."
+
+msgid "Choose a VPN file first (Settings > Wi-Fi & FTP > VPN)."
+msgstr "Trước tiên, chọn một tập tin VPN (Cài đặt > Wi-Fi & FTP > VPN)."
+
+msgid "This file is too large for a VPN file."
+msgstr "Tập tin này quá lớn cho một tập tin VPN."
+
+msgid "Give it a short name without slashes."
+msgstr "Cho nó một tên ngắn mà không có dấu gạch ngang."
+
+msgid "Could not write the file."
+msgstr "Không thể ghi vào tập tin."
+
+msgid "The clock is not set yet; the VPN needs the right time."
+msgstr "Đồng hồ vẫn chưa được đặt; VPN cần thời gian đúng."
+
+msgid "The VPN server %s was not found."
+msgstr "Không tìm thấy máy chủ VPN %s."
+
+msgid "The VPN could not be started."
+msgstr "Không thể khởi động VPN."
+
+msgid "The VPN server does not answer. Check the file, or try another server."
+msgstr "Máy chủ VPN không trả lời. Kiểm tra tập tin, hoặc thử một máy chủ khác."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Đầu tiên."
+
+msgid "Display & light"
+msgstr "Màn hình và ánh sáng"
+
+msgid "Front light, screen refresh and orientation"
+msgstr "Ánh sáng phía trước, cập nhật màn hình và định hướng"
+
+msgid "Reading manager and how books look: fonts, layout, status bar"
+msgstr "Tính năng quản lý đọc sách và cách các cuốn sách trông như thế nào: phông chữ, bố cục, thanh trạng thái"
+
+msgid "Wi-Fi & FTP"
+msgstr "Wi-Fi và FTP"
+
+msgid "Wireless networks and file access from a computer"
+msgstr "Mạng không dây và truy cập tập tin từ máy tính"
+
+msgid "Computer connection"
+msgstr "Kết nối máy tính"
+
+msgid "Using the USB cable to copy books"
+msgstr "Sử dụng cáp USB để sao chép sách"
+
+msgid "Power & battery"
+msgstr "Nguồn và pin"
+
+msgid "Sleep, power off, battery life and health"
+msgstr "Ngủ, tắt nguồn, thời gian pin và sức khỏe"
+
+msgid "Language & time"
+msgstr "Ngôn ngữ và thời gian"
+
+msgid "Language, clock, time zone and calendar"
+msgstr "Ngôn ngữ, đồng hồ, múi giờ và lịch"
+
+msgid "Home manager, touch screen, restart"
+msgstr "Quản lý nhà, màn hình cảm ứng, khởi động lại"
+
+msgid "Users & lock"
+msgstr "Người dùng và khóa"
+
+msgid "Who uses this reader, PIN or password, encrypted home folders"
+msgstr "Ai đang sử dụng máy đọc này, PIN hay mật khẩu, thư mục home được mã hóa"
+
+msgid "Customize"
+msgstr "Tùy chỉnh"
+
+msgid "Top bar, home screen bar, wallpaper, sleep, power-off and lock screens"
+msgstr "Thanh trên cùng, thanh màn hình chính, nền, ngủ, tắt điện và khóa màn hình"
+
+msgid "Files & apps"
+msgstr "Tệp và ứng dụng"
+
+msgid "File manager, the apps that open each kind of file, notifications"
+msgstr "Quản lý tập tin, các ứng dụng mở mỗi loại file, thông báo"
+
+msgid "Storage"
+msgstr "Bộ nhớ"
+
+msgid "Space used by books and apps"
+msgstr "Không gian được sử dụng bởi sách và ứng dụng"
+
+msgid "GlyphexOS and app updates, when to check, notices"
+msgstr "GlyphexOS và cập nhật ứng dụng, khi nào kiểm tra, thông báo"
+
+msgid "Software and hardware information"
+msgstr "Thông tin phần mềm và phần cứng"
+
+msgid "Full"
+msgstr "Tập"
+
+msgid "Charging"
+msgstr "Đang sạc"
+
+msgid "Plugged in, not charging"
+msgstr "Đóng cắm, không sạc"
+
+msgid "About %d h %02d min left if you keep using it like now"
+msgstr "Còn khoảng %d giờ %02d phút nếu bạn tiếp tục sử dụng như hiện tại"
+
+msgid "Not plugged in"
+msgstr "Chưa cắm sạc"
+
+msgid "Not known yet: it shows after a few charges (%d %% done)"
+msgstr "Chưa biết: nó sẽ xuất hiện sau một vài lần sạc (%d %% hoàn thành)"
+
+msgid "Good"
+msgstr "Tốt"
+
+msgid "A little worn"
+msgstr "Một chút hư hỏng"
+
+msgid "Worn: it holds much less than when new"
+msgstr "Đã hư: nó có thể giữ ít hơn nhiều so với khi mới"
+
+msgid "%s. Holds %d %% of what it did when new"
+msgstr "%s. Giữ %d%% của những gì nó đã làm khi mới"
+
+msgid "Not known yet: GlyphexOS watches how you use it (%d %% done)"
+msgstr "Chưa biết: GlyphexOS đang theo dõi cách bạn sử dụng nó (%d %% hoàn thành)"
+
+msgid "About %d h of reading left"
+msgstr "Còn khoảng %d h đọc"
+
+msgid "(or %d days if it only sleeps)"
+msgstr "(hoặc %d ngày nếu nó chỉ ngủ)"
+
+msgid "daylight saving time"
+msgstr "giờ mùa hè"
+
+msgid "Every page"
+msgstr "Tất cả các trang"
+
+msgid "Every 2 pages"
+msgstr "Cứ 2 trang"
+
+msgid "Every 3 pages"
+msgstr "Mỗi 3 trang"
+
+msgid "Every 4 pages"
+msgstr "Cứ 4 trang"
+
+msgid "Every 5 pages"
+msgstr "Cứ 5 trang"
+
+msgid "Every 6 pages"
+msgstr "Cứ 6 trang"
+
+msgid "Every 10 pages"
+msgstr "Cứ mỗi 10 trang"
+
+msgid "Every 20 pages"
+msgstr "Cứ 20 trang"
+
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgid "Every time it wakes up"
+msgstr "Mỗi lần nó thức dậy"
+
+msgid "After 1 minute asleep"
+msgstr "Sau 1 phút ngủ"
+
+msgid "After 5 minutes asleep"
+msgstr "Sau 5 phút ngủ"
+
+msgid "After 15 minutes asleep"
+msgstr "Sau 15 phút ngủ"
+
+msgid "After 30 minutes asleep"
+msgstr "Sau 30 phút ngủ"
+
+msgid "After 1 hour asleep"
+msgstr "Sau 1 tiếng ngủ"
+
+msgid "After 4 hours asleep"
+msgstr "Sau 4 tiếng ngủ"
+
+msgid "As usual for the language"
+msgstr "Như thường lệ đối với ngôn ngữ"
+
+msgid "Nothing (VPN off)"
+msgstr "Không có gì (bật VPN)"
+
+msgid "Connected (%s)"
+msgstr "Đã kết nối (%s)"
+
+msgid "Connects with Wi-Fi"
+msgstr "Kết nối với Wi-Fi"
+
+msgid "Connects when a chosen app opens"
+msgstr "Kết nối khi một ứng dụng đã chọn được mở"
+
+msgid "5 MB"
+msgstr "5 MB"
+
+msgid "10 MB"
+msgstr "10 MB"
+
+msgid "20 MB (recommended)"
+msgstr "20 MB (khuyến nghị)"
+
+msgid "50 MB"
+msgstr "50 MB"
+
+msgid "100 MB"
+msgstr "100 MB"
+
+msgid "250 MB"
+msgstr "250 MB"
+
+msgid "No size limit"
+msgstr "Không giới hạn kích thước"
+
+msgid "Only this start"
+msgstr "Chỉ có lần này thôi"
+
+msgid "The last 2 starts"
+msgstr "2 cuộc đua cuối cùng"
+
+msgid "The last 3 starts (recommended)"
+msgstr "3 lần khởi động cuối cùng (khuyến nghị)"
+
+msgid "The last 5 starts"
+msgstr "5 cuộc đua cuối cùng"
+
+msgid "The last 10 starts"
+msgstr "10 lần ra mắt gần đây nhất"
+
+msgid "The last 25 starts"
+msgstr "25 cuộc đua đầu tiên"
+
+msgid "The last 50 starts"
+msgstr "50 cuộc đua đầu tiên"
+
+msgid "Any number (size limit only)"
+msgstr "Tất cả các số (chỉ giới hạn kích thước)"
+
+msgid "Forever (recommended)"
+msgstr "Forever (khuyến nghị)"
+
+msgid "2 years"
+msgstr "2 năm"
+
+msgid "1 year"
+msgstr "1 năm"
+
+msgid "6 months"
+msgstr "6 tháng"
+
+msgid "3 months"
+msgstr "3 tháng"
+
+msgid "30 days"
+msgstr "30 ngày"
+
+msgid "7 days"
+msgstr "7 ngày"
+
+msgid "Under 100 MB free"
+msgstr "Dưới 100 MB miễn phí"
+
+msgid "Under 200 MB free (recommended)"
+msgstr "Dưới 200 MB miễn phí (khuyến cáo)"
+
+msgid "Under 500 MB free"
+msgstr "Dưới 500 MB miễn phí"
+
+msgid "Under 1 GB free"
+msgstr "Dưới 1 GB miễn phí"
+
+msgid "Automatic (right to left for manga)"
+msgstr "Tự động (từ phải sang trái cho manga)"
+
+msgid "Left to right"
+msgstr "Từ trái sang phải"
+
+msgid "Right to left (manga)"
+msgstr "Từ phải sang trái (manga)"
+
+msgid "Whole page"
+msgstr "Toàn trang"
+
+msgid "Fit width (scroll down)"
+msgstr "Chọn chiều rộng (xuống)"
+
+msgid "Narrow"
+msgstr "Chật"
+
+msgid "Wide"
+msgstr "Rộng"
+
+msgid "Tap left/right edge"
+msgstr "Nhấn vào rìa trái/phải"
+
+msgid "Tap anywhere, left half goes back"
+msgstr "Nhấn bất cứ nơi nào, nửa trái đi về phía trước"
+
+msgid "Swipe only"
+msgstr "Chỉ lướt"
+
+msgid "After 2 minutes"
+msgstr "Sau 2 phút"
+
+msgid "After 5 minutes"
+msgstr "Sau 5 phút"
+
+msgid "After 10 minutes"
+msgstr "Sau 10 phút"
+
+msgid "After 15 minutes"
+msgstr "Sau 15 phút"
+
+msgid "After 30 minutes"
+msgstr "Sau 30 phút"
+
+msgid "After 1 hour"
+msgstr "Sau 1 giờ"
+
+msgid "After 6 hours asleep"
+msgstr "Sau 6 tiếng ngủ"
+
+msgid "After 1 day asleep"
+msgstr "Sau 1 ngày ngủ"
+
+msgid "After 3 days asleep"
+msgstr "Sau 3 ngày ngủ"
+
+msgid "After 1 week asleep"
+msgstr "Sau 1 tuần ngủ"
+
+msgid "GlyphexOS logo"
+msgstr "Logo GlyphexOS"
+
+msgid "Keep the current page"
+msgstr "Giữ trang hiện tại"
+
+msgid "Blank"
+msgstr "Trống"
+
+msgid "Automatic"
+msgstr "Tự động"
+
+msgid "The deepest one that works on this reader, tested after every update"
+msgstr "Điều sâu nhất mà hoạt động trên máy đọc này, được kiểm tra sau mỗi lần cập nhật"
+
+msgid "Lighter (STOP: a few days of standby)"
+msgstr "Bật lửa (STOP: vài ngày chờ đợi)"
+
+msgid "Lightest (WAIT: less than a day of standby)"
+msgstr "Nhẹ nhất (WAIT: ít hơn một ngày chờ đợi)"
+
+msgid "Only to find out whether sleep causes a problem"
+msgstr "Chỉ để tìm ra liệu giấc ngủ có gây ra vấn đề"
+
+msgid "On and off together with Wi-Fi"
+msgstr "Bật và tắt cùng với Wi-Fi"
+
+msgid "Recommended"
+msgstr "Khuyến nghị"
+
+msgid "Always on when Wi-Fi is connected"
+msgstr "Luôn bật khi Wi-Fi được kết nối"
+
+msgid "The switch below cannot turn it off"
+msgstr "Đèn dưới đây không thể tắt được"
+
+msgid "Off with Wi-Fi, on only by hand"
+msgstr "Tắt với Wi-Fi, chỉ bật bằng tay"
+
+msgid "Turning Wi-Fi on again does not start it"
+msgstr "Bật Wi-Fi lại không khởi động nó"
+
+msgid "Always off"
+msgstr "Luôn tắt"
+
+msgid "No file access over Wi-Fi"
+msgstr "Không truy cập tập tin qua Wi-Fi"
+
+msgid "21 (standard)"
+msgstr "21 (tiêu chuẩn)"
+
+msgid "Kinder to the battery: it stays good for more years"
+msgstr "Kinder cho pin: nó vẫn tốt trong nhiều năm"
+
+msgid "Start immediately"
+msgstr "Bắt đầu ngay"
+
+msgid "2 seconds"
+msgstr "2 giây"
+
+msgid "3 seconds"
+msgstr "3 giây"
+
+msgid "5 seconds"
+msgstr "5 giây"
+
+msgid "10 seconds"
+msgstr "10 giây"
+
+msgid "Always wait"
+msgstr "Luôn chờ đợi"
+
+msgid "Every hour"
+msgstr "Mỗi giờ"
+
+msgid "Every 3 hours"
+msgstr "Cứ 3 tiếng một lần"
+
+msgid "Every 6 hours"
+msgstr "Cứ 6 tiếng một lần"
+
+msgid "Once a day"
+msgstr "Một lần mỗi ngày"
+
+msgid "Once a week"
+msgstr "Mỗi tuần một lần"
+
+msgid "Switch Wi-Fi on briefly"
+msgstr "Bật Wi-Fi một lúc"
+
+msgid "Off again after the check (10-20 s with a saved network)"
+msgstr "Tắt lại sau khi kiểm tra (10-20 giây với mạng đã lưu)"
+
+msgid "Only when Wi-Fi is on anyway"
+msgstr "Chỉ khi Wi-Fi được bật"
+
+msgid "When Wi-Fi is on anyway"
+msgstr "Khi Wi-Fi vẫn được bật"
+
+msgid "Recommended: installing still waits for you"
+msgstr "Khuyến nghị: cài đặt vẫn đang chờ bạn"
+
+msgid "Always"
+msgstr "Luôn luôn"
+
+msgid "Keeps Wi-Fi on until the download is done"
+msgstr "Giữ Wi-Fi bật cho đến khi tải về hoàn tất"
+
+msgid "Only when I tap Download"
+msgstr "Chỉ khi tôi nhấn Tải xuống"
+
+msgid "Tell me; I update them in the App Store"
+msgstr "Nói cho tôi biết; Tôi cập nhật chúng trong App Store"
+
+msgid "Install them automatically"
+msgstr "Tự động cài đặt chúng"
+
+msgid "An app that is open is updated the next time"
+msgstr "Một ứng dụng đang mở sẽ được cập nhật lần sau"
+
+msgid "Straight to the newest"
+msgstr "Đi thẳng đến những thông tin mới nhất"
+
+msgid "One version after the other"
+msgstr "Phiên bản này sau phiên bản khác"
+
+msgid "At any battery level"
+msgstr "Tất cả các mức pin"
+
+msgid "Not below 15 %"
+msgstr "Không dưới 15%"
+
+msgid "Not below 30 %"
+msgstr "Không dưới 30%"
+
+msgid "Not below 50 %"
+msgstr "Không dưới 50%"
+
+msgid "All news"
+msgstr "Tất cả tin tức"
+
+msgid "Important and urgent only"
+msgstr "Chỉ những việc quan trọng và khẩn cấp"
+
+msgid "Urgent only"
+msgstr "Chỉ khẩn cấp"
+
+msgid "Emergencies, such as a release to avoid"
+msgstr "Các trường hợp khẩn cấp, chẳng hạn như một sự giải phóng để tránh"
+
+msgid "Turn the ComfortLight PRO front light on or off."
+msgstr "Bật hoặc tắt đèn trước ComfortLight PRO."
+
+msgid "Front light level. Low values are very dim for reading in the dark."
+msgstr "Mức độ ánh sáng phía trước. Giá trị thấp sẽ rất mờ khi đọc trong bóng tối."
+
+msgid "0 % is cool white, 100 % is warm amber light (easier on the eyes at night)."
+msgstr "0% là ánh sáng trắng mát, 100% là ánh sáng màu hổ phách ấm (nhẹ nhàng hơn cho mắt vào ban đêm)."
+
+msgid "Full page refresh"
+msgstr "Cập nhật toàn bộ trang"
+
+msgid "How often the screen flashes to remove ghosting (Kobo's default is every 6 pages)."
+msgstr "Tần suất màn hình chớp để loại bỏ hiện tượng bóng (mặc định của Kobo là mỗi 6 trang)."
+
+msgid "Fast black-and-white updates"
+msgstr "Cập nhật nhanh đen trắng"
+
+msgid "Use the fastest waveforms for pen strokes and button presses."
+msgstr "Dùng các hình sóng nhanh nhất cho những đường viết bút và nhấn nút."
+
+msgid "Turn the picture upside down."
+msgstr "Quay lại hình ảnh."
+
+msgid "Battery percentage in the top bar"
+msgstr "Phần trăm pin trong thanh trên cùng"
+
+msgid "Show the number next to the battery icon."
+msgstr "Hiện số bên cạnh biểu tượng pin."
+
+msgid "Panel power-off delay"
+msgstr "Thời gian trì hoãn tắt panel"
+
+msgid "How long the display's high-voltage supply stays on after an update."
+msgstr "Điện áp cao của màn hình được bật trong bao lâu sau khi cập nhật."
+
+msgid "Typeface for book text. Add your own TTF/OTF fonts to the Fonts folder."
+msgstr "Phông chữ cho văn bản sách. Thêm phông chữ TTF/OTF của riêng bạn vào thư mục Fonts."
+
+msgid "Font size"
+msgstr "Cỡ chữ"
+
+msgid "Size of book text in points."
+msgstr "Cỡ chữ sách theo điểm."
+
+msgid "Font darkness"
+msgstr "Màu tối của phông chữ"
+
+msgid "Makes thin letters heavier and blacker on E Ink."
+msgstr "Làm cho các chữ cái mỏng nặng hơn và đen hơn trên E Ink."
+
+msgid "Space between lines."
+msgstr "Khoảng cách giữa các dòng."
+
+msgid "Space around the text."
+msgstr "Khoảng trống xung quanh văn bản."
+
+msgid "Justify text"
+msgstr "Đánh dấu chữ"
+
+msgid "Align both edges of paragraphs."
+msgstr "Đường chéo hai cạnh của các đoạn văn."
+
+msgid "Break long words at line ends (English)."
+msgstr "Hãy chia từ dài thành các đoạn ngắn hơn."
+
+msgid "Use the book's own alignment, indents and spacing. Turn off for plain, uniform text."
+msgstr "Dùng sự đối xứng, rút ngắn và khoảng cách của riêng cuốn sách. Tắt để có văn bản đơn giản, đồng nhất."
+
+msgid "Page turning"
+msgstr "Lật trang"
+
+msgid "How to turn pages. The middle of the screen always opens the menu."
+msgstr "Làm thế nào để lật trang. Phần giữa màn hình luôn mở menu."
+
+msgid "Show reading progress"
+msgstr "Hiển thị tiến độ đọc"
+
+msgid "Page numbers and chapter progress at the bottom."
+msgstr "Số trang và tiến độ các chương ở dưới cùng."
+
+msgid "White text on a black page."
+msgstr "Văn bản trắng trên trang đen."
+
+msgid "Comic and manga page order"
+msgstr "Thứ tự trang truyện tranh và manga"
+
+msgid "Which way pages turn. Automatic reads manga (marked in the file, or kept in a Manga folder) right to left."
+msgstr "Đường nào để lật trang. Tự động đọc manga (được đánh dấu trong tập tin, hoặc được lưu trữ trong thư mục Manga) từ phải sang trái."
+
+msgid "Comic page size"
+msgstr "Cỡ trang truyện tranh"
+
+msgid "Show whole pages, or fill the screen width and scroll."
+msgstr "Hiện toàn bộ các trang, hoặc lấp đầy bề rộng màn hình và cuộn xuống."
+
+msgid "Continue the series"
+msgstr "Tiếp tục chuỗi"
+
+msgid "At the end of a chapter or book, offer the next one in the series (manga chapters open directly)."
+msgstr "Ở cuối một chương hoặc cuốn sách, cung cấp chương tiếp theo trong loạt (các chương manga mở trực tiếp)."
+
+msgid "Reading manager"
+msgstr "Ứng dụng đọc"
+
+msgid "Opens your books. The settings below belong to it and change when you choose another one."
+msgstr "Mở sổ sách của anh ra. Các cài đặt dưới đây thuộc về nó và thay đổi khi bạn chọn một cái khác."
+
+msgid "Reading manager per file type"
+msgstr "Bộ quản lý đọc mỗi kiểu file"
+
+msgid "Open some kinds of files with a different reading manager."
+msgstr "Mở một số loại tập tin với một trình quản lý đọc khác."
+
+msgid "Installed reading managers"
+msgstr "Cài đặt các trình quản lý đọc"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
+msgstr "Nhấn vào biểu tượng Wi-Fi ở thanh trên để bật/tắt nó, giữ nó để chọn một mạng. Bật tắt để tiết kiệm pin."
+
+msgid "Status"
+msgstr "Trạng thái"
+
+msgid "Connect to a network, add a hidden one, forget saved ones."
+msgstr "Kết nối với một mạng, thêm một mạng ẩn, quên những mạng đã lưu."
+
+msgid "Connection details"
+msgstr "Chi tiết kết nối"
+
+msgid "IP address, router, signal, MAC address."
+msgstr "Địa chỉ IP, router, tín hiệu."
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
+msgstr "Gửi mọi thứ, hoặc chỉ những ứng dụng bạn chọn, thông qua một WireGuard VPN."
+
+msgid "IP address"
+msgstr "Địa chỉ IP"
+
+msgid "Router"
+msgstr "Router"
+
+msgid "Signal"
+msgstr "Tín hiệu"
+
+msgid "MAC address"
+msgstr "Địa chỉ MAC"
+
+msgid "Traffic"
+msgstr "Tình trạng giao thông"
+
+msgid "Address for your computer"
+msgstr "Địa chỉ cho máy tính của bạn"
+
+msgid "FTP server (files over Wi-Fi)"
+msgstr "Máy chủ FTP (tập tin qua Wi-Fi)"
+
+msgid "FTP server"
+msgstr "Máy chủ FTP"
+
+msgid "Lets a computer on the same network read and change the files on the SD card."
+msgstr "Cho phép một máy tính trên cùng mạng đọc và thay đổi các tập tin trên thẻ SD."
+
+msgid "Server status"
+msgstr "Tình trạng máy chủ"
+
+msgid "When Wi-Fi turns on or off"
+msgstr "Khi Wi-Fi được bật hoặc tắt"
+
+msgid "What happens to the FTP server when you switch Wi-Fi on or off."
+msgstr "Điều gì xảy ra với máy chủ FTP khi bạn bật hoặc tắt Wi-Fi."
+
+msgid "Empty: no password (anyone on your network can connect). Set one on shared networks."
+msgstr "Trống: không có mật khẩu (bất kỳ ai trên mạng của bạn cũng có thể kết nối). Đặt một trong các mạng chia sẻ."
+
+msgid "Port"
+msgstr "Cổng"
+
+msgid "How to connect"
+msgstr "Cách kết nối"
+
+msgid "USB"
+msgstr "USB"
+
+msgid "Ask before connecting"
+msgstr "Hỏi trước khi kết nối"
+
+msgid "When the cable is plugged into a computer, ask whether to share the SD card. Off: share it automatically every time."
+msgstr "Khi cáp được cắm vào máy tính, hỏi liệu có nên chia sẻ thẻ SD. Bỏ: chia sẻ tự động mỗi lần."
+
+msgid "About"
+msgstr "Giới thiệu"
+
+msgid "VPN file"
+msgstr "Tập tin VPN"
+
+msgid "Apps that use the VPN"
+msgstr "Ứng dụng sử dụng VPN"
+
+msgid "Connect the VPN automatically"
+msgstr "Tự động kết nối VPN"
+
+msgid "No connection without the VPN"
+msgstr "Không kết nối nếu không có VPN"
+
+msgid "How long it lasts"
+msgstr "Nó kéo dài bao lâu"
+
+msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
+msgstr "Một pin không được sạc đầy sẽ bị hao mòn chậm hơn. Sạc đến 100% trước khi đi."
+
+msgid "Go to sleep"
+msgstr "Ngủ đi"
+
+msgid "Sleep after this long without use. Press the power button to wake."
+msgstr "Ngủ lại sau khi không dùng lâu. Nhấn nút bật/tắt để thức dậy."
+
+msgid "Power off"
+msgstr "Tắt máy"
+
+msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
+msgstr "Tắt máy hoàn toàn sau khi ngủ lâu như vậy. Trong chế độ ngủ, pin sử dụng rất ít, và khi pin gần hết thì máy đọc sẽ tự động tắt."
+
+msgid "Sleep cover"
+msgstr "Bộ chăn ngủ"
+
+msgid "Sleep when a magnetic cover is closed and wake when it opens."
+msgstr "Ngủ khi một lớp phủ từ được đóng và thức dậy khi nó mở."
+
+msgid "What the screen shows while sleeping."
+msgstr "Những gì màn hình hiển thị khi bạn ngủ."
+
+msgid "Measurements"
+msgstr "Đo lường"
+
+msgid "Deep sleep"
+msgstr "Ngủ sâu"
+
+msgid "While sleeping, stop the processor and keep only the memory alive (weeks of standby). Turn off only if waking up fails."
+msgstr "Trong khi ngủ, tắt bộ xử lý và chỉ giữ lại bộ nhớ (vài tuần chờ đợi). Chỉ tắt nếu thức dậy không thành công."
+
+msgid "Deep sleep depth"
+msgstr "Chiều sâu giấc ngủ sâu"
+
+msgid "If the reader ever fails to wake, GlyphexOS restarts it by itself and uses a lighter sleep until the next update."
+msgstr "Nếu máy đọc không thể thức dậy, GlyphexOS sẽ tự động khởi động lại và sử dụng chế độ ngủ nhẹ hơn cho đến khi cập nhật tiếp theo."
+
+msgid "Status LED heartbeat"
+msgstr "Đèn LED nhịp tim"
+
+msgid "Blink the white LED every 3 s while running (diagnostics, costs a little battery)."
+msgstr "Nhấp nháy đèn LED trắng mỗi 3 giây khi chạy (chẩn đoán, tiêu tốn pin một chút)."
+
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+msgid "The language of GlyphexOS and of the apps that are translated. The home screen starts again when you change it."
+msgstr "Ngôn ngữ của GlyphexOS và các ứng dụng được dịch. Màn hình chính sẽ bắt đầu lại khi bạn thay đổi nó."
+
+msgid "Current time"
+msgstr "Thời gian hiện tại"
+
+msgid "Show 13:00 instead of 1:00 PM."
+msgstr "1:00 PM → 13:00"
+
+msgid "First day of the week"
+msgstr "Ngày đầu tuần"
+
+msgid "Used by calendars and reading statistics."
+msgstr "Dùng cho lịch và thống kê đọc."
+
+msgid "Time zone"
+msgstr "Múi giờ"
+
+msgid "Choose your region, then the nearest city. Daylight saving time changes automatically."
+msgstr "Chọn vùng của bạn, sau đó là thành phố gần nhất. Giờ mùa hè được thay đổi tự động."
+
+msgid "Day"
+msgstr "Ngày"
+
+msgid "Hour"
+msgstr "Một giờ"
+
+msgid "Minute"
+msgstr "Một phút"
+
+msgid "Home manager"
+msgstr "Ứng dụng màn hình chính"
+
+msgid "The user interface started at boot (installed in /home/reader/Homes)."
+msgstr "Giao diện người dùng bắt đầu khi khởi động (cài đặt trong /home/reader/Homes)."
+
+msgid "Boot menu countdown"
+msgstr "Đếm ngược menu khởi động"
+
+msgid "How long the boot menu waits before starting the home manager."
+msgstr "Thời gian thực đơn khởi động chờ đợi trước khi khởi động trình quản lý home."
+
+msgid "Calibrate touch screen"
+msgstr "Cân bằng màn hình cảm ứng"
+
+msgid "Run the touch test and orientation calibration."
+msgstr "Thử nghiệm chạm và cân chỉnh định hướng."
+
+msgid "Open boot menu"
+msgstr "Mở menu khởi động"
+
+msgid "Leave the home manager: hardware status, choose a home manager."
+msgstr "Rời khỏi trình quản lý nhà: trạng thái phần cứng, chọn trình quản lý nhà."
+
+msgid "File manager"
+msgstr "Quản lý tập tin"
+
+msgid "Browses, moves and opens your files, and picks files for other apps (attachments)."
+msgstr "Trình duyệt, di chuyển và mở các tập tin của bạn, và chọn các tập tin cho các ứng dụng khác (bị gắn liền)."
+
+msgid "Open text files with"
+msgstr "Mở tập tin văn bản bằng"
+
+msgid "JSON, code, notes, logs and other text. In the file manager, \"Open with\" can remember another app per file type."
+msgstr "JSON, mã, ghi chú, log và văn bản khác. Trong trình quản lý tập tin, \"Mở bằng\" có thể nhớ một ứng dụng khác cho mỗi kiểu file."
+
+msgid "Default apps"
+msgstr "Ứng dụng mặc định"
+
+msgid "Open pictures with"
+msgstr "Mở ảnh bằng"
+
+msgid "Messages from apps (downloads finished, chat messages). They appear briefly below the top bar and stay in the list behind the bell. Off: apps cannot send any."
+msgstr "Thông điệp từ các ứng dụng (tải về hoàn tất, tin nhắn chat). Chúng xuất hiện ngắn dưới thanh trên cùng và ở lại trong danh sách sau chuông. Bỏ: các ứng dụng không thể gửi bất kỳ."
+
+msgid "Send a test notification"
+msgstr "Gửi một thông báo thử nghiệm"
+
+msgid "Shows how notifications look."
+msgstr "Cho thấy thông báo trông như thế nào."
+
+msgid "Clipboard history"
+msgstr "Lịch sử bảng tạm"
+
+msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
+msgstr "Giữ lại những gì bạn đã sao chép trước đó, để dán nó lại sau này (giữ trong thư mục home của bạn; mã hóa nếu home của bạn là). Tắt: chỉ những thứ bạn đã sao chép cuối cùng, và chỉ cho đến khi khởi động lại."
+
+msgid "Clipboard"
+msgstr "Bảng nhớ tạm"
+
+msgid "Entries to keep"
+msgstr "Để lại"
+
+msgid "Pinned entries are kept in addition."
+msgstr "Các mục ghim được giữ thêm."
+
+msgid "Clear the clipboard history"
+msgstr "Xoá lịch sử bảng tạm"
+
+msgid "Pinned entries stay."
+msgstr "Các mục ghim vẫn còn."
+
+msgid "Books, apps, logs, statistics, caches: how much each takes, the biggest files, and cleaning up."
+msgstr "Sách, ứng dụng, lịch sử, thống kê, cache: mỗi thứ chiếm bao nhiêu dung lượng, các tập tin lớn nhất và dọn dẹp."
+
+msgid "Refresh library"
+msgstr "Cập nhật thư viện"
+
+msgid "Look for books, comics and documents added or removed over FTP, USB or the web browser. This also happens by itself; use it if something is missing."
+msgstr "Tìm kiếm sách, truyện tranh và tài liệu được thêm vào hoặc gỡ bỏ qua FTP, USB hoặc trình duyệt web. Điều này cũng tự xảy ra; sử dụng nó nếu thiếu một thứ gì đó."
+
+msgid "Warn me when the card is almost full"
+msgstr "Cảnh báo tôi khi thẻ gần đầy"
+
+msgid "A notification when free space drops under this."
+msgstr "Một thông báo khi không gian trống giảm xuống dưới đây."
+
+msgid "Space"
+msgstr "Không gian"
+
+msgid "Book covers, web pages and other files apps can make again. Nothing of yours is deleted."
+msgstr "Phần bìa sách, trang web và các tập tin khác mà ứng dụng có thể tạo lại. Không có gì của bạn sẽ bị xóa."
+
+msgid "What the top bar shows, and in which order: clock, notifications, Wi-Fi, light, battery, you."
+msgstr "Những gì thanh trên cùng hiển thị, và theo thứ tự nào: đồng hồ, thông báo, Wi-Fi, đèn, pin, bạn."
+
+msgid "The bar at the bottom of the home screen: which sections, in which order, and apps of your choice."
+msgstr "Thanh ở dưới cùng màn hình chính: các phần nào, theo thứ tự nào và ứng dụng của bạn."
+
+msgid "App folders open as a pop-up"
+msgstr "Thư mục ứng dụng mở như một cửa sổ bật lên"
+
+msgid "A card over the Apps page, like on a phone. Off: a folder opens as a page of its own."
+msgstr "Một thẻ trên trang Ứng dụng, giống như trên điện thoại. Tắt: một thư mục sẽ được mở như một trang riêng."
+
+msgid "A picture behind your apps on the home screen."
+msgstr "Một bức ảnh ở phía sau các ứng dụng của bạn trên màn hình chính."
+
+msgid "Sleep, power-off, restart and lock screens"
+msgstr "Ngủ, tắt điện, khởi động lại và khóa màn hình"
+
+msgid "Your own picture and text on each of them."
+msgstr "Bạn có thể dán hình ảnh và văn bản của mình lên mỗi tấm."
+
+msgid "Top bar items"
+msgstr "Mục thanh trên cùng"
+
+msgid "Home screen bar items"
+msgstr "Mục thanh màn hình chính"
+
+msgid "Wallpaper picture"
+msgstr "Hình nền"
+
+msgid "Wallpaper brightness"
+msgstr "Độ sáng nền"
+
+msgid "Sleep screen text"
+msgstr "Tự động ngủ"
+
+msgid "Power-off screen text"
+msgstr "Tắt màn hình"
+
+msgid "Restart screen text"
+msgstr "Khởi động lại văn bản màn hình"
+
+msgid "Lock screen text"
+msgstr "Chốt văn bản màn hình"
+
+msgid "Add people, change your PIN or password, encrypt your home folder, switch user."
+msgstr "Thêm người, thay đổi PIN hoặc mật khẩu của bạn, mã hóa thư mục chủ, chuyển người dùng."
+
+msgid "Number of notifications on the lock screen"
+msgstr "Số lượng thông báo trên màn hình khóa"
+
+msgid "Only how many there are; what they say shows after unlocking."
+msgstr "Chỉ có bao nhiêu; những gì họ nói sẽ được hiển thị sau khi mở khóa."
+
+msgid "Ask for the PIN or password after sleep"
+msgstr "Hỏi về PIN hoặc mật khẩu sau khi ngủ"
+
+msgid "Always asked when the reader starts."
+msgstr "Luôn được hỏi khi chương trình đọc bắt đầu."
+
+msgid "Lock"
+msgstr "Khóa"
+
+msgid "Ask after sleep"
+msgstr "Hỏi sau khi ngủ"
+
+msgid "A short nap does not need the PIN again."
+msgstr "Một giấc ngủ ngắn không cần PIN nữa."
+
+msgid "Ask who is reading at start"
+msgstr "Hỏi ai đang đọc trước khi bắt đầu"
+
+msgid "With several users, the reader starts on a screen to choose (users without a lock tap their name)."
+msgstr "Với nhiều người dùng, trình đọc bắt đầu trên một màn hình để chọn (người dùng không có khóa nhấn tên của họ)."
+
+msgid "Logs now"
+msgstr "Đăng ký ngay"
+
+msgid "Logs"
+msgstr "Đồ đạc"
+
+msgid "Keep logs up to"
+msgstr "Giữ các bản ghi lại"
+
+msgid "All logs together. When they grow past this, the oldest are deleted, a little at a time."
+msgstr "Tất cả gỗ cùng nhau. Khi chúng lớn hơn mức này, những lá già nhất sẽ bị xóa, từng chút một."
+
+msgid "Keep the logs of"
+msgstr "Giữ lại các bản ghi"
+
+msgid "Each start of the reader writes a new log. Whichever limit is reached first applies."
+msgstr "Mỗi lần khởi động trình đọc ghi lại một bản ghi mới. Giới hạn nào được đạt trước sẽ áp dụng."
+
+msgid "Apply the limits now"
+msgstr "Ứng dụng giới hạn ngay bây giờ"
+
+msgid "Otherwise they are applied at every start and every few minutes."
+msgstr "Nếu không, chúng được áp dụng mỗi khi khởi động và mỗi vài phút."
+
+msgid "Everything except the log of this start (which is needed if something goes wrong now)."
+msgstr "Mọi thứ ngoại trừ bản ghi khởi động này (điều cần thiết nếu có gì đó không ổn lúc này)."
+
+msgid "Keep reading statistics"
+msgstr "Đọc tiếp thống kê"
+
+msgid "Reading sessions older than this are removed from the statistics (calendar, streaks, time read). Your books' progress and finished marks are kept either way."
+msgstr "Các phiên đọc lâu hơn sẽ bị loại bỏ khỏi thống kê (lịch, dòng chữ, thời gian đọc). Quá trình và điểm số của sách của bạn được giữ lại theo bất kỳ cách nào."
+
+msgid "Reading statistics"
+msgstr "Đọc thống kê"
+
+msgid "Software"
+msgstr "Phần mềm"
+
+msgid "User name"
+msgstr "Tên người dùng"
+
+msgid "Chosen in the first-start setup: the home folder is /home/<name>."
+msgstr "Được chọn trong cài đặt khởi động đầu tiên: thư mục home là /home/<name>."
+
+msgid "First-start setup done"
+msgstr "Cài đặt khởi động đầu tiên hoàn tất"
+
+msgid "Software update"
+msgstr "Cập nhật hệ thống"
+
+msgid "Check for, download and install a new GlyphexOS (a screen of the system itself)."
+msgstr "Kiểm tra, tải về và cài đặt một GlyphexOS mới (một màn hình của chính hệ thống)."
+
+msgid "Check now"
+msgstr "Kiểm tra ngay"
+
+msgid "GlyphexOS, your apps and notices. Switches Wi-Fi on for it if needed."
+msgstr "GlyphexOS, các ứng dụng và thông báo của bạn. Bật Wi-Fi cho nó nếu cần thiết."
+
+msgid "What's new in this version"
+msgstr "Những gì mới trong phiên bản này"
+
+msgid "The changes of the GlyphexOS version you have."
+msgstr "Các thay đổi của phiên bản GlyphexOS bạn có."
+
+msgid "Check for updates automatically"
+msgstr "Kiểm tra tự động về các bản cập nhật"
+
+msgid "A notification tells you when something new is out. GlyphexOS itself is never installed without asking."
+msgstr "Một thông báo sẽ cho bạn biết khi có một thứ gì đó mới được phát hành. Bản thân GlyphexOS không bao giờ được cài đặt mà không được hỏi."
+
+msgid "Automatic checks"
+msgstr "Kiểm tra tự động"
+
+msgid "How often"
+msgstr "Bao lâu một lần"
+
+msgid "While the reader is in use. A sleeping reader does not check (it stays in deep sleep)."
+msgstr "Trong khi máy đọc đang được sử dụng. Một đọc ngủ không kiểm tra (nó ở trong giấc ngủ sâu)."
+
+msgid "Check when the reader wakes up"
+msgstr "Kiểm tra khi máy đọc thức dậy"
+
+msgid "If the last check is at least 30 minutes old. Runs in the background while you read."
+msgstr "Nếu kiểm tra cuối cùng đã được thực hiện ít nhất 30 phút trước. Chạy ở nền khi bạn đọc."
+
+msgid "When Wi-Fi is off"
+msgstr "Khi Wi-Fi tắt"
+
+msgid "Needs a saved network. File access (FTP) does not start for a check."
+msgstr "Cần một mạng được lưu. Truy cập tập tin (FTP) không bắt đầu để kiểm tra."
+
+msgid "No automatic checks below this level, unless the reader is charging."
+msgstr "Không kiểm tra tự động dưới mức này, trừ khi máy đọc đang sạc."
+
+msgid "Check apps too"
+msgstr "Kiểm tra các ứng dụng nữa"
+
+msgid "Apps, home managers and reading managers from the App Store's sources."
+msgstr "Ứng dụng, quản lý nhà và quản lý đọc từ nguồn của App Store."
+
+msgid "What happens"
+msgstr "Chuyện gì sẽ xảy ra"
+
+msgid "App updates"
+msgstr "Cập nhật ứng dụng"
+
+msgid "Tell me about new apps"
+msgstr "Nói cho tôi biết về các ứng dụng mới"
+
+msgid "A notification when an app is added to the App Store."
+msgstr "Một thông báo khi một ứng dụng được thêm vào App Store."
+
+msgid "When several versions behind"
+msgstr "Khi một số phiên bản lại phía sau"
+
+msgid "Every GlyphexOS release is complete, so the newest can be installed at once. Where a version in between is needed first, it is installed on the way by itself."
+msgstr "Mỗi phiên bản GlyphexOS đều hoàn tất, vì vậy bạn có thể cài đặt ngay lập tức. Khi một phiên bản giữa cần được cài đặt trước, nó sẽ tự động cài đặt trên đường đi."
+
+msgid "Download new GlyphexOS versions"
+msgstr "Tải về phiên bản mới của GlyphexOS"
+
+msgid "In the background, verified. You choose when to install (App Store > Updates)."
+msgstr "Ở nền, xác nhận. Bạn chọn khi nào muốn cài đặt (App Store > Cập nhật)."
+
+msgid "Show what's new after an update"
+msgstr "Hiện những gì mới sau khi cập nhật"
+
+msgid "Once, when the home screen appears after GlyphexOS was updated."
+msgstr "Một lần, khi màn hình chính xuất hiện sau khi GlyphexOS được cập nhật."
+
+msgid "Notices"
+msgstr "Thông báo"
+
+msgid "Notices from GlyphexOS"
+msgstr "Thông báo từ GlyphexOS"
+
+msgid "News and warnings about GlyphexOS, for example when a release should be skipped or you should back up first. Important ones also appear on the home screen until you tap OK."
+msgstr "Tin tức và cảnh báo về GlyphexOS, ví dụ khi nào nên bỏ qua một bản phát hành hoặc bạn nên sao lưu trước. Những thông tin quan trọng cũng xuất hiện trên màn hình chính cho đến khi bạn nhấn OK."
+
+msgid "Build"
+msgstr "Xây dựng"
+
+msgid "Device"
+msgstr "Thiết bị"
+
+msgid "Display"
+msgstr "Màn hình"
+
+msgid "Memory"
+msgstr "Bộ nhớ"
+
+msgid "Running for"
+msgstr "Chạy đi"
+
+msgid "Unique ID"
+msgstr "Mã độc nhất"
+
+msgid "Important update: GlyphexOS %s"
+msgstr "Cập nhật quan trọng: GlyphexOS %s"
+
+msgid "GlyphexOS %s is available (recommended)"
+msgstr "GlyphexOS %s có sẵn (khuyến nghị)"
+
+msgid "GlyphexOS %s is available"
+msgstr "GlyphexOS %s có sẵn"
+
+msgid "Back up your files before installing it. "
+msgstr "Bảo vệ các tập tin của bạn trước khi cài đặt nó. "
+
+msgid " Tap for details."
+msgstr " Nhấn để xem chi tiết."
+
+msgid "Tap to see what is new and update."
+msgstr "Nhấn để xem những gì mới và cập nhật."
+
+msgid "New in the App Store: %s"
+msgstr "Tin mới trên App Store: %s"
+
+msgid "%d new apps in the App Store"
+msgstr "%d ứng dụng mới trong App Store"
+
+msgid "An update for %s"
+msgstr "Một bản cập nhật cho %s"
+
+msgid "Updates for %d apps"
+msgstr "Cập nhật cho %d ứng dụng"
+
+msgid "%s. Tap to update them in the App Store."
+msgstr "%s. Nhấn để cập nhật chúng trong App Store."
+
+msgid "The update information is incomplete."
+msgstr "Thông tin cập nhật không hoàn chỉnh."
+
+msgid "GlyphexOS %s needs %s or newer first, and the list of versions in between could not be read. Try again later."
+msgstr "GlyphexOS %s cần %s hoặc mới hơn trước, và danh sách các phiên bản giữa không thể đọc được. Hãy thử lại sau."
+
+msgid "No release has been published yet."
+msgstr "Chưa có bản phát hành nào được công bố."
+
+msgid "Connect to Wi-Fi to check for updates."
+msgstr "Kiểm tra xem có cập nhật mới không."
+
+msgid "Could not connect to Wi-Fi."
+msgstr "Không thể kết nối với Wi-Fi."
+
+msgid "Updated: %s"
+msgstr "Cập nhật: %s"
+
+msgid "%d apps were updated"
+msgstr "%d ứng dụng đã được cập nhật"
+
+msgid "Installed automatically (Settings > Updates)."
+msgstr "Cài đặt tự động (Cài đặt > Cập nhật)."
+
+msgid "Not possible now: unplug the USB cable and try again."
+msgstr "Không thể hiện giờ: tháo cáp USB và thử lại."
+
+msgid "Could not switch Wi-Fi on."
+msgstr "Không thể bật Wi-Fi."
+
+msgid "The update information is incomplete: check again."
+msgstr "Thông tin cập nhật không hoàn chỉnh: kiểm tra lại."
+
+msgid "GlyphexOS %s is ready to install"
+msgstr "GlyphexOS %s đã sẵn sàng cài đặt"
+
+msgid "Tap to install it. It takes a minute and the reader restarts."
+msgstr "Nhấn vào để cài đặt. Phải mất một phút và máy đọc mới khởi động lại."
+
+msgid "Download failed: %s"
+msgstr "Tải về thất bại: %s"
+
+msgid "The download stopped. Try again."
+msgstr "Việc tải xuống đã ngừng. Hãy thử lại."
+
+msgid "Not enough free space on the card (needs %lld MB)."
+msgstr "Không đủ không gian sẵn có trên thẻ (cần %lld MB)."
+
+msgid "Not enough memory to start the download."
+msgstr "Không đủ bộ nhớ để bắt đầu tải về."
+
+msgid "No update has been downloaded."
+msgstr "Không có bản cập nhật nào được tải về."
+
+msgid "The battery is at %d%%. Charge it to at least 20%% or connect the cable first."
+msgstr "Pin đang ở %d%%. Sạc pin ít nhất 20%% hoặc cắm cáp trước."
+
+msgid "Do not switch the reader off."
+msgstr "Đừng tắt máy đọc."
+
+msgid "Updating GlyphexOS"
+msgstr "Cập nhật GlyphexOS"
+
+msgid "Checking the update…"
+msgstr "Đang kiểm tra cập nhật…"
+
+msgid "The update file is damaged. Download it again."
+msgstr "Tập tin cập nhật bị hư hại. Tải lại đi."
+
+msgid "Copying the new system…"
+msgstr "Đang sao chép hệ thống mới…"
+
+msgid "Update not finished"
+msgstr "Cập nhật chưa hoàn tất"
+
+msgid "Restarting, then %d more to go…"
+msgstr "Đang khởi động lại, còn %d nữa…"
+
+msgid "GlyphexOS updated"
+msgstr "GlyphexOS cập nhật"
+
+msgid "Restarting…"
+msgstr "Đang khởi động lại…"
+
+msgid "Update failed"
+msgstr "Cập nhật thất bại"
+
+msgid "GlyphexOS was updated to %s"
+msgstr "GlyphexOS đã được cập nhật lên %s"
+
+msgid "Your books, apps and settings were kept. Tap to see what is new."
+msgstr "Sách, ứng dụng và các cài đặt của bạn được giữ lại. Nhấn để xem những gì mới."
+
+msgid "never"
+msgstr "không bao giờ"
+
+msgid "%lu min ago"
+msgstr "%lu min ago"
+
+msgid "%lu h ago"
+msgstr "%lu h trước"
+
+msgid "%lu days ago"
+msgstr "%lu ngày trước"
+
+msgid "Checking now (Wi-Fi on for it)"
+msgstr "Đang kiểm tra (Wi-Fi bật)"
+
+msgid "Checking now"
+msgstr "Đang kiểm tra"
+
+msgid "Downloading GlyphexOS %s"
+msgstr "Đang tải về GlyphexOS %s"
+
+msgid "Last check failed: %s"
+msgstr "Kiểm tra cuối cùng thất bại: %s"
+
+msgid "GlyphexOS %s is up to date"
+msgstr "GlyphexOS %s đã được cập nhật"
+
+msgid "%s. Last checked: %s."
+msgstr "%s. Kiểm tra cuối cùng: %s."
+
+msgid " App updates: %s."
+msgstr " Cập nhật ứng dụng: %s."
+
+msgid " Next check: in a moment."
+msgstr " Kiểm tra tiếp theo: trong một phút."
+
+msgid " Next check in %ld min."
+msgstr " Kiểm tra tiếp theo trong %ld phút."
+
+msgid " Next check in %ld h."
+msgstr " Kiểm tra tiếp theo trong %ld h."
+
+msgid " Automatic checks are off."
+msgstr " Tắt kiểm tra tự động."
+
+msgid "1 new notification"
+msgstr "1 thông báo mới"
+
+msgid "%d new notifications"
+msgstr "%d thông báo mới"
+
+msgid "Enter your PIN"
+msgstr "Nhập mã PIN"
+
+msgid "Enter your password"
+msgstr "Nhập mật khẩu"
+
+msgid "Who is reading?"
+msgstr "Ai đang đọc?"
+
+msgid "PIN or password · encrypted"
+msgstr "PIN hoặc mật khẩu · mã hóa"
+
+msgid "locked"
+msgstr "khóa"
+
+msgid "PIN · encrypted"
+msgstr "PIN · mã hóa"
+
+msgid "Password · encrypted"
+msgstr "Mật khẩu · được mã hóa"
+
+msgid "Sleep"
+msgstr "Ngủ"
+
+msgid "Too many wrong tries. Try again in %lu %s."
+msgstr ""
+
+msgid "min"
+msgstr "min"
+
+msgid "Opening your home…"
+msgstr "Mở cửa nhà bạn…"
+
+msgid "Checking…"
+msgstr "Đang kiểm tra…"
+
+msgid "%s %d %s before a pause."
+msgstr "%s %d %s trước khi tạm dừng."
+
+msgid "try"
+msgstr "thử"
+
+msgid "tries"
+msgstr "thử"
+
+msgid "A PIN has at least %d digits"
+msgstr "Một mã PIN có ít nhất %d chữ số"
+
+msgid "Update to the newest"
+msgstr "Cập nhật lên phiên bản mới nhất"
+
+msgid "Download"
+msgstr "Tải xuống"
+
+msgid "Install now"
+msgstr "Cài đặt ngay"
+
+msgid "This reader: GlyphexOS %s"
+msgstr "Đây là GlyphexOS %s"
+
+msgid "Looking for updates (Wi-Fi is on for it)..."
+msgstr "Đang tìm kiếm các bản cập nhật (Wi-Fi đang được bật)..."
+
+msgid "Looking for updates..."
+msgstr "Đang tìm kiếm cập nhật..."
+
+msgid "Installing..."
+msgstr "Đang cài đặt..."
+
+msgid "The update could not be downloaded"
+msgstr "Không thể tải về bản cập nhật"
+
+msgid "Tap Check now to look for a new GlyphexOS"
+msgstr "Nhấn Kiểm tra ngay để tìm kiếm một GlyphexOS mới"
+
+msgid "%d%%  (%lld of %lld MB)"
+msgstr ""
+
+msgid "The newest is GlyphexOS %s. It takes %d updates from here; each one is installed by itself, with a restart in between."
+msgstr "Phiên bản mới nhất là GlyphexOS %s. Nó cần %d bản cập nhật từ đây; mỗi một cái sẽ tự cài đặt, với một lần khởi động lại giữa."
+
+msgid "IMPORTANT UPDATE"
+msgstr "CẬP NHẬT QUAN TRỌNG"
+
+msgid "RECOMMENDED"
+msgstr "KHUYẾN NGHỊ"
+
+msgid "Back up your files before installing (USB cable or FTP). "
+msgstr "Sao lưu các tập tin trước khi cài đặt (cây cáp USB hoặc FTP). "
+
+msgid "What is new"
+msgstr "Điều gì mới"
+
+msgid "Download: %lld MB. Your books, apps, notes and settings are kept."
+msgstr "Tải về: %lld MB. Sách, ứng dụng, ghi chú và các cài đặt của bạn được giữ lại."
+
+msgid "Installing takes about a minute; every app closes and the reader restarts. A power cut cannot break it: the next start finishes or undoes it."
+msgstr "Việc cài đặt mất khoảng một phút; mỗi ứng dụng sẽ đóng và trình đọc sách sẽ khởi động lại. Một sự ngắt điện không thể phá vỡ nó: khởi động tiếp theo hoàn thành hoặc hủy bỏ nó."
+
+msgid "Automatic checks, Wi-Fi and app updates: Settings > Updates"
+msgstr "Kiểm tra tự động, Wi-Fi và cập nhật ứng dụng: Thiết lập > Cập nhật"
+
+msgid "Connect to Wi-Fi first (Settings > Wi-Fi & FTP)."
+msgstr "Kết nối với Wi-Fi trước (Cài đặt > Wi-Fi & FTP)."
+
+msgid "The download could not start."
+msgstr "Không thể bắt đầu tải về."
+
+msgid "Switching Wi-Fi on for the download..."
+msgstr "Đang bật Wi-Fi để tải về..."

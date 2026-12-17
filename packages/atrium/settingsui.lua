@@ -307,7 +307,7 @@ local function section_row(title)
     function row:draw_self()
       S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
       local f = ui.font(24, true)
-      S.text(A.M, y + h - f:height() - 12, title:upper(), f, ui.DARK)
+      S.text(A.M, y + h - f:height() - 12, ui.upper(title), f, ui.DARK)
       S.fill(A.M, y + h - 4, self.w - 2 * A.M, 3, ui.BLACK)
     end
   end }

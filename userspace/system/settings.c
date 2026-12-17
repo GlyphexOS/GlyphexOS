@@ -416,8 +416,26 @@ static int info_now(char *b, size_t n)
     bool dst = false;
     int m = tz_rule_offset_min(tz_current()->rule, (int64_t)time_wallclock(), &dst);
     tz_format_offset(m, off, sizeof(off));
-    return ksnprintf(b, n, "%s, %d %s %d, %s (%s%s%s)", T(wd[t.wday % 7]), t.mday, T(mo[(t.mon + 11) % 12]), t.year,
-                     clock, off, dst ? ", " : "", dst ? T("daylight saving time") : "");
+    /* the order of the language: the same patterns as rootfs/usr/lib/glyphex/lua/dates.lua */
+    char key[24], date[120];
+    ksnprintf(key, sizeof(key), "{month}:%s", mo[(t.mon + 11) % 12]);
+    const char *month = T(key);
+    if (!strcmp(month, key)) month = mo[(t.mon + 11) % 12];
+    size_t o = 0;
+    for (const char *p = T("{weekday}, {day} {month} {year}"); *p && o + 1 < sizeof(date); ) {
+        char num[12];
+        const char *v = NULL;
+        size_t skip = 0;
+        if (!strncmp(p, "{weekday}", 9)) { v = T(wd[t.wday % 7]); skip = 9; }
+        else if (!strncmp(p, "{month}", 7)) { v = month; skip = 7; }
+        else if (!strncmp(p, "{day}", 5)) { ksnprintf(num, sizeof(num), "%d", t.mday); v = num; skip = 5; }
+        else if (!strncmp(p, "{year}", 6)) { ksnprintf(num, sizeof(num), "%d", t.year); v = num; skip = 6; }
+        if (!v) { date[o++] = *p++; continue; }
+        while (*v && o + 1 < sizeof(date)) date[o++] = *v++;
+        p += skip;
+    }
+    date[o] = 0;
+    return ksnprintf(b, n, "%s, %s (%s%s%s)", date, clock, off, dst ? ", " : "", dst ? T("daylight saving time") : "");
 }
 
 /* Time zone picker: every city, grouped by region, with its current time so
