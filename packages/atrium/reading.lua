@@ -21,6 +21,11 @@ local S = gx.screen
 local M = {}
 local A
 local st                       -- the loaded statistics
+-- What they are about: everything, only text, or only comics. Comics have
+-- their own speed and page counts (a page of pictures is not a page of text).
+local WHAT = { { id = nil, label = tr("Everything") }, { id = "text", label = tr("Books") }, { id = "comic", label = tr("Comics and manga") } }
+local what = 1
+local function load_stats() return RS.load(WHAT[what].id) end
 local panel_id = "overview"
 local year_shown
 local stats_page = 1
@@ -115,14 +120,16 @@ local function open_book_stats(path)
       { tr("Sessions"), tostring(bs.sessions) .. (bs.sessions > 0 and (trf("  ·  %s on average", RS.hm(bs.seconds / bs.sessions))) or "") },
       { tr("Days with this book"), tostring(bs.days or 0) },
       { tr("Pages turned"), RS.num(bs.pages or 0) .. (bs.total_pages and (trf(" of %s", RS.num(bs.total_pages))) or "") },
-      { tr("Speed"), bs.pages_per_hour and trf("%d pages an hour", math.floor(bs.pages_per_hour + 0.5)) or "—" },
+      { tr("Reading speed"), not bs.comic and (bs.wpm and trf("%d words a minute", math.floor(bs.wpm + 0.5)) or tr("after a few pages")) or
+        bs.pages_per_hour and trf("%d pages an hour", math.floor(bs.pages_per_hour + 0.5)) or "—" },
       { tr("Longest session"), RS.hm(bs.longest or 0) },
       { tr("Started"), bs.first and RS.date_text(RS.day(bs.first), true) or "—" },
       { bs.finished_day and tr("Finished") or tr("Last read"), bs.finished_day and RS.date_text(bs.finished_day, true) or
         (bs.last and RS.date_text(RS.day(bs.last), true) or "—") },
     }
     if bs.days_taken then rows[#rows + 1] = { tr("Took"), RS.plural(bs.days_taken, "day") } end
-    if bs.left and bs.status ~= "finished" then rows[#rows + 1] = { tr("Time left (estimate)"), RS.hm(bs.left) } end
+    if bs.left and bs.status ~= "finished" then rows[#rows + 1] = { tr("Time left to finish"), trf("about %s", RS.hm(bs.left)) } end
+    if bs.words and bs.words > 0 then rows[#rows + 1] = { tr("Words in the book"), RS.num(bs.words) } end
     for _, r in ipairs(rows) do
       S.text(PAD, y, r[1], f, ui.DARK)
       S.text(self.w - PAD - fb:width(r[2]), y, r[2], fb)
@@ -185,11 +192,11 @@ local function open_month(y, m)
   local Cal = ui.class(ui.View)
   local cw = (ui.W - 2 * PAD) // 7
   local chh = 118
-  local first_wd = (RS.weekday(d0) + 6) % 7               -- Monday first
+  local first_wd = (RS.weekday(d0) - require("dates").first_day()) % 7
   function Cal:draw_self()
     S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
     local fl = font(22, true)
-    for i = 0, 6 do center_text(PAD + i * cw, cw, self.y + 10, RS.WD[(i + 1) % 7 + 1], fl, ui.DARK) end
+    for i = 0, 6 do center_text(PAD + i * cw, cw, self.y + 10, RS.WD[(require("dates").first_day() + i) % 7 + 1], fl, ui.DARK) end
     local f, fs = font(26, true), font(20)
     for d = d0, d1 do
       local k = first_wd + (d - d0)
@@ -340,7 +347,7 @@ local function overview_draw(self)
   for i = 0, 6 do
     local x = st.days[w0 + i]
     vals[#vals + 1] = x and x.seconds / 60 or 0
-    labels[#labels + 1] = RS.WD[(i + 1) % 7 + 1]
+    labels[#labels + 1] = RS.WD[(require("dates").first_day() + i) % 7 + 1]
   end
   local wk = st:range(w0, w0 + 6)
   local lw = st:range(w0 - 7, w0 - 1)
@@ -461,7 +468,7 @@ local function calendar_draw(self)
     local mx, my = x0 + col * (mw + gapx), self.y + CAL.top + row * mh
     S.text(mx, my, RS.MONTHS[m], fm)
     local md0 = RS.days_from_civil(y, m, 1)
-    local first = (RS.weekday(md0) + 6) % 7
+    local first = (RS.weekday(md0) - require("dates").first_day()) % 7
     local nd = RS.days_in_month(y, m)
     for k = 0, nd - 1 do
       local d = md0 + k
@@ -524,7 +531,7 @@ local function calendar_tap(self, x, y)
   local mx, my = PAD + col * (CAL.mw + CAL.gapx), self.y + CAL.top + row * CAL.mh
   if y < my + 32 then open_month(year_shown, m) return end
   local md0 = RS.days_from_civil(year_shown, m, 1)
-  local first = (RS.weekday(md0) + 6) % 7
+  local first = (RS.weekday(md0) - require("dates").first_day()) % 7
   local p = ((y - my - 32) // CAL.cell) * 7 + (x - mx) // CAL.cell
   local k = p - first
   if k >= 0 and k < RS.days_in_month(year_shown, m) then open_day(md0 + k) end
@@ -647,20 +654,26 @@ local function stats_draw(self)
     local wv, wl = {}, {}
     local best_w, bw = 1, -1
     for i = 0, 6 do
-      local wd = (i + 1) % 7
+      local wd = (require("dates").first_day() + i) % 7
       wv[#wv + 1] = st.weekdays[wd] / 3600
       wl[#wl + 1] = RS.WD[wd + 1]
       if st.weekdays[wd] > bw then bw, best_w = st.weekdays[wd], i + 1 end
     end
     bars(x0, y + 44, w, 200, wv, wl, { highlight = best_w, gap = 30 })
     y = y + 270
-    local spp, pages, sec = st:speed()
     local n = #st.sessions
     local total = 0
     for _, s in ipairs(st.sessions) do total = total + s.seconds end
     if best_v > 0 then row(tr("Favourite time"), string.format("%02d:00 – %02d:00", best_h, (best_h + 1) % 24)) end
-    if bw > 0 then row(tr("Favourite day"), RS.WEEKDAYS[(best_w) % 7 + 1]) end
-    row(tr("Reading speed"), spp and trf("%d pages an hour  ·  %.1f min a page", math.floor(3600 / spp + 0.5), spp / 60) or "—")
+    if bw > 0 then row(tr("Favourite day"), RS.WEEKDAYS[(require("dates").first_day() + best_w - 1) % 7 + 1]) end
+    if WHAT[what].id ~= "comic" then
+      local wpm = st:wpm()
+      row(tr("Reading speed, books"), wpm and trf("%d words a minute", math.floor(wpm + 0.5)) or tr("after a few pages"))
+    end
+    if WHAT[what].id ~= "text" then
+      local spp = st:speed(true)
+      row(tr("Reading speed, comics"), spp and trf("%d pages an hour  ·  %d s a page", math.floor(3600 / spp + 0.5), math.floor(spp + 0.5)) or "—")
+    end
     row(tr("Sessions"), RS.num(n) .. (n > 0 and (trf("  ·  %s on average", RS.hm(total / n))) or ""))
     local avg_book = st:avg_book_seconds()
     row(tr("Average book"), avg_book and RS.hours(avg_book) or "—")
@@ -847,31 +860,59 @@ local function make_panel(rect)
   return v
 end
 
-local root, seg, panel
-local SEG_H = 88
+-- Everything / Books / Comics
+local Filter = ui.class(ui.View)
+function Filter:draw_self()
+  S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+  local f, fb = font(24), font(24, true)
+  local x = PAD + 6
+  self.zones = {}
+  for i, w in ipairs(WHAT) do
+    local on = i == what
+    local tw = (on and fb or f):width(w.label)
+    S.text(x, self.y + (self.h - f:height()) // 2, w.label, on and fb or f, on and ui.BLACK or ui.DARK)
+    if on then S.fill(x, self.y + self.h - 8, tw, 4, ui.BLACK) end
+    self.zones[i] = { x = x - 18, w = tw + 36 }
+    x = x + tw + 48
+  end
+end
+function Filter:on_tap(x)
+  for i, z in ipairs(self.zones or {}) do
+    if x >= z.x and x < z.x + z.w and i ~= what then
+      what = i
+      M.refresh()
+      return
+    end
+  end
+end
+
+local root, seg, filter, panel
+local SEG_H, FILTER_H = 88, 52
 
 function M.show_panel(id)
   panel_id = id
   root:clear_children()
   root:add(seg)
-  panel = root:add(make_panel{ x = 0, y = A.CONTENT.y + SEG_H, w = A.CONTENT.w, h = A.CONTENT.h - SEG_H })
+  root:add(filter)
+  panel = root:add(make_panel{ x = 0, y = A.CONTENT.y + SEG_H + FILTER_H, w = A.CONTENT.w, h = A.CONTENT.h - SEG_H - FILTER_H })
   root:draw()
   ui.request_refresh("full")
 end
 
 function M.refresh()
-  st = RS.load()
+  st = load_stats()
   if not year_shown then year_shown = RS.civil_from_days(st.today).year end
   if root then M.show_panel(panel_id) end
 end
 
 function M.show(a)
   A = a
-  st = RS.load()
+  st = load_stats()
   if not year_shown then year_shown = RS.civil_from_days(st.today).year end
   root = ui.View{ x = A.CONTENT.x, y = A.CONTENT.y, w = A.CONTENT.w, h = A.CONTENT.h, bg = ui.WHITE }
   seg = root:add(Seg{ x = 0, y = A.CONTENT.y, w = A.CONTENT.w, h = SEG_H })
-  panel = root:add(make_panel{ x = 0, y = A.CONTENT.y + SEG_H, w = A.CONTENT.w, h = A.CONTENT.h - SEG_H })
+  filter = root:add(Filter{ x = 0, y = A.CONTENT.y + SEG_H - 8, w = A.CONTENT.w, h = FILTER_H })
+  panel = root:add(make_panel{ x = 0, y = A.CONTENT.y + SEG_H + FILTER_H, w = A.CONTENT.w, h = A.CONTENT.h - SEG_H - FILTER_H })
   A.set_content(root, tr("Reading"))
 end
 
@@ -881,6 +922,6 @@ function M.on_reselect()
 end
 
 function M.on_resume() M.refresh() end
-function M.on_library() st = RS.load() end
+function M.on_library() st = load_stats() end
 
 return M

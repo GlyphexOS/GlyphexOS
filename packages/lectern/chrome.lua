@@ -6,7 +6,7 @@ Status bar (Lectern's own settings, settings.ini).
 Slots: left / middle / right at the bottom, and the top line. Items:
   clock, battery, battery_pct, clock_battery, book_pct, book_pages,
   book_pages_pct, chapter_left, chapter_pages, chapter_title, book_title,
-  wifi, light, none
+  time_chapter, time_book, wifi, light, none
 ]]
 
 local ui = require("ui")
@@ -50,10 +50,15 @@ local function book_text(R, which)
   local cp, cn = view:chapter_pages()
   if which == "chapter_left" then
     local left = cn - cp
-    return left == 0 and tr("Last page in chapter") or left == 1 and tr("1 page left in chapter")
-           or (trf("%s pages left in chapter", left))
+    return left == 0 and tr("Last page in chapter") or trn("%s page left in chapter", "%s pages left in chapter", left)
   end
   if which == "chapter_pages" then return trf("%d / %d in chapter", cp, cn) end
+  if which == "time_chapter" or which == "time_book" then
+    local s = R.time_left and R.time_left(which == "time_chapter" and "chapter" or "book")
+    if not s then return "" end
+    local t = s < 60 and tr("1 min") or ui.hours_minutes(math.floor(s / 60 + 0.5))
+    return which == "time_chapter" and trf("%s left in chapter", t) or trf("%s left in book", t)
+  end
   if which == "chapter_title" then return view:chapter_title() or "" end
   if which == "book_title" then return R.book.title or "" end
   if which == "clock" then return gx.time.clock() end

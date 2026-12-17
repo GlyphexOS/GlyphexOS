@@ -144,7 +144,7 @@ function C.topbar.page(M, A)
       shown = ui.topbar_items(), all = ui.TOPBAR_ITEMS,
       name = function(id) return ui.TOPBAR_NAMES[id] or id end,
       sub = function(id)
-        return ({ clock = tr("The time"), bell = tr("Tap for your notifications"),
+        return ({ clock = tr("The time. Tap: the calendar"), date = tr("The day and month. Tap: the calendar"), bell = tr("Tap for your notifications"),
                   wifi = tr("Tap: on or off. Hold: networks"), light = tr("Tap: brightness and colour"),
                   battery = tr("Tap: level and time left"), user = tr("Your picture: switch user, lock, change picture") })[id]
       end,

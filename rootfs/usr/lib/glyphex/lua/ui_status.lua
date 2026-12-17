@@ -175,81 +175,127 @@ end
 
 local function hm(min)
   if not min or min < 0 then return nil end
-  if min >= 48 * 60 then return trf("%d days %d h", min // 1440, min // 60 % 24) end
+  if min >= 48 * 60 then return trn("%s day", "%s days", (min + 720) // 1440) end
+  if min < 60 then return trf("%d min", min) end
   return trf("%d h %02d min", min // 60, min % 60)
 end
 ui.hours_minutes = hm
 
---- Text for the battery state ("Charging", "About 9 h 40 min left", the reason
---- charging is paused, ...).
-function ui.battery_text(bat, stats)
-  if not bat then return tr("Battery not readable") end
-  if bat.note and bat.note ~= "" then return bat.note end
-  if bat.full then return tr("Fully charged") end
-  if bat.charging then
-    local m = stats and stats.charge_minutes
-    return m and m > 0 and (trf("Charging, full in about %s", hm(m))) or tr("Charging")
-  end
-  if bat.plugged or bat.usb then return tr("Plugged in") end
-  local m = stats and stats.ready and stats.minutes_left or bat.minutes_left
-  if m and m >= 0 then return trf("About %s left", hm(m)) end
-  return tr("On battery")
+-- A time left is an estimate: no more exact than it can be.
+local function about(min)
+  if not min or min < 0 then return nil end
+  if min >= 48 * 60 then return trn("%s day", "%s days", (min + 720) // 1440) end
+  if min >= 180 then return trn("%s hour", "%s hours", (min + 30) // 60) end
+  if min >= 60 then return trf("%d h %02d min", min // 60, min % 60 // 10 * 10) end
+  return trf("%d min", math.max(5, (min + 2) // 5 * 5))
 end
 
+--- Text for the battery state, in one sentence.
+function ui.battery_text(bat, stats)
+  if not bat then return tr("The battery cannot be read.") end
+  if bat.charging then
+    local m = stats and stats.charge_minutes
+    local goal = bat.charge_limit or 100
+    if m and m > 0 then return trf("Charging. It reaches %d %% in about %s.", goal, about(m)) end
+    return tr("Charging.")
+  end
+  if bat.note and bat.note ~= "" then return bat.note end
+  if bat.full then return tr("Full. You can unplug the charger.") end
+  if bat.plugged or bat.usb then return tr("Plugged in, not charging.") end
+  local m = stats and stats.ready and stats.minutes_left or bat.minutes_left
+  if m and m >= 0 then return trf("Enough for about %s of reading.", about(m)) end
+  return tr("Not plugged in.")
+end
+
+--[[ The battery panel: a wide battery with its level (and the level charging
+stops at), one sentence about what is going on, then what is known about the
+battery in plain words. ]]
 function ui.battery_popover(anchor)
   local bat = gx.power.battery() or { percent = 0 }
-  local stats = gx.power.battery_stats and gx.power.battery_stats() or nil
+  local stats = gx.power.battery_stats and gx.power.battery_stats() or {}
   local rows = {}
   local function row(label, value) rows[#rows + 1] = { label, value } end
   local plugged = bat.plugged or bat.usb
-  -- time
-  if bat.charging then
-    local m = stats and stats.charge_minutes
-    row(tr("Time to full"), m and m > 0 and (trf("about %s", hm(m))) or tr("Calculating…"))
-  elseif plugged then
-    row(tr("Time left"), bat.paused and tr("Not charging while paused (running on the cable)") or tr("Running on the cable"))
-  elseif stats and stats.ready then
-    row(tr("Time left"), trf("about %s (learned from your use)", (hm(stats.minutes_left) or "–")))
-    if stats.standby_days then row(tr("Asleep, lasts about"), trf("%d days", stats.standby_days)) end
+  if stats.standby_days and not plugged then row(tr("If it only sleeps"), trf("about %s", trn("%s day", "%s days", stats.standby_days))) end
+  if stats.drain_pct_per_hour and not plugged then row(tr("Reading uses"), trf("%.1f %% an hour", stats.drain_pct_per_hour)) end
+  if stats.health then
+    local h = math.min(100, stats.health)
+    row(tr("Battery condition"), h >= 85 and tr("good") or h >= 70 and tr("a little worn") or tr("worn"))
+    if h < 85 then row(tr("It still holds"), trf("%d %% of what it did when new", h)) end
   else
-    local m = bat.minutes_left
-    local p = stats and stats.learn_progress or 0
-    row(tr("Time left"), (m and m >= 0) and trf("about %s right now · learning your use (%d%%)", hm(m), p)
-                     or trf("Calculating… (learning your use: %d%%)", p))
+    row(tr("Battery condition"), tr("known after a few charges"))
   end
-  if stats then
-    if stats.health then
-      row(tr("Battery health"), trf("%d%%  (%d of %d mAh)", stats.health, stats.capacity_mah or 0, stats.design_mah or 0))
-    else
-      row(tr("Battery health"), trf("Calculating… (%d%%)", stats.health_progress or 0))
-    end
-    if stats.drain_pct_per_hour and not plugged then
-      row(tr("Use while reading"), trf("%.1f%% per hour", stats.drain_pct_per_hour))
-    end
-  end
-  if bat.charge_limit and bat.charge_limit < 100 then
-    row(tr("Charging limit"), trf("Stops at %d %% (Settings > Power & battery)", bat.charge_limit))
-  end
-  local H0 = 270
-  local h = H0 + #rows * 74 + 20
-  ui.popover{
-    anchor = anchor, w = 720, h = h,
+  local limit = bat.charge_limit or 100
+  local W = math.min(ui.W - 40, 760)
+  local P = 40
+  local ft, fr, fb = ui.font(30), ui.font(28), ui.font(28, true)
+  local text = ui.battery_text(bat, stats)
+  local lines = math.min(3, ft:lines(text, W - 2 * P, 3))
+  local BATT_H = 120
+  local y_text = P + BATT_H + 28
+  local y_rows = y_text + lines * (ft:height() + 4) + 24
+  local ROW = 64
+  local y_limit = y_rows + #rows * ROW + 20
+  local h = y_limit + 44 + 84 + P
+  local ov
+  ov = ui.popover{
+    anchor = anchor, w = W, h = h,
     draw = function(r)
-      local fb = ui.font(64, true)
-      ui.draw_battery(r.x + 40, r.y + 44, 190, 92, bat.percent, bat.charging)
-      S.text(r.x + 270, r.y + 40 + (92 - fb:height()) // 2, bat.percent .. "%", fb)
-      S.text(r.x + 40, r.y + 168, tr("Battery"), ui.font(28, true))
-      S.text_wrap(r.x + 40, r.y + 208, ui.battery_text(bat, stats), ui.font(26), r.w - 80, 2, 2, bat.paused and ui.BLACK or ui.DARK)
-      local fl, fv = ui.font(24, true), ui.font(26)
-      for i, rw in ipairs(rows) do
-        local y = r.y + H0 + (i - 1) * 74
-        S.fill(r.x + 40, y - 6, r.w - 80, 1, ui.LIGHT)
-        S.text(r.x + 40, y + 6, rw[1], fl, ui.DARK)
-        S.text_ellipsis(r.x + 40, y + 6 + fl:height() + 2, rw[2], fv, r.w - 80)
+      -- the battery, as wide as the panel, with its level in it
+      local bx, by, bw = r.x + P, r.y + P, r.w - 2 * P - 18
+      S.rrect_outline(bx, by, bw, BATT_H, 22, 5, ui.BLACK)
+      S.rrect(bx + bw + 2, by + 36, 16, BATT_H - 72, 6, ui.BLACK)
+      local inner = bw - 28
+      local pct = math.max(0, math.min(100, bat.percent or 0))
+      local fill = math.max(16, inner * pct // 100)
+      S.rrect(bx + 14, by + 14, fill, BATT_H - 28, 12, ui.BLACK)
+      if limit < 100 then                                          -- where charging stops
+        local lx = bx + 14 + inner * limit // 100
+        S.fill(lx - 1, by + 14, 3, BATT_H - 28, pct >= limit and ui.WHITE or ui.BLACK)
       end
+      local fp = ui.font(64, true)
+      local t = trf("%d %%", pct)
+      local tw = fp:width(t)
+      local ic = bat.charging and "bolt" or bat.done and "check" or nil
+      local on_fill = fill >= tw + 120
+      local tx = on_fill and bx + 40 or bx + 14 + fill + 24
+      S.text(tx, by + (BATT_H - fp:height()) // 2, t, fp, on_fill and ui.WHITE or ui.BLACK)
+      if ic then
+        local img = ui.icon(ic, 72)
+        local ix = bx + bw - 14 - 92
+        local dark = fill >= ix + 72 - bx - 14
+        if img then S.image(img, ix, by + (BATT_H - 72) // 2, dark and ui.WHITE or ui.BLACK) end
+      end
+      S.text_wrap(r.x + P, r.y + y_text, text, ft, r.w - 2 * P, 3, 4, ui.BLACK)
+      for i, rw in ipairs(rows) do
+        local y = r.y + y_rows + (i - 1) * ROW
+        S.fill(r.x + P, y, r.w - 2 * P, 1, ui.LIGHT)
+        local vw = fb:width(rw[2])
+        S.text_ellipsis(r.x + P, y + (ROW - fr:height()) // 2, rw[1], fr, r.w - 2 * P - vw - 20, ui.DARK)
+        S.text(r.x + r.w - P - vw, y + (ROW - fb:height()) // 2, rw[2], fb)
+      end
+      S.fill(r.x + P, r.y + y_limit - 18, r.w - 2 * P, 1, ui.LIGHT)
+      S.text(r.x + P, r.y + y_limit, tr("Charge up to"), fr, ui.DARK)
+    end,
+    views = function(r)
+      local out = {}
+      local bw = (r.w - 2 * P - 20) // 2
+      for i, o in ipairs({ { 80, tr("80 %, lasts longer") }, { 100, tr("100 %") } }) do
+        local b = ui.Button{ x = r.x + P + (i - 1) * (bw + 20), y = r.y + y_limit + 44, w = bw, h = 84, label = o[2],
+                             font = fb, style = limit == o[1] and "filled" or "outline", feedback = false }
+        function b:on_tap()
+          if limit == o[1] then return end
+          gx.settings.set("battery.charge_limit", tostring(o[1]))
+          ui.close_overlay(ov)
+          ui.after(300, function() ui.battery_popover(anchor) end)      -- the charger has answered by then
+        end
+        out[i] = b
+      end
+      return out
     end,
     on_tap = function() return true end,
   }
+  return ov
 end
 
 -- ---------------------------------------------------------------- front light
@@ -288,8 +334,8 @@ end
 
 -- ---------------------------------------------------------------- users (0.11)
 
-ui.TOPBAR_ITEMS = { "clock", "bell", "wifi", "light", "battery", "user" }
-ui.TOPBAR_NAMES = { clock = tr("Clock"), bell = tr("Notifications"), wifi = "Wi-Fi", light = tr("Front light"),
+ui.TOPBAR_ITEMS = { "clock", "date", "bell", "wifi", "light", "battery", "user" }
+ui.TOPBAR_NAMES = { date = tr("Date"), clock = tr("Clock"), bell = tr("Notifications"), wifi = "Wi-Fi", light = tr("Front light"),
                     battery = tr("Battery"), user = tr("User") }
 ui.TOPBAR_DEFAULT = "clock,bell,wifi,light,battery,user"
 
@@ -464,6 +510,7 @@ function StatusCluster:item_w(it, icon)
     if sp then w = w + 10 + ui.font(self.font_size, true):width("100%") end
     return w
   elseif it == "clock" then return ui.font(self.font_size, false):width(gx.time.clock())
+  elseif it == "date" then return ui.font(self.font_size, false):width(require("dates").text(gx.time.localtime(), "short"))
   elseif it == "user" then return icon + 4 end
   return icon
 end
@@ -490,7 +537,7 @@ function StatusCluster:draw_self()
       local pct = bat and bat.percent or 0
       local bw, bh = math.floor(icon * 1.33), icon * 2 // 3
       x = x - bw
-      ui.draw_battery(x, cy - bh // 2, bw, bh, pct, bat and bat.charging)
+      ui.draw_battery(x, cy - bh // 2, bw, bh, pct, bat and bat.charging, bat and bat.done)
       local sp = self.show_percent
       if sp == nil then sp = gx.settings.get("ui.show_battery_percent") ~= false end
       if sp and bat then
@@ -528,6 +575,11 @@ function StatusCluster:draw_self()
       local c = gx.time.clock()
       x = x - fc:width(c)
       S.text(x, cy - fc:height() // 2, c, fc, ui.DARK)
+    elseif it == "date" then
+      local fc = ui.font(self.font_size, false)
+      local c = require("dates").text(gx.time.localtime(), "short")
+      x = x - fc:width(c)
+      S.text(x, cy - fc:height() // 2, c, fc, ui.DARK)
     end
     self.rects[#self.rects + 1] = { id = it, x = x - gap // 2, w = x1 - x + gap }
     x = x - gap
@@ -548,7 +600,9 @@ function StatusCluster:on_tap(x)
       elseif r.id == "bell" then
         ui.notifications_panel(a)
         self:redraw("text")
-      elseif r.id == "clock" and self.on_clock then self.on_clock() end
+      elseif r.id == "clock" or r.id == "date" then
+        if self.on_clock then self.on_clock() else ui.calendar_popover(a) end
+      end
       return
     end
   end

@@ -1071,6 +1071,7 @@ static int run_conversion(const char *name, const char *secret, bool encrypt)
 /* At start: the lock of the current user (or "who is reading?" when several
  * users have no lock). Returns false if the reader should power off. */
 static bool lock_power_hook(const struct input_event *ev);
+static void lock_tick(void);
 static void lock_nap(void);
 static bool boot_lock(void)
 {
@@ -1113,6 +1114,16 @@ static bool lock_power_hook(const struct input_event *ev)
     return ev->type == EV_POWER_SHORT && (int32_t)(ignore_power_until - uptime_ms()) > 0;
 }
 
+/* While the lock screen waits for a PIN the reader is awake: the check for
+ * updates that belongs to waking up runs now (it used to wait behind the lock
+ * and then found Wi-Fi "not connected yet"), and background apps fetch
+ * messages, so what is new is there when the reader is unlocked. */
+static void lock_tick(void)
+{
+    update_tick();
+    notify_flush(false);
+}
+
 /* Waking: the lock screen when the user has a lock and Settings ask for it. */
 static bool wake_guard(uint32_t slept_s)
 {
@@ -1123,9 +1134,12 @@ static bool wake_guard(uint32_t slept_s)
     if (slept_s < (uint32_t)after * 60u) { LOGI("asleep %lu s: no lock (lock after %d min)", (unsigned long)slept_s, after); return true; }
     runtime_set_system_ui(true);
     char who[33] = "";
+    session_lock_shown(true);
+    update_on_wake();
     int r = lockscreen_run(cur.name, false, true, who, sizeof(who), NULL, 0);
+    session_lock_shown(false);
     runtime_set_system_ui(false);
-    if (r != LS_UNLOCKED) return false;
+    if (r != LS_UNLOCKED) { update_before_sleep(); return false; }
     if (strcmp(who, cur.name)) { upend.switch_req = true; ksnprintf(upend.user, sizeof(upend.user), "%s", who); }
     return true;
 }
@@ -1729,6 +1743,7 @@ void init_main(void *arg)
         settings_listen(on_setting_changed);
         runtime_set_wake_guard(wake_guard);
         lockscreen_set_power_hook(lock_power_hook);
+        lockscreen_set_tick_hook(lock_tick);
         usbms_init();
         if (!safe_mode) wifi_init();
         else LOGW("safe mode: Wi-Fi is not started");
@@ -1739,6 +1754,10 @@ void init_main(void *arg)
             ksnprintf(body, sizeof(body), "The system stopped because of an internal error (%s). "
                       "Nothing was lost; the report is in /var/log.", prev);
             notify_post("org.glyphex.system", "GlyphexOS", "GlyphexOS restarted after an error", body, "");
+        }
+        if (update_chain_running()) {
+            LOGI("update: going on to the next version");
+            pending |= PENDING_UPDATE;
         }
         bool autostart = !safe_mode;
         static char last_error[640];

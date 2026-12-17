@@ -85,6 +85,7 @@ void session_input(const struct input_event *ev);
 uint32_t session_tick(void);
 void session_broadcast(const struct gx_event *ev);
 bool session_sleeping(void);
+void session_lock_shown(bool on);       /* awake, but the lock screen is up */
 void session_sleep(void);
 void session_sleep_screen(void);         /* draw what the screen shows while asleep */
 void session_wake(void);

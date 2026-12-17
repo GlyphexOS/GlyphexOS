@@ -42,6 +42,8 @@ static struct { char path[320]; uint32_t start; } session[4];
  * ~/.local/share/glyphex/reading-log.tsv, one line per reading session (for the
  * reading calendar and statistics):
  *   S <start> <end> <active seconds> <pages turned> <progress before> <progress after> <path>
+ *   T <start> <end> <seconds> <pages> <words> <seconds on the words> <before> <after> <path>
+ *                                           a session the reading manager measured itself (0.13)
  *   F <time> <path>                         a book was finished
  * Times are UTC seconds, progress 0..10000. Active time counts the gaps between
  * page turns (each at most JR_GAP_MAX: a book left open does not count for hours)
@@ -56,6 +58,9 @@ static struct {
     uint32_t start, last, active;
     int      pages, last_page, prog0, prog1;
     bool     on, paused;
+    bool     measured;               /* the reading manager reports what was really read */
+    int      words;
+    uint32_t word_seconds;
 } jr;
 
 static uint32_t now(void) { return time_wallclock_valid() ? (uint32_t)time_wallclock() : 0; }
@@ -69,6 +74,7 @@ static void journal_append(const char *line, int len)
 }
 
 static struct reading_state *find(const char *path, bool create);
+static void load(void);
 
 /* write the running session (if long enough) and start counting afresh */
 static void jr_flush(uint32_t t)
@@ -76,8 +82,12 @@ static void jr_flush(uint32_t t)
     if (!jr.on) return;
     if (jr.active >= JR_MIN) {
         char line[512];
-        int l = ksnprintf(line, sizeof(line), "S\t%lu\t%lu\t%lu\t%d\t%d\t%d\t%s\n", (unsigned long)jr.start,
-                          (unsigned long)(t ? t : jr.last), (unsigned long)jr.active, jr.pages, jr.prog0, jr.prog1, jr.path);
+        int l = jr.measured
+            ? ksnprintf(line, sizeof(line), "T\t%lu\t%lu\t%lu\t%d\t%d\t%lu\t%d\t%d\t%s\n", (unsigned long)jr.start,
+                        (unsigned long)(t ? t : jr.last), (unsigned long)jr.active, jr.pages, jr.words,
+                        (unsigned long)jr.word_seconds, jr.prog0, jr.prog1, jr.path)
+            : ksnprintf(line, sizeof(line), "S\t%lu\t%lu\t%lu\t%d\t%d\t%d\t%s\n", (unsigned long)jr.start,
+                        (unsigned long)(t ? t : jr.last), (unsigned long)jr.active, jr.pages, jr.prog0, jr.prog1, jr.path);
         if (l > 0 && l < (int)sizeof(line)) journal_append(line, l);
         struct reading_state *r = find(jr.path, false);
         if (r) r->seconds += jr.active;
@@ -85,6 +95,8 @@ static void jr_flush(uint32_t t)
     jr.start = jr.last = t;
     jr.active = 0;
     jr.pages = 0;
+    jr.words = 0;
+    jr.word_seconds = 0;
     jr.prog0 = jr.prog1;
 }
 
@@ -108,15 +120,41 @@ static void jr_tick(const char *path, uint32_t t, int progress, int page)
     if (!jr.on || strcmp(jr.path, path)) jr_begin(path, t, progress >= 0 ? progress : 0);
     if (jr.paused) { jr.paused = false; jr.start = jr.last = t; }
     if (local_day(t) != local_day(jr.start)) jr_flush(t);       /* past midnight: a new day's session */
-    if (t > jr.last) jr.active += (t - jr.last) > JR_GAP_MAX ? JR_GAP_MAX : (t - jr.last);
+    if (progress >= 0) jr.prog1 = progress;
+    if (jr.measured) { jr.last = t; return; }                    /* reading_measured() does the counting */
+    uint32_t gap = t > jr.last ? t - jr.last : 0;
+    int turned = page > 0 && jr.last_page > 0 ? page - jr.last_page : 0;
+    /* leafing through (more than a page a second) and jumps are not reading */
+    if (turned > 1 && gap < (uint32_t)turned) gap = 0;
+    jr.active += gap > JR_GAP_MAX ? JR_GAP_MAX : gap;
     jr.last = t;
-    if (page > 0 && page != jr.last_page) {
+    if (gap && page > 0 && page != jr.last_page) {
         /* saves are debounced (several quick turns arrive as one); jumps (contents, links) count little */
         int d = page - jr.last_page;
         if (jr.last_page > 0 && d > 0) jr.pages += d > 5 ? 1 : d;
-        jr.last_page = page;
     }
-    if (progress >= 0) jr.prog1 = progress;
+    if (page > 0) jr.last_page = page;
+}
+
+void reading_measured(const char *path, const struct reading_measure *m)
+{
+    kmutex_lock(&lock);
+    load();
+    uint32_t t = now();
+    struct reading_state *r = find(path, true);
+    if (r && m->words_total > 0) { r->words = m->words_total; r->words_left = m->words_left; }
+    if (t) {
+        if (!jr.on || strcmp(jr.path, path)) jr_begin(path, t, r ? r->progress : 0);
+        if (!jr.measured) { jr.measured = true; jr.active = 0; jr.pages = 0; }   /* what the gaps said is not needed */
+        if (jr.paused) { jr.paused = false; jr.start = t; }
+        if (local_day(t) != local_day(jr.start)) jr_flush(t);
+        jr.active += m->seconds;
+        jr.pages += m->pages;
+        jr.words += m->words;
+        jr.word_seconds += m->word_seconds;
+        jr.last = t;
+    }
+    kmutex_unlock(&lock);
 }
 
 static void journal_finished(const char *path, uint32_t t)
@@ -133,7 +171,7 @@ void reading_pause(void)
     kmutex_lock(&lock);
     if (jr.on && !jr.paused) {
         uint32_t t = now();
-        if (t > jr.last) jr.active += (t - jr.last) > JR_GAP_MAX ? JR_GAP_MAX : (t - jr.last);
+        if (!jr.measured && t > jr.last) jr.active += (t - jr.last) > JR_GAP_MAX ? JR_GAP_MAX : (t - jr.last);
         jr_flush(t);
         jr.paused = true;
     }
@@ -167,9 +205,9 @@ static void save(void)
         esc(pos, sizeof(pos), r->position);
         esc(ch, sizeof(ch), r->chapter);
         char line[1100];
-        int l = ksnprintf(line, sizeof(line), "%s\t%u\t%u\t%lu\t%lu\t%ld\t%ld\t%s\t%s\t%s\t%s\n", r->path,
+        int l = ksnprintf(line, sizeof(line), "%s\t%u\t%u\t%lu\t%lu\t%ld\t%ld\t%s\t%s\t%s\t%s\t%ld\t%ld\n", r->path,
                           r->progress, r->status, (unsigned long)r->last_read, (unsigned long)r->seconds,
-                          (long)r->page, (long)r->pages, r->reader, r->prefer, pos, ch);
+                          (long)r->page, (long)r->pages, r->reader, r->prefer, pos, ch, (long)r->words, (long)r->words_left);
         if (l > 0 && l < (int)sizeof(line)) write(fd, line, (size_t)l);
     }
     close(fd);
@@ -188,10 +226,10 @@ static void load(void)
     for (char *line = strchr(data, '\n'), *next; line && *++line; line = next) {
         next = strchr(line, '\n');
         if (next) *next = 0;
-        char *f[11];
+        char *f[13] = { 0 };
         int k = 0;
         f[k++] = line;
-        for (char *p = line; *p && k < 11; p++) if (*p == '\t') { *p = 0; f[k++] = p + 1; }
+        for (char *p = line; *p && k < 13; p++) if (*p == '\t') { *p = 0; f[k++] = p + 1; }
         if (k < 11) { if (!next) break; continue; }
         if (nst == cap) {
             int nc = cap ? cap * 2 : 64;
@@ -212,6 +250,7 @@ static void load(void)
         doc_set(r->prefer, sizeof(r->prefer), f[8]);
         doc_set(r->position, sizeof(r->position), f[9]);
         doc_set(r->chapter, sizeof(r->chapter), f[10]);
+        if (k >= 13) { r->words = (int32_t)atol(f[11]); r->words_left = (int32_t)atol(f[12]); }
         if (!next) break;
     }
     free(data);
@@ -367,7 +406,7 @@ void reading_session_end(const char *path)
     uint32_t t = now();
     if (jr.on && !strcmp(jr.path, path)) {
         /* the last page was read too (up to a minute of it) */
-        if (!jr.paused && t > jr.last) jr.active += (t - jr.last) > 60 ? 60 : (t - jr.last);
+        if (!jr.measured && !jr.paused && t > jr.last) jr.active += (t - jr.last) > 60 ? 60 : (t - jr.last);
         LOGI("session with %s: %lu s active, %d pages", path, (unsigned long)jr.active, jr.pages);
         jr_flush(t);
         jr.on = false;
@@ -418,16 +457,22 @@ int reading_journal(uint32_t since, reading_journal_fn fn, void *ctx)
     for (char *line = data, *next; line && *line; line = next) {
         next = strchr(line, '\n');
         if (next) *next++ = 0;
-        char *f[8];
-        int k = 0;
+        char *f[10];
+        int k = 0, want = *line == 'T' ? 10 : 8;
         f[k++] = line;
-        for (char *p = line; *p && k < 8; p++) if (*p == '\t') { *p = 0; f[k++] = p + 1; }
+        for (char *p = line; *p && k < want; p++) if (*p == '\t') { *p = 0; f[k++] = p + 1; }
         struct reading_journal_entry e = { 0 };
         if (f[0][0] == 'S' && k == 8) {
             e.finished = false;
             e.start = (uint32_t)strtoul(f[1], NULL, 10); e.end = (uint32_t)strtoul(f[2], NULL, 10);
             e.seconds = (uint32_t)strtoul(f[3], NULL, 10); e.pages = atoi(f[4]);
             e.progress_from = atoi(f[5]); e.progress_to = atoi(f[6]); e.path = f[7];
+        } else if (f[0][0] == 'T' && k == 10) {
+            e.measured = true;
+            e.start = (uint32_t)strtoul(f[1], NULL, 10); e.end = (uint32_t)strtoul(f[2], NULL, 10);
+            e.seconds = (uint32_t)strtoul(f[3], NULL, 10); e.pages = atoi(f[4]);
+            e.words = atoi(f[5]); e.word_seconds = (uint32_t)strtoul(f[6], NULL, 10);
+            e.progress_from = atoi(f[7]); e.progress_to = atoi(f[8]); e.path = f[9];
         } else if (f[0][0] == 'F' && k == 3) {
             e.finished = true;
             e.start = e.end = (uint32_t)strtoul(f[1], NULL, 10); e.path = f[2];
@@ -467,9 +512,9 @@ int reading_journal_prune(uint32_t before)
         size_t len = next ? (size_t)(next - line) : strlen(line);
         if (next) next++;
         uint32_t t = 0;
-        if ((line[0] == 'S' || line[0] == 'F') && line[1] == '\t') {
+        if ((line[0] == 'S' || line[0] == 'T' || line[0] == 'F') && line[1] == '\t') {
             const char *f = line + 2;
-            if (line[0] == 'S') { f = strchr(f, '\t'); f = f ? f + 1 : line + 2; }   /* S: the end time */
+            if (line[0] != 'F') { f = strchr(f, '\t'); f = f ? f + 1 : line + 2; }   /* S: the end time */
             t = (uint32_t)strtoul(f, NULL, 10);
         }
         if (t && t < before) { dropped++; continue; }

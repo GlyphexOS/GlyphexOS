@@ -760,7 +760,10 @@ local function dispatch(ev, handlers)
       app.drag = { on_drag = function(_, phase, x, y) if phase ~= "down" then now.on_hold_drag(phase, x, y) end end }
     end
   elseif t == "swipe" then
-    if ov then return end
+    if ov then
+      if ov.on_swipe and inside(ov, ev.x0, ev.y0) then ov.on_swipe(ev.dir) end
+      return
+    end
     local v = app.root and app.root:find(ev.x0, ev.y0, "on_swipe")
     if v then
       local dir = ev.dir
@@ -910,8 +913,10 @@ function ui.size_text(n)
   return n .. " B"
 end
 
---- Draw a battery icon (w x h) at x, y for percent p; charging adds a bolt.
-function ui.draw_battery(x, y, w, h, p, charging)
+--- Draw a battery icon (w x h) at x, y for percent p. `charging` adds a bolt;
+--- `done` a check mark: the charger is connected and not needed any more (full,
+--- or at the level where charging stops).
+function ui.draw_battery(x, y, w, h, p, charging, done)
   local t = math.max(2, h // 11)
   S.fill(x, y, w, h, ui.WHITE)
   S.rrect_outline(x, y, w - h // 5, h, h // 5, t, ui.BLACK)
@@ -919,17 +924,25 @@ function ui.draw_battery(x, y, w, h, p, charging)
   local inner = w - h // 5 - 4 * t
   local fill = math.max(0, math.min(inner, inner * (p or 0) // 100))
   if fill > 0 then S.fill(x + 2 * t, y + 2 * t, fill, h - 4 * t, ui.BLACK) end
+  if not (charging or done) then return end
+  -- the mark sits on a white disc, so it is readable at every level
+  local cx, cy, r = x + (w - h // 5) // 2, y + h // 2, h // 2 - t - 1
+  S.circle(cx, cy, r + 2, ui.WHITE)
   if charging then
-    local cx, cy = x + (w - h // 5) // 2, y + h // 2
-    local s = h // 2
-    S.triangle(cx + s // 4, cy - s, cx - s // 2, cy + s // 8, cx, cy + s // 8, fill > inner // 2 and ui.WHITE or ui.BLACK)
-    S.triangle(cx - s // 4, cy + s, cx + s // 2, cy - s // 8, cx, cy - s // 8, fill > inner // 2 and ui.WHITE or ui.BLACK)
+    local s = h * 9 // 20
+    S.triangle(cx + s // 4, cy - s, cx - s // 2, cy + s // 8, cx + s // 10, cy + s // 8, ui.BLACK)
+    S.triangle(cx - s // 4, cy + s, cx + s // 2, cy - s // 8, cx - s // 10, cy - s // 8, ui.BLACK)
+  else
+    local lw = math.max(3, h // 8)
+    S.line(cx - r * 2 // 3, cy, cx - r // 6, cy + r // 2, lw, ui.BLACK)
+    S.line(cx - r // 6, cy + r // 2, cx + r * 3 // 4, cy - r // 2, lw, ui.BLACK)
   end
 end
 
 package.loaded.ui = ui
 require("ui_text")        -- ui.Keyboard, ui.TextEdit, ui.edit_text (on-screen keyboard)
 require("ui_status")      -- ui.wifi_state, status-bar helpers shared by home and reading managers
+require("ui_calendar")     -- ui.calendar_popover: the month behind the clock
 require("ui_list")        -- ui.Header, ui.list_screen, ui.menu, ui.choose (app screens)
 require("ui_notify")      -- notification banners, the bell, the notification list
 require("ui_appbar")      -- the system top bar above apps (ui.BAR_H, ui.exit_app)

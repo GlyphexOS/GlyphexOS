@@ -8,10 +8,11 @@ What it shows is up to the reader:
              (a book or a whole series can be in any number of them). The
              section chip on the left of the header switches; "Manage
              collections" renames, reorders and deletes them.
-  Layout     List (rows with details), Grid (covers), or Shelves (a home page
-             with a row of covers per section: Continue reading, Favourites,
-             every collection, Recently added). Cover size small / medium /
-             large changes how much fits on a page.
+  Layout     Covers (the default: what you are reading first, then the
+             categories you choose, each a grid of covers side by side),
+             List (rows with details), Grid (one section), or Shelves (one
+             row of covers per section). The cover size changes how many fit
+             next to each other.
   Sort       Recent, Title, Author, Series, Recently added, Progress; inside a
              collection also "My order" (move books up and down).
   Options    series as one entry or every book, progress bars, author and
@@ -50,8 +51,20 @@ local CONF_DIR = gx.package.config_dir
 local CONF = CONF_DIR .. "/library.lua"
 
 local prefs = {
-  view = "list",          -- list | grid | shelves
-  cover = "medium",       -- small | medium | large
+  view = "covers",        -- covers | list | grid | shelves
+  v = 2,                  -- 2: the covers layout exists (0.13)
+  cover = "medium",       -- small | medium | large (list, grid, shelves)
+  across = 5,             -- covers layout: how many covers side by side
+  titles = 1,             -- covers layout: lines of the title under a cover (0: none)
+  show_author = false,
+  show_year = true,
+  show_format = true,
+  once = true,            -- covers layout: a book appears in the first category that has it only
+  sections = {            -- covers layout: the categories, top to bottom; rows 0: all of them
+    { sec = "reading", rows = 1, on = true },
+    { sec = "favourites", rows = 1, on = false },
+    { sec = "all", rows = 0, on = true },
+  },
   sort = "recent",
   section = "all",        -- all | books | comics | favourites | reading | unread | finished | col:<name>
   group_series = true,
@@ -90,7 +103,16 @@ local function load_conf()
   local fn = load(text, "library.lua", "t", {})
   local ok, t = pcall(fn or function() end)
   if not ok or type(t) ~= "table" then gx.warn("library.lua is damaged: defaults used"); return end
-  for k, v in pairs(t.prefs or {}) do if prefs[k] ~= nil and type(v) == type(prefs[k]) then prefs[k] = v end end
+  local p = t.prefs or {}
+  for k, v in pairs(p) do if prefs[k] ~= nil and type(v) == type(prefs[k]) then prefs[k] = v end end
+  if not p.v then prefs.view, prefs.v = "covers", 2 end          -- from 0.12: the new layout once
+  local secs = {}
+  for _, s in ipairs(type(p.sections) == "table" and p.sections or prefs.sections) do
+    if type(s) == "table" and type(s.sec) == "string" then
+      secs[#secs + 1] = { sec = s.sec, rows = math.tointeger(s.rows) or 1, on = s.on ~= false }
+    end
+  end
+  prefs.sections = secs
   collections = {}
   for _, c in ipairs(t.collections or {}) do
     if type(c) == "table" and type(c.name) == "string" then
@@ -116,7 +138,10 @@ end
 -- (Back returns to the shelves); the saved preferences stay as they are.
 local shelf_sec
 local function cur_section() return shelf_sec or prefs.section end
-local function cur_view() return shelf_sec and prefs.last_flat or prefs.view end
+local function cur_view()
+  if prefs.view == "covers" then return "covers" end
+  return shelf_sec and prefs.last_flat or prefs.view
+end
 local function set_section(sec)
   if shelf_sec then shelf_sec = sec else prefs.section = sec end
 end
@@ -138,6 +163,7 @@ local FILTERS = {
   { id = "all", label = tr("All books") }, { id = "books", label = tr("Books") }, { id = "comics", label = tr("Comics") },
   { id = "favourites", label = tr("Favourites") }, { id = "reading", label = tr("Reading now") },
   { id = "unread", label = tr("Not started") }, { id = "finished", label = tr("Finished") },
+  { id = "new", label = tr("Recently added") }, { id = "series", label = tr("Series") },
 }
 local SORTS = { "recent", "title", "author", "series", "added", "progress" }
 local SORT_LABEL = { recent = tr("Recent"), title = tr("Title"), author = tr("Author"), series = tr("Series"), added = tr("Added"),
@@ -199,6 +225,7 @@ local function passes(it, sec)
   if sec == "unread" then return it.status == "new" end
   if sec == "finished" then return it.status == "finished" end
   if sec == "favourites" then return favs[key_of(it)] == true end
+  if sec == "series" then return it.kind == "series" end
   return true
 end
 
@@ -237,6 +264,7 @@ local CMP = {
 --- The entries of a section, sorted. 'sort' may differ from prefs.sort (shelves).
 local function items_of(sec, sort)
   sort = sort or prefs.sort
+  if sec == "new" then sort = "added" end
   local items = {}
   local col = sec:sub(1, 4) == "col:" and find_collection(sec:sub(5))
   if col then
@@ -267,14 +295,7 @@ end
 
 -- ---------------------------------------------------------------- drawing helpers
 
-local function ago(t)
-  if not t or t == 0 then return nil end
-  local now = gx.time.now()
-  if now == 0 or now < t then return nil end
-  local d = (now - t) // 86400
-  if d == 0 then return "today" elseif d == 1 then return "yesterday" elseif d < 30 then return trf("%s days ago", d) end
-  return (d // 30) .. (d // 30 == 1 and tr(" month ago") or tr(" months ago"))
-end
+local ago = require("dates").ago
 
 local function initials(title)
   local out = ""
@@ -283,6 +304,11 @@ local function initials(title)
     if #out >= 2 then break end
   end
   return out
+end
+
+local function count_text(s)
+  if s.kind == "comic" then return trn("%s chapter", "%s chapters", s.count) end
+  return trn("%s book", "%s books", s.count)
 end
 
 -- draw_cover(path, title, x, y, w, h, has_cover, redraw): the cover, or a
@@ -419,10 +445,9 @@ local function draw_series_row(s, x, y, w, h, pressed, redraw)
   local lines = S.text_wrap(tx, ty, s.name, ft, tw - (fav and 44 or 0), small and 1 or 2, 2, ui.BLACK)
   if fav then star(x + w - m - 18, ty + ft:height() // 2, 18, true) end
   ty = ty + lines * (ft:height() + 2) + 4
-  local unit = s.kind == "comic" and "chapters" or "books"
   local first = s.books[1]
-  if first and first.number and first.number:find("^Volume") then unit = "volumes" end
-  local line = s.count .. " " .. unit
+  local line = count_text(s)
+  if first and first.number and first.number:find("^Volume") then line = trn("%s volume", "%s volumes", s.count) end
   if prefs.show_meta and s.author and s.author ~= "" and s.kind ~= "comic" then line = s.author .. " · " .. line end
   S.text_ellipsis(tx, ty, line, fa, tw, ui.DARK)
   local sy = y + h - (small and 16 or 30) - fm:height()
@@ -488,7 +513,7 @@ local function draw_grid_cell(it, x, y, w, h, pressed, redraw)
   local ty = cy + cov_h + 10
   local n = S.text_wrap(cx, ty, it.title, ft, cov_w, prefs.show_meta and 1 or 2, 0, ui.BLACK)
   if prefs.show_meta then
-    local sub = it.kind == "series" and (it.s.count .. (it.s.kind == "comic" and tr(" chapters") or tr(" books"))) or it.author
+    local sub = it.kind == "series" and (count_text(it.s)) or it.author
     S.text_ellipsis(cx, ty + n * ft:height() + 2, sub or "", ui.font(small and 18 or 20), cov_w, ui.DARK)
   end
 end
@@ -557,14 +582,24 @@ local function load_covers()
     loading = nil
     local e = table.remove(todo, 1)
     if not e then return end
-    if covers[e.key] == nil then
-      covers[e.key] = gx.image.cover(e.path, e.w, e.h) or false
-      if covers[e.key] and A.content.children[1] == M.view then
-        for _, r in ipairs(e.redraws) do r() end
-        cover_queue = {}                           -- redraws ask again for covers already queued
-        ui.repaint_overlays()
-        ui.request_refresh("text")
+    -- as many as fit in half a second, then one screen update for all of
+    -- them: one update per cover made a page of covers flicker for a while
+    local t0, shown = gx.uptime(), false
+    while e do
+      if covers[e.key] == nil then
+        covers[e.key] = gx.image.cover(e.path, e.w, e.h) or false
+        if covers[e.key] and A.content.children[1] == M.view then
+          for _, r in ipairs(e.redraws) do r() end
+          cover_queue = {}                         -- redraws ask again for covers already queued
+          shown = true
+        end
       end
+      if gx.uptime() - t0 > 500 then break end
+      e = table.remove(todo, 1)
+    end
+    if shown then
+      ui.repaint_overlays()
+      ui.request_refresh("text")
     end
     if #todo > 0 then loading = ui.after(30, step) end
   end
@@ -851,34 +886,115 @@ local function choose(title, options, current, fn)
   ui.choose{ title = title, options = opts, selected = current, on_choose = fn }
 end
 
+local ROWS_LABEL = { [0] = tr("All of them"), tr("One row"), tr("Two rows"), tr("Three rows") }
+
+--- The categories of the Covers layout: which, in which order, how much of each.
+local function edit_sections()
+  local scr
+  local function again(items) save(); scr:set_items(items()); scr:redraw() end
+  local function items()
+    local t = {}
+    for i, s in ipairs(prefs.sections) do
+      if s.sec:sub(1, 4) ~= "col:" or find_collection(s.sec:sub(5)) then
+        t[#t + 1] = { title = section_label(s.sec), check = s.on, sub = s.on and ROWS_LABEL[s.rows] or tr("Hidden"), right = "⋯",
+          fn = function() s.on = not s.on; again(items) end,
+          long = function() M.section_menu(s, i, function() again(items) end) end,
+          more = function() M.section_menu(s, i, function() again(items) end) end }
+      end
+    end
+    return t
+  end
+  local function add()
+    local have = {}
+    for _, s in ipairs(prefs.sections) do have[s.sec] = true end
+    local opts = {}
+    for _, f in ipairs(FILTERS) do if not have[f.id] then opts[#opts + 1] = { id = f.id, label = f.label } end end
+    for _, c in ipairs(collections) do
+      if not have["col:" .. c.name] then opts[#opts + 1] = { id = "col:" .. c.name, label = c.name, sub = tr("Collection") } end
+    end
+    opts[#opts + 1] = { id = "+", label = tr("New collection…"), sub = tr("A category you name yourself and fill with books") }
+    ui.choose{ title = tr("Add a category"), options = opts, on_choose = function(id)
+      if id == "+" then
+        new_collection(function(c) table.insert(prefs.sections, math.max(1, #prefs.sections), { sec = "col:" .. c.name, rows = 1, on = true }); again(items) end)
+        return
+      end
+      table.insert(prefs.sections, math.max(1, #prefs.sections), { sec = id, rows = 1, on = true })
+      again(items)
+    end }
+  end
+  scr = ui.list_screen{ title = tr("Categories"), subtitle = tr("Top to bottom, as in the library"), items = items(), item_h = 116,
+    actions = { { label = tr("Add"), fn = add } }, on_back = function() ui.pop_screen() end }
+  -- the ⋯ at the right opens what a long press does
+  local tap = scr.pager.on_item
+  local on_tap = scr.pager.on_tap
+  function scr.pager:on_tap(x, y)
+    self.tap_x = x
+    return on_tap(self, x, y)
+  end
+  scr.pager.on_item = function(p, it) if p.tap_x and p.tap_x > ui.W - 130 then it.more() else tap(p, it) end end
+end
+
+function M.section_menu(s, i, done)
+  local list = prefs.sections
+  local acts = {
+    { label = tr("Move up"), icon = "up", disabled = i == 1, fn = function() list[i], list[i - 1] = list[i - 1], list[i]; done() end },
+    { label = tr("Move down"), icon = "down", disabled = i == #list, fn = function() list[i], list[i + 1] = list[i + 1], list[i]; done() end },
+  }
+  for r = 1, 4 do
+    local rows = r % 4
+    acts[#acts + 1] = { label = ROWS_LABEL[rows], icon = s.rows == rows and "check" or "layout", fn = function() s.rows = rows; s.on = true; done() end }
+  end
+  acts[#acts + 1] = { label = tr("Take it out of the library page"), icon = "close", fn = function() table.remove(list, i); done() end }
+  ui.action_sheet{ title = section_label(s.sec), subtitle = tr("How much of it the library page shows"), items = acts }
+end
+
 local function view_options()
   local scr
   local function items()
     local function yes(b) return b and tr("On") or tr("Off") end
-    local layout = { list = tr("List"), grid = tr("Grid"), shelves = tr("Shelves") }
+    local function again() save(); scr:set_items(items()); scr:redraw() end
+    local function flip(k) return function() prefs[k] = not prefs[k]; again() end end
+    local layout = { covers = tr("Covers"), list = tr("List"), grid = tr("Grid"), shelves = tr("Shelves") }
     local csize = { small = tr("Small"), medium = tr("Medium"), large = tr("Large") }
     local rot = gx.settings.get("display.rotation")
-    return {
-      { title = tr("Layout"), right = layout[prefs.view], sub = tr("List with details, a grid of covers, or shelves per section"),
-        fn = function() choose(tr("Layout"), { { "list", tr("List"), tr("Covers with title, author, progress and format") },
-          { "grid", tr("Grid"), tr("Covers only, more on a page") },
-          { "shelves", tr("Shelves"), tr("A row of covers for each section and collection") } }, prefs.view,
+    local t = {
+      { title = tr("Layout"), right = layout[prefs.view], sub = tr("How the library looks"),
+        fn = function() choose(tr("Layout"), {
+          { "covers", tr("Covers"), tr("Covers side by side: what you are reading first, then your categories") },
+          { "list", tr("List"), tr("One book per line with its details") },
+          { "grid", tr("Grid"), tr("One section at a time, as large covers") },
+          { "shelves", tr("Shelves"), tr("One row of covers for each section and collection") } }, prefs.view,
           function(v)
             prefs.view = v
-            if v ~= "shelves" then prefs.last_flat = v end
+            if v == "list" or v == "grid" then prefs.last_flat = v end
             shelf_sec = nil
-            save(); scr:set_items(items()); scr:redraw()
+            covers = {}
+            again()
           end) end },
-      { title = tr("Cover size"), right = csize[prefs.cover], sub = tr("Smaller covers fit more books on a page"),
+    }
+    if prefs.view == "covers" then
+      t[#t + 1] = { title = tr("Categories"), right = "›", sub = tr("What is shown, in which order, and how many rows"), fn = edit_sections }
+      t[#t + 1] = { title = tr("Cover size"), right = trf("%d side by side", prefs.across), sub = tr("Smaller covers fit more books on a page"),
+        fn = function() choose(tr("Cover size"), { { 3, tr("Very large"), tr("3 side by side") }, { 4, tr("Larger"), tr("4 side by side") },
+          { 5, tr("Large"), tr("5 side by side") }, { 6, tr("Medium"), tr("6 side by side") }, { 8, tr("Small"), tr("8 side by side") } }, prefs.across,
+          function(v) prefs.across = v; covers = {}; again() end) end }
+      t[#t + 1] = { title = tr("Titles"), right = prefs.titles == 0 and tr("Off") or trn("%s line", "%s lines", prefs.titles), sub = tr("Under the covers"),
+        fn = function() prefs.titles = (prefs.titles + 1) % 3; again() end }
+      t[#t + 1] = { title = tr("Author"), right = yes(prefs.show_author), sub = tr("Under the title"), fn = flip("show_author") }
+      t[#t + 1] = { title = tr("Year"), right = yes(prefs.show_year), sub = tr("The year the book came out"), fn = flip("show_year") }
+      t[#t + 1] = { title = tr("File type"), right = yes(prefs.show_format), sub = tr("EPUB, PDF, CBZ and so on"), fn = flip("show_format") }
+      t[#t + 1] = { title = tr("Each book once"), right = yes(prefs.once), sub = tr("A book you are reading is not shown again further down"), fn = flip("once") }
+    else
+      t[#t + 1] = { title = tr("Cover size"), right = csize[prefs.cover], sub = tr("Smaller covers fit more books on a page"),
         fn = function() choose(tr("Cover size"), { { "small", tr("Small") }, { "medium", tr("Medium") }, { "large", tr("Large") } }, prefs.cover,
-          function(v) prefs.cover = v; covers = {}; save(); scr:set_items(items()); scr:redraw() end) end },
-      { title = tr("Series as one entry"), right = yes(prefs.group_series), sub = tr("Off: every book of a series on its own"),
-        fn = function(it) prefs.group_series = not prefs.group_series; save(); scr:set_items(items()); scr:redraw() end },
-      { title = tr("Reading progress"), right = yes(prefs.show_progress), sub = tr("Progress bars on covers and rows"),
-        fn = function() prefs.show_progress = not prefs.show_progress; save(); scr:set_items(items()); scr:redraw() end },
-      { title = tr("Author and format"), right = yes(prefs.show_meta), sub = tr("The second line under titles"),
-        fn = function() prefs.show_meta = not prefs.show_meta; save(); scr:set_items(items()); scr:redraw() end },
-      { title = tr("Screen orientation"), right = rot == "ccw" and tr("Upside down") or tr("Normal"),
+          function(v) prefs.cover = v; covers = {}; again() end) end }
+      t[#t + 1] = { title = tr("Author and format"), right = yes(prefs.show_meta), sub = tr("The second line under titles"), fn = flip("show_meta") }
+    end
+    t[#t + 1] = { title = tr("Series as one entry"), right = yes(prefs.group_series), sub = tr("Off: every book of a series on its own"), fn = flip("group_series") }
+    t[#t + 1] = { title = tr("Reading progress"), right = yes(prefs.show_progress), sub = tr("Progress bars on covers and rows"), fn = flip("show_progress") }
+    t[#t + 1] = { title = tr("Collections"), right = tostring(#collections), sub = tr("Create, rename, order and delete your own categories"),
+        fn = function() M.manage_collections() end }
+    t[#t + 1] = { title = tr("Screen orientation"), right = rot == "ccw" and tr("Upside down") or tr("Normal"),
         sub = tr("For every screen (Settings > Display & light)"),
         fn = function() choose(tr("Screen orientation"), { { "cw", tr("Portrait") }, { "ccw", tr("Portrait, upside down") } }, rot,
           function(v)
@@ -886,12 +1002,10 @@ local function view_options()
               local ok, err = gx.settings.set("display.rotation", v)
               if not ok then ui.toast(err or tr("Cannot change the orientation"), 3000) end
             end
-          end) end },
-      { title = tr("Collections"), right = tostring(#collections), sub = tr("Create, rename, order and delete your sections"),
-        fn = function() M.manage_collections() end },
-    }
+          end) end }
+    return t
   end
-  scr = ui.list_screen{ title = tr("Library view"), items = items(), item_h = 128,
+  scr = ui.list_screen{ title = tr("Library view"), items = items(), item_h = 112,
     on_back = function() ui.pop_screen(); M.render("full") end }
 end
 
@@ -949,7 +1063,14 @@ local function choose_section(anchor)
   local items = {}
   local function pick(sec)
     return function()
-      if prefs.view == "shelves" and not shelf_sec then shelf_sec = sec; M.shelf_sort = prefs.sort else set_section(sec) end
+      if sec == "home" then
+        shelf_sec = nil
+        prefs.sort = M.shelf_sort or prefs.sort
+        M.top_page = 1
+        M.render("text")
+        return
+      end
+      if (prefs.view == "shelves" or prefs.view == "covers") and not shelf_sec then shelf_sec = sec; M.shelf_sort = prefs.sort else set_section(sec) end
       if sec:sub(1, 4) ~= "col:" and prefs.sort == "manual" then prefs.sort = "recent" end
       if sec:sub(1, 4) == "col:" then prefs.sort = "manual" end
       M.top_page = 1
@@ -957,8 +1078,12 @@ local function choose_section(anchor)
       M.render("text")
     end
   end
+  if prefs.view == "covers" then
+    items[1] = { label = tr("My books"), bold = not shelf_sec, sub = not shelf_sec and tr("Shown now") or tr("All categories on one page"), fn = pick("home") }
+  end
+  local at_home = prefs.view == "covers" and not shelf_sec
   for _, f in ipairs(FILTERS) do
-    local on = cur_section() == f.id
+    local on = not at_home and cur_section() == f.id
     items[#items + 1] = { label = f.label, bold = on, sub = on and tr("Shown now") or nil, fn = pick(f.id) }
   end
   for _, c in ipairs(collections) do
@@ -968,7 +1093,7 @@ local function choose_section(anchor)
   end
   items[#items + 1] = { label = tr("New collection…"), bold = true, fn = function() new_collection() end }
   items[#items + 1] = { label = tr("Manage collections…"), bold = true, fn = function() M.manage_collections() end }
-  if #items <= 12 then
+  if #items <= 11 then
     ui.menu{ title = tr("Show"), items = items, anchor = anchor, w = 620 }
   else
     local li = {}
@@ -1006,13 +1131,20 @@ function Header:draw_self()
     return
   end
   -- section chip
-  local label = (prefs.view == "shelves" and not shelf_sec) and tr("Shelves") or section_label()
+  local home_page = (prefs.view == "shelves" or prefs.view == "covers") and not shelf_sec
+  local label = home_page and (prefs.view == "covers" and tr("My books") or tr("Shelves")) or section_label()
+  local x0 = A.M
+  if shelf_sec then                                            -- back to the whole library
+    ui.draw_icon("back", x0 - 14, by, bh, bh, 44, ui.BLACK, false)
+    self.zones[#self.zones + 1] = { x = x0 - 14, w = bh, id = "home" }
+    x0 = x0 + bh
+  end
   local cw = math.min(fb:width(label) + 80, self.w // 2)
-  S.rrect(A.M, by, cw, bh, bh // 2, ui.BLACK)
-  S.text_ellipsis(A.M + 22, self.y + (self.h - fb:height()) // 2, label, fb, cw - 80, ui.WHITE)
-  local tx, ty = A.M + cw - 38, by + bh // 2 - 5               -- a small "open" triangle
+  S.rrect(x0, by, cw, bh, bh // 2, ui.BLACK)
+  S.text_ellipsis(x0 + 22, self.y + (self.h - fb:height()) // 2, label, fb, cw - 80, ui.WHITE)
+  local tx, ty = x0 + cw - 38, by + bh // 2 - 5               -- a small "open" triangle
   S.triangle(tx, ty, tx + 18, ty, tx + 9, ty + 11, ui.WHITE)
-  self.zones[#self.zones + 1] = { x = A.M, w = cw, id = "section" }
+  self.zones[#self.zones + 1] = { x = x0, w = cw, id = "section" }
   local x = self.w - A.M
   -- options (round), sort pill, refresh (round)
   x = x - bh
@@ -1049,6 +1181,7 @@ function Header:on_tap(x)
   elseif hit == "col" then
     local keys = selected_keys()
     if #keys == 0 then ui.toast(tr("Tap books to select them")) else choose_collection(keys, anchor) end
+  elseif hit == "home" then M.back()
   elseif hit == "section" then choose_section(anchor)
   elseif hit == "options" then view_options()
   elseif hit == "sort" then
@@ -1172,6 +1305,230 @@ local function entries_pager(c, y, h, items)
   return p
 end
 
+-- ---- covers: categories, each a grid of covers side by side
+
+local GAP = 26
+
+-- sizes for the chosen number of covers side by side
+local function wall_geometry(w)
+  local n = prefs.across
+  local cw = (w - 2 * A.M - (n - 1) * GAP) // n
+  local ch = cw * 29 // 20
+  local small = n >= 6
+  local ft, fm = ui.font(20, true), ui.font(20)
+  if n <= 4 then ft, fm = ui.font(24, true), ui.font(20) end
+  local text = prefs.titles * ft:height()
+  if prefs.show_author then text = text + fm:height() end
+  if prefs.show_year or prefs.show_format then text = text + fm:height() end
+  return { n = n, cw = cw, ch = ch, ft = ft, fm = fm, text = text, small = small, row = ch + (text > 0 and text + 8 or 0) + 18 }
+end
+
+local SHORT = { epub = "EPUB", kepub = "KEPUB", mobi = "MOBI", azw3 = "AZW3", fb2 = "FB2", pdf = "PDF", cbz = "CBZ", cbr = "CBR",
+                txt = "TXT", html = "HTML", rtf = "RTF", image = "IMG" }
+
+local function draw_wall_cell(it, x, y, g, pressed, redraw)
+  S.fill(x - GAP // 2 + 1, y - 10, g.cw + GAP - 2, g.row - 2, ui.WHITE)
+  if pressed then S.rrect_outline(x - 8, y - 8, g.cw + 16, g.ch + 16, 10, 5, ui.BLACK) end
+  local key = key_of(it)
+  if it.kind == "series" then draw_stack(it.s, x, y + 8, g.cw, g.ch - 8, redraw)
+  else draw_cover(it.b.path, it.b.title, x, y, g.cw, g.ch, it.b.has_cover, redraw) end
+  if prefs.show_progress and it.status == "reading" then
+    S.fill(x, y + g.ch - 12, g.cw, 12, ui.WHITE)
+    S.rect(x, y + g.ch - 12, g.cw, 12, 2, ui.BLACK)
+    S.fill(x, y + g.ch - 12, math.max(8, math.floor(g.cw * math.min(1, it.progress))), 12, ui.BLACK)
+  elseif it.status == "finished" then
+    local r = g.small and 14 or 18
+    S.circle(x + g.cw - r - 4, y + g.ch - r - 4, r + 3, ui.WHITE)
+    check(x + g.cw - r - 4, y + g.ch - r - 4, r)
+  end
+  if favs[key] then
+    local r = g.small and 16 or 20
+    S.circle(x + g.cw - r - 2, y + r + 2, r, ui.WHITE)
+    star(x + g.cw - r - 2, y + r + 2, r * 3 // 4, true)
+  end
+  if select_mode then select_mark(x + 22, y + 22, selected[key]) end
+  local ty = y + g.ch + 8
+  if prefs.titles > 0 then
+    S.text_wrap(x, ty, it.title, g.ft, g.cw, prefs.titles, 0, ui.BLACK)
+    ty = ty + prefs.titles * g.ft:height()
+  end
+  if prefs.show_author then
+    S.text_ellipsis(x, ty, it.author or "", g.fm, g.cw, ui.DARK)
+    ty = ty + g.fm:height()
+  end
+  if prefs.show_year or prefs.show_format then
+    local t = {}
+    if it.kind == "series" then t[1] = count_text(it.s)
+    else
+      if prefs.show_year and it.b.year then t[#t + 1] = tostring(it.b.year) end
+      if prefs.show_format then t[#t + 1] = SHORT[it.b.format] or it.b.format:upper() end
+    end
+    S.text_ellipsis(x, ty, table.concat(t, " · "), g.fm, g.cw, ui.DARK)
+  end
+end
+
+local HEAD = 58
+
+-- What is on the library page: headings and rows of covers, cut into pages.
+local function wall_pages(g, h)
+  local pages, page, used = { {} }, 1, 0
+  local function put(b)
+    if used + b.h + (b.keep or 0) > h and used > 0 then
+      page = page + 1; pages[page] = {}; used = 0
+    end
+    b.y = used
+    used = used + b.h
+    table.insert(pages[page], b)
+  end
+  local shown = {}
+  local list = shelf_sec and { { sec = shelf_sec, rows = 0, on = true } } or prefs.sections
+  local any = false
+  local heads = 0
+  for _, s in ipairs(list) do if s.on then heads = heads + 1 end end
+  for _, s in ipairs(list) do
+    if s.on and (s.sec:sub(1, 4) ~= "col:" or find_collection(s.sec:sub(5))) then
+      local sort
+      if not shelf_sec and (s.sec == "reading" or s.sec == "favourites") then sort = "recent" end
+      if not shelf_sec and s.sec:sub(1, 4) == "col:" then sort = "manual" end
+      local items = {}
+      for _, it in ipairs(items_of(s.sec, sort)) do
+        local k = key_of(it)
+        if shelf_sec or not prefs.once or not shown[k] then items[#items + 1] = it end
+      end
+      local total = #items
+      local rows = (total + g.n - 1) // g.n
+      if s.rows > 0 then rows = math.min(rows, s.rows) end
+      if total > 0 then
+        any = true
+        if heads > 1 then
+          local rest = s.sec == "all" and prefs.once and next(shown) ~= nil
+          put{ kind = "head", h = HEAD, keep = g.row, sec = s.sec, title = rest and tr("All other books") or section_label(s.sec), count = total,
+               more = rows * g.n < total }
+        end
+        for r = 1, rows do
+          local row = { kind = "row", h = g.row }
+          for k = 1, g.n do
+            local it = items[(r - 1) * g.n + k]
+            if it then row[k] = it; shown[key_of(it)] = true end
+          end
+          put(row)
+        end
+        used = used + 6
+      end
+    end
+  end
+  -- spread what is left at the bottom of a full page between its rows
+  for i = 1, #pages - 1 do
+    local p = pages[i]
+    local last = p[#p]
+    local extra = last and math.min(34, (h - last.y - last.h) // math.max(1, #p)) or 0
+    for k, b in ipairs(p) do b.y = b.y + (k - 1) * extra end
+  end
+  return pages, any
+end
+
+local Wall = ui.class(ui.View)
+function Wall:init()
+  ui.View.init(self)
+  self.g = wall_geometry(self.w)
+  self.foot = 64
+  self.list, self.any = wall_pages(self.g, self.h - self.foot - 14)
+  self.page = math.max(1, math.min(self.page or 1, #self.list))
+end
+function Wall:pages() return #self.list end
+function Wall:cell_xy(b, k) return self.x + A.M + (k - 1) * (self.g.cw + GAP), self.y + 14 + b.y end
+function Wall:draw_cell(b, k, pressed)
+  local x, y = self:cell_xy(b, k)
+  local page = self.page
+  local it = b[k]
+  local function redraw() if self.page == page then self:draw_cell(b, k) end end
+  draw_wall_cell(it, x, y, self.g, pressed, redraw)
+end
+function Wall:draw_self()
+  S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+  for _, b in ipairs(self.list[self.page] or {}) do
+    if b.kind == "head" then
+      local f, fc = ui.font(28, true), ui.font(24)
+      local y = self.y + 14 + b.y
+      local c = tostring(b.count) .. "  ›"
+      S.text_ellipsis(self.x + A.M, y, b.title, f, self.w - 2 * A.M - fc:width(c) - 20)
+      S.text(self.x + self.w - A.M - fc:width(c), y + (f:height() - fc:height()) // 2, c, fc, ui.DARK)
+    else
+      for k = 1, self.g.n do if b[k] then self:draw_cell(b, k) end end
+    end
+  end
+  if #self.list > 1 then
+    local fy = self.y + self.h - self.foot
+    local f, a = ui.font(26), ui.font(44, true)
+    local t = trf("Page %d of %d", self.page, #self.list)
+    S.text(self.x + (self.w - f:width(t)) // 2, fy + (self.foot - f:height()) // 2, t, f, ui.DARK)
+    if self.page > 1 then S.text(self.x + 20, fy + (self.foot - a:height()) // 2, "‹", a) end
+    if self.page < #self.list then S.text(self.x + self.w - 20 - a:width("›"), fy + (self.foot - a:height()) // 2, "›", a) end
+  end
+end
+function Wall:flip(d)
+  local p = math.max(1, math.min(#self.list, self.page + d))
+  if p == self.page then return false end
+  self.page = p
+  M.top_page = p
+  cover_queue = {}
+  self:redraw("text")
+  load_covers()
+  return true
+end
+function Wall:on_swipe(dir)
+  if dir == "left" or dir == "up" then self:flip(1) elseif dir == "right" or dir == "down" then self:flip(-1) end
+end
+function Wall:hit(x, y)
+  for _, b in ipairs(self.list[self.page] or {}) do
+    local by = self.y + 14 + b.y
+    if y >= by - 8 and y < by + b.h - 8 then
+      if b.kind == "head" then return b end
+      local k = (x - self.x - A.M + GAP // 2) // (self.g.cw + GAP) + 1
+      if b[k] then return b, k end
+    end
+  end
+end
+function Wall:on_tap(x, y)
+  if y >= self.y + self.h - self.foot then
+    if x < self.w // 3 then self:flip(-1) elseif x > self.w * 2 // 3 then self:flip(1) end
+    return
+  end
+  local b, k = self:hit(x, y)
+  if not b then return end
+  M.top_page = self.page
+  if b.kind == "head" then
+    if select_mode then return end
+    M.home_at = self.page
+    shelf_sec = b.sec
+    M.shelf_sort = prefs.sort
+    if b.sec:sub(1, 4) == "col:" then prefs.sort = "manual" end
+    M.top_page = 1
+    M.render("full")
+    return
+  end
+  self:draw_cell(b, k, true)
+  S.refresh_sync("fast")
+  if tap_entry(b[k]) == "redraw" then
+    self:draw_cell(b, k)
+    view.children[1]:draw()
+    ui.request_refresh("text")
+  end
+end
+function Wall:on_long_press(x, y)
+  local b, k = self:hit(x, y)
+  if not b then return end
+  if b.kind == "head" then
+    for i, s in ipairs(prefs.sections) do
+      if s.sec == b.sec and not shelf_sec then M.section_menu(s, i, function() save(); M.render("text") end) end
+    end
+    return
+  end
+  if select_mode then toggle_selected(key_of(b[k])); M.render("text") return end
+  local cx, cy = self:cell_xy(b, k)
+  item_actions(b[k], { x = cx + self.g.cw // 2 - 10, y = cy + 20, w = 20, h = self.g.ch - 40 })
+end
+
 local function shelves_pager(c, y, h)
   local shelves = shelf_list()
   local p
@@ -1247,6 +1604,17 @@ local function top_page()
     view:add(pager)
     return view
   end
+  if cur_view() == "covers" then
+    local wall = Wall{ x = c.x, y = c.y + HEADER_H, w = c.w, h = c.h - HEADER_H, page = M.top_page }
+    if wall.any then
+      pager = wall
+      view:add(wall)
+    else
+      view:add(Empty{ x = c.x, y = c.y + HEADER_H, w = c.w, h = c.h - HEADER_H })
+      pager = nil
+    end
+    return view
+  end
   local items = items_of(cur_section())
   if #items == 0 then
     view:add(Empty{ x = c.x, y = c.y + HEADER_H, w = c.w, h = c.h - HEADER_H })
@@ -1270,8 +1638,7 @@ function SeriesHead:draw_self()
   S.text_ellipsis(A.M + 44, self.y + 18, s.name, ft, self.w - 2 * A.M - 130)
   -- favourite star at the right of the title
   star(self.w - A.M - 30, self.y + 18 + ft:height() // 2, 26, fav)
-  local unit = s.kind == "comic" and "chapters" or "books"
-  local sub = trf("%s %s · %s read", s.count, unit, s.finished)
+  local sub = trf("%s · %s read", count_text(s), s.finished)
   if s.author and s.author ~= "" and s.kind ~= "comic" then sub = s.author .. " · " .. sub end
   S.text_ellipsis(A.M + 44, self.y + 18 + ft:height() + 4, sub, ui.font(24), self.w - 2 * A.M - 60, ui.DARK)
   -- continue card
@@ -1409,7 +1776,8 @@ function M.back()
   elseif shelf_sec then
     shelf_sec = nil
     prefs.sort = M.shelf_sort or prefs.sort
-    M.top_page = 1
+    M.top_page = M.home_at or 1
+    M.home_at = nil
     M.render("full")
   end
 end

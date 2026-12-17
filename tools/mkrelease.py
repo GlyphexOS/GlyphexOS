@@ -37,10 +37,9 @@ def version():
     return m.group(1)
 
 
-def codename():
-    m = re.search(r'#define GLYPHEX_CODENAME\s+"([^"]+)"', (REPO / "include/glyphex/kernel.h").read_text())
-    return m.group(1) if m else ""
-
+RELEASES_HEAD = """# Every GlyphexOS release (written by tools/mkrelease.py, read by readers that
+# are several versions behind: docs/updates.md).
+"""
 
 META = re.compile(r"<!--(.*?)-->", re.S)
 META_KEYS = ("importance", "notice", "backup")
@@ -122,7 +121,7 @@ def main():
             z.writestr("update.ini", f"version = {ver}\nkernel_sha256 = {sha(kernel)}\nfiles = {len(manifest)}\n")
 
     data = gxu.read_bytes()
-    name = f"GlyphexOS {ver}" + (f" ({codename()})" if codename() else "")
+    name = f"GlyphexOS {ver}"
     # The download address, always explicit: devices must never work it out from
     # where the .ini request was redirected to (GitHub's signed per-file
     # addresses: that is why 0.7.0 could not download 0.8.0). A versioned
@@ -139,6 +138,17 @@ def main():
         if meta.get(k):
             ini += f"{k} = {' '.join(meta[k].split())}\n"
     (out / "glyphexos-update.ini").write_text(ini)
+    # releases.ini in the repository: every release, for readers that have to
+    # install versions in between (docs/updates.md "Several versions behind")
+    listing = REPO / "releases.ini"
+    old = listing.read_text() if listing.exists() else RELEASES_HEAD
+    old = re.sub(rf"\n\[{re.escape(ver)}\]\n(?:(?!\[).*\n?)*", "\n", old)
+    entry = f"\n[{ver}]\nfile = {gxu.name}\nurl = {url}\nsize = {len(data)}\nsha256 = {sha(data)}\n"
+    if a.min_version:
+        entry += f"min_version = {a.min_version}\n"
+    if short:
+        entry += f"notes = {short}\n"
+    listing.write_text(re.sub(r"\n{3,}", "\n\n", old.rstrip("\n") + "\n" + entry))
     (out / "release-notes.md").write_text(long_notes or f"# {name}\n\n{short}\n")
     print(f"mkrelease: {gxu} ({len(data)} bytes, {len(manifest)} files, kernel {len(kernel)} bytes)")
     print(f"mkrelease: upload {gxu.name} and glyphexos-update.ini to the release v{ver} on GlyphexOS/GlyphexOS")

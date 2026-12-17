@@ -11,6 +11,7 @@
  */
 #define LOG_TAG "power"
 #include <glyphex/powermon.h>
+#include <glyphex/i18n.h>
 #include <glyphex/config.h>
 #include <glyphex/power.h>
 #include <glyphex/epdc.h>
@@ -465,10 +466,10 @@ static void charge_control(const struct battery_info *b)
 static const char *note_text(const struct battery_info *b, int limit)
 {
     static char t[96];
-    if (!strcmp(charge_note, "limit")) { ksnprintf(t, sizeof(t), "Charging paused at %d %% to protect the battery", limit); return t; }
-    if (!strcmp(charge_note, "hot")) { ksnprintf(t, sizeof(t), "Charging paused: battery too warm (%d C)", b->temp_dc / 10); return t; }
-    if (!strcmp(charge_note, "cold")) { ksnprintf(t, sizeof(t), "Charging paused: battery too cold (%d C)", b->temp_dc / 10); return t; }
-    if (!strcmp(charge_note, "full") || b->charge_full) return "Fully charged, charging stopped";
+    if (!strcmp(charge_note, "limit")) { ksnprintf(t, sizeof(t), T("Charged to %d %%. You can unplug the charger."), limit); return t; }
+    if (!strcmp(charge_note, "hot")) { ksnprintf(t, sizeof(t), T("The battery is too warm (%d °C). Charging goes on when it has cooled down."), b->temp_dc / 10); return t; }
+    if (!strcmp(charge_note, "cold")) { ksnprintf(t, sizeof(t), T("The battery is too cold (%d °C). Charging goes on when it is warmer."), b->temp_dc / 10); return t; }
+    if (!strcmp(charge_note, "full") || b->charge_full) return T("Full. You can unplug the charger.");
     return "";
 }
 
@@ -494,8 +495,9 @@ bool powermon_status(struct pm_status *st)
     /* just plugged in: the PMIC needs a few seconds; show "charging" at once */
     if (st->plugged && !st->charging && !st->full && !charge_paused && uptime_ms() - plug_ms < 8000) st->charging = true;
     if (st->plugged && !st->charging && !st->full && !charge_paused && !st->note[0])
-        st->note = "Plugged in, not charging (the computer or charger gives no power)";
+        st->note = T("Plugged in, but no power comes from the charger or computer.");
     if (st->charging) st->note = "";
+    st->reason = !st->plugged || st->charging ? "" : charge_note[0] ? charge_note : st->full ? "full" : "";
     return true;
 }
 

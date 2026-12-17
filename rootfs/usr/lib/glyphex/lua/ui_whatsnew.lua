@@ -3,9 +3,8 @@ GlyphexOS UI toolkit: "What's new" and notices from GlyphexOS (loaded by
 ui.lua; use it through `ui`).
 
   ui.whats_new{ from=, to=, only=, on_close=fn }
-      a whole screen: the version the reader runs now, then the release
-      notes of every version after `from` up to `to`, newest first, page by
-      page (/usr/share/glyphex/release-notes/<version>.md, shipped with the
+      a whole screen: what changed in the version `to`, page by page
+      (/usr/share/glyphex/release-notes/<version>.md, shipped with the
       system). Swipe or tap the arrows to turn pages.
   ui.check_whats_new()
       shows it once after GlyphexOS was updated (gx.update.whats_new) and
@@ -21,19 +20,6 @@ local M = 48
 local NOTES = "/usr/share/glyphex/release-notes"
 
 -- ---------------------------------------------------------------- release notes
-
-local function versions_between(from, to)
-  local list = {}
-  for _, e in ipairs(gx.fs.list(NOTES) or {}) do
-    local v = e.name:match("^(.+)%.md$")
-    if v and gx.update.compare(v, to) <= 0 and (from == "" or from == nil or gx.update.compare(v, from) > 0) then
-      list[#list + 1] = v
-    end
-  end
-  table.sort(list, function(a, b) return gx.update.compare(a, b) > 0 end)
-  if #list == 0 then list = { to } end
-  return list
-end
 
 local function plain(s)
   s = s:gsub("%*%*(.-)%*%*", "%1"):gsub("`(.-)`", "%1"):gsub("%[(.-)%]%((.-)%)", "%1")
@@ -80,12 +66,11 @@ function ui.whats_new(o)
 
   -- lay every block out once, then cut into pages
   local items = {}
-  for _, v in ipairs(o.only and { to } or versions_between(from, to)) do
+  for _, v in ipairs({ to }) do
     local text = gx.fs.read(NOTES .. "/" .. v .. ".md")
     local bl = blocks_of(text, v)
     for _, b in ipairs(bl) do b.version = v end
-    -- the version's own title: "GlyphexOS 0.8.0 "keel"" -> a header line per version
-    if bl[1] and bl[1].kind == "h1" then bl[1].kind = "version" else table.insert(bl, 1, { kind = "version", text = trf("GlyphexOS %s", v) }) end
+    if bl[1] and bl[1].kind == "h1" then table.remove(bl, 1) end       -- "GlyphexOS 0.13.0": in the header already
     for _, b in ipairs(bl) do items[#items + 1] = b end
   end
   local function height(b)
@@ -112,7 +97,7 @@ function ui.whats_new(o)
   function Head:draw_self()
     S.fill(0, self.y, W, self.h, ui.WHITE)
     local y = self.y + 36
-    local tag = from ~= "" and "UPDATED" or tr("WHAT'S NEW")
+    local tag = from ~= "" and tr("UPDATED") or tr("WHAT'S NEW")
     local ft = ui.font(22, true)
     local pw = ft:width(tag) + 36
     S.rrect(M, y, pw, 42, 21, ui.BLACK)
@@ -121,9 +106,6 @@ function ui.whats_new(o)
     local big = ui.font(56, true)
     local title = trf("GlyphexOS %s", to)
     S.text(M, y, title, big)
-    if info.codename and info.codename ~= "" and to == info.version then
-      S.text(M + big:width(title) + 22, y + big:height() - ui.font(34):height() - 4, "“" .. info.codename .. "”", ui.font(34), ui.DARK)
-    end
     y = y + big:height() + 14
     local sub = from ~= "" and (trf("You are on the newest version, updated from %s. Your books, apps, notes and settings were kept.", from))
                 or tr("The version on this reader and what changed in it.")

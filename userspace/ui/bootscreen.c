@@ -4,6 +4,8 @@
  */
 #define LOG_TAG "bootscreen"
 #include <glyphex/ui.h>
+#include <glyphex/gfx.h>
+#include <glyphex/i18n.h>
 #include <glyphex/hwstatus.h>
 #include <glyphex/epdc.h>
 #include <glyphex/kernel.h>
@@ -72,7 +74,7 @@ int ui_draw_battery(int right, int y)
         ksnprintf(pct, sizeof(pct), "?");
     }
     fb_text_right(ix - 12, iy + (ih - font_bold.height) / 2, &font_bold, pct, GRAY_BLACK, GRAY_WHITE);
-    const char *line = !ok ? "battery unknown" : st.full ? "charged" : st.charging ? "charging"
+    const char *line = !ok ? NULL : st.full || (st.reason && !strcmp(st.reason, "limit")) ? "charged" : st.charging ? "charging"
                      : st.usb ? "USB power" : NULL;
     char left[24];
     if (!line && ok && st.minutes_left >= 0) {
@@ -91,7 +93,7 @@ static void draw_header(void)
     int w = fb_width();
     fb_text_centered(w / 2, 34, &font_title, GLYPHEX_NAME, GRAY_BLACK, GRAY_WHITE);
     char line[96];
-    ksnprintf(line, sizeof(line), "version %s \"%s\" - hardware bring-up", GLYPHEX_VERSION, GLYPHEX_CODENAME);
+    ksnprintf(line, sizeof(line), "version %s - hardware bring-up", GLYPHEX_VERSION);
     fb_text_centered(w / 2, 112, &font_small, line, GRAY_BLACK, GRAY_WHITE);
     ui_draw_battery(w - MARGIN + 6, 30);
     fb_hline(MARGIN, HEADER_H - 22, w - 2 * MARGIN, 3, GRAY_BLACK);
@@ -221,22 +223,26 @@ void bootscreen_show(void)
     fb_refresh_sync(FB_FULL);      /* new screen: one clean flashing refresh */
 }
 
+/* A message that fills the screen. No battery level: "Powered off" and
+ * "Restarting" stay as they are for minutes or weeks, and the number was
+ * wrong soon after (E Ink keeps the last picture). */
 void ui_message(const char *title, const char *line1, const char *line2)
 {
     if (!epdc_ready()) return;
     int w = fb_width(), h = fb_height();
     visible = false;
     fb_clear(GRAY_WHITE);
-    fb_text_centered(w / 2, h / 2 - 160, &font_title, title, GRAY_BLACK, GRAY_WHITE);
-    if (line1) fb_text_centered(w / 2, h / 2, &font_body, line1, GRAY_BLACK, GRAY_WHITE);
-    if (line2) fb_text_centered(w / 2, h / 2 + 50, &font_body, line2, GRAY_BLACK, GRAY_WHITE);
-    struct pm_status st;
-    if (powermon_status(&st)) {
-        char b[64];
-        ksnprintf(b, sizeof(b), "Battery %d%%%s", st.percent,
-                  st.charging ? ", charging" : st.usb ? ", USB power" : "");
-        fb_text_centered(w / 2, h / 2 + 130, &font_bold, b, GRAY_BLACK, GRAY_WHITE);
+    const struct pfont *ft = gfx_font("sans", 64, true), *fb = gfx_font("sans", 32, false);
+    const char *line[2] = { line1, line2 };
+    title = T(title);
+    gfx_text((w - gfx_text_width(ft, title)) / 2, h / 2 - 170, ft, title, GRAY_BLACK);
+    int y = h / 2 - 40;
+    for (int i = 0; i < 2; i++) {
+        if (!line[i]) continue;
+        const char *t = T(line[i]);
+        if (gfx_text_width(fb, t) <= w - 120) gfx_text((w - gfx_text_width(fb, t)) / 2, y, fb, t, GRAY_BLACK);
+        else y += (gfx_text_wrap(60, y, fb, t, w - 120, 4, 6, GRAY_BLACK, true) - 1) * (gfx_line_height(fb) + 6);
+        y += gfx_line_height(fb) + 16;
     }
-    fb_text_centered(w / 2, h - 80, &font_small, GLYPHEX_NAME " " GLYPHEX_VERSION, GRAY_BLACK, GRAY_WHITE);
     fb_refresh_sync(FB_FULL);
 }

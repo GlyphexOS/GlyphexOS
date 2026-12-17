@@ -37,8 +37,7 @@ typedef int (*gen_fn)(char *b, size_t n);
 
 static int g_version(char *b, size_t n)
 {
-    return ksnprintf(b, n, "%s version %s (%s) %s\n", GLYPHEX_NAME, GLYPHEX_VERSION,
-                     GLYPHEX_CODENAME, g_build_info);
+    return ksnprintf(b, n, "%s version %s %s\n", GLYPHEX_NAME, GLYPHEX_VERSION, g_build_info);
 }
 
 static int g_uptime(char *b, size_t n)

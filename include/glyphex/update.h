@@ -39,6 +39,10 @@ struct update_info {
     char app_names[160];
     bool background;            /* the running check was started automatically */
     bool wifi_for_check;        /* Wi-Fi is on only for it (switched off again after) */
+    /* 0.13: several versions behind. latest/size/... describe the next one to
+     * install; newest is where it ends, steps how many installs that takes. */
+    char newest[24];
+    int  steps;
     int32_t next_check_s;       /* seconds until the next automatic check (-1: none planned) */
 };
 
@@ -71,6 +75,12 @@ void update_screen_run(void);
 int  update_download(void);              /* starts downloading the available update */
 int  update_request_install(char *err, size_t errlen);   /* asks the init task to install */
 bool update_install_requested(void);
+/* "Update to the newest": every step is downloaded and installed by itself,
+ * across the restarts, until newest is reached (or something fails, or the
+ * user closes the update screen: update_stop_chain). */
+void update_start_chain(void);
+void update_stop_chain(void);
+bool update_chain_running(void);
 void update_install_now(void);           /* init task, session stopped: never returns on success */
 void update_get(struct update_info *out);
 const char *update_state_name(enum update_state s);
