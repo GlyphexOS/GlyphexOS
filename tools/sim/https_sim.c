@@ -16,7 +16,7 @@
 #include <sys/stat.h>
 
 struct job { int id, state, status; char url[600], file[400], sha[65], err[160]; char *body; size_t blen; int64_t done, total; struct job *next;
-             char method[16], hfile[64], bfile[64]; int api; };
+             char method[16], hfile[64], bfile[64], *answer; int api; };
 static struct job *jobs;
 static int next_id = 1;
 static pthread_mutex_t mx = PTHREAD_MUTEX_INITIALIZER;
@@ -45,15 +45,20 @@ static void *run(void *arg)
     if (fd >= 0) close(fd);
     char cmd[1400];
     if (j->api)
-        snprintf(cmd, sizeof(cmd), "curl -sS --max-time 60 -A 'GlyphexOS/sim' -X %s %s%s%s %s%s%s -o '%s' -w '%%{http_code}' '%s' 2>/dev/null",
-                 j->method, j->hfile[0] ? "-H @'" : "", j->hfile, j->hfile[0] ? "'" : "",
+        snprintf(cmd, sizeof(cmd), "curl -sS%s --max-time 60 -A 'GlyphexOS/sim' -D '%s.h' -X %s %s%s%s %s%s%s -o '%s' -w '%%{http_code}' '%s' 2>/dev/null",
+                 !strcmp(j->method, "GET") ? "L" : "", tmp, j->method, j->hfile[0] ? "-H @'" : "", j->hfile, j->hfile[0] ? "'" : "",
                  j->bfile[0] ? "--data-binary @'" : "", j->bfile, j->bfile[0] ? "'" : "", tmp, j->url);
     else
-    snprintf(cmd, sizeof(cmd), "curl -sSL --max-time 120 -A 'GlyphexOS/sim' -o '%s' -w '%%{http_code}' '%s' 2>/dev/null", tmp, j->url);
+    snprintf(cmd, sizeof(cmd), "curl -sSL --max-time 120 -A 'GlyphexOS/sim' %s%s%s -o '%s' -w '%%{http_code}' '%s' 2>/dev/null",
+             j->hfile[0] ? "-H @'" : "", j->hfile, j->hfile[0] ? "'" : "", tmp, j->url);
     FILE *p = popen(cmd, "r");
     int code = 0;
     if (p) { if (fscanf(p, "%d", &code) != 1) code = 0; pclose(p); }
     if (!strncmp(j->url, "file://", 7) && code == 0) { struct stat st; if (stat(tmp, &st) == 0 && st.st_size > 0) code = 200; }
+    char hn[80];
+    snprintf(hn, sizeof(hn), "%s.h", tmp);
+    FILE *hf = fopen(hn, "rb");
+    if (hf) { char *a = calloc(1, 4096); if (a && fread(a, 1, 4095, hf) > 0) j->answer = a; fclose(hf); unlink(hn); }
     struct stat st;
     int64_t size = stat(tmp, &st) == 0 ? st.st_size : 0;
     pthread_mutex_lock(&mx);
@@ -90,10 +95,30 @@ static void *run(void *arg)
     return NULL;
 }
 
-int https_job_start(const char *url, const char *to_file, const char *sha256, size_t max_body)
+static void header_file(struct job *j, const char *headers, const char *content_type)
+{
+    char h[] = "/tmp/gxsim-hXXXXXX";
+    int fd = mkstemp(h);
+    if (fd < 0) return;
+    FILE *f = fdopen(fd, "w");
+    if (headers) for (const char *p = headers; *p; p++) if (*p != '\r') fputc(*p, f);
+    if (content_type) fprintf(f, "Content-Type: %s\n", content_type);
+    fclose(f);
+    snprintf(j->hfile, sizeof(j->hfile), "%s", h);
+}
+void https_job_headers(int id, char *buf, size_t n)
+{
+    buf[0] = 0;
+    pthread_mutex_lock(&mx);
+    for (struct job *j = jobs; j; j = j->next) if (j->id == id && j->answer) snprintf(buf, n, "%s", j->answer);
+    pthread_mutex_unlock(&mx);
+}
+
+int https_job_start(const char *url, const char *to_file, const char *sha256, size_t max_body, const char *headers)
 {
     (void)max_body;
     struct job *j = calloc(1, sizeof(*j));
+    if (headers && *headers) header_file(j, headers, NULL);
     snprintf(j->url, sizeof(j->url), "%s", url);
     if (to_file) snprintf(j->file, sizeof(j->file), "%s", to_file);
     if (sha256) snprintf(j->sha, sizeof(j->sha), "%s", sha256);
@@ -115,15 +140,7 @@ int https_job_request(const char *url, const char *method, const char *headers, 
     snprintf(j->url, sizeof(j->url), "%s", url);
     snprintf(j->method, sizeof(j->method), "%s", method ? method : "GET");
     j->api = 1;
-    char h[] = "/tmp/gxsim-hXXXXXX";
-    int fd = mkstemp(h);
-    if (fd >= 0) {
-        FILE *f = fdopen(fd, "w");
-        if (headers) for (const char *p = headers; *p; p++) if (*p != '\r') fputc(*p, f);
-        if (content_type) fprintf(f, "Content-Type: %s\n", content_type);
-        fclose(f);
-        snprintf(j->hfile, sizeof(j->hfile), "%s", h);
-    }
+    header_file(j, headers, content_type);
     if (body && body_len) {
         char b[] = "/tmp/gxsim-bXXXXXX";
         int bfd = mkstemp(b);

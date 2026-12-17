@@ -47,7 +47,7 @@ int gx_exit_sentinel;
 static struct gx_proc *stack[MAX_STACK];
 /* Apps that keep running behind the home manager (gx.system.background):
  * no screen, no input, but timers, network and events (chat apps). */
-#define MAX_BG 4
+#define MAX_BG 8
 static struct gx_proc *bg[MAX_BG];
 static int nbg;
 static int nstack;

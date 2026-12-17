@@ -341,7 +341,29 @@ static int dc_word(lua_State *L)
 
 /* ------------------------------------------------------------ gx.net: the system's HTTP(S) client */
 
-/* gx.net.get(url, [{ to = path, sha256 = hex, max = bytes }]) -> id
+/* The table's headers = { name = value } as "name: value\r\n" lines, pushed on the
+ * stack; no line breaks in them (a header cannot smuggle another request). */
+static const char *header_lines(lua_State *L, int arg)
+{
+    lua_getfield(L, arg, "headers");
+    lua_pushliteral(L, "");
+    int t = lua_gettop(L) - 1, acc = t + 1;
+    if (lua_istable(L, t)) {
+        lua_pushnil(L);
+        while (lua_next(L, t)) {
+            const char *k = lua_type(L, -2) == LUA_TSTRING ? lua_tostring(L, -2) : NULL, *v = lua_tostring(L, -1);
+            if (k && v && !strpbrk(k, "\r\n:") && !strpbrk(v, "\r\n")) {
+                lua_pushfstring(L, "%s%s: %s\r\n", lua_tostring(L, acc), k, v);
+                lua_replace(L, acc);
+            }
+            lua_pop(L, 1);
+        }
+    }
+    lua_remove(L, t);
+    return lua_tostring(L, -1);          /* stays on the stack until the caller returns */
+}
+
+/* gx.net.get(url, [{ to = path, sha256 = hex, max = bytes, headers = { name = value } }]) -> id
  * Downloads in the background; a GXE_ASYNC event (id, key "net") arrives
  * when it ends. Without 'to' the body is kept in memory (max 2 MiB). */
 static int nt_get(lua_State *L)
@@ -356,7 +378,9 @@ static int nt_get(lua_State *L)
     }
     if (strncmp(url, "https://", 8) && strncmp(url, "http://", 7) && strncmp(url, "file://", 7))
         return luaL_error(L, "gx.net.get: only http(s) addresses");
-    int id = https_job_start(url, to, sha, max);
+    const char *hdrs = NULL;
+    if (lua_istable(L, 2)) hdrs = header_lines(L, 2);
+    int id = https_job_start(url, to, sha, max, hdrs);
     if (id < 0) { lua_pushnil(L); lua_pushstring(L, "out of memory"); return 2; }
     lua_pushinteger(L, id);
     return 1;
@@ -376,23 +400,7 @@ static int nt_request(lua_State *L)
     lua_getfield(L, 1, "max"); size_t max = (size_t)lua_tointeger(L, -1); lua_pop(L, 1);
     size_t blen = 0;
     lua_getfield(L, 1, "body"); const char *body = lua_tolstring(L, -1, &blen); lua_pop(L, 1);
-    /* headers: name = value, no line breaks (a header cannot smuggle another request) */
-    luaL_Buffer hb;
-    luaL_buffinit(L, &hb);
-    lua_getfield(L, 1, "headers");
-    if (lua_istable(L, -1)) {
-        lua_pushnil(L);
-        while (lua_next(L, -2)) {
-            const char *k = lua_tostring(L, -2), *v = lua_tostring(L, -1);
-            if (k && v && !strpbrk(k, "\r\n:") && !strpbrk(v, "\r\n")) {
-                luaL_addstring(&hb, k); luaL_addstring(&hb, ": "); luaL_addstring(&hb, v); luaL_addstring(&hb, "\r\n");
-            }
-            lua_pop(L, 1);
-        }
-    }
-    lua_pop(L, 1);
-    luaL_pushresult(&hb);
-    const char *hdrs = lua_tostring(L, -1);
+    const char *hdrs = header_lines(L, 1);
     if (method && strpbrk(method, " \r\n")) return luaL_error(L, "gx.net.request: bad method");
     int id = https_job_request(url, method ? method : (body ? "POST" : "GET"), hdrs, body, blen,
                                ct ? ct : (body ? "application/json" : NULL), max);
@@ -418,6 +426,10 @@ static int nt_status(lua_State *L)
     SETF_I("status", status);
     SETF_S("error", err);
     if (body) { lua_pushlstring(L, body, blen); lua_setfield(L, -2, "body"); free(body); }
+    if (state != HJ_RUNNING) {
+        char *h = malloc(2048);
+        if (h) { https_job_headers((int)lua_tointeger(L, 1), h, 2048); SETF_S("headers", h); free(h); }
+    }
     return 1;
 }
 
