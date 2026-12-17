@@ -15,7 +15,7 @@
 #include <unistd.h>
 #include <sys/stat.h>
 
-struct job { int id, state, status; char url[600], file[400], sha[65], err[160]; char *body; size_t blen; int64_t done, total; struct job *next;
+struct job { int id, state, status; char url[2048], file[400], sha[65], err[160]; char *body; size_t blen; int64_t done, total; struct job *next;
              char method[16], hfile[64], bfile[64], *answer; int api; };
 static struct job *jobs;
 static int next_id = 1;
@@ -43,13 +43,13 @@ static void *run(void *arg)
     char tmp[] = "/tmp/gxsim-netXXXXXX";
     int fd = mkstemp(tmp);
     if (fd >= 0) close(fd);
-    char cmd[1400];
+    char cmd[3600];
     if (j->api)
-        snprintf(cmd, sizeof(cmd), "curl -sS%s --max-time 60 -A 'GlyphexOS/sim' -D '%s.h' -X %s %s%s%s %s%s%s -o '%s' -w '%%{http_code}' '%s' 2>/dev/null",
+        snprintf(cmd, sizeof(cmd), "curl -g -sS%s --max-time 60 -A 'GlyphexOS/sim' -D '%s.h' -X %s %s%s%s %s%s%s -o '%s' -w '%%{http_code}' '%s' 2>/dev/null",
                  !strcmp(j->method, "GET") ? "L" : "", tmp, j->method, j->hfile[0] ? "-H @'" : "", j->hfile, j->hfile[0] ? "'" : "",
                  j->bfile[0] ? "--data-binary @'" : "", j->bfile, j->bfile[0] ? "'" : "", tmp, j->url);
     else
-    snprintf(cmd, sizeof(cmd), "curl -sSL --max-time 120 -A 'GlyphexOS/sim' %s%s%s -o '%s' -w '%%{http_code}' '%s' 2>/dev/null",
+    snprintf(cmd, sizeof(cmd), "curl -g -sSL --max-time 120 -A 'GlyphexOS/sim' %s%s%s -o '%s' -w '%%{http_code}' '%s' 2>/dev/null",
              j->hfile[0] ? "-H @'" : "", j->hfile, j->hfile[0] ? "'" : "", tmp, j->url);
     FILE *p = popen(cmd, "r");
     int code = 0;
