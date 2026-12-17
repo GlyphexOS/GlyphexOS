@@ -10,6 +10,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdarg.h>
+
+const char *i18n_tr(const char *t) { return t; }   /* the test is in English */
 int g_log_errors;
 bool epdc_ready(void) { return true; }
 int epdc_update(const uint8_t *s, int x, int y, int w, int h, enum wf_role r, bool f) { return 0; }

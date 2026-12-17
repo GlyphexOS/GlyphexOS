@@ -114,6 +114,8 @@ void gfx_line(int a, int b, int c, int d, int w, uint8_t g) {}
 void gfx_rrect(int x, int y, int w, int h, int r, int t, uint8_t g) {}
 void gfx_fill_rrect(int x, int y, int w, int h, int r, uint8_t g) {}
 bool gfx_set_mono(bool on) { return false; }
+int notify_unread(void) { return 0; }
+const char *i18n_tr(const char *t) { return t; }
 void gfx_image_free(struct gfx_image *i) {}
 void mbedtls_platform_zeroize(void *b, size_t n) { memset(b, 0, n); }
 

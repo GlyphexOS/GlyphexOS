@@ -105,6 +105,14 @@ glyphexos/
 
 Start with the ordered overview in `docs/overview.md` and the hardware documentation. Do not skip waveform extraction or serial console bring-up.
 
+## Texts and languages
+
+Every text a user sees goes through `tr("...")` (Lua), `T("...")` (C) or a
+manifest field, in plain English. Translations are gettext files
+(`rootfs/usr/share/glyphex/locale/<lang>.po`, `locale/<lang>.po` in packages);
+`tools/i18n.py` collects, updates and checks them. See docs/sdk/translations.md.
+Right-to-left languages mirror the whole interface: never assume left to right.
+
 ## Releases, updates and the App Store (how to ship)
 
 GlyphexOS updates itself from GitHub; apps come from the App Store. Details:
@@ -112,10 +120,14 @@ docs/updates.md and docs/sdk/app-repositories.md.
 
 - **GitHub**: system releases go to **GlyphexOS/GlyphexOS** (releases tagged
   `v<version>`); the official app repository is **GlyphexOS/apps**, kept locally
-  at `/home/swight/Documents/GitHub/GlyphexOS-apps` (remote `origin` =
+  next to this repository in `../GlyphexOS-apps` (remote `origin` =
   GlyphexOS/apps). Devices read
   `https://github.com/GlyphexOS/GlyphexOS/releases/latest/download/glyphexos-update.ini`
   and `https://raw.githubusercontent.com/GlyphexOS/apps/main/index.ini`.
+- **Desktop app**: **GlyphexOS/desktop**, kept locally in `../GlyphexOS-desktop`
+  (Rust): backup, install, repair, books, settings and encrypted homes from a
+  PC. Its own ext2 and install code must keep matching `tools/mksdimage.py`
+  and `kernel/vfs/ext2.c`. Pushing a tag `v<version>` there builds a release.
 - **Built in** (in the image and in updates, `/usr/share/glyphex/packages`):
   atrium, lectern, store, setup (`SYSTEM_PACKAGES` in tools/mksdimage.py), the
   only packages in this repository (`packages/`). The user decided: the home
@@ -128,10 +140,10 @@ docs/updates.md and docs/sdk/app-repositories.md.
   in its `manifest.ini` (devices only see newer versions) and say what changed
   in `changes =`; if it needs a newer GlyphexOS raise `api` and set
   `min_system`. Then run `tools/publish.sh`.
-- **New GlyphexOS version**: bump `GLYPHEX_VERSION`/`GLYPHEX_CODENAME`
-  (include/glyphex/kernel.h) and `rootfs/etc/os-release`, write
+- **New GlyphexOS version**: bump `GLYPHEX_VERSION` (include/glyphex/kernel.h) and `rootfs/etc/os-release`, write
   `docs/release-notes/<version>.md` (first paragraph = text shown on the
-  device), run `make test` (includes the updater test), then `tools/publish.sh`.
+  device; only what changed in the kernel and the built-in managers, no app
+  changes, no code names), run `make test` (includes the updater test), then `tools/publish.sh`.
 - **tools/publish.sh** builds the kernel, `build/release/` (the `.gxu` + `.ini`)
   and runs `make repo` in GlyphexOS-apps (native libraries checked against the
   kernel's exports, catalogue regenerated) and commits it. It prints the two
@@ -171,7 +183,7 @@ without asking each time. Rules:
   firmware, waveforms, anything from stock-firmware/). mkrelease only packs
   system files built from this repository.
 - **Flashing**: the user flashes cards themselves. Give them the full command:
-  `sudo /home/swight/Documents/GitHub/GlyphexOS/tools/flash-sd.sh /dev/sda`
+  `sudo <this repository>/tools/flash-sd.sh /dev/sda` (written out in full)
   (check `lsblk` first: the card is a 7.4 GB removable disk in a USB reader).
   Before flashing over a used card, back up its /var/log into
   build/device-logs/<date>/. `make image` = system only (apps via the store).

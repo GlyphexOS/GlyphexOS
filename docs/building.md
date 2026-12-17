@@ -22,22 +22,20 @@
 ## Packages and the simulator
 
 ```bash
-make packages                      # build/packages/*.gxa (Atrium, Sketchpad, System Monitor)
+make packages                      # build/packages/*.gxa, the built-in ones
 make sim                           # build/sim/gxsim: run packages on the PC
 ```
 
-`make image` packs `packages/*` and installs them into `/home/reader/Homes`
-or `/home/reader/Apps` on the card. It also copies the EPUBs from the
-original card's user partition (`stock-firmware/user-partition/*.epub`) into
-`/home/reader/Books`. See [sdk/README.md](sdk/README.md).
+`make image` puts the built-in packages on the card. Apps come from the App Store.
+See [sdk/README.md](sdk/README.md).
 
 ## Flashing the card
 
 Put the microSD card in a USB card reader, find its device name (`lsblk`),
-then run (with the full path, from anywhere):
+then run from the repository:
 
 ```bash
-sudo /home/swight/Documents/GitHub/GlyphexOS/tools/flash-sd.sh /dev/sdX
+sudo tools/flash-sd.sh /dev/sdX
 ```
 
 The script refuses non-removable disks and the system disk, asks you to type
@@ -53,12 +51,11 @@ logs off first if you still need them (`/var/log/*.log`, `power.log`).
 3. The screen is cleared to white (INIT waveform), then the boot screen appears and
    fills in, one line per hardware component: `OK`, `WARN`, `FAIL` or `SKIP`.
 4. The front light briefly ramps warm, then cold (self test), then turns off.
-5. The **boot menu** appears. On the first boot after flashing it waits: tap
-   **Atrium** to start it. It becomes the default, and later boots start it
-   after a 3-second countdown (tap to stop). **Hardware status** shows the
-   bring-up screen with the **TOUCH TEST**; **Power off** switches off.
-6. Atrium: Library, Apps, Settings in the dock; battery and front light in
-   the top bar. Press the power button briefly to sleep and again to wake.
+5. On the first start the setup asks for the language, the light, your name and
+   Wi-Fi. After that the home screen comes up by itself. The **boot menu**, with the
+   hardware status and the touch test, is under *Settings › System*, and appears
+   when a home manager crashes.
+6. Press the power button briefly to sleep and again to wake.
 7. Hold the power button for 2 seconds to power off (clean shutdown, "Powered off"
    screen stays on the panel). If a home manager crashes, the boot menu comes
    back and shows the error.

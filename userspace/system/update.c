@@ -763,6 +763,19 @@ static const struct release *next_release(const struct release *r, int n, const 
     return best;
 }
 
+/* One line of the list. (Not ini_get: it empties what it does not find.) */
+static void release_line(struct release *e, const char *l)
+{
+    const struct { const char *key; char *out; size_t n; } f[] = {
+        { "min_version", e->min, sizeof(e->min) }, { "file", e->file, sizeof(e->file) }, { "url", e->url, sizeof(e->url) },
+        { "sha256", e->sha, sizeof(e->sha) }, { "notes", e->notes, sizeof(e->notes) },
+    };
+    char v[600];
+    if (ini_get(l, "size", v, sizeof(v))) e->size = strtoll(v, NULL, 10);
+    for (size_t i = 0; i < sizeof(f) / sizeof(f[0]); i++)
+        if (ini_get(l, f[i].key, v, sizeof(v))) { ksnprintf(f[i].out, f[i].n, "%s", v); return; }
+}
+
 /* 0 ok: info and file_* describe the next step. */
 static int plan_steps(bool each)
 {
@@ -781,12 +794,7 @@ static int plan_steps(bool each)
             if (e) ksnprintf(e->version, sizeof(e->version), "%.*s", (int)(end - l - 1), l + 1);
             continue;
         }
-        char v[32];
-        if (!e || *l == '#') continue;
-        if (ini_get(l, "size", v, sizeof(v))) e->size = strtoll(v, NULL, 10);
-        else if (ini_get(l, "min_version", e->min, sizeof(e->min)) || ini_get(l, "file", e->file, sizeof(e->file)) ||
-                 ini_get(l, "url", e->url, sizeof(e->url)) || ini_get(l, "sha256", e->sha, sizeof(e->sha)) ||
-                 ini_get(l, "notes", e->notes, sizeof(e->notes))) { }
+        if (e && *l != '#') release_line(e, l);
     }
     free(rq.body);
     int steps = 0;

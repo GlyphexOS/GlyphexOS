@@ -20,3 +20,8 @@
 
 # Python byte code
 __pycache__/
+
+# collected by tools/i18n.py
+template.pot
+# personal settings of the tools used to write this
+.claude/

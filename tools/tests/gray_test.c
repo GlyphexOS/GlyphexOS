@@ -20,6 +20,7 @@ void fb_damage(int x, int y, int w, int h) {}
 void fb_fill_rect(int x, int y, int w, int h, uint8_t g) {}
 void fb_rect(void) {}
 void ttf_ascent(void) {} void ttf_draw(void) {} void ttf_face_load(void) {} void ttf_face_unref(void) {}
+void ttf_fit(void) {} void shape_needed(void) {} void gxf_text_ellipsis(void) {} void gxf_text_wrap(void) {}
 void ttf_font(void) {} void ttf_has_any(void) {} void ttf_width(void) {}
 const void *pfont_table;
 void doc_set(char *d, size_t n, const char *s) { snprintf(d, n, "%s", s); }

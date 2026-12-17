@@ -7,7 +7,7 @@
  * touches the user's files - also when the power is cut after the commit
  * (finished by update_init() on the "next boot").
  *
- * Usage: update_test <rootfs.img> <disk.img> <expected-kernel.bin> [cut | download <ini> <gxu>]
+ * Usage: update_test <rootfs.img> <disk.img> <expected-kernel.bin> [cut | download <ini> <gxu> [<releases.ini>]]
  *
  * "download" starts with nothing downloaded and runs check -> download ->
  * install through the real tasks against a fake server, with the update
@@ -100,6 +100,8 @@ bool powermon_status(struct pm_status *st) { memset(st, 0, sizeof(*st)); st->val
 int host_task_run_sync;
 uint32_t host_uptime_ms = 3214;
 static bool test_online;
+const char *i18n_tr(const char *t) { return t; }
+static const char *served_releases;              /* several versions behind: the list of all releases */
 static const char *served_ini, *served_gxu;      /* "download" mode: what the fake server answers */
 bool https_online(void) { return test_online; }
 /* automatic checks (0.8): never due in this test */
@@ -131,6 +133,11 @@ int https_get(struct https_req *rq)
     size_t n;
     if (served_ini && ends_with(rq->url, "/glyphexos-update.ini") && !rq->to_file) {
         rq->body = host_file(served_ini, &n);
+        rq->body_len = n; rq->status = 200; rq->done = rq->total = (int64_t)n;
+        return rq->body ? 0 : -1;
+    }
+    if (served_releases && ends_with(rq->url, "/releases.ini") && !rq->to_file) {
+        rq->body = host_file(served_releases, &n);
         rq->body_len = n; rq->status = 200; rq->done = rq->total = (int64_t)n;
         return rq->body ? 0 : -1;
     }
@@ -196,6 +203,7 @@ int main(int argc, char **argv)
     update_test_cut_after_commit = argc > 4 && !strcmp(argv[4], "cut");
     bool download_mode = argc > 6 && !strcmp(argv[4], "download");
     if (download_mode) { served_ini = argv[5]; served_gxu = argv[6]; }
+    if (argc > 7) served_releases = argv[7];
 
     vfs_init();
     struct ext2_fs *fs;
@@ -230,6 +238,13 @@ int main(int argc, char **argv)
         update_get(&u);
         CHECK(u.state == UPD_AVAILABLE, "after the check: state %s (expected available) %s",
               update_state_name(u.state), u.error);
+        if (served_releases) {
+            /* 0.9.0 needs 0.8.0, which needs 0.7.0: this one comes first */
+            CHECK(!strcmp(u.latest, "0.7.0") && !strcmp(u.newest, "0.9.0") && u.steps == 3,
+                  "the way: next %s, newest %s, %d steps", u.latest, u.newest, u.steps);
+            update_start_chain();
+            CHECK(update_chain_running(), "going on by itself");
+        }
         CHECK(update_download() == 0, "download started");
         update_get(&u);
         CHECK(u.state == UPD_READY, "after the download: state %s (expected ready) %s",
@@ -256,6 +271,9 @@ int main(int argc, char **argv)
         fprintf(stderr, "--- power cut; next boot\n");
         update_test_cut_after_commit = 0;
         update_init();
+    }
+    if (served_releases) {
+        CHECK(update_chain_running() && file_is("/var/lib/glyphex/update/continue", "0.9.0"), "the next start goes on to 0.9.0");
     }
     /* system files */
     CHECK(file_is("/usr/lib/glyphex/lua/ui.lua", "new ui\n"), "ui.lua replaced");

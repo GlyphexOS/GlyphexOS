@@ -1,138 +1,148 @@
 # GlyphexOS
 
-**An operating system for the Kobo Clara HD e-reader, written from scratch.**
+**An operating system for the Kobo Clara HD, written from scratch.**
 
-GlyphexOS replaces the Kobo's stock software (Linux and Nickel) with its own
-system. It is not based on Linux: it is a small kernel built on
+GlyphexOS replaces everything the Kobo ships with. It is not Linux and not a
+skin over the stock software: it is a small kernel on top of
 [FreeRTOS](https://www.freertos.org) and [newlib](https://sourceware.org/newlib/),
-with every driver, the file system, the display engine and the user
-interface written for this one device. It feels like a Unix system to
-develop for (a file tree with `/dev` and `/proc`, file descriptors, `printf`),
-and apps are written in Lua with an optional native part in C.
+with its own drivers, file system, display engine and user interface, all for
+this one device. If you know Unix you will feel at home: there is one file
+tree, `/dev`, `/proc`, text files in `/etc` and logs in `/var/log`. Apps are
+written in Lua, with C where it has to be fast.
 
-> Status: **0.7.0 "harbor"**, under active development. It boots, reads
-> books, runs apps, does Wi-Fi, sleeps and updates itself, but it is young
-> software: keep a copy of your Kobo's original SD card.
+## Before you go on
+
+**This is made with AI.** Most of the code, and a good part of the
+documentation and translations, was written with Claude by Anthropic. I decide
+what gets built, run it on my own reader and send back what breaks. I made it
+largely for myself, because I wanted my Kobo to work this way, and I share it
+because somebody else might want that too. If you have a problem with AI, that
+is fine: simply don't use it.
+
+**It can go wrong.** It is young software that runs on one person's reader
+every day. Keep a full copy of your original SD card. With that copy you can
+always go back.
+
+**It only runs on the Kobo Clara HD** (model N249). No other Kobo will work.
 
 ## What it does
 
-- **Reading**: EPUB/KEPUB, MOBI/AZW3, FB2, PDF, CBZ/CBR, TXT, HTML, RTF and
-  images, with the bundled reading manager *Lectern*: fonts, margins,
-  hyphenation, highlights, notes, bookmarks, a dictionary, reading
-  statistics and a reading timer.
-- **The E Ink display driven directly**: the panel's own waveform, partial
-  and full refreshes chosen per update, ghosting tracked and cleaned.
-- **ComfortLight PRO**: brightness and colour temperature, down to very low
-  levels.
-- **Home screen** *Atrium*: library with covers and series, reading
-  progress, apps, and all settings.
-- **App Store** with GlyphexOS updates, and apps from the official
-  repository or any repository you add (Browser, Matrix chat, Bible,
-  Dictionary, Downloads, Notes, Text Editor, Sketchpad, Gallery, …).
-- **Updates over Wi-Fi**: a notification when a new version is out, and an
-  install that keeps your books, apps and settings and survives a power cut.
-- **Wi-Fi** (RTL8189FS, WPA2), **FTP** file access, **USB** mass storage
-  for copying books, **deep sleep** for long standby, touch, power button,
-  sleep cover, battery gauge and charging.
-- **Robust by design**: every boot leaves a log on the card; a crashing or
-  hanging app is stopped without taking the system down and can be reset;
-  a kernel panic writes a report and restarts.
+**Reading.** EPUB, KEPUB, MOBI/AZW3, FB2, PDF, CBZ/CBR, TXT, HTML and RTF.
+Fonts, margins, hyphenation, highlights, notes, bookmarks, dictionaries, a
+reading timer, and statistics that know how fast *you* read: time left is
+worked out from your words per minute, skipped pages do not count, and comics
+are counted separately.
 
-## Hardware
+**The library.** Covers side by side with what you are reading on top, or a
+list, a grid or shelves; series, collections, favourites. Switch off what you
+don't need.
 
-Kobo Clara HD (model **N249**, board E60K00): NXP i.MX6SLL, 512 MB RAM,
-6" 300 ppi E Ink Carta, internal microSD card. Details in
-[docs/hardware.md](docs/hardware.md). No other model is supported.
+**The screen.** The E Ink panel is driven directly with its own waveform.
+Every change picks the refresh that suits it, and ghosting is tracked and
+cleaned up. Warm and cold light go down to very low levels.
 
-## Installing
+**Updates over Wi-Fi.** For the system and for apps. Books, apps and settings
+stay, and a power cut in the middle does not leave you with half a system. If
+you are several versions behind, it can go through them one after the other.
 
-GlyphexOS runs from the Kobo's internal microSD card.
+**Many languages**, right-to-left ones too, where the whole screen is mirrored.
 
-1. Open the Kobo and take out the microSD card.
-2. **Make a full copy of it** on your computer. You need it: the image is
-   built from the card's own boot area (U-Boot, factory calibration and the
-   display waveform, which are specific to your device and not
-   redistributable), and it lets you go back to the stock software.
-3. Build the image (below) with your card copy in `stock-firmware/`, write
-   it with `tools/flash-sd.sh /dev/sdX`, put the card back.
-4. On the first start a short setup asks about the front light, your name
-   and Wi-Fi.
+**The rest.** Several people with a PIN or password and encrypted homes,
+alarms, files over USB or FTP, a WireGuard VPN for everything or only for the
+apps you choose, notifications, and weeks of standby.
 
-Later versions arrive over Wi-Fi (*App Store › Updates*). See
-[docs/building.md](docs/building.md) and [docs/updates.md](docs/updates.md).
+**Apps** come from the built-in App Store: a web browser, Matrix chat,
+Hardcover and AniList sync, feeds, a calendar, book catalogues and calibre
+servers, manga downloads, the Bible, the Quran, the Sefaria library,
+dictionaries, notes, a sketchpad, KDE Connect, chess, go and more. Their code
+is in [GlyphexOS/apps](https://github.com/GlyphexOS/apps).
 
-## Building
+## Installing it
 
-Needs `arm-none-eabi-gcc`, Python 3 with Pillow, `e2fsprogs` and a copy of
-the stock card (see [docs/building.md](docs/building.md)).
+GlyphexOS runs from the microSD card inside the Kobo.
+
+1. Open the case (it is only clipped) and take out the card.
+2. **Copy the whole card** to your computer. The image is built with parts of
+   it that belong to your reader and that nobody may hand out: the boot
+   loader, the factory calibration and the waveform of your panel.
+3. Put GlyphexOS on the card. [GlyphexOS Desktop](https://github.com/GlyphexOS/desktop)
+   does both, the copy and the installing, with a few clicks on Windows, macOS
+   and Linux, and also the way back to the original software. If you would
+   rather build the image yourself, read [docs/building.md](docs/building.md).
+4. Put the card back and switch on. A short setup asks for the language, the
+   light, your name, Wi-Fi and how far to charge the battery.
+
+After that, updates come over the air.
+
+## Building it
+
+You need `arm-none-eabi-gcc` with newlib, Python 3 with Pillow, `e2fsprogs`,
+and the copy of your card.
 
 ```bash
-make              # the kernel: build/glyphex.bin
-make packages     # all packages (.gxa) into build/packages
-make image        # the SD card image: build/glyphex-sdcard.img (the system; apps come from the App Store)
-make sim          # gxsim: run packages on a PC (docs/sdk/simulator.md)
-make test         # host tests (ext2 vs e2fsck, the updater with a power cut, ...)
-make release      # a system update + the App Store repository content
+make              # the kernel
+make image        # the card image, build/glyphex-sdcard.img
+make sim          # gxsim, runs apps and the whole interface on a PC
+make test         # the tests that run on a PC
 ```
+
+More in [docs/building.md](docs/building.md).
 
 ## Writing apps
 
-Apps are ZIP packages (`.gxa`) with a `manifest.ini`, Lua code and optional
-native libraries, and run in their own process with the `gx` API and the
-`ui` toolkit. Start with the [tutorial](docs/sdk/tutorial.md), the
-[Lua API](docs/sdk/lua-api.md) and [packages](docs/sdk/packages.md); test
-them on a PC with the [simulator](docs/sdk/simulator.md); publish them in
-your own [app repository](docs/sdk/app-repositories.md) that anyone can add
-to their App Store.
+An app is a zip file with a `manifest.ini`, some Lua and an icon. It runs in
+its own process, and `gxsim` runs it on your PC exactly as the reader would.
 
-## Repository layout
+```lua
+local ui = require("ui")
+local page = ui.View{ x = 0, y = 0, w = ui.W, h = ui.H, bg = ui.WHITE }
+page:add(ui.Label{ x = 40, y = 200, w = ui.W - 80, h = 60, text = "Hello" })
+ui.run{ root = page }
+```
 
-| Path | |
+Start with the [tutorial](docs/sdk/tutorial.md), then the
+[Lua API](docs/sdk/lua-api.md), the [toolkit](docs/sdk/ui-toolkit.md) and
+[translations](docs/sdk/translations.md). Publish apps in your own
+[repository](docs/sdk/app-repositories.md), which anyone can add to their App
+Store, or send a pull request to GlyphexOS/apps. Home screens and reading apps
+can be replaced the same way.
+
+## Where things are
+
+| | |
 |---|---|
-| `boot/` | startup code, vectors, linker script |
-| `kernel/` | FreeRTOS (vendored), MMU/caches/exceptions, core services, VFS, ext2, devfs, procfs |
-| `drivers/` | SoC (clocks, pins, GPIO), I2C, SD card, EPDC/PXP display, touch, front light, PMICs, USB, Wi-Fi |
-| `userspace/` | init, boot menu, runtime (processes, Lua API), documents, network (lwIP, FTP, HTTPS), system services (settings, packages, updates) |
-| `packages/` | Atrium, Lectern, Files, App Store, Setup (built in) and the apps |
-| `rootfs/` | skeleton of the root file system, the `ui` toolkit |
-| `tools/` | image and release builders, package tool, simulator, host tests |
-| `docs/` | hardware, building, display, power, Wi-Fi, updates, known issues; `docs/sdk/` for app developers |
-| `third_party/` | upstream libraries and fonts (see below) |
+| `boot/`, `kernel/` | start-up code, FreeRTOS, memory, files, logs |
+| `drivers/` | display, touch, light, power, SD card, USB, Wi-Fi |
+| `userspace/` | processes and the Lua API, documents, network, settings, updates |
+| `packages/` | what is built in: Atrium (home), Lectern (reading), the App Store, Setup |
+| `rootfs/` | the files of the system: toolkit, icons, translations |
+| `tools/` | image and release builders, the simulator, tests |
+| `docs/` | how it works; `docs/sdk/` is for app writers |
 
-## Credits and licences
+[docs/overview.md](docs/overview.md) is a tour of how the parts fit together, and
+[docs/known-issues.md](docs/known-issues.md) is an honest list of what does not work.
 
-GlyphexOS is free software under the **GNU General Public License v3**
-([LICENSE](LICENSE)).
+## Helping
 
-It stands on the work of others; each component keeps its own licence
-(details and versions in [third_party/README.md](third_party/README.md)):
+Bug reports are welcome. Attach `/var/log/latest.log` from the card: it says
+what the hardware did, line by line. Translations are easy to fix: they are
+plain text files, see [docs/sdk/translations.md](docs/sdk/translations.md). Most of them
+were made by a machine and will have silly mistakes.
 
-- [FreeRTOS](https://www.freertos.org) kernel — MIT
-- [newlib](https://sourceware.org/newlib/) C library — BSD-style licences
-- [Lua](https://www.lua.org) 5.4 — MIT
-- [lwIP](https://savannah.nongnu.org/projects/lwip/) TCP/IP stack — BSD 3-clause
-- [Mbed TLS](https://github.com/Mbed-TLS/mbedtls) — Apache 2.0
-- [QuickJS](https://bellard.org/quickjs/) JavaScript engine — MIT
-- [libolm](https://gitlab.matrix.org/matrix-org/olm) (Matrix encryption) — Apache 2.0
-- [libwebp](https://chromium.googlesource.com/webm/libwebp) — BSD 3-clause
-- [stb_image, stb_image_write, stb_truetype](https://github.com/nothings/stb) — public domain / MIT
-- [Noto](https://notofonts.github.io) and [Liberation](https://github.com/liberationfonts/liberation-fonts) fonts — SIL Open Font License 1.1
-- [WordNet 3.1](https://wordnet.princeton.edu) (the bundled English dictionary) — WordNet licence, © Princeton University
-- Mozilla's CA certificate bundle — MPL 2.0
-- Data the Bible app downloads: [eBible.org](https://ebible.org) public-domain
-  translations, cross references from [openbible.info](https://www.openbible.info) (CC BY),
-  Strong's dictionaries from [Open Scriptures](https://github.com/openscriptures/strongs) (CC BY-SA)
+## Licence and thanks
 
-The register-level knowledge comes from NXP's i.MX6SLL Reference Manual,
-the device tree and kernel sources of the stock Kobo firmware, and the
-mainline Linux kernel's drivers for these chips, which were read as
-documentation.
+GlyphexOS is free software under the [GNU GPL v3](LICENSE). It contains
+FreeRTOS, Lua, lwIP, Mbed TLS, HarfBuzz, SheenBidi, wireguard-lwip, libwebp, stb, the Noto
+and Liberation fonts and WordNet; versions and licences are in
+[third_party/README.md](third_party/README.md).
 
-**Not included, never redistributed**: the Kobo's U-Boot, factory
-calibration data, E Ink waveform and Wi-Fi firmware. They are copied from
-*your own* card when you build an image and never leave your computer;
-system updates contain only files built from this repository.
+What it knows about the hardware comes from NXP's i.MX6SLL manual, the device
+tree and kernel of the stock firmware, and the mainline Linux drivers, which
+were read as documentation.
 
-Kobo and Clara HD are trademarks of Rakuten Kobo Inc. GlyphexOS is an
-independent project, not affiliated with or endorsed by Rakuten Kobo, E Ink
-or NXP. Installing it is at your own risk.
+The Kobo's boot loader, calibration, waveform and Wi-Fi firmware are not in
+this repository and not in any release. They come from your own card and stay
+on your computer.
+
+Kobo and Clara are trademarks of Rakuten Kobo Inc. This project has nothing to
+do with Rakuten Kobo, E Ink or NXP. You install it at your own risk.

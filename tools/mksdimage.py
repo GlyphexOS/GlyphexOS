@@ -59,6 +59,12 @@ def stage_system(staging, kernel):
     shutil.copytree(REPO / "rootfs", staging, symlinks=True, dirs_exist_ok=True)
     for keep in staging.rglob(".keep"):
         keep.unlink()
+    locale = staging / "usr" / "share" / "glyphex" / "locale"
+    for f in sorted(locale.iterdir()) if locale.is_dir() else []:
+        if f.suffix == ".po":
+            f.write_bytes(gxpack.slim_po(f.read_bytes()))
+        else:
+            f.unlink()
     (staging / "boot").mkdir(exist_ok=True)
     shutil.copy(kernel, staging / "boot" / "glyphex.bin")
     # Book fonts (SIL OFL, third_party/fonts) with their licenses.

@@ -23,6 +23,11 @@ local D = {}
 
 D.MONTHS = { tr("January"), tr("February"), tr("March"), tr("April"), tr("May"), tr("June"), tr("July"), tr("August"),
              tr("September"), tr("October"), tr("November"), tr("December") }
+-- inside a date many languages write the name differently ("17 декабря", not "декабрь"); English does not
+D.MONTHS_DATE = { tr("{month}:January"), tr("{month}:February"), tr("{month}:March"), tr("{month}:April"),
+                  tr("{month}:May"), tr("{month}:June"), tr("{month}:July"), tr("{month}:August"),
+                  tr("{month}:September"), tr("{month}:October"), tr("{month}:November"), tr("{month}:December") }
+for i, v in ipairs(D.MONTHS_DATE) do D.MONTHS_DATE[i] = v:gsub("^{month}:", "") end
 D.MONTHS_SHORT = { tr("Jan"), tr("Feb"), tr("Mar"), tr("Apr"), tr("May "), tr("Jun"), tr("Jul"), tr("Aug"), tr("Sep"), tr("Oct"),
                    tr("Nov"), tr("Dec") }
 D.MONTHS_SHORT[5] = D.MONTHS_SHORT[5]:gsub("%s+$", "")
@@ -76,7 +81,7 @@ function D.text(t, style)
     t = { year = y, month = m, day = d }
   end
   local wd = D.weekday(D.days(t.year, t.month, t.day))
-  local v = { weekday = D.DAYS[wd + 1], wd = D.DAYS_SHORT[wd + 1], day = t.day, month = D.MONTHS[t.month], mon = D.MONTHS_SHORT[t.month],
+  local v = { weekday = D.DAYS[wd + 1], wd = D.DAYS_SHORT[wd + 1], day = t.day, month = (style == "month" and D.MONTHS or D.MONTHS_DATE)[t.month], mon = D.MONTHS_SHORT[t.month],
               year = t.year, num = string.format("%02d", t.month) }
   return (PATTERN[style or "medium"]:gsub("{(%a+)}", function(k) return tostring(v[k] or "") end))
 end

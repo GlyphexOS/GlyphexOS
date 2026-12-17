@@ -528,6 +528,11 @@ def collect(d):
             if many:
                 e["many"] = many
             e["ref"].append(f"{f.relative_to(base)}:{line}" if line else str(f.relative_to(base)))
+    # texts that reach tr() through a variable: names from data files, from C, ...
+    extra = loc / "extra.txt"
+    for t in extra.read_text().split("\n") if extra.exists() else []:
+        if t.strip() and not t.startswith("#"):
+            texts.setdefault(t, {"many": None, "ref": []})["ref"].append("locale/extra.txt")
     return texts, loc, name
 
 

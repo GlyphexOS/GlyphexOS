@@ -22,7 +22,7 @@ Conventions:
 | Function | Description |
 |---|---|
 | `gx.version` | system version string, e.g. `"0.2.0"` |
-| `gx.api` | API level (number), `7` (1: first release; 2: reading managers, `gx.doc`, `gx.reader`, TrueType fonts, time zones; 3 (0.8): `ui.set_fullscreen`, update notices; 4 (0.9): `gx.alarm`, `gx.users`, `gx.net.request`, `gx.time.zones`, `background = auto`; 5 (0.10): `gx.clipboard`; 6 (0.11): users' pictures, `gx.users.choose`/`lock_now`, `gx.system.screen`, `img:cover`/`fade`, `gx.screen.image_round`, the emoji and picture pickers, the configurable top bar; every app also gets the `wake` event when the reader wakes, background apps included; 7 (0.12): `gx.gray`) |
+| `gx.api` | API level (number), `8` (1: first release; 2: reading managers, `gx.doc`, `gx.reader`, TrueType fonts, time zones; 3 (0.8): `ui.set_fullscreen`, update notices; 4 (0.9): `gx.alarm`, `gx.users`, `gx.net.request`, `gx.time.zones`, `background = auto`; 5 (0.10): `gx.clipboard`; 6 (0.11): users' pictures, `gx.users.choose`/`lock_now`, `gx.system.screen`, `img:cover`/`fade`, `gx.screen.image_round`, the emoji and picture pickers, the configurable top bar; every app also gets the `wake` event when the reader wakes, background apps included; 7 (0.12): `gx.gray`; 8 (0.13): translations (`tr`, `trf`, `trn`, `gx.i18n`), text shaping and right-to-left, `gx.vpn`, headers in `gx.net.get` and of answers, the modules `http`, `flow`, `dates`, `game`) |
 | `gx.log(msg)` / `gx.warn(msg)` | write to the system log (`/var/log/latest.log`) with your package id as tag. `print()` also logs |
 | `gx.exit([result])` | end this process normally. The process below gets a `resume` event with `result` (string, ≤ 47 bytes) |
 | `gx.delay(ms)` | sleep without handling events (≤ 10 s; prefer timers) |
@@ -256,7 +256,7 @@ See [settings.md](settings.md) for every key and how to render them.
 
 A package can ship compiled C code as `lib/<name>.so`; `require("<name>")`
 loads it. See [native.md](native.md). The Browser's web engine is one:
-`require("web")`, see [web.md](web.md).
+`require("web")` (GlyphexOS/apps, docs/web.md).
 
 ## gx.books — the library
 
@@ -482,12 +482,41 @@ and [../encryption.md](../encryption.md).
 
 | | |
 |---|---|
-| `gx.net.get(url, [{ to = path, sha256 = hex, max = bytes }]) -> id` | download in the background (redirects, chunked, certificates checked). With `to` the body goes into that file (written as `<path>.part`, renamed when complete and, if `sha256` is given, only when it matches); without it the body is kept in memory (default max 2 MiB). An `async` event with `id` and `key = "net"` arrives when it ends |
+| `gx.net.get(url, [{ to = path, sha256 = hex, max = bytes, headers = { name = value } }]) -> id` | download in the background (redirects, chunked, certificates checked). With `to` the body goes into that file (written as `<path>.part`, renamed when complete and, if `sha256` is given, only when it matches); without it the body is kept in memory (default max 2 MiB). An `async` event with `id` and `key = "net"` arrives when it ends |
 | `gx.net.request{ url, [method], [headers = { name = value }], [body], [content_type], [max] } -> id` (0.9) | an API call in the background: any method (default `POST` with a body, `GET` without), your headers, a body (JSON by default). The answer's body is kept whatever its status, so error replies can be read; same `async` event and `gx.net.status(id)` as `get` |
-| `gx.net.status(id) -> { state = "running"\|"done"\|"failed", done, total, status, error, body }` | progress and the result (`body` for in-memory requests) |
+| `gx.net.status(id) -> { state = "running"\|"done"\|"failed", done, total, status, error, body, headers }` | progress and the result (`body` for in-memory requests; `headers` (API 8): the answer's header lines, up to 2 KB) |
 | `gx.net.cancel(id)`, `gx.net.forget(id)` | stop it / free it |
 | `gx.net.online()` | Wi-Fi connected with an address |
 | `gx.net.sha256(path)` | SHA-256 of a file (hex) |
+
+Most apps are better served by the **`http`** module (API 8), which turns this into callbacks,
+waits its turn when many requests are made, and reads JSON:
+
+```lua
+local http = require("http")
+http.json("https://api.example.org/books?" .. http.query{ q = "dune" }, function(data, err)
+  if not data then ui.toast(err) return end
+  ...
+end)
+http.post(url, { name = "value" }, { headers = { Authorization = token } }, function(answer, err, status) end)
+http.save(url, path, { low = true }, function(path, err) end, function(done, total) end)
+```
+
+`ui.run` feeds it; nothing else to do. Options: `headers`, `method`, `body`, `content_type`,
+`max` (bytes), `retry` (times), `low` (pictures: everything else goes first).
+
+## gx.i18n, tr, trf, trn (API 8)
+
+See [translations.md](translations.md). `gx.i18n`: `code` ("de"), `name`, `rtl`, `first_day`, `mirrored`,
+`translated`, `languages()`, `is_rtl(text)`.
+
+## gx.vpn (API 8)
+
+| | |
+|---|---|
+| `gx.vpn.status()` | `{ state, config, endpoint, ip, error, connected_s, here }`; `here`: whether this app goes through the tunnel |
+
+Changes send a `wifi` event with key `vpn`.
 
 ## gx.update — GlyphexOS updates (docs/updates.md)
 
