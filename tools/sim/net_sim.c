@@ -315,3 +315,24 @@ void powermon_live(struct pm_live *l)
 int wifi_background_on(void) { return -1; }
 void wifi_background_off(void) {}
 bool wifi_background(void) { return false; }
+
+
+/* ---- VPN: connects after a moment, like the device */
+#include <glyphex/vpn.h>
+static struct vpn_status vs;
+static char tunnels[8][48] = { "Example VPN" };
+static int ntunnels = 1;
+const char *vpn_state_name(enum vpn_state s) { static const char *const n[] = { "off", "connecting", "connected", "failed" }; return n[s]; }
+void vpn_get(struct vpn_status *o) { *o = vs; }
+int vpn_list(char names[][48], int max) { int n = ntunnels < max ? ntunnels : max; memcpy(names, tunnels, (size_t)n * 48); return n; }
+int vpn_import(const char *name, const char *text, size_t len, char *err, size_t n)
+{
+    (void)len;
+    if (!strstr(text, "PrivateKey")) { ksnprintf(err, n, "This is not a WireGuard file: it has no PrivateKey."); return -1; }
+    ksnprintf(tunnels[ntunnels++], 48, "%s", name);
+    return 0;
+}
+int vpn_remove(const char *name) { for (int i = 0; i < ntunnels; i++) if (!strcmp(tunnels[i], name)) { memmove(tunnels[i], tunnels[i + 1], (size_t)(ntunnels - i - 1) * 48); ntunnels--; } return 0; }
+int vpn_connect(char *err, size_t n) { (void)err; (void)n; vs.state = VPN_UP; vs.ip = 0x0A420002; ksnprintf(vs.config, 48, "%s", config_get("vpn.config", "")); ksnprintf(vs.endpoint, 64, "vpn.example.org:51820"); return 0; }
+void vpn_disconnect(void) { vs.state = VPN_OFF; }
+bool vpn_wanted_for(const char *id) { return strstr(config_get("vpn.apps", ""), id) != NULL; }

@@ -25,6 +25,11 @@
 #define configUSE_QUEUE_SETS                    0
 #define configENABLE_BACKWARD_COMPATIBILITY     0
 #define configNUM_THREAD_LOCAL_STORAGE_POINTERS 4
+/* Slot 3 is the package a task works for (userspace/net/vpn.c). A new task
+ * works for the same one as the task that starts it. */
+#define traceTASK_CREATE(pxNewTCB) \
+    do { if (pxCurrentTCB != NULL && pxCurrentTCB != (pxNewTCB)) \
+             (pxNewTCB)->pvThreadLocalStoragePointers[3] = pxCurrentTCB->pvThreadLocalStoragePointers[3]; } while (0)
 #define configUSE_NEWLIB_REENTRANT              1
 #define configSTACK_DEPTH_TYPE                  uint32_t
 #define configMESSAGE_BUFFER_LENGTH_TYPE        size_t

@@ -1,12 +1,13 @@
 # Host-side unit tests.
 REPO   := ../..
 CC     := cc
+PYTHON ?= python3
 CFLAGS := -std=gnu11 -O1 -g -Wall -Wextra -Wno-unused-parameter -fsanitize=address,undefined \
           -Ihostinc -I$(REPO)/include
 OUT    := $(REPO)/build/tests
 
-.PHONY: all ext2 qemu render policy tz wpa ftp wl_trace update nativetest crypt tps sleep gray
-all: ext2 render policy tz wpa ftp update crypt tps sleep gray
+.PHONY: wg all ext2 qemu render policy tz wpa ftp wl_trace update nativetest crypt tps sleep gray
+all: ext2 render policy tz wpa ftp update crypt tps sleep gray wg
 
 $(OUT)/ext2_test: ext2_test.c $(REPO)/kernel/vfs/ext2.c $(REPO)/kernel/vfs/vfs.c hostinc/glyphex/*.h
 	@mkdir -p $(OUT)
@@ -47,6 +48,15 @@ $(OUT)/tz_test: tz_test.c $(REPO)/userspace/system/timezone.c tzinc/glyphex/*.h
 
 tz: $(OUT)/tz_test
 	./tz_test.sh $(OUT)
+
+# WireGuard against a peer written from the protocol description (Python)
+WG := $(REPO)/third_party/wireguard-lwip
+$(OUT)/wg_test: wg_test.c $(WG)/wireguard.c
+	@mkdir -p $(OUT)
+	$(CC) -std=gnu11 -O1 -g -w -fsanitize=address,undefined -I$(REPO)/userspace/net/port -I$(REPO)/third_party/lwip/include -I$(WG) \
+	    wg_test.c $(WG)/wireguard.c $(WG)/crypto.c $(wildcard $(WG)/crypto/refc/*.c) -o $@
+wg: $(OUT)/wg_test
+	$(PYTHON) wg_test.py $(OUT)/wg_test
 
 # WPA2 cryptography against published vectors (userspace/net/crypto.c)
 $(OUT)/wpa_test: wpa_test.c $(REPO)/userspace/net/crypto.c

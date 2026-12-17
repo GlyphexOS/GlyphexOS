@@ -316,4 +316,5 @@ function C.screens.page(M, A)
   return rows, M.HEADER_H, tr("Screens")
 end
 
+C.item_row, C.note_row, C.button_row = item_row, note_row, button_row
 return C
