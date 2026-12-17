@@ -400,6 +400,7 @@ static uint32_t wait_until_ms;           /* pending 'wait' end */
 int luaopen_web(lua_State *L);           /* packages/browser/native/lapi_web.c */
 int luaopen_matrix(lua_State *L);        /* packages/matrix/native/lapi_matrix.c */
 int luaopen_dl(lua_State *L);            /* packages/downloads/native/lapi_dl.c */
+int luaopen_revcore(lua_State *L), luaopen_checkcore(lua_State *L), luaopen_gocore(lua_State *L);     /* games */
 int luaopen_comicconv(lua_State *L);     /* mangadl/native/conv.c */
 int luaopen_biblecore(lua_State *L);     /* packages/bible/native/bible.c */
 int luaopen_chesscore(lua_State *L);     /* chess/native/engine.c */
@@ -703,6 +704,12 @@ int main(int argc, char **argv)
     lua_setfield(L, -2, "matrix");
     lua_pushcfunction(L, luaopen_dl);
     lua_setfield(L, -2, "dl");
+    lua_pushcfunction(L, luaopen_revcore);
+    lua_setfield(L, -2, "revcore");
+    lua_pushcfunction(L, luaopen_checkcore);
+    lua_setfield(L, -2, "checkcore");
+    lua_pushcfunction(L, luaopen_gocore);
+    lua_setfield(L, -2, "gocore");
     lua_pushcfunction(L, luaopen_comicconv);
     lua_setfield(L, -2, "comicconv");
     lua_pushcfunction(L, luaopen_biblecore);
