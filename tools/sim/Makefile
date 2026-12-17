@@ -33,7 +33,7 @@ SRC  := sim.c net_sim.c https_sim.c $(REPO)/userspace/runtime/lapi_net.c $(REPO)
 CFLAGS := -std=gnu11 -O1 -g -w -DGLYPHEX_SIM -Iinc -I$(REPO)/include -I$(REPO)/third_party/lua \
           -I$(REPO)/third_party/stb -I$(REPO)/third_party/libwebp -I$(REPO)/userspace/runtime \
           -I$(REPO)/third_party/mbedtls/include -I$(REPO)/third_party/harfbuzz -I$(REPO)/third_party/sheenbidi/Headers $(APP_CFLAGS) -D_GNU_SOURCE $(MBEDTLS_CONFIG) -I$(REPO)/userspace/doc -DLUA_USE_POSIX
-LDFLAGS := -Wl,--wrap=open,--wrap=stat,--wrap=rename,--wrap=fopen,--wrap=mkdir,--wrap=unlink -lm -lpthread
+LDFLAGS := -Wl,--wrap=open,--wrap=stat,--wrap=rename,--wrap=fopen,--wrap=fopen64,--wrap=mkdir,--wrap=unlink -lm -lpthread
 
 $(OUT)/js_prelude.c: $(APPS)/src/browser/native/js_prelude.js $(APPS)/tools/js2c.py
 	@mkdir -p $(OUT)

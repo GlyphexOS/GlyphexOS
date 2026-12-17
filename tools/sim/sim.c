@@ -112,6 +112,8 @@ int __real_stat(const char *path, struct stat *st);
 int __wrap_stat(const char *path, struct stat *st) { char b[1024]; return __real_stat(P(path, b, sizeof(b)), st); }
 FILE *__real_fopen(const char *path, const char *mode);
 FILE *__wrap_fopen(const char *path, const char *mode) { char b[1024]; return __real_fopen(P(path, b, sizeof(b)), mode); }
+FILE *__real_fopen64(const char *path, const char *mode);
+FILE *__wrap_fopen64(const char *path, const char *mode) { char b[1024]; return __real_fopen64(P(path, b, sizeof(b)), mode); }
 int __real_mkdir(const char *path, mode_t mode);
 int __wrap_mkdir(const char *path, mode_t mode) { char b[1024]; return __real_mkdir(P(path, b, sizeof(b)), mode); }
 int __real_unlink(const char *path);
