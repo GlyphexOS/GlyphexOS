@@ -321,7 +321,7 @@ Available to every package, meaningful in packages of type `reader`
 
 | Function | Description |
 |---|---|
-| `gx.xml.parse(text)` | (X)HTML / XML → `{ tag = "#root", [i] = child }`, elements `{ tag, attr = {...}, [i] = child or text }` (lower-case local names; tolerant of HTML) |
+| `gx.xml.parse(text, [xml])` | (X)HTML / XML → `{ tag = "#root", [i] = child }`, elements `{ tag, attr = {...}, [i] = child or text }` (lower-case local names; tolerant of HTML). With `xml = true`, and for feeds (`rss`, `feed`, `rdf`, `opml`), HTML's rules such as empty `<link>` elements do not apply (API 8) |
 | `gx.xml.text(s)` | decode character entities |
 
 ## gx.system
