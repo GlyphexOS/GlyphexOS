@@ -43,6 +43,7 @@ struct ktm { int year, mon, mday, hour, min, sec, wday; };
 uint64_t ktm_to_unix(const struct ktm *t);
 void     unix_to_ktm(uint64_t secs, struct ktm *t);
 
+int32_t tick_check(void);        /* after sleep, interrupts off: is the next tick near? (kernel/core/sync.c) */
 /* FreeRTOS run-time stats hook. */
 uint64_t time_runtime_counter(void);
 

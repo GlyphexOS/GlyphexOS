@@ -26,6 +26,7 @@
 #define GPT_OCR1 0x10
 #define GPT_CNT  0x24
 #define TICK_US  (1000000u / configTICK_RATE_HZ)
+#define TICK_MARGIN_US 10
 
 extern void FreeRTOS_Tick_Handler(void);
 
@@ -62,18 +63,38 @@ void vConfigureTickInterrupt(void)
     writel(1, GPT_BASE + GPT_IR);                       /* OF1IE */
 }
 
+/* After sleep the counter may have gone on, stood still or started again:
+ * make sure the next tick is near. Interrupts off. Returns how far it was off
+ * in us, 0: fine (kernel/arch/suspend.c). */
+int32_t tick_check(void)
+{
+    if (time_source() != TS_GPT || (readl(GPT_BASE + GPT_SR) & 1)) return 0;
+    uint32_t left = readl(GPT_BASE + GPT_OCR1) - readl(GPT_BASE + GPT_CNT);
+    if (left != 0 && left <= TICK_US) return 0;
+    writel(readl(GPT_BASE + GPT_CNT) + TICK_US, GPT_BASE + GPT_OCR1);
+    writel(1, GPT_BASE + GPT_IR);
+    return left ? (int32_t)left : 1;
+}
+
 void vClearTickInterrupt(void)
 {
     if (time_source() != TS_GPT) {
         writel(1, SCU_BASE + PT_ISR);
         return;
     }
-    uint32_t next = readl(GPT_BASE + GPT_OCR1) + TICK_US;
-    uint32_t now = readl(GPT_BASE + GPT_CNT);
-    if ((int32_t)(next - now) <= 0)                     /* fell behind: resync */
-        next = now + TICK_US;
-    writel(next, GPT_BASE + GPT_OCR1);
+    /* The compare is "equal", not "past": when the counter slips by before the
+     * new value is in place, the next match is 2^32 us (71 minutes) away and
+     * everything stands still until then. So: take the flag back first (a
+     * match right after the write must not be wiped), never aim at the next
+     * few microseconds, and look again after writing. */
     writel(1, GPT_BASE + GPT_SR);
+    uint32_t next = readl(GPT_BASE + GPT_OCR1) + TICK_US;
+    for (;;) {
+        uint32_t now = readl(GPT_BASE + GPT_CNT);
+        if ((int32_t)(next - now) < TICK_MARGIN_US) next = now + TICK_US;      /* fell behind: resync */
+        writel(next, GPT_BASE + GPT_OCR1);
+        if ((int32_t)(next - readl(GPT_BASE + GPT_CNT)) > 0 || (readl(GPT_BASE + GPT_SR) & 1)) return;
+    }
 }
 
 bool sched_running(void)
