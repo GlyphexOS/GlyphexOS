@@ -114,9 +114,9 @@ app's own drawing starts below it (`gx.screen.set_viewport`).
 | `ui.topbar` | the bar view (screen coordinates), nil without one |
 | `ui.draw_unclipped(fn)` | run drawing code on the whole screen (outside the app's area) |
 
-Back in the bar goes one screen back and, on the first screen, closes the app. A
-`ui.Header` therefore shows no arrow of its own on the first screen; set `back = false`
-on screens that have no way back, and do not draw another arrow yourself.
+Back in the bar closes the app. A `ui.Header` therefore shows no arrow of its own on the
+app's first screen (it would do the same), only on screens pushed on top of it, where it goes
+one screen back. Do not draw another arrow yourself; `back = false` hides it.
 
 `ui.is_covered(view)` (0.13.1) tells whether a menu, dialog or other screen is over the
 view. Ask it before drawing something that arrives late (a picture that has loaded):

@@ -4,7 +4,7 @@ labels: [bug]
 body:
   - type: input
     id: version
-    attributes: { label: GlyphexOS version, placeholder: "0.13.1", description: "Settings › System" }
+    attributes: { label: GlyphexOS version, placeholder: "0.13.1", description: "Settings › About" }
     validations: { required: true }
   - type: textarea
     id: what
