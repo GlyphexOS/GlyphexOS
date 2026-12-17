@@ -15,6 +15,7 @@ share. This folder documents everything needed to do that.
 | [home-managers.md](home-managers.md) | Writing your own home screen; what the system expects from it |
 | [reading-managers.md](reading-managers.md) | Reading managers: how books are opened, the document engines, series, progress, writing your own |
 | [lectern.md](lectern.md) | The bundled reading manager, Lectern: features, typesetting, files |
+| [translations.md](translations.md) | Languages: marking texts, correcting translations, right-to-left screens |
 | [settings.md](settings.md) | The settings registry: every setting, its type, and how to add new ones |
 | [atrium.md](atrium.md) | How the bundled home manager, Atrium, is built (a worked example) |
 | [grayscale.md](grayscale.md) | `gx.gray`: turn colour pictures, and the pictures in books, gray |

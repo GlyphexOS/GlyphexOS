@@ -175,6 +175,29 @@ message on screen instead of drawing over it.
 | `ui.icon(name, size)`, `ui.draw_icon(name, x, y, w, h, size, gray)` | system icons from `/usr/share/glyphex/icons` (back, close, wifi, wifi_off, sun, bookmark, note, highlight, dictionary, search, star, pen, eraser, undo, redo, save, trash, plus, folder, lock, usb, computer, shift, backspace, enter …) |
 | `ui.duration_text(sec, with_seconds)`, `ui.hours_minutes(min)` | "1 h 02 min 33 s" |
 
+## Flowing text, dates, games (API 8)
+
+`require("flow")` sets paragraphs: bold, italics, links, pictures, any script, left to right
+or right to left, broken into lines and pages.
+
+| | |
+|---|---|
+| `flow.html(html, { size, family, image = fn(src), base })` | a piece of a web page or a book to blocks |
+| `flow.inline(html, { font, bold, italic, small })` | one paragraph of HTML to runs |
+| `flow.plain(html)` | its text |
+| `flow.screen{ title, blocks, actions, on_link }` | a screen to read it, with the usual header |
+| `flow.reader{ title, blocks, tools = fn(r), on_end = fn(d), on_hold, on_back }` | the whole screen like a page of a book: tap the sides to turn, the middle for a menu with your tools and a page slider; `r:set(title, blocks, page)` shows something else |
+| `flow.View{ x, y, w, h, blocks }` | the same as a part of your screen |
+
+A block: `{ text or runs, font, gray, align, indent, before, after, leading, keep, rule, img, rtl, data }`.
+`flow.layout` and `flow.paginate` give lines and pages if you want to draw yourself.
+
+`require("dates")`: `text(day or table, "long"|"day"|"medium"|"short"|"month")`, `days(y, m, d)`,
+`civil(days)`, `weekday`, `month_days`, `today`, `first_day`, `ago(utc)`, names of months and days.
+
+`require("game")`: `game.state(defaults)` (a table that is kept, `:save()`), `game.setup{…}` (the "new
+game" page), `game.bar`, `game.think(fn)`, `game.count` and `game.record` (wins and losses), `game.over`.
+
 ## Helpers
 
 `ui.size_text(bytes)` → "1.5 MB" · `ui.draw_battery(x, y, w, h, percent, charging)`.

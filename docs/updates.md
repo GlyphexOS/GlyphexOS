@@ -101,13 +101,38 @@ task) → maybe download → Wi-Fi off again. Going to sleep stops it. A sleepin
 reader never checks (deep sleep wakes only for the power button and the
 cover). The first check after power-on comes about 90 s after the start.
 
+After sleep the check waits until Wi-Fi is connected again, and it also runs
+while the lock screen is up. New notifications are counted there.
+
+## Several versions behind
+
+`update.path` decides what happens on a reader that missed releases:
+
+- `newest` (the default) goes straight to the latest version.
+- `each` installs every version in between, one after the other. Between the steps the
+  reader restarts and goes on by itself; the update screen shows the steps and can stop
+  after the current one.
+
+The list of versions is `releases.ini` in the root of this repository, written by
+`tools/mkrelease.py` (version, address, size, checksum, and `needs =` when a version
+cannot be skipped: a step that is needed is taken even with `newest`). It has to be
+committed and pushed with every release. The plan survives restarts in
+`/var/lib/glyphex/update/continue`.
+
+## New apps
+
+With `update.new_apps` on (the default) the check also looks whether the App Store got
+an app that was not there before, and says so once. The known ids are in
+`/var/lib/glyphex/update/known-apps`; a reader that just got a new source is not told about
+everything in it.
+
 ## What's new
 
-The system ships the release notes of every version in
+The system ships its release notes in
 `/usr/share/glyphex/release-notes/<version>.md`. After an update the first
 start writes `/var/lib/glyphex/update/whats-new` (`from`, `to`); the home
-manager shows the notes of every version after `from` (`ui.check_whats_new`,
-`rootfs/usr/lib/glyphex/lua/ui_whatsnew.lua`) and marks it seen. The
+manager shows the notes of the version that was installed (`ui.check_whats_new`,
+`rootfs/usr/lib/glyphex/lua/ui_whatsnew.lua`) and marks them seen. The
 notification "GlyphexOS was updated to …" opens the same screen.
 
 ## Notices
@@ -149,10 +174,12 @@ card on the home screen.
 ## Making a release
 
 ```bash
-# 1. version: include/glyphex/kernel.h (GLYPHEX_VERSION, GLYPHEX_CODENAME), rootfs/etc/os-release
+# 1. version: include/glyphex/kernel.h (GLYPHEX_VERSION), rootfs/etc/os-release
 # 2. notes: docs/release-notes/<version>.md (first paragraph = the text devices show;
-#    optional <!-- importance / backup / notice --> comment, see above)
+#    optional <!-- importance / backup / notice --> comment, see above). Only the system and the
+#    built-in packages: apps have their own notes in the App Store (changes = in their manifest)
 make release
+# 3. commit releases.ini with it
 ```
 
 `build/release/` then has `glyphexos-<version>.gxu`, `glyphexos-update.ini`

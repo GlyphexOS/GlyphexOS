@@ -43,7 +43,7 @@ except this README is excluded by the repo's `.gitignore`, so it never gets push
 Root-only content (the raw boot area with the waveform, kernel and U-Boot, plus `/dev` nodes, SSH host keys
 and `antiword`) is captured as bit-exact images by running:
 
-    sudo /home/swight/Documents/GitHub/GlyphexOS/tools/dump-stock-raw.sh /dev/sda
+    sudo tools/dump-stock-raw.sh /dev/sda
 
 This produces `boot-area.img`, `rootfs.img`, `ntxrecovery.img`, `full-card.img`, `partition-table.sfdisk`
 and `raw/SHA256SUMS`. The script only reads from the card.

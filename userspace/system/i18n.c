@@ -3,6 +3,7 @@
  */
 #define LOG_TAG "i18n"
 #include <glyphex/i18n.h>
+#include <glyphex/paths.h>
 #include <glyphex/settings.h>
 #include <glyphex/config.h>
 #include <glyphex/vfs.h>
@@ -203,7 +204,17 @@ void i18n_load_system(void)
         size_t max = 2u << 20;
         char *b = malloc(max);
         ssize_t n = b ? vfs_read_file(path, b, max) : -1;
-        if (n > 0) c = i18n_parse(b, (size_t)n);
+        if (n > 0) {
+            /* the reader's own corrections come after: the last translation of a text wins */
+            char own[128];
+            ksnprintf(own, sizeof(own), "%s/.config/glyphex/locale/%s.po", gx_home(), l->code);
+            if ((size_t)n + 2 < max) {
+                b[n] = '\n';
+                ssize_t k = vfs_read_file(own, b + n + 1, max - (size_t)n - 1);
+                if (k > 0) { LOGI("%s: corrections from %s", l->english, own); n += k + 1; }
+            }
+            c = i18n_parse(b, (size_t)n);
+        }
         free(b);
         if (c) LOGI("%s: %lu texts", l->english, (unsigned long)c->n);
         else LOGW("%s: no texts in %s (%ld)", l->english, path, (long)n);

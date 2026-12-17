@@ -22,10 +22,18 @@ qemu:
 # Host render of the boot screen and the power-off screen (layout and font
 # check): writes build/tests/bootscreen.pgm and poweroff.pgm.
 RENDER_SRC := render_test.c $(REPO)/userspace/ui/fb.c $(REPO)/userspace/ui/bootscreen.c \
-              $(REPO)/kernel/core/hwstatus.c $(REPO)/kernel/core/kprintf.c $(REPO)/build/gen/font_data.c
-$(OUT)/render_test: $(RENDER_SRC) hostinc/*.h hostinc/glyphex/*.h
+              $(REPO)/kernel/core/hwstatus.c $(REPO)/kernel/core/kprintf.c $(REPO)/build/gen/font_data.c \
+              $(REPO)/userspace/lib/gfx.c $(REPO)/userspace/lib/ttf.c $(REPO)/userspace/lib/shape.c
+WEBP_SRC := $(wildcard $(REPO)/third_party/libwebp/src/dec/*.c $(REPO)/third_party/libwebp/src/dsp/*.c $(REPO)/third_party/libwebp/src/utils/*.c)
+# text shaping, as the simulator builds it
+SHAPE_OBJ := $(REPO)/build/sim/harfbuzz.o $(REPO)/build/sim/sheenbidi.o
+$(SHAPE_OBJ):
+	$(MAKE) -C $(REPO)/tools/sim $(REPO)/build/sim/$(notdir $@)
+$(OUT)/render_test: $(RENDER_SRC) $(SHAPE_OBJ) hostinc/*.h hostinc/glyphex/*.h
 	@mkdir -p $(OUT)
-	$(CC) -std=gnu11 -O1 -g -w -Ihostinc -I$(REPO)/include $(RENDER_SRC) -o $@
+	$(CC) -std=gnu11 -O1 -g -w -Ihostinc -I$(REPO)/include -I$(REPO)/third_party/stb -I$(REPO)/third_party/libwebp \
+	    -I$(REPO)/third_party/harfbuzz -I$(REPO)/third_party/sheenbidi/Headers -ffunction-sections -fdata-sections -Wl,--gc-sections \
+	    $(RENDER_SRC) $(WEBP_SRC) $(SHAPE_OBJ) -lstdc++ -lm -o $@
 
 render: $(OUT)/render_test
 	$(OUT)/render_test $(OUT)/bootscreen.pgm 2>/dev/null
@@ -155,7 +163,6 @@ sleep: $(OUT)/sleep_test
 	$(OUT)/sleep_test
 
 # The gray converter: pictures and books, checked with Pillow and zipfile.
-WEBP_SRC := $(wildcard $(REPO)/third_party/libwebp/src/dec/*.c $(REPO)/third_party/libwebp/src/dsp/*.c $(REPO)/third_party/libwebp/src/utils/*.c)
 GRAY_SRC := gray_test.c $(REPO)/userspace/lib/grayscale.c $(REPO)/userspace/lib/jpegwrite.c $(REPO)/userspace/lib/zip.c \
             $(REPO)/userspace/lib/gfx.c $(REPO)/userspace/lib/pngwrite.c $(REPO)/userspace/doc/doc_cbr.c $(REPO)/kernel/core/kprintf.c
 $(OUT)/gray_test: $(GRAY_SRC) $(REPO)/include/glyphex/grayscale.h

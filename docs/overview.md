@@ -1,42 +1,63 @@
-# Ordered Overview — Building GlyphexOS to Stock-Equivalent Capability
+# How GlyphexOS is put together
 
-Status after 0.1.0 "bring-up": items 1, 3, 4 and 5 done; 6 and 7 implemented and
-awaiting the first hardware run; 8 and 9 started (detection only). See
-`docs/known-issues.md`.
+A tour for people who want to find their way around the code.
 
-This is the high-level sequence of work required to reach a fully functioning system with the same core capabilities as the stock Kobo OS. Do the items in order. Each major item should produce something you can verify before moving on.
+## From the power button to the library
 
-1. **Backup and extract waveform**  
-   Open the device, image the original microSD completely, and extract the length-prefixed E-Ink waveform from the unpartitioned area. Store it and document the exact offset and format. Keep a working original card as fallback.
+1. The **boot loader** of the stock firmware (U-Boot, sector 2 of the card) starts
+   as always. It reads 4.5 MiB from sector 2048 and jumps there. In the stock
+   firmware that is Linux; here it is the GlyphexOS kernel, wrapped as an ARM
+   zImage.
+2. **`boot/`** sets up the stack, the MMU and the caches and calls `kmain`.
+3. **`kernel/core`** starts the clock, the log, the SD card and the file system, then
+   every driver in turn. Each one writes what it found to the log, and from
+   the first lines on the log is also written straight to the card, so a
+   hang still leaves a trace.
+4. **`userspace/init.c`** shows the boot menu or the lock screen and starts the
+   home manager. From then on everything you see is drawn by packages written
+   in Lua; the system itself only draws the boot menu, the lock screen, the
+   update screen and the messages while it goes to sleep.
 
-2. **Serial console**  
-   Connect to the UART pads (115200 8N1) and confirm you can see U-Boot output. This is required for all early bring-up and recovery.
+## The parts
 
-3. **Bootloader**  
-   Use or port U-Boot (pragmatic choice) so it can load a FreeRTOS kernel image, a simple hardware description, and the waveform into RAM.
+**Kernel.** FreeRTOS schedules tasks; newlib is the C library. Between them and the
+rest sits a small VFS with mount points: ext2 on the card, `/dev`, `/proc`.
+Programs use `open`, `read`, `printf`, `errno` as they would anywhere.
 
-4. **Minimal FreeRTOS kernel**  
-   Port FreeRTOS to the i.MX6SLL Cortex-A9. Bring up vector table, MMU (or early identity mapping), UART, timer, and basic GPIO. Print a message over serial.
+**Display** (`drivers/epdc`, [display-refresh.md](display-refresh.md)). The panel needs a
+waveform: tables that say which voltages to apply, frame by frame, to get a
+pixel from one gray to another at a given temperature. They are made for each
+batch of panels and come from your own card. A refresh policy looks at what
+changed and chooses between fast black-and-white updates, gray ones and
+full flashes, and keeps count of the ghosting that builds up.
 
-5. **Core HAL**  
-   Implement pinmux, GPIO, I2C, SDHC/MMC, interrupt controller (GIC), and the clocks needed by the peripherals. Add a simple memory allocator on top of Newlib. Confirm you can read files from the microSD and talk over I2C.
+**Power** ([power.md](power.md)). While you read, the processor stops between page
+turns. When the reader sleeps, the memory refreshes itself and nearly everything
+else loses power. The clock chip can wake it for an alarm.
 
-6. **EPDC display driver**  
-   The hardest and most important piece. Initialize the EPDC, load the waveform, implement full and partial updates with the correct modes (GC16, A2, DU, etc.), and provide a clean framebuffer / damage-region interface. Verify image quality against stock.
+**Wi-Fi** ([wifi.md](wifi.md)). A driver for the RTL8189FS and an 802.11 station with WPA2
+written for it, lwIP for TCP/IP, Mbed TLS for encryption, and a WireGuard tunnel
+([vpn.md](vpn.md)).
 
-7. **Input and front light**  
-   Cypress Cyttsp5 touch driver (I2C + IRQ). Front-light driver for independent cold/warm control with smooth low-level brightness. Power button and Hall sensor.
+**Processes** ([sdk/architecture.md](sdk/architecture.md)). Every app is a Lua state with
+its own memory limit, event queue and task. An app that crashes or hangs is
+stopped and the one below it comes back. Compiled code in a package is loaded
+like a shared library ([sdk/native.md](sdk/native.md)).
 
-8. **Power management**  
-   PMIC support for both board revisions, battery reading, and a proper suspend/resume path that reaches deep sleep. Target multi-week standby with front light and Wi-Fi off.
+**Documents.** `userspace/doc` opens the formats and hands out chapters or rendered pages.
+What they look like is up to the reading manager.
 
-9. **Storage, USB, and Wi-Fi**  
-   Robust filesystem on the internal microSD. USB gadget for file transfer. Wi-Fi driver + firmware + minimal networking stack.
+**Text.** HarfBuzz shapes it and SheenBidi orders it, so Arabic, Hebrew or
+Hindi come out right everywhere. Missing characters come from the Noto fonts.
 
-10. **Userspace e-reader and application API**  
-    Library browser, EPUB/PDF/MOBI/CBZ/TXT/HTML rendering, font engine suitable for 300 ppi, optimized partial page turns, front-light UI, settings, and a clean API so others can write apps. Keep the memory footprint reasonable for 512 MB.
+**Built-in packages.** Atrium is the home screen, Lectern the reading app; the App
+Store and the first-start setup complete the set. They use the same API as
+everything else and can be replaced.
 
-11. **Packaging and recovery**  
-    Produce a single flashable microSD image. Add a recovery mechanism (serial or on-screen). Document the flashing procedure. Stress-test suspend/resume, long reading sessions, and low battery.
+## Working on it
 
-Once all of the above are working, GlyphexOS has the same core capabilities as the stock Kobo OS (and can be extended further via the application API).
+Most of the interface can be developed on a PC with the simulator
+([sdk/simulator.md](sdk/simulator.md)), which runs the same code with the hardware
+replaced. The kernel also boots in QEMU far enough to test the file system,
+crashes and the way into sleep. What is left needs the reader, and the log on
+the card: [building.md](building.md) explains where to look.
