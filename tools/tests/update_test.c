@@ -95,7 +95,8 @@ int notify_clear_action(const char *app, const char *action)
 void session_broadcast(const struct gx_event *ev) { (void)ev; }
 const struct package *packages_find(const char *id) { (void)id; return NULL; }
 const char *gx_home(void) { return "/home/reader"; }
-bool proc_is_running(const char *pkg_id) { (void)pkg_id; return false; }
+bool proc_is_open(const char *pkg_id) { (void)pkg_id; return false; }
+void runtime_packages_changed_later(void) {}
 bool powermon_status(struct pm_status *st) { memset(st, 0, sizeof(*st)); st->valid = true; st->percent = 80; return true; }
 int host_task_run_sync;
 uint32_t host_uptime_ms = 3214;

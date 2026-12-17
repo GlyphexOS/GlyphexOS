@@ -42,6 +42,17 @@ void bootscreen_update_battery(void);     /* redraw the battery indicator (EV_BA
 void touchtest_run(void);
 
 /* Full-screen messages */
+/* starting without flashing (userspace/ui/splash.c) */
+void ui_draw_logo(int x, int y, int size, uint8_t ink, uint8_t paper);
+void splash_draw(void);
+void splash_progress(int pct);
+void splash_end(void);
+bool splash_shown(void);
+void panel_state_save(void);
+bool panel_state_restore(void);
+size_t panel_pack(const uint8_t *img, size_t n, uint8_t *out, size_t room);
+bool panel_unpack(const uint8_t *in, size_t len, uint8_t *img, size_t n);
+
 void ui_message(const char *title, const char *line1, const char *line2);   /* waits until shown */
 
 #endif

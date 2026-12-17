@@ -288,6 +288,15 @@ void fb_load_policy_config(void)
          config_get_int("display.power_off_delay_ms", 1000));
 }
 
+static volatile bool calm;
+void fb_set_calm(bool on)
+{
+    if (calm == on) return;
+    calm = on;
+    LOGD("%s", on ? "calm: no flashing refreshes" : "flashing refreshes allowed again");
+}
+bool fb_calm(void) { return calm; }
+
 /* How much an update ghosts compared with GL16, in tenths. */
 static uint32_t role_weight(enum wf_role r)
 {
@@ -315,6 +324,8 @@ static int do_refresh(int kind, int x0, int y0, int x1, int y1)
     enum wf_role role = WF_GC16;
     bool full = false;
     const char *why = "";
+    if (calm && kind == FB_FULL) { kind = FB_TEXT; x0 = 0; y0 = 0; x1 = EPD_WIDTH - 1; y1 = EPD_HEIGHT - 1; }
+    if (calm && kind == FB_CLEAN) kind = FB_TEXT;
     if (kind == FB_FULL) {
         x0 = 0; y0 = 0; x1 = EPD_WIDTH - 1; y1 = EPD_HEIGHT - 1;
         role = WF_GC16;
@@ -346,7 +357,7 @@ static int do_refresh(int kind, int x0, int y0, int x1, int y1)
         }
         if (kind == FB_TEXT) {
             role = pol.text_role;
-            if (pol.full_every > 0 &&
+            if (pol.full_every > 0 && !calm &&
                 (ghost.debt >= (uint32_t)pol.full_every * 1000u || ghost.partials >= (uint32_t)pol.full_every * 10u)) {
                 /* Clean the ghosting: flashing GC16 over everything touched since
                  * the last full refresh, plus this update. */

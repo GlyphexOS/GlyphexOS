@@ -68,7 +68,7 @@ local prefs = {
   sort = "recent",
   section = "all",        -- all | books | comics | favourites | reading | unread | finished | col:<name>
   group_series = true,
-  show_progress = true,
+  progress = "both",       -- both | percent | under | bar | off: how far a book is read
   show_meta = true,
   last_flat = "list",     -- the list/grid layout a shelf title opens
 }
@@ -105,6 +105,7 @@ local function load_conf()
   if not ok or type(t) ~= "table" then gx.warn("library.lua is damaged: defaults used"); return end
   local p = t.prefs or {}
   for k, v in pairs(p) do if prefs[k] ~= nil and type(v) == type(prefs[k]) then prefs[k] = v end end
+  if p.show_progress == false and not p.progress then prefs.progress = "off" end    -- until 0.13: bar or nothing
   if not p.v then prefs.view, prefs.v = "covers", 2 end          -- from 0.12: the new layout once
   local secs = {}
   for _, s in ipairs(type(p.sections) == "table" and p.sections or prefs.sections) do
@@ -196,8 +197,12 @@ local function key_of(it) return it.kind == "series" and ("series:" .. it.s.name
 
 local function series_item(s)
   local newest = 0
-  for _, b in ipairs(s.books) do if (b.mtime or 0) > newest then newest = b.mtime end end
-  local prog = s.finished / math.max(1, s.count)
+  local read = 0
+  for _, b in ipairs(s.books) do
+    if (b.mtime or 0) > newest then newest = b.mtime end
+    read = read + (b.status == "finished" and 1 or math.min(1, b.progress or 0))
+  end
+  local prog = read / math.max(1, s.count)                  -- the book being read counts with its part
   return { kind = "series", s = s, title = s.name, author = s.author or "", recent = s.last_read or 0, added = newest,
            progress = prog, status = s.finished == s.count and "finished" or s.started > 0 and "reading" or "new" }
 end
@@ -356,12 +361,61 @@ local function progress_bar(x, y, w, frac)
   if frac > 0 then S.rrect(x, y, math.max(10, math.floor(w * math.min(1, frac))), 10, 5, ui.BLACK) end
 end
 
+local function percent(frac)
+  local p = math.floor((frac or 0) * 100 + 0.5)
+  return math.max(0, math.min(100, p)) .. "%"
+end
+
+-- How far a book is read, on its cover (the style the user chose).
+--   both     a white strip along the bottom edge: the bar, and the number at its end
+--   percent  the number alone in the corner      bar  the bar alone
+local function cover_progress(x, y, w, h, frac)
+  local style = prefs.progress
+  if style == "off" then return end
+  if style == "bar" then
+    S.fill(x, y + h - 12, w, 12, ui.WHITE)
+    S.rect(x, y + h - 12, w, 12, 2, ui.BLACK)
+    S.fill(x, y + h - 12, math.max(8, math.floor(w * math.min(1, frac))), 12, ui.BLACK)
+    return
+  end
+  local f = ui.font(w >= 150 and 22 or 18, true)
+  local t = percent(frac)
+  local sh = f:height() + 2
+  if style == "both" and w >= 110 then
+    local tw = f:width("100%") + 10
+    S.fill(x, y + h - sh, w, sh, ui.WHITE)
+    S.rect(x, y + h - sh, w, sh, 1, ui.GRAY)
+    local bx, bw = x + 8, w - tw - 16
+    local by = y + h - sh + (sh - 10) // 2
+    S.rrect(bx, by, bw, 10, 5, ui.LIGHT)
+    if frac > 0 then S.rrect(bx, by, math.max(10, math.floor(bw * math.min(1, frac))), 10, 5, ui.BLACK) end
+    S.text(x + w - 8 - f:width(t), y + h - sh + 1, t, f, ui.BLACK)
+  else
+    local tw = f:width(t) + 20
+    S.rrect(x + w - tw - 5, y + h - sh - 5, tw + 2, sh + 2, (sh + 2) // 2, ui.WHITE)
+    S.rrect(x + w - tw - 4, y + h - sh - 4, tw, sh, sh // 2, ui.BLACK)
+    S.text(x + w - tw - 4 + 10, y + h - sh - 3, t, f, ui.WHITE)
+  end
+end
+
+-- The same beside the status line of a list row: the bar, the number, or both.
+local function row_progress(x, y, w, frac)
+  local style = prefs.progress
+  if style == "off" then return end
+  if style == "bar" then progress_bar(x, y, w, frac) return end
+  local f = ui.font(22, true)
+  local t = percent(frac)
+  local tx = x
+  if style == "both" then progress_bar(x, y, w, frac); tx = x + w + 14 end
+  S.text(tx, y + 5 - f:height() // 2, t, f, ui.BLACK)
+end
+
 local function status_text(b)
   if b.status == "finished" then return trf("Finished%s", (ago(b.last_read) and (" · " .. ago(b.last_read)) or "")) end
   if b.status == "reading" then
     local p = math.floor((b.progress or 0) * 100 + 0.5)
     local t = trf("%s%% read", p)
-    if b.pages and b.pages > 0 and b.kind == "comic" then t = trf("Page %s of %s", b.page, b.pages) end
+    if b.pages and b.pages > 0 and b.kind == "comic" then t = trf("Page %s of %s", b.page, b.pages) .. " · " .. p .. "%" end
     if ago(b.last_read) then t = t .. " · " .. ago(b.last_read) end
     return t
   end
@@ -408,7 +462,7 @@ local function draw_book_row(b, x, y, w, h, pressed, with_number, redraw)
   end
   local st = status_text(b)
   local sy = y + h - (small and 16 or 30) - fm:height()
-  if prefs.show_progress and b.status == "reading" and not small then progress_bar(tx, sy - 18, math.min(260, tw), b.progress or 0) end
+  if b.status == "reading" and not small then row_progress(tx, sy - 18, math.min(260, tw), b.progress or 0) end
   if b.status == "finished" then
     check(tx + 12, sy + fm:height() // 2, 12)
     S.text(tx + 32, sy, st, fm, ui.DARK)
@@ -451,7 +505,7 @@ local function draw_series_row(s, x, y, w, h, pressed, redraw)
   if prefs.show_meta and s.author and s.author ~= "" and s.kind ~= "comic" then line = s.author .. " · " .. line end
   S.text_ellipsis(tx, ty, line, fa, tw, ui.DARK)
   local sy = y + h - (small and 16 or 30) - fm:height()
-  if prefs.show_progress and s.started > 0 and not small then progress_bar(tx, sy - 18, math.min(260, tw), s.finished / math.max(1, s.count)) end
+  if s.started > 0 and not small then row_progress(tx, sy - 18, math.min(260, tw), series_item(s).progress) end
   S.text_ellipsis(tx, sy, series_status(s), fm, tw, ui.DARK)
 end
 
@@ -497,9 +551,7 @@ local function draw_grid_cell(it, x, y, w, h, pressed, redraw)
   if it.kind == "series" then draw_stack(it.s, cx, cy + 6, cov_w, cov_h - 6, redraw)
   else draw_cover(it.b.path, it.b.title, cx, cy, cov_w, cov_h, it.b.has_cover, redraw) end
   -- progress along the cover's bottom edge
-  if prefs.show_progress and it.status == "reading" then
-    S.fill(cx, cy + cov_h - 10, cov_w, 10, ui.WHITE)
-    S.fill(cx, cy + cov_h - 10, math.max(6, math.floor(cov_w * math.min(1, it.progress))), 10, ui.BLACK)
+  if it.status == "reading" then cover_progress(cx, cy, cov_w, cov_h, it.progress)
   elseif it.status == "finished" then
     check(cx + cov_w - 22, cy + cov_h - 22, 18)
   end
@@ -555,10 +607,7 @@ local function draw_shelf(sh, x, y, w, h, redraw)
     local cx = x + m + (i - 1) * (sz.w + gap)
     if it.kind == "series" then draw_stack(it.s, cx, cy + 6, sz.w, sz.h - 6, redraw)
     else draw_cover(it.b.path, it.b.title, cx, cy, sz.w, sz.h, it.b.has_cover, redraw) end
-    if prefs.show_progress and it.status == "reading" then
-      S.fill(cx, cy + sz.h - 8, sz.w, 8, ui.WHITE)
-      S.fill(cx, cy + sz.h - 8, math.max(6, math.floor(sz.w * it.progress)), 8, ui.BLACK)
-    end
+    if it.status == "reading" then cover_progress(cx, cy, sz.w, sz.h, it.progress) end
     sh.cells[i] = { x = cx, w = sz.w, it = it }
   end
   S.fill(x + m, y + h - 2, w - 2 * m, 1, ui.LIGHT)
@@ -588,7 +637,9 @@ local function load_covers()
     while e do
       if covers[e.key] == nil then
         covers[e.key] = gx.image.cover(e.path, e.w, e.h) or false
-        if covers[e.key] and A.content.children[1] == M.view then
+        -- not while another screen (What's new, a menu, the view options) is on top:
+        -- closing it draws the library with the covers that are here by then
+        if covers[e.key] and A.content.children[1] == M.view and not ui.is_covered(M.view) then
           for _, r in ipairs(e.redraws) do r() end
           cover_queue = {}                         -- redraws ask again for covers already queued
           shown = true
@@ -991,7 +1042,11 @@ local function view_options()
       t[#t + 1] = { title = tr("Author and format"), right = yes(prefs.show_meta), sub = tr("The second line under titles"), fn = flip("show_meta") }
     end
     t[#t + 1] = { title = tr("Series as one entry"), right = yes(prefs.group_series), sub = tr("Off: every book of a series on its own"), fn = flip("group_series") }
-    t[#t + 1] = { title = tr("Reading progress"), right = yes(prefs.show_progress), sub = tr("Progress bars on covers and rows"), fn = flip("show_progress") }
+    local how = { both = tr("Bar and percentage"), percent = tr("Percentage in the corner"), under = tr("Percentage under the cover"),
+                  bar = tr("Bar only"), off = tr("Off") }
+    t[#t + 1] = { title = tr("Reading progress"), right = how[prefs.progress], sub = tr("How far each book is read, on covers and rows"),
+      fn = function() choose(tr("Reading progress"), { { "both", how.both }, { "percent", how.percent }, { "under", how.under },
+        { "bar", how.bar }, { "off", how.off } }, prefs.progress, function(v) prefs.progress = v; again() end) end }
     t[#t + 1] = { title = tr("Collections"), right = tostring(#collections), sub = tr("Create, rename, order and delete your own categories"),
         fn = function() M.manage_collections() end }
     t[#t + 1] = { title = tr("Screen orientation"), right = rot == "ccw" and tr("Upside down") or tr("Normal"),
@@ -1320,6 +1375,7 @@ local function wall_geometry(w)
   local text = prefs.titles * ft:height()
   if prefs.show_author then text = text + fm:height() end
   if prefs.show_year or prefs.show_format then text = text + fm:height() end
+  if prefs.progress == "under" then text = text + fm:height() end
   return { n = n, cw = cw, ch = ch, ft = ft, fm = fm, text = text, small = small, row = ch + (text > 0 and text + 8 or 0) + 18 }
 end
 
@@ -1332,10 +1388,7 @@ local function draw_wall_cell(it, x, y, g, pressed, redraw)
   local key = key_of(it)
   if it.kind == "series" then draw_stack(it.s, x, y + 8, g.cw, g.ch - 8, redraw)
   else draw_cover(it.b.path, it.b.title, x, y, g.cw, g.ch, it.b.has_cover, redraw) end
-  if prefs.show_progress and it.status == "reading" then
-    S.fill(x, y + g.ch - 12, g.cw, 12, ui.WHITE)
-    S.rect(x, y + g.ch - 12, g.cw, 12, 2, ui.BLACK)
-    S.fill(x, y + g.ch - 12, math.max(8, math.floor(g.cw * math.min(1, it.progress))), 12, ui.BLACK)
+  if it.status == "reading" and prefs.progress ~= "under" then cover_progress(x, y, g.cw, g.ch, it.progress)
   elseif it.status == "finished" then
     local r = g.small and 14 or 18
     S.circle(x + g.cw - r - 4, y + g.ch - r - 4, r + 3, ui.WHITE)
@@ -1364,7 +1417,9 @@ local function draw_wall_cell(it, x, y, g, pressed, redraw)
       if prefs.show_format then t[#t + 1] = SHORT[it.b.format] or it.b.format:upper() end
     end
     S.text_ellipsis(x, ty, table.concat(t, " · "), g.fm, g.cw, ui.DARK)
+    ty = ty + g.fm:height()
   end
+  if prefs.progress == "under" and it.status == "reading" then S.text(x, ty, percent(it.progress), ui.font(20, true), ui.BLACK) end
 end
 
 local HEAD = 58

@@ -234,6 +234,7 @@ void ui_message(const char *title, const char *line1, const char *line2)
     fb_clear(GRAY_WHITE);
     const struct pfont *ft = gfx_font("sans", 64, true), *fb = gfx_font("sans", 32, false);
     const char *line[2] = { line1, line2 };
+    ui_draw_logo((w - 200) / 2, h / 2 - 430, 200, GRAY_BLACK, GRAY_WHITE);
     title = T(title);
     gfx_text((w - gfx_text_width(ft, title)) / 2, h / 2 - 170, ft, title, GRAY_BLACK);
     int y = h / 2 - 40;

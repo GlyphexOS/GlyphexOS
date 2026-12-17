@@ -852,6 +852,18 @@ covered_screen = function(v)
   return false
 end
 
+--- Is another screen (ui.push_screen) on top of the one this view belongs to?
+--- View:draw() checks it by itself; code that draws parts of a screen directly,
+--- for example when a picture finished loading, has to ask first.
+function ui.is_covered(view) return view == nil or covered_screen(view) end
+
+--- Is this the app's first screen, with nothing to go back to inside the app?
+function ui.is_first_screen(view)
+  while view.parent do view = view.parent end
+  for _, s in ipairs(screens) do if s.root then return s.root == view end end
+  return app.root == nil or app.root == view
+end
+
 function ui.push_screen(view)
   if view then view._themed = true end
   screens[#screens + 1] = { root = app.root, overlays = app.overlays }

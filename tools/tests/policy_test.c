@@ -83,6 +83,21 @@ int main(void)
     CHECK(promoted_at > 1 && promoted_at <= 8, "page turns: full GC16 refresh after a few pages (at page %d)", promoted_at);
     CHECK(last_role == WF_GC16, "promotion uses GC16");
 
+    /* Starting: nothing may flash, however it is asked for. */
+    fb_set_calm(true);
+    bool flashed = false;
+    for (int i = 0; i < 12; i++) {
+        fb_clear(GRAY_WHITE);
+        for (int line = 0; line < 40; line++)
+            fb_text(40, 40 + line * 34, &font_body, (i & 1) ? "The quick brown fox" : "Lorem ipsum dolor sit", GRAY_BLACK, GRAY_WHITE);
+        fb_refresh_sync(i % 3 == 0 ? FB_FULL : i % 3 == 1 ? FB_CLEAN : FB_TEXT);
+        if (last_full || last_role != WF_GL16) flashed = true;
+    }
+    CHECK(!flashed && last_w == EPD_WIDTH, "calm: full refreshes and clean-ups do not flash");
+    fb_set_calm(false);
+    fb_fill_rect(10, 10, 60, 60, GRAY_BLACK); fb_refresh_sync(FB_FULL);
+    CHECK(last_full && last_role == WF_GC16, "after that they flash again");
+
     char buf[1024]; fb_format_stats(buf, sizeof(buf)); printf("%s", buf);
     printf(fails ? "POLICY TEST FAILED (%d)\n" : "POLICY TEST PASSED\n", fails);
     return fails != 0;

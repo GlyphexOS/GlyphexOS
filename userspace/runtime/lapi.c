@@ -520,7 +520,9 @@ static int pg_launch(lua_State *L)
 }
 static int pg_rescan(lua_State *L)
 {
-    lua_pushinteger(L, packages_scan());
+    int n = packages_scan();
+    runtime_packages_changed();          /* an updated app in the background starts again */
+    lua_pushinteger(L, n);
     struct gx_event ev = { .type = GXE_PACKAGES, .time = uptime_ms() };
     session_broadcast(&ev);
     return 1;
@@ -547,6 +549,9 @@ static int pg_reset(lua_State *L)
 {
     const char *id = luaL_checkstring(L, 1);
     char moved[288];
+    /* It may still run in the background, with its files open and its old data in
+     * memory (0.13: Matrix went on with an account whose folder was gone). */
+    runtime_stop_background(id, "its data is being reset", 5000);
     int r = crash_reset_package(id, moved, sizeof(moved));
     if (r < 0) { lua_pushnil(L); lua_pushfstring(L, "could not reset %s (error %d)", id, r); return 2; }
     lua_pushboolean(L, 1);
@@ -636,6 +641,7 @@ static int pg_uninstall(lua_State *L)
     const struct package *p = packages_find(id);
     if (!p) { lua_pushnil(L); lua_pushfstring(L, "%s is not installed", id); return 2; }
     if (p->system) { lua_pushnil(L); lua_pushfstring(L, "%s is part of GlyphexOS", p->name); return 2; }
+    runtime_stop_background(id, "it is being removed", 5000);
     if (proc_is_running(id)) { lua_pushnil(L); lua_pushfstring(L, "%s is open: close it first", p->name); return 2; }
     char path[192];
     ksnprintf(path, sizeof(path), "%s", p->path);

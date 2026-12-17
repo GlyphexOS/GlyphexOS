@@ -125,10 +125,16 @@ static void draw_fallback_square(int id)
     epdc_fill_fixed(x, y, sz, sz, 0xFF, gray, WF_MODE_GC16);
 }
 
+#define BRINGUP_STEPS 21
+static bool boot_details;           /* debug.boot_details: the list of steps instead of the logo */
+
 static void on_hw_change(int id)
 {
-    if (display_ok)
+    if (display_ok && boot_details)
         bootscreen_update_item(id);
+    else if (display_ok) {
+        if (hwstatus_get(id)->state != HW_RUNNING) splash_progress((id + 1) * 100 / BRINGUP_STEPS);
+    }
     else if (display_fallback)
         draw_fallback_square(id);
 }
@@ -482,13 +488,17 @@ static void step_display(void)
         hwstatus_set(id, HW_FAIL, "EPDC init failed");
         return;
     }
-    if (epdc_clear_init() < 0) {
+    /* The picture of the last session is still on the panel; only when it is not
+     * known which one, the panel is cleared (it flashes once). */
+    if (!(root_ok && panel_state_restore()) && epdc_clear_init() < 0) {
         hwstatus_set(id, HW_FAIL, "INIT refresh did not complete");
         return;
     }
+    fb_set_calm(true);                   /* until the first screen is in use (session_loop) */
+    boot_details = config_get_bool("debug.boot_details", false);
     uint32_t v = epdc_version();
-    bootscreen_draw_all();
-    if (fb_flush(WF_MODE_GC16, true) < 0) {
+    if (boot_details) bootscreen_draw_all(); else splash_draw();
+    if (fb_flush(WF_GL16, false) < 0) {
         LOGE("drawing the boot screen failed; falling back to status squares");
         display_fallback = true;
         hwstatus_set(id, HW_WARN, "EPDC v%lu.%lu: text path failed, showing status squares",
@@ -644,6 +654,7 @@ void system_shutdown(const char *why)
     notify_flush(true);
     frontlight_off();
     powermon_shutdown();
+    fb_set_calm(false);
     if (display_ok) {
         /* Last image: one full GC16 refresh (leaves every pixel settled and
          * DC-balanced), then wait until the panel is idle before cutting power. */
@@ -653,6 +664,7 @@ void system_shutdown(const char *why)
         else ui_message("Powered off", "GlyphexOS has shut down.", "Press the power button to start.");
         if (!fb_wait_idle(10000))
             LOGW("display still busy after 10 s");
+        else if (root_ok) panel_state_save();
     }
     epdc_power_off_idle();
     tps65185_sleep();
@@ -681,10 +693,11 @@ void system_restart(void)
     notify_flush(true);
     frontlight_off();
     powermon_shutdown();
+    fb_set_calm(false);
     if (display_ok) {
         if (screens_draw("restart", "Restarting")) fb_refresh_sync(FB_FULL);
         else ui_message("Restarting", "GlyphexOS is restarting.", NULL);
-        fb_wait_idle(10000);
+        if (fb_wait_idle(10000) && root_ok) panel_state_save();
     }
     epdc_power_off_idle();
     klog_detach_file();
@@ -1459,11 +1472,14 @@ static void deep_sleep(void)
  * menu was requested. */
 static void session_loop(void)
 {
-    uint32_t last_status = uptime_ms();
+    uint32_t last_status = uptime_ms(), started = uptime_ms();
     while (runtime_active()) {
         uint32_t wait = session_tick();
         struct input_event ev;
-        if (input_wait(&ev, wait)) {
+        bool got = input_wait(&ev, wait);
+        /* the first screen is there and in use: flashing refreshes (they remove ghosting) again */
+        if (fb_calm() && ((got && ev.type == EV_TOUCH_DOWN) || uptime_ms() - started > 15000)) fb_set_calm(false);
+        if (got) {
             if (power_event(&ev)) continue;
             if (!(ev.type == EV_POWER_SHORT && (int32_t)(ignore_power_until - uptime_ms()) > 0))
                 session_input(&ev);
@@ -1644,6 +1660,19 @@ static void on_setting_changed(const char *key, const char *value)
     session_broadcast(&ev);
 }
 
+/* Was the screen touched since the logo appeared (or the PIN was entered)? */
+static bool touched_while_starting(void)
+{
+    struct input_event ev;
+    bool hit = false;
+    while (input_wait(&ev, 0)) {
+        if (power_event(&ev)) continue;
+        if (ev.type == EV_TOUCH_DOWN) hit = true;
+    }
+    if (hit) LOGI("the screen was touched while starting: boot menu");
+    return hit;
+}
+
 static void periodic_status(void)
 {
     int cpu = 0;
@@ -1718,7 +1747,7 @@ void init_main(void *arg)
 
     bootscreen_finish(ok, warn, fail);
     if (display_ok)
-        bootscreen_show();              /* full GC16 refresh: clean image */
+        splash_progress(100);
     else if (display_fallback)
         epdc_fill_fixed(64, 900, 1320, 60, 0xFF, 0x00, WF_MODE_GC16);   /* "finished" bar */
     if (root_ok)
@@ -1806,6 +1835,9 @@ void init_main(void *arg)
                 home = packages_find(id);
                 if (home && !home->valid) home = NULL;
             }
+            /* a finger on the screen while starting asks for the boot menu */
+            if (!home && autostart && touched_while_starting()) autostart = false;
+            splash_end();
             if (!home) home = bootmenu_run(autostart, last_error);
             autostart = false;
             last_error[0] = '\0';

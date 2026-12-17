@@ -28,6 +28,7 @@ struct gx_proc {
     char             error[640];
     size_t           mem, mem_limit, mem_peak;
     volatile bool    kill;
+    bool             kill_hard;       /* it hangs: no time to save, counts as a failure */
     char             kill_reason[96];
     volatile bool    waiting;          /* blocked in gx.event.wait */
     volatile uint32_t busy_since;      /* uptime ms when it last left wait */

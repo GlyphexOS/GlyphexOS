@@ -71,7 +71,10 @@ PFONTS = [
 ]
 # Latin-1 plus common typographic characters (book titles, UI).
 EXTRA = [0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2026, 0x20AC,
-         0x2190, 0x2191, 0x2192, 0x2193, 0x2212, 0x00D7, 0x2039, 0x203A, 0x2122]
+         0x2190, 0x2191, 0x2192, 0x2193, 0x2212, 0x00D7, 0x2039, 0x203A, 0x2122, 0x21AA, 0x2264, 0x2265]
+# Arrows and the like, which Noto Sans does not have (until 0.13 they were boxes).
+MATH_FONT = "NotoSansMath-Regular.ttf"
+MATH = {0x2190, 0x2191, 0x2192, 0x2193, 0x21AA, 0x2264, 0x2265}
 CODES = sorted(set(list(range(32, 127)) + list(range(160, 256)) + EXTRA))
 
 
@@ -79,9 +82,13 @@ def render_prop(cname, fname, size, gamma):
     """Per-glyph tight bitmaps, 4-bit coverage, 2 pixels per byte."""
     font = ImageFont.truetype(find(fname), size)
     ascent, descent = font.getmetrics()
+    math = ImageFont.truetype(find(MATH_FONT), size)
+    main, base = font, ascent
     glyphs, data = [], bytearray()
     for code in CODES:
         ch = chr(code)
+        font = math if code in MATH else main
+        down = base - font.getmetrics()[0]       # the same baseline
         adv = int(round(font.getlength(ch)))
         bbox = font.getbbox(ch)            # relative to the text origin (top of ascent)
         x0, y0, x1, y1 = bbox
@@ -103,7 +110,7 @@ def render_prop(cname, fname, size, gamma):
                 else:
                     row[x // 2] |= v << 4
             data += row
-        glyphs.append((code, off, w, h, x0, y0, adv))
+        glyphs.append((code, off, w, h, x0, y0 + down, adv))
     return ascent, descent, glyphs, data
 
 

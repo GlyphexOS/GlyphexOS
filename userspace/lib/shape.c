@@ -163,7 +163,10 @@ static bool shape_level(struct shaped *r, int *cap, struct tfont *f, const char 
         size_t at = (size_t)(p - s);
         uint32_t c = utf8_next(&p);
         struct tfont *use;
-        if (np && (joins_previous(c) || c == ' ')) use = part[np - 1].f;       /* spaces and marks stay with their word */
+        /* Spaces and marks stay with their word, if its font has them: the CJK
+         * font has no space (until 0.13 a box was drawn after Chinese words). */
+        if (np && joins_previous(c)) use = part[np - 1].f;
+        else if (np && c == ' ' && tfont_for(part[np - 1].f, c) == part[np - 1].f) use = part[np - 1].f;
         else use = tfont_for(f, c);
         if (np && (part[np - 1].f == use || np == (int)ARRAY_SIZE(part))) part[np - 1].b = (size_t)(p - s);
         else { part[np].a = at; part[np].b = (size_t)(p - s); part[np].f = use; np++; }

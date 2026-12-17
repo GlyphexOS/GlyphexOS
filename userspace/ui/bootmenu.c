@@ -276,7 +276,7 @@ const struct package *bootmenu_run(bool allow_autostart, const char *error)
     if (saved) ksnprintf(def_id, sizeof(def_id), "%s", saved);
     const struct package *def = def_id[0] ? packages_find(def_id) : NULL;
     if (def && !def->valid) def = NULL;
-    int timeout = settings_get_int("system.boot_menu_timeout", 3);
+    int timeout = settings_get_int("system.boot_menu_timeout", 0);
     bool counting = allow_autostart && def && timeout >= 0 && !(error && error[0]);
     if (counting && timeout == 0) {
         LOGI("starting the default home manager %s", def->id);
