@@ -40,6 +40,9 @@ struct gx_proc {
     uint32_t         started_ms;
     uint32_t         events, draws;
     bool             invert_colors;   /* gx.screen.set_invert: dark-mode drawing */
+    int              mirror;          /* 0 as written, 1 mirrored (right-to-left language), 2 moved by mirror_dx */
+    int              mirror_dx;
+    struct i18n_catalog *catalog;     /* the package's own translations */
     int              touch_dy;        /* gx.screen.set_viewport: touches are moved up by this */
     uint32_t         kill_ms;         /* when it was asked to stop */
     bool             stuck_logged;    /* "did not stop" was logged (stuck in native code) */
@@ -65,6 +68,7 @@ void lapi_open(lua_State *L, struct gx_proc *p);
 void lapi_gfx_open(lua_State *L);
 void lapi_files_open(lua_State *L);
 void lapi_gray_open(lua_State *L);
+void lapi_i18n_open(lua_State *L);
 void lapi_sys_open(lua_State *L);
 void lapi_doc_open(lua_State *L);
 void lapi_net_open(lua_State *L);      /* gx.wifi, gx.usb, gx.dict, battery stats, tasks */

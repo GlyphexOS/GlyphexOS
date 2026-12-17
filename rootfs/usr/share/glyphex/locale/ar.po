@@ -1,0 +1,4479 @@
+# GlyphexOS: ar
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=0;\n"
+
+msgid "cannot start"
+msgstr ""
+
+msgid "%s app"
+msgid_plural "%s apps"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+msgid ""
+"%sVersion %s%s\n"
+"ID: %s\n"
+"Size: %s%s"
+msgstr ""
+
+msgid " by %s"
+msgstr ""
+
+msgid ""
+"\n"
+"Built into GlyphexOS"
+msgstr ""
+
+msgid ""
+"%s\n"
+"\n"
+"Cannot start: %s"
+msgstr ""
+
+msgid "unknown problem"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "The %s is part of GlyphexOS and cannot be removed."
+msgstr ""
+
+msgid "Remove %s?"
+msgstr ""
+
+msgid "The app is removed from this Kobo. Keep its data (downloads, settings, chats) in case you install it again from the App Store, or delete it too."
+msgstr ""
+
+msgid "Delete all"
+msgstr ""
+
+msgid "%s and its data were removed"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "%s was removed"
+msgstr ""
+
+msgid "New folder"
+msgstr ""
+
+msgid "Name, e.g. Reading, Tools, Games"
+msgstr ""
+
+msgid "There is already a folder called %s"
+msgstr ""
+
+msgid "Folder “%s” created"
+msgstr ""
+
+msgid "%s apps"
+msgstr ""
+
+msgid "Moved to “%s”"
+msgstr ""
+
+msgid "New folder…"
+msgstr ""
+
+msgid "Add %s to"
+msgstr ""
+
+msgid "Rename folder"
+msgstr ""
+
+msgid "That name is taken"
+msgstr ""
+
+msgid "Remove the folder “%s”?"
+msgstr ""
+
+msgid "Remove folder"
+msgstr ""
+
+msgid "Its apps go back to the Apps page; nothing is uninstalled."
+msgstr ""
+
+msgid "Take out of “%s”"
+msgstr ""
+
+msgid "Remove…"
+msgstr ""
+
+msgid "Uninstall it (you can keep its data)"
+msgstr ""
+
+msgid "Move"
+msgstr ""
+
+msgid "Folder"
+msgstr ""
+
+msgid "Version %s"
+msgstr ""
+
+msgid "built in"
+msgstr ""
+
+msgid "Folder · %d app%s"
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "The apps go back to the main page"
+msgstr ""
+
+msgid "Tap where it should go"
+msgstr ""
+
+msgid "Large"
+msgstr ""
+
+msgid "Medium"
+msgstr ""
+
+msgid "Small"
+msgstr ""
+
+msgid "Size: %s"
+msgstr ""
+
+msgid "Names: on"
+msgstr ""
+
+msgid "Names: off"
+msgstr ""
+
+msgid "No apps installed"
+msgstr ""
+
+msgid "Get apps in the App Store, or copy app packages (.gxa files) into %s on the SD card."
+msgstr ""
+
+msgid "Apps"
+msgstr "التطبيقات"
+
+msgid "This folder is empty. Hold an app on the Apps page and choose “Add to folder”."
+msgstr ""
+
+msgid "App list updated"
+msgstr ""
+
+msgid "Hidden"
+msgstr ""
+
+msgid "Left to right, as in the top bar above. Switch an item off to hide it; ‹ and › move it. \"You\" is your picture: tap it in the top bar to switch user, lock the reader or change your picture."
+msgstr ""
+
+msgid "Shown"
+msgstr ""
+
+msgid "The time"
+msgstr ""
+
+msgid "Tap for your notifications"
+msgstr ""
+
+msgid "Tap: on or off. Hold: networks"
+msgstr ""
+
+msgid "Tap: brightness and colour"
+msgstr ""
+
+msgid "Tap: level and time left"
+msgstr ""
+
+msgid "Your picture: switch user, lock, change picture"
+msgstr ""
+
+msgid "Back to the usual top bar"
+msgstr ""
+
+msgid "Top bar"
+msgstr ""
+
+msgid "Library"
+msgstr "المكتبة"
+
+msgid "Reading"
+msgstr "القراءة"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Left to right, as at the bottom of the home screen. Settings always stays (so you can come back here). Add your favourite apps: a tap on them in the bar opens them. At most 6."
+msgstr ""
+
+msgid "App"
+msgstr ""
+
+msgid "Section of the home screen"
+msgstr ""
+
+msgid "Settings stays in the bar"
+msgstr ""
+
+msgid "+ Add an app"
+msgstr ""
+
+msgid "No more apps to add"
+msgstr ""
+
+msgid "Add to the bar"
+msgstr ""
+
+msgid "Back to the usual bar"
+msgstr ""
+
+msgid "Home screen bar"
+msgstr ""
+
+msgid "A picture behind your apps on the home screen. It is lightened so the names stay readable; on E Ink a calm picture with few details works best."
+msgstr ""
+
+msgid "%s %% lighter"
+msgstr ""
+
+msgid "Darker"
+msgstr ""
+
+msgid "Lighter"
+msgstr ""
+
+msgid "Choose another picture"
+msgstr ""
+
+msgid "Wallpaper"
+msgstr ""
+
+msgid "Cannot open that picture"
+msgstr ""
+
+msgid "Could not save the wallpaper"
+msgstr ""
+
+msgid "Wallpaper set: see it under Apps"
+msgstr ""
+
+msgid "No wallpaper"
+msgstr ""
+
+msgid "Sleep screen"
+msgstr ""
+
+msgid "While the reader sleeps (unless Settings > Power keeps the current page)."
+msgstr ""
+
+msgid "Power-off screen"
+msgstr ""
+
+msgid "Stays on the screen after powering off: E Ink needs no power to keep it."
+msgstr ""
+
+msgid "Restart screen"
+msgstr ""
+
+msgid "While GlyphexOS restarts."
+msgstr ""
+
+msgid "Lock screen"
+msgstr ""
+
+msgid "The picture goes behind the PIN or password (lightened); the text shows under the date, e.g. who to call if it is found."
+msgstr ""
+
+msgid "Your own picture and text on each screen. A picture fills the screen; the text shows on a card over it, or alone in the middle. These pictures are not encrypted: they show before an encrypted home folder is open."
+msgstr ""
+
+msgid "Picture"
+msgstr ""
+
+msgid "None (the usual screen)"
+msgstr ""
+
+msgid "Change"
+msgstr ""
+
+msgid "Choose"
+msgstr ""
+
+msgid "Picture set"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "%s: text"
+msgstr ""
+
+msgid "If found, please call …"
+msgstr ""
+
+msgid "Your text"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Screens"
+msgstr ""
+
+msgid "All books"
+msgstr "كل الكتب"
+
+msgid "Books"
+msgstr ""
+
+msgid "Comics"
+msgstr ""
+
+msgid "Reading now"
+msgstr ""
+
+msgid "Not started"
+msgstr ""
+
+msgid "Finished"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Author"
+msgstr ""
+
+msgid "Series"
+msgstr ""
+
+msgid "Added"
+msgstr ""
+
+msgid "Progress"
+msgstr ""
+
+msgid "My order"
+msgstr ""
+
+msgid " month ago"
+msgstr ""
+
+msgid " months ago"
+msgstr ""
+
+msgid "Finished%s"
+msgstr ""
+
+msgid "%s%% read"
+msgstr "قُرئ %s%%"
+
+msgid "Page %s of %s"
+msgstr ""
+
+msgid "New"
+msgstr "جديد"
+
+msgid "All read"
+msgstr ""
+
+msgid "%s of %s read"
+msgstr ""
+
+msgid "%s · next: %s"
+msgstr ""
+
+msgid " chapters"
+msgstr ""
+
+msgid "Continue reading"
+msgstr "متابعة القراءة"
+
+msgid "Recently added"
+msgstr "أضيف حديثًا"
+
+msgid "%s book  ›"
+msgid_plural "%s books  ›"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+msgid "Cannot open this file"
+msgstr ""
+
+msgid "by %s"
+msgstr ""
+
+msgid "Series: %s%s"
+msgstr ""
+
+msgid "Format: %s, %s"
+msgstr ""
+
+msgid "Year: %s"
+msgstr ""
+
+msgid "Reading time: %d h %02d min"
+msgstr ""
+
+msgid "Collections: %s"
+msgstr ""
+
+msgid "File: %s"
+msgstr ""
+
+msgid "No reading manager can open this file"
+msgstr ""
+
+msgid " (default)"
+msgstr ""
+
+msgid "Open with"
+msgstr ""
+
+msgid "Reading managers that open %s files. Choose per format in Settings > Reading managers."
+msgstr ""
+
+msgid "Removed from Favourites"
+msgstr ""
+
+msgid "Added to Favourites"
+msgstr ""
+
+msgid "%s added to Favourites"
+msgstr ""
+
+msgid "New collection"
+msgstr ""
+
+msgid "Name, e.g. To read, Summer, Classics"
+msgstr ""
+
+msgid "There is already a collection called %s"
+msgstr ""
+
+msgid "Collection “%s” created"
+msgstr ""
+
+msgid "Already in “%s”"
+msgstr ""
+
+msgid "Added to “%s”"
+msgstr ""
+
+msgid "%s added to “%s”"
+msgstr ""
+
+msgid "already in it"
+msgstr ""
+
+msgid "New collection…"
+msgstr ""
+
+msgid "Add to collection"
+msgstr ""
+
+msgid "%s files"
+msgstr ""
+
+msgid "Delete %s?"
+msgstr ""
+
+msgid "The file%s deleted from the card and cannot be brought back. Your highlights and notes stay in the Notes folder.%s"
+msgstr ""
+
+msgid " is"
+msgstr ""
+
+msgid "s are"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Deleted"
+msgstr ""
+
+msgid "%s files deleted"
+msgstr ""
+
+msgid "%s could not be deleted"
+msgstr ""
+
+msgid "Remove from “%s”"
+msgstr ""
+
+msgid "Move in this collection…"
+msgstr ""
+
+msgid "Move in “%s”"
+msgstr ""
+
+msgid "To the top"
+msgstr ""
+
+msgid "Up one"
+msgstr ""
+
+msgid "Down one"
+msgstr ""
+
+msgid "To the bottom"
+msgstr ""
+
+msgid "%s read"
+msgstr ""
+
+msgid "not started"
+msgstr ""
+
+msgid "Open with…"
+msgstr ""
+
+msgid "Mark as unread"
+msgstr ""
+
+msgid "Mark as finished"
+msgstr ""
+
+msgid "Start over"
+msgstr ""
+
+msgid "Select several…"
+msgstr ""
+
+msgid "Delete…"
+msgstr ""
+
+msgid "Continue"
+msgstr ""
+
+msgid "Read"
+msgstr ""
+
+msgid "Collection"
+msgstr ""
+
+msgid "Mark all as finished"
+msgstr ""
+
+msgid "Mark all as unread"
+msgstr ""
+
+msgid "Delete the whole series…"
+msgstr ""
+
+msgid "Series · %d book%s · %d finished"
+msgstr ""
+
+msgid "On"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+msgid "Grid"
+msgstr ""
+
+msgid "Shelves"
+msgstr "الرفوف"
+
+msgid "Layout"
+msgstr ""
+
+msgid "List with details, a grid of covers, or shelves per section"
+msgstr ""
+
+msgid "Covers with title, author, progress and format"
+msgstr ""
+
+msgid "Covers only, more on a page"
+msgstr ""
+
+msgid "A row of covers for each section and collection"
+msgstr ""
+
+msgid "Cover size"
+msgstr ""
+
+msgid "Smaller covers fit more books on a page"
+msgstr ""
+
+msgid "Series as one entry"
+msgstr ""
+
+msgid "Off: every book of a series on its own"
+msgstr ""
+
+msgid "Reading progress"
+msgstr ""
+
+msgid "Progress bars on covers and rows"
+msgstr ""
+
+msgid "Author and format"
+msgstr ""
+
+msgid "The second line under titles"
+msgstr ""
+
+msgid "Screen orientation"
+msgstr ""
+
+msgid "Upside down"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "For every screen (Settings > Display & light)"
+msgstr ""
+
+msgid "Portrait"
+msgstr ""
+
+msgid "Portrait, upside down"
+msgstr ""
+
+msgid "Cannot change the orientation"
+msgstr ""
+
+msgid "Collections"
+msgstr ""
+
+msgid "Create, rename, order and delete your sections"
+msgstr ""
+
+msgid "Library view"
+msgstr ""
+
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+msgid "Show it"
+msgstr ""
+
+msgid "Rename…"
+msgstr ""
+
+msgid "Rename collection"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+msgid "Move down"
+msgstr ""
+
+msgid "Delete collection…"
+msgstr ""
+
+msgid "Delete “%s”?"
+msgstr ""
+
+msgid "Only the collection goes; the books stay in your library."
+msgstr ""
+
+msgid "No collections yet. Collections are sections you name yourself: tap New, or hold a book and choose “Add to collection”."
+msgstr ""
+
+msgid "Shown now"
+msgstr ""
+
+msgid "Collection · %s%s"
+msgstr ""
+
+msgid " · shown now"
+msgstr ""
+
+msgid "Manage collections…"
+msgstr ""
+
+msgid "%s selected"
+msgstr ""
+
+msgid "Tap books to select them"
+msgstr ""
+
+msgid "Current"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "“%s” is empty"
+msgstr ""
+
+msgid "Hold a book or a series in the library and choose “Add to collection”, or select several and tap Collection."
+msgstr ""
+
+msgid "No favourites yet"
+msgstr ""
+
+msgid "Hold a book or a series and choose “Add to Favourites”."
+msgstr ""
+
+msgid "Nothing here"
+msgstr ""
+
+msgid "No entries in %s. Tap the section button to show another one."
+msgstr ""
+
+msgid "Your library is empty"
+msgstr ""
+
+msgid ""
+"Copy books, comics and documents into the Books folder (%s). EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML and RTF are supported.\n"
+"\n"
+"Put each series in its own folder and number the files: \"Dune/01 - Dune.epub\", \"Snow White/Chapter 04.5.cbz\"."
+msgstr ""
+
+msgid "%s %s · %s read"
+msgstr ""
+
+msgid "Up next"
+msgstr ""
+
+msgid "Start reading"
+msgstr ""
+
+msgid "%d new, %d removed"
+msgstr ""
+
+msgid "1 new file in your library"
+msgstr ""
+
+msgid "%s new files in your library"
+msgstr ""
+
+msgid "1 file removed"
+msgstr ""
+
+msgid "%s files removed"
+msgstr ""
+
+msgid "Library is up to date (%s"
+msgstr ""
+
+msgid "%s file)"
+msgid_plural "%s files)"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+msgid "Networks"
+msgstr ""
+
+msgid "The app stopped with an error"
+msgstr ""
+
+msgid "Ahead"
+msgstr ""
+
+msgid "On track"
+msgstr ""
+
+msgid "Behind"
+msgstr ""
+
+msgid "Upcoming"
+msgstr ""
+
+msgid "Ended"
+msgstr ""
+
+msgid "In progress"
+msgstr ""
+
+msgid "Reading time"
+msgstr ""
+
+msgid "Sessions"
+msgstr ""
+
+msgid "  ·  %s on average"
+msgstr ""
+
+msgid "Days with this book"
+msgstr ""
+
+msgid "Pages turned"
+msgstr ""
+
+msgid " of %s"
+msgstr ""
+
+msgid "Speed"
+msgstr ""
+
+msgid "%d pages an hour"
+msgstr ""
+
+msgid "Longest session"
+msgstr ""
+
+msgid "Started"
+msgstr ""
+
+msgid "Last read"
+msgstr ""
+
+msgid "Took"
+msgstr ""
+
+msgid "Time left (estimate)"
+msgstr ""
+
+msgid "Minutes on each reading day"
+msgstr ""
+
+msgid "Open the book"
+msgstr ""
+
+msgid "Finished this day"
+msgstr ""
+
+msgid "  ·  %d%% to %d%%"
+msgstr ""
+
+msgid "You did not read on this day."
+msgstr ""
+
+msgid "Days read"
+msgstr ""
+
+msgid "%d of %d"
+msgstr ""
+
+msgid "Average per reading day"
+msgstr ""
+
+msgid "Pages"
+msgstr ""
+
+msgid "Best day"
+msgstr ""
+
+msgid "Books finished"
+msgstr ""
+
+msgid "e.g. read 25 books in %s"
+msgstr ""
+
+msgid "a daily habit"
+msgstr ""
+
+msgid "New goal"
+msgstr ""
+
+msgid "Target"
+msgstr ""
+
+msgid "Year"
+msgstr ""
+
+msgid "Save goal"
+msgstr ""
+
+msgid "TODAY"
+msgstr ""
+
+msgid "goal %d min"
+msgstr ""
+
+msgid "STREAK"
+msgstr ""
+
+msgid "Longest: %s"
+msgstr ""
+
+msgid "Read today to keep it"
+msgstr ""
+
+msgid "This week"
+msgstr ""
+
+msgid "  ·  %s%d%% vs last week"
+msgstr ""
+
+msgid "%s of %s"
+msgstr ""
+
+msgid "No reading goal yet"
+msgstr ""
+
+msgid "Tap to set one, like 25 books in %s."
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "All time"
+msgstr ""
+
+msgid "%s pages"
+msgstr ""
+
+msgid "%s left"
+msgstr ""
+
+msgid "%d days  ·  %s  ·  %s"
+msgstr ""
+
+msgid "Less"
+msgstr ""
+
+msgid "More"
+msgstr ""
+
+msgid "book finished     tap a day or a month"
+msgstr ""
+
+msgid "Set yourself a goal: a number of books, pages or hours in a year, books every month or minutes every day. GlyphexOS works out the pace you need and tells you whether you are on track."
+msgstr ""
+
+msgid "%s of %s  (%d%%)"
+msgstr ""
+
+msgid "Delete this goal?"
+msgstr ""
+
+msgid "Last 30 days"
+msgstr ""
+
+msgid "%s  ·  %s days"
+msgstr ""
+
+msgid "Hours by month, %s"
+msgstr ""
+
+msgid "Books finished by month"
+msgstr ""
+
+msgid "When you read"
+msgstr ""
+
+msgid "Weekdays"
+msgstr ""
+
+msgid "Favourite time"
+msgstr ""
+
+msgid "Favourite day"
+msgstr ""
+
+msgid "Reading speed"
+msgstr ""
+
+msgid "%d pages an hour  ·  %.1f min a page"
+msgstr ""
+
+msgid "Average book"
+msgstr ""
+
+msgid "Average a day this year"
+msgstr ""
+
+msgid "Days read this year"
+msgstr ""
+
+msgid "%d of %d (%d%%)"
+msgstr ""
+
+msgid "Your library"
+msgstr ""
+
+msgid "Unread"
+msgstr ""
+
+msgid "Books in the library"
+msgstr ""
+
+msgid "By kind"
+msgstr ""
+
+msgid "Manga"
+msgstr ""
+
+msgid "Documents"
+msgstr ""
+
+msgid "%d finished of %d"
+msgstr ""
+
+msgid "Authors you read most"
+msgstr ""
+
+msgid "%s  ·  %d of %d read"
+msgstr ""
+
+msgid "Records"
+msgstr ""
+
+msgid "Most reading in a day"
+msgstr ""
+
+msgid "Most pages in a day"
+msgstr ""
+
+msgid "Best month"
+msgstr ""
+
+msgid "Longest streak"
+msgstr ""
+
+msgid "  ·  until %s"
+msgstr ""
+
+msgid "Current streak"
+msgstr ""
+
+msgid "Fastest book"
+msgstr ""
+
+msgid "Reading days"
+msgstr ""
+
+msgid "Since"
+msgstr ""
+
+msgid "%d%%  ·  %s read%s"
+msgstr ""
+
+msgid "  ·  about %s left"
+msgstr ""
+
+msgid "reading"
+msgstr ""
+
+msgid "finished"
+msgstr ""
+
+msgid "Overview"
+msgstr ""
+
+msgid "Calendar"
+msgstr ""
+
+msgid "Goals"
+msgstr ""
+
+msgid "Stats"
+msgstr ""
+
+msgid "The books you read and finish appear here with their reading time."
+msgstr ""
+
+msgid "Used by the reader (coming soon)."
+msgstr ""
+
+msgid "Takes effect after a restart."
+msgstr ""
+
+msgid "Looking for new files…"
+msgstr ""
+
+msgid "Library refreshed: %s"
+msgstr ""
+
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+msgid "Atrium will close and the GlyphexOS boot menu opens."
+msgstr ""
+
+msgid "Are you sure?"
+msgstr ""
+
+msgid "Not set"
+msgstr ""
+
+msgid "Leave empty for no password"
+msgstr ""
+
+msgid " cleared"
+msgstr ""
+
+msgid " saved"
+msgstr ""
+
+msgid "Looking for updates…"
+msgstr ""
+
+msgid "is downloaded and ready to install"
+msgstr ""
+
+msgid "is available"
+msgstr ""
+
+msgid "GlyphexOS %s %s"
+msgstr ""
+
+msgid "%sYou have GlyphexOS %s."
+msgstr ""
+
+msgid "Later"
+msgstr ""
+
+msgid "Install…"
+msgstr ""
+
+msgid "Update…"
+msgstr ""
+
+msgid ""
+"\n"
+"\n"
+"App updates: %s (App Store > Updates)."
+msgstr ""
+
+msgid "GlyphexOS is up to date"
+msgstr ""
+
+msgid "You have the newest version, %s.%s"
+msgstr ""
+
+msgid "Could not look for updates"
+msgstr ""
+
+msgid "Check Wi-Fi and try again."
+msgstr ""
+
+msgid "%s settings"
+msgstr ""
+
+msgid "From the reading manager chosen above %s"
+msgstr ""
+
+msgid "Other"
+msgstr ""
+
+msgid "%s choice"
+msgid_plural "%s choices"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+msgid "Current: %s"
+msgstr ""
+
+msgid "Your books (EPUB, MOBI, FB2, text). Delete what you have read, or keep them on a computer."
+msgstr ""
+
+msgid "Comics and manga (CBZ, CBR, folders of pictures). Pictures take a lot of space."
+msgstr ""
+
+msgid "PDF and other page documents."
+msgstr ""
+
+msgid "Your highlights, notes and their exports. Small, and worth keeping."
+msgstr ""
+
+msgid "Pictures, screenshots and drawings."
+msgstr ""
+
+msgid "Files apps downloaded (browser, chat, torrents) that are not in your library."
+msgstr ""
+
+msgid "The apps themselves. Built-in parts of GlyphexOS cannot be removed."
+msgstr ""
+
+msgid "What apps keep: chat history, offline pages, settings. Clearing it resets the app."
+msgstr ""
+
+msgid "Dictionaries you added, and the built-in English one."
+msgstr ""
+
+msgid "Fonts you added for reading."
+msgstr ""
+
+msgid "Your reading sessions (calendar, streaks, time read). How long they are kept is a setting below."
+msgstr ""
+
+msgid "Book covers, web pages and other files apps can make again. Safe to clear at any time."
+msgstr ""
+
+msgid "What the system writes about itself, to find problems. Limited by the log settings."
+msgstr ""
+
+msgid "A downloaded GlyphexOS update. Deleted after it is installed; it is downloaded again if needed."
+msgstr ""
+
+msgid "GlyphexOS itself: programs, fonts, the built-in packages. Needed to start."
+msgstr ""
+
+msgid "The home folders of the other people using this reader."
+msgstr ""
+
+msgid "Everything else in your home folder."
+msgstr ""
+
+msgid "%s used"
+msgstr ""
+
+msgid "%s free of %s"
+msgstr ""
+
+msgid "%s · %s %% of the card"
+msgstr ""
+
+msgid "1 file"
+msgstr ""
+
+msgid "app %s"
+msgstr ""
+
+msgid "data %s"
+msgstr ""
+
+msgid "cache %s"
+msgstr ""
+
+msgid " · %s freed"
+msgstr ""
+
+msgid "Could not clean up: %s"
+msgstr ""
+
+msgid "Clear cache"
+msgstr ""
+
+msgid "%s · the app makes it again"
+msgstr ""
+
+msgid "Clear data…"
+msgstr ""
+
+msgid "%s · settings, history, sign-ins"
+msgstr ""
+
+msgid "Clear the data of %s?"
+msgstr ""
+
+msgid "%s starts like new: its settings, history and sign-ins are deleted (%s). Your books and files elsewhere are not touched."
+msgstr ""
+
+msgid "Clear data"
+msgstr ""
+
+msgid "Remove app…"
+msgstr ""
+
+msgid "You can install it again from the App Store."
+msgstr ""
+
+msgid "%s removed"
+msgstr ""
+
+msgid "App %s · data %s · cache %s"
+msgstr ""
+
+msgid "Nothing to clean up"
+msgstr ""
+
+msgid "It is deleted from the card (%s) and cannot be brought back."
+msgstr ""
+
+msgid "Could not delete it"
+msgstr ""
+
+msgid "This cannot be deleted here"
+msgstr ""
+
+msgid "Clear caches"
+msgstr ""
+
+msgid "Delete old logs"
+msgstr ""
+
+msgid "Delete old logs?"
+msgstr ""
+
+msgid "The log of this start is kept. Logs help find problems if something goes wrong."
+msgstr ""
+
+msgid "Apply limits now"
+msgstr ""
+
+msgid "Limits applied"
+msgstr ""
+
+msgid "Delete reading statistics…"
+msgstr ""
+
+msgid "Delete all reading statistics?"
+msgstr ""
+
+msgid "The reading calendar, streaks and time read start from zero. Books keep their progress and finished marks. This cannot be undone."
+msgstr ""
+
+msgid "Delete the downloaded update"
+msgstr ""
+
+msgid "Apps, biggest first"
+msgstr ""
+
+msgid "Biggest files"
+msgstr ""
+
+msgid "Nothing to show."
+msgstr ""
+
+msgid "Measuring what is on the card…"
+msgstr ""
+
+msgid "What uses the space"
+msgstr ""
+
+msgid "What is on the card"
+msgstr ""
+
+msgid "Free up space"
+msgstr ""
+
+msgid "Clear caches (%s)"
+msgstr ""
+
+msgid "Old logs (%s)"
+msgstr ""
+
+msgid "The log of this start is kept."
+msgstr ""
+
+msgid "Measured %d files and folders in %.1f s. Limits for logs and reading statistics are on the Storage page."
+msgstr ""
+
+msgid "Measure again"
+msgstr ""
+
+msgid "No lock"
+msgstr ""
+
+msgid "%s · home folder encrypted"
+msgstr ""
+
+msgid "%s · encryption not finished"
+msgstr ""
+
+msgid "Your %s"
+msgstr ""
+
+msgid "Your current %s"
+msgstr ""
+
+msgid "Too many tries. Wait %s s."
+msgstr ""
+
+msgid "That %s is not right"
+msgstr ""
+
+msgid "4 to 12 digits on a number pad: quick"
+msgstr ""
+
+msgid "letters, digits and symbols: stronger"
+msgstr ""
+
+msgid "anyone can open the reader"
+msgstr ""
+
+msgid "New lock"
+msgstr ""
+
+msgid "Lock removed"
+msgstr ""
+
+msgid "New %s"
+msgstr ""
+
+msgid "Your %s is set"
+msgstr ""
+
+msgid "Set a lock first"
+msgstr ""
+
+msgid "An encrypted home folder opens with your PIN or password. Set one first, then turn encryption on."
+msgstr ""
+
+msgid "Not now"
+msgstr ""
+
+msgid "Set a lock"
+msgstr ""
+
+msgid ""
+"Every file in your home folder (books, notes, app data) is encrypted with AES-256, in the gocryptfs format. Without your %s nobody can read them, not even with the card in a computer. On a computer you can open them with gocryptfs and your %s.\n"
+"\n"
+"If you forget it, your files are lost: write down the recovery key afterwards. %sIt takes a few minutes for a big library; keep the reader charged."
+msgstr ""
+
+msgid "A short PIN can be guessed by a computer: use 6 or more digits, or a password. "
+msgstr ""
+
+msgid "Your files are decrypted and stored as normal files again. It takes a few minutes for a big library."
+msgstr ""
+
+msgid "Encrypt your home folder?"
+msgstr ""
+
+msgid "Turn encryption off?"
+msgstr ""
+
+msgid "Encrypt"
+msgstr ""
+
+msgid "Decrypt"
+msgstr ""
+
+msgid "Recovery key"
+msgstr ""
+
+msgid ""
+"%s\n"
+"\n"
+"Write it down and keep it safe: with it your home folder opens even without your %s (on a computer: gocryptfs -masterkey=%s-… home/%s.crypt). Anyone with it can read your files."
+msgstr ""
+
+msgid "Name of the new person"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Lock for %s"
+msgstr ""
+
+msgid "%s can use this reader now"
+msgstr ""
+
+msgid "%s has their own home folder (books, apps, notes) in /home/%s. Encryption can be turned on in their settings."
+msgstr ""
+
+msgid "Stay"
+msgstr ""
+
+msgid "Switch to %s"
+msgstr ""
+
+msgid "Users"
+msgstr ""
+
+msgid "You"
+msgstr ""
+
+msgid " · first user"
+msgstr ""
+
+msgid "Set a PIN or password"
+msgstr ""
+
+msgid "Change PIN or password"
+msgstr ""
+
+msgid "Asked when the reader starts and, if you want, after sleep"
+msgstr ""
+
+msgid "Turn encryption off"
+msgstr ""
+
+msgid "Encrypt my home folder"
+msgstr ""
+
+msgid "Your files are encrypted (AES-256, gocryptfs format)"
+msgstr ""
+
+msgid "Nobody can read your files without your PIN or password"
+msgstr ""
+
+msgid "Opens your files if you forget your PIN or password"
+msgstr ""
+
+msgid "Change my picture"
+msgstr ""
+
+msgid "Shown on the lock screen, the list of users and the top bar"
+msgstr ""
+
+msgid "Remove my picture"
+msgstr ""
+
+msgid "Your initial is shown instead"
+msgstr ""
+
+msgid "Change my name"
+msgstr ""
+
+msgid "Your name"
+msgstr ""
+
+msgid "Show the lock screen"
+msgstr ""
+
+msgid "Other people"
+msgstr ""
+
+msgid "Change their picture"
+msgstr ""
+
+msgid "%s's picture"
+msgstr ""
+
+msgid "Remove %s…"
+msgstr ""
+
+msgid "Deletes their home folder and everything in it"
+msgstr ""
+
+msgid "Their books, notes and app data are deleted from this reader. This cannot be undone."
+msgstr ""
+
+msgid "%s · /home/%s"
+msgstr ""
+
+msgid "Switch"
+msgstr ""
+
+msgid "Only you use this reader. Add people so everyone has their own books, apps, notes and lock."
+msgstr ""
+
+msgid "+ Add a person"
+msgstr ""
+
+msgid "Could not connect"
+msgstr ""
+
+msgid "The connection could not be started."
+msgstr ""
+
+msgid "%s networks are not supported yet. GlyphexOS connects to WPA2 networks (the most common kind) and open networks. Many routers can be set to “WPA2/WPA3 mixed” mode."
+msgstr ""
+
+msgid "Connect"
+msgstr ""
+
+msgid "Enter the password of “%s”. It is saved on this Kobo, so you only type it once."
+msgstr ""
+
+msgid "Wi-Fi passwords have at least 8 characters"
+msgstr ""
+
+msgid "Forget “%s”?"
+msgstr ""
+
+msgid "The saved password is deleted and this Kobo stops connecting to it by itself."
+msgstr ""
+
+msgid "Forget"
+msgstr ""
+
+msgid "“%s” forgotten"
+msgstr ""
+
+msgid "Address: %s"
+msgstr ""
+
+msgid "Router: %s"
+msgstr ""
+
+msgid "Signal: %d %% (%d dBm), channel %d"
+msgstr ""
+
+msgid "Not in range right now."
+msgstr ""
+
+msgid "Security: %s"
+msgstr ""
+
+msgid "none (open network)"
+msgstr ""
+
+msgid "Saved: connects automatically when in range."
+msgstr ""
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Enter password again"
+msgstr ""
+
+msgid "Try again"
+msgstr ""
+
+msgid "The connection failed."
+msgstr ""
+
+msgid "Connected%s"
+msgstr ""
+
+msgid "Connecting…%s"
+msgstr ""
+
+msgid "Could not connect: %s"
+msgstr ""
+
+msgid "Saved · not in range"
+msgstr ""
+
+msgid "Saved · connects automatically · tap to connect now"
+msgstr ""
+
+msgid "%s · not supported yet"
+msgstr ""
+
+msgid "Needs a password"
+msgstr ""
+
+msgid "Open network (not encrypted)"
+msgstr ""
+
+msgid "Already connecting to %s"
+msgstr ""
+
+msgid "Your networks"
+msgstr ""
+
+msgid "Other networks"
+msgstr ""
+
+msgid "Networks in range"
+msgstr ""
+
+msgid "The list fills in after a few seconds."
+msgstr ""
+
+msgid "No other networks found"
+msgstr ""
+
+msgid "No networks found"
+msgstr ""
+
+msgid "Move closer to your router, then tap “Scan again”. Networks on 5 GHz only are not visible to this Kobo."
+msgstr ""
+
+msgid "Scanning…"
+msgstr ""
+
+msgid "Scan again"
+msgstr ""
+
+msgid "Hidden network…"
+msgstr ""
+
+msgid "Network name"
+msgstr ""
+
+msgid "Name (SSID)"
+msgstr ""
+
+msgid "The exact name of a network that does not show up in the list."
+msgstr ""
+
+msgid "Does this network have a password?"
+msgstr ""
+
+msgid "No (open)"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "Last page in chapter"
+msgstr ""
+
+msgid "1 page left in chapter"
+msgstr ""
+
+msgid "%s pages left in chapter"
+msgstr ""
+
+msgid "%d / %d in chapter"
+msgstr ""
+
+msgid "You have finished %s."
+msgstr ""
+
+msgid "this book"
+msgstr ""
+
+msgid ""
+"%s\n"
+"\n"
+"Next in %s: %s%s"
+msgstr ""
+
+msgid "the series"
+msgstr ""
+
+msgid "Read next"
+msgstr ""
+
+msgid "Stay here"
+msgstr ""
+
+msgid "The end"
+msgstr ""
+
+msgid "This is the first page"
+msgstr ""
+
+msgid "This page"
+msgstr ""
+
+msgid "Bookmark it or write a note about it."
+msgstr ""
+
+msgid "Remove bookmark"
+msgstr ""
+
+msgid "Tight"
+msgstr ""
+
+msgid "Compact"
+msgstr ""
+
+msgid "Relaxed"
+msgstr ""
+
+msgid "Loose"
+msgstr ""
+
+msgid "Double"
+msgstr ""
+
+msgid "Light"
+msgstr ""
+
+msgid "Dark"
+msgstr ""
+
+msgid "Darkest"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "%s pt"
+msgstr ""
+
+msgid "Darkness"
+msgstr ""
+
+msgid "Line spacing"
+msgstr ""
+
+msgid "Justify"
+msgstr ""
+
+msgid "Hyphenation"
+msgstr ""
+
+msgid "Publisher styles"
+msgstr ""
+
+msgid "Dark mode"
+msgstr ""
+
+msgid "Font"
+msgstr ""
+
+msgid "Margins"
+msgstr ""
+
+msgid "Read right to left (manga)"
+msgstr ""
+
+msgid "Fit page width (scroll down)"
+msgstr ""
+
+msgid "Flash every page (no ghosting)"
+msgstr ""
+
+msgid "Trim white margins"
+msgstr ""
+
+msgid "Page %d of %d  ·  %d%%"
+msgstr ""
+
+msgid "%d%% read"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Contents"
+msgstr ""
+
+msgid "View"
+msgstr ""
+
+msgid "Look up"
+msgstr ""
+
+msgid "‹ Previous"
+msgstr ""
+
+msgid "Timer"
+msgstr ""
+
+msgid "Next ›"
+msgstr ""
+
+msgid "This is the first chapter"
+msgstr ""
+
+msgid "No previous chapter"
+msgstr ""
+
+msgid "This is the last chapter"
+msgstr ""
+
+msgid "No next chapter"
+msgstr ""
+
+msgid "Page %s"
+msgstr ""
+
+msgid "Chapters"
+msgstr ""
+
+msgid "Favourite chapters and chapter notes appear in Notes (here and in the Notes app)."
+msgstr ""
+
+msgid "Add note"
+msgstr ""
+
+msgid "Cannot open this book"
+msgstr ""
+
+msgid "Back to the library"
+msgstr ""
+
+msgid "Lectern is a reading manager: open a book from your library."
+msgstr ""
+
+msgid "Opening…"
+msgstr ""
+
+msgid "Bookmark removed"
+msgstr ""
+
+msgid "Page bookmarked"
+msgstr ""
+
+msgid ""
+"No dictionary is installed.\n"
+"\n"
+"Copy a StarDict dictionary (.ifo, .idx and .dict or .dict.dz files) into the Dictionaries folder on the SD card (/home/reader/Dictionaries) over USB or FTP. GlyphexOS images include the WordNet English dictionary."
+msgstr ""
+
+msgid "Next (%s/%s)"
+msgstr ""
+
+msgid "Not found"
+msgstr ""
+
+msgid "“%s” is not in %s.%s"
+msgstr ""
+
+msgid "your dictionaries"
+msgstr ""
+
+msgid ""
+"\n"
+"\n"
+"Similar words:\n"
+"%s"
+msgstr ""
+
+msgid "Search…"
+msgstr ""
+
+msgid "  ·  for “%s”"
+msgstr ""
+
+msgid "Look up a word"
+msgstr ""
+
+msgid "Word"
+msgstr ""
+
+msgid "Write your note…"
+msgstr ""
+
+msgid "Note saved"
+msgstr ""
+
+msgid "Note removed"
+msgstr ""
+
+msgid "Note on this page"
+msgstr ""
+
+msgid "Note on %s"
+msgstr ""
+
+msgid "this chapter"
+msgstr ""
+
+msgid "Add a note"
+msgstr ""
+
+msgid "What is the note about?"
+msgstr ""
+
+msgid "Removed from favourites"
+msgstr ""
+
+msgid "Chapter added to favourites"
+msgstr ""
+
+msgid "Drag, or tap another word, to select more"
+msgstr ""
+
+msgid "%d words · drag or tap a word to change the end"
+msgstr ""
+
+msgid "Highlighted"
+msgstr ""
+
+msgid "Note on this passage"
+msgstr ""
+
+msgid "Saved to favourites"
+msgstr ""
+
+msgid "Favourite highlight"
+msgstr ""
+
+msgid "Edit note"
+msgstr ""
+
+msgid "Unfavourite"
+msgstr ""
+
+msgid "Starred"
+msgstr ""
+
+msgid "Unstarred"
+msgstr ""
+
+msgid "Highlight removed"
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "+ Add note"
+msgstr ""
+
+msgid "Nothing saved in this book yet. Hold a word to highlight it, or tap “+ Add note”."
+msgstr ""
+
+msgid "Favourite chapter: %s"
+msgstr ""
+
+msgid "%s note%s"
+msgstr ""
+
+msgid "Favourite · "
+msgstr ""
+
+msgid "Go to"
+msgstr ""
+
+msgid "This page cannot be shown: %s"
+msgstr ""
+
+msgid "Page layout"
+msgstr ""
+
+msgid "Status bar"
+msgstr ""
+
+msgid "Status bar at the bottom"
+msgstr ""
+
+msgid "A thin line under the text of every page. The menu covers it while it is open."
+msgstr ""
+
+msgid "Left"
+msgstr ""
+
+msgid "none=Nothing | clock=Time | battery=Battery icon | battery_pct=Battery icon and % | clock_battery=Time and battery | book_pct=Percent read | book_pages=Page 12 of 340 | book_pages_pct=Page 12 of 340 · 4% | chapter_left=Pages left in chapter | chapter_pages=Page 3 of 18 in chapter | chapter_title=Chapter title | book_title=Book title | wifi=Wi-Fi icon | light=Front light level"
+msgstr ""
+
+msgid "Middle"
+msgstr ""
+
+msgid "Right"
+msgstr ""
+
+msgid "Top of the page"
+msgstr ""
+
+msgid "none=Nothing | chapter_title=Chapter title | book_title=Book title | clock=Time | book_pct=Percent read | clock_battery=Time and battery"
+msgstr ""
+
+msgid "Text size"
+msgstr ""
+
+msgid "small=Small | normal=Normal | large=Large"
+msgstr ""
+
+msgid "Turning pages"
+msgstr ""
+
+msgid "Highlights & notes"
+msgstr ""
+
+msgid "Highlight style"
+msgstr ""
+
+msgid "gray=Gray background | underline=Underline | box=Box around the text"
+msgstr ""
+
+msgid "Mark notes in the text"
+msgstr ""
+
+msgid "A small note sign in the margin next to lines that have a note."
+msgstr ""
+
+msgid "Comics and PDF"
+msgstr ""
+
+msgid "Flash every comic page"
+msgstr ""
+
+msgid "A full refresh on every page turn: no ghosting in pictures, a little slower."
+msgstr ""
+
+msgid "Trim white PDF margins"
+msgstr ""
+
+msgid "Usual length"
+msgstr ""
+
+msgid "What the reading timer offers first (Timer in the menu while reading)."
+msgstr ""
+
+msgid "The picture on the banner that tells you the time is up."
+msgstr ""
+
+msgid "cat=Sleepy cat | moon=Moon and stars | tea=Cup of tea | worm=Bookworm | sun=Sunny day | plain=Plain"
+msgstr ""
+
+msgid "The big words on the banner."
+msgstr ""
+
+msgid "Smaller words under the message. Leave empty for how long you read."
+msgstr ""
+
+msgid "When the time is up, show the banner at the next page turn instead of in the middle of a page."
+msgstr ""
+
+msgid "Sleepy cat"
+msgstr ""
+
+msgid "Moon and stars"
+msgstr ""
+
+msgid "Cup of tea"
+msgstr ""
+
+msgid "Bookworm"
+msgstr ""
+
+msgid "Sunny day"
+msgstr ""
+
+msgid "Plain"
+msgstr ""
+
+msgid "%s minute"
+msgid_plural "%s minutes"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+msgid " %s min"
+msgstr ""
+
+msgid "Time for a break!"
+msgstr ""
+
+msgid "You read for %s"
+msgstr ""
+
+msgid " page"
+msgstr ""
+
+msgid " pages"
+msgstr ""
+
+msgid "5 more minutes"
+msgstr ""
+
+msgid "Reading timer: %s"
+msgstr ""
+
+msgid "Reading timer stopped"
+msgstr ""
+
+msgid "Reading timer"
+msgstr ""
+
+msgid "Running"
+msgstr ""
+
+msgid "Read for"
+msgstr ""
+
+msgid "When the time is up a banner covers the page until you close it. The timer stops when you close the book or the Kobo goes to sleep."
+msgstr ""
+
+msgid "Banner"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+msgid "Second line"
+msgstr ""
+
+msgid "How long you read"
+msgstr ""
+
+msgid "Let me finish the page"
+msgstr ""
+
+msgid "Banner picture"
+msgstr ""
+
+msgid "Empty: how long you read"
+msgstr ""
+
+msgid "Stop timer"
+msgstr ""
+
+msgid "Preview banner"
+msgstr ""
+
+msgid "Restart"
+msgstr ""
+
+msgid "Start"
+msgstr ""
+
+msgid "Welcome to GlyphexOS"
+msgstr ""
+
+msgid "First, the front light. It is on so you can see what you are doing; switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
+msgstr ""
+
+msgid "Colour"
+msgstr ""
+
+msgid "Cool (white)"
+msgstr ""
+
+msgid "Warm (amber)"
+msgstr ""
+
+msgid "What is your name?"
+msgstr ""
+
+msgid "It is shown on the lock screen and in your settings. Your books, notes and apps are kept in a folder named after you, which you see when you copy books from a computer."
+msgstr ""
+
+msgid "Tap to type your name"
+msgstr ""
+
+msgid "Folder: /home/%s"
+msgstr ""
+
+msgid "Change the folder name"
+msgstr ""
+
+msgid "Folder name"
+msgstr ""
+
+msgid "reader"
+msgstr ""
+
+msgid "Small letters and digits; '.', '-' and '_' too. No spaces."
+msgstr ""
+
+msgid "Use small letters and digits (no spaces)"
+msgstr ""
+
+msgid "Lock your reader?"
+msgstr ""
+
+msgid "Asked when the reader starts and, if you want, when it wakes up. Each person who uses this reader can have their own."
+msgstr ""
+
+msgid "Choose a PIN"
+msgstr ""
+
+msgid "Choose a password"
+msgstr ""
+
+msgid "4 to 12 digits (6 or more is safer)"
+msgstr ""
+
+msgid "Anyone can open the reader"
+msgstr ""
+
+msgid "  ·  set"
+msgstr ""
+
+msgid "Digits on a round number pad, quick to type"
+msgstr ""
+
+msgid "Password%s"
+msgstr ""
+
+msgid "Letters, digits and symbols: the strongest"
+msgstr ""
+
+msgid "Encryption"
+msgstr ""
+
+msgid "Without a lock, encrypting your home folder would not protect anything: anyone could open it. Go back and choose a PIN or a password if you want your books and notes encrypted. You can also do it later in Settings > Users & lock."
+msgstr ""
+
+msgid "Your books, notes and app data are encrypted (AES-256, in the open gocryptfs format). Without your %s nobody can read them, not even with the card in a computer. On your own computer you can open them with gocryptfs and the same %s."
+msgstr ""
+
+msgid "Encrypt it"
+msgstr ""
+
+msgid "Recommended with a lock. If you forget the %s, the files are lost: Settings shows a recovery key to write down."
+msgstr ""
+
+msgid "Do not encrypt"
+msgstr ""
+
+msgid "The lock keeps people out of the reader, but the files on the card stay readable"
+msgstr ""
+
+msgid "A short PIN can be guessed by a computer that has the card. Use 6 or more digits, or a password, for strong protection."
+msgstr ""
+
+msgid "Where are you?"
+msgstr ""
+
+msgid "The clock, reading statistics and alarms follow your time zone."
+msgstr ""
+
+msgid "Choose your city"
+msgstr ""
+
+msgid "It is %s there now · tap to change"
+msgstr ""
+
+msgid "Could not set the time zone: %s"
+msgstr ""
+
+msgid "Region"
+msgstr ""
+
+msgid "24-hour clock"
+msgstr ""
+
+msgid "13:00 instead of 1:00 PM"
+msgstr ""
+
+msgid "Update GlyphexOS automatically"
+msgstr ""
+
+msgid "Look for new versions and download them; you choose when to install"
+msgstr ""
+
+msgid "Update apps automatically"
+msgstr ""
+
+msgid "App Store apps update by themselves"
+msgstr ""
+
+msgid "Connect to Wi-Fi"
+msgstr ""
+
+msgid "Wi-Fi lets you get apps from the App Store and GlyphexOS updates, and some apps need it (Browser, Matrix chat, Downloads). It also lets you copy books from a computer over FTP. You can skip this and connect later in Settings > Wi-Fi & FTP; Wi-Fi off saves battery."
+msgstr ""
+
+msgid "Connected"
+msgstr ""
+
+msgid "Connecting…"
+msgstr ""
+
+msgid "Open network"
+msgstr ""
+
+msgid "The password of “%s”. It is saved on this Kobo."
+msgstr ""
+
+msgid "Skip"
+msgstr ""
+
+msgid "Name: %s  (folder /home/%s)"
+msgstr ""
+
+msgid "Lock: %s"
+msgstr ""
+
+msgid "Home folder: %s"
+msgstr ""
+
+msgid "encrypted after you tap Start (a few seconds)"
+msgstr ""
+
+msgid "not encrypted"
+msgstr ""
+
+msgid "not connected yet"
+msgstr ""
+
+msgid "Ready"
+msgstr ""
+
+msgid ""
+"Copy books into the Books folder from a computer (USB cable or FTP), or open the App Store for apps like the Browser, a dictionary, games or Hardcover.\n"
+"\n"
+"Press the power button briefly to let the reader sleep; hold it to switch it off."
+msgstr ""
+
+msgid "Could not finish"
+msgstr ""
+
+msgid "Connect to Wi-Fi to see the apps (Settings > Wi-Fi & FTP)."
+msgstr ""
+
+msgid "Offline: showing the apps from last time"
+msgstr ""
+
+msgid "not reachable"
+msgstr ""
+
+msgid "Could not load the apps: %s"
+msgstr ""
+
+msgid "%s is installed"
+msgstr ""
+
+msgid "Could not install %s"
+msgstr ""
+
+msgid "Install from “%s”?"
+msgstr ""
+
+msgid "%s comes from a source you added (%s), not from GlyphexOS. Apps run with the same rights as the built-in ones: only install apps from people you trust."
+msgstr ""
+
+msgid "Install"
+msgstr ""
+
+msgid "Connect to Wi-Fi first"
+msgstr ""
+
+msgid "This version of %s needs GlyphexOS %s or newer. Update GlyphexOS first (Updates tab)."
+msgstr ""
+
+msgid "with API level %s"
+msgstr ""
+
+msgid "%s needs %s: installing it too"
+msgstr ""
+
+msgid "%s was updated to %s"
+msgstr ""
+
+msgid "From version %s."
+msgstr ""
+
+msgid "The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you install it again, or delete it too."
+msgstr ""
+
+msgid "Remove app"
+msgstr ""
+
+msgid "From %s"
+msgstr ""
+
+msgid "“%s” (not from GlyphexOS)"
+msgstr ""
+
+msgid "Uses"
+msgstr ""
+
+msgid "What's new in %s"
+msgstr ""
+
+msgid "Part of GlyphexOS: it is updated with the system and cannot be removed."
+msgstr ""
+
+msgid "Get  ·  %s"
+msgstr ""
+
+msgid "Update"
+msgstr ""
+
+msgid "Installing…"
+msgstr ""
+
+msgid "Get"
+msgstr ""
+
+msgid "Built in"
+msgstr ""
+
+msgid "  ·  %s available"
+msgstr ""
+
+msgid "needs a newer GlyphexOS"
+msgstr ""
+
+msgid "%s is available"
+msgstr ""
+
+msgid "System updates are done by GlyphexOS itself: Settings > Updates"
+msgstr ""
+
+msgid "Not reachable: %s"
+msgstr ""
+
+msgid "Not loaded yet"
+msgstr ""
+
+msgid "GlyphexOS (official)"
+msgstr ""
+
+msgid "Turn off"
+msgstr ""
+
+msgid "Turn on"
+msgstr ""
+
+msgid "Refresh"
+msgstr ""
+
+msgid "Refreshing…"
+msgstr ""
+
+msgid "About this source"
+msgstr ""
+
+msgid ""
+"\n"
+"\n"
+"Maintained by %s"
+msgstr ""
+
+msgid "“%s” removed. Apps you installed from it stay."
+msgstr ""
+
+msgid "Add a source"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "The address of an app repository (the folder with its index.ini), or a GitHub repository as owner/name."
+msgstr ""
+
+msgid "Sources must use https://"
+msgstr ""
+
+msgid "This source is already in the list"
+msgstr ""
+
+msgid "Reading %sindex.ini…"
+msgstr ""
+
+msgid "Not an app repository"
+msgstr ""
+
+msgid "Could not read %sindex.ini: %s"
+msgstr ""
+
+msgid "No apps found"
+msgstr ""
+
+msgid "%sindex.ini has no apps in the GlyphexOS format (docs/sdk/app-repositories.md)."
+msgstr ""
+
+msgid "Add “%s”?"
+msgstr ""
+
+msgid ""
+"%s. %s\n"
+"\n"
+"Apps from added sources are not checked by GlyphexOS. Add only sources you trust."
+msgstr ""
+
+msgid "“%s” added"
+msgstr ""
+
+msgid "Sources"
+msgstr ""
+
+msgid "Where apps come from"
+msgstr ""
+
+msgid "Internet"
+msgstr ""
+
+msgid "Writing"
+msgstr ""
+
+msgid "Drawing"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Tools"
+msgstr ""
+
+msgid "Installed"
+msgstr ""
+
+msgid "Updates"
+msgstr ""
+
+msgid "Loading the apps…"
+msgstr ""
+
+msgid "No apps found."
+msgstr ""
+
+msgid "No apps in “%s”."
+msgstr ""
+
+msgid "Loading…"
+msgstr ""
+
+msgid "App Store"
+msgstr ""
+
+msgid "Untitled"
+msgstr ""
+
+msgid "page %s"
+msgstr ""
+
+msgid "Highlight"
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+msgid "Bookmark"
+msgstr ""
+
+msgid "Favourite"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "Page"
+msgstr ""
+
+msgid "Chapter"
+msgstr ""
+
+msgid "Whole book"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+msgid "Notes on the whole book"
+msgstr ""
+
+msgid "Favourites"
+msgstr ""
+
+msgid "Highlights"
+msgstr ""
+
+msgid "Notes"
+msgstr ""
+
+msgid "Bookmarks"
+msgstr ""
+
+msgid "Smileys"
+msgstr ""
+
+msgid "People"
+msgstr ""
+
+msgid "Hearts"
+msgstr ""
+
+msgid "Animals"
+msgstr ""
+
+msgid "Weather"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+msgid "Activities"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Objects"
+msgstr ""
+
+msgid "Symbols"
+msgstr ""
+
+msgid "January"
+msgstr ""
+
+msgid "February"
+msgstr ""
+
+msgid "March"
+msgstr ""
+
+msgid "April"
+msgstr ""
+
+msgid "May"
+msgstr ""
+
+msgid "June"
+msgstr ""
+
+msgid "July"
+msgstr ""
+
+msgid "August"
+msgstr ""
+
+msgid "September"
+msgstr ""
+
+msgid "October"
+msgstr ""
+
+msgid "November"
+msgstr ""
+
+msgid "December"
+msgstr ""
+
+msgid "Jan"
+msgstr ""
+
+msgid "Feb"
+msgstr ""
+
+msgid "Mar"
+msgstr ""
+
+msgid "Apr"
+msgstr ""
+
+msgid "Jun"
+msgstr ""
+
+msgid "Jul"
+msgstr ""
+
+msgid "Aug"
+msgstr ""
+
+msgid "Sep"
+msgstr ""
+
+msgid "Oct"
+msgstr ""
+
+msgid "Nov"
+msgstr ""
+
+msgid "Dec"
+msgstr ""
+
+msgid "Sunday"
+msgstr ""
+
+msgid "Monday"
+msgstr ""
+
+msgid "Tuesday"
+msgstr ""
+
+msgid "Wednesday"
+msgstr ""
+
+msgid "Thursday"
+msgstr ""
+
+msgid "Friday"
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Sun"
+msgstr ""
+
+msgid "Mon"
+msgstr ""
+
+msgid "Tue"
+msgstr ""
+
+msgid "Wed"
+msgstr ""
+
+msgid "Thu"
+msgstr ""
+
+msgid "Fri"
+msgstr ""
+
+msgid "Sat"
+msgstr ""
+
+msgid "<1 min"
+msgstr ""
+
+msgid "0 min"
+msgstr ""
+
+msgid "%s min"
+msgstr ""
+
+msgid "%s page"
+msgid_plural "%s pages"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+msgid "%s session"
+msgid_plural "%s sessions"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+msgid "%s book"
+msgid_plural "%s books"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+msgid "Books in a year"
+msgstr ""
+
+msgid "Pages in a year"
+msgstr ""
+
+msgid "Hours in a year"
+msgstr ""
+
+msgid "Books every month"
+msgstr ""
+
+msgid "Minutes every day"
+msgstr ""
+
+msgid "Read %s in %d"
+msgstr ""
+
+msgid "Read %s pages in %d"
+msgstr ""
+
+msgid "Read %s every month"
+msgstr ""
+
+msgid "Read %d minutes every day"
+msgstr ""
+
+msgid "%.1f hours"
+msgstr ""
+
+msgid " book"
+msgstr ""
+
+msgid " books"
+msgstr ""
+
+msgid "Done for today: %s minutes."
+msgstr ""
+
+msgid "%d of %d minutes today: %d to go."
+msgstr ""
+
+msgid "Met on %d of %d days this year (%d this week)."
+msgstr ""
+
+msgid "%d days in a row."
+msgstr ""
+
+msgid "Starts in %s."
+msgstr ""
+
+msgid "That is one book every %.1f days (%.1f a month)."
+msgstr ""
+
+msgid "Your books take you about %s each, so plan on %s a day."
+msgstr ""
+
+msgid "That is %d pages a day."
+msgstr ""
+
+msgid "That is %s a day."
+msgstr ""
+
+msgid "Goal reached: %s."
+msgstr ""
+
+msgid "Ended at %s of %s (%d%%)."
+msgstr ""
+
+msgid "Goal reached with %s to spare."
+msgstr ""
+
+msgid "Ahead of schedule by %s."
+msgstr ""
+
+msgid "On track: %s by today keeps the pace."
+msgstr ""
+
+msgid "Behind by %s: by today you would have read %s."
+msgstr ""
+
+msgid "%s to go in %s: one book every %.1f days."
+msgstr ""
+
+msgid "A book takes you about %s, so that is %s a day. Over the last 30 days you read %s a day%s"
+msgstr ""
+
+msgid " - enough."
+msgstr ""
+
+msgid " - a little more is needed."
+msgstr ""
+
+msgid "%s pages to go: %d a day (%d a week)."
+msgstr ""
+
+msgid "%.1f hours to go: %s a day."
+msgstr ""
+
+msgid "At your pace so far you would end at %s (%d%% of the goal)."
+msgstr ""
+
+msgid "Page %d of %d"
+msgstr "صفحة %d من %d"
+
+msgid "%d d %d h %02d min"
+msgstr ""
+
+msgid "%d h %02d min %02d s"
+msgstr ""
+
+msgid "%d h %02d min"
+msgstr ""
+
+msgid "%d min %02d s"
+msgstr ""
+
+msgid "%d min"
+msgstr ""
+
+msgid "%.1f MB"
+msgstr ""
+
+msgid "%.0f KB"
+msgstr ""
+
+msgid "This picture cannot be shown."
+msgstr ""
+
+msgid "No picture"
+msgstr ""
+
+msgid "Fit"
+msgstr ""
+
+msgid "Saved"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "%d × %d pixels"
+msgstr ""
+
+msgid "About this picture"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "This picture has no file to save."
+msgstr ""
+
+msgid "Already in Pictures"
+msgstr ""
+
+msgid "Saved to Pictures"
+msgstr ""
+
+msgid "Could not save: %s"
+msgstr ""
+
+msgid "the card is full?"
+msgstr ""
+
+msgid "Last picture"
+msgstr ""
+
+msgid "First picture"
+msgstr ""
+
+msgid "Save to Pictures"
+msgstr ""
+
+msgid "Turn right"
+msgstr ""
+
+msgid "Turn left"
+msgstr ""
+
+msgid "Fit to screen"
+msgstr ""
+
+msgid "Nothing here yet."
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "Cannot open %s"
+msgstr ""
+
+msgid "%s keeps stopping"
+msgstr ""
+
+msgid ""
+"%s stopped working the last %s times it was used%s\n"
+"\n"
+"Resetting it starts it like new. Its data (downloads, settings) is moved aside, not deleted."
+msgstr ""
+
+msgid "Open anyway"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "%s was reset"
+msgstr ""
+
+msgid "The update screen is not available"
+msgstr ""
+
+msgid "Notifications"
+msgstr ""
+
+msgid "Clear all"
+msgstr ""
+
+msgid "Nothing here. Apps you use can send notifications."
+msgstr ""
+
+msgid "Notifications are turned off (Settings > Files & apps)."
+msgstr ""
+
+msgid "%s more  ·  Show all"
+msgstr ""
+
+msgid "Notifications cleared"
+msgstr ""
+
+msgid "No notifications."
+msgstr ""
+
+msgid "%s  ·  now"
+msgstr ""
+
+msgid "Enter it once more"
+msgstr ""
+
+msgid "4 to 12 digits"
+msgstr ""
+
+msgid "Confirm"
+msgstr ""
+
+msgid "PIN"
+msgstr ""
+
+msgid "A PIN has at least 4 digits"
+msgstr ""
+
+msgid "They do not match. Try again."
+msgstr ""
+
+msgid "Confirm the password"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "The same password again"
+msgstr ""
+
+msgid "At least 4 characters"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Use at least 4 characters"
+msgstr ""
+
+msgid "The passwords do not match"
+msgstr ""
+
+msgid " Trying your saved networks again…"
+msgstr ""
+
+msgid " Next try in about %s s."
+msgstr ""
+
+msgid " Next try in about %s min."
+msgstr ""
+
+msgid "Wi-Fi is not working"
+msgstr ""
+
+msgid "%s Restart the Kobo and try again."
+msgstr ""
+
+msgid "No Wi-Fi hardware was found."
+msgstr ""
+
+msgid "Turning Wi-Fi off…"
+msgstr ""
+
+msgid "Wi-Fi is off"
+msgstr ""
+
+msgid "Turn it on to connect. Off saves battery."
+msgstr ""
+
+msgid "Turning Wi-Fi on…"
+msgstr ""
+
+msgid "This takes a few seconds."
+msgstr ""
+
+msgid "Connecting to %s…"
+msgstr ""
+
+msgid "the network"
+msgstr ""
+
+msgid "Signal %s %%"
+msgstr ""
+
+msgid "%s · address %s"
+msgstr ""
+
+msgid "Connected to %s"
+msgstr ""
+
+msgid "Looking for networks…"
+msgstr ""
+
+msgid "Your saved networks are connected automatically."
+msgstr ""
+
+msgid "Choose one below when the list appears."
+msgstr ""
+
+msgid "Could not connect to %s"
+msgstr ""
+
+msgid "Something went wrong."
+msgstr ""
+
+msgid "Not connected"
+msgstr ""
+
+msgid "Choose a network below."
+msgstr ""
+
+msgid "None of your saved networks is in range.%s"
+msgstr ""
+
+msgid "Wi-Fi could not start: %s"
+msgstr ""
+
+msgid "unknown error"
+msgstr ""
+
+msgid "Could not connect to %s: %s"
+msgstr ""
+
+msgid "Wi-Fi connection lost. Reconnecting…"
+msgstr ""
+
+msgid "Wi-Fi connection lost"
+msgstr ""
+
+msgid "Wi-Fi: turning off…"
+msgstr ""
+
+msgid "Wi-Fi off"
+msgstr ""
+
+msgid "Wi-Fi: %s"
+msgstr ""
+
+msgid "Wi-Fi: turning on…"
+msgstr ""
+
+msgid "Wi-Fi: looking for networks…"
+msgstr ""
+
+msgid "Wi-Fi: connecting to %s"
+msgstr ""
+
+msgid "Wi-Fi: not connected"
+msgstr ""
+
+msgid "Wi-Fi on, not connected"
+msgstr ""
+
+msgid "Wi-Fi is not available"
+msgstr ""
+
+msgid "No Wi-Fi hardware found"
+msgstr ""
+
+msgid "Wi-Fi could not be switched"
+msgstr ""
+
+msgid "Wi-Fi is on. Choose a network in Settings > Wi-Fi & FTP"
+msgstr ""
+
+msgid "Disconnecting from %s…"
+msgstr ""
+
+msgid "%d days %d h"
+msgstr ""
+
+msgid "Battery not readable"
+msgstr ""
+
+msgid "Fully charged"
+msgstr ""
+
+msgid "Charging, full in about %s"
+msgstr ""
+
+msgid "Charging"
+msgstr ""
+
+msgid "Plugged in"
+msgstr ""
+
+msgid "About %s left"
+msgstr ""
+
+msgid "On battery"
+msgstr ""
+
+msgid "Time to full"
+msgstr ""
+
+msgid "about %s"
+msgstr ""
+
+msgid "Calculating…"
+msgstr ""
+
+msgid "Time left"
+msgstr ""
+
+msgid "Not charging while paused (running on the cable)"
+msgstr ""
+
+msgid "Running on the cable"
+msgstr ""
+
+msgid "about %s (learned from your use)"
+msgstr ""
+
+msgid "Asleep, lasts about"
+msgstr ""
+
+msgid "%d days"
+msgstr ""
+
+msgid "about %s right now · learning your use (%d%%)"
+msgstr ""
+
+msgid "Calculating… (learning your use: %d%%)"
+msgstr ""
+
+msgid "Battery health"
+msgstr ""
+
+msgid "%d%%  (%d of %d mAh)"
+msgstr ""
+
+msgid "Calculating… (%d%%)"
+msgstr ""
+
+msgid "Use while reading"
+msgstr ""
+
+msgid "%.1f%% per hour"
+msgstr ""
+
+msgid "Charging limit"
+msgstr ""
+
+msgid "Stops at %d %% (Settings > Power & battery)"
+msgstr ""
+
+msgid "Battery"
+msgstr ""
+
+msgid "Front light"
+msgstr ""
+
+msgid "Brightness"
+msgstr ""
+
+msgid "Color temperature"
+msgstr ""
+
+msgid "Cool"
+msgstr ""
+
+msgid "Warm"
+msgstr ""
+
+msgid "Clock"
+msgstr ""
+
+msgid "User"
+msgstr ""
+
+msgid "Reader"
+msgstr ""
+
+msgid "Switch user"
+msgstr ""
+
+msgid "Lock now"
+msgstr ""
+
+msgid "Change picture"
+msgstr ""
+
+msgid "Add a picture"
+msgstr ""
+
+msgid "Your picture"
+msgstr ""
+
+msgid "Picture changed"
+msgstr ""
+
+msgid "Remove picture"
+msgstr ""
+
+msgid "Picture removed"
+msgstr ""
+
+msgid "  ·  encrypted"
+msgstr ""
+
+msgid "Pictures"
+msgstr ""
+
+msgid "Downloads"
+msgstr ""
+
+msgid "Sketches"
+msgstr ""
+
+msgid "Screenshots"
+msgstr ""
+
+msgid "Choose a picture"
+msgstr ""
+
+msgid "%s pictures"
+msgstr ""
+
+msgid "No pictures yet. Copy pictures (PNG or JPEG) into the Pictures folder over USB, FTP or KDE Connect, then come back here."
+msgstr ""
+
+msgid "space"
+msgstr ""
+
+msgid "just now"
+msgstr ""
+
+msgid "%s min ago"
+msgstr ""
+
+msgid "%s h ago"
+msgstr ""
+
+msgid "yesterday"
+msgstr "أمس"
+
+msgid "%s days ago"
+msgstr ""
+
+msgid "(spaces only)"
+msgstr ""
+
+msgid "Paste"
+msgstr ""
+
+msgid "Nothing copied yet. Copy text in an app, or from a computer with the KDE Connect app."
+msgstr ""
+
+msgid "This field is full"
+msgstr ""
+
+msgid "Only the start fitted into this field"
+msgstr ""
+
+msgid "No emoji on this system"
+msgstr ""
+
+msgid "Recent"
+msgstr "الأحدث"
+
+msgid "Emoji"
+msgstr ""
+
+msgid "Nothing copied yet"
+msgstr ""
+
+msgid "Paste something copied earlier…"
+msgstr ""
+
+msgid "Copy all"
+msgstr ""
+
+msgid "Copied"
+msgstr ""
+
+msgid "Cut all"
+msgstr ""
+
+msgid "Cut"
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "Hide"
+msgstr ""
+
+msgid "Please type something first"
+msgstr ""
+
+msgid "GlyphexOS %s."
+msgstr ""
+
+msgid "GlyphexOS %s"
+msgstr ""
+
+msgid "WHAT'S NEW"
+msgstr ""
+
+msgid "You are on the newest version, updated from %s. Your books, apps, notes and settings were kept."
+msgstr ""
+
+msgid "The version on this reader and what changed in it."
+msgstr ""
+
+msgid "Details"
+msgstr ""
+
+msgid "URGENT  ·  GLYPHEXOS"
+msgstr ""
+
+msgid "IMPORTANT  ·  GLYPHEXOS"
+msgstr ""
+
+msgid "Display & light"
+msgstr ""
+
+msgid "Front light, screen refresh and orientation"
+msgstr ""
+
+msgid "Reading manager and how books look: fonts, layout, status bar"
+msgstr ""
+
+msgid "Wi-Fi & FTP"
+msgstr "واي فاي وFTP"
+
+msgid "Wireless networks and file access from a computer"
+msgstr ""
+
+msgid "Computer connection"
+msgstr ""
+
+msgid "Using the USB cable to copy books"
+msgstr ""
+
+msgid "Power & battery"
+msgstr ""
+
+msgid "Sleep, power off, battery life and health"
+msgstr ""
+
+msgid "Language & time"
+msgstr ""
+
+msgid "Language, clock, time zone and calendar"
+msgstr ""
+
+msgid "Home manager, touch screen, restart"
+msgstr ""
+
+msgid "Users & lock"
+msgstr ""
+
+msgid "Who uses this reader, PIN or password, encrypted home folders"
+msgstr ""
+
+msgid "Customize"
+msgstr ""
+
+msgid "Top bar, home screen bar, wallpaper, sleep, power-off and lock screens"
+msgstr ""
+
+msgid "Files & apps"
+msgstr ""
+
+msgid "File manager, the apps that open each kind of file, notifications"
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
+msgid "Space used by books and apps"
+msgstr ""
+
+msgid "GlyphexOS and app updates, when to check, notices"
+msgstr ""
+
+msgid "Software and hardware information"
+msgstr ""
+
+msgid "daylight saving time"
+msgstr ""
+
+msgid "Every page"
+msgstr ""
+
+msgid "Every 2 pages"
+msgstr ""
+
+msgid "Every 3 pages"
+msgstr ""
+
+msgid "Every 4 pages"
+msgstr ""
+
+msgid "Every 5 pages"
+msgstr ""
+
+msgid "Every 6 pages"
+msgstr ""
+
+msgid "Every 10 pages"
+msgstr ""
+
+msgid "Every 20 pages"
+msgstr ""
+
+msgid "Never"
+msgstr ""
+
+msgid "Every time it wakes up"
+msgstr ""
+
+msgid "After 1 minute asleep"
+msgstr ""
+
+msgid "After 5 minutes asleep"
+msgstr ""
+
+msgid "After 15 minutes asleep"
+msgstr ""
+
+msgid "After 30 minutes asleep"
+msgstr ""
+
+msgid "After 1 hour asleep"
+msgstr ""
+
+msgid "After 4 hours asleep"
+msgstr ""
+
+msgid "As usual for the language"
+msgstr ""
+
+msgid "5 MB"
+msgstr ""
+
+msgid "10 MB"
+msgstr ""
+
+msgid "20 MB (recommended)"
+msgstr ""
+
+msgid "50 MB"
+msgstr ""
+
+msgid "100 MB"
+msgstr ""
+
+msgid "250 MB"
+msgstr ""
+
+msgid "No size limit"
+msgstr ""
+
+msgid "Only this start"
+msgstr ""
+
+msgid "The last 2 starts"
+msgstr ""
+
+msgid "The last 3 starts (recommended)"
+msgstr ""
+
+msgid "The last 5 starts"
+msgstr ""
+
+msgid "The last 10 starts"
+msgstr ""
+
+msgid "The last 25 starts"
+msgstr ""
+
+msgid "The last 50 starts"
+msgstr ""
+
+msgid "Any number (size limit only)"
+msgstr ""
+
+msgid "Forever (recommended)"
+msgstr ""
+
+msgid "2 years"
+msgstr ""
+
+msgid "1 year"
+msgstr ""
+
+msgid "6 months"
+msgstr ""
+
+msgid "3 months"
+msgstr ""
+
+msgid "30 days"
+msgstr ""
+
+msgid "7 days"
+msgstr ""
+
+msgid "Under 100 MB free"
+msgstr ""
+
+msgid "Under 200 MB free (recommended)"
+msgstr ""
+
+msgid "Under 500 MB free"
+msgstr ""
+
+msgid "Under 1 GB free"
+msgstr ""
+
+msgid "Automatic (right to left for manga)"
+msgstr ""
+
+msgid "Left to right"
+msgstr ""
+
+msgid "Right to left (manga)"
+msgstr ""
+
+msgid "Whole page"
+msgstr ""
+
+msgid "Fit width (scroll down)"
+msgstr ""
+
+msgid "Narrow"
+msgstr ""
+
+msgid "Wide"
+msgstr ""
+
+msgid "Tap left/right edge"
+msgstr ""
+
+msgid "Tap anywhere, left half goes back"
+msgstr ""
+
+msgid "Swipe only"
+msgstr ""
+
+msgid "After 2 minutes"
+msgstr ""
+
+msgid "After 5 minutes"
+msgstr ""
+
+msgid "After 10 minutes"
+msgstr ""
+
+msgid "After 15 minutes"
+msgstr ""
+
+msgid "After 30 minutes"
+msgstr ""
+
+msgid "After 1 hour"
+msgstr ""
+
+msgid "After 6 hours asleep"
+msgstr ""
+
+msgid "After 1 day asleep"
+msgstr ""
+
+msgid "After 3 days asleep"
+msgstr ""
+
+msgid "After 1 week asleep"
+msgstr ""
+
+msgid "GlyphexOS logo"
+msgstr ""
+
+msgid "Keep the current page"
+msgstr ""
+
+msgid "Blank"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "The deepest one that works on this reader, tested after every update"
+msgstr ""
+
+msgid "Lighter (STOP: a few days of standby)"
+msgstr ""
+
+msgid "Lightest (WAIT: less than a day of standby)"
+msgstr ""
+
+msgid "Only to find out whether sleep causes a problem"
+msgstr ""
+
+msgid "On and off together with Wi-Fi"
+msgstr ""
+
+msgid "Recommended"
+msgstr ""
+
+msgid "Always on when Wi-Fi is connected"
+msgstr ""
+
+msgid "The switch below cannot turn it off"
+msgstr ""
+
+msgid "Off with Wi-Fi, on only by hand"
+msgstr ""
+
+msgid "Turning Wi-Fi on again does not start it"
+msgstr ""
+
+msgid "Always off"
+msgstr ""
+
+msgid "No file access over Wi-Fi"
+msgstr ""
+
+msgid "21 (standard)"
+msgstr ""
+
+msgid "Charge to 100 %"
+msgstr ""
+
+msgid "Stop at 80 %"
+msgstr ""
+
+msgid "The battery lasts more years; about 20 % less reading time per charge"
+msgstr ""
+
+msgid "Start immediately"
+msgstr ""
+
+msgid "2 seconds"
+msgstr ""
+
+msgid "3 seconds"
+msgstr ""
+
+msgid "5 seconds"
+msgstr ""
+
+msgid "10 seconds"
+msgstr ""
+
+msgid "Always wait"
+msgstr ""
+
+msgid "Every hour"
+msgstr ""
+
+msgid "Every 3 hours"
+msgstr ""
+
+msgid "Every 6 hours"
+msgstr ""
+
+msgid "Once a day"
+msgstr ""
+
+msgid "Once a week"
+msgstr ""
+
+msgid "Switch Wi-Fi on briefly"
+msgstr ""
+
+msgid "Off again after the check (10-20 s with a saved network)"
+msgstr ""
+
+msgid "Only when Wi-Fi is on anyway"
+msgstr ""
+
+msgid "When Wi-Fi is on anyway"
+msgstr ""
+
+msgid "Recommended: installing still waits for you"
+msgstr ""
+
+msgid "Always"
+msgstr ""
+
+msgid "Keeps Wi-Fi on until the download is done"
+msgstr ""
+
+msgid "Only when I tap Download"
+msgstr ""
+
+msgid "Tell me; I update them in the App Store"
+msgstr ""
+
+msgid "Install them automatically"
+msgstr ""
+
+msgid "An app that is open is updated the next time"
+msgstr ""
+
+msgid "At any battery level"
+msgstr ""
+
+msgid "Not below 15 %"
+msgstr ""
+
+msgid "Not below 30 %"
+msgstr ""
+
+msgid "Not below 50 %"
+msgstr ""
+
+msgid "All news"
+msgstr ""
+
+msgid "Important and urgent only"
+msgstr ""
+
+msgid "Urgent only"
+msgstr ""
+
+msgid "Emergencies, such as a release to avoid"
+msgstr ""
+
+msgid "Turn the ComfortLight PRO front light on or off."
+msgstr ""
+
+msgid "Front light level. Low values are very dim for reading in the dark."
+msgstr ""
+
+msgid "0 % is cool white, 100 % is warm amber light (easier on the eyes at night)."
+msgstr ""
+
+msgid "Full page refresh"
+msgstr ""
+
+msgid "How often the screen flashes to remove ghosting (Kobo's default is every 6 pages)."
+msgstr ""
+
+msgid "Fast black-and-white updates"
+msgstr ""
+
+msgid "Use the fastest waveforms for pen strokes and button presses."
+msgstr ""
+
+msgid "Turn the picture upside down."
+msgstr ""
+
+msgid "Battery percentage in the top bar"
+msgstr ""
+
+msgid "Show the number next to the battery icon."
+msgstr ""
+
+msgid "Panel power-off delay"
+msgstr ""
+
+msgid "How long the display's high-voltage supply stays on after an update."
+msgstr ""
+
+msgid "Typeface for book text. Add your own TTF/OTF fonts to the Fonts folder."
+msgstr ""
+
+msgid "Font size"
+msgstr ""
+
+msgid "Size of book text in points."
+msgstr ""
+
+msgid "Font darkness"
+msgstr ""
+
+msgid "Makes thin letters heavier and blacker on E Ink."
+msgstr ""
+
+msgid "Space between lines."
+msgstr ""
+
+msgid "Space around the text."
+msgstr ""
+
+msgid "Justify text"
+msgstr ""
+
+msgid "Align both edges of paragraphs."
+msgstr ""
+
+msgid "Break long words at line ends (English)."
+msgstr ""
+
+msgid "Use the book's own alignment, indents and spacing. Turn off for plain, uniform text."
+msgstr ""
+
+msgid "Page turning"
+msgstr ""
+
+msgid "How to turn pages. The middle of the screen always opens the menu."
+msgstr ""
+
+msgid "Show reading progress"
+msgstr ""
+
+msgid "Page numbers and chapter progress at the bottom."
+msgstr ""
+
+msgid "White text on a black page."
+msgstr ""
+
+msgid "Comic and manga page order"
+msgstr ""
+
+msgid "Which way pages turn. Automatic reads manga (marked in the file, or kept in a Manga folder) right to left."
+msgstr ""
+
+msgid "Comic page size"
+msgstr ""
+
+msgid "Show whole pages, or fill the screen width and scroll."
+msgstr ""
+
+msgid "Continue the series"
+msgstr ""
+
+msgid "At the end of a chapter or book, offer the next one in the series (manga chapters open directly)."
+msgstr ""
+
+msgid "Reading manager"
+msgstr ""
+
+msgid "Opens your books. The settings below belong to it and change when you choose another one."
+msgstr ""
+
+msgid "Reading manager per file type"
+msgstr ""
+
+msgid "Open some kinds of files with a different reading manager."
+msgstr ""
+
+msgid "Installed reading managers"
+msgstr ""
+
+msgid "Wi-Fi"
+msgstr ""
+
+msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Connect to a network, add a hidden one, forget saved ones."
+msgstr ""
+
+msgid "Connection details"
+msgstr ""
+
+msgid "IP address, router, signal, MAC address."
+msgstr ""
+
+msgid "IP address"
+msgstr ""
+
+msgid "Router"
+msgstr ""
+
+msgid "Signal"
+msgstr ""
+
+msgid "MAC address"
+msgstr ""
+
+msgid "Traffic"
+msgstr ""
+
+msgid "Address for your computer"
+msgstr ""
+
+msgid "FTP server (files over Wi-Fi)"
+msgstr ""
+
+msgid "FTP server"
+msgstr ""
+
+msgid "Lets a computer on the same network read and change the files on the SD card."
+msgstr ""
+
+msgid "Server status"
+msgstr ""
+
+msgid "When Wi-Fi turns on or off"
+msgstr ""
+
+msgid "What happens to the FTP server when you switch Wi-Fi on or off."
+msgstr ""
+
+msgid "Empty: no password (anyone on your network can connect). Set one on shared networks."
+msgstr ""
+
+msgid "Port"
+msgstr ""
+
+msgid "How to connect"
+msgstr ""
+
+msgid "USB"
+msgstr ""
+
+msgid "Ask before connecting"
+msgstr ""
+
+msgid "When the cable is plugged into a computer, ask whether to share the SD card. Off: share it automatically every time."
+msgstr ""
+
+msgid "About"
+msgstr ""
+
+msgid "Battery life"
+msgstr ""
+
+msgid "Charging always stops at 100 % and when the battery is too warm or cold. Stopping at 80 % slows down battery wear."
+msgstr ""
+
+msgid "Go to sleep"
+msgstr ""
+
+msgid "Sleep after this long without use. Press the power button to wake."
+msgstr ""
+
+msgid "Power off"
+msgstr ""
+
+msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
+msgstr ""
+
+msgid "Sleep cover"
+msgstr ""
+
+msgid "Sleep when a magnetic cover is closed and wake when it opens."
+msgstr ""
+
+msgid "What the screen shows while sleeping."
+msgstr ""
+
+msgid "Battery details"
+msgstr ""
+
+msgid "Deep sleep"
+msgstr ""
+
+msgid "While sleeping, stop the processor and keep only the memory alive (weeks of standby). Turn off only if waking up fails."
+msgstr ""
+
+msgid "Deep sleep depth"
+msgstr ""
+
+msgid "If the reader ever fails to wake, GlyphexOS restarts it by itself and uses a lighter sleep until the next update."
+msgstr ""
+
+msgid "Status LED heartbeat"
+msgstr ""
+
+msgid "Blink the white LED every 3 s while running (diagnostics, costs a little battery)."
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "The language of GlyphexOS and of the apps that are translated. The home screen starts again when you change it."
+msgstr ""
+
+msgid "Current time"
+msgstr ""
+
+msgid "Show 13:00 instead of 1:00 PM."
+msgstr ""
+
+msgid "First day of the week"
+msgstr ""
+
+msgid "Used by calendars and reading statistics."
+msgstr ""
+
+msgid "Time zone"
+msgstr ""
+
+msgid "Choose your region, then the nearest city. Daylight saving time changes automatically."
+msgstr ""
+
+msgid "Day"
+msgstr ""
+
+msgid "Hour"
+msgstr ""
+
+msgid "Minute"
+msgstr ""
+
+msgid "Home manager"
+msgstr ""
+
+msgid "The user interface started at boot (installed in /home/reader/Homes)."
+msgstr ""
+
+msgid "Boot menu countdown"
+msgstr ""
+
+msgid "How long the boot menu waits before starting the home manager."
+msgstr ""
+
+msgid "Calibrate touch screen"
+msgstr ""
+
+msgid "Run the touch test and orientation calibration."
+msgstr ""
+
+msgid "Open boot menu"
+msgstr ""
+
+msgid "Leave the home manager: hardware status, choose a home manager."
+msgstr ""
+
+msgid "File manager"
+msgstr ""
+
+msgid "Browses, moves and opens your files, and picks files for other apps (attachments)."
+msgstr ""
+
+msgid "Open text files with"
+msgstr ""
+
+msgid "JSON, code, notes, logs and other text. In the file manager, \"Open with\" can remember another app per file type."
+msgstr ""
+
+msgid "Default apps"
+msgstr ""
+
+msgid "Open pictures with"
+msgstr ""
+
+msgid "Messages from apps (downloads finished, chat messages). They appear briefly below the top bar and stay in the list behind the bell. Off: apps cannot send any."
+msgstr ""
+
+msgid "Send a test notification"
+msgstr ""
+
+msgid "Shows how notifications look."
+msgstr ""
+
+msgid "Clipboard history"
+msgstr ""
+
+msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
+msgstr ""
+
+msgid "Clipboard"
+msgstr ""
+
+msgid "Entries to keep"
+msgstr ""
+
+msgid "Pinned entries are kept in addition."
+msgstr ""
+
+msgid "Clear the clipboard history"
+msgstr ""
+
+msgid "Pinned entries stay."
+msgstr ""
+
+msgid "Books, apps, logs, statistics, caches: how much each takes, the biggest files, and cleaning up."
+msgstr ""
+
+msgid "Refresh library"
+msgstr ""
+
+msgid "Look for books, comics and documents added or removed over FTP, USB or the web browser. This also happens by itself; use it if something is missing."
+msgstr ""
+
+msgid "Warn me when the card is almost full"
+msgstr ""
+
+msgid "A notification when free space drops under this."
+msgstr ""
+
+msgid "Space"
+msgstr ""
+
+msgid "Book covers, web pages and other files apps can make again. Nothing of yours is deleted."
+msgstr ""
+
+msgid "What the top bar shows, and in which order: clock, notifications, Wi-Fi, light, battery, you."
+msgstr ""
+
+msgid "The bar at the bottom of the home screen: which sections, in which order, and apps of your choice."
+msgstr ""
+
+msgid "A picture behind your apps on the home screen."
+msgstr ""
+
+msgid "Sleep, power-off, restart and lock screens"
+msgstr ""
+
+msgid "Your own picture and text on each of them."
+msgstr ""
+
+msgid "Top bar items"
+msgstr ""
+
+msgid "Home screen bar items"
+msgstr ""
+
+msgid "Wallpaper picture"
+msgstr ""
+
+msgid "Wallpaper brightness"
+msgstr ""
+
+msgid "Sleep screen text"
+msgstr ""
+
+msgid "Power-off screen text"
+msgstr ""
+
+msgid "Restart screen text"
+msgstr ""
+
+msgid "Lock screen text"
+msgstr ""
+
+msgid "Add people, change your PIN or password, encrypt your home folder, switch user."
+msgstr ""
+
+msgid "Ask for the PIN or password after sleep"
+msgstr ""
+
+msgid "Always asked when the reader starts."
+msgstr ""
+
+msgid "Lock"
+msgstr ""
+
+msgid "Ask after sleep"
+msgstr ""
+
+msgid "A short nap does not need the PIN again."
+msgstr ""
+
+msgid "Ask who is reading at start"
+msgstr ""
+
+msgid "With several users, the reader starts on a screen to choose (users without a lock tap their name)."
+msgstr ""
+
+msgid "Logs now"
+msgstr ""
+
+msgid "Logs"
+msgstr ""
+
+msgid "Keep logs up to"
+msgstr ""
+
+msgid "All logs together. When they grow past this, the oldest are deleted, a little at a time."
+msgstr ""
+
+msgid "Keep the logs of"
+msgstr ""
+
+msgid "Each start of the reader writes a new log. Whichever limit is reached first applies."
+msgstr ""
+
+msgid "Apply the limits now"
+msgstr ""
+
+msgid "Otherwise they are applied at every start and every few minutes."
+msgstr ""
+
+msgid "Everything except the log of this start (which is needed if something goes wrong now)."
+msgstr ""
+
+msgid "Keep reading statistics"
+msgstr ""
+
+msgid "Reading sessions older than this are removed from the statistics (calendar, streaks, time read). Your books' progress and finished marks are kept either way."
+msgstr ""
+
+msgid "Reading statistics"
+msgstr ""
+
+msgid "Software"
+msgstr ""
+
+msgid "User name"
+msgstr ""
+
+msgid "Chosen in the first-start setup: the home folder is /home/<name>."
+msgstr ""
+
+msgid "First-start setup done"
+msgstr ""
+
+msgid "Software update"
+msgstr ""
+
+msgid "Check for, download and install a new GlyphexOS (a screen of the system itself)."
+msgstr ""
+
+msgid "Check now"
+msgstr ""
+
+msgid "GlyphexOS, your apps and notices. Switches Wi-Fi on for it if needed."
+msgstr ""
+
+msgid "What's new in this version"
+msgstr ""
+
+msgid "The changes of the GlyphexOS version you have."
+msgstr ""
+
+msgid "Check for updates automatically"
+msgstr ""
+
+msgid "A notification tells you when something new is out. GlyphexOS itself is never installed without asking."
+msgstr ""
+
+msgid "Automatic checks"
+msgstr ""
+
+msgid "How often"
+msgstr ""
+
+msgid "While the reader is in use. A sleeping reader does not check (it stays in deep sleep)."
+msgstr ""
+
+msgid "Check when the reader wakes up"
+msgstr ""
+
+msgid "If the last check is at least 30 minutes old. Runs in the background while you read."
+msgstr ""
+
+msgid "When Wi-Fi is off"
+msgstr ""
+
+msgid "Needs a saved network. File access (FTP) does not start for a check."
+msgstr ""
+
+msgid "No automatic checks below this level, unless the reader is charging."
+msgstr ""
+
+msgid "Check apps too"
+msgstr ""
+
+msgid "Apps, home managers and reading managers from the App Store's sources."
+msgstr ""
+
+msgid "What happens"
+msgstr ""
+
+msgid "App updates"
+msgstr ""
+
+msgid "Download new GlyphexOS versions"
+msgstr ""
+
+msgid "In the background, verified. You choose when to install (App Store > Updates)."
+msgstr ""
+
+msgid "Show what's new after an update"
+msgstr ""
+
+msgid "Once, when the home screen appears after GlyphexOS was updated."
+msgstr ""
+
+msgid "Notices"
+msgstr ""
+
+msgid "Notices from GlyphexOS"
+msgstr ""
+
+msgid "News and warnings about GlyphexOS, for example when a release should be skipped or you should back up first. Important ones also appear on the home screen until you tap OK."
+msgstr ""
+
+msgid "Build"
+msgstr ""
+
+msgid "Device"
+msgstr ""
+
+msgid "Display"
+msgstr ""
+
+msgid "Memory"
+msgstr ""
+
+msgid "Running for"
+msgstr ""
+
+msgid "Unique ID"
+msgstr ""

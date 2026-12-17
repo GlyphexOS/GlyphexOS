@@ -9,6 +9,7 @@
  */
 #define LOG_TAG "ttf"
 #include <glyphex/ttf.h>
+#include <glyphex/shape.h>
 #include <glyphex/gfx.h>
 #include <glyphex/fb.h>
 #include <glyphex/klog.h>
@@ -23,6 +24,9 @@
 #include <string.h>
 #include <strings.h>
 #include <sys/stat.h>
+
+#include "ttf_internal.h"
+#include "hb.h"
 
 #define STB_TRUETYPE_IMPLEMENTATION
 #define STBTT_STATIC
@@ -57,6 +61,7 @@ struct tface {
     int asc, desc, gap;          /* font units */
     int x_height;
     struct kern_ent *kern;
+    hb_font_t *hb;               /* HarfBuzz view of the same data, made when needed */
     uint32_t last_use;
 };
 
@@ -102,6 +107,7 @@ struct tface *ttf_face_from_memory(void *data, size_t len, int index, const char
 
 static void face_destroy(struct tface *f)
 {
+    if (f->hb) hb_font_destroy(f->hb);
     free(f->kern);
     free(f->data);
     free(f);
@@ -282,6 +288,12 @@ struct gent {
     uint8_t *bm;
 };
 
+/* Characters a font lacks come from these faces, in order: Latin, Greek,
+ * Cyrillic; Arabic, Hebrew, Devanagari, Thai, CJK; symbols (arrows, stars,
+ * chess, dingbats), emoji. Monochrome outlines: E Ink is gray. */
+#define NFALLBACK 8
+#define FB_CJK    5              /* 2.5 MB: only opened for a character that can be in it */
+
 struct tfont {
     struct tface *face;
     float px, scale;
@@ -289,37 +301,39 @@ struct tfont {
     int darken;
     int asc, desc, gap, xh;
     int bold_r;                  /* synthetic bold: dilation radius in px */
-    struct tfont *fallback[3];   /* NotoSans, symbols, emoji (0.11) */
-    bool fallback_tried[3];
+    struct tfont *fallback[NFALLBACK];
+    bool fallback_tried[NFALLBACK];
     struct gent *cache;
     int ncache;
     uint8_t gamma[256];
 };
 
-/* Characters a font lacks come from these, in order: Latin/Greek/Cyrillic,
- * then symbols (arrows, stars, chess, dingbats), then emoji (0.11: chats and
- * web pages showed "?" for every emoji). Monochrome outlines: E Ink is gray. */
-#define NFALLBACK 3
-static const char *const fallback_path[NFALLBACK] = {
-    "/usr/share/fonts/NotoSans-Regular.ttf",
-    "/usr/share/fonts/NotoSansSymbols2-Regular.ttf",
-    "/usr/share/fonts/NotoEmoji-Regular.ttf",
+static const struct { const char *regular, *bold; uint32_t first, last; } fallback_path[NFALLBACK] = {
+    { "/usr/share/fonts/NotoSans-Regular.ttf", "/usr/share/fonts/NotoSans-Bold.ttf", 0, 0x1FFFF },
+    { "/usr/share/fonts/NotoSansArabicUI-Regular.ttf", "/usr/share/fonts/NotoSansArabicUI-Bold.ttf", 0x600, 0xFEFF },
+    { "/usr/share/fonts/NotoSansHebrew-Regular.ttf", "/usr/share/fonts/NotoSansHebrew-Bold.ttf", 0x591, 0xFB4F },
+    { "/usr/share/fonts/NotoSansDevanagariUI-Regular.ttf", "/usr/share/fonts/NotoSansDevanagariUI-Bold.ttf", 0x900, 0xA8FF },
+    { "/usr/share/fonts/NotoSansThai-Regular.ttf", "/usr/share/fonts/NotoSansThai-Bold.ttf", 0xE00, 0xE7F },
+    { "/usr/share/fonts/NotoSansCJK-Subset.otf", NULL, 0x2E80, 0xFFEF },
+    { "/usr/share/fonts/NotoSansSymbols2-Regular.ttf", NULL, 0x2000, 0x1FFFF },
+    { "/usr/share/fonts/NotoEmoji-Regular.ttf", NULL, 0x2000, 0x1FFFF },
 };
-static struct tface *fallback_face[NFALLBACK];
-static volatile bool fallback_tried[NFALLBACK], fallback_ready[NFALLBACK];
+static struct tface *fallback_face[NFALLBACK][2];
+static volatile bool fallback_tried[NFALLBACK][2], fallback_ready[NFALLBACK][2];
 
-static struct tface *get_fallback(int i)
+static struct tface *get_fallback(int i, int bold)
 {
     lk();
-    bool tried = fallback_tried[i];
-    fallback_tried[i] = true;
+    bool tried = fallback_tried[i][bold];
+    fallback_tried[i][bold] = true;
     ulk();
     if (!tried) {
-        fallback_face[i] = ttf_face_load(fallback_path[i], NULL, 0);
-        if (!fallback_face[i]) LOGW("fallback font %s not found", fallback_path[i]);
-        fallback_ready[i] = true;
+        const char *path = bold ? fallback_path[i].bold : fallback_path[i].regular;
+        fallback_face[i][bold] = ttf_face_load(path, NULL, 0);
+        if (!fallback_face[i][bold]) LOGW("fallback font %s not found", path);
+        fallback_ready[i][bold] = true;
     }
-    return fallback_ready[i] ? fallback_face[i] : NULL;
+    return fallback_ready[i][bold] ? fallback_face[i][bold] : NULL;
 }
 
 struct tfont *ttf_font(struct tface *face, float px, unsigned synth, int darken)
@@ -357,6 +371,9 @@ static void cache_clear(struct tfont *f)
 void ttf_font_free(struct tfont *f)
 {
     if (!f) return;
+    lk();
+    shape_forget(f);
+    ulk();
     for (int i = 0; i < NFALLBACK; i++) if (f->fallback[i]) ttf_font_free(f->fallback[i]);
     cache_clear(f);
     free(f->cache);
@@ -371,13 +388,23 @@ int ttf_descent(const struct tfont *f) { return f->desc; }
 int ttf_line_gap(const struct tfont *f) { return f->gap; }
 int ttf_x_height(const struct tfont *f) { return f->xh; }
 
+/* A face is bold when its own name or the font's options say so: its fallbacks
+ * then use their bold style (a bold title with an Arabic word in it). */
+static bool wants_bold(const struct tfont *f)
+{
+    return (f->synth & TTF_SYNTH_BOLD) || strstr(f->face->path, "-Bold") || strstr(f->face->path, "Bold.");
+}
+
 static struct tfont *fallback_of(struct tfont *f, int i)
 {
     if (!f->fallback_tried[i]) {
-        struct tface *fb = get_fallback(i);
-        if (!fb && !fallback_ready[i]) return NULL;    /* another task is loading it: next time */
+        int bold = fallback_path[i].bold && wants_bold(f);
+        struct tface *fb = get_fallback(i, bold);
+        if (!fb && !fallback_ready[i][bold]) return NULL;    /* another task is loading it: next time */
         f->fallback_tried[i] = true;
-        if (fb && fb != f->face) f->fallback[i] = ttf_font(fb, f->px, f->synth, f->darken);
+        unsigned synth = f->synth & ~(unsigned)TTF_SYNTH_BOLD;
+        if (!fallback_path[i].bold && wants_bold(f) && i == FB_CJK) synth |= TTF_SYNTH_BOLD;
+        if (fb && fb != f->face) f->fallback[i] = ttf_font(fb, f->px, synth, f->darken);
     }
     return f->fallback[i];
 }
@@ -399,6 +426,7 @@ static struct tfont *resolve(struct tfont *f, uint32_t cp, int *g)
     int gi = stbtt_FindGlyphIndex(&f->face->info, (int)cp);
     if (gi) { *g = gi; return f; }
     for (int i = 0; i < NFALLBACK; i++) {
+        if (cp < fallback_path[i].first || cp > fallback_path[i].last) continue;
         struct tfont *fb = fallback_of(f, i);
         if (!fb) continue;
         gi = stbtt_FindGlyphIndex(&fb->face->info, (int)cp);
@@ -489,9 +517,34 @@ static void blit(const struct gent *e, int x, int y, uint8_t gray)
     }
 }
 
+/* ---- what shape.c needs (the lock is held) */
+hb_font_t *tfont_hb(struct tfont *f)
+{
+    struct tface *fc = f->face;
+    if (!fc->hb) {
+        hb_blob_t *b = hb_blob_create((const char *)fc->data, (unsigned)fc->len, HB_MEMORY_MODE_READONLY, NULL, NULL);
+        hb_face_t *face = hb_face_create(b, 0);
+        hb_blob_destroy(b);
+        fc->hb = hb_font_create(face);
+        hb_face_destroy(face);
+        if (fc->hb) hb_font_set_scale(fc->hb, fc->upem, fc->upem);
+    }
+    return fc->hb;
+}
+float tfont_scale(const struct tfont *f) { return f->scale; }
+float tfont_bold_extra(const struct tfont *f) { return (float)f->bold_r; }
+struct tfont *tfont_for(struct tfont *f, uint32_t cp) { int g; return resolve(f, cp, &g); }
+
 float ttf_width(struct tfont *f, const char *s, size_t n)
 {
     if (!f) return 0;
+    if (shape_needed(s, n)) {
+        lk();
+        const struct shaped *r = shape_line(f, s, n);
+        float w = r ? r->width : 0;
+        ulk();
+        return w;
+    }
     const char *end = s + n;
     float w = 0;
     int prev = -1;
@@ -514,6 +567,22 @@ float ttf_width(struct tfont *f, const char *s, size_t n)
 float ttf_draw(struct tfont *f, float x, int y, const char *s, size_t n, uint8_t gray)
 {
     if (!f) return 0;
+    if (shape_needed(s, n)) {
+        lk();
+        const struct shaped *r = shape_line(f, s, n);
+        for (int i = 0; r && i < r->n; i++) {
+            const struct shaped_glyph *g = &r->g[i];
+            if (g->glyph < 0) continue;
+            float px = x + g->x, fl = floorf(px);
+            int phase = (int)((px - fl) * SUBPX) & (SUBPX - 1);
+            blit(glyph(g->font, g->glyph, phase), (int)fl, y + f->asc - (int)lrintf(g->y), gray);
+        }
+        float w = r ? r->width : 0;
+        ulk();
+        /* marks reach above and below the line */
+        if (w > 0) fb_damage((int)x - 6, y - f->asc / 2, (int)w + 16, f->asc + f->desc + f->asc);
+        return w;
+    }
     const char *end = s + n;
     float pen = x;
     int prev = -1;
@@ -540,8 +609,35 @@ float ttf_draw(struct tfont *f, float x, int y, const char *s, size_t n, uint8_t
     return pen - x;
 }
 
+/* How much of a shaped line fits, in reading order: the widths of its
+ * clusters are added from the start of the text. */
+static size_t shaped_fit(struct tfont *f, const char *s, size_t n, float max_w)
+{
+    size_t fit = 0;
+    lk();
+    const struct shaped *r = shape_line(f, s, n);
+    if (!r) { ulk(); return n; }
+    n = strnlen(s, n);
+    if (r->width <= max_w) { ulk(); return n; }
+    float *w = calloc(n + 1, sizeof(float));
+    uint8_t *start = calloc(n + 1, 1);
+    if (w && start) {
+        for (int i = 0; i < r->n; i++) if (r->g[i].cluster < n) { w[r->g[i].cluster] += r->g[i].advance; start[r->g[i].cluster] = 1; }
+        float sum = 0;
+        for (size_t i = 0; i <= n; i++) {
+            if (i == n || start[i]) { if (sum <= max_w) fit = i; else break; }
+            if (i < n) sum += w[i];
+        }
+    }
+    free(w);
+    free(start);
+    ulk();
+    return fit;
+}
+
 size_t ttf_fit(struct tfont *f, const char *s, size_t n, float max_w)
 {
+    if (shape_needed(s, n)) return shaped_fit(f, s, n, max_w);
     const char *start = s, *end = s + n;
     float w = 0;
     int prev = -1;
@@ -770,42 +866,99 @@ int gxf_text(const struct gxfont *f, int x, int y, const char *s, size_t n, uint
 
 int gxf_text_ellipsis(const struct gxfont *f, int x, int y, const char *s, int max_w, uint8_t gray)
 {
-    if (!f->tf) return gfx_text_ellipsis(x, y, f->pf, s, max_w, gray);
-    size_t n = strlen(s);
+    static const char ell[] = "\xE2\x80\xA6";       /* U+2026 */
+    size_t n = strcspn(s, "\n");
     if (gxf_width(f, s, n) <= max_w) return gxf_text(f, x, y, s, n, gray);
-    int ell = gxf_width(f, "\xe2\x80\xa6", 3);
-    size_t fit = gxf_fit(f, s, max_w - ell);
+    size_t fit = gxf_fit(f, s, max_w - gxf_width(f, ell, 3));
     while (fit > 0 && s[fit - 1] == ' ') fit--;
-    int w = gxf_text(f, x, y, s, fit, gray);
-    return w + gxf_text(f, x + w, y, "\xe2\x80\xa6", 3, gray);
+    char tmp[512];
+    if (fit > sizeof(tmp) - 4) fit = sizeof(tmp) - 4;
+    memcpy(tmp, s, fit);                             /* one string: the dots belong at the end in reading order */
+    memcpy(tmp + fit, ell, 4);
+    return gxf_text(f, x, y, tmp, fit + 3, gray);
 }
 
-int gxf_text_wrap(const struct gxfont *f, int x, int y, const char *s, int max_w, int max_lines,
-                  int line_gap, uint8_t gray, bool draw)
+/* Where to end a line of which 'fit' bytes fit: after the last space, or
+ * between two CJK characters (written without spaces). 0 < result <= fit,
+ * except when not even one character fits. */
+static bool cjk(uint32_t c)
 {
-    if (!f->tf) return gfx_text_wrap(x, y, f->pf, s, max_w, max_lines, line_gap, gray, draw);
+    return (c >= 0x2E80 && c < 0xAC00 && c != 0x3001 && c != 0x3002 && c != 0x300D && c != 0x300F) ||
+           (c >= 0xE00 && c < 0xE80) || (c >= 0xF900 && c < 0xFB00);
+}
+size_t gxf_break(const char *s, size_t fit, size_t avail)
+{
+    if (fit >= avail) return avail;
+    size_t cut = 0;
+    uint32_t prev = 0;
+    for (const char *p = s; p <= s + fit; ) {
+        size_t at = (size_t)(p - s);
+        const char *q = p;
+        uint32_t c = utf8_next(&q);
+        if (at && (c == ' ' || (cjk(c) && prev != 0x300C && prev != 0x300E) || cjk(prev))) {
+            uint32_t mark = c;
+            bool combining = (mark >= 0xE31 && mark < 0xE3B) || (mark >= 0xE47 && mark < 0xE4F) || mark == 0x3001 || mark == 0x3002 ||
+                             mark == 0x300D || mark == 0x300F;
+            if (!combining) cut = at;
+        }
+        prev = c;
+        if (q <= p) break;
+        p = q;
+    }
+    if (cut) return cut;
+    if (fit) return fit;
+    const char *q = s;                        /* too narrow for anything: one character */
+    utf8_next(&q);
+    return MIN((size_t)(q - s), avail);
+}
+
+/* Draw one line of a right-to-left paragraph even if this line happens to
+ * start with a Latin word or a number. */
+static int draw_line(const struct gxfont *f, int x, int y, const char *s, size_t n, int max_w, bool rtl, bool right, uint8_t gray)
+{
+    char tmp[1024];
+    if (rtl && !shape_is_rtl(s, n) && n + 4 < sizeof(tmp)) {
+        memcpy(tmp, "\xE2\x80\x8F", 3);
+        memcpy(tmp + 3, s, n);
+        tmp[n + 3] = 0;
+        s = tmp;
+        n += 3;
+    }
+    if (right || rtl) x += max_w - MIN(max_w, gxf_width(f, s, n));
+    return gxf_text(f, x, y, s, n, gray);
+}
+
+int gxf_text_wrap_align(const struct gxfont *f, int x, int y, const char *s, int max_w, int max_lines,
+                        int line_gap, uint8_t gray, bool draw, bool right)
+{
     int lh = gxf_height(f) + line_gap, lines = 0;
+    const char *para = s;
+    bool rtl = shape_is_rtl(s, strcspn(s, "\n"));
     while (*s && lines < max_lines) {
         while (*s == ' ') s++;
         if (!*s) break;
-        const char *nl = strchr(s, '\n');
-        size_t avail = nl ? (size_t)(nl - s) : strlen(s);
-        size_t fit = ttf_fit(f->tf, s, avail, (float)max_w);
-        size_t cut = fit;
-        if (fit < avail) {
-            size_t sp = fit;
-            while (sp > 0 && s[sp] != ' ') sp--;
-            if (sp > 0) cut = sp;
-            if (cut == 0) cut = fit ? fit : 1;
-        }
-        bool last = lines == max_lines - 1 && (cut < avail || nl);
-        if (draw) {
+        size_t avail = strcspn(s, "\n");
+        if (s != para && s[-1] == '\n') { para = s; rtl = shape_is_rtl(s, avail); }
+        size_t cut = avail ? gxf_break(s, MIN(gxf_fit(f, s, max_w), avail), avail) : 0;
+        const char *rest = s + cut;
+        while (*rest == ' ' || *rest == '\n') rest++;
+        bool last = lines == max_lines - 1 && *rest;
+        if (draw && cut) {
             if (last) {
-                char tmp[512];
-                ksnprintf(tmp, sizeof(tmp), "%.*s", (int)(nl ? (size_t)(nl - s) : strlen(s)), s);
-                gxf_text_ellipsis(f, x, y + lines * lh, tmp, max_w, gray);
+                static const char ell[] = "\xE2\x80\xA6";
+                char tmp[1024];
+                size_t n = MIN(avail, sizeof(tmp) - 4);
+                memcpy(tmp, s, n);
+                tmp[n] = 0;
+                if (gxf_width(f, tmp, n) > max_w) {
+                    n = gxf_fit(f, tmp, max_w - gxf_width(f, ell, 3));
+                    while (n && tmp[n - 1] == ' ') n--;
+                    memcpy(tmp + n, ell, 4);
+                    n += 3;
+                }
+                draw_line(f, x, y + lines * lh, tmp, n, max_w, rtl, right, gray);
             } else {
-                gxf_text(f, x, y + lines * lh, s, cut, gray);
+                draw_line(f, x, y + lines * lh, s, cut, max_w, rtl, right, gray);
             }
         }
         lines++;
@@ -813,4 +966,10 @@ int gxf_text_wrap(const struct gxfont *f, int x, int y, const char *s, int max_w
         if (*s == '\n') s++;
     }
     return lines;
+}
+
+int gxf_text_wrap(const struct gxfont *f, int x, int y, const char *s, int max_w, int max_lines,
+                  int line_gap, uint8_t gray, bool draw)
+{
+    return gxf_text_wrap_align(f, x, y, s, max_w, max_lines, line_gap, gray, draw, false);
 }

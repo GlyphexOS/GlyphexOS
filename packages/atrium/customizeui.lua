@@ -118,7 +118,7 @@ local function arrange_rows(M, A, o)
   local hidden = {}
   for _, id in ipairs(o.all) do if not is_shown[id] then hidden[#hidden + 1] = id end end
   if #hidden > 0 then
-    rows[#rows + 1] = M.section_row(o.hidden_title or "Hidden")
+    rows[#rows + 1] = M.section_row(o.hidden_title or tr("Hidden"))
     for _, id in ipairs(hidden) do
       rows[#rows + 1] = item_row(M, A, { label = o.name(id), sub = o.sub and o.sub(id) or nil, icon = o.icon and o.icon(id),
         dim = true, toggle = false,
@@ -138,25 +138,24 @@ end
 C.topbar = {}
 function C.topbar.page(M, A)
   local rows = {}
-  rows[#rows + 1] = note_row(A, "Left to right, as in the top bar above. Switch an item off to hide it; ‹ and › move it. " ..
-    "\"You\" is your picture: tap it in the top bar to switch user, lock the reader or change your picture.")
-  rows[#rows + 1] = M.section_row("Shown")
+  rows[#rows + 1] = note_row(A, tr("Left to right, as in the top bar above. Switch an item off to hide it; ‹ and › move it. \"You\" is your picture: tap it in the top bar to switch user, lock the reader or change your picture."))
+  rows[#rows + 1] = M.section_row(tr("Shown"))
   for _, r in ipairs(arrange_rows(M, A, {
       shown = ui.topbar_items(), all = ui.TOPBAR_ITEMS,
       name = function(id) return ui.TOPBAR_NAMES[id] or id end,
       sub = function(id)
-        return ({ clock = "The time", bell = "Tap for your notifications",
-                  wifi = "Tap: on or off. Hold: networks", light = "Tap: brightness and colour",
-                  battery = "Tap: level and time left", user = "Your picture: switch user, lock, change picture" })[id]
+        return ({ clock = tr("The time"), bell = tr("Tap for your notifications"),
+                  wifi = tr("Tap: on or off. Hold: networks"), light = tr("Tap: brightness and colour"),
+                  battery = tr("Tap: level and time left"), user = tr("Your picture: switch user, lock, change picture") })[id]
       end,
       save = function(list) set("ui.topbar", table.concat(list, ",")) end })) do rows[#rows + 1] = r end
-  rows[#rows + 1] = button_row(A, "Back to the usual top bar", function() set("ui.topbar", ui.TOPBAR_DEFAULT); M.rerender("text") end)
-  return rows, M.HEADER_H, "Top bar"
+  rows[#rows + 1] = button_row(A, tr("Back to the usual top bar"), function() set("ui.topbar", ui.TOPBAR_DEFAULT); M.rerender("text") end)
+  return rows, M.HEADER_H, tr("Top bar")
 end
 
 -- ---------------------------------------------------------------- @dock
 
-C.SECTIONS = { library = "Library", reading = "Reading", apps = "Apps", settings = "Settings" }
+C.SECTIONS = { library = tr("Library"), reading = tr("Reading"), apps = tr("Apps"), settings = tr("Settings") }
 C.DOCK_DEFAULT = { "library", "reading", "apps", "settings" }
 
 --- The home screen bar: section ids and "app:<id>", left to right (Settings always in it).
@@ -188,14 +187,13 @@ C.dock = {}
 function C.dock.page(M, A)
   local rows = {}
   local shown = C.dock_entries()
-  rows[#rows + 1] = note_row(A, "Left to right, as at the bottom of the home screen. Settings always stays (so you can come back here). " ..
-    "Add your favourite apps: a tap on them in the bar opens them. At most 6.")
-  rows[#rows + 1] = M.section_row("Shown")
+  rows[#rows + 1] = note_row(A, tr("Left to right, as at the bottom of the home screen. Settings always stays (so you can come back here). Add your favourite apps: a tap on them in the bar opens them. At most 6."))
+  rows[#rows + 1] = M.section_row(tr("Shown"))
   local all = { "library", "reading", "apps", "settings" }
   for _, e in ipairs(shown) do if e:match("^app:") then all[#all + 1] = e end end
   for _, r in ipairs(arrange_rows(M, A, {
       shown = shown, all = all, name = dock_name,
-      sub = function(e) return e:match("^app:") and "App" or "Section of the home screen" end,
+      sub = function(e) return e:match("^app:") and tr("App") or tr("Section of the home screen") end,
       icon = function(e)
         local app = e:match("^app:(.+)$")
         if app then return gx.image.icon(app, 64) end
@@ -205,19 +203,19 @@ function C.dock.page(M, A)
       save = function(list)
         local has = false
         for _, e in ipairs(list) do if e == "settings" then has = true end end
-        if not has then ui.toast("Settings stays in the bar", 2000) return end
+        if not has then ui.toast(tr("Settings stays in the bar"), 2000) return end
         set("home.dock", table.concat(list, ","))
       end })) do rows[#rows + 1] = r end
   if #shown < 6 then
-    rows[#rows + 1] = button_row(A, "+ Add an app", function()
+    rows[#rows + 1] = button_row(A, tr("+ Add an app"), function()
       local opts, have = {}, {}
       for _, e in ipairs(shown) do have[e] = true end
       for _, p in ipairs(gx.packages.list("app")) do
         if p.id ~= "org.glyphex.setup" and not have["app:" .. p.id] then opts[#opts + 1] = { id = p.id, label = p.name, sub = p.description } end
       end
       table.sort(opts, function(a, b) return a.label:lower() < b.label:lower() end)
-      if #opts == 0 then ui.toast("No more apps to add", 2000) return end
-      ui.choose{ title = "Add to the bar", options = opts, on_choose = function(id)
+      if #opts == 0 then ui.toast(tr("No more apps to add"), 2000) return end
+      ui.choose{ title = tr("Add to the bar"), options = opts, on_choose = function(id)
         local list = C.dock_entries()
         table.insert(list, #list, "app:" .. id)          -- before Settings when it is last
         set("home.dock", table.concat(list, ","))
@@ -225,8 +223,8 @@ function C.dock.page(M, A)
       end }
     end, true)
   end
-  rows[#rows + 1] = button_row(A, "Back to the usual bar", function() set("home.dock", ""); M.rerender("text") end)
-  return rows, M.HEADER_H, "Home screen bar"
+  rows[#rows + 1] = button_row(A, tr("Back to the usual bar"), function() set("home.dock", ""); M.rerender("text") end)
+  return rows, M.HEADER_H, tr("Home screen bar")
 end
 
 -- ---------------------------------------------------------------- @wallpaper
@@ -241,8 +239,7 @@ function C.wallpaper.page(M, A)
   local cur = gx.settings.get("ui.wallpaper") or ""
   local fade = tonumber(gx.settings.get("ui.wallpaper_fade")) or 60
   local w, m = A.CONTENT.w, A.M
-  rows[#rows + 1] = note_row(A, "A picture behind your apps on the home screen. It is lightened so the names stay readable; " ..
-    "on E Ink a calm picture with few details works best.")
+  rows[#rows + 1] = note_row(A, tr("A picture behind your apps on the home screen. It is lightened so the names stay readable; on E Ink a calm picture with few details works best."))
   if cur ~= "" then
     rows[#rows + 1] = { h = 520, build = function(parent, y)
       local v = parent:add(ui.View{ x = 0, y = y, w = w, h = 520 })
@@ -256,68 +253,67 @@ function C.wallpaper.page(M, A)
         end
       end
     end }
-    rows[#rows + 1] = item_row(M, A, { label = "Brightness", sub = fade .. " % lighter", buttons = {
-      { "Darker", function() set("ui.wallpaper_fade", tostring(math.max(0, fade - 10))); M.rerender("text") end, fade <= 0 },
-      { "Lighter", function() set("ui.wallpaper_fade", tostring(math.min(90, fade + 10))); M.rerender("text") end, fade >= 90 } } })
+    rows[#rows + 1] = item_row(M, A, { label = tr("Brightness"), sub = trf("%s %% lighter", fade), buttons = {
+      { tr("Darker"), function() set("ui.wallpaper_fade", tostring(math.max(0, fade - 10))); M.rerender("text") end, fade <= 0 },
+      { tr("Lighter"), function() set("ui.wallpaper_fade", tostring(math.min(90, fade + 10))); M.rerender("text") end, fade >= 90 } } })
   end
-  rows[#rows + 1] = button_row(A, cur ~= "" and "Choose another picture" or "Choose a picture", function()
-    ui.pick_image{ title = "Wallpaper", on_pick = function(path)
+  rows[#rows + 1] = button_row(A, cur ~= "" and tr("Choose another picture") or tr("Choose a picture"), function()
+    ui.pick_image{ title = tr("Wallpaper"), on_pick = function(path)
       local img = gx.image.load(path)
-      if not img then ui.toast("Cannot open that picture", 2500) return end
+      if not img then ui.toast(tr("Cannot open that picture"), 2500) return end
       local c = img:cover(A.CONTENT.w, A.CONTENT.h)
       local file = wallpaper_file()
       gx.fs.mkdir(file:match("^(.*)/[^/]+$"))
-      if not c or not c:save(file) then ui.toast("Could not save the wallpaper", 2500) return end
+      if not c or not c:save(file) then ui.toast(tr("Could not save the wallpaper"), 2500) return end
       set("ui.wallpaper", file)
-      ui.toast("Wallpaper set: see it under Apps", 2500)
+      ui.toast(tr("Wallpaper set: see it under Apps"), 2500)
       M.rerender("text")
     end }
   end, true)
   if cur ~= "" then
-    rows[#rows + 1] = button_row(A, "No wallpaper", function() set("ui.wallpaper", ""); gx.fs.remove(wallpaper_file()); M.rerender("text") end)
+    rows[#rows + 1] = button_row(A, tr("No wallpaper"), function() set("ui.wallpaper", ""); gx.fs.remove(wallpaper_file()); M.rerender("text") end)
   end
-  return rows, M.HEADER_H, "Wallpaper"
+  return rows, M.HEADER_H, tr("Wallpaper")
 end
 
 -- ---------------------------------------------------------------- @screens
 
 local SCREENS = {
-  { id = "sleep", name = "Sleep screen", hint = "While the reader sleeps (unless Settings > Power keeps the current page)." },
-  { id = "off", name = "Power-off screen", hint = "Stays on the screen after powering off: E Ink needs no power to keep it." },
-  { id = "restart", name = "Restart screen", hint = "While GlyphexOS restarts." },
-  { id = "lock", name = "Lock screen", hint = "The picture goes behind the PIN or password (lightened); the text shows under the date, e.g. who to call if it is found." },
+  { id = "sleep", name = tr("Sleep screen"), hint = tr("While the reader sleeps (unless Settings > Power keeps the current page).") },
+  { id = "off", name = tr("Power-off screen"), hint = tr("Stays on the screen after powering off: E Ink needs no power to keep it.") },
+  { id = "restart", name = tr("Restart screen"), hint = tr("While GlyphexOS restarts.") },
+  { id = "lock", name = tr("Lock screen"), hint = tr("The picture goes behind the PIN or password (lightened); the text shows under the date, e.g. who to call if it is found.") },
 }
 
 C.screens = {}
 function C.screens.page(M, A)
   local rows = {}
-  rows[#rows + 1] = note_row(A, "Your own picture and text on each screen. A picture fills the screen; the text shows on a card " ..
-    "over it, or alone in the middle. These pictures are not encrypted: they show before an encrypted home folder is open.")
+  rows[#rows + 1] = note_row(A, tr("Your own picture and text on each screen. A picture fills the screen; the text shows on a card over it, or alone in the middle. These pictures are not encrypted: they show before an encrypted home folder is open."))
   for _, sc in ipairs(SCREENS) do
     local info = gx.system.screen(sc.id) or {}
     rows[#rows + 1] = M.section_row(sc.name)
     rows[#rows + 1] = note_row(A, sc.hint)
-    rows[#rows + 1] = item_row(M, A, { label = "Picture", sub = info.picture and "Your picture" or "None (the usual screen)",
+    rows[#rows + 1] = item_row(M, A, { label = tr("Picture"), sub = info.picture and tr("Your picture") or tr("None (the usual screen)"),
       buttons = {
-        { info.picture and "Change" or "Choose", function()
+        { info.picture and tr("Change") or tr("Choose"), function()
             ui.pick_image{ title = sc.name, on_pick = function(path)
               local ok, err = gx.system.set_screen_picture(sc.id, path)
-              ui.toast(ok and "Picture set" or tostring(err), 2500)
+              ui.toast(ok and tr("Picture set") or tostring(err), 2500)
               M.rerender("text")
             end }
           end },
-        { "Remove", function() gx.system.set_screen_picture(sc.id, nil); M.rerender("text") end, not info.picture } } })
+        { tr("Remove"), function() gx.system.set_screen_picture(sc.id, nil); M.rerender("text") end, not info.picture } } })
     local key = "screens." .. sc.id .. ".text"
-    rows[#rows + 1] = item_row(M, A, { label = "Text", sub = (info.text or "") ~= "" and info.text or "None",
+    rows[#rows + 1] = item_row(M, A, { label = tr("Text"), sub = (info.text or "") ~= "" and info.text or tr("None"),
       buttons = {
-        { "Edit", function()
-            ui.edit_text{ title = sc.name .. ": text", text = info.text or "", multiline = false, max_len = 150,
-              placeholder = sc.id == "lock" and "If found, please call …" or "Your text",
+        { tr("Edit"), function()
+            ui.edit_text{ title = trf("%s: text", sc.name), text = info.text or "", multiline = false, max_len = 150,
+              placeholder = sc.id == "lock" and tr("If found, please call …") or tr("Your text"),
               on_done = function(t) set(key, (t:gsub("[\r\n\t]", " "))); M.rerender("text") end }
           end },
-        { "Clear", function() set(key, ""); M.rerender("text") end, (info.text or "") == "" } } })
+        { tr("Clear"), function() set(key, ""); M.rerender("text") end, (info.text or "") == "" } } })
   end
-  return rows, M.HEADER_H, "Screens"
+  return rows, M.HEADER_H, tr("Screens")
 end
 
 return C

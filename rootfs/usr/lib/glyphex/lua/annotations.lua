@@ -28,7 +28,7 @@ A.OPEN_REQUEST = gx.paths.home .. "/.cache/glyphex/open-at"
 local function sanitize(s)
   s = (s or ""):gsub("[/\\:%*%?\"<>|%c]", " "):gsub("%s+", " "):gsub("^%s+", ""):gsub("%s+$", "")
   if #s > 80 then s = s:sub(1, 80) end
-  return s ~= "" and s or "Untitled"
+  return s ~= "" and s or tr("Untitled")
 end
 
 local function serialize(v, indent)
@@ -194,20 +194,20 @@ end
 function A.describe(it)
   local where = {}
   if it.chapter and it.chapter ~= "" then where[#where + 1] = it.chapter end
-  if it.page and it.page ~= 0 then where[#where + 1] = "page " .. it.page end
+  if it.page and it.page ~= 0 then where[#where + 1] = trf("page %s", it.page) end
   if it.percent then where[#where + 1] = it.percent .. "%" end
   return table.concat(where, " · ")
 end
 
-A.KIND_LABEL = { highlight = "Highlight", note = "Note", bookmark = "Bookmark", favorite = "Favourite" }
-A.SCOPE_LABEL = { text = "Text", page = "Page", chapter = "Chapter", book = "Whole book" }
+A.KIND_LABEL = { highlight = tr("Highlight"), note = tr("Note"), bookmark = tr("Bookmark"), favorite = tr("Favourite") }
+A.SCOPE_LABEL = { text = tr("Text"), page = tr("Page"), chapter = tr("Chapter"), book = tr("Whole book") }
 
 function Store:markdown()
   local b = self.book
-  local out = { "# " .. (b.title or "Book"), "" }
+  local out = { "# " .. (b.title or tr("Book")), "" }
   if b.author and b.author ~= "" then out[#out + 1] = "*" .. b.author .. "*"; out[#out + 1] = "" end
-  local sections = { { "book", "Notes on the whole book" }, { "favorite", "Favourites" }, { "highlight", "Highlights" },
-                     { "note", "Notes" }, { "bookmark", "Bookmarks" } }
+  local sections = { { "book", tr("Notes on the whole book") }, { "favorite", tr("Favourites") }, { "highlight", tr("Highlights") },
+                     { "note", tr("Notes") }, { "bookmark", tr("Bookmarks") } }
   for _, sec in ipairs(sections) do
     local list = {}
     for _, it in ipairs(self.items) do

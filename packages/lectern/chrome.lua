@@ -50,10 +50,10 @@ local function book_text(R, which)
   local cp, cn = view:chapter_pages()
   if which == "chapter_left" then
     local left = cn - cp
-    return left == 0 and "Last page in chapter" or left == 1 and "1 page left in chapter"
-           or (left .. " pages left in chapter")
+    return left == 0 and tr("Last page in chapter") or left == 1 and tr("1 page left in chapter")
+           or (trf("%s pages left in chapter", left))
   end
-  if which == "chapter_pages" then return string.format("%d / %d in chapter", cp, cn) end
+  if which == "chapter_pages" then return trf("%d / %d in chapter", cp, cn) end
   if which == "chapter_title" then return view:chapter_title() or "" end
   if which == "book_title" then return R.book.title or "" end
   if which == "clock" then return gx.time.clock() end

@@ -101,5 +101,9 @@ int    gxf_text(const struct gxfont *f, int x, int y, const char *s, size_t n, u
 int    gxf_text_ellipsis(const struct gxfont *f, int x, int y, const char *s, int max_w, uint8_t gray);
 int    gxf_text_wrap(const struct gxfont *f, int x, int y, const char *s, int max_w, int max_lines,
                      int line_gap, uint8_t gray, bool draw);
+/* The same, lines against the right edge (right-to-left paragraphs always are). */
+int    gxf_text_wrap_align(const struct gxfont *f, int x, int y, const char *s, int max_w, int max_lines,
+                           int line_gap, uint8_t gray, bool draw, bool right);
+size_t gxf_break(const char *s, size_t fit, size_t avail);      /* where to end a line */
 
 #endif

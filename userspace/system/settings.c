@@ -9,6 +9,7 @@
 #include <glyphex/settings.h>
 #include <glyphex/storage.h>
 #include <glyphex/users.h>
+#include <glyphex/i18n.h>
 #include <glyphex/update.h>
 #include <glyphex/config.h>
 #include <glyphex/frontlight.h>
@@ -413,8 +414,8 @@ static int info_now(char *b, size_t n)
     bool dst = false;
     int m = tz_rule_offset_min(tz_current()->rule, (int64_t)time_wallclock(), &dst);
     tz_format_offset(m, off, sizeof(off));
-    return ksnprintf(b, n, "%s, %d %s %d, %s (%s%s)", wd[t.wday % 7], t.mday, mo[(t.mon + 11) % 12], t.year,
-                     clock, off, dst ? ", daylight saving time" : "");
+    return ksnprintf(b, n, "%s, %d %s %d, %s (%s%s%s)", T(wd[t.wday % 7]), t.mday, T(mo[(t.mon + 11) % 12]), t.year,
+                     clock, off, dst ? ", " : "", dst ? T("daylight saving time") : "");
 }
 
 /* Time zone picker: every city, grouped by region, with its current time so
@@ -605,7 +606,7 @@ static const struct setting_category categories[] = {
     { "network", "Wi-Fi & FTP", "wifi", "Wireless networks and file access from a computer" },
     { "usb", "Computer connection", "usb", "Using the USB cable to copy books" },
     { "power", "Power & battery", "battery", "Sleep, power off, battery life and health" },
-    { "time", "Date & time", "clock", "Clock, time zone and format" },
+    { "time", "Language & time", "clock", "Language, clock, time zone and calendar" },
     { "device", "Device", "device", "Home manager, touch screen, restart" },
     { "users", "Users & lock", "person", "Who uses this reader, PIN or password, encrypted home folders" },
     { "customize", "Customize", "edit", "Top bar, home screen bar, wallpaper, sleep, power-off and lock screens" },
@@ -638,6 +639,20 @@ static int info_users(char *b, size_t n)
 static bool locked_user(void) { struct user_info u; return users_get(gx_user(), &u) == 0 && u.lock != ULOCK_NONE; }
 static bool several_users(void) { return users_count() > 1; }
 
+/* The languages by their own names; the English name below. */
+static int language_options(struct setting_option *out, int max)
+{
+    int n = 0;
+    for (int i = 0; i < i18n_count() && n < max; i++) {
+        const struct i18n_lang *l = i18n_at(i);
+        out[n++] = (struct setting_option){ .value = l->code, .label = l->name, .detail = i ? l->english : NULL };
+    }
+    return n;
+}
+static void apply_language(const char *v) { (void)v; i18n_load_system(); }
+
+static const struct setting_option o_first_day[] = {
+    { "auto", "As usual for the language" }, { "1", "Monday" }, { "0", "Sunday" }, { "6", "Saturday" }, { 0, 0 } };
 static const struct setting_option o_logs_mb[] = {
     { "5", "5 MB" }, { "10", "10 MB" }, { "20", "20 MB (recommended)" }, { "50", "50 MB" }, { "100", "100 MB" },
     { "250", "250 MB" }, { "0", "No size limit" }, { 0, 0 } };
@@ -873,9 +888,14 @@ static const struct setting table[] = {
       .help = "Blink the white LED every 3 s while running (diagnostics, costs a little battery).",
       .type = SETTING_BOOL, .def = "0", .flags = SETTING_ADVANCED, .apply = apply_led),
     /* Date & time */
+    S(.key = "system.language", .category = "time", .label = "Language",
+      .help = "The language of GlyphexOS and of the apps that are translated. The home screen starts again when you change it.",
+      .type = SETTING_ENUM, .options_fn = language_options, .def = "en", .apply = apply_language),
     S(.key = "time.now", .category = "time", .label = "Current time", .type = SETTING_INFO, .info = info_now),
     S(.key = "time.24h", .category = "time", .label = "24-hour clock", .help = "Show 13:00 instead of 1:00 PM.",
       .type = SETTING_BOOL, .def = "1"),
+    S(.key = "time.first_day", .category = "time", .label = "First day of the week",
+      .help = "Used by calendars and reading statistics.", .type = SETTING_ENUM, .options = o_first_day, .def = "auto"),
     S(.key = "time.zone", .category = "time", .label = "Time zone",
       .help = "Choose your region, then the nearest city. Daylight saving time changes automatically.",
       .type = SETTING_ENUM, .options_fn = zone_options, .def = "Etc/UTC"),
@@ -1369,4 +1389,5 @@ void settings_init(void)
     apply_light(NULL);
     LOGI("%d settings in %d categories; %d applied at boot", (int)ARRAY_SIZE(table),
          (int)ARRAY_SIZE(categories), applied + 1);
+    i18n_load_system();
 }

@@ -223,7 +223,7 @@ local function draw_app(it, x, y, w, h, pressed)
     local l = p.name:sub(1, 1):upper()
     S.text(ix + (ICON - f:width(l)) // 2, iy + (ICON - f:height()) // 2, l, f, ui.GRAY)
   end
-  draw_label(p.name, p.valid and ("v" .. p.version) or "cannot start", x, iy + ICON + 14, w, not p.valid)
+  draw_label(p.name, p.valid and ("v" .. p.version) or tr("cannot start"), x, iy + ICON + 14, w, not p.valid)
 end
 
 local function draw_folder(it, x, y, w, h, pressed)
@@ -244,7 +244,7 @@ local function draw_folder(it, x, y, w, h, pressed)
     if ic then S.image(ic, mx + (mini - ic:width()) // 2, my + (mini - ic:height()) // 2)
     else S.rrect_outline(mx, my, mini, mini, mini // 5, 2, ui.GRAY) end
   end
-  draw_label(it.name, #it.apps .. (#it.apps == 1 and " app" or " apps"), x, iy + ICON + 14, w)
+  draw_label(it.name, trn("%s app", "%s apps", #it.apps), x, iy + ICON + 14, w)
 end
 
 local function draw_entry(_, it, x, y, w, h, _, pressed)
@@ -254,35 +254,31 @@ end
 -- ---------------------------------------------------------------- actions
 
 local function details(p)
-  local text = (p.description ~= "" and (p.description .. "\n\n") or "")
-    .. "Version " .. p.version .. (p.author ~= "" and (" by " .. p.author) or "") .. "\n"
-    .. "ID: " .. p.id .. "\nSize: " .. ui.size_text(p.size)
-    .. (p.system and "\nBuilt into GlyphexOS" or "")
-  if not p.valid then text = text .. "\n\nCannot start: " .. (p.error or "unknown problem") end
-  local buttons = { { label = "Close" } }
-  if p.valid then buttons[2] = { label = "Open", on_tap = function() ui.launch(p.id) end } end
+  local text = trf("%sVersion %s%s\nID: %s\nSize: %s%s", (p.description ~= "" and (p.description .. "\n\n") or ""), p.version, (p.author ~= "" and (trf(" by %s", p.author)) or ""), p.id, ui.size_text(p.size), (p.system and tr("\nBuilt into GlyphexOS") or ""))
+  if not p.valid then text = trf("%s\n\nCannot start: %s", text, (p.error or tr("unknown problem"))) end
+  local buttons = { { label = tr("Close") } }
+  if p.valid then buttons[2] = { label = tr("Open"), on_tap = function() ui.launch(p.id) end } end
   ui.dialog{ title = p.name, text = text, buttons = buttons }
 end
 
 local function remove_app(p)
   if p.system then
-    ui.dialog{ title = p.name, text = "The " .. p.name .. " is part of GlyphexOS and cannot be removed.",
-               buttons = { { label = "OK" } } }
+    ui.dialog{ title = p.name, text = trf("The %s is part of GlyphexOS and cannot be removed.", p.name),
+               buttons = { { label = tr("OK") } } }
     return
   end
-  ui.dialog{ title = "Remove " .. p.name .. "?",
-    text = "The app is removed from this Kobo. Keep its data (downloads, settings, chats) in case you install it "
-        .. "again from the App Store, or delete it too.",
+  ui.dialog{ title = trf("Remove %s?", p.name),
+    text = tr("The app is removed from this Kobo. Keep its data (downloads, settings, chats) in case you install it again from the App Store, or delete it too."),
     buttons = {
-      { label = "Cancel" },
-      { label = "Delete all", on_tap = function()
+      { label = tr("Cancel") },
+      { label = tr("Delete all"), on_tap = function()
           local ok, err = gx.packages.uninstall(p.id, true)
-          ui.toast(ok and (p.name .. " and its data were removed") or tostring(err), 2500)
+          ui.toast(ok and (trf("%s and its data were removed", p.name)) or tostring(err), 2500)
           M.reload()
         end },
-      { label = "Remove", on_tap = function()
+      { label = tr("Remove"), on_tap = function()
           local ok, err = gx.packages.uninstall(p.id, false)
-          ui.toast(ok and (p.name .. " was removed") or tostring(err), 2500)
+          ui.toast(ok and (trf("%s was removed", p.name)) or tostring(err), 2500)
           M.reload()
         end },
     } }
@@ -310,18 +306,18 @@ local function add_to_folder(id, name)
 end
 
 local function new_folder_for(id, after)
-  ui.ask_text{ title = "New folder", text = "", placeholder = "Name, e.g. Reading, Tools, Games",
+  ui.ask_text{ title = tr("New folder"), text = "", placeholder = tr("Name, e.g. Reading, Tools, Games"),
     on_done = function(name)
       name = (name or ""):gsub("^%s+", ""):gsub("%s+$", ""):gsub("[:]", "")
       if name == "" then return end
-      if conf.folders[name] then ui.toast("There is already a folder called " .. name, 2500) return end
+      if conf.folders[name] then ui.toast(trf("There is already a folder called %s", name), 2500) return end
       -- the folder takes the app's place
       local pos
       for i, k in ipairs(conf.order) do if k == "app:" .. id then pos = i end end
       conf.folders[name] = {}
       if pos then conf.order[pos] = "folder:" .. name else conf.order[#conf.order + 1] = "folder:" .. name end
       add_to_folder(id, name)
-      ui.toast("Folder “" .. name .. "” created", 2000)
+      ui.toast(trf("Folder “%s” created", name), 2000)
       if after then after() end
       M.reload()
     end }
@@ -333,18 +329,18 @@ local function choose_folder(p)
   for name in pairs(conf.folders) do names[#names + 1] = name end
   table.sort(names, function(a, b) return a:lower() < b:lower() end)
   for _, name in ipairs(names) do
-    items[#items + 1] = { label = name, sub = #conf.folders[name] .. " apps",
-                          fn = function() add_to_folder(p.id, name); ui.toast("Moved to “" .. name .. "”", 2000); M.reload() end }
+    items[#items + 1] = { label = name, sub = trf("%s apps", #conf.folders[name]),
+                          fn = function() add_to_folder(p.id, name); ui.toast(trf("Moved to “%s”", name), 2000); M.reload() end }
   end
-  items[#items + 1] = { label = "New folder…", bold = true, fn = function() new_folder_for(p.id) end }
-  ui.menu{ title = "Add " .. p.name .. " to", items = items, w = 600 }
+  items[#items + 1] = { label = tr("New folder…"), bold = true, fn = function() new_folder_for(p.id) end }
+  ui.menu{ title = trf("Add %s to", p.name), items = items, w = 600 }
 end
 
 local function rename_folder(name)
-  ui.ask_text{ title = "Rename folder", text = name, on_done = function(new)
+  ui.ask_text{ title = tr("Rename folder"), text = name, on_done = function(new)
     new = (new or ""):gsub("^%s+", ""):gsub("%s+$", ""):gsub("[:]", "")
     if new == "" or new == name then return end
-    if conf.folders[new] then ui.toast("That name is taken", 2000) return end
+    if conf.folders[new] then ui.toast(tr("That name is taken"), 2000) return end
     conf.folders[new] = conf.folders[name]
     conf.folders[name] = nil
     for i, k in ipairs(conf.order) do if k == "folder:" .. name then conf.order[i] = "folder:" .. new end end
@@ -355,8 +351,8 @@ local function rename_folder(name)
 end
 
 local function dissolve_folder(name)
-  ui.confirm{ title = "Remove the folder “" .. name .. "”?", ok = "Remove folder",
-    text = "Its apps go back to the Apps page; nothing is uninstalled.",
+  ui.confirm{ title = trf("Remove the folder “%s”?", name), ok = tr("Remove folder"),
+    text = tr("Its apps go back to the Apps page; nothing is uninstalled."),
     on_ok = function()
       local pos
       for i, k in ipairs(conf.order) do if k == "folder:" .. name then pos = i end end
@@ -384,7 +380,7 @@ local function drop(target)
     -- dropping an app on a folder puts it inside
     local name = target:match("^folder:(.+)$")
     add_to_folder(key:match("^app:(.+)$"), name)
-    ui.toast("Moved to “" .. name .. "”", 2000)
+    ui.toast(trf("Moved to “%s”", name), 2000)
     M.reload()
     return
   end
@@ -400,7 +396,7 @@ local function app_actions(it, in_folder)
   local p = it.p
   local items = {}
   if in_folder then
-    items[#items + 1] = { label = "Take out of “" .. in_folder .. "”", icon = "up", fn = function()
+    items[#items + 1] = { label = trf("Take out of “%s”", in_folder), icon = "up", fn = function()
       take_out(it.key)
       conf.order[#conf.order + 1] = it.key
       save()
@@ -408,18 +404,18 @@ local function app_actions(it, in_folder)
       M.reload()
     end }
   end
-  if not p.system then items[#items + 1] = { label = "Remove…", icon = "trash", danger = true, sub = "Uninstall it (you can keep its data)", fn = function() remove_app(p) end } end
+  if not p.system then items[#items + 1] = { label = tr("Remove…"), icon = "trash", danger = true, sub = tr("Uninstall it (you can keep its data)"), fn = function() remove_app(p) end } end
   local quick = {
-    { label = "Open", icon = "play", disabled = not p.valid, fn = function() ui.launch(p.id) end },
+    { label = tr("Open"), icon = "play", disabled = not p.valid, fn = function() ui.launch(p.id) end },
   }
   if not in_folder then
-    quick[#quick + 1] = { label = "Move", icon = "sort", fn = function() start_move(it.key) end }
-    quick[#quick + 1] = { label = "Folder", icon = "folder", fn = function() choose_folder(p) end }
+    quick[#quick + 1] = { label = tr("Move"), icon = "sort", fn = function() start_move(it.key) end }
+    quick[#quick + 1] = { label = tr("Folder"), icon = "folder", fn = function() choose_folder(p) end }
   end
-  quick[#quick + 1] = { label = "Details", icon = "info", fn = function() details(p) end }
-  local sub = { p.valid and ("Version " .. tostring(p.version)) or "cannot start" }
+  quick[#quick + 1] = { label = tr("Details"), icon = "info", fn = function() details(p) end }
+  local sub = { p.valid and (trf("Version %s", tostring(p.version))) or tr("cannot start") }
   if p.size and p.size > 0 then sub[#sub + 1] = ui.size_text(p.size) end
-  if p.system then sub[#sub + 1] = "built in" end
+  if p.system then sub[#sub + 1] = tr("built in") end
   if p.description and p.description ~= "" then sub[#sub + 1] = p.description end
   local ok, icon = pcall(gx.image.icon, p.id, 132)
   ui.action_sheet{ title = p.name, subtitle = table.concat(sub, " · "), image = ok and icon or nil, quick = quick, items = items }
@@ -427,13 +423,13 @@ end
 
 local function folder_actions(it)
   local n = #(conf.folders[it.name] or {})
-  ui.action_sheet{ title = it.name, subtitle = string.format("Folder · %d app%s", n, n == 1 and "" or "s"),
+  ui.action_sheet{ title = it.name, subtitle = trf("Folder · %d app%s", n, n == 1 and "" or "s"),
     quick = {
-      { label = "Open", icon = "folder", fn = function() M.open_folder(it.name) end },
-      { label = "Move", icon = "sort", fn = function() start_move(it.key) end },
-      { label = "Rename", icon = "edit", fn = function() rename_folder(it.name) end },
+      { label = tr("Open"), icon = "folder", fn = function() M.open_folder(it.name) end },
+      { label = tr("Move"), icon = "sort", fn = function() start_move(it.key) end },
+      { label = tr("Rename"), icon = "edit", fn = function() rename_folder(it.name) end },
     },
-    items = { { label = "Remove folder", sub = "The apps go back to the main page", icon = "trash", danger = true,
+    items = { { label = tr("Remove folder"), sub = tr("The apps go back to the main page"), icon = "trash", danger = true,
                 fn = function() dissolve_folder(it.name) end } } }
 end
 
@@ -448,18 +444,18 @@ function Head:draw_self()
   local bh, by = self.h - 28, self.y + 14
   self.zones = {}
   if moving then
-    S.text(A.M, self.y + (self.h - fb:height()) // 2, "Tap where it should go", ui.font(28, true))
-    local w = fb:width("Cancel") + 44
+    S.text(A.M, self.y + (self.h - fb:height()) // 2, tr("Tap where it should go"), ui.font(28, true))
+    local w = fb:width(tr("Cancel")) + 44
     local x = self.w - A.M - w
     S.rrect(x, by, w, bh, bh // 2, ui.BLACK)
-    S.text(x + 22, self.y + (self.h - fb:height()) // 2, "Cancel", fb, ui.WHITE)
+    S.text(x + 22, self.y + (self.h - fb:height()) // 2, tr("Cancel"), fb, ui.WHITE)
     self.zones[1] = { x = x, w = w, id = "cancel" }
     return
   end
-  S.text(A.M, self.y + (self.h - f:height()) // 2, self.count .. (self.count == 1 and " app" or " apps"), f, ui.DARK)
+  S.text(A.M, self.y + (self.h - f:height()) // 2, trn("%s app", "%s apps", self.count), f, ui.DARK)
   local x = self.w - A.M
-  local labels = { large = "Large", medium = "Medium", small = "Small" }
-  for _, z in ipairs({ { "Size: " .. labels[conf.size], "size" }, { conf.labels and "Names: on" or "Names: off", "labels" } }) do
+  local labels = { large = tr("Large"), medium = tr("Medium"), small = tr("Small") }
+  for _, z in ipairs({ { trf("Size: %s", labels[conf.size]), "size" }, { conf.labels and tr("Names: on") or tr("Names: off"), "labels" } }) do
     local w = fb:width(z[1]) + 44
     x = x - w
     S.rrect_outline(x, by, w, bh, bh // 2, 2, ui.BLACK)
@@ -490,10 +486,9 @@ function Empty:draw_self()
   local cy = self.y + self.h // 2 - 200
   if ic then S.image(ic, (self.w - 160) // 2, cy, ui.GRAY) end
   local fb, f = ui.font(40, true), ui.font(28, false)
-  local t = "No apps installed"
+  local t = tr("No apps installed")
   S.text((self.w - fb:width(t)) // 2, cy + 200, t, fb)
-  S.text_wrap(A.M + 60, cy + 270, "Get apps in the App Store, or copy app packages (.gxa files) into "
-    .. ((gx.paths and gx.paths.apps) or "Apps") .. " on the SD card.", f, self.w - 2 * A.M - 120, 4, 4, ui.DARK)
+  S.text_wrap(A.M + 60, cy + 270, trf("Get apps in the App Store, or copy app packages (.gxa files) into %s on the SD card.", ((gx.paths and gx.paths.apps) or tr("Apps"))), f, self.w - 2 * A.M - 120, 4, 4, ui.DARK)
 end
 
 local function make_pager(x, y, w, h, items, folder)
@@ -568,15 +563,15 @@ function M.open_folder(name)
   local items = entries(by_id, name)
   local W, H = ui.W, ui.H
   local scr = ui.View{ x = 0, y = 0, w = W, h = H, bg = ui.WHITE }
-  scr:add(ui.Header{ title = name, subtitle = #items .. (#items == 1 and " app" or " apps"),
+  scr:add(ui.Header{ title = name, subtitle = trn("%s app", "%s apps", #items),
     back = function() open_folder = nil; ui.pop_screen(); M.reload() end,
-    actions = { { label = "Rename", fn = function() rename_folder(name) end },
-                { label = "Remove folder", fn = function() dissolve_folder(name) end } } })
+    actions = { { label = tr("Rename"), fn = function() rename_folder(name) end },
+                { label = tr("Remove folder"), fn = function() dissolve_folder(name) end } } })
   if #items == 0 then
     local E = ui.class(ui.View)
     function E:draw_self()
       S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
-      S.text_wrap(A.M + 20, self.y + 200, "This folder is empty. Hold an app on the Apps page and choose “Add to folder”.",
+      S.text_wrap(A.M + 20, self.y + 200, tr("This folder is empty. Hold an app on the Apps page and choose “Add to folder”."),
                   ui.font(30), W - 2 * A.M - 40, 6, 4, ui.DARK)
     end
     scr:add(E{ x = 0, y = 112, w = W, h = H - 112 })
@@ -594,7 +589,7 @@ function M.reload()
   end
   if A and A.current_module() == M then
     build()
-    A.set_content(M.view, "Apps", "text")
+    A.set_content(M.view, tr("Apps"), "text")
   end
 end
 
@@ -602,7 +597,7 @@ function M.show(a)
   A = a
   moving = nil
   build()
-  A.set_content(M.view, "Apps")
+  A.set_content(M.view, tr("Apps"))
 end
 
 function M.on_reselect()
@@ -611,7 +606,7 @@ function M.on_reselect()
   icons = {}
   M.page = 1
   M.show(A)
-  ui.toast("App list updated")
+  ui.toast(tr("App list updated"))
 end
 
 function M.on_packages()

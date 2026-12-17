@@ -3,6 +3,7 @@
  */
 #define LOG_TAG "gfx"
 #include <glyphex/gfx.h>
+#include <glyphex/shape.h>
 #include <glyphex/fb.h>
 #include <glyphex/klog.h>
 #include <glyphex/kprintf.h>
@@ -142,19 +143,44 @@ static void draw_glyph(int px, int py, const struct pfont *f, const struct pglyp
     }
 }
 
+/* The next piece of s that one font draws: *tf is the outline font for it, or
+ * NULL for the bitmap font. Text that needs shaping (Arabic, Hebrew, ...) is
+ * one piece: its order and letter forms depend on the whole line. */
+static size_t next_piece(const struct pfont *f, const char *s, const char *end, struct tfont **tf)
+{
+    const char *p = s;
+    *tf = NULL;
+    if (p >= end || !*p || *p == '\n') return 0;
+    while (p < end && *p && *p != '\n') {
+        const char *at = p;
+        struct tfont *t = outline_for(f, utf8_next(&p));
+        if (at == s) *tf = t;
+        else if (t != *tf) return (size_t)(at - s);
+    }
+    return (size_t)(p - s);
+}
+
+static size_t line_len(const char *s, size_t n)
+{
+    n = strnlen(s, n);
+    const char *nl = memchr(s, '\n', n);
+    return nl ? (size_t)(nl - s) : n;
+}
+
 int gfx_text_n(int x, int y, const struct pfont *f, const char *s, size_t n, uint8_t gray)
 {
+    n = line_len(s, n);
     const char *end = s + n;
     int x0 = x;
-    while (s < end && *s) {
-        const char *cs = s;
-        uint32_t c = utf8_next(&s);
-        if (c == '\n') break;
-        struct tfont *tf = outline_for(f, c);
-        if (tf) { x += outline_draw(x, y, f, tf, cs, (size_t)(s - cs), gray); continue; }
-        const struct pglyph *g = glyph(f, c);
-        draw_glyph(x, y, f, g, gray);
-        x += g->advance;
+    struct tfont *tf;
+    if (shape_needed(s, n) && (tf = xfont(f)) != NULL) return outline_draw(x, y, f, tf, s, n, gray);
+    for (size_t k; (k = next_piece(f, s, end, &tf)) > 0; s += k) {
+        if (tf) { x += outline_draw(x, y, f, tf, s, k, gray); continue; }
+        for (const char *p = s; p < s + k; ) {
+            const struct pglyph *g = glyph(f, utf8_next(&p));
+            draw_glyph(x, y, f, g, gray);
+            x += g->advance;
+        }
     }
     if (x > x0)
         fb_damage(x0 - 4, y, x - x0 + 8, gfx_line_height(f));
@@ -168,14 +194,14 @@ int gfx_text(int x, int y, const struct pfont *f, const char *s, uint8_t gray)
 
 int gfx_text_width_n(const struct pfont *f, const char *s, size_t n)
 {
+    n = line_len(s, n);
     const char *end = s + n;
     int w = 0;
-    while (s < end && *s) {
-        const char *cs = s;
-        uint32_t c = utf8_next(&s);
-        if (c == '\n') break;
-        struct tfont *tf = outline_for(f, c);
-        w += tf ? outline_width(tf, cs, (size_t)(s - cs)) : glyph(f, c)->advance;
+    struct tfont *tf;
+    if (shape_needed(s, n) && (tf = xfont(f)) != NULL) return outline_width(tf, s, n);
+    for (size_t k; (k = next_piece(f, s, end, &tf)) > 0; s += k) {
+        if (tf) { w += outline_width(tf, s, k); continue; }
+        for (const char *p = s; p < s + k; ) w += glyph(f, utf8_next(&p))->advance;
     }
     return w;
 }
@@ -187,64 +213,38 @@ int gfx_text_width(const struct pfont *f, const char *s)
 
 size_t gfx_text_fit(const struct pfont *f, const char *s, int max_w)
 {
-    const char *start = s;
-    int w = 0;
-    while (*s) {
-        const char *prev = s;
-        uint32_t c = utf8_next(&s);
-        if (c == '\n') return (size_t)(prev - start);
-        struct tfont *tf = outline_for(f, c);
-        w += tf ? outline_width(tf, prev, (size_t)(s - prev)) : glyph(f, c)->advance;
-        if (w > max_w) return (size_t)(prev - start);
+    size_t n = line_len(s, strlen(s));
+    const char *start = s, *end = s + n;
+    struct tfont *tf;
+    if (max_w <= 0) return 0;
+    if (shape_needed(s, n) && (tf = xfont(f)) != NULL) return ttf_fit(tf, s, n, (float)max_w);
+    for (size_t k; (k = next_piece(f, s, end, &tf)) > 0; s += k) {
+        if (tf) {
+            int w = outline_width(tf, s, k);
+            if (w > max_w) return (size_t)(s - start) + ttf_fit(tf, s, k, (float)max_w);
+            max_w -= w;
+            continue;
+        }
+        for (const char *p = s; p < s + k; ) {
+            const char *at = p;
+            max_w -= glyph(f, utf8_next(&p))->advance;
+            if (max_w < 0) return (size_t)(at - start);
+        }
     }
-    return (size_t)(s - start);
+    return n;
 }
 
 int gfx_text_ellipsis(int x, int y, const struct pfont *f, const char *s, int max_w, uint8_t gray)
 {
-    if (gfx_text_width(f, s) <= max_w)
-        return gfx_text(x, y, f, s, gray);
-    static const char ell[] = "\xE2\x80\xA6";       /* U+2026 */
-    int ew = gfx_text_width(f, ell);
-    size_t n = gfx_text_fit(f, s, max_w - ew);
-    while (n > 0 && s[n - 1] == ' ') n--;
-    int w = gfx_text_n(x, y, f, s, n, gray);
-    return w + gfx_text(x + w, y, f, ell, gray);
+    struct gxfont g = { .pf = f };
+    return gxf_text_ellipsis(&g, x, y, s, max_w, gray);
 }
 
 int gfx_text_wrap(int x, int y, const struct pfont *f, const char *s, int max_w, int max_lines,
                   int line_gap, uint8_t gray, bool draw)
 {
-    int lines = 0, lh = gfx_line_height(f) + line_gap;
-    while (*s && lines < max_lines) {
-        while (*s == ' ') s++;
-        if (!*s) break;
-        size_t fit = gfx_text_fit(f, s, max_w);
-        size_t len = strlen(s);
-        const char *nl = strchr(s, '\n');
-        size_t take = fit;
-        if (nl && (size_t)(nl - s) <= fit) {
-            take = (size_t)(nl - s);
-        } else if (fit < len) {
-            /* break at the last space that fits */
-            size_t sp = fit;
-            while (sp > 0 && s[sp] != ' ') sp--;
-            if (sp > 0) take = sp;
-            if (take == 0) take = 1;
-        }
-        bool last = lines == max_lines - 1;
-        if (draw) {
-            if (last && take < len && !(nl && (size_t)(nl - s) == take && !nl[1])) {
-                gfx_text_ellipsis(x, y + lines * lh, f, s, max_w, gray);
-            } else {
-                gfx_text_n(x, y + lines * lh, f, s, take, gray);
-            }
-        }
-        lines++;
-        s += take;
-        if (*s == '\n') s++;
-    }
-    return lines;
+    struct gxfont g = { .pf = f };
+    return gxf_text_wrap(&g, x, y, s, max_w, max_lines, line_gap, gray, draw);
 }
 
 /* ------------------------------------------------------------------ shapes */

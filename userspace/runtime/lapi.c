@@ -3,6 +3,7 @@
  */
 #define LOG_TAG "lapi"
 #include "runtime_internal.h"
+#include <glyphex/i18n.h>
 #include <glyphex/screens.h>
 #include <glyphex/crash.h>
 #include <glyphex/paths.h>
@@ -89,6 +90,8 @@ static const char *const event_names[GXE_COUNT] = {
 };
 const char *gx_event_name(int t) { return (t >= 0 && t < GXE_COUNT) ? event_names[t] : "none"; }
 
+/* gx.screen mirrors everything for right-to-left languages: touches too */
+#define EVX(v) (pr && pr->mirror ? fb_width() - 1 - (v) : (v))
 static void push_event(lua_State *L, const struct gx_event *ev)
 {
     struct gx_proc *pr = proc_of(L);
@@ -98,12 +101,16 @@ static void push_event(lua_State *L, const struct gx_event *ev)
     SETF_I("time", ev->time);
     switch (ev->type) {
     case GXE_TAP: case GXE_LONG_PRESS: case GXE_DOWN: case GXE_MOVE: case GXE_UP:
-        SETF_I("x", ev->x);
+        SETF_I("x", EVX(ev->x));
         SETF_I("y", ev->y - dy);
         break;
     case GXE_SWIPE:
-        SETF_I("x", ev->x); SETF_I("y", ev->y - dy); SETF_I("x0", ev->x0); SETF_I("y0", ev->y0 - dy);
-        SETF_S("dir", dirs[ev->dir < 5 ? ev->dir : 0]);
+        SETF_I("x", EVX(ev->x)); SETF_I("y", ev->y - dy); SETF_I("x0", EVX(ev->x0)); SETF_I("y0", ev->y0 - dy);
+        {
+            int d = ev->dir < 5 ? ev->dir : 0;
+            if (pr && pr->mirror && d) d = d == GXD_LEFT ? GXD_RIGHT : d == GXD_RIGHT ? GXD_LEFT : d;
+            SETF_S("dir", dirs[d]);
+        }
         break;
     case GXE_TIMER:
         SETF_I("id", ev->id);
@@ -368,8 +375,8 @@ static void push_value(lua_State *L, const struct setting *s)
 static void push_setting(lua_State *L, const struct setting *s)
 {
     lua_createtable(L, 0, 16);
-    SETF_S("key", s->key); SETF_S("category", s->category); SETF_S("label", s->label);
-    SETF_S("help", s->help ? s->help : ""); SETF_S("type", types[s->type]);
+    SETF_S("key", s->key); SETF_S("category", s->category); SETF_S("label", T(s->label));
+    SETF_S("help", s->help ? T(s->help) : ""); SETF_S("type", types[s->type]);
     if (s->type == SETTING_INT) {
         SETF_I("min", s->min); SETF_I("max", s->max); SETF_I("step", s->step ? s->step : 1);
     }
@@ -378,7 +385,7 @@ static void push_setting(lua_State *L, const struct setting *s)
     SETF_B("restart", s->flags & SETTING_RESTART);
     SETF_B("advanced", s->flags & SETTING_ADVANCED);
     SETF_B("future", s->flags & SETTING_FUTURE);
-    if (s->section) SETF_S("section", s->section);
+    if (s->section) SETF_S("section", T(s->section));
     if (s->page) SETF_S("page", s->page);
     if (s->owner) SETF_S("owner", s->owner);
     if (s->type == SETTING_TEXT) { SETF_I("max", s->max > 0 ? s->max : 63); SETF_B("secret", s->flags & SETTING_SECRET); }
@@ -393,9 +400,9 @@ static void push_setting(lua_State *L, const struct setting *s)
         for (int i = 0; i < n; i++) {
             lua_createtable(L, 0, 4);
             SETF_S("value", opts[i].value);
-            SETF_S("label", opts[i].label);
-            if (opts[i].group) { SETF_S("group", opts[i].group); grouped = true; }
-            if (opts[i].detail) SETF_S("detail", opts[i].detail);
+            SETF_S("label", T(opts[i].label));
+            if (opts[i].group) { SETF_S("group", T(opts[i].group)); grouped = true; }
+            if (opts[i].detail) SETF_S("detail", T(opts[i].detail));
             lua_rawseti(L, -2, i + 1);
             if (!strcmp(opts[i].value, cur)) {
                 cur_label = opts[i].label; cur_detail = opts[i].detail; cur_group = opts[i].group;
@@ -403,9 +410,9 @@ static void push_setting(lua_State *L, const struct setting *s)
         }
         lua_setfield(L, -2, "options");
         SETF_B("grouped", grouped);
-        if (cur_label) SETF_S("value_label", cur_label);
-        if (cur_detail) SETF_S("value_detail", cur_detail);
-        if (cur_group) SETF_S("value_group", cur_group);
+        if (cur_label) SETF_S("value_label", T(cur_label));
+        if (cur_detail) SETF_S("value_detail", T(cur_detail));
+        if (cur_group) SETF_S("value_group", T(cur_group));
         free(opts);
     }
     push_value(L, s);
@@ -423,8 +430,8 @@ static int st_categories(lua_State *L)
         if (c->hidden && !all) continue;
         lua_createtable(L, 0, 5);
         SETF_B("hidden", c->hidden);
-        SETF_S("id", c->id); SETF_S("label", c->label); SETF_S("icon", c->icon);
-        SETF_S("description", c->description);
+        SETF_S("id", c->id); SETF_S("label", T(c->label)); SETF_S("icon", c->icon);
+        SETF_S("description", T(c->description));
         lua_rawseti(L, -2, ++k);
     }
     return 1;
@@ -1192,5 +1199,6 @@ void lapi_open(lua_State *L, struct gx_proc *p)
     lapi_net_open(L);
     lapi_files_open(L);
     lapi_gray_open(L);
+    lapi_i18n_open(L);
     lua_setglobal(L, "gx");
 }

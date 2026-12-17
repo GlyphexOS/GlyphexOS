@@ -200,16 +200,16 @@ local function at_end()
     gx.reader.open(nxt.path)
     return
   end
-  local buttons = { { label = "Library", on_tap = function() gx.exit() end } }
-  local text = "You have finished " .. (book.title or "this book") .. "."
+  local buttons = { { label = tr("Library"), on_tap = function() gx.exit() end } }
+  local text = trf("You have finished %s.", (book.title or tr("this book")))
   if nxt and opts.continue_series then
-    text = text .. "\n\nNext in " .. (book.series or "the series") .. ": " .. (nxt.number and (nxt.number .. " - ") or "") .. nxt.title
-    buttons[#buttons + 1] = { label = "Read next", on_tap = function() gx.reader.open(nxt.path) end }
+    text = trf("%s\n\nNext in %s: %s%s", text, (book.series or tr("the series")), (nxt.number and (nxt.number .. " - ") or ""), nxt.title)
+    buttons[#buttons + 1] = { label = tr("Read next"), on_tap = function() gx.reader.open(nxt.path) end }
   else
-    buttons[1] = { label = "Stay here" }
-    buttons[2] = { label = "Library", on_tap = function() gx.exit() end }
+    buttons[1] = { label = tr("Stay here") }
+    buttons[2] = { label = tr("Library"), on_tap = function() gx.exit() end }
   end
-  ui.dialog{ title = "The end", text = text, buttons = buttons }
+  ui.dialog{ title = tr("The end"), text = text, buttons = buttons }
 end
 
 local function at_start()
@@ -219,7 +219,7 @@ local function at_start()
     gx.reader.open(prv.path)
     return
   end
-  ui.toast("This is the first page")
+  ui.toast(tr("This is the first page"))
 end
 
 local function turn(dir)
@@ -281,9 +281,9 @@ function ReaderView:on_long_press(x, y)
   end
   if kind == "reflow" and marks.start_selection(x, y) then return end
   if kind == "paged" then
-    ui.dialog{ title = "This page", text = "Bookmark it or write a note about it.",
-      buttons = { { label = marks.bookmark_here() and "Remove bookmark" or "Bookmark", on_tap = marks.toggle_bookmark },
-                  { label = "Note", on_tap = function() marks.add_note("page") end }, { label = "Close" } } }
+    ui.dialog{ title = tr("This page"), text = tr("Bookmark it or write a note about it."),
+      buttons = { { label = marks.bookmark_here() and tr("Remove bookmark") or tr("Bookmark"), on_tap = marks.toggle_bookmark },
+                  { label = tr("Note"), on_tap = function() marks.add_note("page") end }, { label = tr("Close") } } }
   end
 end
 
@@ -327,11 +327,11 @@ local function cycle(list, cur, d)
 end
 
 local SPACINGS = { "100", "115", "130", "150", "175", "200" }
-local SPACING_NAMES = { ["100"] = "Tight", ["115"] = "Compact", ["130"] = "Normal", ["150"] = "Relaxed",
-                        ["175"] = "Loose", ["200"] = "Double" }
+local SPACING_NAMES = { ["100"] = tr("Tight"), ["115"] = tr("Compact"), ["130"] = tr("Normal"), ["150"] = tr("Relaxed"),
+                        ["175"] = tr("Loose"), ["200"] = tr("Double") }
 local MARGIN_LIST = { "narrow", "normal", "wide" }
 
-local WEIGHT_NAMES = { [0] = "Light", "Normal", "Dark", "Darker", "Darkest" }
+local WEIGHT_NAMES = { [0] = tr("Light"), tr("Normal"), tr("Dark"), tr("Darker"), tr("Darkest") }
 
 -- a list of choices under an anchor (the font picker)
 local function choice_popover(anchor, title, list, current, on_pick)
@@ -365,21 +365,21 @@ local function text_popover(anchor)
   end
   -- sliders: drag (or tap anywhere on the track) instead of stepping with arrows
   local sliders = {
-    { label = "Size", min = 5, max = 24, get = function() return opts.pt end,
-      text = function(v) return v .. " pt" end,
+    { label = tr("Size"), min = 5, max = 24, get = function() return opts.pt end,
+      text = function(v) return trf("%s pt", v) end,
       set = function(v) gx.settings.set("reading.font_size", v) end },
-    { label = "Darkness", min = 0, max = 4, get = function() return opts.darken end,
+    { label = tr("Darkness"), min = 0, max = 4, get = function() return opts.darken end,
       text = function(v) return WEIGHT_NAMES[v] or tostring(v) end,
       set = function(v) gx.settings.set("reading.font_weight", v) end },
-    { label = "Line spacing", min = 1, max = #SPACINGS, get = spacing_idx,
+    { label = tr("Line spacing"), min = 1, max = #SPACINGS, get = spacing_idx,
       text = function(v) return SPACING_NAMES[SPACINGS[v]] or "" end,
       set = function(v) gx.settings.set("reading.line_spacing", SPACINGS[v]) end },
   }
   local toggles = {
-    { label = "Justify", key = "reading.justify", get = function() return opts.justify end },
-    { label = "Hyphenation", key = "reading.hyphenation", get = function() return opts.hyphenate end },
-    { label = "Publisher styles", key = "reading.publisher_styles", get = function() return opts.publisher end },
-    { label = "Dark mode", get = function() return night end, set = function(v) gx.settings.set("reading.night_mode", v) end },
+    { label = tr("Justify"), key = "reading.justify", get = function() return opts.justify end },
+    { label = tr("Hyphenation"), key = "reading.hyphenation", get = function() return opts.hyphenate end },
+    { label = tr("Publisher styles"), key = "reading.publisher_styles", get = function() return opts.publisher end },
+    { label = tr("Dark mode"), get = function() return night end, set = function(v) gx.settings.set("reading.night_mode", v) end },
   }
   local RH, LW = 104, 250                       -- row height, label column
   local Y_FONT, Y_MARG = 24, 24 + RH
@@ -392,8 +392,8 @@ local function text_popover(anchor)
     anchor = anchor, w = 800, h = h,
     draw = function(r)
       local f, fv = ui.font(28, true), ui.font(24)
-      S.text(r.x + 32, r.y + Y_FONT + 24, "Font", f)
-      S.text(r.x + 32, r.y + Y_MARG + 24, "Margins", f)
+      S.text(r.x + 32, r.y + Y_FONT + 24, tr("Font"), f)
+      S.text(r.x + 32, r.y + Y_MARG + 24, tr("Margins"), f)
       for i, sl in ipairs(sliders) do
         local y = r.y + Y_SL + (i - 1) * RH
         S.text(r.x + 32, y + 8, sl.label, f)
@@ -411,7 +411,7 @@ local function text_popover(anchor)
       local fontb = ui.Button{ x = cx, y = r.y + Y_FONT + 8, w = cw, h = 76, label = opts.family .. "  ›",
                                style = "outline", font = ui.font(28) }
       fontb.on_tap = function()
-        choice_popover({ x = fontb.x, y = fontb.y, w = fontb.w, h = fontb.h }, "Font", families, opts.family,
+        choice_popover({ x = fontb.x, y = fontb.y, w = fontb.w, h = fontb.h }, tr("Font"), families, opts.family,
           function(v) gx.settings.set("reading.font", v) end)
       end
       vs[#vs + 1] = fontb
@@ -451,16 +451,16 @@ end
 
 local function view_popover(anchor)
   local toggles = {
-    { label = "Read right to left (manga)", get = function() return opts.rtl end,
+    { label = tr("Read right to left (manga)"), get = function() return opts.rtl end,
       set = function(v) gx.settings.set("reading.comic_direction", v and "rtl" or "ltr") end },
-    { label = "Fit page width (scroll down)", get = function() return opts.fit == "width" end,
+    { label = tr("Fit page width (scroll down)"), get = function() return opts.fit == "width" end,
       set = function(v) gx.settings.set("reading.comic_fit", v and "width" or "page") end },
-    { label = "Flash every page (no ghosting)", get = function() return prefs.flash_comics end,
+    { label = tr("Flash every page (no ghosting)"), get = function() return prefs.flash_comics end,
       set = function(v) prefs.flash_comics = v; save_prefs() end },
-    { label = "Dark mode", get = function() return night end, set = function(v) gx.settings.set("reading.night_mode", v) end },
+    { label = tr("Dark mode"), get = function() return night end, set = function(v) gx.settings.set("reading.night_mode", v) end },
   }
   if view.is_pdf then
-    table.insert(toggles, 2, { label = "Trim white margins", get = function() return prefs.crop end,
+    table.insert(toggles, 2, { label = tr("Trim white margins"), get = function() return prefs.crop end,
       set = function(v) prefs.crop = v; save_prefs(); opts.crop = v; view:set_opts(opts); ui.redraw_all("full") end })
   end
   local h = 24 + #toggles * 88 + 16
@@ -516,14 +516,14 @@ menu_open = function()
   local function bottom_text()
     if slider_label then return slider_label end
     local p, n = view:book_pages()
-    if kind == "paged" then return string.format("Page %d of %d", p, n) end
-    if p then return string.format("Page %d of %d  ·  %d%%", p, n, math.floor(view:progress() * 100 + 0.5)) end
-    return string.format("%d%% read", math.floor(view:progress() * 100 + 0.5))
+    if kind == "paged" then return trf("Page %d of %d", p, n) end
+    if p then return trf("Page %d of %d  ·  %d%%", p, n, math.floor(view:progress() * 100 + 0.5)) end
+    return trf("%d%% read", math.floor(view:progress() * 100 + 0.5))
   end
   local views = {}
   -- row 1: Back · title · clock, Wi-Fi, light, battery
   local BACK_W = 150
-  local back = ui.Button{ x = 20, y = 14, w = BACK_W, h = TOP1 - 28, label = "Back", icon = ui.icon("back", 30),
+  local back = ui.Button{ x = 20, y = 14, w = BACK_W, h = TOP1 - 28, label = tr("Back"), icon = ui.icon("back", 30),
                           style = "filled", font = ui.font(28, true) }
   back.on_tap = function() ui.close_overlay(ov); save_now(); gx.exit() end
   local status = ui.StatusCluster{ x = W // 2 + 20, y = 4, w = W // 2 - 20 - 20, h = TOP1 - 8,
@@ -533,16 +533,16 @@ menu_open = function()
   local function tool(label, icon, fn, active)
     tools[#tools + 1] = { label = label, icon = icon, fn = fn, active = active }
   end
-  tool("Contents", "contents", function() ui.close_overlay(ov); Contents() end)
-  tool("Notes", "note", function() ui.close_overlay(ov); marks.notes_screen() end)
+  tool(tr("Contents"), "contents", function() ui.close_overlay(ov); Contents() end)
+  tool(tr("Notes"), "note", function() ui.close_overlay(ov); marks.notes_screen() end)
   local bm = marks.bookmark_here()
-  tool("Bookmark", bm and "bookmark" or "bookmark_outline", function()
+  tool(tr("Bookmark"), bm and "bookmark" or "bookmark_outline", function()
     marks.toggle_bookmark(); ui.close_overlay(ov) end, bm)
-  tool(kind == "reflow" and "Text" or "View", "text", function(b)
+  tool(kind == "reflow" and tr("Text") or tr("View"), "text", function(b)
     if kind == "reflow" then text_popover({ x = b.x, y = b.y, w = b.w, h = b.h })
     else view_popover({ x = b.x, y = b.y, w = b.w, h = b.h }) end
   end)
-  tool("Look up", "dictionary", function() ui.close_overlay(ov); marks.search() end)
+  tool(tr("Look up"), "dictionary", function() ui.close_overlay(ov); marks.search() end)
   local tw = (W - 32) // #tools
   for i, t in ipairs(tools) do
     views[#views + 1] = Tool{ x = 16 + (i - 1) * tw, y = TOP1 + 4, w = tw, h = TOP2 - 10, label = t.label, icon = t.icon,
@@ -573,7 +573,7 @@ menu_open = function()
   local sval = kind == "paged" and view.cur or math.floor(view:progress() * 1000 + 0.5)
   local sl = ui.Slider{ x = 24, y = H - BOT + 70, w = W - 48, min = 1, max = math.max(2, smax), value = math.max(1, sval) }
   sl.on_preview = function(_, v)
-    if kind == "paged" then slider_label = string.format("Page %d of %d", v, view.n)
+    if kind == "paged" then slider_label = trf("Page %d of %d", v, view.n)
     else slider_label = string.format("%d%%", v // 10) end
     ov.draw(); ui.request_refresh("fast")
   end
@@ -588,11 +588,11 @@ menu_open = function()
   local TW = 230
   local bw = (W - 48 - 2 * 16 - TW) // 2
   local bfont = ui.font(28, true)
-  local prevb = ui.Button{ x = 24, y = H - 112, w = bw, h = 88, label = "‹ Previous", style = "outline", font = bfont }
-  local timerb = ui.Button{ x = 24 + bw + 16, y = H - 112, w = TW, h = 88, label = timer.label() or "Timer",
+  local prevb = ui.Button{ x = 24, y = H - 112, w = bw, h = 88, label = tr("‹ Previous"), style = "outline", font = bfont }
+  local timerb = ui.Button{ x = 24 + bw + 16, y = H - 112, w = TW, h = 88, label = timer.label() or tr("Timer"),
                             icon = ui.icon("timer", 34), style = timer.label() and "filled" or "outline", font = ui.font(26, true) }
   timerb.on_tap = function() ui.close_overlay(ov); timer.open() end
-  local nextb = ui.Button{ x = 24 + bw + 16 + TW + 16, y = H - 112, w = bw, h = 88, label = "Next ›", style = "outline", font = bfont }
+  local nextb = ui.Button{ x = 24 + bw + 16 + TW + 16, y = H - 112, w = bw, h = 88, label = tr("Next ›"), style = "outline", font = bfont }
   local function jump_chapter(d)
     if kind == "reflow" then
       local k = view:toc_index() or 0
@@ -621,11 +621,11 @@ menu_open = function()
   end
   prevb.on_tap = function()
     if jump_chapter(-1) then draw_page(); ov.draw(); ui.request_refresh("text"); schedule_save()
-    elseif kind == "paged" and not gx.reader.next(-1) then ui.toast(is_series and "This is the first chapter" or "No previous chapter") end
+    elseif kind == "paged" and not gx.reader.next(-1) then ui.toast(is_series and tr("This is the first chapter") or tr("No previous chapter")) end
   end
   nextb.on_tap = function()
     if jump_chapter(1) then draw_page(); ov.draw(); ui.request_refresh("text"); schedule_save()
-    elseif kind == "paged" and not gx.reader.next(1) then ui.toast(is_series and "This is the last chapter" or "No next chapter") end
+    elseif kind == "paged" and not gx.reader.next(1) then ui.toast(is_series and tr("This is the last chapter") or tr("No next chapter")) end
   end
   views[#views + 1] = prevb
   views[#views + 1] = timerb
@@ -664,22 +664,22 @@ Contents = function()
         items[#items + 1] = { title = e.title, level = e.level or 0, current = k == cur, toc = e }
       end
       if #items == 0 and kind == "paged" then
-        for p = 1, view.n, math.max(1, view.n // 50) do items[#items + 1] = { title = "Page " .. p, page = p, level = 0, current = p == view.cur } end
+        for p = 1, view.n, math.max(1, view.n // 50) do items[#items + 1] = { title = trf("Page %s", p), page = p, level = 0, current = p == view.cur } end
       end
     elseif t == "series" then
       local s = book.series and gx.books.series_of(book.path)
       for _, b in ipairs(s and s.books or {}) do
         local status = ""
         items[#items + 1] = { title = (b.number and (b.number .. " · ") or "") .. b.title, sub = status ..
-          (b.status == "reading" and string.format("%d%% read", math.floor(b.progress * 100)) or b.status == "finished" and "Finished" or "Unread"),
+          (b.status == "reading" and trf("%d%% read", math.floor(b.progress * 100)) or b.status == "finished" and tr("Finished") or tr("Unread")),
           level = 0, current = b.path == book.path, path = b.path }
       end
     end
     return items
   end
-  local tabs = { { id = "contents", label = "Contents" } }
-  if book.series then tabs[#tabs + 1] = { id = "series", label = book.kind == "comic" and "Chapters" or "Series" } end
-  tabs[#tabs + 1] = { id = "notes", label = "Notes" }
+  local tabs = { { id = "contents", label = tr("Contents") } }
+  if book.series then tabs[#tabs + 1] = { id = "series", label = book.kind == "comic" and tr("Chapters") or tr("Series") } end
+  tabs[#tabs + 1] = { id = "notes", label = tr("Notes") }
   local Header = ui.class(ui.View)
   function Header:draw_self()
     S.fill(0, 0, W, TOP, ui.WHITE)
@@ -743,14 +743,14 @@ Contents = function()
     local i = (self.page - 1) * per + (y - self.y) // self.item_h + 1
     local it = self.items[i]
     if not it or not it.toc then return end
-    ui.dialog{ title = it.title, text = "Favourite chapters and chapter notes appear in Notes (here and in the Notes app).",
-      buttons = { { label = "Favourite", on_tap = function() marks.favorite_chapter(it.toc) end },
-                  { label = "Add note", on_tap = function()
+    ui.dialog{ title = it.title, text = tr("Favourite chapters and chapter notes appear in Notes (here and in the Notes app)."),
+      buttons = { { label = tr("Favourite"), on_tap = function() marks.favorite_chapter(it.toc) end },
+                  { label = tr("Add note"), on_tap = function()
                       history[#history + 1] = view:position()
                       if it.toc.spine then view:goto_spine(it.toc.spine, it.toc.anchor) end
                       ui.set_root(root)
                       marks.add_note("chapter") end },
-                  { label = "Close" } } }
+                  { label = tr("Close") } } }
   end
   -- start on the page with the current entry
   for i, it in ipairs(pager.items) do
@@ -770,18 +770,18 @@ local function fatal(msg)
   local Msg = ui.class(ui.View)
   function Msg:draw_self()
     S.fill(0, 0, W, H, ui.WHITE)
-    S.text(60, 200, "Cannot open this book", ui.font(40, true))
+    S.text(60, 200, tr("Cannot open this book"), ui.font(40, true))
     S.text_wrap(60, 290, book and book.title or "", ui.font(28, true), W - 120, 3, 2)
     S.text_wrap(60, 420, msg or "", ui.font(28), W - 120, 12, 4, ui.DARK)
   end
   v:add(Msg{ x = 0, y = 0, w = W, h = H - 200 })
-  local b = v:add(ui.Button{ x = 60, y = H - 200, w = W - 120, h = 100, label = "Back to the library", style = "filled" })
+  local b = v:add(ui.Button{ x = 60, y = H - 200, w = W - 120, h = 100, label = tr("Back to the library"), style = "filled" })
   b.on_tap = function() gx.exit() end
   ui.run{ root = v }
 end
 
 if not book or not book.path or book.path == "" then
-  fatal("Lectern is a reading manager: open a book from your library.")
+  fatal(tr("Lectern is a reading manager: open a book from your library."))
   return
 end
 
@@ -795,7 +795,7 @@ ui.dark = night
 S.clear(ui.WHITE)
 local ft = ui.font(40, true)
 S.text_wrap(80, H // 2 - 120, book.title or "", ft, W - 160, 3, 4)
-S.text(80, H // 2 + 60, "Opening…", ui.font(28), ui.DARK)
+S.text(80, H // 2 + 60, tr("Opening…"), ui.font(28), ui.DARK)
 S.refresh("fast")
 
 local err

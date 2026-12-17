@@ -111,6 +111,29 @@ local function themed(v)
 end
 ui.themed = themed
 
+--- Run fn(...) with left and right as written, whatever the language: for what
+--- must not be mirrored (a keyboard, a game board, a page of a book). `area`
+--- is the view or rectangle it happens in: it stays at its mirrored place.
+--- Views do this by themselves with no_mirror = true.
+function ui.unmirrored(area, fn, ...)
+  if S.set_mirror() ~= true then return fn(...) end
+  S.set_mirror(S.width() - 2 * area.x - area.w)
+  local ok, err = pcall(fn, ...)
+  S.set_mirror(true)
+  if not ok then error(err, 0) end
+end
+
+-- the x of a touch as the view v sees it (touches arrive mirrored)
+local function view_x(v, x)
+  if S.set_mirror() ~= true then return x end
+  while v do
+    if v.no_mirror then return 2 * v.x + v.w - 1 - x end
+    v = v.parent
+  end
+  return x
+end
+ui.view_x = view_x
+
 --- Run fn with inverted colours when ui.dark is on (for drawing outside views).
 function ui.paint_dark(fn, ...)
   if not ui.dark then return fn(...) end
@@ -133,9 +156,12 @@ function View:draw()
   draw_depth = draw_depth + 1
   local old
   if themed(self) then old = S.set_invert(true) end
+  local moved = self.no_mirror and S.set_mirror() == true
+  if moved then S.set_mirror(S.width() - 2 * self.x - self.w) end
   if self.bg then S.fill(self.x, self.y, self.w, self.h, self.bg) end
   if self.draw_self then self:draw_self() end
   for _, c in ipairs(self.children) do c:draw() end
+  if moved then S.set_mirror(true) end
   if old ~= nil then S.set_invert(old) end
   draw_depth = draw_depth - 1
 end
@@ -168,8 +194,10 @@ end
 --- Deepest visible view at (x, y) that has the handler 'name'.
 function View:find(x, y, name)
   if not self:contains(x, y) then return nil end
+  local cx = x
+  if self.no_mirror and S.set_mirror() == true then cx = 2 * self.x + self.w - 1 - x end
   for i = #self.children, 1, -1 do
-    local v = self.children[i]:find(x, y, name)
+    local v = self.children[i]:find(cx, y, name)
     if v then return v end
   end
   if self[name] then return self end
@@ -256,7 +284,7 @@ function ui.press_feedback(v)
   if v.draw_self and not v.disabled then
     local old
     if themed(v) then old = S.set_invert(true) end
-    v:draw_self(true)
+    if v.no_mirror then ui.unmirrored(v, v.draw_self, v, true) else v:draw_self(true) end
     if old ~= nil then S.set_invert(old) end
     S.refresh_sync("fast")
   end
@@ -444,7 +472,7 @@ function Pager:draw_self()
   if self.footer and self:pages() > 1 then
     local fy = self.y + self.h - self:footer_h()
     local f = ui.font(26, false)
-    local t = string.format("Page %d of %d", self.page, self:pages())
+    local t = trf("Page %d of %d", self.page, self:pages())
     S.text(self.x + (self.w - f:width(t)) // 2, fy + (self:footer_h() - f:height()) // 2, t, f, ui.DARK)
     local a = ui.font(44, true)
     if self.page > 1 then S.text(self.x + ui.theme.pad, fy + (self:footer_h() - a:height()) // 2, "‹", a) end
@@ -627,6 +655,8 @@ local function theme_overlay(ov)
   if ov._wrapped then return end
   ov._wrapped = true
   local inner = ov.draw
+  local plain = inner
+  if ov.no_mirror then inner = function(...) return ui.unmirrored(ov, plain, ...) end end
   ov.draw = function(...)
     for _, v in ipairs(ov.views or {}) do v._ov = ov end
     for _, v in ipairs(ov.buttons or {}) do v._ov = ov end
@@ -692,7 +722,7 @@ local function tap_view(v, x, y, ov)
   local root = app.root
   local is_button = getmetatable(v) == Button and v.feedback ~= false
   if is_button then ui.press_feedback(v) end
-  v:on_tap(x, y)
+  v:on_tap(view_x(v, x), y)
   -- restore the button, unless it went away with its screen or overlay
   if is_button and app.root == root and (not ov or overlay_open(ov)) then v:draw(); ui.request_refresh("text") end
 end
@@ -709,7 +739,7 @@ local function dispatch(ev, handlers)
       if inside(ov, ev.x, ev.y) then
         local v = find_in(ov.views, ev.x, ev.y, "on_tap")
         if v then tap_view(v, ev.x, ev.y, ov)
-        elseif ov.on_tap and not ov.on_tap(ev.x, ev.y) and ov.kind == "popover" then ui.close_overlay(ov) end
+        elseif ov.on_tap and not ov.on_tap(ov.no_mirror and view_x(ov, ev.x) or ev.x, ev.y) and ov.kind == "popover" then ui.close_overlay(ov) end
       elseif not ov.modal then
         ui.close_overlay(ov)
       end
@@ -721,7 +751,7 @@ local function dispatch(ev, handlers)
     local v
     if ov then v = inside(ov, ev.x, ev.y) and find_in(ov.views, ev.x, ev.y, "on_long_press")
     else v = app.root and app.root:find(ev.x, ev.y, "on_long_press") end
-    if v then v:on_long_press(ev.x, ev.y)
+    if v then v:on_long_press(view_x(v, ev.x), ev.y)
     elseif ov and ov.on_long_press then ov.on_long_press(ev.x, ev.y) end
     -- an overlay opened by the hold (a text selection) may follow the finger
     -- until it is lifted: on_hold_drag(phase, x, y), phase "move" | "up"
@@ -732,15 +762,19 @@ local function dispatch(ev, handlers)
   elseif t == "swipe" then
     if ov then return end
     local v = app.root and app.root:find(ev.x0, ev.y0, "on_swipe")
-    if v then v:on_swipe(ev.dir) elseif handlers.on_swipe then handlers.on_swipe(ev.dir) end
+    if v then
+      local dir = ev.dir
+      if view_x(v, 0) ~= 0 then dir = dir == "left" and "right" or dir == "right" and "left" or dir end
+      v:on_swipe(dir)
+    elseif handlers.on_swipe then handlers.on_swipe(ev.dir) end
   elseif t == "down" then
     if ov and inside(ov, ev.x, ev.y) then app.drag = find_in(ov.views, ev.x, ev.y, "on_drag")
     elseif not ov then app.drag = app.root and app.root:find(ev.x, ev.y, "on_drag") end
-    if app.drag then app.drag:on_drag("down", ev.x, ev.y) end
+    if app.drag then app.drag:on_drag("down", view_x(app.drag, ev.x), ev.y) end
   elseif t == "move" then
-    if app.drag then app.drag:on_drag("move", ev.x, ev.y) end
+    if app.drag then app.drag:on_drag("move", view_x(app.drag, ev.x), ev.y) end
   elseif t == "up" then
-    if app.drag then app.drag:on_drag("up", ev.x, ev.y); app.drag = nil end
+    if app.drag then app.drag:on_drag("up", view_x(app.drag, ev.x), ev.y); app.drag = nil end
   elseif t == "timer" then
     local tm = app.timers[ev.id]
     if tm then
@@ -835,6 +869,9 @@ function ui.screen_depth() return #screens end
 -- ---------------------------------------------------------------- helpers
 
 local icon_cache = {}
+-- arrows and the like point the other way in right-to-left languages
+local DIRECTIONAL = { back = true, forward = true, undo = true, redo = true, send = true, next = true, prev = true, backspace = true,
+                      enter = true, logout = true, reply = true, play = true, contents = true }
 --- ui.icon(name, size): a system icon from /usr/share/glyphex/icons (monochrome,
 --- tint it with gx.screen.image(img, x, y, gray)). nil if missing.
 function ui.icon(name, size)
@@ -843,6 +880,7 @@ function ui.icon(name, size)
   if v == nil then
     local img = gx.image.load("/usr/share/glyphex/icons/" .. name .. ".png")
     v = img and img:fit(size, size) or false
+    if v and DIRECTIONAL[name] and gx.i18n.mirrored then v = v:flip() end
     icon_cache[k] = v
   end
   return v or nil
@@ -859,16 +897,16 @@ end
 function ui.duration_text(sec, with_seconds)
   sec = math.max(0, math.floor(sec or 0))
   local d, h, m, s = sec // 86400, sec // 3600 % 24, sec // 60 % 60, sec % 60
-  if d > 0 then return string.format("%d d %d h %02d min", d, h, m) end
-  if h > 0 then return with_seconds and string.format("%d h %02d min %02d s", h, m, s) or string.format("%d h %02d min", h, m) end
-  if m > 0 then return with_seconds and string.format("%d min %02d s", m, s) or string.format("%d min", m) end
+  if d > 0 then return trf("%d d %d h %02d min", d, h, m) end
+  if h > 0 then return with_seconds and trf("%d h %02d min %02d s", h, m, s) or trf("%d h %02d min", h, m) end
+  if m > 0 then return with_seconds and trf("%d min %02d s", m, s) or trf("%d min", m) end
   return string.format("%d s", s)
 end
 
 --- Format a byte count: 1536 -> "1.5 KB"
 function ui.size_text(n)
-  if n >= 1048576 then return string.format("%.1f MB", n / 1048576) end
-  if n >= 1024 then return string.format("%.0f KB", n / 1024) end
+  if n >= 1048576 then return trf("%.1f MB", n / 1048576) end
+  if n >= 1024 then return trf("%.0f KB", n / 1024) end
   return n .. " B"
 end
 

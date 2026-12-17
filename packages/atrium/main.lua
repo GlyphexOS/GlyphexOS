@@ -41,10 +41,10 @@ local settings = require("settingsui")
 local reading = require("reading")
 
 local SECTIONS = {
-  library = { id = "library", label = "Library", icon = "library", module = library },
-  reading = { id = "reading", label = "Reading", icon = "reading", module = reading },
-  apps = { id = "apps", label = "Apps", icon = "apps", module = apps },
-  settings = { id = "settings", label = "Settings", icon = "settings", module = settings },
+  library = { id = "library", label = tr("Library"), icon = "library", module = library },
+  reading = { id = "reading", label = tr("Reading"), icon = "reading", module = reading },
+  apps = { id = "apps", label = tr("Apps"), icon = "apps", module = apps },
+  settings = { id = "settings", label = tr("Settings"), icon = "settings", module = settings },
 }
 -- 0.11: the bar as the user arranged it (Settings > Customize > Home screen
 -- bar): sections and apps of their choice; Settings is always there.
@@ -157,7 +157,7 @@ end
 function A.open_wifi()
   local si = tab_index("settings")
   if current ~= si then A.show_tab(si) end
-  settings.open_page("@wifi", "Networks")
+  settings.open_page("@wifi", tr("Networks"))
 end
 
 ui.set_root(root)
@@ -196,7 +196,7 @@ ui.run{
   end,
   on_resume = function(ev)
     A.paused = false
-    if ev.failed then ui.toast("The app stopped with an error") end
+    if ev.failed then ui.toast(tr("The app stopped with an error")) end
     local m = tabs[current].module
     if m.on_resume then m.on_resume(ev) end
     ui.after(500, ui.show_notices)

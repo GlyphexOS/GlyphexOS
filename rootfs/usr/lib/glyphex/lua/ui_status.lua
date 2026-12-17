@@ -61,36 +61,36 @@ function ui.wifi_describe(st)
   local s = st.state
   local retry = ""
   if st.retry_in then
-    retry = st.retry_in <= 1 and " Trying your saved networks again…"
-      or st.retry_in < 90 and (" Next try in about " .. st.retry_in .. " s.")
-      or (" Next try in about " .. ((st.retry_in + 59) // 60) .. " min.")
+    retry = st.retry_in <= 1 and tr(" Trying your saved networks again…")
+      or st.retry_in < 90 and (trf(" Next try in about %s s.", st.retry_in))
+      or (trf(" Next try in about %s min.", ((st.retry_in + 59) // 60)))
   end
-  if s == "unavailable" then return "Wi-Fi is not working", (st.error or "No Wi-Fi hardware was found.") .. " Restart the Kobo and try again.", false end
-  if s == "stopping" then return "Turning Wi-Fi off…", "", true end
-  if not st.enabled or s == "off" then return "Wi-Fi is off", "Turn it on to connect. Off saves battery.", false end
-  if s == "starting" then return "Turning Wi-Fi on…", "This takes a few seconds.", true end
+  if s == "unavailable" then return tr("Wi-Fi is not working"), trf("%s Restart the Kobo and try again.", (st.error or tr("No Wi-Fi hardware was found."))), false end
+  if s == "stopping" then return tr("Turning Wi-Fi off…"), "", true end
+  if not st.enabled or s == "off" then return tr("Wi-Fi is off"), tr("Turn it on to connect. Off saves battery."), false end
+  if s == "starting" then return tr("Turning Wi-Fi on…"), tr("This takes a few seconds."), true end
   if s == "connecting" then
-    return "Connecting to " .. (st.ssid or "the network") .. "…",
-           st.step and st.step ~= "Starting" and (st.step .. "…") or "This takes a few seconds.", true
+    return trf("Connecting to %s…", (st.ssid or tr("the network"))),
+           st.step and st.step ~= "Starting" and (st.step .. "…") or tr("This takes a few seconds."), true
   end
   if s == "connected" then
-    local d = "Signal " .. (st.signal or 0) .. " %"
-    if st.ip then d = d .. " · address " .. st.ip end
-    return "Connected to " .. (st.ssid or "Wi-Fi"), d, false
+    local d = trf("Signal %s %%", (st.signal or 0))
+    if st.ip then d = trf("%s · address %s", d, st.ip) end
+    return trf("Connected to %s", (st.ssid or "Wi-Fi")), d, false
   end
   if s == "scanning" then
-    return "Looking for networks…", #gx.wifi.saved() > 0 and "Your saved networks are connected automatically." or
-           "Choose one below when the list appears.", true
+    return tr("Looking for networks…"), #gx.wifi.saved() > 0 and tr("Your saved networks are connected automatically.") or
+           tr("Choose one below when the list appears."), true
   end
   if s == "failed" then
-    return "Could not connect to " .. (st.ssid or "the network"), (st.error or "Something went wrong.") ..
+    return trf("Could not connect to %s", (st.ssid or tr("the network"))), (st.error or tr("Something went wrong.")) ..
            (st.error and not st.error:find("[%.%)]$") and "." or "") .. retry, false
   end
   -- on, not connected
-  if st.scanning then return "Looking for networks…", "", true end
-  if st.error then return "Not connected", st.error .. "." .. retry, false end
-  if #gx.wifi.saved() == 0 then return "Not connected", "Choose a network below.", false end
-  return "Not connected", "None of your saved networks is in range." .. retry, false
+  if st.scanning then return tr("Looking for networks…"), "", true end
+  if st.error then return tr("Not connected"), st.error .. "." .. retry, false end
+  if #gx.wifi.saved() == 0 then return tr("Not connected"), tr("Choose a network below."), false end
+  return tr("Not connected"), trf("None of your saved networks is in range.%s", retry), false
 end
 
 --- Call from a package's on_wifi handler: short messages when the state
@@ -116,12 +116,12 @@ function ui.wifi_event(what)
   end
   switching_off = false
   if ui.wifi_quiet or st.background then return end      -- background: on only for an update check
-  if st.state == "unavailable" and prev then ui.toast("Wi-Fi could not start: " .. (st.error or "unknown error"), 4000)
-  elseif st.state == "connected" and prev ~= "connected" then ui.toast("Connected to " .. (st.ssid or "Wi-Fi"), 2000)
+  if st.state == "unavailable" and prev then ui.toast(trf("Wi-Fi could not start: %s", (st.error or tr("unknown error"))), 4000)
+  elseif st.state == "connected" and prev ~= "connected" then ui.toast(trf("Connected to %s", (st.ssid or "Wi-Fi")), 2000)
   elseif st.state == "failed" and st.user_connect then
-    ui.toast("Could not connect to " .. (st.ssid or "Wi-Fi") .. ": " .. lower_first(st.error or "unknown error"), 4000)
+    ui.toast(trf("Could not connect to %s: %s", (st.ssid or "Wi-Fi"), lower_first(st.error or tr("unknown error"))), 4000)
   elseif st.state == "disconnected" and prev == "connected" then
-    ui.toast(#gx.wifi.saved() > 0 and "Wi-Fi connection lost. Reconnecting…" or "Wi-Fi connection lost", 2500)
+    ui.toast(#gx.wifi.saved() > 0 and tr("Wi-Fi connection lost. Reconnecting…") or tr("Wi-Fi connection lost"), 2500)
   end
 end
 
@@ -130,43 +130,43 @@ end
 ui.on_wifi_needs_network = nil
 
 local function wifi_message(st)
-  if st.state == "stopping" then return "Wi-Fi: turning off…" end
-  if not st.enabled then return "Wi-Fi off" end
-  if st.state == "connected" then return "Wi-Fi: " .. (st.ssid or "connected") end
-  if st.state == "starting" then return "Wi-Fi: turning on…" end
-  if st.state == "scanning" then return "Wi-Fi: looking for networks…" end
-  if st.state == "connecting" then return "Wi-Fi: connecting to " .. (st.ssid or "…") end
-  if st.state == "failed" then return "Wi-Fi: not connected" end
-  return "Wi-Fi on, not connected"
+  if st.state == "stopping" then return tr("Wi-Fi: turning off…") end
+  if not st.enabled then return tr("Wi-Fi off") end
+  if st.state == "connected" then return trf("Wi-Fi: %s", (st.ssid or "connected")) end
+  if st.state == "starting" then return tr("Wi-Fi: turning on…") end
+  if st.state == "scanning" then return tr("Wi-Fi: looking for networks…") end
+  if st.state == "connecting" then return trf("Wi-Fi: connecting to %s", (st.ssid or "…")) end
+  if st.state == "failed" then return tr("Wi-Fi: not connected") end
+  return tr("Wi-Fi on, not connected")
 end
 ui.wifi_message = wifi_message
 
 function ui.wifi_toggle()
-  if not gx.wifi then ui.toast("Wi-Fi is not available"); return end
+  if not gx.wifi then ui.toast(tr("Wi-Fi is not available")); return end
   local st = wifi_status()
-  if st.state == "unavailable" then ui.toast(st.error or "No Wi-Fi hardware found"); return end
+  if st.state == "unavailable" then ui.toast(st.error or tr("No Wi-Fi hardware found")); return end
   local on = not st.enabled or st.background       -- on just for an update check: the tap means "on"
   local was = st.state
   local ok, err = gx.wifi.set_enabled(on)
-  if not ok then ui.toast(err or "Wi-Fi could not be switched"); return end
+  if not ok then ui.toast(err or tr("Wi-Fi could not be switched")); return end
   if on then
     last_state = "off"            -- the next real state (connected, ...) is news
     switching_off = false
     if #gx.wifi.saved() == 0 then
       if ui.on_wifi_needs_network then ui.on_wifi_needs_network()
-      else ui.toast("Wi-Fi is on. Choose a network in Settings > Wi-Fi & FTP", 3000) end
+      else ui.toast(tr("Wi-Fi is on. Choose a network in Settings > Wi-Fi & FTP"), 3000) end
       return
     end
-    ui.toast("Turning Wi-Fi on…", 1500)
+    ui.toast(tr("Turning Wi-Fi on…"), 1500)
   else
     last_state = "stopping"
     local now = wifi_status().state
     if now == "off" or was == "off" then
       switching_off = false
-      ui.toast("Wi-Fi is off", 1500)
+      ui.toast(tr("Wi-Fi is off"), 1500)
     else
       switching_off = true
-      ui.toast(was == "connected" and ("Disconnecting from " .. (st.ssid or "Wi-Fi") .. "…") or "Turning Wi-Fi off…", 1500)
+      ui.toast(was == "connected" and (trf("Disconnecting from %s…", (st.ssid or "Wi-Fi"))) or tr("Turning Wi-Fi off…"), 1500)
     end
   end
 end
@@ -175,25 +175,25 @@ end
 
 local function hm(min)
   if not min or min < 0 then return nil end
-  if min >= 48 * 60 then return string.format("%d days %d h", min // 1440, min // 60 % 24) end
-  return string.format("%d h %02d min", min // 60, min % 60)
+  if min >= 48 * 60 then return trf("%d days %d h", min // 1440, min // 60 % 24) end
+  return trf("%d h %02d min", min // 60, min % 60)
 end
 ui.hours_minutes = hm
 
 --- Text for the battery state ("Charging", "About 9 h 40 min left", the reason
 --- charging is paused, ...).
 function ui.battery_text(bat, stats)
-  if not bat then return "Battery not readable" end
+  if not bat then return tr("Battery not readable") end
   if bat.note and bat.note ~= "" then return bat.note end
-  if bat.full then return "Fully charged" end
+  if bat.full then return tr("Fully charged") end
   if bat.charging then
     local m = stats and stats.charge_minutes
-    return m and m > 0 and ("Charging, full in about " .. hm(m)) or "Charging"
+    return m and m > 0 and (trf("Charging, full in about %s", hm(m))) or tr("Charging")
   end
-  if bat.plugged or bat.usb then return "Plugged in" end
+  if bat.plugged or bat.usb then return tr("Plugged in") end
   local m = stats and stats.ready and stats.minutes_left or bat.minutes_left
-  if m and m >= 0 then return "About " .. hm(m) .. " left" end
-  return "On battery"
+  if m and m >= 0 then return trf("About %s left", hm(m)) end
+  return tr("On battery")
 end
 
 function ui.battery_popover(anchor)
@@ -205,30 +205,30 @@ function ui.battery_popover(anchor)
   -- time
   if bat.charging then
     local m = stats and stats.charge_minutes
-    row("Time to full", m and m > 0 and ("about " .. hm(m)) or "Calculating…")
+    row(tr("Time to full"), m and m > 0 and (trf("about %s", hm(m))) or tr("Calculating…"))
   elseif plugged then
-    row("Time left", bat.paused and "Not charging while paused (running on the cable)" or "Running on the cable")
+    row(tr("Time left"), bat.paused and tr("Not charging while paused (running on the cable)") or tr("Running on the cable"))
   elseif stats and stats.ready then
-    row("Time left", "about " .. (hm(stats.minutes_left) or "–") .. " (learned from your use)")
-    if stats.standby_days then row("Asleep, lasts about", string.format("%d days", stats.standby_days)) end
+    row(tr("Time left"), trf("about %s (learned from your use)", (hm(stats.minutes_left) or "–")))
+    if stats.standby_days then row(tr("Asleep, lasts about"), trf("%d days", stats.standby_days)) end
   else
     local m = bat.minutes_left
     local p = stats and stats.learn_progress or 0
-    row("Time left", (m and m >= 0) and string.format("about %s right now · learning your use (%d%%)", hm(m), p)
-                     or string.format("Calculating… (learning your use: %d%%)", p))
+    row(tr("Time left"), (m and m >= 0) and trf("about %s right now · learning your use (%d%%)", hm(m), p)
+                     or trf("Calculating… (learning your use: %d%%)", p))
   end
   if stats then
     if stats.health then
-      row("Battery health", string.format("%d%%  (%d of %d mAh)", stats.health, stats.capacity_mah or 0, stats.design_mah or 0))
+      row(tr("Battery health"), trf("%d%%  (%d of %d mAh)", stats.health, stats.capacity_mah or 0, stats.design_mah or 0))
     else
-      row("Battery health", string.format("Calculating… (%d%%)", stats.health_progress or 0))
+      row(tr("Battery health"), trf("Calculating… (%d%%)", stats.health_progress or 0))
     end
     if stats.drain_pct_per_hour and not plugged then
-      row("Use while reading", string.format("%.1f%% per hour", stats.drain_pct_per_hour))
+      row(tr("Use while reading"), trf("%.1f%% per hour", stats.drain_pct_per_hour))
     end
   end
   if bat.charge_limit and bat.charge_limit < 100 then
-    row("Charging limit", string.format("Stops at %d %% (Settings > Power & battery)", bat.charge_limit))
+    row(tr("Charging limit"), trf("Stops at %d %% (Settings > Power & battery)", bat.charge_limit))
   end
   local H0 = 270
   local h = H0 + #rows * 74 + 20
@@ -238,7 +238,7 @@ function ui.battery_popover(anchor)
       local fb = ui.font(64, true)
       ui.draw_battery(r.x + 40, r.y + 44, 190, 92, bat.percent, bat.charging)
       S.text(r.x + 270, r.y + 40 + (92 - fb:height()) // 2, bat.percent .. "%", fb)
-      S.text(r.x + 40, r.y + 168, "Battery", ui.font(28, true))
+      S.text(r.x + 40, r.y + 168, tr("Battery"), ui.font(28, true))
       S.text_wrap(r.x + 40, r.y + 208, ui.battery_text(bat, stats), ui.font(26), r.w - 80, 2, 2, bat.paused and ui.BLACK or ui.DARK)
       local fl, fv = ui.font(24, true), ui.font(26)
       for i, rw in ipairs(rows) do
@@ -260,12 +260,12 @@ function ui.light_popover(anchor, on_change)
     anchor = anchor, w = 700, h = 450,
     draw = function(r)
       local fb = ui.font(30, true)
-      S.text(r.x + 36, r.y + 40, "Front light", fb)
-      S.text(r.x + 36, r.y + 130, "Brightness", fb)
-      S.text(r.x + 36, r.y + 270, "Color temperature", fb)
+      S.text(r.x + 36, r.y + 40, tr("Front light"), fb)
+      S.text(r.x + 36, r.y + 130, tr("Brightness"), fb)
+      S.text(r.x + 36, r.y + 270, tr("Color temperature"), fb)
       local fs = ui.font(22, false)
-      S.text(r.x + 36, r.y + 386, "Cool", fs, ui.DARK)
-      S.text(r.x + r.w - 36 - fs:width("Warm"), r.y + 386, "Warm", fs, ui.DARK)
+      S.text(r.x + 36, r.y + 386, tr("Cool"), fs, ui.DARK)
+      S.text(r.x + r.w - 36 - fs:width(tr("Warm")), r.y + 386, tr("Warm"), fs, ui.DARK)
     end,
     views = function(r)
       local toggle = ui.Toggle{ x = r.x + r.w - 36 - 96, y = r.y + 32, value = L.on }
@@ -289,8 +289,8 @@ end
 -- ---------------------------------------------------------------- users (0.11)
 
 ui.TOPBAR_ITEMS = { "clock", "bell", "wifi", "light", "battery", "user" }
-ui.TOPBAR_NAMES = { clock = "Clock", bell = "Notifications", wifi = "Wi-Fi", light = "Front light",
-                    battery = "Battery", user = "User" }
+ui.TOPBAR_NAMES = { clock = tr("Clock"), bell = tr("Notifications"), wifi = "Wi-Fi", light = tr("Front light"),
+                    battery = tr("Battery"), user = tr("User") }
 ui.TOPBAR_DEFAULT = "clock,bell,wifi,light,battery,user"
 
 --- The top bar's items, left to right, as the user arranged them.
@@ -310,7 +310,7 @@ function ui.forget_avatars() avatar_cache = {} end
 local function current_user()
   local ok, u = pcall(function() return gx.users and gx.users.current() end)
   if ok and type(u) == "table" then return u end
-  return { name = gx.paths and gx.paths.user or "reader", display = gx.paths and gx.paths.user or "Reader" }
+  return { name = gx.paths and gx.paths.user or "reader", display = gx.paths and gx.paths.user or tr("Reader") }
 end
 ui.current_user = current_user
 
@@ -345,17 +345,17 @@ function ui.user_popover(anchor)
   local locked = u.lock and u.lock ~= "none"
   local w, h = 600, 0
   local acts = {}
-  if #users > 1 then acts[#acts + 1] = { "Switch user", function() gx.users.choose() end } end
-  if locked and gx.users.lock_now then acts[#acts + 1] = { "Lock now", function() gx.users.lock_now() end } end
-  acts[#acts + 1] = { u.avatar and "Change picture" or "Add a picture", function()
-    ui.pick_image{ title = "Your picture", on_pick = function(path)
+  if #users > 1 then acts[#acts + 1] = { tr("Switch user"), function() gx.users.choose() end } end
+  if locked and gx.users.lock_now then acts[#acts + 1] = { tr("Lock now"), function() gx.users.lock_now() end } end
+  acts[#acts + 1] = { u.avatar and tr("Change picture") or tr("Add a picture"), function()
+    ui.pick_image{ title = tr("Your picture"), on_pick = function(path)
       local ok, err = gx.users.set_avatar(u.name, path)
       ui.forget_avatars()
-      ui.toast(ok and "Picture changed" or tostring(err), 2500)
+      ui.toast(ok and tr("Picture changed") or tostring(err), 2500)
     end }
   end }
-  if u.avatar then acts[#acts + 1] = { "Remove picture", function()
-    gx.users.set_avatar(u.name, nil); ui.forget_avatars(); ui.toast("Picture removed", 2000) end } end
+  if u.avatar then acts[#acts + 1] = { tr("Remove picture"), function()
+    gx.users.set_avatar(u.name, nil); ui.forget_avatars(); ui.toast(tr("Picture removed"), 2000) end } end
   local head = 200
   h = head + #acts * 100 + 24
   local rects = {}
@@ -365,7 +365,7 @@ function ui.user_popover(anchor)
     local fb, f = ui.font(34, true), ui.font(24)
     S.text_ellipsis(r.x + 186, r.y + 56, u.display ~= "" and u.display or u.name, fb, r.w - 210)
     local sub = "@" .. (u.name or "?") .. (locked and ("  ·  " .. (u.lock == "pin" and "PIN" or "password")) or "") ..
-                (u.encrypted and "  ·  encrypted" or "")
+                (u.encrypted and tr("  ·  encrypted") or "")
     S.text_ellipsis(r.x + 186, r.y + 64 + fb:height(), sub, f, r.w - 210, ui.DARK)
     S.fill(r.x + 24, r.y + head - 12, r.w - 48, 2, ui.BLACK)
     for i, a in ipairs(acts) do
@@ -404,17 +404,16 @@ function ui.pick_image(o)
       end
     end
   end
-  for _, d in ipairs({ "Pictures", "Downloads", "Sketches", "Screenshots" }) do scan(home .. "/" .. d, 1) end
+  for _, d in ipairs({ tr("Pictures"), tr("Downloads"), tr("Sketches"), tr("Screenshots") }) do scan(home .. "/" .. d, 1) end
   scan(home, 3)
   local W, H = ui.W, ui.H
   local scr = ui.View{ x = 0, y = 0, w = W, h = H, bg = ui.WHITE }
-  scr:add(ui.Header{ title = o.title or "Choose a picture", subtitle = #found .. " pictures", back = function() ui.pop_screen() end })
+  scr:add(ui.Header{ title = o.title or tr("Choose a picture"), subtitle = trf("%s pictures", #found), back = function() ui.pop_screen() end })
   if #found == 0 then
     local Empty = ui.class(ui.View)
     function Empty:draw_self()
       S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
-      S.text_wrap(60, self.y + 160, "No pictures yet. Copy pictures (PNG or JPEG) into the Pictures folder over USB, " ..
-        "FTP or KDE Connect, then come back here.", ui.font(30), W - 120, 6, 4, ui.DARK)
+      S.text_wrap(60, self.y + 160, tr("No pictures yet. Copy pictures (PNG or JPEG) into the Pictures folder over USB, FTP or KDE Connect, then come back here."), ui.font(30), W - 120, 6, 4, ui.DARK)
     end
     scr:add(Empty{ x = 0, y = 112, w = W, h = H - 112 })
     ui.push_screen(scr)

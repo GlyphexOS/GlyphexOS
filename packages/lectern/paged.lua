@@ -98,7 +98,7 @@ function P:draw(night)
   local img = self:page_image(self.cur)
   if not img then
     local f = gx.font.get(28)
-    S.text_wrap(60, H // 2 - 60, "This page cannot be shown: " .. (self.error or "unknown error"), f, W - 120, 4, 4,
+    S.text_wrap(60, H // 2 - 60, trf("This page cannot be shown: %s", (self.error or tr("unknown error"))), f, W - 120, 4, 4,
                 night and 255 or 0)
     return
   end

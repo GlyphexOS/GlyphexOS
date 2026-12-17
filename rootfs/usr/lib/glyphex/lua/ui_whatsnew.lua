@@ -61,7 +61,7 @@ local function blocks_of(text, version)
     else para = { kind = "p", text = plain(line) } end
   end
   flush()
-  if #out == 0 then out[1] = { kind = "p", text = "GlyphexOS " .. version .. "." } end
+  if #out == 0 then out[1] = { kind = "p", text = trf("GlyphexOS %s.", version) } end
   return out
 end
 
@@ -85,7 +85,7 @@ function ui.whats_new(o)
     local bl = blocks_of(text, v)
     for _, b in ipairs(bl) do b.version = v end
     -- the version's own title: "GlyphexOS 0.8.0 "keel"" -> a header line per version
-    if bl[1] and bl[1].kind == "h1" then bl[1].kind = "version" else table.insert(bl, 1, { kind = "version", text = "GlyphexOS " .. v }) end
+    if bl[1] and bl[1].kind == "h1" then bl[1].kind = "version" else table.insert(bl, 1, { kind = "version", text = trf("GlyphexOS %s", v) }) end
     for _, b in ipairs(bl) do items[#items + 1] = b end
   end
   local function height(b)
@@ -112,21 +112,21 @@ function ui.whats_new(o)
   function Head:draw_self()
     S.fill(0, self.y, W, self.h, ui.WHITE)
     local y = self.y + 36
-    local tag = from ~= "" and "UPDATED" or "WHAT'S NEW"
+    local tag = from ~= "" and "UPDATED" or tr("WHAT'S NEW")
     local ft = ui.font(22, true)
     local pw = ft:width(tag) + 36
     S.rrect(M, y, pw, 42, 21, ui.BLACK)
     S.text(M + 18, y + (42 - ft:height()) // 2, tag, ft, ui.WHITE)
     y = y + 66
     local big = ui.font(56, true)
-    local title = "GlyphexOS " .. to
+    local title = trf("GlyphexOS %s", to)
     S.text(M, y, title, big)
     if info.codename and info.codename ~= "" and to == info.version then
       S.text(M + big:width(title) + 22, y + big:height() - ui.font(34):height() - 4, "“" .. info.codename .. "”", ui.font(34), ui.DARK)
     end
     y = y + big:height() + 14
-    local sub = from ~= "" and ("You are on the newest version, updated from " .. from .. ". Your books, apps, notes and settings were kept.")
-                or "The version on this reader and what changed in it."
+    local sub = from ~= "" and (trf("You are on the newest version, updated from %s. Your books, apps, notes and settings were kept.", from))
+                or tr("The version on this reader and what changed in it.")
     S.text_wrap(M, y, sub, ui.font(26), tw, 2, 4, ui.DARK)
     S.fill(M, self.y + self.h - 3, tw, 3, ui.BLACK)
   end
@@ -161,11 +161,11 @@ function ui.whats_new(o)
     if #pages > 1 then
       local a = ui.font(48, true)
       if page > 1 then S.text(M, cy - a:height() // 2, "‹", a) end
-      local t = string.format("Page %d of %d", page, #pages)
+      local t = trf("Page %d of %d", page, #pages)
       S.text(M + 70, cy - f:height() // 2, t, f, ui.DARK)
       if page < #pages then S.text(M + 90 + f:width(t), cy - a:height() // 2, "›", a) end
     end
-    local label = page < #pages and "Next" or "Done"
+    local label = page < #pages and tr("Next") or tr("Done")
     local fb = ui.font(30, true)
     local bw = math.max(220, fb:width(label) + 80)
     self.btn = { x = W - M - bw, w = bw }
@@ -237,20 +237,20 @@ function ui.show_notices()
     ui.after(400, ui.show_notices)           -- the next one, if any
   end
   if n.action and n.action ~= "" then
-    buttons[#buttons + 1] = ui.Button{ x = x + 40, y = y + h - 136, w = bw, h = 96, label = "Details", style = "outline",
+    buttons[#buttons + 1] = ui.Button{ x = x + 40, y = y + h - 136, w = bw, h = 96, label = tr("Details"), style = "outline",
       action = function()
         done()
         local id, arg = n.action:match("^app:(%S+)%s*(.*)$")
         if id then ui.launch(id, arg) elseif n.action == "system:update" then ui.software_update() end
       end }
   end
-  buttons[#buttons + 1] = ui.Button{ x = x + w - 40 - bw, y = y + h - 136, w = bw, h = 96, label = "OK", style = "filled",
+  buttons[#buttons + 1] = ui.Button{ x = x + w - 40 - bw, y = y + h - 136, w = bw, h = 96, label = tr("OK"), style = "filled",
                                      action = done }
   function ov.draw()
     S.rrect(x - 5, y - 5, w + 10, h + 10, 28, ui.BLACK)
     S.rrect(x, y, w, h, 24, ui.WHITE)
     if urgent then S.fill(x, y + 30, 10, h - 60, ui.BLACK) end
-    local tag = urgent and "URGENT  ·  GLYPHEXOS" or n.level == "important" and "IMPORTANT  ·  GLYPHEXOS" or "GLYPHEXOS"
+    local tag = urgent and tr("URGENT  ·  GLYPHEXOS") or n.level == "important" and tr("IMPORTANT  ·  GLYPHEXOS") or "GLYPHEXOS"
     local fg = ui.font(22, true)
     local pw = fg:width(tag) + 36
     if urgent then S.rrect(x + 40, y + 40, pw, 46, 23, ui.BLACK); S.text(x + 58, y + 40 + (46 - fg:height()) // 2, tag, fg, ui.WHITE)
