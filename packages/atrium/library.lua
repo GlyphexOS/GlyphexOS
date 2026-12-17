@@ -341,9 +341,7 @@ end
 -- a check mark in a filled circle
 local function check(cx, cy, r)
   S.circle(cx, cy, r, ui.BLACK)
-  local t = math.max(3, r // 5)
-  S.line(cx - r // 2, cy, cx - r // 8, cy + r // 3, t, ui.WHITE)
-  S.line(cx - r // 8, cy + r // 3, cx + r // 2, cy - r // 3, t, ui.WHITE)
+  ui.tick(cx, cy, r, math.max(3, r // 5), ui.WHITE)
 end
 
 local function star(cx, cy, r, filled)
@@ -773,7 +771,7 @@ local function delete_keys(keys, on_done)
   local what = #paths == 1 and ("“" .. names[1] .. "”") or (trf("%s files", #paths))
   local list = #names > 1 and ("\n\n" .. table.concat(names, ", ", 1, math.min(#names, 6)) .. (#names > 6 and ", …" or "")) or ""
   ui.dialog{ title = trf("Delete %s?", what),
-    text = trf("The file%s deleted from the card and cannot be brought back. Your highlights and notes stay in the Notes folder.%s", (#paths == 1 and tr(" is") or tr("s are")), list),
+    text = (#paths == 1 and tr("The file is deleted from the card and cannot be brought back.") or tr("The files are deleted from the card and cannot be brought back.")) .. " " .. tr("Your highlights and notes stay in the Notes folder.") .. list,
     buttons = { { label = tr("Cancel") }, { label = tr("Delete"), on_tap = function()
       local failed = 0
       for _, p in ipairs(paths) do
@@ -888,7 +886,7 @@ local function series_actions(s, anchor)
   items[#items + 1] = { label = tr("Delete the whole series…"), icon = "trash", danger = true, fn = function() delete_keys({ key }, function() M.back() end) end }
   local first = s.books and s.books[1]
   ui.action_sheet{ title = s.name,
-    subtitle = trf("Series · %d book%s · %d finished", s.count or #s.books, (s.count or #s.books) == 1 and "" or "s", s.finished or 0),
+    subtitle = tr("Series") .. " · " .. trn("%s book", "%s books", s.count or #s.books) .. " · " .. trf("%d finished", s.finished or 0),
     image = first and cover_for(first.path),
     quick = {
       { label = tr("Open"), icon = "folder", fn = function() stack[#stack + 1] = { kind = "series", name = s.name, page = 1 }; M.render("full") end },
@@ -1143,7 +1141,7 @@ local function choose_section(anchor)
   end
   for _, c in ipairs(collections) do
     local on = cur_section() == "col:" .. c.name
-    items[#items + 1] = { label = c.name, bold = on, sub = trf("Collection · %s%s", #c.items, (on and tr(" · shown now") or "")),
+    items[#items + 1] = { label = c.name, bold = on, sub = trf("Collection · %s", #c.items) .. (on and tr(" · shown now") or ""),
                           fn = pick("col:" .. c.name) }
   end
   items[#items + 1] = { label = tr("New collection…"), bold = true, fn = function() new_collection() end }

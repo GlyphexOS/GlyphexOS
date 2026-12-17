@@ -13,14 +13,14 @@ msgid_plural "%s apps"
 msgstr[0] "%s אפליקציה"
 msgstr[1] "%s אפליקציות"
 
-msgid ""
-"%sVersion %s%s\n"
-"ID: %s\n"
-"Size: %s%s"
-msgstr ""
+msgid "Version %s"
+msgstr "גרסה %s"
 
 msgid " by %s"
 msgstr " על ידי %s"
+
+msgid "Size: %s"
+msgstr "גודל: %s"
 
 msgid ""
 "\n"
@@ -128,14 +128,8 @@ msgstr "העברה"
 msgid "Folder"
 msgstr "תיקייה"
 
-msgid "Version %s"
-msgstr "גרסה %s"
-
 msgid "built in"
-msgstr "בתוך"
-
-msgid "Folder · %d app%s"
-msgstr "תיקיה · %d app%s"
+msgstr "מובנה"
 
 msgid "Add apps"
 msgstr "הוספת אפליקציות"
@@ -147,10 +141,10 @@ msgid "The apps go back to the main page"
 msgstr "התוכנות חוזרות לעמוד הראשי"
 
 msgid "Several: on"
-msgstr "תל אביב: הוצאת כתר"
+msgstr "כמה: כן"
 
 msgid "Several: off"
-msgstr "מספר: כבוי"
+msgstr "כמה: לא"
 
 msgid "Tap an app to move it"
 msgstr "לוחץ על אפליקציה כדי להזיז אותה"
@@ -172,14 +166,11 @@ msgstr "בינוני"
 msgid "Small"
 msgstr "קטן"
 
-msgid "Size: %s"
-msgstr "גודל: %s"
-
 msgid "Names: on"
-msgstr "שם: על"
+msgstr "שמות: כן"
 
 msgid "Names: off"
-msgstr "שמות: אופ"
+msgstr "שמות: לא"
 
 msgid "Now tap where they should go"
 msgstr "עכשיו לחץ על המקום אליו הם צריכים ללכת"
@@ -209,7 +200,7 @@ msgid "Left to right, as in the top bar above. Switch an item off to hide it; �
 msgstr "משמאל לימין, כמו בטבלה העליונה למעלה. כדי להסתיר פריט, כבה אותו; כדי להזיז אותו, הקש על כפתור ההזזה. \"אתה\" הוא התמונה שלך: לחץ עליו בסרגל העליון כדי להחליף משתמש, לנעול את הקריאה או לשנות את התמונה שלך."
 
 msgid "Shown"
-msgstr "נראה"
+msgstr "מוצגים"
 
 msgid "The time. Tap: the calendar"
 msgstr "הזמן. לחץ על: הלוח השנה"
@@ -236,7 +227,7 @@ msgid "Back to the usual top bar"
 msgstr "בחזרה לטבלה העליונה הרגילה, לחץ על \"הגדרות\" כדי להתחיל"
 
 msgid "Top bar"
-msgstr "טבלה למעלה"
+msgstr "הסרגל העליון"
 
 msgid "Library"
 msgstr "ספרייה"
@@ -284,7 +275,7 @@ msgid "Darker"
 msgstr "כהה יותר"
 
 msgid "Lighter"
-msgstr "מצית"
+msgstr "בהיר יותר"
 
 msgid "Choose another picture"
 msgstr "בחר תמונה אחרת"
@@ -302,7 +293,7 @@ msgid "Wallpaper set: see it under Apps"
 msgstr "קבוצת טפטים: ראו אותה בקטגוריית אפליקציות"
 
 msgid "No wallpaper"
-msgstr "בלי טפט"
+msgstr "ללא רקע"
 
 msgid "Sleep screen"
 msgstr "מסך שינה"
@@ -311,19 +302,19 @@ msgid "While the reader sleeps (unless Settings > Power keeps the current page).
 msgstr "בזמן שהקורא ישן (אלא אם כן הגדרות > חשמל שומר על הדף הנוכחי)."
 
 msgid "Power-off screen"
-msgstr "מסך כבוי"
+msgstr "מסך כיבוי"
 
 msgid "Stays on the screen after powering off: E Ink needs no power to keep it."
 msgstr "נשאר על המסך לאחר הכבה: ה-E Ink לא זקוק לחשמל כדי להישאר על המסך."
 
 msgid "Restart screen"
-msgstr "התחל מחדש את המסך"
+msgstr "מסך הפעלה מחדש"
 
 msgid "While GlyphexOS restarts."
 msgstr "בעוד ש-GlyphexOS מתחיל מחדש."
 
 msgid "Lock screen"
-msgstr "מסך נעול"
+msgstr "מסך נעילה"
 
 msgid "The picture goes behind the PIN or password (lightened); the text shows under the date, e.g. who to call if it is found."
 msgstr "התמונה עומדת מאחורי ה-PIN או הסיסמה (בהירה); הטקסט מופיע מתחת לתאריך, לדוגמה למי להתקשר אם הוא נמצא."
@@ -344,7 +335,7 @@ msgid "Choose"
 msgstr "בחירה"
 
 msgid "Picture set"
-msgstr "סדרת תמונות"
+msgstr "התמונה נקבעה"
 
 msgid "None"
 msgstr "ללא"
@@ -359,7 +350,7 @@ msgid "If found, please call …"
 msgstr "אם מצאתם, בבקשה התקשרו…"
 
 msgid "Your text"
-msgstr "ההודעה שלך"
+msgstr "הטקסט שלך"
 
 msgid "Clear"
 msgstr "ניקוי"
@@ -377,7 +368,7 @@ msgid "Comics"
 msgstr "קומיקס"
 
 msgid "Reading now"
-msgstr "קורא עכשיו"
+msgstr "בקריאה עכשיו"
 
 msgid "Not started"
 msgstr "לא התחיל"
@@ -404,7 +395,7 @@ msgid "Progress"
 msgstr "התקדמות"
 
 msgid "My order"
-msgstr "ההזמנה שלי"
+msgstr "הסדר שלי"
 
 msgid "%s chapter"
 msgid_plural "%s chapters"
@@ -438,7 +429,7 @@ msgstr[0] "%s כרך"
 msgstr[1] "%s כרכים"
 
 msgid "Continue reading"
-msgstr "המשך לקרוא"
+msgstr "המשך קריאה"
 
 msgid "%s book  ›"
 msgid_plural "%s books  ›"
@@ -491,7 +482,7 @@ msgid "%s added to Favourites"
 msgstr "%s הוסף לבחירות"
 
 msgid "New collection"
-msgstr "קולקציה חדשה"
+msgstr "אוסף חדש"
 
 msgid "Name, e.g. To read, Summer, Classics"
 msgstr "שם, לדוגמה. לקרוא, קיץ, קלאסיקה"
@@ -515,7 +506,7 @@ msgid "already in it"
 msgstr "כבר בתוכו"
 
 msgid "New collection…"
-msgstr "קולקציה חדשה…"
+msgstr "אוסף חדש…"
 
 msgid "Add to collection"
 msgstr "הוסף לאוסף"
@@ -526,14 +517,14 @@ msgstr "%s קבצים"
 msgid "Delete %s?"
 msgstr "מחק %s?"
 
-msgid "The file%s deleted from the card and cannot be brought back. Your highlights and notes stay in the Notes folder.%s"
-msgstr ""
+msgid "The file is deleted from the card and cannot be brought back."
+msgstr "הקובץ נמחק מהכרטיס ואי אפשר לשחזר אותו."
 
-msgid " is"
-msgstr " יא"
+msgid "The files are deleted from the card and cannot be brought back."
+msgstr "הקבצים נמחקים מהכרטיס ואי אפשר לשחזר אותם."
 
-msgid "s are"
-msgstr "הן"
+msgid "Your highlights and notes stay in the Notes folder."
+msgstr "ההדגשות וההערות שלך נשארות בתיקייה Notes."
 
 msgid "Delete"
 msgstr "מחיקה"
@@ -557,16 +548,16 @@ msgid "Move in “%s”"
 msgstr "תנועה ב\"%s\""
 
 msgid "To the top"
-msgstr "למעלה"
+msgstr "לראש"
 
 msgid "Up one"
-msgstr "עלה אחד"
+msgstr "אחד למעלה"
 
 msgid "Down one"
 msgstr "אחד למטה"
 
 msgid "To the bottom"
-msgstr "למטה"
+msgstr "לתחתית"
 
 msgid "%s read"
 msgstr "%s קרא"
@@ -584,7 +575,7 @@ msgid "Mark as finished"
 msgstr "סימן כגמור"
 
 msgid "Start over"
-msgstr "התחל מחדש"
+msgstr "להתחיל מחדש"
 
 msgid "Select several…"
 msgstr "בחר כמה…"
@@ -610,8 +601,8 @@ msgstr "סימן את כל הדברים כלא קראיים"
 msgid "Delete the whole series…"
 msgstr "מחק את כל הסדרה…"
 
-msgid "Series · %d book%s · %d finished"
-msgstr "סדרה · %d ספר%s · %d סיים"
+msgid "%d finished"
+msgstr "%d הסתיימו"
 
 msgid "All of them"
 msgstr "את כולם"
@@ -641,10 +632,10 @@ msgid "Add"
 msgstr "הוספה"
 
 msgid "Move up"
-msgstr "קדימה"
+msgstr "העברה למעלה"
 
 msgid "Move down"
-msgstr "תזוז למטה"
+msgstr "העברה למטה"
 
 msgid "Take it out of the library page"
 msgstr "תוציא את זה מהדף של הספרייה"
@@ -730,7 +721,7 @@ msgstr[0] "שורה %s"
 msgstr[1] "%s שורות"
 
 msgid "Under the covers"
-msgstr "מתחת לכריות"
+msgstr "מתחת לכריכות"
 
 msgid "Under the title"
 msgstr "תחת הכותרת"
@@ -765,11 +756,23 @@ msgstr "סדרה ככניסה אחת"
 msgid "Off: every book of a series on its own"
 msgstr "כבה: כל ספר בסדרה לבד"
 
-msgid "Reading progress"
-msgstr "הקריאה מתקדמת"
+msgid "Bar and percentage"
+msgstr "פס ואחוזים"
 
-msgid "Progress bars on covers and rows"
-msgstr "סרגלי התקדמות על גבי העטיפה והשורות"
+msgid "Percentage in the corner"
+msgstr "אחוזים בפינה"
+
+msgid "Percentage under the cover"
+msgstr "אחוזים מתחת לכריכה"
+
+msgid "Bar only"
+msgstr "רק פס"
+
+msgid "Reading progress"
+msgstr "התקדמות הקריאה"
+
+msgid "How far each book is read, on covers and rows"
+msgstr "כמה נקרא מכל ספר, על הכריכות ובשורות"
 
 msgid "Collections"
 msgstr "אוספים"
@@ -790,7 +793,7 @@ msgid "For every screen (Settings > Display & light)"
 msgstr "עבור כל מסך (הגדרות > תצוגה ואור)"
 
 msgid "Portrait"
-msgstr "דיוקן"
+msgstr "לאורך"
 
 msgid "Portrait, upside down"
 msgstr "דיוקן, הפוך, פנים אל פנים"
@@ -807,7 +810,7 @@ msgstr[0] "כניסה אחת"
 msgstr[1] "%s רשימות"
 
 msgid "Show it"
-msgstr "תראה לי"
+msgstr "הצגה"
 
 msgid "Rename…"
 msgstr "שינוי שם…"
@@ -831,13 +834,13 @@ msgid "My books"
 msgstr "הספרים שלי"
 
 msgid "Shown now"
-msgstr "נראה עכשיו"
+msgstr "מוצג עכשיו"
 
 msgid "All categories on one page"
 msgstr "כל הקטגוריות בדף אחד"
 
-msgid "Collection · %s%s"
-msgstr ""
+msgid "Collection · %s"
+msgstr "אוסף · %s"
 
 msgid " · shown now"
 msgstr " · מופיע עכשיו"
@@ -852,7 +855,7 @@ msgid "Tap books to select them"
 msgstr "לחץ על ספרים כדי לבחור אותם"
 
 msgid "Current"
-msgstr "זרם"
+msgstr "נוכחי"
 
 msgid "Sort by"
 msgstr "מיון לפי"
@@ -897,7 +900,7 @@ msgid "Up next"
 msgstr "הבא בתור"
 
 msgid "Start reading"
-msgstr "התחילו לקרוא"
+msgstr "התחלת קריאה"
 
 msgid "%d new, %d removed"
 msgstr "%d חדשים, %d הוסרו"
@@ -935,19 +938,19 @@ msgid "Comics and manga"
 msgstr "קומיקס ומנגה"
 
 msgid "Ahead"
-msgstr "קדימה"
+msgstr "מקדימים"
 
 msgid "On track"
-msgstr "בדרך"
+msgstr "לפי התוכנית"
 
 msgid "Behind"
-msgstr "מאחור"
+msgstr "מפגרים"
 
 msgid "Upcoming"
 msgstr "בקרוב"
 
 msgid "Ended"
-msgstr "סיימתי"
+msgstr "הסתיים"
 
 msgid "In progress"
 msgstr "בתהליך"
@@ -956,7 +959,7 @@ msgid "Reading time"
 msgstr "זמן קריאה"
 
 msgid "Sessions"
-msgstr "סדנת משחקים"
+msgstr "פרקי קריאה"
 
 msgid "  ·  %s on average"
 msgstr "  ·  %s בממוצע"
@@ -965,13 +968,13 @@ msgid "Days with this book"
 msgstr "ימים עם הספר הזה"
 
 msgid "Pages turned"
-msgstr "הופכים דפים"
+msgstr "דפים שנהפכו"
 
 msgid " of %s"
 msgstr " של %s"
 
 msgid "Reading speed"
-msgstr "מהירות קריאה"
+msgstr "מהירות הקריאה"
 
 msgid "%d words a minute"
 msgstr "%d מילים בדקה"
@@ -986,13 +989,13 @@ msgid "Longest session"
 msgstr "הישיבה הארוכה ביותר"
 
 msgid "Started"
-msgstr "התחלתי"
+msgstr "התחלה"
 
 msgid "Last read"
 msgstr "קריאה אחרונה"
 
 msgid "Took"
-msgstr "לקח"
+msgstr "משך"
 
 msgid "Time left to finish"
 msgstr "נותרה עוד דקה לסיום"
@@ -1007,16 +1010,16 @@ msgid "Open the book"
 msgstr "פתח את הספר"
 
 msgid "Finished this day"
-msgstr "סיימתי היום"
+msgstr "הסתיים ביום הזה"
 
 msgid "  ·  %d%% to %d%%"
 msgstr "  ·  %d%% לעומת %d%%"
 
 msgid "You did not read on this day."
-msgstr ""
+msgstr "לא קראת ביום הזה."
 
 msgid "Days read"
-msgstr "ימים נספרים"
+msgstr "ימי קריאה"
 
 msgid "%d of %d"
 msgstr "%d מתוך %d"
@@ -1031,7 +1034,7 @@ msgid "Best day"
 msgstr "היום הכי טוב"
 
 msgid "Books finished"
-msgstr "ספרים נגמרו"
+msgstr "ספרים שהסתיימו"
 
 msgid "e.g. read 25 books in %s"
 msgstr "לדוגמה, קראתי 25 ספרים ב %s"
@@ -1040,13 +1043,13 @@ msgid "a daily habit"
 msgstr "הרגלים יומיומיים"
 
 msgid "New goal"
-msgstr "שער חדש"
+msgstr "יעד חדש"
 
 msgid "Target"
-msgstr "מטרה"
+msgstr "יעד"
 
 msgid "Save goal"
-msgstr "חסום את השער"
+msgstr "שמירת היעד"
 
 msgid "TODAY"
 msgstr "היום"
@@ -1055,7 +1058,7 @@ msgid "goal %d min"
 msgstr "מטרה %d דקות"
 
 msgid "STREAK"
-msgstr "רצף ימים"
+msgstr "רצף"
 
 msgid "Longest: %s"
 msgstr "הארוך ביותר: %s"
@@ -1130,13 +1133,13 @@ msgid "When you read"
 msgstr "כשאתה קורא"
 
 msgid "Weekdays"
-msgstr "בימי חול"
+msgstr "ימי חול"
 
 msgid "Favourite time"
 msgstr "הזמן המועדף עליי"
 
 msgid "Favourite day"
-msgstr "יום אהוב"
+msgstr "היום המועדף"
 
 msgid "Reading speed, books"
 msgstr "מהירות קריאה, ספרים"
@@ -1169,7 +1172,7 @@ msgid "Books in the library"
 msgstr "ספרים בספרייה"
 
 msgid "By kind"
-msgstr "בטבע"
+msgstr "לפי סוג"
 
 msgid "Manga"
 msgstr "מאנגה"
@@ -1187,7 +1190,7 @@ msgid "%s  ·  %d of %d read"
 msgstr "%s  ·  %d מתוך %d קרוא"
 
 msgid "Records"
-msgstr "תקליטים"
+msgstr "שיאים"
 
 msgid "Most reading in a day"
 msgstr "רוב הקריאה ביום אחד"
@@ -1205,7 +1208,7 @@ msgid "  ·  until %s"
 msgstr "  ·  עד %s"
 
 msgid "Current streak"
-msgstr "רצף שלילי"
+msgstr "הרצף הנוכחי"
 
 msgid "Fastest book"
 msgstr "הספר המהיר ביותר"
@@ -1226,7 +1229,7 @@ msgid "reading"
 msgstr "קריאה"
 
 msgid "finished"
-msgstr "סיימתי"
+msgstr "הסתיים"
 
 msgid "Overview"
 msgstr "סקירה"
@@ -1253,7 +1256,7 @@ msgid "Looking for new files…"
 msgstr "מחפש קבצים חדשים…"
 
 msgid "Library refreshed: %s"
-msgstr "ספרייה מעודכנת: %s"
+msgstr "הספרייה רועננה: %s"
 
 msgid "%s file"
 msgid_plural "%s files"
@@ -1273,7 +1276,7 @@ msgid "Leave empty for no password"
 msgstr "תשאירו ריקה אם אין סיסמה"
 
 msgid " cleared"
-msgstr " פנוי"
+msgstr " נוקה"
 
 msgid " saved"
 msgstr " נשמר"
@@ -1285,7 +1288,7 @@ msgid "is downloaded and ready to install"
 msgstr "התוכנה הורדתה והיא מוכנה להתקנה"
 
 msgid "is available"
-msgstr "זמינה"
+msgstr "זמין"
 
 msgid "GlyphexOS %s %s"
 msgstr "GlyphexOS %s %s"
@@ -1314,8 +1317,8 @@ msgstr ""
 msgid "GlyphexOS is up to date"
 msgstr "GlyphexOS היא עדכנית"
 
-msgid "You have the newest version, %s.%s"
-msgstr ""
+msgid "You have the newest version, %s."
+msgstr "יש לך הגרסה החדשה ביותר, %s."
 
 msgid "Could not look for updates"
 msgstr "לא ניתן היה לבדוק עדכונים"
@@ -1338,7 +1341,7 @@ msgstr[0] "בחירה אחת"
 msgstr[1] "%s אפשרויות"
 
 msgid "Current: %s"
-msgstr "Current: %s"
+msgstr "נוכחי: %s"
 
 msgid "Your books (EPUB, MOBI, FB2, text). Delete what you have read, or keep them on a computer."
 msgstr "הספרים שלך (EPUB, MOBI, FB2, טקסט). מחק את מה שקראת, או שמרי אותם על מחשב."
@@ -1365,7 +1368,7 @@ msgid "What apps keep: chat history, offline pages, settings. Clearing it resets
 msgstr "מה התוכנות שומרות: היסטוריה של צ'אט, דפי מחוץ לרשת, הגדרות. הסרתו מחדש מאפסת את האפליקציה."
 
 msgid "Dictionaries you added, and the built-in English one."
-msgstr ""
+msgstr "מילונים שהוספת, והמילון האנגלי המובנה."
 
 msgid "Fonts you added for reading."
 msgstr "פונטים שהוספת לקריאה."
@@ -1413,7 +1416,7 @@ msgid "cache %s"
 msgstr "המטמון %s"
 
 msgid " · %s freed"
-msgstr " · %s שוחרר"
+msgstr " · פונו %s"
 
 msgid "Could not clean up: %s"
 msgstr "לא ניתן לנקות: %s"
@@ -1425,7 +1428,7 @@ msgid "%s · the app makes it again"
 msgstr "%s · התוכנה עושה את זה שוב"
 
 msgid "Clear data…"
-msgstr "מידע נקי…"
+msgstr "ניקוי נתונים…"
 
 msgid "%s · settings, history, sign-ins"
 msgstr "%s · הגדרות, היסטוריה, כניסות"
@@ -1437,7 +1440,7 @@ msgid "%s starts like new: its settings, history and sign-ins are deleted (%s). 
 msgstr "%s מתחיל כמו חדש: ההגדרות, ההיסטוריה וההרשמות שלו נמחקו (%s). הספרים והקבצים שלך במקומות אחרים לא נגועים, ספרי הלימוד שלך וקבצים אחרים לא נגועים."
 
 msgid "Clear data"
-msgstr "נתונים נקיים"
+msgstr "ניקוי נתונים"
 
 msgid "Remove app…"
 msgstr "הסר את התוכנה…"
@@ -1476,10 +1479,10 @@ msgid "The log of this start is kept. Logs help find problems if something goes 
 msgstr "יומן ההתחלה הזה נשמר. רשומות עוזרות למצוא בעיות אם משהו משתבש."
 
 msgid "Apply limits now"
-msgstr "יישמו מגבלות עכשיו"
+msgstr "החלת המגבלות עכשיו"
 
 msgid "Limits applied"
-msgstr "הגבלות הן בתוקף"
+msgstr "המגבלות הוחלו"
 
 msgid "Delete reading statistics…"
 msgstr "מחיקת סטטיסטיקות קריאה…"
@@ -1530,7 +1533,7 @@ msgid "Measure again"
 msgstr "מודדים שוב"
 
 msgid "No lock"
-msgstr "אין מנעול"
+msgstr "ללא נעילה"
 
 msgid "%s · home folder encrypted"
 msgstr "%s · תיקיית הבית מוצפנת"
@@ -1560,10 +1563,10 @@ msgid "anyone can open the reader"
 msgstr "כל אחד יכול לפתוח את הקריאה"
 
 msgid "New lock"
-msgstr "מנעול חדש"
+msgstr "נעילה חדשה"
 
 msgid "Lock removed"
-msgstr "המנעול נסגר"
+msgstr "הנעילה הוסרה"
 
 msgid "New %s"
 msgstr "%s חדש"
@@ -1588,6 +1591,9 @@ msgid ""
 "\n"
 "If you forget it, your files are lost: write down the recovery key afterwards. %sIt takes a few minutes for a big library; keep the reader charged."
 msgstr ""
+"כל הקבצים בתיקיית הבית שלך (ספרים, הערות, נתוני אפליקציות) מוצפנים ב-AES-256 בתבנית gocryptfs. בלי %s איש אינו יכול לקרוא אותם, גם לא כשהכרטיס במחשב. במחשב אפשר לפתוח אותם עם gocryptfs ועם %s.\n"
+"\n"
+"אם תשכחו, הקבצים אבודים: רשמו אחר כך את מפתח השחזור. %sבספרייה גדולה זה לוקח כמה דקות; השאירו את הקורא בטעינה."
 
 msgid "A short PIN can be guessed by a computer: use 6 or more digits, or a password. "
 msgstr "מחשב יכול לנחש מפתח PIN קצר: השתמש ב-6 ספרות או יותר, או בסיסמה. "
@@ -1608,13 +1614,16 @@ msgid "Decrypt"
 msgstr "תפקוד"
 
 msgid "Recovery key"
-msgstr "מפתח שיקום"
+msgstr "מפתח שחזור"
 
 msgid ""
 "%s\n"
 "\n"
 "Write it down and keep it safe: with it your home folder opens even without your %s (on a computer: gocryptfs -masterkey=%s-… home/%s.crypt). Anyone with it can read your files."
 msgstr ""
+"%s\n"
+"\n"
+"רשמו אותו ושמרו עליו: איתו תיקיית הבית נפתחת גם בלי %s (במחשב: gocryptfs -masterkey=%s-… home/%s.crypt). כל מי שמחזיק בו יכול לקרוא את הקבצים שלך."
 
 msgid "Name of the new person"
 msgstr "שם האדם החדש"
@@ -1632,7 +1641,7 @@ msgid "%s has their own home folder (books, apps, notes) in /home/%s. Encryption
 msgstr "ל-%s יש תיקיית בית משלו (ספרים, אפליקציות, פתקים) ב-/home/%s. אפשר להפעיל את הצפנה בהגדרות שלהן."
 
 msgid "Stay"
-msgstr "תישאר"
+msgstr "להישאר"
 
 msgid "Switch to %s"
 msgstr "עבר ל-%s"
@@ -1695,7 +1704,7 @@ msgid "Other people"
 msgstr "אנשים אחרים"
 
 msgid "Change their picture"
-msgstr "שינוי התמונה שלהם"
+msgstr "החלפת התמונה של המשתמש"
 
 msgid "%s's picture"
 msgstr "תמונה של %s"
@@ -1713,7 +1722,7 @@ msgid "%s · /home/%s"
 msgstr "%s · /home/%s"
 
 msgid "Switch"
-msgstr "מתח"
+msgstr "החלפה"
 
 msgid "Only you use this reader. Add people so everyone has their own books, apps, notes and lock."
 msgstr "רק אתה משתמש בקורא הזה. הוסיפו אנשים כך שלכל אחד יהיה ספרים, אפליקציות, פתקים ומנעול משלו."
@@ -1731,7 +1740,7 @@ msgid "Delete the original file?"
 msgstr "האם למחוק את הקובץ המקורי?"
 
 msgid "Keep"
-msgstr "תשמרי"
+msgstr "לשמור"
 
 msgid "It contains the secret key of your VPN. GlyphexOS has its own copy now."
 msgstr "הוא מכיל את המפתח הסודי של ה-VPN שלך. ל-GlyphexOS יש עכשיו עותק משלו."
@@ -1752,7 +1761,7 @@ msgid "Add a VPN"
 msgstr "הוספת VPN"
 
 msgid "WireGuard files (.conf)"
-msgstr "קבצי WireGuard ("
+msgstr "קובצי WireGuard ‏(.conf)"
 
 msgid "Connected"
 msgstr "מחובר"
@@ -1827,7 +1836,7 @@ msgid "How"
 msgstr "איך"
 
 msgid "Connect by itself"
-msgstr "התחבר בעצמך"
+msgstr "התחברות אוטומטית"
 
 msgid "When a chosen app opens; off again a few minutes after it closes"
 msgstr "כאשר יישום הנבחר נפתח; כבה שוב כמה דקות לאחר שהוא נסגרת"
@@ -1863,7 +1872,7 @@ msgid "The saved password is deleted and this Kobo stops connecting to it by its
 msgstr "הסיסמה שנשמרה נמחקה והקובו הזה מפסיק להתחבר אליה מעצמו."
 
 msgid "Forget"
-msgstr "שכח מזה"
+msgstr "לשכוח"
 
 msgid "“%s” forgotten"
 msgstr "“%s” נשכח"
@@ -1893,16 +1902,10 @@ msgid "Enter password again"
 msgstr "הזן שוב את הסיסמה"
 
 msgid "Try again"
-msgstr "נסו שוב"
+msgstr "לנסות שוב"
 
 msgid "The connection failed."
 msgstr "החיבור נכשל."
-
-msgid "Connected%s"
-msgstr "%s מחובר"
-
-msgid "Connecting…%s"
-msgstr "מתחבר…%s"
 
 msgid "Could not connect: %s"
 msgstr "לא ניתן להתחבר: %s"
@@ -1947,10 +1950,10 @@ msgid "Move closer to your router, then tap “Scan again”. Networks on 5 GHz 
 msgstr "התקרבו יותר לנתב שלכם, ולאחר מכן לחצו על \"סרוק שוב\". רשתות בתדר של 5 GHz בלבד אינן נראות לקובו זה."
 
 msgid "Scanning…"
-msgstr "סריקה…"
+msgstr "מחפש רשתות…"
 
 msgid "Scan again"
-msgstr "סרקו שוב"
+msgstr "חיפוש חוזר"
 
 msgid "Hidden network…"
 msgstr "רשת חבויה…"
@@ -2012,10 +2015,10 @@ msgid "the series"
 msgstr "הסדרה"
 
 msgid "Read next"
-msgstr "לקרוא להלן"
+msgstr "לקרוא את הבא"
 
 msgid "Stay here"
-msgstr "תישאר כאן"
+msgstr "להישאר כאן"
 
 msgid "The end"
 msgstr "הסוף"
@@ -2033,16 +2036,16 @@ msgid "Remove bookmark"
 msgstr "הסר סימן קריאה"
 
 msgid "Tight"
-msgstr "חזק"
+msgstr "צפוף"
 
 msgid "Compact"
-msgstr "קטן"
+msgstr "צפוף"
 
 msgid "Relaxed"
-msgstr "נרגע"
+msgstr "מרווח"
 
 msgid "Loose"
-msgstr "זרקו"
+msgstr "רחב"
 
 msgid "Double"
 msgstr "כפול"
@@ -2054,13 +2057,13 @@ msgid "Dark"
 msgstr "כהה"
 
 msgid "Darkest"
-msgstr "הכי כהה"
+msgstr "הכהה ביותר"
 
 msgid "Size"
 msgstr "גודל"
 
 msgid "%s pt"
-msgstr "%s עבור"
+msgstr "%s pt"
 
 msgid "Darkness"
 msgstr "חשכה"
@@ -2069,13 +2072,13 @@ msgid "Line spacing"
 msgstr "מרווח שורות"
 
 msgid "Justify"
-msgstr "הצדיק את עצמך"
+msgstr "יישור לשני הצדדים"
 
 msgid "Hyphenation"
 msgstr "חלוקה לשורות"
 
 msgid "Publisher styles"
-msgstr "סגנונות מוציא לאור"
+msgstr "העיצוב של ההוצאה"
 
 msgid "Dark mode"
 msgstr "מצב כהה"
@@ -2096,7 +2099,7 @@ msgid "Flash every page (no ghosting)"
 msgstr "כל דף מנצנץ (אין רפטינג)"
 
 msgid "Trim white margins"
-msgstr "חתך את השוליים הלבנים"
+msgstr "חיתוך שוליים לבנים"
 
 msgid "Page %d of %d  ·  %d%%"
 msgstr "עמוד %d מתוך %d  ·  %d%%"
@@ -2108,7 +2111,7 @@ msgid "Contents"
 msgstr "תוכן"
 
 msgid "View"
-msgstr "נוף"
+msgstr "תצוגה"
 
 msgid "Look up"
 msgstr "חיפוש במילון"
@@ -2156,7 +2159,7 @@ msgid "Lectern is a reading manager: open a book from your library."
 msgstr "לקטרן הוא מנהל קריאה: פתח ספר מהספרייה שלך."
 
 msgid "Opening…"
-msgstr "פתיחה…"
+msgstr "נפתח…"
 
 msgid "Bookmark removed"
 msgstr "הסימון הוסר"
@@ -2179,11 +2182,11 @@ msgstr "הבא (%s/%s)"
 msgid "Not found"
 msgstr "לא נמצא"
 
-msgid "“%s” is not in %s.%s"
-msgstr ""
+msgid "“%s” is not in %s."
+msgstr "„%s” אינו נמצא ב%s."
 
 msgid "your dictionaries"
-msgstr "מילונים"
+msgstr "המילונים שלך"
 
 msgid ""
 "\n"
@@ -2254,19 +2257,19 @@ msgid "Saved to favourites"
 msgstr "נשמר בבחירות"
 
 msgid "Favourite highlight"
-msgstr "הנקודה המועדפת"
+msgstr "ההדגשה המועדפת"
 
 msgid "Edit note"
 msgstr "ערוך הערה"
 
 msgid "Unfavourite"
-msgstr "לא אהוב"
+msgstr "הסרה מהמועדפים"
 
 msgid "Starred"
-msgstr "עם כוכבים"
+msgstr "מסומן בכוכב"
 
 msgid "Unstarred"
-msgstr "ללא כוכבים"
+msgstr "הכוכב הוסר"
 
 msgid "Highlight removed"
 msgstr "ההדגשה הוסר"
@@ -2283,11 +2286,11 @@ msgstr "עדיין לא נשמר שום דבר בספר זה. החזיקו מי�
 msgid "Favourite chapter: %s"
 msgstr "פרק אהוב: %s"
 
-msgid "%s note%s"
-msgstr "%s הערה%s"
+msgid "%s note"
+msgstr "%s"
 
 msgid "Favourite · "
-msgstr "אהוב · "
+msgstr "מועדף · "
 
 msgid "Go to"
 msgstr "מעבר אל"
@@ -2308,40 +2311,82 @@ msgid "A thin line under the text of every page. The menu covers it while it is 
 msgstr "קו דק מתחת לטקסט של כל עמוד. התפריט מכסה אותו בזמן שהוא פתוח."
 
 msgid "Left"
-msgstr "שמאלה"
+msgstr "שמאל"
 
-msgid "none=Nothing | clock=Time | battery=Battery icon | battery_pct=Battery icon and % | clock_battery=Time and battery | book_pct=Percent read | book_pages=Page 12 of 340 | book_pages_pct=Page 12 of 340 · 4% | chapter_left=Pages left in chapter | time_chapter=Time left in chapter | time_book=Time left in book | chapter_pages=Page 3 of 18 in chapter | chapter_title=Chapter title | book_title=Book title | wifi=Wi-Fi icon | light=Front light level"
-msgstr "none=כלום"
+msgid "Time"
+msgstr "שעה"
+
+msgid "Battery icon"
+msgstr "סמל הסוללה"
+
+msgid "Battery icon and %"
+msgstr "סמל הסוללה ו-%"
+
+msgid "Time and battery"
+msgstr "שעה וסוללה"
+
+msgid "Percent read"
+msgstr "אחוז שנקרא"
+
+msgid "Page 12 of 340"
+msgstr "עמוד 12 מתוך 340"
+
+msgid "Page 12 of 340 · 4%"
+msgstr "עמוד 12 מתוך 340 · 4%"
+
+msgid "Pages left in chapter"
+msgstr "עמודים שנותרו בפרק"
+
+msgid "Time left in chapter"
+msgstr "זמן שנותר בפרק"
+
+msgid "Time left in book"
+msgstr "זמן שנותר בספר"
+
+msgid "Page 3 of 18 in chapter"
+msgstr "עמוד 3 מתוך 18 בפרק"
+
+msgid "Chapter title"
+msgstr "כותרת הפרק"
+
+msgid "Book title"
+msgstr "שם הספר"
+
+msgid "Wi-Fi icon"
+msgstr "סמל Wi-Fi"
+
+msgid "Front light level"
+msgstr "עוצמת התאורה"
 
 msgid "Middle"
 msgstr "אמצע"
 
 msgid "Right"
-msgstr "נכון"
+msgstr "ימין"
 
 msgid "Top of the page"
 msgstr "בראש העמוד"
 
-msgid "none=Nothing | chapter_title=Chapter title | book_title=Book title | time_book=Time left in book | clock=Time | book_pct=Percent read | clock_battery=Time and battery"
-msgstr "none=כלום"
-
 msgid "Text size"
 msgstr "גודל הטקסט"
 
-msgid "small=Small | normal=Normal | large=Large"
-msgstr "small=קטן"
-
 msgid "Turning pages"
-msgstr "הופכים דפים"
+msgstr "דפדוף"
 
 msgid "Highlights & notes"
 msgstr "נקודות מפתח והערות"
 
 msgid "Highlight style"
-msgstr "סגנון הבהרה"
+msgstr "סגנון הדגשה"
 
-msgid "gray=Gray background | underline=Underline | box=Box around the text"
-msgstr "gray=רקע אפור"
+msgid "Gray background"
+msgstr "רקע אפור"
+
+msgid "Underline"
+msgstr "קו תחתון"
+
+msgid "Box around the text"
+msgstr "מסגרת סביב הטקסט"
 
 msgid "Mark notes in the text"
 msgstr "מארק מציין דברים בטקסט"
@@ -2369,9 +2414,6 @@ msgstr "מה שעון הקריאה מציע קודם (שעון בתפריט בז
 
 msgid "The picture on the banner that tells you the time is up."
 msgstr "התמונה על הכרזת הזמן שאמרה לך שהזמן נגמר."
-
-msgid "cat=Sleepy cat | moon=Moon and stars | tea=Cup of tea | worm=Bookworm | sun=Sunny day | plain=Plain"
-msgstr "cat=חתול ישן"
 
 msgid "The big words on the banner."
 msgstr "המילים הגדולות על הדגל."
@@ -2424,25 +2466,25 @@ msgid "5 more minutes"
 msgstr "עוד 5 דקות"
 
 msgid "Reading timer: %s"
-msgstr "זמן קריאה: %s"
+msgstr "טיימר קריאה: %s"
 
 msgid "Reading timer stopped"
-msgstr "הקריאה נעצרה"
+msgstr "טיימר הקריאה נעצר"
 
 msgid "Reading timer"
-msgstr "זמן קריאה"
+msgstr "טיימר קריאה"
 
 msgid "Running"
-msgstr "רץ"
+msgstr "פועל"
 
 msgid "Read for"
-msgstr "לקרוא"
+msgstr "לקרוא במשך"
 
 msgid "When the time is up a banner covers the page until you close it. The timer stops when you close the book or the Kobo goes to sleep."
 msgstr "כאשר הזמן מסתיים, דגל מכסה את הדף עד שאתה סגור אותו. השעון עוצר כאשר אתה סגור את הספר או הקובו נכנס לשינה."
 
 msgid "Banner"
-msgstr "באנר"
+msgstr "כרזה"
 
 msgid "Message"
 msgstr "הודעה"
@@ -2463,10 +2505,10 @@ msgid "Empty: how long you read"
 msgstr "ריק: כמה זמן אתה קורא"
 
 msgid "Stop timer"
-msgstr "עצור את השעון"
+msgstr "עצירת הטיימר"
 
 msgid "Preview banner"
-msgstr "תצוגה מקדימה של הבלון"
+msgstr "תצוגה מקדימה"
 
 msgid "Restart"
 msgstr "הפעלה מחדש"
@@ -2492,8 +2534,8 @@ msgstr "הזמן הארוך ביותר בין טעינה לטעינה"
 msgid "Welcome to GlyphexOS"
 msgstr "ברוכים הבאים ל-GlyphexOS"
 
-msgid "First, the front light. It is on so you can see what you are doing; switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
-msgstr "ראשית, האור הקדמאי, תאורה קדמית, תאורת צד. היא דולקת כך שתוכל לראות מה אתה עושה; כבה אותה אם החדר בהיר. אתה יכול לשנות את זה בכל עת עם השמש בחלק העליון של המסך."
+msgid "How bright and how warm should the front light be? Switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
+msgstr "כמה בהיר וכמה חם צריך להיות האור? כבו אותו אם החדר מואר. אפשר לשנות אותו בכל עת עם סמל השמש בראש המסך."
 
 msgid "Colour"
 msgstr "צבע"
@@ -2505,7 +2547,7 @@ msgid "Warm (amber)"
 msgstr "חם (אמבר)"
 
 msgid "What is your name?"
-msgstr "מה שמך?"
+msgstr "איך קוראים לך?"
 
 msgid "It is shown on the lock screen and in your settings. Your books, notes and apps are kept in a folder named after you, which you see when you copy books from a computer."
 msgstr "הוא מופיע על מסך הנעילה ובהגדרות שלך. הספרים, הפתקיות והיישומים שלך נשמרים בתיקיה הנקראת על שמך, אותה אתה רואה כאשר אתה עותק ספרים ממחשב."
@@ -2523,7 +2565,7 @@ msgid "Folder name"
 msgstr "שם התיקיה"
 
 msgid "reader"
-msgstr "קורא"
+msgstr "reader"
 
 msgid "Small letters and digits; '.', '-' and '_' too. No spaces."
 msgstr "אותיות קטנות ומספרים; '.', '-' ו'_' גם כן. בלי חללים."
@@ -2565,7 +2607,7 @@ msgid "Your books, notes and app data are encrypted (AES-256, in the open gocryp
 msgstr "הספרים, הפתקיות ונתוני התוכנה שלך מוצפנים (AES-256, בפורמט פתוח gocryptfs). בלי %s שלך אף אחד לא יכול לקרוא אותם, אפילו עם הכרטיס במחשב. במחשב שלך אתה יכול לפתוח אותם עם gocryptfs ואותו %s."
 
 msgid "Encrypt it"
-msgstr "הצפינו אותו"
+msgstr "הצפנה"
 
 msgid "Recommended with a lock. If you forget the %s, the files are lost: Settings shows a recovery key to write down."
 msgstr "מומלץ עם מנעול. אם תשכח את %s, הקבצים אבדו: ההגדרות מראות מפתח שיקום לכתוב."
@@ -2580,7 +2622,7 @@ msgid "A short PIN can be guessed by a computer that has the card. Use 6 or more
 msgstr "ניתן לניחן בקוד PIN קצר על ידי מחשב שיש לו את הכרטיס. השתמשו ב-6 ספרות או יותר, או סיסמה, להגנה חזקה."
 
 msgid "Where are you?"
-msgstr "איפה אתה?"
+msgstr "היכן אתם?"
 
 msgid "The clock, reading statistics and alarms follow your time zone."
 msgstr "השעון, קריאת סטטיסטיקות והתרעות עוקבים אחר אזור הזמן שלך."
@@ -2634,7 +2676,7 @@ msgid "Name: %s  (folder /home/%s)"
 msgstr "שם: %s  (תיקיה /home/%s)"
 
 msgid "Lock: %s"
-msgstr "לוק: %s"
+msgstr "נעילה: %s"
 
 msgid "none"
 msgstr "אף אחד"
@@ -2676,16 +2718,30 @@ msgid "Offline: showing the apps from last time"
 msgstr "מחוץ לרשת: מציג את התוכנות מהפעם האחרונה"
 
 msgid "not reachable"
-msgstr "לא ניתן להגיע"
+msgstr "לא נגיש"
 
 msgid "Could not load the apps: %s"
 msgstr "לא ניתן היה לטעון את התוכניות: %s"
 
+msgid "Waiting"
+msgstr "בהמתנה"
+
+msgid "The apps could not be installed"
+msgstr "לא ניתן היה להתקין את האפליקציות"
+
 msgid "%s is installed"
 msgstr "%s מותקנת"
 
-msgid "Could not install %s"
-msgstr "לא ניתן להתקין את %s"
+msgid "%s app installed"
+msgid_plural "%s apps installed"
+msgstr[0] "%s אפליקציה מותקנת"
+msgstr[1] "%s אפליקציות מותקנות"
+
+msgid "Not installed: %s"
+msgstr "לא הותקנו: %s"
+
+msgid "the download failed"
+msgstr "ההורדה נכשלה"
 
 msgid "Install from “%s”?"
 msgstr "התקן מ-\"%s\"?"
@@ -2705,28 +2761,79 @@ msgstr "הגרסה הזו של %s זקוקה ל-GlyphexOS %s או חדש יות�
 msgid "with API level %s"
 msgstr "עם רמת API %s"
 
-msgid "%s needs %s: installing it too"
-msgstr "%s זקוק ל-%s: מתקין גם אותו"
+msgid "needs a newer GlyphexOS"
+msgstr "זקוק ל-GlyphexOS חדשה יותר"
 
-msgid "%s was updated to %s"
-msgstr "%s תוקן ל-%s"
+msgid "Waiting  ·  needed by %s"
+msgstr "ממתין  ·  נדרש עבור %s"
 
-msgid "From version %s."
-msgstr "מגרסה %s."
+msgid "Downloading  ·  %s of %s"
+msgstr "בהורדה  ·  %s מתוך %s"
 
-msgid "%s app installed"
-msgid_plural "%s apps installed"
-msgstr[0] "%s אפליקציה מותקנת"
-msgstr[1] "%s אפליקציות מותקנות"
+msgid "Updated from %s to %s"
+msgstr "עודכן מ-%s ל-%s"
 
-msgid "Waiting"
-msgstr "מחכה"
+msgid "Installed  ·  version %s"
+msgstr "הותקן  ·  גרסה %s"
+
+msgid "Stopped"
+msgstr "נעצר"
+
+msgid "What's new in %s"
+msgstr "מה חדש ב-%s"
+
+msgid "Could not install %s"
+msgstr "לא ניתן להתקין את %s"
+
+msgid "Installing %s"
+msgstr "מתקין את %s"
+
+msgid "Installing %s of %s"
+msgstr "מתקין %s מתוך %s"
+
+msgid "%s app was not installed"
+msgid_plural "%s apps were not installed"
+msgstr[0] "אפליקציה %s לא הותקנה"
+msgstr[1] "%s אפליקציות לא הותקנו"
+
+msgid "All done"
+msgstr "הכל נגמר"
+
+msgid "Stop all"
+msgstr "עצירת הכול"
+
+msgid "Stop"
+msgstr "עצירה"
+
+msgid "Apps are being installed"
+msgstr "אפליקציות מותקנות כעת"
+
+msgid "Too many apps run in the background for the App Store to go on there. Closing it now stops the installation."
+msgstr "יותר מדי אפליקציות פועלות ברקע, ולכן חנות האפליקציות אינה יכולה להמשיך שם. סגירה עכשיו תעצור את ההתקנה."
+
+msgid "Stop and close"
+msgstr "עצירה וסגירה"
 
 msgid "The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you install it again, or delete it too."
 msgstr "היישום הוסר מהקובו הזה. אתה יכול לשמור את הנתונים שלה (הורדות, הגדרות, צ'אטים) במקרה שתתקין אותה שוב, או למחוק גם אותה."
 
 msgid "Remove app"
 msgstr "הסר את האפליקציה"
+
+msgid "Loading…"
+msgstr "טוען…"
+
+msgid "Could not load it: %s"
+msgstr "לא ניתן לטעון: %s"
+
+msgid "installed"
+msgstr "מותקנת"
+
+msgid "Nothing is written here yet."
+msgstr "עדיין לא כתוב כאן דבר."
+
+msgid "What changed"
+msgstr "מה השתנה"
 
 msgid "From %s"
 msgstr "מ-%s"
@@ -2735,10 +2842,7 @@ msgid "“%s” (not from GlyphexOS)"
 msgstr "“%s” (לא מ-GlyphexOS)"
 
 msgid "Uses"
-msgstr "שימושים"
-
-msgid "What's new in %s"
-msgstr "מה חדש ב-%s"
+msgstr "משתמש ב"
 
 msgid "Part of GlyphexOS: it is updated with the system and cannot be removed."
 msgstr "חלק מ-GlyphexOS: הוא מתעדכן עם המערכת ולא ניתן להסיר אותו."
@@ -2749,20 +2853,23 @@ msgstr "קבלה  ·  %s"
 msgid "Update"
 msgstr "עדכון"
 
-msgid "Installing…"
-msgstr "מתקין…"
+msgid "Waiting…"
+msgstr "ממתין…"
+
+msgid "Installing… %s%%"
+msgstr "מתקין… %s%%"
+
+msgid "All versions"
+msgstr "כל הגרסאות"
 
 msgid "Get"
 msgstr "קבלה"
 
 msgid "Built in"
-msgstr "בתוך"
+msgstr "מובנה"
 
 msgid "  ·  %s available"
 msgstr "  ·  %s זמינה"
-
-msgid "needs a newer GlyphexOS"
-msgstr "זקוק ל-GlyphexOS חדשה יותר"
 
 msgid "Not reachable: %s"
 msgstr "לא ניתן להגיע: %s"
@@ -2783,7 +2890,7 @@ msgid "Refresh"
 msgstr "רענון"
 
 msgid "Refreshing…"
-msgstr "מרענן… מרגיע…"
+msgstr "מרענן…"
 
 msgid "About this source"
 msgstr "על מקור זה"
@@ -2813,13 +2920,13 @@ msgid "This source is already in the list"
 msgstr "מקור זה כבר נמצא ברשימה"
 
 msgid "Reading %sindex.ini…"
-msgstr "קריאת %sindex"
+msgstr "קורא את %sindex.ini…"
 
 msgid "Not an app repository"
 msgstr "לא מאגר יישומים"
 
 msgid "Could not read %sindex.ini: %s"
-msgstr "לא ניתן לקרוא את %sindex %s"
+msgstr "לא ניתן לקרוא את %sindex.ini: ‏%s"
 
 msgid "No apps found"
 msgstr "לא נמצאו יישומים"
@@ -2840,7 +2947,7 @@ msgstr ""
 "GlyphexOS לא בודק אפליקציות ממקורות נוספים. הוסיפו רק מקורות בהם אתם סומכים."
 
 msgid "“%s” added"
-msgstr "הוסף “%s"
+msgstr "הוסף “%s”"
 
 msgid "Sources"
 msgstr "מקורות"
@@ -2914,6 +3021,12 @@ msgid "Install %s app"
 msgid_plural "Install %s apps"
 msgstr[0] "התקן אפליקציה אחת"
 msgstr[1] "התקן %s אפליקציות"
+
+msgid "Installing %s  ·  %s of %s"
+msgstr "מתקין את %s  ·  %s מתוך %s"
+
+msgid "These updates need a newer GlyphexOS (Settings > Updates)."
+msgstr "העדכונים האלה דורשים GlyphexOS חדש יותר (הגדרות > עדכונים)."
 
 msgid "Already installed"
 msgstr "כבר מותקנת"
@@ -3321,7 +3434,7 @@ msgid "Read %d minutes every day"
 msgstr "קרא %d דקות כל יום"
 
 msgid "%.1f hours"
-msgstr ""
+msgstr "%.1f שעות"
 
 msgid " book"
 msgstr " ספר"
@@ -3381,7 +3494,7 @@ msgid "A book takes you about %s, so that is %s a day. Over the last 30 days you
 msgstr "ספר לוקח לך בערך %s, אז זה %s ביום. במהלך 30 הימים האחרונים קראת %s ביום%s"
 
 msgid " - enough."
-msgstr " -די."
+msgstr " – זה מספיק."
 
 msgid " - a little more is needed."
 msgstr " -צריך עוד קצת."
@@ -3390,7 +3503,7 @@ msgid "%s pages to go: %d a day (%d a week)."
 msgstr "%s עמודים נותרו: %d ליום (%d בשבוע)."
 
 msgid "%.1f hours to go: %s a day."
-msgstr ""
+msgstr "נותרו %.1f שעות: %s ביום."
 
 msgid "At your pace so far you would end at %s (%d%% of the goal)."
 msgstr "בקצב שלך עד כה, אתה תסיים ב-%s (%d%% מהמטרה)."
@@ -3399,7 +3512,7 @@ msgid "%d d %d h %02d min"
 msgstr "%d שעות, %d דקות ו-%02d שניות"
 
 msgid "%d h %02d min %02d s"
-msgstr ""
+msgstr "%d שע' %02d דק' %02d שנ'"
 
 msgid "%d h %02d min"
 msgstr "%d שע׳ %02d דק׳"
@@ -3411,10 +3524,10 @@ msgid "%d min"
 msgstr "%d דק׳"
 
 msgid "%.1f MB"
-msgstr ""
+msgstr "%.1f MB"
 
 msgid "%.0f KB"
-msgstr ""
+msgstr "%.0f KB"
 
 msgid "AM"
 msgstr "א"
@@ -3449,7 +3562,7 @@ msgid "Today"
 msgstr "היום"
 
 msgid "Open the calendar"
-msgstr "פתח את הלוח השנה"
+msgstr "פתיחת היומן"
 
 msgid "Get the Calendar app"
 msgstr "קבל את אפליקציית הלוח השנה"
@@ -3461,7 +3574,7 @@ msgid "No picture"
 msgstr "אין תמונה"
 
 msgid "Fit"
-msgstr "מתאימה"
+msgstr "התאמה למסך"
 
 msgid "Saved"
 msgstr "נשמר"
@@ -3500,13 +3613,13 @@ msgid "First picture"
 msgstr "תמונה ראשונה"
 
 msgid "Save to Pictures"
-msgstr "שמור ב- תמונות"
+msgstr "שמירה בתמונות"
 
 msgid "Turn right"
-msgstr "פנה ימינה"
+msgstr "סיבוב ימינה"
 
 msgid "Turn left"
-msgstr "פנו שמאלה"
+msgstr "סיבוב שמאלה"
 
 msgid "Fit to screen"
 msgstr "התאמה למסך"
@@ -3524,7 +3637,7 @@ msgid "Cannot open %s"
 msgstr "לא ניתן לפתוח את %s"
 
 msgid "%s keeps stopping"
-msgstr "%s ממשיך לעצור"
+msgstr "%s נעצרת שוב ושוב"
 
 msgid ""
 "%s stopped working the last %s times it was used%s\n"
@@ -3536,7 +3649,7 @@ msgstr ""
 "הפעלתו מחדש מפעילה אותו כמו חדש. הנתונים שלו (הורדות, הגדרות) מועברים לצידה, לא נמחקים."
 
 msgid "Open anyway"
-msgstr "פתח בכל מקרה"
+msgstr "לפתוח בכל זאת"
 
 msgid "Reset"
 msgstr "איפוס"
@@ -3679,8 +3792,8 @@ msgstr "לא מחובר"
 msgid "Choose a network below."
 msgstr "בחר רשת מטה."
 
-msgid "None of your saved networks is in range.%s"
-msgstr ""
+msgid "None of your saved networks is in range."
+msgstr "אף אחת מהרשתות השמורות אינה בטווח."
 
 msgid "Wi-Fi could not start: %s"
 msgstr "לא ניתן להפעיל את ה-Wi-Fi: %s"
@@ -3761,13 +3874,13 @@ msgid "If it only sleeps"
 msgstr "אם הוא רק ישן"
 
 msgid "about %s"
-msgstr "על %s"
+msgstr "בערך %s"
 
 msgid "Reading uses"
-msgstr "הקריאה עושה שימושים"
+msgstr "הקריאה צורכת"
 
 msgid "%.1f %% an hour"
-msgstr ""
+msgstr "%.1f %% בשעה"
 
 msgid "Battery condition"
 msgstr "מצב הסוללה"
@@ -3779,10 +3892,10 @@ msgid "a little worn"
 msgstr "קצת לבוש"
 
 msgid "worn"
-msgstr "לבוש"
+msgstr "שחוקה"
 
 msgid "It still holds"
-msgstr "זה עדיין נכון"
+msgstr "הקיבולת כעת"
 
 msgid "%d %% of what it did when new"
 msgstr "%d%% ממה שהיא עשתה כשהיא חדשה"
@@ -3800,7 +3913,7 @@ msgid "80 %, lasts longer"
 msgstr "80%, נמשך יותר זמן"
 
 msgid "100 %"
-msgstr ""
+msgstr "100 %"
 
 msgid "Front light"
 msgstr "תאורה קדמית"
@@ -3830,7 +3943,7 @@ msgid "User"
 msgstr "משתמש"
 
 msgid "Reader"
-msgstr "קוראי ספרים"
+msgstr "קורא"
 
 msgid "Switch user"
 msgstr "החלפת משתמש"
@@ -3839,7 +3952,7 @@ msgid "Lock now"
 msgstr "נעילה עכשיו"
 
 msgid "Change picture"
-msgstr "תמונה חדשה"
+msgstr "החלפת תמונה"
 
 msgid "Add a picture"
 msgstr "הוספת תמונה"
@@ -3848,13 +3961,13 @@ msgid "Your picture"
 msgstr "התמונה שלך"
 
 msgid "Picture changed"
-msgstr "התמונה השתנתה"
+msgstr "התמונה הוחלפה"
 
 msgid "Remove picture"
 msgstr "הסר את התמונה"
 
 msgid "Picture removed"
-msgstr "התמונה הוסר"
+msgstr "התמונה הוסרה"
 
 msgid "  ·  encrypted"
 msgstr "  ·  מוצפן"
@@ -3947,7 +4060,7 @@ msgid "Hide"
 msgstr "הסתרה"
 
 msgid "Please type something first"
-msgstr "בבקשה הקלידו משהו קודם"
+msgstr "קודם צריך להקליד משהו"
 
 msgid "GlyphexOS %s."
 msgstr "GlyphexOS %s."
@@ -4004,7 +4117,7 @@ msgid "Could not write the file."
 msgstr "לא ניתן לכתוב את הקובץ."
 
 msgid "The clock is not set yet; the VPN needs the right time."
-msgstr "השעון עדיין לא נקבע; ה-VPN צריך את הזמן הנכון."
+msgstr "השעון עדיין לא מכוון; ה-VPN זקוק לשעה הנכונה."
 
 msgid "The VPN server %s was not found."
 msgstr "שרת ה-VPN %s לא נמצא."
@@ -4106,7 +4219,7 @@ msgid "Good"
 msgstr "טוב"
 
 msgid "A little worn"
-msgstr "קצת לבוש"
+msgstr "קצת שחוקה"
 
 msgid "Worn: it holds much less than when new"
 msgstr "נעלם: הוא מכיל הרבה פחות מאשר כשהיה חדש"
@@ -4184,7 +4297,7 @@ msgid "Connected (%s)"
 msgstr "מחובר (%s)"
 
 msgid "Connects with Wi-Fi"
-msgstr "מתחבר ל-Wi-Fi"
+msgstr "מתחבר יחד עם ה-Wi-Fi"
 
 msgid "Connects when a chosen app opens"
 msgstr "מתחבר כאשר נפתחת אפליקציה שנבחרה"
@@ -4211,7 +4324,7 @@ msgid "No size limit"
 msgstr "אין הגבלה על גודל"
 
 msgid "Only this start"
-msgstr "רק ההתחלה הזו"
+msgstr "רק ההפעלה הזאת"
 
 msgid "The last 2 starts"
 msgstr "שתי ההתחלות האחרונות"
@@ -4235,7 +4348,7 @@ msgid "Any number (size limit only)"
 msgstr "כל מספר (גבול גודל בלבד)"
 
 msgid "Forever (recommended)"
-msgstr "לנצח (מומלץ)"
+msgstr "לתמיד (מומלץ)"
 
 msgid "2 years"
 msgstr "שנתיים"
@@ -4277,7 +4390,7 @@ msgid "Right to left (manga)"
 msgstr "מימין לשמאל (מאנגה)"
 
 msgid "Whole page"
-msgstr "דף שלם"
+msgstr "העמוד כולו"
 
 msgid "Fit width (scroll down)"
 msgstr "התאמה לרוחב (זז למטה)"
@@ -4286,10 +4399,10 @@ msgid "Narrow"
 msgstr "צר"
 
 msgid "Wide"
-msgstr "רחב"
+msgstr "רחבים"
 
 msgid "Tap left/right edge"
-msgstr "לחץ על הקצה השמאלי/הימיני"
+msgstr "הקשה על השוליים"
 
 msgid "Tap anywhere, left half goes back"
 msgstr "לחץ בכל מקום, החצי השמאלי חוזר אחורה"
@@ -4334,7 +4447,7 @@ msgid "Keep the current page"
 msgstr "שמור את הדף הנוכחי"
 
 msgid "Blank"
-msgstr "ריקים"
+msgstr "ריק"
 
 msgid "Automatic"
 msgstr "אוטומטי"
@@ -4382,7 +4495,7 @@ msgid "Kinder to the battery: it stays good for more years"
 msgstr "פחות מזיק לסוללה: היא נשמרת טובה יותר שנים"
 
 msgid "Start immediately"
-msgstr "תתחילו מיד"
+msgstr "הפעלה מיידית"
 
 msgid "2 seconds"
 msgstr "2 שניות"
@@ -4397,7 +4510,7 @@ msgid "10 seconds"
 msgstr "10 שניות"
 
 msgid "Always wait"
-msgstr "תמיד לחכות"
+msgstr "תמיד להמתין"
 
 msgid "Every hour"
 msgstr "כל שעה"
@@ -4472,7 +4585,7 @@ msgid "Important and urgent only"
 msgstr "חשוב ודחוף בלבד"
 
 msgid "Urgent only"
-msgstr "רק בדחיפות"
+msgstr "דחופות בלבד"
 
 msgid "Emergencies, such as a release to avoid"
 msgstr "מקרים חריגים, כמו שחרור כדי להימנע"
@@ -4487,7 +4600,7 @@ msgid "0 % is cool white, 100 % is warm amber light (easier on the eyes at night
 msgstr "0% הוא לבן קר, 100% הוא אור ירוק חם (קל יותר על העיניים בלילה)."
 
 msgid "Full page refresh"
-msgstr "רענון של כל העמוד"
+msgstr "רענון מלא של העמוד"
 
 msgid "How often the screen flashes to remove ghosting (Kobo's default is every 6 pages)."
 msgstr "כמה פעמים המסך מבהיק כדי להסיר רפאים (ברירת המחדל של קובו היא כל 6 עמודים)."
@@ -4523,7 +4636,7 @@ msgid "Size of book text in points."
 msgstr "גודל הטקסט בספר בנקודות."
 
 msgid "Font darkness"
-msgstr "חושך של פונט"
+msgstr "עובי הגופן"
 
 msgid "Makes thin letters heavier and blacker on E Ink."
 msgstr "הופך אותיות דקות לכבדות ושחורות יותר על E Ink."
@@ -4535,7 +4648,7 @@ msgid "Space around the text."
 msgstr "מרחב סביב הטקסט."
 
 msgid "Justify text"
-msgstr "התאמה של טקסט"
+msgstr "יישור הטקסט לשני הצדדים"
 
 msgid "Align both edges of paragraphs."
 msgstr "התאמה של שני הקצוות של פיסקאות."
@@ -4547,7 +4660,7 @@ msgid "Use the book's own alignment, indents and spacing. Turn off for plain, un
 msgstr "השתמש בכיוון, בהכנסות ובמרחק של הספר. כבה עבור טקסט פשוט ואחיד."
 
 msgid "Page turning"
-msgstr "הופך דף"
+msgstr "דפדוף"
 
 msgid "How to turn pages. The middle of the screen always opens the menu."
 msgstr "איך להסתובב בדפים. באמצע המסך תמיד נפתח התפריט."
@@ -4631,7 +4744,7 @@ msgid "MAC address"
 msgstr "כתובת MAC"
 
 msgid "Traffic"
-msgstr "תנועה"
+msgstr "תעבורת נתונים"
 
 msgid "Address for your computer"
 msgstr "כתובת המחשב שלך"
@@ -4667,7 +4780,7 @@ msgid "USB"
 msgstr "כרטיס זכרון USB"
 
 msgid "Ask before connecting"
-msgstr "שאל לפני שתחבר"
+msgstr "לשאול לפני התחברות"
 
 msgid "When the cable is plugged into a computer, ask whether to share the SD card. Off: share it automatically every time."
 msgstr "כאשר הכבל מחובר למחשב, שאל אם אתה רוצה לחלוק את הכרטיס SD. כבה: שיתוף אוטומטי בכל פעם."
@@ -4694,7 +4807,7 @@ msgid "A battery that is not charged to the top wears out more slowly. Charge to
 msgstr "סוללה שלא נטען עד הסוף מתקלפת לאט יותר. טעינו עד 100% לפני הנסיעה."
 
 msgid "Go to sleep"
-msgstr "לך לישון"
+msgstr "מעבר לשינה"
 
 msgid "Sleep after this long without use. Press the power button to wake."
 msgstr "לישון אחרי זמן כזה ארוך ללא שימוש. לחץ על כפתור הכוח כדי להתעורר."
@@ -4706,7 +4819,7 @@ msgid "Switch off completely after sleeping this long. Sleeping uses very little
 msgstr "תתנתקו לגמרי אחרי שינה ארוכה כל כך. מצב שינה משתמש במעט מאוד סוללה, ובסוללה כמעט ריקה הקריאה נכשלת מעצמה."
 
 msgid "Sleep cover"
-msgstr "כיסוי לישון"
+msgstr "כיסוי שינה"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "ישן כשהמכסה המגנטי סגור והתעורר כשהוא נפתח."
@@ -4724,13 +4837,13 @@ msgid "While sleeping, stop the processor and keep only the memory alive (weeks 
 msgstr "בזמן שינה, לעצור את המעבד ולהשאיר רק את הזיכרון חי (שבועות של הישארות במנוחה). כבלו רק אם ההתעוררות לא מצליחה."
 
 msgid "Deep sleep depth"
-msgstr "שינה עמוקה"
+msgstr "רמת השינה העמוקה"
 
 msgid "If the reader ever fails to wake, GlyphexOS restarts it by itself and uses a lighter sleep until the next update."
 msgstr "אם הקריאה אי פעם לא מצליחה להתעורר, GlyphexOS מחדשת אותו בעצמה ומשתמשת בשינה קלה יותר עד לעדכון הבא."
 
 msgid "Status LED heartbeat"
-msgstr "דופק לב LED מצב"
+msgstr "הבהוב נורית המצב"
 
 msgid "Blink the white LED every 3 s while running (diagnostics, costs a little battery)."
 msgstr "הבהירו את הלוח הלבן כל 3 שניות בזמן הריצה (איבחון, עולה מעט סוללה)."
@@ -4745,7 +4858,7 @@ msgid "Current time"
 msgstr "השעה הנוכחית"
 
 msgid "Show 13:00 instead of 1:00 PM."
-msgstr "1:00 PM → 13:00"
+msgstr "להציג 13:00 במקום 1:00 PM."
 
 msgid "First day of the week"
 msgstr "יום ראשון בשבוע"
@@ -4777,8 +4890,8 @@ msgstr "ממשק המשתמש התחיל בעת ההתחלה (מותקן ב /hom
 msgid "Boot menu countdown"
 msgstr "ספירת אחורה של תפריט ההתחלה"
 
-msgid "How long the boot menu waits before starting the home manager."
-msgstr "כמה זמן מחכה תפריט ההתחלה לפני שהוא מתחיל את מנהל הבית."
+msgid "How long the boot menu waits before starting the home manager. Touch the screen while GlyphexOS starts to open it at any time."
+msgstr "כמה זמן תפריט האתחול ממתין לפני פתיחת מסך הבית. געו במסך בזמן ש-GlyphexOS עולה כדי לפתוח אותו בכל עת."
 
 msgid "Calibrate touch screen"
 msgstr "תכיל מסך מגע"
@@ -4817,7 +4930,7 @@ msgid "Send a test notification"
 msgstr "שלח הודעת בדיקה"
 
 msgid "Shows how notifications look."
-msgstr "מראה איך נראים התראות."
+msgstr "מציג איך נראות התראות."
 
 msgid "Clipboard history"
 msgstr "היסטוריית מקלדת"
@@ -4829,7 +4942,7 @@ msgid "Clipboard"
 msgstr "לוח"
 
 msgid "Entries to keep"
-msgstr "רשימות לשמור"
+msgstr "מספר הפריטים לשמירה"
 
 msgid "Pinned entries are kept in addition."
 msgstr "רשימות מסומנות נשמרות בנוסף."
@@ -4856,7 +4969,7 @@ msgid "A notification when free space drops under this."
 msgstr "הודעה כאשר החלל הפנוי יורד מתחת לזה."
 
 msgid "Space"
-msgstr "חלל"
+msgstr "מקום"
 
 msgid "Book covers, web pages and other files apps can make again. Nothing of yours is deleted."
 msgstr "כותרות ספרים, דפי אינטרנט וקבצים אחרים שתוכנות יכולות ליצור מחדש. שום דבר שלך לא נמחק."
@@ -4892,7 +5005,7 @@ msgid "Wallpaper picture"
 msgstr "תמונה של טפט"
 
 msgid "Wallpaper brightness"
-msgstr "בהירות של טפט"
+msgstr "בהירות הרקע"
 
 msgid "Sleep screen text"
 msgstr "טקסט על מסך השינה"
@@ -4901,7 +5014,7 @@ msgid "Power-off screen text"
 msgstr "טקסט על מסך הכבה"
 
 msgid "Restart screen text"
-msgstr "הפעל מחדש את טקסט המסך"
+msgstr "טקסט במסך ההפעלה מחדש"
 
 msgid "Lock screen text"
 msgstr "טקסט על מסך נעול"
@@ -4925,7 +5038,7 @@ msgid "Lock"
 msgstr "נעילה"
 
 msgid "Ask after sleep"
-msgstr "שאל אחרי השינה"
+msgstr "לשאול אחרי שינה"
 
 msgid "A short nap does not need the PIN again."
 msgstr "שוב, לא צריך את ה-PIN למשך שינה קצרה."
@@ -4937,10 +5050,10 @@ msgid "With several users, the reader starts on a screen to choose (users withou
 msgstr "עם מספר משתמשים, הקריאה מתחילה על מסך לבחור (משתמשים ללא נעילת לחצו על שמם)."
 
 msgid "Logs now"
-msgstr "עכשיו"
+msgstr "היומנים כעת"
 
 msgid "Logs"
-msgstr "רשומות"
+msgstr "יומנים"
 
 msgid "Keep logs up to"
 msgstr "שמרו על רשומות עד"
@@ -4964,13 +5077,13 @@ msgid "Everything except the log of this start (which is needed if something goe
 msgstr "הכל חוץ מהיומן של ההתחלה הזו (שהוא נחוץ אם משהו ישתבש עכשיו)."
 
 msgid "Keep reading statistics"
-msgstr "תמשיכו לקרוא סטטיסטיקה"
+msgstr "שמירת סטטיסטיקת קריאה"
 
 msgid "Reading sessions older than this are removed from the statistics (calendar, streaks, time read). Your books' progress and finished marks are kept either way."
 msgstr "סדרות קריאה ישנות יותר מכך מוסרות מהסטטיסטיקה (לוח שנה, שורות, זמן קריאה). ההתקדמות של הספרים שלך והציונים הסופיים נשמרים בכל מקרה."
 
 msgid "Reading statistics"
-msgstr "קריאת סטטיסטיקה"
+msgstr "סטטיסטיקת קריאה"
 
 msgid "Software"
 msgstr "תוכנה"
@@ -5033,7 +5146,7 @@ msgid "No automatic checks below this level, unless the reader is charging."
 msgstr "אין בדיקות אוטומטיות מתחת לרמה זו, אלא אם כן הקוראה נושאת."
 
 msgid "Check apps too"
-msgstr "בדוק גם את התוכנות"
+msgstr "לבדוק גם אפליקציות"
 
 msgid "Apps, home managers and reading managers from the App Store's sources."
 msgstr "אפליקציות, מנהלי בית ומנהלי קריאה מהמקורות של חנות האפליקציות."
@@ -5084,13 +5197,13 @@ msgid "Device"
 msgstr "מכשיר"
 
 msgid "Display"
-msgstr "תצוגה"
+msgstr "מסך"
 
 msgid "Memory"
 msgstr "זיכרון"
 
 msgid "Running for"
-msgstr "רודף אחרי"
+msgstr "פועל כבר"
 
 msgid "Unique ID"
 msgstr "זיהוי ייחודי"
@@ -5200,6 +5313,9 @@ msgstr "קובץ העדכון נגרם נזק. הורידו אותו שוב."
 msgid "Copying the new system…"
 msgstr "העתקה של המערכת החדשה…"
 
+msgid "Installing…"
+msgstr "מתקין…"
+
 msgid "Update not finished"
 msgstr "העדכון לא הסתיים"
 
@@ -5207,10 +5323,10 @@ msgid "Restarting, then %d more to go…"
 msgstr "מתחיל מחדש, אז %d עוד ללכת…"
 
 msgid "GlyphexOS updated"
-msgstr "GlyphexOS עדכנה"
+msgstr "GlyphexOS עודכנה"
 
 msgid "Restarting…"
-msgstr "מופעל מחדש…"
+msgstr "מתבצעת הפעלה מחדש…"
 
 msgid "Update failed"
 msgstr "העדכון נכשל"
@@ -5222,7 +5338,7 @@ msgid "Your books, apps and settings were kept. Tap to see what is new."
 msgstr "הספרים, התוכנות וההגדרות שלך נשמרו, אך לא ספרי הלימוד, היישומים וההגדרות. לחץ כדי לראות מה חדש."
 
 msgid "never"
-msgstr "לעולם לא"
+msgstr "אף פעם"
 
 msgid "%lu min ago"
 msgstr "%lu דקות אקט"
@@ -5297,13 +5413,13 @@ msgid "Sleep"
 msgstr "שינה"
 
 msgid "Too many wrong tries. Try again in %lu %s."
-msgstr ""
+msgstr "יותר מדי ניסיונות שגויים. נסו שוב בעוד %lu %s."
 
 msgid "min"
-msgstr "מ"
+msgstr "דק׳"
 
 msgid "Opening your home…"
-msgstr "פתיחת הבית שלך…"
+msgstr "התיקייה שלך נפתחת…"
 
 msgid "Checking…"
 msgstr "בדקתי…"
@@ -5312,10 +5428,10 @@ msgid "%s %d %s before a pause."
 msgstr "%s %d %s לפני הפסקה."
 
 msgid "try"
-msgstr "נסה"
+msgstr "ניסיון"
 
 msgid "tries"
-msgstr "ניסיון"
+msgstr "ניסיונות"
 
 msgid "A PIN has at least %d digits"
 msgstr "ל-PIN יש לפחות %d ספרות"
@@ -5348,7 +5464,7 @@ msgid "Tap Check now to look for a new GlyphexOS"
 msgstr "לחץ על בדוק עכשיו כדי לחפש GlyphexOS חדש"
 
 msgid "%d%%  (%lld of %lld MB)"
-msgstr ""
+msgstr "%d%%  (%lld מתוך %lld MB)"
 
 msgid "The newest is GlyphexOS %s. It takes %d updates from here; each one is installed by itself, with a restart in between."
 msgstr "החדש ביותר הוא GlyphexOS %s. זה לוקח %d עדכונים מכאן; כל אחד מתקין את עצמו, עם התחלה מחדש באמצע."

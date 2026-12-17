@@ -13,14 +13,14 @@ msgid_plural "%s apps"
 msgstr[0] "%s ap"
 msgstr[1] "%s uygulama"
 
-msgid ""
-"%sVersion %s%s\n"
-"ID: %s\n"
-"Size: %s%s"
-msgstr ""
+msgid "Version %s"
+msgstr "Sürüm %s"
 
 msgid " by %s"
 msgstr " %s tarafından"
+
+msgid "Size: %s"
+msgstr "Boyut: %s"
 
 msgid ""
 "\n"
@@ -128,14 +128,8 @@ msgstr "Taşı"
 msgid "Folder"
 msgstr "Klasör"
 
-msgid "Version %s"
-msgstr "Sürüm %s"
-
 msgid "built in"
-msgstr "inşa edilmiş"
-
-msgid "Folder · %d app%s"
-msgstr "Dizin · %d app%s"
+msgstr "yerleşik"
 
 msgid "Add apps"
 msgstr "Uygulamalar ekle"
@@ -147,10 +141,10 @@ msgid "The apps go back to the main page"
 msgstr "Uygulamaların ana sayfaya geri dönmesi"
 
 msgid "Several: on"
-msgstr ""
+msgstr "Birden çok: açık"
 
 msgid "Several: off"
-msgstr "Çok sayıda: off"
+msgstr "Birden çok: kapalı"
 
 msgid "Tap an app to move it"
 msgstr "Bir uygulamayı hareket ettirmek için ona dokunun"
@@ -172,14 +166,11 @@ msgstr "Orta"
 msgid "Small"
 msgstr "Küçük"
 
-msgid "Size: %s"
-msgstr "Boyut: %s"
-
 msgid "Names: on"
-msgstr "İsimler: on"
+msgstr "Adlar: açık"
 
 msgid "Names: off"
-msgstr "İsimler: off"
+msgstr "Adlar: kapalı"
 
 msgid "Now tap where they should go"
 msgstr "Şimdi nereye gitmeleri gerektiğine dokunun"
@@ -209,7 +200,7 @@ msgid "Left to right, as in the top bar above. Switch an item off to hide it; �
 msgstr "Soldan sağa, yukarıdaki üst çubukta olduğu gibi. Bir nesneyi gizlemek için onu kapat; hareket ettirmek için de ‹ ve › tuşuna basın. \"Siz\" sizin resiminizdir: kullanıcı değiştirmek, okuyucuyu kilitlemek veya resminizi değiştirmek için üst çubukta ona dokunun."
 
 msgid "Shown"
-msgstr "Gösterildi"
+msgstr "Gösterilen"
 
 msgid "The time. Tap: the calendar"
 msgstr "Zaman. Tap: the calendar"
@@ -236,7 +227,7 @@ msgid "Back to the usual top bar"
 msgstr "Her zamanki üst çubuğa geri dönün"
 
 msgid "Top bar"
-msgstr "En üst bar"
+msgstr "Üst çubuk"
 
 msgid "Library"
 msgstr "Kitaplık"
@@ -284,7 +275,7 @@ msgid "Darker"
 msgstr "Daha koyu"
 
 msgid "Lighter"
-msgstr "Daha ışıklı"
+msgstr "Daha açık"
 
 msgid "Choose another picture"
 msgstr "Başka bir resim seçin"
@@ -302,7 +293,7 @@ msgid "Wallpaper set: see it under Apps"
 msgstr "Duvar kağıdı set: uygulamalar altında görün"
 
 msgid "No wallpaper"
-msgstr "Duvar kağıdı yok"
+msgstr "Duvar kâğıdı yok"
 
 msgid "Sleep screen"
 msgstr "Uyku ekranı"
@@ -311,19 +302,19 @@ msgid "While the reader sleeps (unless Settings > Power keeps the current page).
 msgstr "Okuyucu uyku halindeyken (Ayarlar > Güç mevcut sayfayı tutmazsa)."
 
 msgid "Power-off screen"
-msgstr "Ekran kapatıldı"
+msgstr "Kapanış ekranı"
 
 msgid "Stays on the screen after powering off: E Ink needs no power to keep it."
 msgstr "Kapatıldığında ekranda kalır: E Ink'in ekranda kalması için güç gerekmez."
 
 msgid "Restart screen"
-msgstr "Ekranı yeniden başlat"
+msgstr "Yeniden başlatma ekranı"
 
 msgid "While GlyphexOS restarts."
 msgstr "GlyphexOS yeniden başlarken."
 
 msgid "Lock screen"
-msgstr "Ekranı kilitleyin"
+msgstr "Kilit ekranı"
 
 msgid "The picture goes behind the PIN or password (lightened); the text shows under the date, e.g. who to call if it is found."
 msgstr "Resim PIN veya parolanın arkasına geçer (ışıklandırılmış); metin tarihin altında gösteriliyor, örneğin bulunduğu takdirde kimi arayacağınız."
@@ -344,7 +335,7 @@ msgid "Choose"
 msgstr "Seç"
 
 msgid "Picture set"
-msgstr "Resim set"
+msgstr "Resim ayarlandı"
 
 msgid "None"
 msgstr "Yok"
@@ -359,7 +350,7 @@ msgid "If found, please call …"
 msgstr "Eğer bulursanız, lütfen arayın…"
 
 msgid "Your text"
-msgstr "Mesajınız"
+msgstr "Metniniz"
 
 msgid "Clear"
 msgstr "Temizle"
@@ -380,7 +371,7 @@ msgid "Reading now"
 msgstr "Şu an okunan"
 
 msgid "Not started"
-msgstr "Başlamadı"
+msgstr "Başlanmadı"
 
 msgid "Finished"
 msgstr "Bitti"
@@ -404,7 +395,7 @@ msgid "Progress"
 msgstr "İlerleme"
 
 msgid "My order"
-msgstr "Benim siparişim"
+msgstr "Benim sıram"
 
 msgid "%s chapter"
 msgid_plural "%s chapters"
@@ -526,14 +517,14 @@ msgstr "%s dosyaları"
 msgid "Delete %s?"
 msgstr "%s'yi silmek ister misiniz?"
 
-msgid "The file%s deleted from the card and cannot be brought back. Your highlights and notes stay in the Notes folder.%s"
-msgstr ""
+msgid "The file is deleted from the card and cannot be brought back."
+msgstr "Dosya karttan silinir ve geri getirilemez."
 
-msgid " is"
-msgstr " İs"
+msgid "The files are deleted from the card and cannot be brought back."
+msgstr "Dosyalar karttan silinir ve geri getirilemez."
 
-msgid "s are"
-msgstr "onlar"
+msgid "Your highlights and notes stay in the Notes folder."
+msgstr "Vurgularınız ve notlarınız Notes klasöründe kalır."
 
 msgid "Delete"
 msgstr "Sil"
@@ -557,22 +548,22 @@ msgid "Move in “%s”"
 msgstr "“%s” içinde hareket et"
 
 msgid "To the top"
-msgstr "Tepeye"
+msgstr "En üste"
 
 msgid "Up one"
-msgstr "Bir"
+msgstr "Bir yukarı"
 
 msgid "Down one"
-msgstr "Bir düştü"
+msgstr "Bir aşağı"
 
 msgid "To the bottom"
-msgstr "Altına"
+msgstr "En alta"
 
 msgid "%s read"
 msgstr "%s okunmuştur"
 
 msgid "not started"
-msgstr "başlatılmadı"
+msgstr "başlanmadı"
 
 msgid "Open with…"
 msgstr "Şununla aç…"
@@ -610,8 +601,8 @@ msgstr "Hepsini okunmamış olarak işaretle"
 msgid "Delete the whole series…"
 msgstr "Tüm seriyi sil…"
 
-msgid "Series · %d book%s · %d finished"
-msgstr "Seri · %d kitap%s · %d bitmiştir"
+msgid "%d finished"
+msgstr "%d bitti"
 
 msgid "All of them"
 msgstr "Hepsi"
@@ -641,10 +632,10 @@ msgid "Add"
 msgstr "Ekle"
 
 msgid "Move up"
-msgstr "Yukarıya çık"
+msgstr "Yukarı taşı"
 
 msgid "Move down"
-msgstr "Aşağıya çekilin"
+msgstr "Aşağı taşı"
 
 msgid "Take it out of the library page"
 msgstr "Kütüphane sayfasından çıkarın"
@@ -730,7 +721,7 @@ msgstr[0] "%s satır"
 msgstr[1] "%s satır"
 
 msgid "Under the covers"
-msgstr "Çalışma odalarına"
+msgstr "Kapakların altında"
 
 msgid "Under the title"
 msgstr "Başlığın altında"
@@ -765,11 +756,23 @@ msgstr "Seriler tek bir giriş olarak"
 msgid "Off: every book of a series on its own"
 msgstr "Off: Serinin her kitabı kendi başına"
 
+msgid "Bar and percentage"
+msgstr "Çubuk ve yüzde"
+
+msgid "Percentage in the corner"
+msgstr "Köşede yüzde"
+
+msgid "Percentage under the cover"
+msgstr "Kapağın altında yüzde"
+
+msgid "Bar only"
+msgstr "Yalnızca çubuk"
+
 msgid "Reading progress"
 msgstr "Okuma ilerlemesi"
 
-msgid "Progress bars on covers and rows"
-msgstr "Kapaklarda ve sıralarda ilerleme çubukları"
+msgid "How far each book is read, on covers and rows"
+msgstr "Her kitabın ne kadarının okunduğu, kapaklarda ve satırlarda"
 
 msgid "Collections"
 msgstr "Koleksiyonlar"
@@ -781,7 +784,7 @@ msgid "Screen orientation"
 msgstr "Ekran yönlendirmesi"
 
 msgid "Upside down"
-msgstr "Alt üst"
+msgstr "Baş aşağı"
 
 msgid "Normal"
 msgstr "Normal"
@@ -790,7 +793,7 @@ msgid "For every screen (Settings > Display & light)"
 msgstr "Her ekran için (Ayarlar > Ekran ve ışık)"
 
 msgid "Portrait"
-msgstr "Portre"
+msgstr "Dikey"
 
 msgid "Portrait, upside down"
 msgstr "Duvar, ters"
@@ -807,7 +810,7 @@ msgstr[0] "%s giriş"
 msgstr[1] "%s kayıt"
 
 msgid "Show it"
-msgstr "Göster bakalım"
+msgstr "Göster"
 
 msgid "Rename…"
 msgstr "Adı Değiştir…"
@@ -831,13 +834,13 @@ msgid "My books"
 msgstr "Kitaplarım"
 
 msgid "Shown now"
-msgstr "Şimdi gösterilmiştir"
+msgstr "Şu an gösterilen"
 
 msgid "All categories on one page"
 msgstr "Tüm kategoriler tek bir sayfada"
 
-msgid "Collection · %s%s"
-msgstr ""
+msgid "Collection · %s"
+msgstr "Koleksiyon · %s"
 
 msgid " · shown now"
 msgstr " · şimdi gösterilmektedir"
@@ -852,7 +855,7 @@ msgid "Tap books to select them"
 msgstr "Kitapları seçmek için dokun"
 
 msgid "Current"
-msgstr "Akım"
+msgstr "Şimdiki"
 
 msgid "Sort by"
 msgstr "Sırala"
@@ -935,28 +938,28 @@ msgid "Comics and manga"
 msgstr "Çizgi roman ve manga"
 
 msgid "Ahead"
-msgstr "Hadi"
+msgstr "Önde"
 
 msgid "On track"
-msgstr "Yola devam ediyoruz"
+msgstr "Planda"
 
 msgid "Behind"
-msgstr "Arka tarafta"
+msgstr "Geride"
 
 msgid "Upcoming"
-msgstr "Yakında"
+msgstr "Yaklaşan"
 
 msgid "Ended"
 msgstr "Bitti"
 
 msgid "In progress"
-msgstr "Çalışmalar devam ediyor"
+msgstr "Sürüyor"
 
 msgid "Reading time"
 msgstr "Okuma süresi"
 
 msgid "Sessions"
-msgstr "Seslendirmeler"
+msgstr "Oturumlar"
 
 msgid "  ·  %s on average"
 msgstr "  ·  Ortalama %s"
@@ -965,7 +968,7 @@ msgid "Days with this book"
 msgstr "Bu kitapla günler geçirdim"
 
 msgid "Pages turned"
-msgstr "Sayfalar çevrildi"
+msgstr "Çevrilen sayfa"
 
 msgid " of %s"
 msgstr " %s'nin bir parçası"
@@ -986,13 +989,13 @@ msgid "Longest session"
 msgstr "En uzun oturum"
 
 msgid "Started"
-msgstr "Başladı"
+msgstr "Başlandı"
 
 msgid "Last read"
 msgstr "Son okunuş"
 
 msgid "Took"
-msgstr "Aldım"
+msgstr "Süre"
 
 msgid "Time left to finish"
 msgstr "Bitirmeye kalan zaman"
@@ -1007,7 +1010,7 @@ msgid "Open the book"
 msgstr "Kitabı aç"
 
 msgid "Finished this day"
-msgstr "Bugün bitti"
+msgstr "O gün bitti"
 
 msgid "  ·  %d%% to %d%%"
 msgstr "  ·  %%%d ile %%%d arasında değişti"
@@ -1016,7 +1019,7 @@ msgid "You did not read on this day."
 msgstr "Bugün Kur'an okumadın."
 
 msgid "Days read"
-msgstr "Günler geçiyor"
+msgstr "Okunan gün"
 
 msgid "%d of %d"
 msgstr "%2$d'ten %1$d"
@@ -1031,7 +1034,7 @@ msgid "Best day"
 msgstr "En iyi gün"
 
 msgid "Books finished"
-msgstr "Kitaplar bitti"
+msgstr "Biten kitaplar"
 
 msgid "e.g. read 25 books in %s"
 msgstr "örneğin %s.'de 25 kitap okudum"
@@ -1040,13 +1043,13 @@ msgid "a daily habit"
 msgstr "günlük bir alışkanlık"
 
 msgid "New goal"
-msgstr "Yeni gol"
+msgstr "Yeni hedef"
 
 msgid "Target"
 msgstr "Hedef"
 
 msgid "Save goal"
-msgstr "Gol at"
+msgstr "Hedefi kaydet"
 
 msgid "TODAY"
 msgstr "BUGÜN"
@@ -1055,7 +1058,7 @@ msgid "goal %d min"
 msgstr "%d gol min"
 
 msgid "STREAK"
-msgstr "ART ARDA GÜN"
+msgstr "SERİ"
 
 msgid "Longest: %s"
 msgstr "En uzunu: %s"
@@ -1097,7 +1100,7 @@ msgid "%d days  ·  %s  ·  %s"
 msgstr "%d gün  ·  %s  ·  %s"
 
 msgid "Less"
-msgstr "Daha az"
+msgstr "Az"
 
 msgid "More"
 msgstr "Daha fazla"
@@ -1136,7 +1139,7 @@ msgid "Favourite time"
 msgstr "En sevdiğim zaman"
 
 msgid "Favourite day"
-msgstr "En sevdiğim gün"
+msgstr "En çok okunan gün"
 
 msgid "Reading speed, books"
 msgstr "Okuma hızı, kitaplar"
@@ -1148,7 +1151,7 @@ msgid "%d pages an hour  ·  %d s a page"
 msgstr "Saatte %d sayfa  ·  %d bir sayfadır"
 
 msgid "Average book"
-msgstr "Ortalama bir kitap"
+msgstr "Ortalama kitap"
 
 msgid "Average a day this year"
 msgstr "Bu yıl ortalama bir gün"
@@ -1160,7 +1163,7 @@ msgid "%d of %d (%d%%)"
 msgstr "%2$d kişiden %1$d'si (%%%3$d) öyle diyor"
 
 msgid "Your library"
-msgstr "Kütüphanen"
+msgstr "Kitaplığınız"
 
 msgid "Unread"
 msgstr "Okunmamış"
@@ -1169,7 +1172,7 @@ msgid "Books in the library"
 msgstr "Kütüphanede kitaplar var"
 
 msgid "By kind"
-msgstr "Birbirimize benzeyerek"
+msgstr "Türe göre"
 
 msgid "Manga"
 msgstr "Manga"
@@ -1178,16 +1181,16 @@ msgid "Documents"
 msgstr "Belgeler"
 
 msgid "%d finished of %d"
-msgstr ""
+msgstr "%d / %d bitti"
 
 msgid "Authors you read most"
 msgstr "En çok okuduğunuz yazarların listesi"
 
 msgid "%s  ·  %d of %d read"
-msgstr ""
+msgstr "%s  ·  %d / %d okundu"
 
 msgid "Records"
-msgstr "Kayıtlar"
+msgstr "Rekorlar"
 
 msgid "Most reading in a day"
 msgstr "Bir günde en çok okunan kitap"
@@ -1205,19 +1208,19 @@ msgid "  ·  until %s"
 msgstr "  ·  %s'ye kadar"
 
 msgid "Current streak"
-msgstr "Şu anki seri"
+msgstr "Şimdiki seri"
 
 msgid "Fastest book"
-msgstr "En hızlı kitap"
+msgstr "En hızlı biten kitap"
 
 msgid "Reading days"
 msgstr "Okuma günleri"
 
 msgid "Since"
-msgstr "O zamandan beri"
+msgstr "Başlangıç"
 
 msgid "%d%%  ·  %s read%s"
-msgstr ""
+msgstr "%d%%  ·  %s okundu%s"
 
 msgid "  ·  about %s left"
 msgstr "  ·  geriye yaklaşık %s kaldı"
@@ -1253,7 +1256,7 @@ msgid "Looking for new files…"
 msgstr "Yeni dosyalar aranıyor…"
 
 msgid "Library refreshed: %s"
-msgstr "Kütüphane güncellendi: %s"
+msgstr "Kitaplık yenilendi: %s"
 
 msgid "%s file"
 msgid_plural "%s files"
@@ -1273,7 +1276,7 @@ msgid "Leave empty for no password"
 msgstr "Parola yoksa boş bırakın"
 
 msgid " cleared"
-msgstr " temiz"
+msgstr " temizlendi"
 
 msgid " saved"
 msgstr " kaydedildi"
@@ -1285,7 +1288,7 @@ msgid "is downloaded and ready to install"
 msgstr "İndirildi ve kurulum için hazır"
 
 msgid "is available"
-msgstr "mevcuttur"
+msgstr "kullanılabilir"
 
 msgid "GlyphexOS %s %s"
 msgstr "GlyphexOS %s %s"
@@ -1314,8 +1317,8 @@ msgstr ""
 msgid "GlyphexOS is up to date"
 msgstr "GlyphexOS güncel"
 
-msgid "You have the newest version, %s.%s"
-msgstr ""
+msgid "You have the newest version, %s."
+msgstr "En yeni sürümü kullanıyorsunuz, %s."
 
 msgid "Could not look for updates"
 msgstr "Güncellemeler kontrol edilemedi"
@@ -1338,7 +1341,7 @@ msgstr[0] "%s seçim"
 msgstr[1] "%s seçenek"
 
 msgid "Current: %s"
-msgstr "Current: %s"
+msgstr "Şimdiki: %s"
 
 msgid "Your books (EPUB, MOBI, FB2, text). Delete what you have read, or keep them on a computer."
 msgstr "Kitaplarınız (EPUB, MOBI, FB2, metin). Okuduğunuz şeyleri sil, ya da bir bilgisayarda sakla."
@@ -1413,7 +1416,7 @@ msgid "cache %s"
 msgstr "önbellek %s"
 
 msgid " · %s freed"
-msgstr " · %s serbest bırakıldı"
+msgstr " · %s boşaltıldı"
 
 msgid "Could not clean up: %s"
 msgstr "Temizlenemedi: %s"
@@ -1476,10 +1479,10 @@ msgid "The log of this start is kept. Logs help find problems if something goes 
 msgstr "Bu başlatma log'u tutulur. Bir şeyler ters giderse, loglar sorunları bulmaya yardımcı olur."
 
 msgid "Apply limits now"
-msgstr "Limitleri şimdi uygulayın"
+msgstr "Sınırları şimdi uygula"
 
 msgid "Limits applied"
-msgstr "Kısıtlamalar uygulanmaktadır"
+msgstr "Sınırlar uygulandı"
 
 msgid "Delete reading statistics…"
 msgstr "Okuma istatistiklerini sil…"
@@ -1588,6 +1591,9 @@ msgid ""
 "\n"
 "If you forget it, your files are lost: write down the recovery key afterwards. %sIt takes a few minutes for a big library; keep the reader charged."
 msgstr ""
+"Kişisel klasörünüzdeki tüm dosyalar (kitaplar, notlar, uygulama verileri) gocryptfs biçiminde AES-256 ile şifrelenir. %s olmadan kimse okuyamaz, kart bir bilgisayardayken bile. Bilgisayarda gocryptfs ve %s ile açabilirsiniz.\n"
+"\n"
+"Unutursanız dosyalarınız kaybolur: sonrasında kurtarma anahtarını bir yere yazın. %sBüyük bir kitaplıkta birkaç dakika sürer; okuyucuyu şarjda tutun."
 
 msgid "A short PIN can be guessed by a computer: use 6 or more digits, or a password. "
 msgstr "Kısa bir PIN, bilgisayar tarafından tahmin edilebilir: 6 veya daha fazla rakamdan oluşur ya da bir paroladır. "
@@ -1644,7 +1650,7 @@ msgid "Users"
 msgstr "Kullanıcılar"
 
 msgid "You"
-msgstr "Sen"
+msgstr "Siz"
 
 msgid " · first user"
 msgstr " · ilk kullanıcı"
@@ -1698,7 +1704,7 @@ msgid "Other people"
 msgstr "Diğer insanlar"
 
 msgid "Change their picture"
-msgstr "Resimlerini değiştirin"
+msgstr "Bu kişinin resmini değiştir"
 
 msgid "%s's picture"
 msgstr "%s'nin resmi"
@@ -1716,7 +1722,7 @@ msgid "%s · /home/%s"
 msgstr "%s · /home/%s"
 
 msgid "Switch"
-msgstr "Değişken"
+msgstr "Geçiş yap"
 
 msgid "Only you use this reader. Add people so everyone has their own books, apps, notes and lock."
 msgstr "Bu okuyucuyu sadece siz kullanabilirsiniz. Herkesin kendi kitapları, uygulamaları, notları ve kilidi olsun diye insanlar ekleyin."
@@ -1734,7 +1740,7 @@ msgid "Delete the original file?"
 msgstr "Orijinal dosyayı silmek ister misiniz?"
 
 msgid "Keep"
-msgstr "Tut"
+msgstr "Sakla"
 
 msgid "It contains the secret key of your VPN. GlyphexOS has its own copy now."
 msgstr "Bu dosya, VPN'nizin gizli anahtarını içerir. GlyphexOS artık kendi kopyasına sahiptir."
@@ -1755,7 +1761,7 @@ msgid "Add a VPN"
 msgstr "Bir VPN ekleyin"
 
 msgid "WireGuard files (.conf)"
-msgstr "WireGuard dosyaları ("
+msgstr "WireGuard dosyaları (.conf)"
 
 msgid "Connected"
 msgstr "Bağlı"
@@ -1830,7 +1836,7 @@ msgid "How"
 msgstr "Nasıl"
 
 msgid "Connect by itself"
-msgstr "Kendi kendine bağlanır"
+msgstr "Kendiliğinden bağlan"
 
 msgid "When a chosen app opens; off again a few minutes after it closes"
 msgstr "Seçilmiş bir uygulama açıldığında; kapatıldıktan birkaç dakika sonra tekrar kapatılabilir"
@@ -1866,7 +1872,7 @@ msgid "The saved password is deleted and this Kobo stops connecting to it by its
 msgstr "Depolanmış parola silinir ve bu Kobo kendiliğinden ona bağlanmayı durdurur."
 
 msgid "Forget"
-msgstr "Unut gitsin"
+msgstr "Unut"
 
 msgid "“%s” forgotten"
 msgstr "“%s” unutuldu"
@@ -1900,12 +1906,6 @@ msgstr "Yeniden dene"
 
 msgid "The connection failed."
 msgstr "Bağlantı başarısız oldu."
-
-msgid "Connected%s"
-msgstr "%s bağlandı"
-
-msgid "Connecting…%s"
-msgstr "Bağlanıyor…%s"
 
 msgid "Could not connect: %s"
 msgstr "Bağlantı sağlanamadı: %s"
@@ -1950,10 +1950,10 @@ msgid "Move closer to your router, then tap “Scan again”. Networks on 5 GHz 
 msgstr "Routerinize daha yakından yaklaşın, sonra “Tekrar tara”ya dokunun. Sadece 5 GHz'de çalışan ağlar bu Kobo için görünmez."
 
 msgid "Scanning…"
-msgstr "Tarama…"
+msgstr "Ağlar aranıyor…"
 
 msgid "Scan again"
-msgstr "Tekrar tara"
+msgstr "Yeniden ara"
 
 msgid "Hidden network…"
 msgstr "Gizli ağ…"
@@ -2015,10 +2015,10 @@ msgid "the series"
 msgstr "seri"
 
 msgid "Read next"
-msgstr "Sıradaki bölümü okuyun"
+msgstr "Sonrakini oku"
 
 msgid "Stay here"
-msgstr "Burada kalın"
+msgstr "Burada kal"
 
 msgid "The end"
 msgstr "Sonuç"
@@ -2036,19 +2036,19 @@ msgid "Remove bookmark"
 msgstr "İpucu sil"
 
 msgid "Tight"
-msgstr "Sıkıştır"
+msgstr "Sıkı"
 
 msgid "Compact"
-msgstr "Kompakt"
+msgstr "Sıkı"
 
 msgid "Relaxed"
-msgstr "Gevşek"
+msgstr "Ferah"
 
 msgid "Loose"
-msgstr "Gevşe"
+msgstr "Geniş"
 
 msgid "Double"
-msgstr "İkili"
+msgstr "Çift"
 
 msgid "Light"
 msgstr "Açık"
@@ -2057,13 +2057,13 @@ msgid "Dark"
 msgstr "Koyu"
 
 msgid "Darkest"
-msgstr "En karanlık"
+msgstr "En koyu"
 
 msgid "Size"
 msgstr "Boyut"
 
 msgid "%s pt"
-msgstr "%s için"
+msgstr "%s pt"
 
 msgid "Darkness"
 msgstr "Karanlık"
@@ -2072,13 +2072,13 @@ msgid "Line spacing"
 msgstr "Satır aralığı"
 
 msgid "Justify"
-msgstr "Açıkla"
+msgstr "İki yana yasla"
 
 msgid "Hyphenation"
 msgstr "İptal"
 
 msgid "Publisher styles"
-msgstr "Yayıncı tarzları"
+msgstr "Yayıncının biçimi"
 
 msgid "Dark mode"
 msgstr "Karanlık mod"
@@ -2099,7 +2099,7 @@ msgid "Flash every page (no ghosting)"
 msgstr "Her sayfa flash (hayalet görüntüsü yok)"
 
 msgid "Trim white margins"
-msgstr "Beyaz kenarları kesin"
+msgstr "Beyaz kenarları kırp"
 
 msgid "Page %d of %d  ·  %d%%"
 msgstr "Sayfa %d / %d  ·  %d%%"
@@ -2111,7 +2111,7 @@ msgid "Contents"
 msgstr "İçindekiler"
 
 msgid "View"
-msgstr "Manzara"
+msgstr "Görünüm"
 
 msgid "Look up"
 msgstr "Sözlükte ara"
@@ -2182,11 +2182,11 @@ msgstr "Sıradaki (%s/%s)"
 msgid "Not found"
 msgstr "Bulunamadı"
 
-msgid "“%s” is not in %s.%s"
-msgstr ""
+msgid "“%s” is not in %s."
+msgstr "“%s” şurada yok: %s."
 
 msgid "your dictionaries"
-msgstr "sözlüklerinizi"
+msgstr "sözlükleriniz"
 
 msgid ""
 "\n"
@@ -2245,7 +2245,7 @@ msgid "Drag, or tap another word, to select more"
 msgstr "Daha fazlasını seçmek için başka bir kelimeyi çekin veya dokun"
 
 msgid "%d words · drag or tap a word to change the end"
-msgstr ""
+msgstr "%d sözcük · sonunu değiştirmek için bir sözcüğü sürükleyin veya dokunun"
 
 msgid "Highlighted"
 msgstr "İfade edilmiş"
@@ -2257,19 +2257,19 @@ msgid "Saved to favourites"
 msgstr "Favorilere kaydedildi"
 
 msgid "Favourite highlight"
-msgstr "En sevdiğim"
+msgstr "En sevilen vurgu"
 
 msgid "Edit note"
 msgstr "Not düzenleyebilirsiniz"
 
 msgid "Unfavourite"
-msgstr "Sevmiyorum"
+msgstr "Sık kullanılanlardan çıkar"
 
 msgid "Starred"
 msgstr "Yıldızlı"
 
 msgid "Unstarred"
-msgstr "Yıldızsız"
+msgstr "Yıldız kaldırıldı"
 
 msgid "Highlight removed"
 msgstr "İyileştirme kaldırıldı"
@@ -2286,8 +2286,8 @@ msgstr "Bu kitapta henüz hiçbir şey kaydedilmedi. Bir kelimeyi işaretlemek i
 msgid "Favourite chapter: %s"
 msgstr "En sevdiğim bölüm: %s"
 
-msgid "%s note%s"
-msgstr "%s not%s"
+msgid "%s note"
+msgstr "%s not"
 
 msgid "Favourite · "
 msgstr "Favori · "
@@ -2311,40 +2311,82 @@ msgid "A thin line under the text of every page. The menu covers it while it is 
 msgstr "Her sayfanın metninin altında ince bir çizgi. Açıldığı sürece menü onu örtmektedir."
 
 msgid "Left"
-msgstr "Sola"
+msgstr "Sol"
 
-msgid "none=Nothing | clock=Time | battery=Battery icon | battery_pct=Battery icon and % | clock_battery=Time and battery | book_pct=Percent read | book_pages=Page 12 of 340 | book_pages_pct=Page 12 of 340 · 4% | chapter_left=Pages left in chapter | time_chapter=Time left in chapter | time_book=Time left in book | chapter_pages=Page 3 of 18 in chapter | chapter_title=Chapter title | book_title=Book title | wifi=Wi-Fi icon | light=Front light level"
-msgstr "none=Hiçbir şey"
+msgid "Time"
+msgstr "Saat"
+
+msgid "Battery icon"
+msgstr "Pil simgesi"
+
+msgid "Battery icon and %"
+msgstr "Pil simgesi ve %"
+
+msgid "Time and battery"
+msgstr "Saat ve pil"
+
+msgid "Percent read"
+msgstr "Okunan yüzde"
+
+msgid "Page 12 of 340"
+msgstr "Sayfa 12 / 340"
+
+msgid "Page 12 of 340 · 4%"
+msgstr "Sayfa 12 / 340 · %4"
+
+msgid "Pages left in chapter"
+msgstr "Bölümde kalan sayfa"
+
+msgid "Time left in chapter"
+msgstr "Bölümde kalan süre"
+
+msgid "Time left in book"
+msgstr "Kitapta kalan süre"
+
+msgid "Page 3 of 18 in chapter"
+msgstr "Bölümde sayfa 3 / 18"
+
+msgid "Chapter title"
+msgstr "Bölüm adı"
+
+msgid "Book title"
+msgstr "Kitap adı"
+
+msgid "Wi-Fi icon"
+msgstr "Wi-Fi simgesi"
+
+msgid "Front light level"
+msgstr "Ön ışık düzeyi"
 
 msgid "Middle"
 msgstr "Orta"
 
 msgid "Right"
-msgstr "Doğru"
+msgstr "Sağ"
 
 msgid "Top of the page"
 msgstr "Sayfanın üst kısmı"
 
-msgid "none=Nothing | chapter_title=Chapter title | book_title=Book title | time_book=Time left in book | clock=Time | book_pct=Percent read | clock_battery=Time and battery"
-msgstr "none=Hiçbir şey"
-
 msgid "Text size"
 msgstr "Metin boyutu"
 
-msgid "small=Small | normal=Normal | large=Large"
-msgstr "small=Küçük"
-
 msgid "Turning pages"
-msgstr "Sayfaları çeviriyorum"
+msgstr "Sayfa çevirme"
 
 msgid "Highlights & notes"
 msgstr "Önemli noktalar ve notlar"
 
 msgid "Highlight style"
-msgstr "Stili vurgulayın"
+msgstr "Vurgu biçimi"
 
-msgid "gray=Gray background | underline=Underline | box=Box around the text"
-msgstr "gray=Gri arka plan"
+msgid "Gray background"
+msgstr "Gri arka plan"
+
+msgid "Underline"
+msgstr "Altı çizili"
+
+msgid "Box around the text"
+msgstr "Metnin çevresinde çerçeve"
 
 msgid "Mark notes in the text"
 msgstr "Mark"
@@ -2373,9 +2415,6 @@ msgstr "Okuma zamanlayıcısının ilk olarak sunduğu şey (Okurken menüde Zam
 msgid "The picture on the banner that tells you the time is up."
 msgstr "Bander üzerindeki resim size zamanın dolduğunu söylüyor."
 
-msgid "cat=Sleepy cat | moon=Moon and stars | tea=Cup of tea | worm=Bookworm | sun=Sunny day | plain=Plain"
-msgstr "cat=Uykusuz kedi"
-
 msgid "The big words on the banner."
 msgstr "Bayrağın üzerindeki büyük kelimeler."
 
@@ -2395,7 +2434,7 @@ msgid "Cup of tea"
 msgstr "Bir fincan çay"
 
 msgid "Bookworm"
-msgstr "Kitap kurtları"
+msgstr "Kitap kurdu"
 
 msgid "Sunny day"
 msgstr "Güneşli bir gün"
@@ -2427,25 +2466,25 @@ msgid "5 more minutes"
 msgstr "5 dakika daha"
 
 msgid "Reading timer: %s"
-msgstr "Okuma zamanlayıcı: %s"
+msgstr "Okuma zamanlayıcısı: %s"
 
 msgid "Reading timer stopped"
 msgstr "Okuma zamanlayıcısı durdu"
 
 msgid "Reading timer"
-msgstr "Okuma zamanlayıcı"
+msgstr "Okuma zamanlayıcısı"
 
 msgid "Running"
-msgstr "Koşuyorum"
+msgstr "Çalışıyor"
 
 msgid "Read for"
-msgstr "Oku"
+msgstr "Okuma süresi"
 
 msgid "When the time is up a banner covers the page until you close it. The timer stops when you close the book or the Kobo goes to sleep."
 msgstr "Zaman dolduğunda, kapatıncaya kadar sayfayı bir banner kaplar. Kitap kapatıldıktan veya Kobo'nun uyku moduna girdiğinde saat durur."
 
 msgid "Banner"
-msgstr "Banner"
+msgstr "Afiş"
 
 msgid "Message"
 msgstr "Mesaj"
@@ -2466,10 +2505,10 @@ msgid "Empty: how long you read"
 msgstr "Boş: ne kadar uzun okudun"
 
 msgid "Stop timer"
-msgstr "Saati durdur"
+msgstr "Zamanlayıcıyı durdur"
 
 msgid "Preview banner"
-msgstr "Önizleme banneri"
+msgstr "Bildirimi önizle"
 
 msgid "Restart"
 msgstr "Yeniden başlat"
@@ -2495,8 +2534,8 @@ msgstr "Şarjlar arasındaki en uzun süre"
 msgid "Welcome to GlyphexOS"
 msgstr "GlyphexOS'a hoş geldiniz"
 
-msgid "First, the front light. It is on so you can see what you are doing; switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
-msgstr "Önce ön ışık. Ne yaptığınızı görebilmeniz için açıktır; oda aydınlıksa onu kapatınız. Ekranın üst kısmındaki güneş ile bunu her zaman değiştirebilirsiniz."
+msgid "How bright and how warm should the front light be? Switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
+msgstr "Işık ne kadar parlak ve ne kadar sıcak olsun? Oda aydınlıksa kapatın. Ekranın üstündeki güneşle istediğiniz zaman değiştirebilirsiniz."
 
 msgid "Colour"
 msgstr "Renk"
@@ -2508,7 +2547,7 @@ msgid "Warm (amber)"
 msgstr "Sıcak (amber)"
 
 msgid "What is your name?"
-msgstr "- Adın ne?"
+msgstr "Adınız nedir?"
 
 msgid "It is shown on the lock screen and in your settings. Your books, notes and apps are kept in a folder named after you, which you see when you copy books from a computer."
 msgstr "Bu, kilit ekranında ve ayarlarınızda gösterilir. Kitaplarınız, notlarınız ve uygulamalarınız bilgisayardan kitaplar kopyaladığınızda göreceğiniz adınıza ait bir klasörde saklanır."
@@ -2526,7 +2565,7 @@ msgid "Folder name"
 msgstr "Dizin adı"
 
 msgid "reader"
-msgstr "okuyucu"
+msgstr "okur"
 
 msgid "Small letters and digits; '.', '-' and '_' too. No spaces."
 msgstr "Küçük harfler ve rakamlar; '.', '-' ve '_' da dahil. Boşluk yok."
@@ -2553,7 +2592,7 @@ msgid "Anyone can open the reader"
 msgstr "Herkes okuyucuyu açabilir"
 
 msgid "  ·  set"
-msgstr ""
+msgstr "  ·  ayarlandı"
 
 msgid "Digits on a round number pad, quick to type"
 msgstr "Yuvarlak bir sayı tuşu üzerindeki rakamlar, hızlı yazmak için"
@@ -2583,7 +2622,7 @@ msgid "A short PIN can be guessed by a computer that has the card. Use 6 or more
 msgstr "Kısa bir PIN, kartı taşıyan bilgisayar tarafından tahmin edilebilir. Güçlü bir koruma için 6 veya daha fazla rakamlı ya da şifre kullanın."
 
 msgid "Where are you?"
-msgstr "Neredesin?"
+msgstr "Neredesiniz?"
 
 msgid "The clock, reading statistics and alarms follow your time zone."
 msgstr "Saat, okuma istatistikleri ve alarmlar zaman bölgesinize göre ayarlanır."
@@ -2637,7 +2676,7 @@ msgid "Name: %s  (folder /home/%s)"
 msgstr "Adı: %s  (/home/%s dizini)"
 
 msgid "Lock: %s"
-msgstr "Lock: %s"
+msgstr "Kilit: %s"
 
 msgid "none"
 msgstr "hiç"
@@ -2655,7 +2694,7 @@ msgid "connected"
 msgstr "bağlandı"
 
 msgid "not connected yet"
-msgstr "henüz bağlanmamış"
+msgstr "henüz bağlı değil"
 
 msgid "Ready"
 msgstr "Hazır"
@@ -2679,16 +2718,30 @@ msgid "Offline: showing the apps from last time"
 msgstr "Kablosuz: son kullandığınız uygulamaları gösterir"
 
 msgid "not reachable"
-msgstr "ulaşılamaz"
+msgstr "ulaşılamıyor"
 
 msgid "Could not load the apps: %s"
 msgstr "Uygulama yüklenemedi: %s"
 
+msgid "Waiting"
+msgstr "Bekliyor"
+
+msgid "The apps could not be installed"
+msgstr "Uygulamalar yüklenemedi"
+
 msgid "%s is installed"
 msgstr "%s yüklendi"
 
-msgid "Could not install %s"
-msgstr "%s yüklenemedi"
+msgid "%s app installed"
+msgid_plural "%s apps installed"
+msgstr[0] "%s uygulama yüklenmiştir"
+msgstr[1] "%s uygulama yüklenmiştir"
+
+msgid "Not installed: %s"
+msgstr "Yüklenmedi: %s"
+
+msgid "the download failed"
+msgstr "indirme başarısız oldu"
 
 msgid "Install from “%s”?"
 msgstr "“%s”den Kurulum Yapılır mı?"
@@ -2708,28 +2761,79 @@ msgstr "%s'in bu sürümü için GlyphexOS %s veya daha yeni bir sürüm gerekiy
 msgid "with API level %s"
 msgstr "aPI seviyesi %s"
 
-msgid "%s needs %s: installing it too"
-msgstr "%s'in %s'ye ihtiyacı var: onu da kuruluyorum"
+msgid "needs a newer GlyphexOS"
+msgstr "daha yeni bir GlyphexOS'a ihtiyacı var"
 
-msgid "%s was updated to %s"
-msgstr "%s, %s'ye güncellendi"
+msgid "Waiting  ·  needed by %s"
+msgstr "Bekliyor  ·  %s için gerekli"
 
-msgid "From version %s."
-msgstr "%s sürümünden."
+msgid "Downloading  ·  %s of %s"
+msgstr "İndiriliyor  ·  %s / %s"
 
-msgid "%s app installed"
-msgid_plural "%s apps installed"
-msgstr[0] "%s uygulama yüklenmiştir"
-msgstr[1] "%s uygulama yüklenmiştir"
+msgid "Updated from %s to %s"
+msgstr "%s sürümünden %s sürümüne güncellendi"
 
-msgid "Waiting"
-msgstr "Bekliyor"
+msgid "Installed  ·  version %s"
+msgstr "Yüklendi  ·  sürüm %s"
+
+msgid "Stopped"
+msgstr "Durduruldu"
+
+msgid "What's new in %s"
+msgstr "%s'de yeni ne var"
+
+msgid "Could not install %s"
+msgstr "%s yüklenemedi"
+
+msgid "Installing %s"
+msgstr "%s yükleniyor"
+
+msgid "Installing %s of %s"
+msgstr "Yükleniyor: %s / %s"
+
+msgid "%s app was not installed"
+msgid_plural "%s apps were not installed"
+msgstr[0] "%s uygulama yüklenmedi"
+msgstr[1] "%s uygulama yüklenmedi"
+
+msgid "All done"
+msgstr "Tamam"
+
+msgid "Stop all"
+msgstr "Tümünü durdur"
+
+msgid "Stop"
+msgstr "Durdur"
+
+msgid "Apps are being installed"
+msgstr "Uygulamalar yükleniyor"
+
+msgid "Too many apps run in the background for the App Store to go on there. Closing it now stops the installation."
+msgstr "Arka planda çok fazla uygulama çalıştığı için App Store orada devam edemiyor. Şimdi kapatmak yüklemeyi durdurur."
+
+msgid "Stop and close"
+msgstr "Durdur ve kapat"
 
 msgid "The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you install it again, or delete it too."
 msgstr "Uygulama bu Kobo'dan kaldırıldı. Yeniden yükleme durumunda verilerini (indirmeler, ayarlamalar, sohbetler) koruyabilir veya aynı zamanda silebilirsiniz."
 
 msgid "Remove app"
 msgstr "Uygulamayı kaldırın"
+
+msgid "Loading…"
+msgstr "Yükleniyor…"
+
+msgid "Could not load it: %s"
+msgstr "Yüklenemedi: %s"
+
+msgid "installed"
+msgstr "kurulu"
+
+msgid "Nothing is written here yet."
+msgstr "Burada henüz bir şey yazmıyor."
+
+msgid "What changed"
+msgstr "Neler değişti"
 
 msgid "From %s"
 msgstr "%s tarafından"
@@ -2738,10 +2842,7 @@ msgid "“%s” (not from GlyphexOS)"
 msgstr "“%s” (GlyphexOS'tan değil)"
 
 msgid "Uses"
-msgstr "Kullanımlar"
-
-msgid "What's new in %s"
-msgstr "%s'de yeni ne var"
+msgstr "Kullandıkları"
 
 msgid "Part of GlyphexOS: it is updated with the system and cannot be removed."
 msgstr "GlyphexOS'un bir parçasıdır: sistemle birlikte güncellenir ve kaldırılamaz."
@@ -2752,20 +2853,23 @@ msgstr "Al  ·  %s"
 msgid "Update"
 msgstr "Güncelle"
 
-msgid "Installing…"
-msgstr "Kuruluyor…"
+msgid "Waiting…"
+msgstr "Bekliyor…"
+
+msgid "Installing… %s%%"
+msgstr "Yükleniyor… %s%%"
+
+msgid "All versions"
+msgstr "Tüm sürümler"
 
 msgid "Get"
 msgstr "Al"
 
 msgid "Built in"
-msgstr "İçe inşa edilmiş"
+msgstr "Yerleşik"
 
 msgid "  ·  %s available"
 msgstr "  ·  %s mevcut"
-
-msgid "needs a newer GlyphexOS"
-msgstr "daha yeni bir GlyphexOS'a ihtiyacı var"
 
 msgid "Not reachable: %s"
 msgstr "Ulaşılamaz: %s"
@@ -2786,7 +2890,7 @@ msgid "Refresh"
 msgstr "Yenile"
 
 msgid "Refreshing…"
-msgstr "Tertemiz…"
+msgstr "Yenileniyor…"
 
 msgid "About this source"
 msgstr "Bu kaynak hakkında"
@@ -2816,13 +2920,13 @@ msgid "This source is already in the list"
 msgstr "Bu kaynak zaten listede"
 
 msgid "Reading %sindex.ini…"
-msgstr "%sindex"
+msgstr "%sindex.ini okunuyor…"
 
 msgid "Not an app repository"
 msgstr "Bir uygulama deposu değil"
 
 msgid "Could not read %sindex.ini: %s"
-msgstr "%sindex %s"
+msgstr "%sindex.ini okunamadı: %s"
 
 msgid "No apps found"
 msgstr "Uygulama bulunamamıştır"
@@ -2858,7 +2962,7 @@ msgid "Writing"
 msgstr "Yazma"
 
 msgid "Drawing"
-msgstr "Çizmek"
+msgstr "Çizim"
 
 msgid "Games"
 msgstr "Oyunlar"
@@ -2917,6 +3021,12 @@ msgid "Install %s app"
 msgid_plural "Install %s apps"
 msgstr[0] "%s uygulama yükleyin"
 msgstr[1] "%s uygulama yükleyin"
+
+msgid "Installing %s  ·  %s of %s"
+msgstr "%s yükleniyor  ·  %s / %s"
+
+msgid "These updates need a newer GlyphexOS (Settings > Updates)."
+msgstr "Bu güncellemeler daha yeni bir GlyphexOS gerektiriyor (Ayarlar > Güncellemeler)."
 
 msgid "Already installed"
 msgstr "Çoktan yüklendi"
@@ -3192,7 +3302,7 @@ msgid "Weather"
 msgstr "Hava durumu"
 
 msgid "Food"
-msgstr "Yemek"
+msgstr "Yiyecek"
 
 msgid "Activities"
 msgstr "Etkinlikler"
@@ -3324,7 +3434,7 @@ msgid "Read %d minutes every day"
 msgstr "Her gün %d dakika okuyun"
 
 msgid "%.1f hours"
-msgstr ""
+msgstr "%.1f saat"
 
 msgid " book"
 msgstr " kitap"
@@ -3336,7 +3446,7 @@ msgid "Done for today: %s minutes."
 msgstr "Bugün için bitti: %s dakika."
 
 msgid "%d of %d minutes today: %d to go."
-msgstr ""
+msgstr "Bugün %d / %d dakika: %d dakika kaldı."
 
 msgid "Met on %d of %d days this year (%d this week)."
 msgstr "Bu yıl %2$d günün %1$d'sinde (bu hafta %3$d) buluştuk."
@@ -3384,7 +3494,7 @@ msgid "A book takes you about %s, so that is %s a day. Over the last 30 days you
 msgstr "Bir kitap size yaklaşık %s zaman alır, yani bu günde %s. Son 30 gün içinde günde %s okudunuz%s"
 
 msgid " - enough."
-msgstr " - Yeter."
+msgstr ": yeterli."
 
 msgid " - a little more is needed."
 msgstr " - biraz daha fazlası gerekir."
@@ -3393,13 +3503,13 @@ msgid "%s pages to go: %d a day (%d a week)."
 msgstr "Geriye %s sayfa: Günde %d (haftada %d)."
 
 msgid "%.1f hours to go: %s a day."
-msgstr ""
+msgstr "%.1f saat kaldı: günde %s."
 
 msgid "At your pace so far you would end at %s (%d%% of the goal)."
 msgstr "Şu ana kadarki hızınızla %s (hedefin %%%d'ü) ile bitirirsiniz."
 
 msgid "%d d %d h %02d min"
-msgstr ""
+msgstr "%d g %d sa %02d dk"
 
 msgid "%d h %02d min %02d s"
 msgstr "%d saat %02d dakika %02d saniye"
@@ -3414,10 +3524,10 @@ msgid "%d min"
 msgstr "%d dk"
 
 msgid "%.1f MB"
-msgstr ""
+msgstr "%.1f MB"
 
 msgid "%.0f KB"
-msgstr ""
+msgstr "%.0f KB"
 
 msgid "AM"
 msgstr "AM"
@@ -3440,7 +3550,7 @@ msgid "%s  ·  day %d of the year"
 msgstr "%s  ·  yılın %d"
 
 msgid "Nothing planned"
-msgstr "Planlanmış bir şey yok"
+msgstr "Planlanan bir şey yok"
 
 msgid "All day"
 msgstr "Tüm gün"
@@ -3452,7 +3562,7 @@ msgid "Today"
 msgstr "Bugün"
 
 msgid "Open the calendar"
-msgstr "Takvimi açın"
+msgstr "Takvimi aç"
 
 msgid "Get the Calendar app"
 msgstr "Takvim uygulamasını indirin"
@@ -3461,10 +3571,10 @@ msgid "This picture cannot be shown."
 msgstr "Bu resim gösterilemez."
 
 msgid "No picture"
-msgstr "Fotoğraf yok"
+msgstr "Resim yok"
 
 msgid "Fit"
-msgstr "Uygun"
+msgstr "Sığdır"
 
 msgid "Saved"
 msgstr "Kaydedildi"
@@ -3503,13 +3613,13 @@ msgid "First picture"
 msgstr "İlk resim"
 
 msgid "Save to Pictures"
-msgstr "Resimlere Kaydet"
+msgstr "Resimler'e kaydet"
 
 msgid "Turn right"
-msgstr "Sağa dön"
+msgstr "Sağa döndür"
 
 msgid "Turn left"
-msgstr "Sola dön"
+msgstr "Sola döndür"
 
 msgid "Fit to screen"
 msgstr "Ekrana uygun"
@@ -3527,7 +3637,7 @@ msgid "Cannot open %s"
 msgstr "%s açılamadı"
 
 msgid "%s keeps stopping"
-msgstr "%s durmadan duruyor"
+msgstr "%s sürekli duruyor"
 
 msgid ""
 "%s stopped working the last %s times it was used%s\n"
@@ -3682,8 +3792,8 @@ msgstr "Bağlanmadı"
 msgid "Choose a network below."
 msgstr "Aşağıda bir ağ seçin."
 
-msgid "None of your saved networks is in range.%s"
-msgstr ""
+msgid "None of your saved networks is in range."
+msgstr "Kayıtlı ağlarınızdan hiçbiri kapsama alanında değil."
 
 msgid "Wi-Fi could not start: %s"
 msgstr "Wi-Fi başlatılamadı: %s"
@@ -3764,31 +3874,31 @@ msgid "If it only sleeps"
 msgstr "Eğer sadece uyuyorsa"
 
 msgid "about %s"
-msgstr "%s hakkında"
+msgstr "yaklaşık %s"
 
 msgid "Reading uses"
-msgstr "Okuma kullanımları"
+msgstr "Okurken harcanan"
 
 msgid "%.1f %% an hour"
-msgstr ""
+msgstr "saatte %.1f %%"
 
 msgid "Battery condition"
-msgstr "Batarya durumu"
+msgstr "Pil durumu"
 
 msgid "good"
-msgstr "güzel"
+msgstr "iyi"
 
 msgid "a little worn"
 msgstr "biraz kullanılmış"
 
 msgid "worn"
-msgstr "giyilmiş"
+msgstr "yıpranmış"
 
 msgid "It still holds"
-msgstr "Hâlâ geçerli"
+msgstr "Kalan kapasite"
 
 msgid "%d %% of what it did when new"
-msgstr ""
+msgstr "yeni olduğu hâlin %d %%'i"
 
 msgid "known after a few charges"
 msgstr "birkaç suçlamadan sonra bilinen"
@@ -3797,13 +3907,13 @@ msgid "%d %%"
 msgstr "%d %%"
 
 msgid "Charge up to"
-msgstr "En fazla"
+msgstr "Şarj sınırı"
 
 msgid "80 %, lasts longer"
 msgstr "%80, daha uzun sürer"
 
 msgid "100 %"
-msgstr ""
+msgstr "100 %"
 
 msgid "Front light"
 msgstr "Ön ışık"
@@ -3833,7 +3943,7 @@ msgid "User"
 msgstr "Kullanıcı"
 
 msgid "Reader"
-msgstr "Okuyucu"
+msgstr "Okur"
 
 msgid "Switch user"
 msgstr "Kullanıcı değiştir"
@@ -3842,7 +3952,7 @@ msgid "Lock now"
 msgstr "Şimdi kilitle"
 
 msgid "Change picture"
-msgstr "Resim değiştir"
+msgstr "Resmi değiştir"
 
 msgid "Add a picture"
 msgstr "Bir resim ekleyin"
@@ -3917,7 +4027,7 @@ msgid "No emoji on this system"
 msgstr "Bu sistemde emoji yok"
 
 msgid "Recent"
-msgstr "Son kullanılanlar"
+msgstr "Son açılanlar"
 
 msgid "Emoji"
 msgstr "Emoji"
@@ -3950,7 +4060,7 @@ msgid "Hide"
 msgstr "Gizle"
 
 msgid "Please type something first"
-msgstr "Lütfen önce bir şeyler yazın"
+msgstr "Önce bir şey yazın"
 
 msgid "GlyphexOS %s."
 msgstr "GlyphexOS %s."
@@ -4007,7 +4117,7 @@ msgid "Could not write the file."
 msgstr "Dosya yazılamadı."
 
 msgid "The clock is not set yet; the VPN needs the right time."
-msgstr "Saat henüz ayarlanmamıştır; VPN'nin doğru saatine ihtiyacı vardır."
+msgstr "Saat henüz ayarlı değil; VPN doğru saate gerek duyar."
 
 msgid "The VPN server %s was not found."
 msgstr "%s VPN sunucusu bulunamamıştır."
@@ -4088,7 +4198,7 @@ msgid "Software and hardware information"
 msgstr "Yazılım ve donanım bilgisi"
 
 msgid "Full"
-msgstr "Tam"
+msgstr "Dolu"
 
 msgid "Charging"
 msgstr "Şarj oluyor"
@@ -4103,13 +4213,13 @@ msgid "Not plugged in"
 msgstr "Takılı değil"
 
 msgid "Not known yet: it shows after a few charges (%d %% done)"
-msgstr ""
+msgstr "Henüz bilinmiyor: birkaç şarjdan sonra gösterilir (%d %% tamam)"
 
 msgid "Good"
 msgstr "İyi"
 
 msgid "A little worn"
-msgstr "Biraz kullanılmış"
+msgstr "Biraz yıpranmış"
 
 msgid "Worn: it holds much less than when new"
 msgstr "Kullanılmış: yeni olduğundan çok daha az yer tutar"
@@ -4214,7 +4324,7 @@ msgid "No size limit"
 msgstr "Boyut sınırı yok"
 
 msgid "Only this start"
-msgstr "Sadece bu başlangıç"
+msgstr "Yalnızca bu açılış"
 
 msgid "The last 2 starts"
 msgstr "Son 2 start"
@@ -4238,7 +4348,7 @@ msgid "Any number (size limit only)"
 msgstr "Herhangi bir sayı (yalnızca boyut sınırı)"
 
 msgid "Forever (recommended)"
-msgstr "Sonsuza dek (önerilir)"
+msgstr "Süresiz (önerilen)"
 
 msgid "2 years"
 msgstr "2 yıl"
@@ -4292,7 +4402,7 @@ msgid "Wide"
 msgstr "Geniş"
 
 msgid "Tap left/right edge"
-msgstr "Sol/sağ kenarını dokun"
+msgstr "Sol/sağ kenara dokunma"
 
 msgid "Tap anywhere, left half goes back"
 msgstr "Herhangi bir yere dokunduğunuzda, sol yarısı geri gider"
@@ -4385,7 +4495,7 @@ msgid "Kinder to the battery: it stays good for more years"
 msgstr "Batarya için daha iyi: daha uzun yıllar iyi kalır"
 
 msgid "Start immediately"
-msgstr "Derhal başla"
+msgstr "Hemen başlat"
 
 msgid "2 seconds"
 msgstr "2 saniye"
@@ -4475,7 +4585,7 @@ msgid "Important and urgent only"
 msgstr "Sadece önemli ve acil durumlar için"
 
 msgid "Urgent only"
-msgstr "Sadece acil durumlar için"
+msgstr "Yalnızca acil olanlar"
 
 msgid "Emergencies, such as a release to avoid"
 msgstr "Acil durumlar, örneğin serbest bırakılmak gibi"
@@ -4487,10 +4597,10 @@ msgid "Front light level. Low values are very dim for reading in the dark."
 msgstr "Ön ışık seviyesi. Düşük değerler karanlıkta okuma için çok soluk olur."
 
 msgid "0 % is cool white, 100 % is warm amber light (easier on the eyes at night)."
-msgstr ""
+msgstr "0 % soğuk beyaz, 100 % sıcak kehribar ışıktır (gece gözleri daha az yorar)."
 
 msgid "Full page refresh"
-msgstr "Sayfayı tamamen yenile"
+msgstr "Sayfayı tümüyle yenile"
 
 msgid "How often the screen flashes to remove ghosting (Kobo's default is every 6 pages)."
 msgstr "Ekran görüntülerini kaldırmak için ekranın ne sıklıkla parıldaması (Kobo'nun varsayımı her 6 sayfada bir)."
@@ -4526,7 +4636,7 @@ msgid "Size of book text in points."
 msgstr "Kitap metninin boyutları noktalarda gösterilmiştir."
 
 msgid "Font darkness"
-msgstr "Yazı tipi karanlığı"
+msgstr "Yazı kalınlığı"
 
 msgid "Makes thin letters heavier and blacker on E Ink."
 msgstr "E Ink üzerinde ince harfleri daha ağır ve siyah yapar."
@@ -4538,7 +4648,7 @@ msgid "Space around the text."
 msgstr "Metin etrafında boşluk."
 
 msgid "Justify text"
-msgstr "Metin doğrultusuna göre düzelt"
+msgstr "Metni iki yana yasla"
 
 msgid "Align both edges of paragraphs."
 msgstr "Parçaların her iki kenarını da doğrula."
@@ -4550,7 +4660,7 @@ msgid "Use the book's own alignment, indents and spacing. Turn off for plain, un
 msgstr "Kitaptaki doğrulama, içe aktarma ve aralıklara uyunuz. Sade, eşit metin için kapatın."
 
 msgid "Page turning"
-msgstr "Sayfa dönüyor"
+msgstr "Sayfa çevirme"
 
 msgid "How to turn pages. The middle of the screen always opens the menu."
 msgstr "Nasıl sayfa çevirirsin. Ekranın ortasındaki düğme her zaman menüyü açar."
@@ -4634,7 +4744,7 @@ msgid "MAC address"
 msgstr "MAC adresi"
 
 msgid "Traffic"
-msgstr "Trafik"
+msgstr "Veri trafiği"
 
 msgid "Address for your computer"
 msgstr "Bilgisayarınız için bir adres"
@@ -4697,7 +4807,7 @@ msgid "A battery that is not charged to the top wears out more slowly. Charge to
 msgstr "Tam olarak şarj edilmeyen bir pil daha yavaş tükenir. Bir yolculuktan önce %100'e kadar şarj edin."
 
 msgid "Go to sleep"
-msgstr "Git uyu"
+msgstr "Uyut"
 
 msgid "Sleep after this long without use. Press the power button to wake."
 msgstr "Bu kadar uzun bir süre sonra uyuyamadıysanız. Uyanmak için güç düğmesine basın."
@@ -4709,7 +4819,7 @@ msgid "Switch off completely after sleeping this long. Sleeping uses very little
 msgstr "Bu kadar uzun uyuduktan sonra tamamen kapat. Uyku modunda çok az pil kullanılır ve neredeyse boş bir pille okuyucu kendiliğinden kapanır."
 
 msgid "Sleep cover"
-msgstr "Uyku örtüsü"
+msgstr "Uyku kılıfı"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "Manyetik bir kapak kapatılınca uykuya girer ve açıldığında uyanır."
@@ -4727,13 +4837,13 @@ msgid "While sleeping, stop the processor and keep only the memory alive (weeks 
 msgstr "Uyku sırasında işlemciyi kapat ve sadece belleği canlı tut (haftalarca bekleme). Sadece uyandırma başarısız olursa kapat."
 
 msgid "Deep sleep depth"
-msgstr "Derin uyku derinliği"
+msgstr "Derin uyku düzeyi"
 
 msgid "If the reader ever fails to wake, GlyphexOS restarts it by itself and uses a lighter sleep until the next update."
 msgstr "Okuyucu uyanmayı başarırsa, GlyphexOS kendiliğinden yeniden başlar ve bir sonraki güncellemeye kadar daha hafif bir uyku modu kullanır."
 
 msgid "Status LED heartbeat"
-msgstr "Durum LED kalp atış hızı"
+msgstr "Durum LED'i yanıp sönsün"
 
 msgid "Blink the white LED every 3 s while running (diagnostics, costs a little battery)."
 msgstr "Çalışırken beyaz LED'i her 3 saniyede bir parıldatın (teşhis, biraz pil harcar)."
@@ -4748,7 +4858,7 @@ msgid "Current time"
 msgstr "Mevcut zaman"
 
 msgid "Show 13:00 instead of 1:00 PM."
-msgstr "1:00 PM → 13:00"
+msgstr "1:00 PM yerine 13:00 göster."
 
 msgid "First day of the week"
 msgstr "Haftanın ilk günü"
@@ -4780,8 +4890,8 @@ msgstr "Kullanıcı arayüzü başlatma sırasında başladı (/home/reader/Home
 msgid "Boot menu countdown"
 msgstr "Yükleme menüsünün geri sayımı"
 
-msgid "How long the boot menu waits before starting the home manager."
-msgstr "Başlatma menüsünün ev yöneticisini başlatmak için ne kadar beklemesi gerektiğini belirler."
+msgid "How long the boot menu waits before starting the home manager. Touch the screen while GlyphexOS starts to open it at any time."
+msgstr "Önyükleme menüsünün ana ekranı açmadan önce ne kadar bekleyeceği. GlyphexOS açılırken ekrana dokunarak menüyü istediğiniz zaman açabilirsiniz."
 
 msgid "Calibrate touch screen"
 msgstr "Dokunmatik ekranı kalibre edin"
@@ -4820,7 +4930,7 @@ msgid "Send a test notification"
 msgstr "Test bildirimi gönder"
 
 msgid "Shows how notifications look."
-msgstr "Uyarıların nasıl göründüğünü gösterir."
+msgstr "Bildirimlerin nasıl göründüğünü gösterir."
 
 msgid "Clipboard history"
 msgstr "Klipboard geçmişi"
@@ -4832,7 +4942,7 @@ msgid "Clipboard"
 msgstr "Pano"
 
 msgid "Entries to keep"
-msgstr "Kayıtları sakla"
+msgstr "Saklanacak öğe sayısı"
 
 msgid "Pinned entries are kept in addition."
 msgstr "Ek olarak, sabitlenen girdiler de saklanır."
@@ -4859,7 +4969,7 @@ msgid "A notification when free space drops under this."
 msgstr "Bu boş alan bu sınırın altına düştüğünde bir bildirim."
 
 msgid "Space"
-msgstr "Uzay"
+msgstr "Alan"
 
 msgid "Book covers, web pages and other files apps can make again. Nothing of yours is deleted."
 msgstr "Uygulamaların yeniden oluşturabileceği kitap kapakları, web sayfaları ve diğer dosyalar. Hiçbir şeyiniz silinmiyor."
@@ -4895,7 +5005,7 @@ msgid "Wallpaper picture"
 msgstr "Duvar kağıdı resmi"
 
 msgid "Wallpaper brightness"
-msgstr "Duvar kağıdı parlaklığı"
+msgstr "Duvar kâğıdı parlaklığı"
 
 msgid "Sleep screen text"
 msgstr "Uyku ekranı metin"
@@ -4904,7 +5014,7 @@ msgid "Power-off screen text"
 msgstr "Ekran menüsü"
 
 msgid "Restart screen text"
-msgstr "Ekran metnini yeniden başlat"
+msgstr "Yeniden başlatma ekranı metni"
 
 msgid "Lock screen text"
 msgstr "Ekranı kilitle"
@@ -4940,16 +5050,16 @@ msgid "With several users, the reader starts on a screen to choose (users withou
 msgstr "Birden fazla kullanıcı varsa, okuyucu seçmek için bir ekranda başlar (kilitsiz kullanıcılar adlarına dokunur)."
 
 msgid "Logs now"
-msgstr "Şimdi kaydediliyor"
+msgstr "Şu anki günlükler"
 
 msgid "Logs"
-msgstr "Loglar"
+msgstr "Günlükler"
 
 msgid "Keep logs up to"
 msgstr "Günlükleri güncel tut"
 
 msgid "All logs together. When they grow past this, the oldest are deleted, a little at a time."
-msgstr ""
+msgstr "Tüm günlükler birlikte. Bu sınırı aşınca en eskiler azar azar silinir."
 
 msgid "Keep the logs of"
 msgstr "Kayıtları tut"
@@ -4967,13 +5077,13 @@ msgid "Everything except the log of this start (which is needed if something goe
 msgstr "Bu başlatma log'u dışında her şey (eğer bir şeyler ters giderse artık gereklidir)."
 
 msgid "Keep reading statistics"
-msgstr "İstatistikleri okumaya devam edin"
+msgstr "Okuma istatistiği tut"
 
 msgid "Reading sessions older than this are removed from the statistics (calendar, streaks, time read). Your books' progress and finished marks are kept either way."
 msgstr "Bu süreden daha eski okuma oturumları istatistiklerden (takvim, çizgiler, okuma zamanı) çıkarılır. Her iki durumda da kitaplarınızın ilerlemesi ve bitirme notları korunur."
 
 msgid "Reading statistics"
-msgstr "İstatistikler okumak"
+msgstr "Okuma istatistikleri"
 
 msgid "Software"
 msgstr "Yazılım"
@@ -5036,13 +5146,13 @@ msgid "No automatic checks below this level, unless the reader is charging."
 msgstr "Okuyucu şarj olmadıysa, bu seviyenin altında otomatik kontrol yapılmaz."
 
 msgid "Check apps too"
-msgstr "Uygulamaları da kontrol et"
+msgstr "Uygulamaları da denetle"
 
 msgid "Apps, home managers and reading managers from the App Store's sources."
 msgstr "App Store'un kaynaklarından uygulamalar, ev yöneticileri ve okuma yöneticileri."
 
 msgid "What happens"
-msgstr "Ne olacak"
+msgstr "Ne olur"
 
 msgid "App updates"
 msgstr "Uygulama güncellemeleri"
@@ -5072,7 +5182,7 @@ msgid "Once, when the home screen appears after GlyphexOS was updated."
 msgstr "Bir kez, GlyphexOS güncellendikten sonra ana ekran göründüğünde."
 
 msgid "Notices"
-msgstr "İletişim"
+msgstr "Duyurular"
 
 msgid "Notices from GlyphexOS"
 msgstr "GlyphexOS'tan bildirimler"
@@ -5090,10 +5200,10 @@ msgid "Display"
 msgstr "Ekran"
 
 msgid "Memory"
-msgstr "Hafıza"
+msgstr "Bellek"
 
 msgid "Running for"
-msgstr "Koştu"
+msgstr "Çalışma süresi"
 
 msgid "Unique ID"
 msgstr "Benzersiz kimlik"
@@ -5203,6 +5313,9 @@ msgstr "Güncelleme dosyası bozuk. Tekrar indirin."
 msgid "Copying the new system…"
 msgstr "Yeni sistem kopyalanıyor…"
 
+msgid "Installing…"
+msgstr "Yükleniyor…"
+
 msgid "Update not finished"
 msgstr "Güncelleme tamamlanmadı"
 
@@ -5213,7 +5326,7 @@ msgid "GlyphexOS updated"
 msgstr "GlyphexOS güncellendi"
 
 msgid "Restarting…"
-msgstr "Yeniden başlatılıyor…"
+msgstr "Yeniden başlıyor…"
 
 msgid "Update failed"
 msgstr "Güncelleme başarısız oldu"
@@ -5225,7 +5338,7 @@ msgid "Your books, apps and settings were kept. Tap to see what is new."
 msgstr "Kitaplarınız, uygulamalarınız ve ayarlarınız korundu. Yeni neler olduğunu görmek için dokun."
 
 msgid "never"
-msgstr "asla"
+msgstr "hiçbir zaman"
 
 msgid "%lu min ago"
 msgstr "%lu dk"
@@ -5300,13 +5413,13 @@ msgid "Sleep"
 msgstr "Uyku"
 
 msgid "Too many wrong tries. Try again in %lu %s."
-msgstr ""
+msgstr "Çok fazla yanlış deneme. %lu %s sonra yeniden deneyin."
 
 msgid "min"
-msgstr "min"
+msgstr "dk"
 
 msgid "Opening your home…"
-msgstr "Evinizi açın…"
+msgstr "Klasörünüz açılıyor…"
 
 msgid "Checking…"
 msgstr "Değerlendiriliyor…"
@@ -5315,10 +5428,10 @@ msgid "%s %d %s before a pause."
 msgstr "%s %d %s bir moladan önce."
 
 msgid "try"
-msgstr "deneyin"
+msgstr "deneme"
 
 msgid "tries"
-msgstr "dener"
+msgstr "deneme"
 
 msgid "A PIN has at least %d digits"
 msgstr "Bir PIN en az %d rakamdan oluşur"
@@ -5351,7 +5464,7 @@ msgid "Tap Check now to look for a new GlyphexOS"
 msgstr "Yeni bir GlyphexOS aramak için Şimdi Kontrol Et'e dokunun"
 
 msgid "%d%%  (%lld of %lld MB)"
-msgstr ""
+msgstr "%d%%  (%lld / %lld MB)"
 
 msgid "The newest is GlyphexOS %s. It takes %d updates from here; each one is installed by itself, with a restart in between."
 msgstr "En yenisi GlyphexOS %s. Buradan %d güncelleme gerekiyor; her biri kendi başına kuruluyor, aralarında bir yeniden başlatma ile."

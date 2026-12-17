@@ -171,9 +171,9 @@ local function network_row(nw, st, w, m, M)
       local f, fs = ui.font(30, nw.connected or (here and st.state == "connecting")), ui.font(22)
       S.text_ellipsis(x, y + 22, nw.ssid, f, w - x - m - 70)
       local sub, dark = nil, false
-      if nw.connected then sub = trf("Connected%s", (st.ip and (" · " .. st.ip) or "")); dark = true
+      if nw.connected then sub = tr("Connected") .. (st.ip and (" · " .. st.ip) or ""); dark = true
       elseif here and st.state == "connecting" then
-        sub = trf("Connecting…%s", (st.step and st.step ~= "Starting" and (" " .. st.step:lower() .. "…") or "")); dark = true
+        sub = tr("Connecting…") .. (st.step and st.step ~= "Starting" and (" " .. st.step:lower() .. "…") or ""); dark = true
       elseif here and st.state == "failed" then sub = trf("Could not connect: %s", (st.error or tr("unknown error"))); dark = true
       elseif not nw.signal then sub = tr("Saved · not in range")
       elseif nw.saved then sub = tr("Saved · connects automatically · tap to connect now")

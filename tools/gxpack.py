@@ -86,7 +86,7 @@ def pack(d, out=None):
     # native/ holds C sources of the package's native libraries (built into lib/*.so)
     files = sorted(p for p in d.rglob("*") if p.is_file() and not any(
         part.startswith(".") or part == "native" for part in p.relative_to(d).parts)
-        and p.suffix not in (".gxa", ".c", ".h", ".o", ".d", ".full", ".pot") and p.name != "extra.txt")
+        and p.suffix not in (".gxa", ".c", ".h", ".o", ".d", ".full", ".pot") and p.name not in ("extra.txt", "CHANGELOG.md"))
     def add(z, f, rel):
         # fixed time stamps and modes: the same sources give the same bytes
         # (an App Store catalogue only changes when an app really changed)

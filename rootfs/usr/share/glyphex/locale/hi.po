@@ -13,14 +13,14 @@ msgid_plural "%s apps"
 msgstr[0] "%s एप"
 msgstr[1] "%s ऐप्स"
 
-msgid ""
-"%sVersion %s%s\n"
-"ID: %s\n"
-"Size: %s%s"
-msgstr ""
+msgid "Version %s"
+msgstr "संस्करण %s"
 
 msgid " by %s"
 msgstr " %s द्वारा"
+
+msgid "Size: %s"
+msgstr "आकार: %s"
 
 msgid ""
 "\n"
@@ -102,7 +102,7 @@ msgid "Remove folder"
 msgstr "फ़ोल्डर हटाएँ"
 
 msgid "Its apps go back to the Apps page; nothing is uninstalled."
-msgstr ""
+msgstr "इसके ऐप वापस ऐप पेज पर चले जाते हैं; कुछ भी अनइंस्टॉल नहीं होता।"
 
 msgid "Tap the apps for the folder first"
 msgstr "पहले फ़ोल्डर के लिए ऐप्स को टैप करें"
@@ -128,14 +128,8 @@ msgstr "ले जाएँ"
 msgid "Folder"
 msgstr "फ़ोल्डर"
 
-msgid "Version %s"
-msgstr "संस्करण %s"
-
 msgid "built in"
-msgstr "में निर्मित"
-
-msgid "Folder · %d app%s"
-msgstr "फ़ोल्डर · %d app%s"
+msgstr "अंतर्निहित"
 
 msgid "Add apps"
 msgstr "ऐप्स जोड़ें"
@@ -147,10 +141,10 @@ msgid "The apps go back to the main page"
 msgstr "ऐप्स मुख्य पृष्ठ पर वापस जाते हैं"
 
 msgid "Several: on"
-msgstr "कई: चालू"
+msgstr "एक से अधिक: चालू"
 
 msgid "Several: off"
-msgstr "कई: ऑफ"
+msgstr "एक से अधिक: बंद"
 
 msgid "Tap an app to move it"
 msgstr "इसे स्थानांतरित करने के लिए एक ऐप पर टैप करें"
@@ -172,14 +166,11 @@ msgstr "मध्यम"
 msgid "Small"
 msgstr "छोटा"
 
-msgid "Size: %s"
-msgstr "आकार: %s"
-
 msgid "Names: on"
-msgstr "नाम: पर"
+msgstr "नाम: चालू"
 
 msgid "Names: off"
-msgstr "नाम: ऑफ"
+msgstr "नाम: बंद"
 
 msgid "Now tap where they should go"
 msgstr "अब टैप करें जहां उन्हें जाना चाहिए"
@@ -209,7 +200,7 @@ msgid "Left to right, as in the top bar above. Switch an item off to hide it; �
 msgstr "बाएं से दाएं, ऊपर की शीर्ष पट्टी में की तरह। एक वस्तु को छुपाने के लिए इसे बंद करें; ‹ और › इसे खिसकाएँ। \"आप\" आपकी तस्वीर है: उपयोगकर्ता को स्विच करने, पाठक पर ताला लगाने या अपनी तस्वीर बदलने के लिए शीर्ष पट्टी में इसे टैप करें।"
 
 msgid "Shown"
-msgstr "दिखाया गया है"
+msgstr "दिखाए गए"
 
 msgid "The time. Tap: the calendar"
 msgstr "समय। टैप करें: कैलेंडर"
@@ -236,7 +227,7 @@ msgid "Back to the usual top bar"
 msgstr "सामान्य शीर्ष पट्टी में वापस"
 
 msgid "Top bar"
-msgstr "शीर्ष बार"
+msgstr "ऊपरी पट्टी"
 
 msgid "Library"
 msgstr "लाइब्रेरी"
@@ -251,7 +242,7 @@ msgid "Left to right, as at the bottom of the home screen. Settings always stays
 msgstr "बाएं से दाएँ, जैसे कि होम स्क्रीन के निचले हिस्से में। सेटिंग्स हमेशा रहता है (तो आप यहाँ वापस आ सकते हैं)। अपने पसंदीदा ऐप्स जोड़ें: पट्टी में उन्हें टैप करने से वे खुल जाते हैं। अधिकतम 6।"
 
 msgid "App"
-msgstr ""
+msgstr "ऐप"
 
 msgid "Section of the home screen"
 msgstr "होम स्क्रीन का खंड"
@@ -284,7 +275,7 @@ msgid "Darker"
 msgstr "गहरा"
 
 msgid "Lighter"
-msgstr "लाइटर"
+msgstr "हल्का"
 
 msgid "Choose another picture"
 msgstr "एक और तस्वीर चुनें"
@@ -302,7 +293,7 @@ msgid "Wallpaper set: see it under Apps"
 msgstr "वालपेपर सेट: इसे ऐप्स के तहत देखें"
 
 msgid "No wallpaper"
-msgstr "कोई वालपेपर नहीं"
+msgstr "कोई वॉलपेपर नहीं"
 
 msgid "Sleep screen"
 msgstr "स्लीप स्क्रीन"
@@ -311,19 +302,19 @@ msgid "While the reader sleeps (unless Settings > Power keeps the current page).
 msgstr "जब पाठक सो रहा हो (जब तक कि सेटिंग्स > पावर वर्तमान पृष्ठ को बनाए रखे)।"
 
 msgid "Power-off screen"
-msgstr "पावर-ऑफ स्क्रीन"
+msgstr "पावर-ऑफ़ स्क्रीन"
 
 msgid "Stays on the screen after powering off: E Ink needs no power to keep it."
 msgstr "बिजली बंद करने के बाद भी स्क्रीन पर रहता है: ई-इंक को इसे बनाए रखने के लिए कोई बिजली की आवश्यकता नहीं होती है।"
 
 msgid "Restart screen"
-msgstr "स्क्रीन फिर से शुरू करें"
+msgstr "रीस्टार्ट स्क्रीन"
 
 msgid "While GlyphexOS restarts."
 msgstr "जबकि ग्लाइफेक्सओएस फिर से शुरू होता है।"
 
 msgid "Lock screen"
-msgstr "स्क्रीन पर ताला लगाना"
+msgstr "लॉक स्क्रीन"
 
 msgid "The picture goes behind the PIN or password (lightened); the text shows under the date, e.g. who to call if it is found."
 msgstr "तस्वीर पिन या पासवर्ड के पीछे जाती है (प्रकाशित); पाठ तारीख के नीचे दिखाई देता है, उदाहरण के लिए यदि यह पाया जाता है तो किसको कॉल करना है।"
@@ -344,7 +335,7 @@ msgid "Choose"
 msgstr "चुनें"
 
 msgid "Picture set"
-msgstr "चित्र सेट"
+msgstr "चित्र सेट है"
 
 msgid "None"
 msgstr "कोई नहीं"
@@ -380,7 +371,7 @@ msgid "Reading now"
 msgstr "अभी पढ़ रहे हैं"
 
 msgid "Not started"
-msgstr "शुरू नहीं हुआ"
+msgstr "शुरू नहीं की"
 
 msgid "Finished"
 msgstr "पूरी हुई"
@@ -404,7 +395,7 @@ msgid "Progress"
 msgstr "प्रगति"
 
 msgid "My order"
-msgstr "मेरा आदेश है"
+msgstr "मेरा क्रम"
 
 msgid "%s chapter"
 msgid_plural "%s chapters"
@@ -526,20 +517,20 @@ msgstr "%s फ़ाइलें"
 msgid "Delete %s?"
 msgstr "%s मिटाएँ?"
 
-msgid "The file%s deleted from the card and cannot be brought back. Your highlights and notes stay in the Notes folder.%s"
-msgstr ""
+msgid "The file is deleted from the card and cannot be brought back."
+msgstr "फ़ाइल कार्ड से हटा दी जाएगी और वापस नहीं लाई जा सकती।"
 
-msgid " is"
-msgstr " ई"
+msgid "The files are deleted from the card and cannot be brought back."
+msgstr "फ़ाइलें कार्ड से हटा दी जाएँगी और वापस नहीं लाई जा सकतीं।"
 
-msgid "s are"
-msgstr "वे हैं"
+msgid "Your highlights and notes stay in the Notes folder."
+msgstr "आपके हाइलाइट और नोट Notes फ़ोल्डर में बने रहते हैं।"
 
 msgid "Delete"
 msgstr "हटाएँ"
 
 msgid "Deleted"
-msgstr "हटाया गया"
+msgstr "मिटाया गया"
 
 msgid "%s files deleted"
 msgstr "%s फ़ाइलें मिटाई गईं"
@@ -557,7 +548,7 @@ msgid "Move in “%s”"
 msgstr "“%s” में खिसकाएँ"
 
 msgid "To the top"
-msgstr "ऊपर जाओ"
+msgstr "सबसे ऊपर"
 
 msgid "Up one"
 msgstr "एक ऊपर"
@@ -566,13 +557,13 @@ msgid "Down one"
 msgstr "एक नीचे"
 
 msgid "To the bottom"
-msgstr "नीचे की तरफ"
+msgstr "सबसे नीचे"
 
 msgid "%s read"
 msgstr "%s पढ़ा"
 
 msgid "not started"
-msgstr "शुरू नहीं हुआ"
+msgstr "शुरू नहीं की"
 
 msgid "Open with…"
 msgstr "इससे खोलें…"
@@ -584,7 +575,7 @@ msgid "Mark as finished"
 msgstr "समाप्त के रूप में चिह्नित करें"
 
 msgid "Start over"
-msgstr "फिर से शुरू करें"
+msgstr "शुरू से शुरू करें"
 
 msgid "Select several…"
 msgstr "कई चुनें…"
@@ -610,8 +601,8 @@ msgstr "सभी को बिन पढ़ा चिह्नित करे�
 msgid "Delete the whole series…"
 msgstr "पूरी श्रृंखला मिटाएँ…"
 
-msgid "Series · %d book%s · %d finished"
-msgstr "श्रृंखला · %d पुस्तक%s · %d समाप्त"
+msgid "%d finished"
+msgstr "%d पूरी"
 
 msgid "All of them"
 msgstr "सबको"
@@ -641,10 +632,10 @@ msgid "Add"
 msgstr "जोड़ें"
 
 msgid "Move up"
-msgstr "ऊपर चलो"
+msgstr "ऊपर ले जाएँ"
 
 msgid "Move down"
-msgstr "नीचे जाओ"
+msgstr "नीचे ले जाएँ"
 
 msgid "Take it out of the library page"
 msgstr "इसे लाइब्रेरी पृष्ठ से बाहर निकालें"
@@ -668,7 +659,7 @@ msgid "Grid"
 msgstr "ग्रिड"
 
 msgid "Shelves"
-msgstr "शेल्फ"
+msgstr "शेल्फ़"
 
 msgid "Layout"
 msgstr "लेआउट"
@@ -707,7 +698,7 @@ msgid "3 side by side"
 msgstr "3एक दूसरे के बगल में"
 
 msgid "Larger"
-msgstr "बड़ा"
+msgstr "और बड़ा"
 
 msgid "4 side by side"
 msgstr "4 एक दूसरे के बगल में"
@@ -730,7 +721,7 @@ msgstr[0] "%s पंक्ति"
 msgstr[1] "%s पंक्तियाँ"
 
 msgid "Under the covers"
-msgstr "कवर के नीचे"
+msgstr "आवरणों के नीचे"
 
 msgid "Under the title"
 msgstr "शीर्षक के नीचे"
@@ -765,11 +756,23 @@ msgstr "श्रृंखला एक प्रविष्टि के र�
 msgid "Off: every book of a series on its own"
 msgstr "ऑफ: एक श्रृंखला की हर किताब अपने आप में"
 
+msgid "Bar and percentage"
+msgstr "पट्टी और प्रतिशत"
+
+msgid "Percentage in the corner"
+msgstr "कोने में प्रतिशत"
+
+msgid "Percentage under the cover"
+msgstr "कवर के नीचे प्रतिशत"
+
+msgid "Bar only"
+msgstr "केवल पट्टी"
+
 msgid "Reading progress"
 msgstr "पढ़ने की प्रगति"
 
-msgid "Progress bars on covers and rows"
-msgstr "आवरणों और पंक्तियों पर प्रगति पट्टी"
+msgid "How far each book is read, on covers and rows"
+msgstr "हर किताब कितनी पढ़ी गई, कवर और पंक्तियों पर"
 
 msgid "Collections"
 msgstr "संग्रह"
@@ -781,7 +784,7 @@ msgid "Screen orientation"
 msgstr "स्क्रीन दिशा"
 
 msgid "Upside down"
-msgstr "उलटे"
+msgstr "उल्टा"
 
 msgid "Normal"
 msgstr "सामान्य"
@@ -790,7 +793,7 @@ msgid "For every screen (Settings > Display & light)"
 msgstr "प्रत्येक स्क्रीन के लिए (सेटिंग्स > डिस्प्ले और प्रकाश)"
 
 msgid "Portrait"
-msgstr "पोर्ट्रेट"
+msgstr "खड़ा"
 
 msgid "Portrait, upside down"
 msgstr "पोर्ट्रेट, उलटा"
@@ -807,7 +810,7 @@ msgstr[0] "%s प्रविष्टि"
 msgstr[1] "%s प्रविष्टि"
 
 msgid "Show it"
-msgstr "दिखाओ"
+msgstr "दिखाएँ"
 
 msgid "Rename…"
 msgstr "नाम बदलें…"
@@ -831,13 +834,13 @@ msgid "My books"
 msgstr "मेरी किताबें"
 
 msgid "Shown now"
-msgstr "अब दिखाया गया है"
+msgstr "अभी दिख रहा है"
 
 msgid "All categories on one page"
 msgstr "एक पृष्ठ पर सभी श्रेणियां"
 
-msgid "Collection · %s%s"
-msgstr ""
+msgid "Collection · %s"
+msgstr "संग्रह · %s"
 
 msgid " · shown now"
 msgstr " · अब दिखाया गया है"
@@ -935,22 +938,22 @@ msgid "Comics and manga"
 msgstr "कॉमिक्स और मंगा"
 
 msgid "Ahead"
-msgstr "आगे बढ़ो"
+msgstr "आगे"
 
 msgid "On track"
-msgstr "सही रास्ते पर हैं"
+msgstr "योजना के अनुसार"
 
 msgid "Behind"
 msgstr "पीछे"
 
 msgid "Upcoming"
-msgstr "आने वाला है"
+msgstr "आने वाला"
 
 msgid "Ended"
 msgstr "समाप्त"
 
 msgid "In progress"
-msgstr "प्रगति पर है"
+msgstr "जारी"
 
 msgid "Reading time"
 msgstr "पढ़ने का समय"
@@ -965,7 +968,7 @@ msgid "Days with this book"
 msgstr "इस किताब के साथ दिन"
 
 msgid "Pages turned"
-msgstr "पृष्ठ पलटे"
+msgstr "पलटे गए पन्ने"
 
 msgid " of %s"
 msgstr " %s का"
@@ -986,13 +989,13 @@ msgid "Longest session"
 msgstr "सबसे लंबा सत्र"
 
 msgid "Started"
-msgstr "शुरू किया गया"
+msgstr "शुरुआत"
 
 msgid "Last read"
 msgstr "आखिरी बार पढ़ा गया"
 
 msgid "Took"
-msgstr "लिया"
+msgstr "लगा समय"
 
 msgid "Time left to finish"
 msgstr "समाप्त करने के लिए समय बचा है"
@@ -1007,7 +1010,7 @@ msgid "Open the book"
 msgstr "किताब खोलो"
 
 msgid "Finished this day"
-msgstr "आज पूरा हुआ"
+msgstr "इस दिन पूरी हुई"
 
 msgid "  ·  %d%% to %d%%"
 msgstr "  ·  %d%% से %d%%"
@@ -1016,7 +1019,7 @@ msgid "You did not read on this day."
 msgstr "आपने आज कुछ नहीं पढ़ा है।"
 
 msgid "Days read"
-msgstr "दिन बीतते गए"
+msgstr "पढ़ने के दिन"
 
 msgid "%d of %d"
 msgstr "%2$d में से %1$d"
@@ -1031,7 +1034,7 @@ msgid "Best day"
 msgstr "सबसे अच्छा दिन"
 
 msgid "Books finished"
-msgstr "किताबें पूरी हो गईं"
+msgstr "पूरी की गई किताबें"
 
 msgid "e.g. read 25 books in %s"
 msgstr "उदाहरण के लिए, %s में 25 पुस्तकें पढ़ें"
@@ -1046,7 +1049,7 @@ msgid "Target"
 msgstr "लक्ष्य"
 
 msgid "Save goal"
-msgstr "गोल बचाओ"
+msgstr "लक्ष्य सहेजें"
 
 msgid "TODAY"
 msgstr "आज"
@@ -1130,7 +1133,7 @@ msgid "When you read"
 msgstr "जब आप पढ़ते हैं"
 
 msgid "Weekdays"
-msgstr "सप्ताह के दिन"
+msgstr "कार्यदिवस"
 
 msgid "Favourite time"
 msgstr "पसंदीदा समय"
@@ -1160,7 +1163,7 @@ msgid "%d of %d (%d%%)"
 msgstr "%2$d में से %1$d (%3$d%%)"
 
 msgid "Your library"
-msgstr "आपका पुस्तकालय"
+msgstr "आपकी लाइब्रेरी"
 
 msgid "Unread"
 msgstr "अपठित"
@@ -1169,7 +1172,7 @@ msgid "Books in the library"
 msgstr "पुस्तकालय में किताबें"
 
 msgid "By kind"
-msgstr "एक दूसरे के साथ"
+msgstr "प्रकार के अनुसार"
 
 msgid "Manga"
 msgstr "मंगा"
@@ -1178,16 +1181,16 @@ msgid "Documents"
 msgstr "दस्तावेज़"
 
 msgid "%d finished of %d"
-msgstr ""
+msgstr "%d / %d पूरी"
 
 msgid "Authors you read most"
 msgstr "लेखकों आप सबसे अधिक पढ़ते हैं"
 
 msgid "%s  ·  %d of %d read"
-msgstr ""
+msgstr "%s  ·  %d / %d पढ़े"
 
 msgid "Records"
-msgstr "रिकॉर्ड्स"
+msgstr "रिकॉर्ड"
 
 msgid "Most reading in a day"
 msgstr "एक दिन में सबसे अधिक पढ़ा"
@@ -1205,16 +1208,16 @@ msgid "  ·  until %s"
 msgstr "  ·  %s तक"
 
 msgid "Current streak"
-msgstr "वर्तमान स्ट्राइक"
+msgstr "मौजूदा सिलसिला"
 
 msgid "Fastest book"
-msgstr "सबसे तेज़ किताब"
+msgstr "सबसे जल्दी पढ़ी किताब"
 
 msgid "Reading days"
 msgstr "पढ़ने के दिन"
 
 msgid "Since"
-msgstr "तब से"
+msgstr "कब से"
 
 msgid "%d%%  ·  %s read%s"
 msgstr "%d%%  ·  %s पढ़ा%s"
@@ -1226,7 +1229,7 @@ msgid "reading"
 msgstr "पढ़ना"
 
 msgid "finished"
-msgstr "समाप्त"
+msgstr "पूरी हुई"
 
 msgid "Overview"
 msgstr "सारांश"
@@ -1253,7 +1256,7 @@ msgid "Looking for new files…"
 msgstr "नई फ़ाइलों की तलाश में…"
 
 msgid "Library refreshed: %s"
-msgstr "लाइब्रेरी ताज़ा: %s"
+msgstr "लाइब्रेरी ताज़ा हुई: %s"
 
 msgid "%s file"
 msgid_plural "%s files"
@@ -1273,7 +1276,7 @@ msgid "Leave empty for no password"
 msgstr "कोई पासवर्ड नहीं के लिए खाली छोड़ दें"
 
 msgid " cleared"
-msgstr " साफ"
+msgstr " साफ़ किया गया"
 
 msgid " saved"
 msgstr " सहेजा गया"
@@ -1314,8 +1317,8 @@ msgstr ""
 msgid "GlyphexOS is up to date"
 msgstr "ग्लाइफेक्सओएस अद्यतन है"
 
-msgid "You have the newest version, %s.%s"
-msgstr ""
+msgid "You have the newest version, %s."
+msgstr "आपके पास सबसे नया संस्करण है, %s."
 
 msgid "Could not look for updates"
 msgstr "अद्यतनों के लिए नहीं देखा जा सका"
@@ -1338,7 +1341,7 @@ msgstr[0] "%s विकल्प"
 msgstr[1] "%s विकल्प"
 
 msgid "Current: %s"
-msgstr "Current: %s"
+msgstr "वर्तमान: %s"
 
 msgid "Your books (EPUB, MOBI, FB2, text). Delete what you have read, or keep them on a computer."
 msgstr "आपकी किताबें (ईपीयूबी, मोबि, एफबी2, पाठ)। जो कुछ आपने पढ़ा है उसे मिटाएं या उन्हें कंप्यूटर पर रखें।"
@@ -1413,7 +1416,7 @@ msgid "cache %s"
 msgstr "कैश %s"
 
 msgid " · %s freed"
-msgstr " · %s मुक्त किया गया"
+msgstr " · %s खाली हुआ"
 
 msgid "Could not clean up: %s"
 msgstr "साफ नहीं कर सका: %s"
@@ -1425,7 +1428,7 @@ msgid "%s · the app makes it again"
 msgstr "%s · ऐप इसे फिर से बनाता है"
 
 msgid "Clear data…"
-msgstr "डाटा साफ करें…"
+msgstr "डेटा साफ़ करें…"
 
 msgid "%s · settings, history, sign-ins"
 msgstr "%s · सेटिंग्स, इतिहास, साइन-इन"
@@ -1437,7 +1440,7 @@ msgid "%s starts like new: its settings, history and sign-ins are deleted (%s). 
 msgstr "%s नए की तरह शुरू होता है: इसकी सेटिंग्स, इतिहास और साइन-इन मिटा दिए जाते हैं (%s)। आपकी किताबें और अन्यत्र की फ़ाइलें छूट नहीं जाती हैं।"
 
 msgid "Clear data"
-msgstr "डेटा साफ करें"
+msgstr "डेटा साफ़ करें"
 
 msgid "Remove app…"
 msgstr "ऐप हटाएं…"
@@ -1476,10 +1479,10 @@ msgid "The log of this start is kept. Logs help find problems if something goes 
 msgstr "इस प्रारंभ का लॉग रखा जाता है। लॉग मदद करता है समस्याओं को ढूंढने में अगर कुछ गलत हो जाता है।"
 
 msgid "Apply limits now"
-msgstr "अब सीमाएं लागू करें"
+msgstr "सीमाएँ अभी लागू करें"
 
 msgid "Limits applied"
-msgstr "सीमाएं लागू हैं"
+msgstr "सीमाएँ लागू हुईं"
 
 msgid "Delete reading statistics…"
 msgstr "पढ़ने की आंकड़े मिटाएँ…"
@@ -1530,7 +1533,7 @@ msgid "Measure again"
 msgstr "फिर से माप लें"
 
 msgid "No lock"
-msgstr "कोई ताला नहीं"
+msgstr "कोई लॉक नहीं"
 
 msgid "%s · home folder encrypted"
 msgstr "%s · होम फ़ोल्डर एनक्रिप्टेड है"
@@ -1560,10 +1563,10 @@ msgid "anyone can open the reader"
 msgstr "कोई भी पाठक खोल सकता है"
 
 msgid "New lock"
-msgstr "नया ताला"
+msgstr "नया लॉक"
 
 msgid "Lock removed"
-msgstr "ताला हटाया गया"
+msgstr "लॉक हटाया गया"
 
 msgid "New %s"
 msgstr "नया %s"
@@ -1588,6 +1591,9 @@ msgid ""
 "\n"
 "If you forget it, your files are lost: write down the recovery key afterwards. %sIt takes a few minutes for a big library; keep the reader charged."
 msgstr ""
+"आपके होम फ़ोल्डर की सभी फ़ाइलें (किताबें, नोट, ऐप डेटा) gocryptfs प्रारूप में AES-256 से एन्क्रिप्ट की जाती हैं। आपके %s के बिना कोई इन्हें नहीं पढ़ सकता, कार्ड कंप्यूटर में लगाने पर भी नहीं। कंप्यूटर पर आप इन्हें gocryptfs और अपने %s से खोल सकते हैं।\n"
+"\n"
+"अगर आप भूल गए तो फ़ाइलें खो जाएँगी: बाद में रिकवरी कुंजी लिख लें। %sबड़ी लाइब्रेरी में कुछ मिनट लगते हैं; रीडर को चार्ज पर रखें।"
 
 msgid "A short PIN can be guessed by a computer: use 6 or more digits, or a password. "
 msgstr "एक छोटा पिन कंप्यूटर द्वारा अनुमान लगाया जा सकता है:6या अधिक अंकों या पासवर्ड का उपयोग करें। "
@@ -1615,6 +1621,9 @@ msgid ""
 "\n"
 "Write it down and keep it safe: with it your home folder opens even without your %s (on a computer: gocryptfs -masterkey=%s-… home/%s.crypt). Anyone with it can read your files."
 msgstr ""
+"%s\n"
+"\n"
+"इसे लिखकर सुरक्षित रखें: इससे आपका होम फ़ोल्डर आपके %s के बिना भी खुलता है (कंप्यूटर पर: gocryptfs -masterkey=%s-… home/%s.crypt)। जिसके पास यह हो वह आपकी फ़ाइलें पढ़ सकता है।"
 
 msgid "Name of the new person"
 msgstr "नए व्यक्ति का नाम"
@@ -1632,7 +1641,7 @@ msgid "%s has their own home folder (books, apps, notes) in /home/%s. Encryption
 msgstr "%s के पास /home/%s में अपना स्वयं का होम फ़ोल्डर (पुस्तकें, अनुप्रयोग, नोट्स) है। इनकी सेटिंग्स में एनक्रिप्शन चालू किया जा सकता है।"
 
 msgid "Stay"
-msgstr "ठहरो"
+msgstr "यहीं रहें"
 
 msgid "Switch to %s"
 msgstr "%s पर स्विच करें"
@@ -1695,7 +1704,7 @@ msgid "Other people"
 msgstr "अन्य लोग"
 
 msgid "Change their picture"
-msgstr "उनकी तस्वीर बदल दें"
+msgstr "इनका चित्र बदलें"
 
 msgid "%s's picture"
 msgstr "%s की तस्वीर"
@@ -1713,7 +1722,7 @@ msgid "%s · /home/%s"
 msgstr "%s · /home/%s"
 
 msgid "Switch"
-msgstr "स्विच"
+msgstr "बदलें"
 
 msgid "Only you use this reader. Add people so everyone has their own books, apps, notes and lock."
 msgstr "केवल आप ही इस रीडर का उपयोग करते हैं। लोगों को जोड़ें ताकि हर किसी के पास अपनी किताबें, ऐप्स, नोट्स और ताला हो।"
@@ -1731,7 +1740,7 @@ msgid "Delete the original file?"
 msgstr "मूल फ़ाइल मिटाएँ?"
 
 msgid "Keep"
-msgstr "रखो"
+msgstr "रखें"
 
 msgid "It contains the secret key of your VPN. GlyphexOS has its own copy now."
 msgstr "इसमें आपके वीपीएन की गोपनीय कुंजी होती है। ग्लीफेकसओएस के पास अब अपनी खुद की प्रतियां हैं।"
@@ -1752,7 +1761,7 @@ msgid "Add a VPN"
 msgstr "वीपीएन जोड़ें"
 
 msgid "WireGuard files (.conf)"
-msgstr "वायरगार्ड फ़ाइलें ("
+msgstr "WireGuard फ़ाइलें (.conf)"
 
 msgid "Connected"
 msgstr "कनेक्टेड"
@@ -1827,7 +1836,7 @@ msgid "How"
 msgstr "कैसे"
 
 msgid "Connect by itself"
-msgstr "खुद से कनेक्ट करें"
+msgstr "अपने आप कनेक्ट करें"
 
 msgid "When a chosen app opens; off again a few minutes after it closes"
 msgstr "जब एक चुना गया ऐप खुलता है; बंद होने के बाद कुछ मिनटों में फिर से बंद हो जाता है"
@@ -1863,7 +1872,7 @@ msgid "The saved password is deleted and this Kobo stops connecting to it by its
 msgstr "सहेजा गया पासवर्ड मिटाया जाता है और यह कोबो स्वयं से इससे जुड़ना बंद कर देता है।"
 
 msgid "Forget"
-msgstr "भूल जाओ"
+msgstr "भूल जाएँ"
 
 msgid "“%s” forgotten"
 msgstr "“%s” भूल गया"
@@ -1897,12 +1906,6 @@ msgstr "फिर कोशिश करें"
 
 msgid "The connection failed."
 msgstr "कनेक्शन विफल।"
-
-msgid "Connected%s"
-msgstr "%s से जुड़ा"
-
-msgid "Connecting…%s"
-msgstr ""
 
 msgid "Could not connect: %s"
 msgstr "कनेक्ट नहीं कर सका: %s"
@@ -1947,10 +1950,10 @@ msgid "Move closer to your router, then tap “Scan again”. Networks on 5 GHz 
 msgstr "अपने रूटर के करीब जाएं, फिर “फिर से स्कैन” पर टैप करें। केवल5GHz पर नेटवर्क इस कोबो के लिए दृश्यमान नहीं हैं।"
 
 msgid "Scanning…"
-msgstr "स्कैन कर रहा है…"
+msgstr "नेटवर्क खोजे जा रहे हैं…"
 
 msgid "Scan again"
-msgstr "फिर से स्कैन करें"
+msgstr "फिर खोजें"
 
 msgid "Hidden network…"
 msgstr "छिपा नेटवर्क…"
@@ -2012,10 +2015,10 @@ msgid "the series"
 msgstr "श्रृंखला"
 
 msgid "Read next"
-msgstr "आगे पढ़ें"
+msgstr "अगला पढ़ें"
 
 msgid "Stay here"
-msgstr "यहाँ रहो"
+msgstr "यहीं रहें"
 
 msgid "The end"
 msgstr "अंत"
@@ -2033,16 +2036,16 @@ msgid "Remove bookmark"
 msgstr "पसंदीदा हटाएँ"
 
 msgid "Tight"
-msgstr "कसकर"
+msgstr "कसा हुआ"
 
 msgid "Compact"
-msgstr "कॉम्पैक्ट"
+msgstr "सघन"
 
 msgid "Relaxed"
-msgstr "आराम से"
+msgstr "आरामदायक"
 
 msgid "Loose"
-msgstr "ढीली"
+msgstr "खुला"
 
 msgid "Double"
 msgstr "दोगुना"
@@ -2060,7 +2063,7 @@ msgid "Size"
 msgstr "आकार"
 
 msgid "%s pt"
-msgstr "%s के लिए"
+msgstr "%s pt"
 
 msgid "Darkness"
 msgstr "अंधेरा"
@@ -2069,13 +2072,13 @@ msgid "Line spacing"
 msgstr "पंक्ति अंतर"
 
 msgid "Justify"
-msgstr "सही ठहराओ"
+msgstr "दोनों ओर सीध"
 
 msgid "Hyphenation"
 msgstr "हायफेनेशन"
 
 msgid "Publisher styles"
-msgstr "प्रकाशक शैली"
+msgstr "प्रकाशक की शैली"
 
 msgid "Dark mode"
 msgstr "डार्क मोड"
@@ -2096,7 +2099,7 @@ msgid "Flash every page (no ghosting)"
 msgstr "हर पृष्ठ फ्लैश (कोई भूत नहीं)"
 
 msgid "Trim white margins"
-msgstr "सफेद हाशिया को काटें"
+msgstr "सफ़ेद हाशिये काटें"
 
 msgid "Page %d of %d  ·  %d%%"
 msgstr "पृष्ठ %d / %d  ·  %d%%"
@@ -2141,7 +2144,7 @@ msgid "Chapters"
 msgstr "अध्याय"
 
 msgid "Favourite chapters and chapter notes appear in Notes (here and in the Notes app)."
-msgstr ""
+msgstr "पसंदीदा अध्याय और अध्याय के नोट, नोट्स में दिखते हैं (यहाँ और नोट्स ऐप में)।"
 
 msgid "Add note"
 msgstr "नोट जोड़ें"
@@ -2156,7 +2159,7 @@ msgid "Lectern is a reading manager: open a book from your library."
 msgstr "लेक्टर्न एक पढ़ने वाला प्रबंधक है: अपने पुस्तकालय से एक किताब खोलें।"
 
 msgid "Opening…"
-msgstr "खोल रहा है…"
+msgstr "खुल रहा है…"
 
 msgid "Bookmark removed"
 msgstr "पसंद हटाया गया"
@@ -2179,11 +2182,11 @@ msgstr "अगला (%s/%s)"
 msgid "Not found"
 msgstr "नहीं मिला"
 
-msgid "“%s” is not in %s.%s"
-msgstr ""
+msgid "“%s” is not in %s."
+msgstr "“%s” %s में नहीं है।"
 
 msgid "your dictionaries"
-msgstr "अपनी शब्दकोश"
+msgstr "आपके शब्दकोश"
 
 msgid ""
 "\n"
@@ -2242,7 +2245,7 @@ msgid "Drag, or tap another word, to select more"
 msgstr "अधिक चुनने के लिए खींचें या किसी अन्य शब्द पर टैप करें"
 
 msgid "%d words · drag or tap a word to change the end"
-msgstr ""
+msgstr "%d शब्द · अंत बदलने के लिए किसी शब्द को खींचें या टैप करें"
 
 msgid "Highlighted"
 msgstr "उभारा गया"
@@ -2260,13 +2263,13 @@ msgid "Edit note"
 msgstr "नोट संपादित करें"
 
 msgid "Unfavourite"
-msgstr "अप्रिय"
+msgstr "पसंदीदा से हटाएँ"
 
 msgid "Starred"
-msgstr "स्टारर"
+msgstr "तारांकित"
 
 msgid "Unstarred"
-msgstr "स्टार-रहित"
+msgstr "तारा हटाया गया"
 
 msgid "Highlight removed"
 msgstr "हाइलाइट हटाया गया"
@@ -2283,8 +2286,8 @@ msgstr "इस पुस्तक में अभी तक कुछ भी �
 msgid "Favourite chapter: %s"
 msgstr "पसंदीदा अध्याय: %s"
 
-msgid "%s note%s"
-msgstr "%s नोट%s"
+msgid "%s note"
+msgstr "%s नोट"
 
 msgid "Favourite · "
 msgstr "पसंदीदा · "
@@ -2308,40 +2311,82 @@ msgid "A thin line under the text of every page. The menu covers it while it is 
 msgstr "हर पृष्ठ के पाठ के नीचे एक पतली रेखा। जब तक यह खुला है, मेन्यू इसे कवर करता है।"
 
 msgid "Left"
-msgstr "बाएं"
+msgstr "बाएँ"
 
-msgid "none=Nothing | clock=Time | battery=Battery icon | battery_pct=Battery icon and % | clock_battery=Time and battery | book_pct=Percent read | book_pages=Page 12 of 340 | book_pages_pct=Page 12 of 340 · 4% | chapter_left=Pages left in chapter | time_chapter=Time left in chapter | time_book=Time left in book | chapter_pages=Page 3 of 18 in chapter | chapter_title=Chapter title | book_title=Book title | wifi=Wi-Fi icon | light=Front light level"
-msgstr "none=कुछ नहीं"
+msgid "Time"
+msgstr "समय"
+
+msgid "Battery icon"
+msgstr "बैटरी चिह्न"
+
+msgid "Battery icon and %"
+msgstr "बैटरी चिह्न और %"
+
+msgid "Time and battery"
+msgstr "समय और बैटरी"
+
+msgid "Percent read"
+msgstr "पढ़ा गया प्रतिशत"
+
+msgid "Page 12 of 340"
+msgstr "पृष्ठ 12 / 340"
+
+msgid "Page 12 of 340 · 4%"
+msgstr "पृष्ठ 12 / 340 · 4%"
+
+msgid "Pages left in chapter"
+msgstr "अध्याय में बचे पृष्ठ"
+
+msgid "Time left in chapter"
+msgstr "अध्याय में बचा समय"
+
+msgid "Time left in book"
+msgstr "किताब में बचा समय"
+
+msgid "Page 3 of 18 in chapter"
+msgstr "अध्याय में पृष्ठ 3 / 18"
+
+msgid "Chapter title"
+msgstr "अध्याय का शीर्षक"
+
+msgid "Book title"
+msgstr "किताब का शीर्षक"
+
+msgid "Wi-Fi icon"
+msgstr "Wi-Fi चिह्न"
+
+msgid "Front light level"
+msgstr "फ़्रंट लाइट का स्तर"
 
 msgid "Middle"
-msgstr "मध्य"
+msgstr "बीच"
 
 msgid "Right"
-msgstr "ठीक है"
+msgstr "दाएँ"
 
 msgid "Top of the page"
 msgstr "पृष्ठ के शीर्ष पर"
 
-msgid "none=Nothing | chapter_title=Chapter title | book_title=Book title | time_book=Time left in book | clock=Time | book_pct=Percent read | clock_battery=Time and battery"
-msgstr "none=कुछ नहीं"
-
 msgid "Text size"
 msgstr "पाठ का आकार"
 
-msgid "small=Small | normal=Normal | large=Large"
-msgstr "small=छोटा"
-
 msgid "Turning pages"
-msgstr "पृष्ठ बदल रहे हैं"
+msgstr "पन्ने पलटना"
 
 msgid "Highlights & notes"
 msgstr "हाइलाइट और नोट्स"
 
 msgid "Highlight style"
-msgstr "शैली उभारें"
+msgstr "हाइलाइट शैली"
 
-msgid "gray=Gray background | underline=Underline | box=Box around the text"
-msgstr "ग्रे=भूरा पृष्ठभूमि"
+msgid "Gray background"
+msgstr "ग्रे पृष्ठभूमि"
+
+msgid "Underline"
+msgstr "रेखांकित"
+
+msgid "Box around the text"
+msgstr "पाठ के चारों ओर घेरा"
 
 msgid "Mark notes in the text"
 msgstr "पाठ में टिप्पणियाँ मार्क करें"
@@ -2370,9 +2415,6 @@ msgstr "क्या पढ़ने वाला टाइमर पहले �
 msgid "The picture on the banner that tells you the time is up."
 msgstr "बैनर पर छवि जो आपको बताती है कि समय समाप्त हो गया है।"
 
-msgid "cat=Sleepy cat | moon=Moon and stars | tea=Cup of tea | worm=Bookworm | sun=Sunny day | plain=Plain"
-msgstr "cat=बिल्ली"
-
 msgid "The big words on the banner."
 msgstr "बैनर पर बड़े-बड़े शब्द।"
 
@@ -2392,7 +2434,7 @@ msgid "Cup of tea"
 msgstr "एक कप चाय"
 
 msgid "Bookworm"
-msgstr "बुकवॉर्म"
+msgstr "किताबी कीड़ा"
 
 msgid "Sunny day"
 msgstr "धूप का दिन है"
@@ -2421,22 +2463,22 @@ msgid " pages"
 msgstr " पेज"
 
 msgid "5 more minutes"
-msgstr "और5मिनट"
+msgstr "5 मिनट और"
 
 msgid "Reading timer: %s"
-msgstr "Reading timer: %s"
+msgstr "पढ़ने का टाइमर: %s"
 
 msgid "Reading timer stopped"
-msgstr "टाइमर पढ़ना बंद हो गया"
+msgstr "पढ़ने का टाइमर रुका"
 
 msgid "Reading timer"
-msgstr "टाइमर पढ़ रहा है"
+msgstr "पढ़ने का टाइमर"
 
 msgid "Running"
-msgstr "दौड़ रहा हूँ"
+msgstr "चल रहा है"
 
 msgid "Read for"
-msgstr "के लिए पढ़ें"
+msgstr "इतनी देर पढ़ें"
 
 msgid "When the time is up a banner covers the page until you close it. The timer stops when you close the book or the Kobo goes to sleep."
 msgstr "जब समय समाप्त हो जाता है तो एक बैनर पृष्ठ को कवर करता है जब तक आप इसे बंद नहीं कर देते हैं। जब आप किताब बंद करते हैं या कोबो सोने जाता है तो टाइमर रुक जाता है।"
@@ -2463,10 +2505,10 @@ msgid "Empty: how long you read"
 msgstr "खाली: कितना समय आप पढ़ते हैं"
 
 msgid "Stop timer"
-msgstr "टाइमर बंद करो"
+msgstr "टाइमर रोकें"
 
 msgid "Preview banner"
-msgstr "पूर्वावलोकन बैनर"
+msgstr "बैनर देखें"
 
 msgid "Restart"
 msgstr "फिर से शुरू करें"
@@ -2492,14 +2534,14 @@ msgstr "चार्ज के बीच सबसे लंबा समय"
 msgid "Welcome to GlyphexOS"
 msgstr "GlyphexOS में आपका स्वागत है"
 
-msgid "First, the front light. It is on so you can see what you are doing; switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
-msgstr "पहला, सामने की रोशनी। यह चालू है ताकि आप देख सकें कि आप क्या कर रहे हैं; यदि कमरे में रोशनी हो तो इसे बंद कर दें। आप इसे किसी भी समय बदल सकते हैं जब स्क्रीन के शीर्ष पर सूर्य हो।"
+msgid "How bright and how warm should the front light be? Switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
+msgstr "रोशनी कितनी तेज़ और कितनी गर्म हो? कमरा रोशन हो तो इसे बंद कर दें। स्क्रीन के ऊपर सूरज से इसे कभी भी बदल सकते हैं।"
 
 msgid "Colour"
 msgstr "रंग"
 
 msgid "Cool (white)"
-msgstr "ठंडा (सफेद)"
+msgstr "ठंडी (सफ़ेद)"
 
 msgid "Warm (amber)"
 msgstr "गर्म (अम्बर)"
@@ -2550,7 +2592,7 @@ msgid "Anyone can open the reader"
 msgstr "कोई भी पाठक को खोल सकता है"
 
 msgid "  ·  set"
-msgstr ""
+msgstr "  ·  सेट है"
 
 msgid "Digits on a round number pad, quick to type"
 msgstr "एक गोल संख्या पैड पर अंक, टाइप करने में तेज"
@@ -2565,7 +2607,7 @@ msgid "Your books, notes and app data are encrypted (AES-256, in the open gocryp
 msgstr "आपकी किताबें, नोट्स और ऐप डेटा एन्क्रिप्टेड हैं (एईएस-256, ओपन गोक्रिप्ट्स प्रारूप में)। आपके %s के बिना कोई भी उन्हें नहीं पढ़ सकता, यहां तक कि कंप्यूटर में कार्ड होने पर भी। अपने कंप्यूटर पर आप उन्हें gocryptfs और उसी %s।"
 
 msgid "Encrypt it"
-msgstr "इसे एनक्रिप्ट करें"
+msgstr "एन्क्रिप्ट करें"
 
 msgid "Recommended with a lock. If you forget the %s, the files are lost: Settings shows a recovery key to write down."
 msgstr "ताला के साथ सिफारिश की जाती है। यदि आप %s को भूल जाते हैं, तो फ़ाइलें खो जाती हैं: सेटिंग्स में लिखने के लिए एक पुनर्प्राप्ति कुंजी दिखाई देती है।"
@@ -2622,7 +2664,7 @@ msgid "Wi-Fi lets you get apps from the App Store and GlyphexOS updates, and som
 msgstr "वाई-फाई आपको ऐप स्टोर और ग्लाइफेक्सओएस अद्यतनों से एप्लिकेशन प्राप्त करने देता है, और कुछ एप्लिकेशन को इसकी आवश्यकता होती है (ब्राउज़र, मैट्रिक्स चैट, डाउनलोड्स)। यह आपको एफटीपी के माध्यम से कंप्यूटर से किताबों की नक़ल भी करने देता है। आप इसे छोड़ सकते हैं और बाद में सेटिंग्स > वाई-फाई और एफटीपी में कनेक्ट कर सकते हैं; वाई-फाई बंद बैटरी बचाता है।"
 
 msgid "Open network"
-msgstr "नेटवर्क खोलें"
+msgstr "खुला नेटवर्क"
 
 msgid "The password of “%s”. It is saved on this Kobo."
 msgstr "“%s” का पासवर्ड। यह इस कोबो पर सहेजा गया है।"
@@ -2634,7 +2676,7 @@ msgid "Name: %s  (folder /home/%s)"
 msgstr "नाम: %s  (फ़ोल्डर /home/%s)"
 
 msgid "Lock: %s"
-msgstr "ताला: %s"
+msgstr "लॉक: %s"
 
 msgid "none"
 msgstr "कोई नहीं"
@@ -2652,7 +2694,7 @@ msgid "connected"
 msgstr "कनेक्टेड"
 
 msgid "not connected yet"
-msgstr "अभी तक जुड़ा नहीं है"
+msgstr "अभी कनेक्ट नहीं"
 
 msgid "Ready"
 msgstr "तैयार"
@@ -2676,16 +2718,30 @@ msgid "Offline: showing the apps from last time"
 msgstr "ऑफ़लाइन: पिछले समय से ऐप्स दिखा रहा है"
 
 msgid "not reachable"
-msgstr "पहुँच नहीं सकता"
+msgstr "पहुँच से बाहर"
 
 msgid "Could not load the apps: %s"
 msgstr "अनुप्रयोगों को लोड नहीं कर सका: %s"
 
+msgid "Waiting"
+msgstr "प्रतीक्षा में"
+
+msgid "The apps could not be installed"
+msgstr "ऐप इंस्टॉल नहीं हो सके"
+
 msgid "%s is installed"
 msgstr "%s संस्थापित है"
 
-msgid "Could not install %s"
-msgstr "%s संस्थापित नहीं किया जा सका"
+msgid "%s app installed"
+msgid_plural "%s apps installed"
+msgstr[0] "%s ऐप स्थापित है"
+msgstr[1] "%s ऐप्स स्थापित हैं"
+
+msgid "Not installed: %s"
+msgstr "इंस्टॉल नहीं हुए: %s"
+
+msgid "the download failed"
+msgstr "डाउनलोड विफल रहा"
 
 msgid "Install from “%s”?"
 msgstr "“%s” से संस्थापित करें?"
@@ -2705,28 +2761,79 @@ msgstr "%s के इस संस्करण को ग्लीफेकस�
 msgid "with API level %s"
 msgstr "एपीआई स्तर %s के साथ"
 
-msgid "%s needs %s: installing it too"
-msgstr "%s को %s की आवश्यकता है: इसे भी संस्थापित कर रहा है"
+msgid "needs a newer GlyphexOS"
+msgstr "एक नया GlyphexOS की आवश्यकता है"
 
-msgid "%s was updated to %s"
-msgstr "%s को %s में अद्यतन किया गया है"
+msgid "Waiting  ·  needed by %s"
+msgstr "प्रतीक्षा में  ·  %s को चाहिए"
 
-msgid "From version %s."
-msgstr "संस्करण %s से।"
+msgid "Downloading  ·  %s of %s"
+msgstr "डाउनलोड हो रहा है  ·  %s / %s"
 
-msgid "%s app installed"
-msgid_plural "%s apps installed"
-msgstr[0] "%s ऐप स्थापित है"
-msgstr[1] "%s ऐप्स स्थापित हैं"
+msgid "Updated from %s to %s"
+msgstr "%s से %s में अपडेट किया गया"
 
-msgid "Waiting"
-msgstr "इंतज़ार कर रहा हूँ"
+msgid "Installed  ·  version %s"
+msgstr "इंस्टॉल हुआ  ·  संस्करण %s"
+
+msgid "Stopped"
+msgstr "रुका हुआ"
+
+msgid "What's new in %s"
+msgstr "%s में क्या नया है"
+
+msgid "Could not install %s"
+msgstr "%s संस्थापित नहीं किया जा सका"
+
+msgid "Installing %s"
+msgstr "%s इंस्टॉल हो रहा है"
+
+msgid "Installing %s of %s"
+msgstr "इंस्टॉल हो रहा है: %s / %s"
+
+msgid "%s app was not installed"
+msgid_plural "%s apps were not installed"
+msgstr[0] "%s ऐप इंस्टॉल नहीं हुआ"
+msgstr[1] "%s ऐप इंस्टॉल नहीं हुए"
+
+msgid "All done"
+msgstr "सब हो गया"
+
+msgid "Stop all"
+msgstr "सब रोकें"
+
+msgid "Stop"
+msgstr "बंद करें"
+
+msgid "Apps are being installed"
+msgstr "ऐप इंस्टॉल हो रहे हैं"
+
+msgid "Too many apps run in the background for the App Store to go on there. Closing it now stops the installation."
+msgstr "बैकग्राउंड में बहुत सारे ऐप चल रहे हैं, इसलिए App Store वहाँ जारी नहीं रह सकता। अभी बंद करने से इंस्टॉल रुक जाएगा।"
+
+msgid "Stop and close"
+msgstr "रोकें और बंद करें"
 
 msgid "The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you install it again, or delete it too."
 msgstr "इस कोबो से ऐप हटा दिया गया है। आप इसका डेटा (डाउनलोड, सेटिंग्स, चैट) रख सकते हैं यदि आप इसे फिर से इंस्टॉल करते हैं या इसे भी मिटा सकते हैं।"
 
 msgid "Remove app"
 msgstr "ऐप हटाएं"
+
+msgid "Loading…"
+msgstr "लोड हो रहा है…"
+
+msgid "Could not load it: %s"
+msgstr "लोड नहीं हो सका: %s"
+
+msgid "installed"
+msgstr "स्थापित"
+
+msgid "Nothing is written here yet."
+msgstr "यहाँ अभी कुछ नहीं लिखा है।"
+
+msgid "What changed"
+msgstr "क्या बदला"
 
 msgid "From %s"
 msgstr "%s से"
@@ -2735,10 +2842,7 @@ msgid "“%s” (not from GlyphexOS)"
 msgstr "“%s” (ग्लाइफेक्सओएस से नहीं)"
 
 msgid "Uses"
-msgstr "उपयोग"
-
-msgid "What's new in %s"
-msgstr "%s में क्या नया है"
+msgstr "इस्तेमाल करता है"
 
 msgid "Part of GlyphexOS: it is updated with the system and cannot be removed."
 msgstr "ग्लाइफेक्सओएस का हिस्सा: इसे सिस्टम के साथ अद्यतन किया जाता है और हटाया नहीं जा सकता है।"
@@ -2749,20 +2853,23 @@ msgstr "पाएँ  ·  %s"
 msgid "Update"
 msgstr "अपडेट करें"
 
-msgid "Installing…"
-msgstr "संस्थापित कर रहा है…"
+msgid "Waiting…"
+msgstr "प्रतीक्षा…"
+
+msgid "Installing… %s%%"
+msgstr "इंस्टॉल हो रहा है… %s%%"
+
+msgid "All versions"
+msgstr "सभी संस्करण"
 
 msgid "Get"
 msgstr "पाएँ"
 
 msgid "Built in"
-msgstr "अंदर बनाया गया है"
+msgstr "अंतर्निहित"
 
 msgid "  ·  %s available"
 msgstr "  ·  %s उपलब्ध है"
-
-msgid "needs a newer GlyphexOS"
-msgstr "एक नया GlyphexOS की आवश्यकता है"
 
 msgid "Not reachable: %s"
 msgstr "पहुँच नहीं: %s"
@@ -2783,7 +2890,7 @@ msgid "Refresh"
 msgstr "ताज़ा करें"
 
 msgid "Refreshing…"
-msgstr "ताजा…"
+msgstr "ताज़ा हो रहा है…"
 
 msgid "About this source"
 msgstr "इस स्रोत के बारे में"
@@ -2813,13 +2920,13 @@ msgid "This source is already in the list"
 msgstr "यह स्रोत पहले से ही सूची में है"
 
 msgid "Reading %sindex.ini…"
-msgstr "%sindex"
+msgstr "%sindex.ini पढ़ा जा रहा है…"
 
 msgid "Not an app repository"
 msgstr "एक एप्लिकेशन भंडार नहीं है"
 
 msgid "Could not read %sindex.ini: %s"
-msgstr "%sindex %s"
+msgstr "%sindex.ini नहीं पढ़ी जा सकी: %s"
 
 msgid "No apps found"
 msgstr "कोई ऐप नहीं मिला"
@@ -2855,7 +2962,7 @@ msgid "Writing"
 msgstr "लेखन"
 
 msgid "Drawing"
-msgstr "ड्रॉइंग"
+msgstr "चित्रकारी"
 
 msgid "Games"
 msgstr "खेल"
@@ -2864,7 +2971,7 @@ msgid "Tools"
 msgstr "औज़ार"
 
 msgid "Faith"
-msgstr "विश्वास"
+msgstr "आस्था"
 
 msgid "Category"
 msgstr "श्रेणी"
@@ -2914,6 +3021,12 @@ msgid "Install %s app"
 msgid_plural "Install %s apps"
 msgstr[0] "%s ऐप स्थापित करें"
 msgstr[1] "%s ऐप्स स्थापित करें"
+
+msgid "Installing %s  ·  %s of %s"
+msgstr "%s इंस्टॉल हो रहा है  ·  %s / %s"
+
+msgid "These updates need a newer GlyphexOS (Settings > Updates)."
+msgstr "इन अपडेट के लिए नया GlyphexOS चाहिए (सेटिंग > अपडेट)।"
 
 msgid "Already installed"
 msgstr "पहले से ही स्थापित है"
@@ -3189,7 +3302,7 @@ msgid "Weather"
 msgstr "मौसम"
 
 msgid "Food"
-msgstr "भोजन"
+msgstr "खाना"
 
 msgid "Activities"
 msgstr "गतिविधियां"
@@ -3239,7 +3352,7 @@ msgid "no memory"
 msgstr "कोई स्मृति नहीं"
 
 msgid "no connection"
-msgstr "कोई कनेक्शन नहीं"
+msgstr "कनेक्शन नहीं"
 
 msgid "the request was lost"
 msgstr "अनुरोध खो गया"
@@ -3321,7 +3434,7 @@ msgid "Read %d minutes every day"
 msgstr "हर दिन %d मिनट पढ़ें"
 
 msgid "%.1f hours"
-msgstr ""
+msgstr "%.1f घंटे"
 
 msgid " book"
 msgstr " पुस्तक"
@@ -3333,7 +3446,7 @@ msgid "Done for today: %s minutes."
 msgstr "आज के लिए किया गया: %s मिनट।"
 
 msgid "%d of %d minutes today: %d to go."
-msgstr ""
+msgstr "आज %d / %d मिनट: %d बाकी।"
 
 msgid "Met on %d of %d days this year (%d this week)."
 msgstr "इस वर्ष %2$d दिनों में से %1$d दिन (इस सप्ताह %3$d) पर मिली।"
@@ -3360,7 +3473,7 @@ msgid "Goal reached: %s."
 msgstr "लक्ष्य प्राप्त: %s."
 
 msgid "Ended at %s of %s (%d%%)."
-msgstr ""
+msgstr "%s पर समाप्त, कुल %s (%d%%)।"
 
 msgid "Goal reached with %s to spare."
 msgstr "लक्ष्य %s के साथ प्राप्त किया गया।"
@@ -3378,10 +3491,10 @@ msgid "%s to go in %s: one book every %.1f days."
 msgstr "%2$s में जाने के लिए %1$s: हर %3$.1f दिनों में एक पुस्तक।"
 
 msgid "A book takes you about %s, so that is %s a day. Over the last 30 days you read %s a day%s"
-msgstr ""
+msgstr "एक किताब में लगभग %s लगते हैं, यानी रोज़ %s। पिछले 30 दिनों में आपने रोज़ %s पढ़ा%s"
 
 msgid " - enough."
-msgstr " - पर्याप्त है।"
+msgstr " - यह काफ़ी है।"
 
 msgid " - a little more is needed."
 msgstr " - थोड़ा और ज़रूरत है।"
@@ -3390,7 +3503,7 @@ msgid "%s pages to go: %d a day (%d a week)."
 msgstr "%s पृष्ठ आगे: %d प्रति दिन (%d प्रति सप्ताह)।"
 
 msgid "%.1f hours to go: %s a day."
-msgstr ""
+msgstr "%.1f घंटे बाकी: रोज़ %s."
 
 msgid "At your pace so far you would end at %s (%d%% of the goal)."
 msgstr "अब तक की अपनी गति पर आप %s (लक्ष्य का %d%%) पर समाप्त हो जाएंगे।"
@@ -3399,7 +3512,7 @@ msgid "%d d %d h %02d min"
 msgstr "%d घंटे %d मिनट %02d सेकंड"
 
 msgid "%d h %02d min %02d s"
-msgstr ""
+msgstr "%d घं %02d मि %02d से"
 
 msgid "%d h %02d min"
 msgstr "%d घं %02d मि"
@@ -3411,10 +3524,10 @@ msgid "%d min"
 msgstr "%d मिनट"
 
 msgid "%.1f MB"
-msgstr ""
+msgstr "%.1f MB"
 
 msgid "%.0f KB"
-msgstr ""
+msgstr "%.0f KB"
 
 msgid "AM"
 msgstr "ए"
@@ -3458,10 +3571,10 @@ msgid "This picture cannot be shown."
 msgstr "यह तस्वीर दिखाई नहीं जा सकती है।"
 
 msgid "No picture"
-msgstr "कोई तस्वीर नहीं है"
+msgstr "कोई चित्र नहीं"
 
 msgid "Fit"
-msgstr "फिट"
+msgstr "स्क्रीन पर फिट"
 
 msgid "Saved"
 msgstr "सहेजा गया"
@@ -3500,13 +3613,13 @@ msgid "First picture"
 msgstr "पहली तस्वीर"
 
 msgid "Save to Pictures"
-msgstr "तस्वीरों में सहेजें"
+msgstr "चित्रों में सहेजें"
 
 msgid "Turn right"
-msgstr "दाएं मुड़ें"
+msgstr "दाएँ घुमाएँ"
 
 msgid "Turn left"
-msgstr "बाएं मुड़ें"
+msgstr "बाएँ घुमाएँ"
 
 msgid "Fit to screen"
 msgstr "स्क्रीन में फिट हों"
@@ -3524,7 +3637,7 @@ msgid "Cannot open %s"
 msgstr "%s को नहीं खोल सका"
 
 msgid "%s keeps stopping"
-msgstr "%s रुकता रहता है"
+msgstr "%s बार-बार रुक रहा है"
 
 msgid ""
 "%s stopped working the last %s times it was used%s\n"
@@ -3536,7 +3649,7 @@ msgstr ""
 "इसे रीसेट करने से यह नए की तरह शुरू हो जाता है। इसका डाटा (डाउनलोड्स, सेटिंग्स) हटाया नहीं जाता है, बल्कि अलग कर दिया जाता है।"
 
 msgid "Open anyway"
-msgstr "जैसे भी हो खोलें"
+msgstr "फिर भी खोलें"
 
 msgid "Reset"
 msgstr "रीसेट करें"
@@ -3679,8 +3792,8 @@ msgstr "कनेक्ट नहीं है"
 msgid "Choose a network below."
 msgstr "नीचे एक नेटवर्क चुनें।"
 
-msgid "None of your saved networks is in range.%s"
-msgstr ""
+msgid "None of your saved networks is in range."
+msgstr "आपका कोई भी सहेजा हुआ नेटवर्क सीमा में नहीं है।"
 
 msgid "Wi-Fi could not start: %s"
 msgstr "वाई-फाई शुरू नहीं हो सका: %s"
@@ -3761,28 +3874,28 @@ msgid "If it only sleeps"
 msgstr "अगर वह सिर्फ सोता है तो"
 
 msgid "about %s"
-msgstr "%s के बारे में"
+msgstr "लगभग %s"
 
 msgid "Reading uses"
-msgstr "पढ़ने के उपयोग"
+msgstr "पढ़ने में खपत"
 
 msgid "%.1f %% an hour"
-msgstr ""
+msgstr "%.1f %% प्रति घंटा"
 
 msgid "Battery condition"
-msgstr "बैटरी की स्थिति"
+msgstr "बैटरी की हालत"
 
 msgid "good"
-msgstr "अच्छा"
+msgstr "अच्छी"
 
 msgid "a little worn"
 msgstr "थोड़ा पहना हुआ"
 
 msgid "worn"
-msgstr "पहना हुआ"
+msgstr "घिसी हुई"
 
 msgid "It still holds"
-msgstr "यह अभी भी सच है"
+msgstr "मौजूदा क्षमता"
 
 msgid "%d %% of what it did when new"
 msgstr "जब यह नया था तो %d%% उसका क्या किया"
@@ -3794,13 +3907,13 @@ msgid "%d %%"
 msgstr "%d %%"
 
 msgid "Charge up to"
-msgstr "चार्ज करें"
+msgstr "यहाँ तक चार्ज करें"
 
 msgid "80 %, lasts longer"
 msgstr "80%, लंबे समय तक चलता है"
 
 msgid "100 %"
-msgstr ""
+msgstr "100 %"
 
 msgid "Front light"
 msgstr "फ्रंट लाइट"
@@ -3830,16 +3943,16 @@ msgid "User"
 msgstr "उपयोक्ता"
 
 msgid "Reader"
-msgstr "रीडर"
+msgstr "पाठक"
 
 msgid "Switch user"
-msgstr "उपयोक्ता स्विच करें"
+msgstr "उपयोगकर्ता बदलें"
 
 msgid "Lock now"
 msgstr "अभी लॉक करें"
 
 msgid "Change picture"
-msgstr "तस्वीर बदलो"
+msgstr "चित्र बदलें"
 
 msgid "Add a picture"
 msgstr "एक तस्वीर जोड़ें"
@@ -3848,13 +3961,13 @@ msgid "Your picture"
 msgstr "आपकी तस्वीर"
 
 msgid "Picture changed"
-msgstr "तस्वीर बदली है"
+msgstr "चित्र बदला गया"
 
 msgid "Remove picture"
 msgstr "तस्वीर हटा दें"
 
 msgid "Picture removed"
-msgstr "छवि हटाई गई"
+msgstr "चित्र हटाया गया"
 
 msgid "  ·  encrypted"
 msgstr "  ·  गोपन"
@@ -3914,7 +4027,7 @@ msgid "No emoji on this system"
 msgstr "इस सिस्टम पर कोई इमॉजिक नहीं है"
 
 msgid "Recent"
-msgstr "हाल की"
+msgstr "हाल के"
 
 msgid "Emoji"
 msgstr "इमोजी"
@@ -3947,7 +4060,7 @@ msgid "Hide"
 msgstr "छिपाएँ"
 
 msgid "Please type something first"
-msgstr "कृपया पहले कुछ टाइप करें"
+msgstr "पहले कुछ लिखें"
 
 msgid "GlyphexOS %s."
 msgstr "ग्लाइफेक्सओएस %s।"
@@ -4004,7 +4117,7 @@ msgid "Could not write the file."
 msgstr "फ़ाइल पर लिख नहीं सका।"
 
 msgid "The clock is not set yet; the VPN needs the right time."
-msgstr "घड़ी अभी तक सेट नहीं है; वीपीएन को सही समय की आवश्यकता है।"
+msgstr "घड़ी अभी सेट नहीं है; VPN को सही समय चाहिए।"
 
 msgid "The VPN server %s was not found."
 msgstr "वीपीएन सर्वर %s नहीं मिला।"
@@ -4085,7 +4198,7 @@ msgid "Software and hardware information"
 msgstr "सॉफ्टवेयर और हार्डवेयर जानकारी"
 
 msgid "Full"
-msgstr "पूरा"
+msgstr "पूरी"
 
 msgid "Charging"
 msgstr "चार्ज हो रहा है"
@@ -4106,7 +4219,7 @@ msgid "Good"
 msgstr "अच्छी"
 
 msgid "A little worn"
-msgstr "थोड़ा पहना हुआ है"
+msgstr "थोड़ी घिसी हुई"
 
 msgid "Worn: it holds much less than when new"
 msgstr "पहना हुआ: यह नए होने पर से बहुत कम रखता है"
@@ -4184,7 +4297,7 @@ msgid "Connected (%s)"
 msgstr "कनेक्टेड (%s)"
 
 msgid "Connects with Wi-Fi"
-msgstr "वाई-फाई से जुड़ता है"
+msgstr "Wi-Fi के साथ कनेक्ट होता है"
 
 msgid "Connects when a chosen app opens"
 msgstr "जब चुना गया ऐप खोला जाता है तो कनेक्ट होता है"
@@ -4211,7 +4324,7 @@ msgid "No size limit"
 msgstr "कोई आकार सीमा नहीं"
 
 msgid "Only this start"
-msgstr "सिर्फ इस शुरुआत से"
+msgstr "केवल यह शुरुआत"
 
 msgid "The last 2 starts"
 msgstr "आखिरी2स्टार्ट"
@@ -4235,7 +4348,7 @@ msgid "Any number (size limit only)"
 msgstr "कोई भी संख्या (सिर्फ आकार सीमा)"
 
 msgid "Forever (recommended)"
-msgstr "हमेशा के लिए (सिफारिश की जाती है)"
+msgstr "हमेशा (सुझाया गया)"
 
 msgid "2 years"
 msgstr "2 साल"
@@ -4289,7 +4402,7 @@ msgid "Wide"
 msgstr "चौड़ा"
 
 msgid "Tap left/right edge"
-msgstr "बाएं/दाएँ किनारे पर टैप करें"
+msgstr "बाएँ/दाएँ किनारे पर टैप"
 
 msgid "Tap anywhere, left half goes back"
 msgstr "कहीं भी टैप करें, बायाँ आधा वापस जाता है"
@@ -4382,7 +4495,7 @@ msgid "Kinder to the battery: it stays good for more years"
 msgstr "बैटरी के लिए kinder: यह अधिक वर्षों तक अच्छा रहता है"
 
 msgid "Start immediately"
-msgstr "तुरंत शुरू कर दो"
+msgstr "तुरंत शुरू करें"
 
 msgid "2 seconds"
 msgstr "2 सेकंड"
@@ -4397,7 +4510,7 @@ msgid "10 seconds"
 msgstr "10 सेकंड"
 
 msgid "Always wait"
-msgstr "हमेशा इंतज़ार करो"
+msgstr "हमेशा रुकें"
 
 msgid "Every hour"
 msgstr "हर घंटे"
@@ -4472,7 +4585,7 @@ msgid "Important and urgent only"
 msgstr "केवल महत्वपूर्ण और तत्काल"
 
 msgid "Urgent only"
-msgstr "केवल तत्काल"
+msgstr "केवल ज़रूरी"
 
 msgid "Emergencies, such as a release to avoid"
 msgstr "आपात स्थिति, जैसे कि एक रिहाई से बचने के लिए"
@@ -4523,7 +4636,7 @@ msgid "Size of book text in points."
 msgstr "बिंदुओं में पुस्तक पाठ का आकार।"
 
 msgid "Font darkness"
-msgstr "फ़ॉन्ट कालापन"
+msgstr "अक्षरों की मोटाई"
 
 msgid "Makes thin letters heavier and blacker on E Ink."
 msgstr "ई-इंक पर पतले अक्षरों को भारी और काले बनाता है।"
@@ -4535,7 +4648,7 @@ msgid "Space around the text."
 msgstr "पाठ के चारों ओर की जगह।"
 
 msgid "Justify text"
-msgstr "पाठ को सही ठहराएँ"
+msgstr "पाठ दोनों ओर सीधा करें"
 
 msgid "Align both edges of paragraphs."
 msgstr "अनुच्छेदों के दोनों किनारों को संरेखित करें।"
@@ -4547,7 +4660,7 @@ msgid "Use the book's own alignment, indents and spacing. Turn off for plain, un
 msgstr "पुस्तक की अपनी पंक्तिबद्धता, विचलन और अंतराल का उपयोग करें। सादे, एकरूप पाठ के लिए बंद करें।"
 
 msgid "Page turning"
-msgstr "पृष्ठ पलट रहा है"
+msgstr "पन्ना पलटना"
 
 msgid "How to turn pages. The middle of the screen always opens the menu."
 msgstr "कैसे पृष्ठों को पलटना है। स्क्रीन के बीच में हमेशा मेन्यू खुलता है।"
@@ -4631,7 +4744,7 @@ msgid "MAC address"
 msgstr "मैक पता"
 
 msgid "Traffic"
-msgstr "ट्रैफिक"
+msgstr "डेटा ट्रैफ़िक"
 
 msgid "Address for your computer"
 msgstr "आपके कंप्यूटर का पता"
@@ -4667,7 +4780,7 @@ msgid "USB"
 msgstr "यूएसबी"
 
 msgid "Ask before connecting"
-msgstr "कनेक्ट होने से पहले पूछें"
+msgstr "कनेक्ट करने से पहले पूछें"
 
 msgid "When the cable is plugged into a computer, ask whether to share the SD card. Off: share it automatically every time."
 msgstr "जब केबल को कंप्यूटर में प्लग किया जाता है, तो पूछें कि क्या एसडी कार्ड साझा करना है। बंद: इसे हर बार स्वचालित रूप से साझा करें।"
@@ -4694,7 +4807,7 @@ msgid "A battery that is not charged to the top wears out more slowly. Charge to
 msgstr "एक बैटरी जो पूरी तरह से चार्ज नहीं की जाती है, वह धीरे-धीरे खराब हो जाती है। यात्रा से पहले 100% तक चार्ज करें।"
 
 msgid "Go to sleep"
-msgstr "सो जाओ"
+msgstr "स्लीप में जाएँ"
 
 msgid "Sleep after this long without use. Press the power button to wake."
 msgstr "इस लंबे समय तक बिना उपयोग के सोने के बाद। जागने के लिए पावर बटन दबाएं।"
@@ -4706,7 +4819,7 @@ msgid "Switch off completely after sleeping this long. Sleeping uses very little
 msgstr "इतने लंबे समय तक सोने के बाद पूरी तरह से बंद कर दें। सोने के दौरान बहुत कम बैटरी का उपयोग होता है और जब बैटरी लगभग खाली हो जाती है तो रीडर स्वयं बंद हो जाता है।"
 
 msgid "Sleep cover"
-msgstr "सोने का कवर"
+msgstr "स्लीप कवर"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "जब चुंबकीय कवर बंद होता है तो सो जाता है और जब यह खुलता है तो जाग जाता है।"
@@ -4718,19 +4831,19 @@ msgid "Measurements"
 msgstr "माप"
 
 msgid "Deep sleep"
-msgstr "गहरी नींद"
+msgstr "गहरी स्लीप"
 
 msgid "While sleeping, stop the processor and keep only the memory alive (weeks of standby). Turn off only if waking up fails."
 msgstr "सोते समय प्रोसेसर को बंद कर दें और केवल मेमोरी को जीवित रखें (स्टैंडबाय के सप्ताह)। केवल तब बंद करें जब जागना असफल हो।"
 
 msgid "Deep sleep depth"
-msgstr "गहरी नींद की गहराई"
+msgstr "गहरी स्लीप का स्तर"
 
 msgid "If the reader ever fails to wake, GlyphexOS restarts it by itself and uses a lighter sleep until the next update."
 msgstr "यदि रीडर कभी जागने में विफल हो जाता है, तो ग्लाइफक्सओएस इसे खुद से फिर से शुरू करता है और अगले अपडेट तक हल्के स्लीप का उपयोग करता है।"
 
 msgid "Status LED heartbeat"
-msgstr "स्थिति एलईडी दिल की धड़कन"
+msgstr "स्थिति LED का टिमटिमाना"
 
 msgid "Blink the white LED every 3 s while running (diagnostics, costs a little battery)."
 msgstr "सफेद एलईडी को हर3सेकंड में चलने के दौरान झपकाएं (निदान, थोड़ी बैटरी की लागत)।"
@@ -4745,7 +4858,7 @@ msgid "Current time"
 msgstr "वर्तमान समय"
 
 msgid "Show 13:00 instead of 1:00 PM."
-msgstr "1:00 PM → 13:00"
+msgstr "1:00 PM की जगह 13:00 दिखाएँ।"
 
 msgid "First day of the week"
 msgstr "सप्ताह का पहला दिन"
@@ -4777,8 +4890,8 @@ msgstr "बूट पर उपयोक्ता इंटरफेस शु�
 msgid "Boot menu countdown"
 msgstr "बूट मेन्यू गिनती"
 
-msgid "How long the boot menu waits before starting the home manager."
-msgstr "होम प्रबंधक को शुरू करने से पहले बूट मेन्यू कितना समय इंतजार करता है।"
+msgid "How long the boot menu waits before starting the home manager. Touch the screen while GlyphexOS starts to open it at any time."
+msgstr "होम स्क्रीन खोलने से पहले बूट मेनू कितनी देर रुके। GlyphexOS शुरू होते समय स्क्रीन छूकर इसे कभी भी खोलें।"
 
 msgid "Calibrate touch screen"
 msgstr "टच स्क्रीन कैलिब्रेशन करें"
@@ -4817,7 +4930,7 @@ msgid "Send a test notification"
 msgstr "एक परीक्षण अधिसूचना भेजें"
 
 msgid "Shows how notifications look."
-msgstr "दिखाता है कि अधिसूचनाएं कैसी दिखती हैं।"
+msgstr "दिखाता है कि सूचनाएँ कैसी दिखती हैं।"
 
 msgid "Clipboard history"
 msgstr "क्लिपबोर्ड इतिहास"
@@ -4829,7 +4942,7 @@ msgid "Clipboard"
 msgstr "क्लिपबोर्ड"
 
 msgid "Entries to keep"
-msgstr "रखने के लिए प्रविष्टि"
+msgstr "कितनी प्रविष्टियाँ रखें"
 
 msgid "Pinned entries are kept in addition."
 msgstr "पिन की गई प्रविष्टि को भी इसके अलावा रखा जाता है।"
@@ -4856,7 +4969,7 @@ msgid "A notification when free space drops under this."
 msgstr "जब इस के नीचे खाली जगह कम हो जाती है तो एक अधिसूचना।"
 
 msgid "Space"
-msgstr "अंतरिक्ष"
+msgstr "जगह"
 
 msgid "Book covers, web pages and other files apps can make again. Nothing of yours is deleted."
 msgstr "पुस्तक कवर, वेब पेज और अन्य फाइलें ऐप्स फिर से बना सकते हैं। आपका कुछ भी मिटाया नहीं जाता है।"
@@ -4892,7 +5005,7 @@ msgid "Wallpaper picture"
 msgstr "वालपेपर तस्वीर"
 
 msgid "Wallpaper brightness"
-msgstr "वालपेपर चमक"
+msgstr "वॉलपेपर की चमक"
 
 msgid "Sleep screen text"
 msgstr "स्लीप स्क्रीन पाठ"
@@ -4901,7 +5014,7 @@ msgid "Power-off screen text"
 msgstr "पावर-ऑफ स्क्रीन पाठ"
 
 msgid "Restart screen text"
-msgstr "स्क्रीन पाठ फिर से प्रारंभ करें"
+msgstr "रीस्टार्ट स्क्रीन का पाठ"
 
 msgid "Lock screen text"
 msgstr "ताला स्क्रीन पाठ"
@@ -4925,7 +5038,7 @@ msgid "Lock"
 msgstr "लॉक करें"
 
 msgid "Ask after sleep"
-msgstr "सोने के बाद पूछें"
+msgstr "स्लीप के बाद पूछें"
 
 msgid "A short nap does not need the PIN again."
 msgstr "एक छोटी सी नींद के लिए फिर से पिन की जरूरत नहीं है।"
@@ -4937,7 +5050,7 @@ msgid "With several users, the reader starts on a screen to choose (users withou
 msgstr "कई उपयोगकर्ताओं के साथ, पाठक चुनने के लिए एक स्क्रीन पर शुरू होता है (एक ताला के बिना उपयोगकर्ता अपने नाम को टैप करें)।"
 
 msgid "Logs now"
-msgstr "लॉग अब"
+msgstr "अभी के लॉग"
 
 msgid "Logs"
 msgstr "लॉग"
@@ -4964,13 +5077,13 @@ msgid "Everything except the log of this start (which is needed if something goe
 msgstr "इस प्रारंभ के लॉग को छोड़कर सब कुछ (जो अब आवश्यक है यदि कुछ गलत हो जाए)।"
 
 msgid "Keep reading statistics"
-msgstr "आंकड़े पढ़ते रहें"
+msgstr "पढ़ने के आँकड़े रखें"
 
 msgid "Reading sessions older than this are removed from the statistics (calendar, streaks, time read). Your books' progress and finished marks are kept either way."
 msgstr "इससे पुराने पढ़ने के सत्रों को आंकड़ों (कैलेंडर, स्ट्रीक्स, समय पढ़ा) से हटा दिया जाता है। आपकी किताबों की प्रगति और समाप्त अंक दोनों ही तरह से बनाए रखा जाता है।"
 
 msgid "Reading statistics"
-msgstr "आंकड़े पढ़ रहे हैं"
+msgstr "पढ़ने के आँकड़े"
 
 msgid "Software"
 msgstr "सॉफ्टवेयर"
@@ -5033,7 +5146,7 @@ msgid "No automatic checks below this level, unless the reader is charging."
 msgstr "इस स्तर से नीचे कोई स्वचालित जांच नहीं होती है, जब तक कि रीडर चार्ज न हो।"
 
 msgid "Check apps too"
-msgstr "ऐप्स भी जाँचें"
+msgstr "ऐप भी जाँचें"
 
 msgid "Apps, home managers and reading managers from the App Store's sources."
 msgstr "ऐप्स, होम प्रबंधक और एप्पल स्टोर के स्रोतों से पढ़ने वाले प्रबंधक।"
@@ -5069,7 +5182,7 @@ msgid "Once, when the home screen appears after GlyphexOS was updated."
 msgstr "एक बार, जब ग्लाइफेक्सओएस को अद्यतन करने के बाद होम स्क्रीन दिखाई देती है।"
 
 msgid "Notices"
-msgstr "नोटिस"
+msgstr "सूचनाएँ"
 
 msgid "Notices from GlyphexOS"
 msgstr "ग्लाइफिक्सओएस से नोटिस"
@@ -5084,13 +5197,13 @@ msgid "Device"
 msgstr "डिवाइस"
 
 msgid "Display"
-msgstr "डिस्प्ले"
+msgstr "स्क्रीन"
 
 msgid "Memory"
 msgstr "मेमोरी"
 
 msgid "Running for"
-msgstr "दौड़ रहा है"
+msgstr "चालू है"
 
 msgid "Unique ID"
 msgstr "अद्वितीय आईडी"
@@ -5200,6 +5313,9 @@ msgstr "अद्यतन फ़ाइल क्षतिग्रस्त ह
 msgid "Copying the new system…"
 msgstr "नए सिस्टम की नक़ल कर रहा है…"
 
+msgid "Installing…"
+msgstr "इंस्टॉल हो रहा है…"
+
 msgid "Update not finished"
 msgstr "अद्यतन पूरा नहीं हुआ"
 
@@ -5207,7 +5323,7 @@ msgid "Restarting, then %d more to go…"
 msgstr "फिर से शुरू कर रहा है, फिर %d और जाने के लिए…"
 
 msgid "GlyphexOS updated"
-msgstr "ग्लाइफेक्सओएस अद्यतन"
+msgstr "GlyphexOS अपडेट हुआ"
 
 msgid "Restarting…"
 msgstr "फिर से शुरू हो रहा है…"
@@ -5285,7 +5401,7 @@ msgid "PIN or password · encrypted"
 msgstr "पिन या पासवर्ड · एनक्रिप्टेड"
 
 msgid "locked"
-msgstr "ताला लगा है"
+msgstr "लॉक है"
 
 msgid "PIN · encrypted"
 msgstr "पिन · एनक्रिप्टेड"
@@ -5297,13 +5413,13 @@ msgid "Sleep"
 msgstr "स्लीप"
 
 msgid "Too many wrong tries. Try again in %lu %s."
-msgstr ""
+msgstr "बहुत सारी गलत कोशिशें। %lu %s बाद फिर कोशिश करें।"
 
 msgid "min"
-msgstr "मिनि"
+msgstr "मि"
 
 msgid "Opening your home…"
-msgstr "अपने घर को खोलना…"
+msgstr "आपका फ़ोल्डर खुल रहा है…"
 
 msgid "Checking…"
 msgstr "जांच रही हूँ…"
@@ -5312,7 +5428,7 @@ msgid "%s %d %s before a pause."
 msgstr "%s %d ठहरने से पहले %s।"
 
 msgid "try"
-msgstr "कोशिश करो"
+msgstr "कोशिश"
 
 msgid "tries"
 msgstr "कोशिशें"
@@ -5348,7 +5464,7 @@ msgid "Tap Check now to look for a new GlyphexOS"
 msgstr "नए ग्लाइफेक्सओएस की तलाश करने के लिए अब जाँच करें पर टैप करें"
 
 msgid "%d%%  (%lld of %lld MB)"
-msgstr ""
+msgstr "%d%%  (%lld / %lld MB)"
 
 msgid "The newest is GlyphexOS %s. It takes %d updates from here; each one is installed by itself, with a restart in between."
 msgstr "सबसे नया GlyphexOS %s है। यह यहाँ से %d अद्यतन लेता है; प्रत्येक एक स्वयं स्थापित किया जाता है, बीच में एक रीस्टार्ट के साथ।"

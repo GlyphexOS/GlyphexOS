@@ -503,7 +503,16 @@ def c_texts(path):
 
 
 def ini_texts(path):
-    return [(m.group(1).strip(), None, 0) for m in re.finditer(r"^(?:label|help|section|option\S*)\s*=\s*(.+)$", path.read_text(), re.M)]
+    out = []
+    for n, l in enumerate(path.read_text().split("\n"), 1):
+        m = re.match(r"(label|help|section|options)\s*=\s*(.+)$", l.strip())
+        if not m:
+            continue
+        # options = value=Label | value=Label: the system translates each label
+        for v in ([o.split("=", 1)[-1] for o in m.group(2).split("|")] if m.group(1) == "options" else [m.group(2)]):
+            if re.search(r"[A-Za-z]{2}", v):
+                out.append((v.strip(), None, n))
+    return out
 
 
 def sources(d):

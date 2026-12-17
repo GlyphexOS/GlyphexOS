@@ -13,14 +13,14 @@ msgid_plural "%s apps"
 msgstr[0] "%s kap"
 msgstr[1] "%s appar"
 
-msgid ""
-"%sVersion %s%s\n"
-"ID: %s\n"
-"Size: %s%s"
-msgstr ""
+msgid "Version %s"
+msgstr "Version %s"
 
 msgid " by %s"
 msgstr " av %s"
+
+msgid "Size: %s"
+msgstr "Storlek: %s"
 
 msgid ""
 "\n"
@@ -128,14 +128,8 @@ msgstr "Flytta"
 msgid "Folder"
 msgstr "Mapp"
 
-msgid "Version %s"
-msgstr "Version %s"
-
 msgid "built in"
 msgstr "inbyggd"
-
-msgid "Folder · %d app%s"
-msgstr "Mapp · %d app%s"
 
 msgid "Add apps"
 msgstr "Lägg till appar"
@@ -172,14 +166,11 @@ msgstr "Medel"
 msgid "Small"
 msgstr "Liten"
 
-msgid "Size: %s"
-msgstr "Storlek: %s"
-
 msgid "Names: on"
-msgstr "Namn: on"
+msgstr "Namn: på"
 
 msgid "Names: off"
-msgstr "Namn: off"
+msgstr "Namn: av"
 
 msgid "Now tap where they should go"
 msgstr "Tryck nu på var de ska gå"
@@ -236,7 +227,7 @@ msgid "Back to the usual top bar"
 msgstr "Tillbaka till det vanliga fältet längst upp"
 
 msgid "Top bar"
-msgstr "Övre bar"
+msgstr "Toppfält"
 
 msgid "Library"
 msgstr "Bibliotek"
@@ -284,7 +275,7 @@ msgid "Darker"
 msgstr "Mörkare"
 
 msgid "Lighter"
-msgstr "Lättare"
+msgstr "Ljusare"
 
 msgid "Choose another picture"
 msgstr "Välj en annan bild"
@@ -302,7 +293,7 @@ msgid "Wallpaper set: see it under Apps"
 msgstr "Bakgrundsuppsättning: se under Appar"
 
 msgid "No wallpaper"
-msgstr "Ingen tapet"
+msgstr "Ingen bakgrundsbild"
 
 msgid "Sleep screen"
 msgstr "Viloskärm"
@@ -311,13 +302,13 @@ msgid "While the reader sleeps (unless Settings > Power keeps the current page).
 msgstr "När läsaren är i viloläge (om inte Inställningar > Strömsparläge behåller den aktuella sidan)."
 
 msgid "Power-off screen"
-msgstr "Skärmen stängs av"
+msgstr "Avstängningsskärm"
 
 msgid "Stays on the screen after powering off: E Ink needs no power to keep it."
 msgstr "Stannar kvar på skärmen efter avstängning: E Ink behöver ingen ström för att stanna kvar, utan kan användas när som helst."
 
 msgid "Restart screen"
-msgstr "Starta om skärmen"
+msgstr "Omstartsskärm"
 
 msgid "While GlyphexOS restarts."
 msgstr "Medan GlyphexOS startar om."
@@ -344,7 +335,7 @@ msgid "Choose"
 msgstr "Välj"
 
 msgid "Picture set"
-msgstr "Bilduppsättning"
+msgstr "Bild vald"
 
 msgid "None"
 msgstr "Ingen"
@@ -380,7 +371,7 @@ msgid "Reading now"
 msgstr "Läser nu"
 
 msgid "Not started"
-msgstr "Inte startat"
+msgstr "Inte påbörjad"
 
 msgid "Finished"
 msgstr "Utläst"
@@ -404,7 +395,7 @@ msgid "Progress"
 msgstr "Framsteg"
 
 msgid "My order"
-msgstr "Min beställning"
+msgstr "Min ordning"
 
 msgid "%s chapter"
 msgid_plural "%s chapters"
@@ -491,7 +482,7 @@ msgid "%s added to Favourites"
 msgstr "%s har lagts till i Favoriter"
 
 msgid "New collection"
-msgstr "Ny kollektion"
+msgstr "Ny samling"
 
 msgid "Name, e.g. To read, Summer, Classics"
 msgstr "Namn, t.ex. Att läsa, Sommar, Klassiker"
@@ -515,7 +506,7 @@ msgid "already in it"
 msgstr "redan i det"
 
 msgid "New collection…"
-msgstr "Ny kollektion…"
+msgstr "Ny samling…"
 
 msgid "Add to collection"
 msgstr "Lägg till i samlingen"
@@ -526,20 +517,20 @@ msgstr "%s-filer"
 msgid "Delete %s?"
 msgstr "Radera %s?"
 
-msgid "The file%s deleted from the card and cannot be brought back. Your highlights and notes stay in the Notes folder.%s"
-msgstr ""
+msgid "The file is deleted from the card and cannot be brought back."
+msgstr "Filen raderas från kortet och går inte att få tillbaka."
 
-msgid " is"
-msgstr " is"
+msgid "The files are deleted from the card and cannot be brought back."
+msgstr "Filerna raderas från kortet och går inte att få tillbaka."
 
-msgid "s are"
-msgstr "s are"
+msgid "Your highlights and notes stay in the Notes folder."
+msgstr "Dina markeringar och anteckningar finns kvar i mappen Notes."
 
 msgid "Delete"
 msgstr "Radera"
 
 msgid "Deleted"
-msgstr "Raderat"
+msgstr "Raderad"
 
 msgid "%s files deleted"
 msgstr "%s-filerna raderade"
@@ -557,22 +548,22 @@ msgid "Move in “%s”"
 msgstr "Flytta i ”%s"
 
 msgid "To the top"
-msgstr "Till toppen"
+msgstr "Längst upp"
 
 msgid "Up one"
-msgstr "Upp en"
+msgstr "Ett steg upp"
 
 msgid "Down one"
-msgstr "En ner"
+msgstr "Ett steg ner"
 
 msgid "To the bottom"
-msgstr "Till botten"
+msgstr "Längst ned"
 
 msgid "%s read"
 msgstr "%s läst"
 
 msgid "not started"
-msgstr "inte startat"
+msgstr "inte påbörjad"
 
 msgid "Open with…"
 msgstr "Öppna med…"
@@ -584,7 +575,7 @@ msgid "Mark as finished"
 msgstr "Markera som klar"
 
 msgid "Start over"
-msgstr "Börja om från början"
+msgstr "Börja om"
 
 msgid "Select several…"
 msgstr "Välj flera…"
@@ -610,8 +601,8 @@ msgstr "Markera alla som olästa"
 msgid "Delete the whole series…"
 msgstr "Radera hela serien…"
 
-msgid "Series · %d book%s · %d finished"
-msgstr "Serie · %d bok%s · %d slutförd"
+msgid "%d finished"
+msgstr "%d lästa"
 
 msgid "All of them"
 msgstr "Alla"
@@ -641,10 +632,10 @@ msgid "Add"
 msgstr "Lägg till"
 
 msgid "Move up"
-msgstr "Gå uppåt"
+msgstr "Flytta upp"
 
 msgid "Move down"
-msgstr "Flytta dig ner"
+msgstr "Flytta ner"
 
 msgid "Take it out of the library page"
 msgstr "Ta ut den från bibliotekssidan"
@@ -698,7 +689,7 @@ msgid "%d side by side"
 msgstr "%d sida vid sida"
 
 msgid "Smaller covers fit more books on a page"
-msgstr ""
+msgstr "Mindre omslag ger plats för fler böcker på en sida"
 
 msgid "Very large"
 msgstr "Mycket stor"
@@ -730,7 +721,7 @@ msgstr[0] "%s rad"
 msgstr[1] "%s rader"
 
 msgid "Under the covers"
-msgstr "Under täcket"
+msgstr "Under omslagen"
 
 msgid "Under the title"
 msgstr "Under rubriken"
@@ -765,11 +756,23 @@ msgstr "Serie som en post"
 msgid "Off: every book of a series on its own"
 msgstr "Av: varje bok i en serie på egen hand"
 
-msgid "Reading progress"
-msgstr "Läsningsförlopp"
+msgid "Bar and percentage"
+msgstr "Stapel och procent"
 
-msgid "Progress bars on covers and rows"
-msgstr "Förloppsindikatorer på omslag och rader"
+msgid "Percentage in the corner"
+msgstr "Procent i hörnet"
+
+msgid "Percentage under the cover"
+msgstr "Procent under omslaget"
+
+msgid "Bar only"
+msgstr "Bara stapeln"
+
+msgid "Reading progress"
+msgstr "Läsframsteg"
+
+msgid "How far each book is read, on covers and rows"
+msgstr "Hur långt du har läst i varje bok, på omslag och rader"
 
 msgid "Collections"
 msgstr "Samlingar"
@@ -790,7 +793,7 @@ msgid "For every screen (Settings > Display & light)"
 msgstr "För varje skärm (Inställningar > Bildskärm och ljus)"
 
 msgid "Portrait"
-msgstr "Porträtt"
+msgstr "Stående"
 
 msgid "Portrait, upside down"
 msgstr "Stående, upp och ner"
@@ -807,7 +810,7 @@ msgstr[0] "%s post"
 msgstr[1] "%s poster"
 
 msgid "Show it"
-msgstr "Visa det"
+msgstr "Visa"
 
 msgid "Rename…"
 msgstr "Byt namn…"
@@ -836,8 +839,8 @@ msgstr "Visas nu"
 msgid "All categories on one page"
 msgstr "Alla kategorier på en sida"
 
-msgid "Collection · %s%s"
-msgstr ""
+msgid "Collection · %s"
+msgstr "Samling · %s"
 
 msgid " · shown now"
 msgstr " · visas nu"
@@ -867,7 +870,7 @@ msgid "No favourites yet"
 msgstr "Inga favoriter ännu"
 
 msgid "Hold a book or a series and choose “Add to Favourites”."
-msgstr "Håll en bok eller serie och välj ”Lägg till i favoriter” – sedan väljer du ”Lägg till i favoriter."
+msgstr "Håll en bok eller serie och välj ”Lägg till i favoriter” – sedan väljer du Lägg till i favoriter."
 
 msgid "Nothing here"
 msgstr "Inget här"
@@ -894,7 +897,7 @@ msgid "%s · %s read"
 msgstr "%s · %s läst"
 
 msgid "Up next"
-msgstr "Nästa"
+msgstr "Härnäst"
 
 msgid "Start reading"
 msgstr "Börja läsa"
@@ -935,19 +938,19 @@ msgid "Comics and manga"
 msgstr "Serier och manga"
 
 msgid "Ahead"
-msgstr "Framåt"
+msgstr "Före"
 
 msgid "On track"
-msgstr "På rätt spår"
+msgstr "I fas"
 
 msgid "Behind"
-msgstr "Bakom"
+msgstr "Efter"
 
 msgid "Upcoming"
-msgstr "Kommer snart"
+msgstr "Kommande"
 
 msgid "Ended"
-msgstr "Avslutad"
+msgstr "Avslutat"
 
 msgid "In progress"
 msgstr "Pågår"
@@ -965,7 +968,7 @@ msgid "Days with this book"
 msgstr "Dagar med den här boken"
 
 msgid "Pages turned"
-msgstr "Sidorna vändes"
+msgstr "Vända sidor"
 
 msgid " of %s"
 msgstr " av %s"
@@ -986,13 +989,13 @@ msgid "Longest session"
 msgstr "Längsta sessionen"
 
 msgid "Started"
-msgstr "Påbörjat"
+msgstr "Började"
 
 msgid "Last read"
 msgstr "Senast läst"
 
 msgid "Took"
-msgstr "Jag tog"
+msgstr "Tog"
 
 msgid "Time left to finish"
 msgstr "Tid kvar att avsluta"
@@ -1007,7 +1010,7 @@ msgid "Open the book"
 msgstr "Öppna boken och läs den"
 
 msgid "Finished this day"
-msgstr "Färdig denna dag"
+msgstr "Utläst den dagen"
 
 msgid "  ·  %d%% to %d%%"
 msgstr "  ·  %d%% till %d%%"
@@ -1016,7 +1019,7 @@ msgid "You did not read on this day."
 msgstr "Du läste inte den här dagen."
 
 msgid "Days read"
-msgstr "Dagar läses"
+msgstr "Läsdagar"
 
 msgid "%d of %d"
 msgstr "%d av %d"
@@ -1031,10 +1034,10 @@ msgid "Best day"
 msgstr "Bästa dagen"
 
 msgid "Books finished"
-msgstr "Böckerna är färdiga"
+msgstr "Utlästa böcker"
 
 msgid "e.g. read 25 books in %s"
-msgstr ""
+msgstr "t.ex. läs 25 böcker under %s"
 
 msgid "a daily habit"
 msgstr "en daglig vana"
@@ -1046,7 +1049,7 @@ msgid "Target"
 msgstr "Mål"
 
 msgid "Save goal"
-msgstr "Rädda mål"
+msgstr "Spara målet"
 
 msgid "TODAY"
 msgstr "I DAG"
@@ -1055,7 +1058,7 @@ msgid "goal %d min"
 msgstr "mål %d min"
 
 msgid "STREAK"
-msgstr "DAGAR I RAD"
+msgstr "SVIT"
 
 msgid "Longest: %s"
 msgstr "Längsta: %s"
@@ -1169,7 +1172,7 @@ msgid "Books in the library"
 msgstr "Böcker i biblioteket"
 
 msgid "By kind"
-msgstr "Genom släktskap"
+msgstr "Efter sort"
 
 msgid "Manga"
 msgstr "Manga"
@@ -1187,7 +1190,7 @@ msgid "%s  ·  %d of %d read"
 msgstr "%s  ·  %d av %d läst"
 
 msgid "Records"
-msgstr "Skivor"
+msgstr "Rekord"
 
 msgid "Most reading in a day"
 msgstr "Mest läst på en dag"
@@ -1205,10 +1208,10 @@ msgid "  ·  until %s"
 msgstr "  ·  tills %s"
 
 msgid "Current streak"
-msgstr "Nuvarande serie"
+msgstr "Nuvarande svit"
 
 msgid "Fastest book"
-msgstr "Snabbaste boken"
+msgstr "Snabbast lästa bok"
 
 msgid "Reading days"
 msgstr "Läsdagar"
@@ -1226,7 +1229,7 @@ msgid "reading"
 msgstr "läsning"
 
 msgid "finished"
-msgstr "färdig"
+msgstr "utläst"
 
 msgid "Overview"
 msgstr "Översikt"
@@ -1273,10 +1276,10 @@ msgid "Leave empty for no password"
 msgstr "Lämna tomt för inget lösenord"
 
 msgid " cleared"
-msgstr " klarat"
+msgstr " rensat"
 
 msgid " saved"
-msgstr " sparad"
+msgstr " sparat"
 
 msgid "Looking for updates…"
 msgstr "Letar efter uppdateringar…"
@@ -1314,8 +1317,8 @@ msgstr ""
 msgid "GlyphexOS is up to date"
 msgstr "GlyphexOS är uppdaterat"
 
-msgid "You have the newest version, %s.%s"
-msgstr ""
+msgid "You have the newest version, %s."
+msgstr "Du har den senaste versionen, %s."
 
 msgid "Could not look for updates"
 msgstr "Det gick inte att söka efter uppdateringar"
@@ -1338,7 +1341,7 @@ msgstr[0] "%s val"
 msgstr[1] "%s val"
 
 msgid "Current: %s"
-msgstr "Current: %s"
+msgstr "Nuvarande: %s"
 
 msgid "Your books (EPUB, MOBI, FB2, text). Delete what you have read, or keep them on a computer."
 msgstr "Dina böcker (EPUB, MOBI, FB2, text). Radera det du har läst, eller behåll dem på en dator."
@@ -1413,7 +1416,7 @@ msgid "cache %s"
 msgstr "cache %s"
 
 msgid " · %s freed"
-msgstr " · %s frigjord"
+msgstr " · %s frigjort"
 
 msgid "Could not clean up: %s"
 msgstr "Kunde inte rensa upp: %s"
@@ -1476,10 +1479,10 @@ msgid "The log of this start is kept. Logs help find problems if something goes 
 msgstr "Loggen över denna start sparas. Loggar hjälper till att hitta problem om något går fel."
 
 msgid "Apply limits now"
-msgstr "Sätt gränser nu"
+msgstr "Tillämpa gränserna nu"
 
 msgid "Limits applied"
-msgstr "Gränser tillämpas"
+msgstr "Gränser tillämpade"
 
 msgid "Delete reading statistics…"
 msgstr "Ta bort lässtatistik…"
@@ -1563,7 +1566,7 @@ msgid "New lock"
 msgstr "Nytt lås"
 
 msgid "Lock removed"
-msgstr "Låset är borttaget"
+msgstr "Lås borttaget"
 
 msgid "New %s"
 msgstr "Ny %s"
@@ -1588,6 +1591,9 @@ msgid ""
 "\n"
 "If you forget it, your files are lost: write down the recovery key afterwards. %sIt takes a few minutes for a big library; keep the reader charged."
 msgstr ""
+"Alla filer i din hemmapp (böcker, anteckningar, appdata) krypteras med AES-256 i gocryptfs-format. Utan %s kan ingen läsa dem, inte ens med kortet i en dator. På en dator öppnar du dem med gocryptfs och %s.\n"
+"\n"
+"Om du glömmer är filerna förlorade: skriv upp återställningsnyckeln efteråt. %sDet tar några minuter för ett stort bibliotek; låt läsaren ladda."
 
 msgid "A short PIN can be guessed by a computer: use 6 or more digits, or a password. "
 msgstr "En kort PIN-kod kan gissas av en dator: använd 6 eller fler siffror, eller ett lösenord. "
@@ -1698,7 +1704,7 @@ msgid "Other people"
 msgstr "Andra människor"
 
 msgid "Change their picture"
-msgstr "Ändra bilden"
+msgstr "Byt personens bild"
 
 msgid "%s's picture"
 msgstr "%s bild"
@@ -1716,7 +1722,7 @@ msgid "%s · /home/%s"
 msgstr "%s · /home/%s"
 
 msgid "Switch"
-msgstr "Växla"
+msgstr "Byt"
 
 msgid "Only you use this reader. Add people so everyone has their own books, apps, notes and lock."
 msgstr "Det är bara du som använder den här läsaren. Lägg till personer så att alla har sina egna böcker, appar, anteckningar och låser."
@@ -1734,7 +1740,7 @@ msgid "Delete the original file?"
 msgstr "Vill du radera den ursprungliga filen?"
 
 msgid "Keep"
-msgstr "Behåll den"
+msgstr "Behåll"
 
 msgid "It contains the secret key of your VPN. GlyphexOS has its own copy now."
 msgstr "Den innehåller den hemliga nyckeln till ditt VPN. GlyphexOS har nu en egen kopia, och kan användas för att komma åt din VPN-tjänst."
@@ -1755,7 +1761,7 @@ msgid "Add a VPN"
 msgstr "Lägg till ett VPN"
 
 msgid "WireGuard files (.conf)"
-msgstr "WireGuard-filer ("
+msgstr "WireGuard-filer (.conf)"
 
 msgid "Connected"
 msgstr "Ansluten"
@@ -1830,7 +1836,7 @@ msgid "How"
 msgstr "Hur"
 
 msgid "Connect by itself"
-msgstr "Anslut av sig själv"
+msgstr "Anslut automatiskt"
 
 msgid "When a chosen app opens; off again a few minutes after it closes"
 msgstr "När en vald app öppnas; av igen några minuter efter att den stängts"
@@ -1866,7 +1872,7 @@ msgid "The saved password is deleted and this Kobo stops connecting to it by its
 msgstr "Det sparade lösenordet raderas och Kobo slutar ansluta till det av sig själv."
 
 msgid "Forget"
-msgstr "Glöm det"
+msgstr "Glöm"
 
 msgid "“%s” forgotten"
 msgstr "”%s” glömt"
@@ -1900,12 +1906,6 @@ msgstr "Försök igen"
 
 msgid "The connection failed."
 msgstr "Anslutningen misslyckades."
-
-msgid "Connected%s"
-msgstr "Ansluten till %s"
-
-msgid "Connecting…%s"
-msgstr "Ansluter…%s"
 
 msgid "Could not connect: %s"
 msgstr "Kunde inte ansluta: %s"
@@ -1950,10 +1950,10 @@ msgid "Move closer to your router, then tap “Scan again”. Networks on 5 GHz 
 msgstr "Flytta dig närmare routern och tryck sedan på ”Skanna igen. Nätverk som endast använder 5 GHz är inte synliga för denna Kobo, så den kan inte användas med andra enheter"
 
 msgid "Scanning…"
-msgstr "Skannar…"
+msgstr "Söker nätverk…"
 
 msgid "Scan again"
-msgstr "Skanna igen"
+msgstr "Sök igen"
 
 msgid "Hidden network…"
 msgstr "Dolt nätverk…"
@@ -2015,7 +2015,7 @@ msgid "the series"
 msgstr "serien"
 
 msgid "Read next"
-msgstr "Läs vidare"
+msgstr "Läs nästa"
 
 msgid "Stay here"
 msgstr "Stanna här"
@@ -2036,19 +2036,19 @@ msgid "Remove bookmark"
 msgstr "Ta bort bokmärke"
 
 msgid "Tight"
-msgstr "Tight"
+msgstr "Tätt"
 
 msgid "Compact"
 msgstr "Kompakt"
 
 msgid "Relaxed"
-msgstr "Avslappnad"
+msgstr "Luftigt"
 
 msgid "Loose"
-msgstr "Lös"
+msgstr "Glest"
 
 msgid "Double"
-msgstr "Dubbel"
+msgstr "Dubbelt"
 
 msgid "Light"
 msgstr "Ljus"
@@ -2063,7 +2063,7 @@ msgid "Size"
 msgstr "Storlek"
 
 msgid "%s pt"
-msgstr "%s för"
+msgstr "%s pt"
 
 msgid "Darkness"
 msgstr "Mörker"
@@ -2072,13 +2072,13 @@ msgid "Line spacing"
 msgstr "Radavstånd"
 
 msgid "Justify"
-msgstr "Motivera"
+msgstr "Marginaljustera"
 
 msgid "Hyphenation"
 msgstr "Avstavning"
 
 msgid "Publisher styles"
-msgstr "Publisher-formatmallar"
+msgstr "Förlagets formatering"
 
 msgid "Dark mode"
 msgstr "Mörkt läge"
@@ -2099,7 +2099,7 @@ msgid "Flash every page (no ghosting)"
 msgstr "Flash varje sida (ingen ghosting)"
 
 msgid "Trim white margins"
-msgstr "Trimma vita marginaler"
+msgstr "Beskär vita marginaler"
 
 msgid "Page %d of %d  ·  %d%%"
 msgstr "Sida %d av %d  ·  %d%%"
@@ -2111,7 +2111,7 @@ msgid "Contents"
 msgstr "Innehåll"
 
 msgid "View"
-msgstr "Utsikt"
+msgstr "Visning"
 
 msgid "Look up"
 msgstr "Slå upp"
@@ -2182,8 +2182,8 @@ msgstr "Nästa (%s/%s)"
 msgid "Not found"
 msgstr "Hittades inte"
 
-msgid "“%s” is not in %s.%s"
-msgstr ""
+msgid "“%s” is not in %s."
+msgstr "”%s” finns inte i %s."
 
 msgid "your dictionaries"
 msgstr "dina ordböcker"
@@ -2257,19 +2257,19 @@ msgid "Saved to favourites"
 msgstr "Sparad i favoriter"
 
 msgid "Favourite highlight"
-msgstr "Favorithöjdpunkt"
+msgstr "Favoritmarkering"
 
 msgid "Edit note"
 msgstr "Redigera anteckning"
 
 msgid "Unfavourite"
-msgstr "Obehaglig"
+msgstr "Ta bort från favoriter"
 
 msgid "Starred"
-msgstr "Stjärnmärkt"
+msgstr "Med stjärna"
 
 msgid "Unstarred"
-msgstr "Utan stjärnor"
+msgstr "Stjärnan borttagen"
 
 msgid "Highlight removed"
 msgstr "Markeringen har tagits bort"
@@ -2286,8 +2286,8 @@ msgstr "Inget har sparats i den här boken än. Håll ned ett ord för att marke
 msgid "Favourite chapter: %s"
 msgstr "Favoritkapitel: %s"
 
-msgid "%s note%s"
-msgstr "%s anteckning%s"
+msgid "%s note"
+msgstr "%s anmärkning"
 
 msgid "Favourite · "
 msgstr "Favorit · "
@@ -2313,38 +2313,80 @@ msgstr "En tunn linje under texten på varje sida, som markerar att sidan är to
 msgid "Left"
 msgstr "Vänster"
 
-msgid "none=Nothing | clock=Time | battery=Battery icon | battery_pct=Battery icon and % | clock_battery=Time and battery | book_pct=Percent read | book_pages=Page 12 of 340 | book_pages_pct=Page 12 of 340 · 4% | chapter_left=Pages left in chapter | time_chapter=Time left in chapter | time_book=Time left in book | chapter_pages=Page 3 of 18 in chapter | chapter_title=Chapter title | book_title=Book title | wifi=Wi-Fi icon | light=Front light level"
-msgstr "none=Ingenting"
+msgid "Time"
+msgstr "Tid"
+
+msgid "Battery icon"
+msgstr "Batterisymbol"
+
+msgid "Battery icon and %"
+msgstr "Batterisymbol och %"
+
+msgid "Time and battery"
+msgstr "Tid och batteri"
+
+msgid "Percent read"
+msgstr "Läst i procent"
+
+msgid "Page 12 of 340"
+msgstr "Sida 12 av 340"
+
+msgid "Page 12 of 340 · 4%"
+msgstr "Sida 12 av 340 · 4 %"
+
+msgid "Pages left in chapter"
+msgstr "Sidor kvar i kapitlet"
+
+msgid "Time left in chapter"
+msgstr "Tid kvar i kapitlet"
+
+msgid "Time left in book"
+msgstr "Tid kvar i boken"
+
+msgid "Page 3 of 18 in chapter"
+msgstr "Sida 3 av 18 i kapitlet"
+
+msgid "Chapter title"
+msgstr "Kapitlets titel"
+
+msgid "Book title"
+msgstr "Bokens titel"
+
+msgid "Wi-Fi icon"
+msgstr "Wi-Fi-symbol"
+
+msgid "Front light level"
+msgstr "Belysningens styrka"
 
 msgid "Middle"
-msgstr "Mitt"
+msgstr "Mitten"
 
 msgid "Right"
-msgstr "Ja"
+msgstr "Höger"
 
 msgid "Top of the page"
 msgstr "Överst på sidan"
 
-msgid "none=Nothing | chapter_title=Chapter title | book_title=Book title | time_book=Time left in book | clock=Time | book_pct=Percent read | clock_battery=Time and battery"
-msgstr "none=Ingenting"
-
 msgid "Text size"
 msgstr "Textstorlek"
 
-msgid "small=Small | normal=Normal | large=Large"
-msgstr "small=Små"
-
 msgid "Turning pages"
-msgstr "Vänd på sidorna"
+msgstr "Bläddring"
 
 msgid "Highlights & notes"
 msgstr "Markeringar och anteckningar"
 
 msgid "Highlight style"
-msgstr "Framhäv din stil"
+msgstr "Markeringsstil"
 
-msgid "gray=Gray background | underline=Underline | box=Box around the text"
-msgstr "gray=Grå bakgrund"
+msgid "Gray background"
+msgstr "Grå bakgrund"
+
+msgid "Underline"
+msgstr "Understruken"
+
+msgid "Box around the text"
+msgstr "Ram runt texten"
 
 msgid "Mark notes in the text"
 msgstr "Markera anteckningar i texten"
@@ -2373,9 +2415,6 @@ msgstr "Vad lästimern erbjuder först (Timer i menyn under läsning) och vad l�
 msgid "The picture on the banner that tells you the time is up."
 msgstr "Bilden på banderollen som talar om att tiden är slut."
 
-msgid "cat=Sleepy cat | moon=Moon and stars | tea=Cup of tea | worm=Bookworm | sun=Sunny day | plain=Plain"
-msgstr "cat=Sömnig katt"
-
 msgid "The big words on the banner."
 msgstr "De stora orden på banderollen."
 
@@ -2395,13 +2434,13 @@ msgid "Cup of tea"
 msgstr "En kopp te"
 
 msgid "Bookworm"
-msgstr "Bokmasken"
+msgstr "Bokmal"
 
 msgid "Sunny day"
 msgstr "Solig dag"
 
 msgid "Plain"
-msgstr "Enkelt"
+msgstr "Enkel"
 
 msgid "%s minute"
 msgid_plural "%s minutes"
@@ -2430,16 +2469,16 @@ msgid "Reading timer: %s"
 msgstr "Lästimer: %s"
 
 msgid "Reading timer stopped"
-msgstr "Lästimern har stannat"
+msgstr "Lästimern stoppad"
 
 msgid "Reading timer"
 msgstr "Lästimer"
 
 msgid "Running"
-msgstr "Löpning"
+msgstr "Pågår"
 
 msgid "Read for"
-msgstr "Läs för"
+msgstr "Läs i"
 
 msgid "When the time is up a banner covers the page until you close it. The timer stops when you close the book or the Kobo goes to sleep."
 msgstr "När tiden är slut visas en banner på sidan tills du stänger den. Timern stannar när du stänger boken eller Kobo går in i viloläge."
@@ -2466,10 +2505,10 @@ msgid "Empty: how long you read"
 msgstr "Tomt: hur länge du läser"
 
 msgid "Stop timer"
-msgstr "Stopptimer"
+msgstr "Stoppa timern"
 
 msgid "Preview banner"
-msgstr "Förhandsgranska banner"
+msgstr "Förhandsvisa banderoll"
 
 msgid "Restart"
 msgstr "Starta om"
@@ -2478,7 +2517,7 @@ msgid "How should it charge?"
 msgstr "Hur ska den laddas?"
 
 msgid "A battery that is always charged to the top wears out sooner. If you can plug the reader in now and then, 80 % is the better choice. You can change it any time by tapping the battery at the top of the screen."
-msgstr ""
+msgstr "Ett batteri som alltid laddas fullt slits snabbare. Om du kan ladda läsaren då och då är 80 % det bättre valet. Du kan ändra det när som helst genom att trycka på batteriet högst upp på skärmen."
 
 msgid "Up to 80 %"
 msgstr "Upp till 80 %"
@@ -2495,14 +2534,14 @@ msgstr "Den längsta tiden mellan laddningar"
 msgid "Welcome to GlyphexOS"
 msgstr "Välkommen till GlyphexOS"
 
-msgid "First, the front light. It is on so you can see what you are doing; switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
-msgstr "Först framljuset, det är den främre lampan. Den är på så att du kan se vad du gör. Du kan ändra den när som helst med solen längst upp på skärmen."
+msgid "How bright and how warm should the front light be? Switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
+msgstr "Hur starkt och hur varmt ska ljuset vara? Stäng av det om rummet är ljust. Du kan ändra det när som helst med solen högst upp på skärmen."
 
 msgid "Colour"
 msgstr "Färg"
 
 msgid "Cool (white)"
-msgstr "Svalt (vitt)"
+msgstr "Kallt (vitt)"
 
 msgid "Warm (amber)"
 msgstr "Varm (bärnsten)"
@@ -2526,7 +2565,7 @@ msgid "Folder name"
 msgstr "Mappnamn"
 
 msgid "reader"
-msgstr "läsare"
+msgstr "lasare"
 
 msgid "Small letters and digits; '.', '-' and '_' too. No spaces."
 msgstr "Små bokstäver och siffror; '.', '-' och '_' också. Inga mellanslag."
@@ -2553,7 +2592,7 @@ msgid "Anyone can open the reader"
 msgstr "Vem som helst kan öppna läsaren"
 
 msgid "  ·  set"
-msgstr ""
+msgstr "  ·  vald"
 
 msgid "Digits on a round number pad, quick to type"
 msgstr "Siffror på en rund sifferknappsats, snabb att skriva"
@@ -2568,7 +2607,7 @@ msgid "Your books, notes and app data are encrypted (AES-256, in the open gocryp
 msgstr "Dina böcker, anteckningar och appdata är krypterade (AES-256, i det öppna gocryptfs-formatet). Utan din %s kan ingen läsa dem, inte ens med kortet i en dator. På din egen dator kan du öppna dem med gocryptfs och samma %s."
 
 msgid "Encrypt it"
-msgstr "Kryptera den"
+msgstr "Kryptera"
 
 msgid "Recommended with a lock. If you forget the %s, the files are lost: Settings shows a recovery key to write down."
 msgstr "Rekommenderas med lås. Om du glömmer %s, går filerna förlorade: Inställningar visar en återställningsnyckel att skriva ner."
@@ -2625,7 +2664,7 @@ msgid "Wi-Fi lets you get apps from the App Store and GlyphexOS updates, and som
 msgstr "Med Wi-Fi kan du hämta appar från App Store och uppdateringar av GlyphexOS, och vissa appar behöver det (Webbläsare, Matrixchatt, Nedladdningar). Du kan också kopiera böcker från en dator via FTP.Du kan hoppa över detta och ansluta senare i Inställningar > Wi-Fi & FTP; Wi-Fi av sparar batteri."
 
 msgid "Open network"
-msgstr "Öppna nätverket"
+msgstr "Öppet nätverk"
 
 msgid "The password of “%s”. It is saved on this Kobo."
 msgstr "Lösenordet för ”%s. Den sparas på denna Kobo."
@@ -2655,10 +2694,10 @@ msgid "connected"
 msgstr "ansluten"
 
 msgid "not connected yet"
-msgstr "inte ansluten ännu"
+msgstr "inte ansluten än"
 
 msgid "Ready"
-msgstr "Klar"
+msgstr "Klart"
 
 msgid ""
 "Copy books into the Books folder from a computer (USB cable or FTP), or open the App Store for apps like the Browser, a dictionary, games or Hardcover.\n"
@@ -2679,16 +2718,30 @@ msgid "Offline: showing the apps from last time"
 msgstr "Offline: visar apparna från förra gången"
 
 msgid "not reachable"
-msgstr "ej nåbar"
+msgstr "går inte att nå"
 
 msgid "Could not load the apps: %s"
 msgstr "Det gick inte att läsa in apparna: %s"
 
+msgid "Waiting"
+msgstr "Väntar"
+
+msgid "The apps could not be installed"
+msgstr "Apparna kunde inte installeras"
+
 msgid "%s is installed"
 msgstr "%s är installerat"
 
-msgid "Could not install %s"
-msgstr "Det gick inte att installera %s"
+msgid "%s app installed"
+msgid_plural "%s apps installed"
+msgstr[0] "%s app installerad"
+msgstr[1] "%s appar installerade"
+
+msgid "Not installed: %s"
+msgstr "Inte installerade: %s"
+
+msgid "the download failed"
+msgstr "nedladdningen misslyckades"
 
 msgid "Install from “%s”?"
 msgstr "Installera från ”%s”?"
@@ -2708,28 +2761,79 @@ msgstr "Denna version av %s kräver GlyphexOS %s eller senare. Uppdatera Glyphex
 msgid "with API level %s"
 msgstr "med API-nivå %s"
 
-msgid "%s needs %s: installing it too"
-msgstr "%s behöver %s: installerar det också"
+msgid "needs a newer GlyphexOS"
+msgstr "behöver ett nyare GlyphexOS"
 
-msgid "%s was updated to %s"
-msgstr "%s har uppdaterats till %s"
+msgid "Waiting  ·  needed by %s"
+msgstr "Väntar  ·  behövs av %s"
 
-msgid "From version %s."
-msgstr "Från version %s."
+msgid "Downloading  ·  %s of %s"
+msgstr "Laddar ner  ·  %s av %s"
 
-msgid "%s app installed"
-msgid_plural "%s apps installed"
-msgstr[0] "%s app installerad"
-msgstr[1] "%s appar installerade"
+msgid "Updated from %s to %s"
+msgstr "Uppdaterad från %s till %s"
 
-msgid "Waiting"
-msgstr "Väntar"
+msgid "Installed  ·  version %s"
+msgstr "Installerad  ·  version %s"
+
+msgid "Stopped"
+msgstr "Stoppad"
+
+msgid "What's new in %s"
+msgstr "Vad är nytt i %s"
+
+msgid "Could not install %s"
+msgstr "Det gick inte att installera %s"
+
+msgid "Installing %s"
+msgstr "Installerar %s"
+
+msgid "Installing %s of %s"
+msgstr "Installerar %s av %s"
+
+msgid "%s app was not installed"
+msgid_plural "%s apps were not installed"
+msgstr[0] "%s app installerades inte"
+msgstr[1] "%s appar installerades inte"
+
+msgid "All done"
+msgstr "Allt är klart"
+
+msgid "Stop all"
+msgstr "Stoppa alla"
+
+msgid "Stop"
+msgstr "Stopp"
+
+msgid "Apps are being installed"
+msgstr "Appar installeras"
+
+msgid "Too many apps run in the background for the App Store to go on there. Closing it now stops the installation."
+msgstr "För många appar körs i bakgrunden för att App Store ska kunna fortsätta där. Om du stänger nu avbryts installationen."
+
+msgid "Stop and close"
+msgstr "Stoppa och stäng"
 
 msgid "The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you install it again, or delete it too."
 msgstr "Appen har tagits bort från den här Kobo-enheten. Du kan behålla dess data (nedladdningar, inställningar, chattar) om du installerar det igen, eller ta bort det också."
 
 msgid "Remove app"
 msgstr "Ta bort app"
+
+msgid "Loading…"
+msgstr "Laddar…"
+
+msgid "Could not load it: %s"
+msgstr "Det gick inte att läsa in: %s"
+
+msgid "installed"
+msgstr "installerad"
+
+msgid "Nothing is written here yet."
+msgstr "Här står inget ännu."
+
+msgid "What changed"
+msgstr "Vad som har ändrats"
 
 msgid "From %s"
 msgstr "Från %s"
@@ -2738,10 +2842,7 @@ msgid "“%s” (not from GlyphexOS)"
 msgstr "”%s” (inte från GlyphexOS)"
 
 msgid "Uses"
-msgstr "Användningsområden"
-
-msgid "What's new in %s"
-msgstr "Vad är nytt i %s"
+msgstr "Använder"
 
 msgid "Part of GlyphexOS: it is updated with the system and cannot be removed."
 msgstr "En del av GlyphexOS: uppdateras med systemet och kan inte tas bort."
@@ -2752,8 +2853,14 @@ msgstr "Hämta  ·  %s"
 msgid "Update"
 msgstr "Uppdatera"
 
-msgid "Installing…"
-msgstr "Installerar…"
+msgid "Waiting…"
+msgstr "Väntar…"
+
+msgid "Installing… %s%%"
+msgstr "Installerar… %s%%"
+
+msgid "All versions"
+msgstr "Alla versioner"
 
 msgid "Get"
 msgstr "Hämta"
@@ -2763,9 +2870,6 @@ msgstr "Inbyggd"
 
 msgid "  ·  %s available"
 msgstr "  ·  %s tillgänglig"
-
-msgid "needs a newer GlyphexOS"
-msgstr "behöver ett nyare GlyphexOS"
 
 msgid "Not reachable: %s"
 msgstr "Ej nåbar: %s"
@@ -2786,7 +2890,7 @@ msgid "Refresh"
 msgstr "Uppdatera"
 
 msgid "Refreshing…"
-msgstr "Uppfriskande…"
+msgstr "Uppdaterar…"
 
 msgid "About this source"
 msgstr "Om denna källa"
@@ -2816,13 +2920,13 @@ msgid "This source is already in the list"
 msgstr "Denna källa finns redan i listan"
 
 msgid "Reading %sindex.ini…"
-msgstr "Läser %sindex"
+msgstr "Läser %sindex.ini…"
 
 msgid "Not an app repository"
 msgstr "Inte ett appförråd"
 
 msgid "Could not read %sindex.ini: %s"
-msgstr "Det gick inte att läsa %sindex %s"
+msgstr "Kunde inte läsa %sindex.ini: %s"
 
 msgid "No apps found"
 msgstr "Inga appar hittades"
@@ -2858,7 +2962,7 @@ msgid "Writing"
 msgstr "Skriva"
 
 msgid "Drawing"
-msgstr "Teckning"
+msgstr "Ritande"
 
 msgid "Games"
 msgstr "Spel"
@@ -2917,6 +3021,12 @@ msgid "Install %s app"
 msgid_plural "Install %s apps"
 msgstr[0] "Installera %s app"
 msgstr[1] "Installera %s appar"
+
+msgid "Installing %s  ·  %s of %s"
+msgstr "Installerar %s  ·  %s av %s"
+
+msgid "These updates need a newer GlyphexOS (Settings > Updates)."
+msgstr "De här uppdateringarna kräver ett nyare GlyphexOS (Inställningar > Uppdateringar)."
 
 msgid "Already installed"
 msgstr "Redan installerad"
@@ -3324,7 +3434,7 @@ msgid "Read %d minutes every day"
 msgstr "Läs %d minuter varje dag"
 
 msgid "%.1f hours"
-msgstr ""
+msgstr "%.1f timmar"
 
 msgid " book"
 msgstr " bok"
@@ -3348,7 +3458,7 @@ msgid "Starts in %s."
 msgstr "Startar i %s."
 
 msgid "That is one book every %.1f days (%.1f a month)."
-msgstr ""
+msgstr "Det är en bok var %.1f dag (%.1f i månaden)."
 
 msgid "Your books take you about %s each, so plan on %s a day."
 msgstr "Böckerna tar ungefär %s per styck, så planera för %s om dagen."
@@ -3384,7 +3494,7 @@ msgid "A book takes you about %s, so that is %s a day. Over the last 30 days you
 msgstr "En bok tar dig ungefär %s, så det är %s per dag. Under de senaste 30 dagarna har du läst %s en dag%s"
 
 msgid " - enough."
-msgstr " - Det räcker."
+msgstr " – det räcker."
 
 msgid " - a little more is needed."
 msgstr " - lite mer behövs."
@@ -3393,7 +3503,7 @@ msgid "%s pages to go: %d a day (%d a week)."
 msgstr "%s sidor kvar: %d per dag (%d i veckan)."
 
 msgid "%.1f hours to go: %s a day."
-msgstr ""
+msgstr "%.1f timmar kvar: %s om dagen."
 
 msgid "At your pace so far you would end at %s (%d%% of the goal)."
 msgstr "I din takt hittills skulle du sluta på %s (%d%% av målet)."
@@ -3414,10 +3524,10 @@ msgid "%d min"
 msgstr "%d min"
 
 msgid "%.1f MB"
-msgstr ""
+msgstr "%.1f MB"
 
 msgid "%.0f KB"
-msgstr ""
+msgstr "%.0f KB"
 
 msgid "AM"
 msgstr "AM"
@@ -3464,7 +3574,7 @@ msgid "No picture"
 msgstr "Ingen bild"
 
 msgid "Fit"
-msgstr "Passform"
+msgstr "Anpassa"
 
 msgid "Saved"
 msgstr "Sparat"
@@ -3503,13 +3613,13 @@ msgid "First picture"
 msgstr "Första bilden"
 
 msgid "Save to Pictures"
-msgstr "Spara till Bilder"
+msgstr "Spara i Bilder"
 
 msgid "Turn right"
-msgstr "Sväng höger"
+msgstr "Vrid åt höger"
 
 msgid "Turn left"
-msgstr "Sväng vänster"
+msgstr "Vrid åt vänster"
 
 msgid "Fit to screen"
 msgstr "Anpassa till skärmen"
@@ -3527,7 +3637,7 @@ msgid "Cannot open %s"
 msgstr "Det går inte att öppna %s"
 
 msgid "%s keeps stopping"
-msgstr "%s stannar hela tiden"
+msgstr "%s slutar fungera gång på gång"
 
 msgid ""
 "%s stopped working the last %s times it was used%s\n"
@@ -3682,8 +3792,8 @@ msgstr "Inte ansluten"
 msgid "Choose a network below."
 msgstr "Välj ett nätverk nedan."
 
-msgid "None of your saved networks is in range.%s"
-msgstr ""
+msgid "None of your saved networks is in range."
+msgstr "Inget av dina sparade nätverk är inom räckhåll."
 
 msgid "Wi-Fi could not start: %s"
 msgstr "Wi-Fi kunde inte startas: %s"
@@ -3764,13 +3874,13 @@ msgid "If it only sleeps"
 msgstr "Om den bara sover"
 
 msgid "about %s"
-msgstr "om %s"
+msgstr "ungefär %s"
 
 msgid "Reading uses"
-msgstr "Läsanvändning"
+msgstr "Läsning drar"
 
 msgid "%.1f %% an hour"
-msgstr ""
+msgstr "%.1f %% i timmen"
 
 msgid "Battery condition"
 msgstr "Batteriets skick"
@@ -3782,10 +3892,10 @@ msgid "a little worn"
 msgstr "lite sliten"
 
 msgid "worn"
-msgstr "sliten"
+msgstr "slitet"
 
 msgid "It still holds"
-msgstr "Det stämmer fortfarande"
+msgstr "Kapacitet nu"
 
 msgid "%d %% of what it did when new"
 msgstr "%d %% av vad den gjorde när den var ny"
@@ -3803,7 +3913,7 @@ msgid "80 %, lasts longer"
 msgstr "80 %, varar längre"
 
 msgid "100 %"
-msgstr ""
+msgstr "100 %"
 
 msgid "Front light"
 msgstr "Belysning"
@@ -3833,7 +3943,7 @@ msgid "User"
 msgstr "Användare"
 
 msgid "Reader"
-msgstr "Reader"
+msgstr "Läsare"
 
 msgid "Switch user"
 msgstr "Byt användare"
@@ -3851,7 +3961,7 @@ msgid "Your picture"
 msgstr "Din bild"
 
 msgid "Picture changed"
-msgstr "Bilden har ändrats"
+msgstr "Bild ändrad"
 
 msgid "Remove picture"
 msgstr "Ta bort bilden"
@@ -3941,7 +4051,7 @@ msgid "Cut"
 msgstr "Klipp ut"
 
 msgid "Done"
-msgstr "Klar"
+msgstr "Klart"
 
 msgid "Show"
 msgstr "Visa"
@@ -4007,7 +4117,7 @@ msgid "Could not write the file."
 msgstr "Det gick inte att skriva till filen."
 
 msgid "The clock is not set yet; the VPN needs the right time."
-msgstr "Klockan är inte inställd ännu."
+msgstr "Klockan är inte ställd än; VPN behöver rätt tid."
 
 msgid "The VPN server %s was not found."
 msgstr "VPN-servern %s hittades inte."
@@ -4088,7 +4198,7 @@ msgid "Software and hardware information"
 msgstr "Information om programvara och hårdvara"
 
 msgid "Full"
-msgstr "Volym"
+msgstr "Fullt"
 
 msgid "Charging"
 msgstr "Laddar"
@@ -4100,7 +4210,7 @@ msgid "About %d h %02d min left if you keep using it like now"
 msgstr "Cirka %d timmar %02d minuter kvar om du fortsätter att använda den som du gör nu"
 
 msgid "Not plugged in"
-msgstr "Inte inkopplad"
+msgstr "Inte ansluten till laddning"
 
 msgid "Not known yet: it shows after a few charges (%d %% done)"
 msgstr "Inte känt ännu: det visas efter några laddningar (%d %% färdigt)"
@@ -4109,7 +4219,7 @@ msgid "Good"
 msgstr "Bra"
 
 msgid "A little worn"
-msgstr "Lite sliten"
+msgstr "Lite slitet"
 
 msgid "Worn: it holds much less than when new"
 msgstr "Sliten: den rymmer mycket mindre än när den var ny"
@@ -4187,7 +4297,7 @@ msgid "Connected (%s)"
 msgstr "Ansluten (%s)"
 
 msgid "Connects with Wi-Fi"
-msgstr "Ansluts med Wi-Fi"
+msgstr "Ansluter med Wi-Fi"
 
 msgid "Connects when a chosen app opens"
 msgstr "Ansluter när en vald app öppnas"
@@ -4214,7 +4324,7 @@ msgid "No size limit"
 msgstr "Ingen storleksbegränsning"
 
 msgid "Only this start"
-msgstr "Bara den här början"
+msgstr "Bara den här starten"
 
 msgid "The last 2 starts"
 msgstr "De två sista startarna"
@@ -4337,7 +4447,7 @@ msgid "Keep the current page"
 msgstr "Behåll den aktuella sidan"
 
 msgid "Blank"
-msgstr "Tomt"
+msgstr "Tom"
 
 msgid "Automatic"
 msgstr "Automatiskt"
@@ -4385,7 +4495,7 @@ msgid "Kinder to the battery: it stays good for more years"
 msgstr "Bättre för batteriet: det håller sig bra i flera år"
 
 msgid "Start immediately"
-msgstr "Börja omedelbart"
+msgstr "Starta direkt"
 
 msgid "2 seconds"
 msgstr "2 sekunder"
@@ -4475,7 +4585,7 @@ msgid "Important and urgent only"
 msgstr "Endast viktiga och brådskande ärenden"
 
 msgid "Urgent only"
-msgstr "Endast brådskande ärenden"
+msgstr "Bara brådskande"
 
 msgid "Emergencies, such as a release to avoid"
 msgstr "Nödsituationer, såsom en utgåva för att undvika"
@@ -4526,7 +4636,7 @@ msgid "Size of book text in points."
 msgstr "Storlek på boktext i punkter."
 
 msgid "Font darkness"
-msgstr "Teckensnittsmörker"
+msgstr "Textens tjocklek"
 
 msgid "Makes thin letters heavier and blacker on E Ink."
 msgstr "Gör tunna bokstäver tyngre och svartare på E Ink."
@@ -4538,7 +4648,7 @@ msgid "Space around the text."
 msgstr "Mellanrum runt texten."
 
 msgid "Justify text"
-msgstr "Justera text"
+msgstr "Marginaljustera text"
 
 msgid "Align both edges of paragraphs."
 msgstr "Justera båda kanterna av stycken."
@@ -4550,7 +4660,7 @@ msgid "Use the book's own alignment, indents and spacing. Turn off for plain, un
 msgstr "Använd bokens egna justering, indrag och avstånd. Stäng av för vanlig, enhetlig text."
 
 msgid "Page turning"
-msgstr "Sidan vänds"
+msgstr "Sidvändning"
 
 msgid "How to turn pages. The middle of the screen always opens the menu."
 msgstr "Hur man vänder sidor. Mitten av skärmen öppnar alltid menyn."
@@ -4634,7 +4744,7 @@ msgid "MAC address"
 msgstr "MAC-adress"
 
 msgid "Traffic"
-msgstr "Trafik"
+msgstr "Datatrafik"
 
 msgid "Address for your computer"
 msgstr "Adress till din dator"
@@ -4670,7 +4780,7 @@ msgid "USB"
 msgstr "USB"
 
 msgid "Ask before connecting"
-msgstr "Fråga innan du ansluter"
+msgstr "Fråga före anslutning"
 
 msgid "When the cable is plugged into a computer, ask whether to share the SD card. Off: share it automatically every time."
 msgstr "När kabeln är ansluten till en dator, fråga om du vill dela SD-kortet. Av: dela den automatiskt varje gång."
@@ -4697,7 +4807,7 @@ msgid "A battery that is not charged to the top wears out more slowly. Charge to
 msgstr "Ett batteri som inte är fulladdat slits ut långsammare och kan ta längre tid att ladda. Ladda till 100 % innan en resa."
 
 msgid "Go to sleep"
-msgstr "Gå och lägg dig"
+msgstr "Gå i vila"
 
 msgid "Sleep after this long without use. Press the power button to wake."
 msgstr "Sov efter så här länge utan användning. Tryck på strömknappen för att väcka telefonen."
@@ -4706,10 +4816,10 @@ msgid "Power off"
 msgstr "Stäng av"
 
 msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
-msgstr ""
+msgstr "Stäng av helt efter så här lång vila. Vilan drar mycket lite batteri, och när batteriet nästan är slut stänger läsaren av sig själv."
 
 msgid "Sleep cover"
-msgstr "Sovöverdrag"
+msgstr "Vilofodral"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "Sov när ett magnetiskt lock är stängt och vakna när det öppnas."
@@ -4718,22 +4828,22 @@ msgid "What the screen shows while sleeping."
 msgstr "Vad skärmen visar när jag sover."
 
 msgid "Measurements"
-msgstr "Mätningar"
+msgstr "Mätvärden"
 
 msgid "Deep sleep"
-msgstr "Djup sömn"
+msgstr "Djup vila"
 
 msgid "While sleeping, stop the processor and keep only the memory alive (weeks of standby). Turn off only if waking up fails."
 msgstr "När du sover, stäng av processorn och behåll bara minnet levande (veckors standby). Stäng av endast om det inte går att väcka."
 
 msgid "Deep sleep depth"
-msgstr "Djup sömn"
+msgstr "Nivå för djup vila"
 
 msgid "If the reader ever fails to wake, GlyphexOS restarts it by itself and uses a lighter sleep until the next update."
 msgstr "Om läsaren någonsin inte kan vakna startar GlyphexOS om den av sig själv och använder en lättare viloläge tills nästa uppdatering."
 
 msgid "Status LED heartbeat"
-msgstr "Statuslampan lyser med ett pulserande sken"
+msgstr "Blinkande statuslampa"
 
 msgid "Blink the white LED every 3 s while running (diagnostics, costs a little battery)."
 msgstr "Blinka den vita lysdioden var 3 s under körning (diagnostik, kostar lite batteri)."
@@ -4748,7 +4858,7 @@ msgid "Current time"
 msgstr "Aktuell tid"
 
 msgid "Show 13:00 instead of 1:00 PM."
-msgstr "1:00 PM → 13:00"
+msgstr "Visa 13:00 i stället för 1:00 PM."
 
 msgid "First day of the week"
 msgstr "Första dagen i veckan"
@@ -4780,8 +4890,8 @@ msgstr "Användargränssnittet startades vid uppstart (installerat i /home/reade
 msgid "Boot menu countdown"
 msgstr "Nedräkning av startmenyn"
 
-msgid "How long the boot menu waits before starting the home manager."
-msgstr "Hur länge startmenyn väntar innan hemhanteraren startas."
+msgid "How long the boot menu waits before starting the home manager. Touch the screen while GlyphexOS starts to open it at any time."
+msgstr "Hur länge startmenyn väntar innan hemskärmen öppnas. Rör vid skärmen medan GlyphexOS startar för att öppna den när som helst."
 
 msgid "Calibrate touch screen"
 msgstr "Kalibrera pekskärmen"
@@ -4820,7 +4930,7 @@ msgid "Send a test notification"
 msgstr "Skicka en testnotifiering"
 
 msgid "Shows how notifications look."
-msgstr "Visar hur meddelanden ser ut."
+msgstr "Visar hur aviseringar ser ut."
 
 msgid "Clipboard history"
 msgstr "Urklippshistorik"
@@ -4859,7 +4969,7 @@ msgid "A notification when free space drops under this."
 msgstr "Ett meddelande när ledigt utrymme sjunker under detta."
 
 msgid "Space"
-msgstr "Rymd"
+msgstr "Utrymme"
 
 msgid "Book covers, web pages and other files apps can make again. Nothing of yours is deleted."
 msgstr "Bokomslag, webbsidor och andra filer som appar kan skapa igen. Inget av ditt material raderas."
@@ -4895,7 +5005,7 @@ msgid "Wallpaper picture"
 msgstr "Tapeter bilder"
 
 msgid "Wallpaper brightness"
-msgstr "Bakgrundsljusstyrka"
+msgstr "Bakgrundens ljusstyrka"
 
 msgid "Sleep screen text"
 msgstr "Skärmtext för sömn"
@@ -4904,7 +5014,7 @@ msgid "Power-off screen text"
 msgstr "Skärmtext för avstängning"
 
 msgid "Restart screen text"
-msgstr "Starta om skärmtexten"
+msgstr "Text på omstartsskärmen"
 
 msgid "Lock screen text"
 msgstr "Låsskärmstext"
@@ -4928,10 +5038,10 @@ msgid "Lock"
 msgstr "Lås"
 
 msgid "Ask after sleep"
-msgstr "Fråga efter sömnen"
+msgstr "Fråga efter vila"
 
 msgid "A short nap does not need the PIN again."
-msgstr ""
+msgstr "En kort paus kräver inte PIN-koden igen."
 
 msgid "Ask who is reading at start"
 msgstr "Fråga vem som läser i början"
@@ -4940,7 +5050,7 @@ msgid "With several users, the reader starts on a screen to choose (users withou
 msgstr "Om flera användare använder läsaren startar den på en skärm där de kan välja (användare utan lås trycker på sitt namn)."
 
 msgid "Logs now"
-msgstr "Logga in nu"
+msgstr "Loggar nu"
 
 msgid "Logs"
 msgstr "Loggar"
@@ -4967,7 +5077,7 @@ msgid "Everything except the log of this start (which is needed if something goe
 msgstr "Allt utom loggen över denna start (som behövs om något går fel nu)."
 
 msgid "Keep reading statistics"
-msgstr "Fortsätt läsa statistiken"
+msgstr "För lässtatistik"
 
 msgid "Reading sessions older than this are removed from the statistics (calendar, streaks, time read). Your books' progress and finished marks are kept either way."
 msgstr "Lässessioner som är äldre än detta tas bort från statistiken (kalender, serier, tid läst). Dina böckers framsteg och slutbetyg sparas på båda sätten."
@@ -5036,13 +5146,13 @@ msgid "No automatic checks below this level, unless the reader is charging."
 msgstr "Inga automatiska kontroller under denna nivå, såvida inte läsaren laddas."
 
 msgid "Check apps too"
-msgstr "Kolla apparna också"
+msgstr "Sök även efter appar"
 
 msgid "Apps, home managers and reading managers from the App Store's sources."
 msgstr "Appar, hemhanterare och läshanterare från App Stores källor."
 
 msgid "What happens"
-msgstr "Vad händer"
+msgstr "Vad som händer"
 
 msgid "App updates"
 msgstr "Appuppdateringar"
@@ -5087,13 +5197,13 @@ msgid "Device"
 msgstr "Enhet"
 
 msgid "Display"
-msgstr "Display"
+msgstr "Skärm"
 
 msgid "Memory"
 msgstr "Minne"
 
 msgid "Running for"
-msgstr "Jag springer efter"
+msgstr "Igång i"
 
 msgid "Unique ID"
 msgstr "Unikt ID"
@@ -5203,6 +5313,9 @@ msgstr "Uppdateringsfilen är skadad. Ladda ner den igen."
 msgid "Copying the new system…"
 msgstr "Kopierar det nya systemet…"
 
+msgid "Installing…"
+msgstr "Installerar…"
+
 msgid "Update not finished"
 msgstr "Uppdateringen är inte klar"
 
@@ -5300,13 +5413,13 @@ msgid "Sleep"
 msgstr "Viloläge"
 
 msgid "Too many wrong tries. Try again in %lu %s."
-msgstr ""
+msgstr "För många felaktiga försök. Försök igen om %lu %s."
 
 msgid "min"
 msgstr "min"
 
 msgid "Opening your home…"
-msgstr "Öppna ditt hem…"
+msgstr "Öppnar din mapp…"
 
 msgid "Checking…"
 msgstr "Kontrollerar…"
@@ -5318,7 +5431,7 @@ msgid "try"
 msgstr "försök"
 
 msgid "tries"
-msgstr "försöker"
+msgstr "försök"
 
 msgid "A PIN has at least %d digits"
 msgstr "En PIN-kod har minst %d siffror"
@@ -5351,7 +5464,7 @@ msgid "Tap Check now to look for a new GlyphexOS"
 msgstr "Tryck på Kontrollera nu för att leta efter ett nytt GlyphexOS"
 
 msgid "%d%%  (%lld of %lld MB)"
-msgstr ""
+msgstr "%d%%  (%lld av %lld MB)"
 
 msgid "The newest is GlyphexOS %s. It takes %d updates from here; each one is installed by itself, with a restart in between."
 msgstr "Det senaste är GlyphexOS %s. Det tar %d uppdateringar härifrån."

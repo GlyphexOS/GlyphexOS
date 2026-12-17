@@ -123,6 +123,14 @@ function ui.unmirrored(area, fn, ...)
   if not ok then error(err, 0) end
 end
 
+--- ui.tick(cx, cy, r, line width, gray): a check mark inside a circle of radius r;
+--- it looks the same in right-to-left languages (a mirrored tick is wrong there too)
+function ui.tick(cx, cy, r, lw, gray)
+  local d = S.set_mirror() == true and -1 or 1
+  S.line(cx - d * (r // 2), cy, cx - d * (r // 8), cy + r // 3, lw, gray)
+  S.line(cx - d * (r // 8), cy + r // 3, cx + d * (r // 2), cy - r // 3, lw, gray)
+end
+
 -- the x of a touch as the view v sees it (touches arrive mirrored)
 local function view_x(v, x)
   if S.set_mirror() ~= true then return x end
@@ -971,9 +979,7 @@ function ui.draw_battery(x, y, w, h, p, charging, done)
     S.triangle(cx + s // 4, cy - s, cx - s // 2, cy + s // 8, cx + s // 10, cy + s // 8, ui.BLACK)
     S.triangle(cx - s // 4, cy + s, cx + s // 2, cy - s // 8, cx - s // 10, cy - s // 8, ui.BLACK)
   else
-    local lw = math.max(3, h // 8)
-    S.line(cx - r * 2 // 3, cy, cx - r // 6, cy + r // 2, lw, ui.BLACK)
-    S.line(cx - r // 6, cy + r // 2, cx + r * 3 // 4, cy - r // 2, lw, ui.BLACK)
+    ui.tick(cx, cy, r * 4 // 3, math.max(3, h // 8), ui.BLACK)
   end
 end
 
