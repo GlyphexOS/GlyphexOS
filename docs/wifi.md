@@ -51,9 +51,8 @@ and the home manager restarts.
 - PC-tested: the network list, password keyboard and settings in the
   simulator (simulated networks); FTP server against curl; WPA crypto
   against IEEE/RFC vectors; dictionary lookups on the real WordNet files.
-- **Not yet run on the device**: the RTL8189FS driver, the 802.11 station,
-  lwIP on the device, USB device mode and deep sleep. Their first hardware
-  run will come from the logs.
+- Used every day on the device: the RTL8189FS driver, the 802.11 station, lwIP, USB
+  device mode and deep sleep.
 
 ## Checking the driver against the stock one
 

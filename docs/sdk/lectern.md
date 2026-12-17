@@ -86,8 +86,8 @@ Lectern keeps its own preferences, bookmarks and page counts in
 
 ## Limits
 
-See [../known-issues.md](../known-issues.md): no dictionary, highlights or
-search yet; PDF Type 1 fonts are replaced by metric-compatible stand-ins;
+See [../known-issues.md](../known-issues.md): PDFs and comics can be bookmarked and noted but
+not highlighted; PDF Type 1 fonts are replaced by metric-compatible stand-ins;
 JPEG 2000 / JBIG2 images in PDFs show as light boxes; CBR files with
 compressed pages must be converted to CBZ; AZW3 (KF8-only) books are read
 without internal links; DRM-protected books cannot be opened.

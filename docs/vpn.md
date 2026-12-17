@@ -1,15 +1,14 @@
 # VPN
 
-GlyphexOS has WireGuard built in. *Settings › Network › VPN*.
+GlyphexOS has WireGuard built in. *Settings › Wi-Fi & FTP › VPN*.
 
 1. Get a configuration file from your VPN provider or your own server (a
    `.conf` with `[Interface]` and `[Peer]`). Put it on the reader over USB or FTP and
-   choose it under **Add a configuration**.
-2. Switch the VPN on, or let it come on by itself whenever Wi-Fi connects.
-3. Choose who uses it: **everything**, or **only chosen apps**, for example only
+   choose it there. (*VPN* is also a folder in your home folder: files in it are found by themselves.)
+2. Choose under **What goes through the VPN** who uses it: **everything**, or **only chosen apps**, for example only
    the Browser and Downloads.
 
-**Block without VPN** keeps the chosen apps off the network while the tunnel is
+**No connection without the VPN** keeps the chosen apps off the network while the tunnel is
 down, so nothing slips out beside it.
 
 The shield in the Wi-Fi panel and in the top bar (*Settings › Customize*) shows
@@ -31,5 +30,5 @@ use it.
 | `vpn.auto` | connect when Wi-Fi does |
 | `vpn.block` | no network for these apps without the tunnel |
 
-Only IPv4, one peer, no more. `tools/tests/wg_test.py` runs the handshake and data
+It connects together with Wi-Fi, or, if only some apps use it, when one of them opens. Only IPv4, one peer, no more. `tools/tests/wg_test.py` runs the handshake and data
 against an independent implementation.
