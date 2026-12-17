@@ -6,14 +6,16 @@
  * with their initial and their name) and:
  *   PIN        dots for the digits typed and a pad of round buttons 0-9,
  *              delete and OK, like a phone
- *   password   a box (dots, or the text with "Show") and a keyboard with
+ *   password   a box (dots, or the text with T("Show")) and a keyboard with
  *              letters, digits and symbols
- *   no lock    "Continue" (several users: who is reading?)
- * "Switch user" lists every user. Wrong tries: after 5 the screen waits
+ *   no lock    T("Continue") (several users: who is reading?)
+ * T("Switch user") lists every user. Wrong tries: after 5 the screen waits
  * (30 s, doubling up to 15 min), and says so.
  */
 #define LOG_TAG "lock"
 #include <glyphex/lockscreen.h>
+#include <glyphex/notify.h>
+#include <glyphex/i18n.h>
 #include <glyphex/users.h>
 #include <glyphex/screens.h>
 #include <glyphex/ui.h>
@@ -52,6 +54,7 @@ static struct {
     bool show;
     bool msg_clear_due;         /* the message line changed: redraw it when typing pauses */
     char msg[96];
+    bool waiting;               /* the message is "try again in ..." */
     bool msg_bad;
     bool at_boot, allow_switch;
     struct rect keys[48];       /* hit areas (filled while drawing) */
@@ -59,6 +62,7 @@ static struct {
     int nkeys;
     struct rect switch_btn, power_btn, ok_btn, show_btn, cont_btn;
     bool cancelable;            /* opened from the top bar: Cancel returns LS_CANCEL */
+    int  news;                  /* unread notifications shown */
     bool picture;               /* the user's picture is behind the lock screen (0.11) */
     struct rect user_cards[USERS_MAX];
 } S;
@@ -68,6 +72,7 @@ static void centered(int y, const struct pfont *f, const char *t, uint8_t g)
     gfx_text((W - gfx_text_width(f, t)) / 2, y, f, t, g);
 }
 
+static void draw_news(void);
 static void draw_header(void)
 {
     struct ktm tm;
@@ -79,14 +84,35 @@ static void draw_header(void)
         static const char *const days[] = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" };
         static const char *const months[] = { "January", "February", "March", "April", "May", "June", "July", "August",
                                               "September", "October", "November", "December" };
-        ksnprintf(date, sizeof(date), "%s, %d %s", days[tm.wday % 7], tm.mday, months[(tm.mon + 11) % 12]);
+        ksnprintf(date, sizeof(date), "%s, %d %s", T(days[tm.wday % 7]), tm.mday, T(months[(tm.mon + 11) % 12]));
     }
     /* 0.11: over the user's lock screen picture the clock sits on a white card */
-    int hy = 36 + gfx_line_height(F(64, true)) + 4 + gfx_line_height(F(28, false));
+    int hy = 36 + gfx_line_height(F(64, true)) + 4 + gfx_line_height(F(28, false)) + (S.news > 0 ? gfx_line_height(F(24, true)) + 4 : 0);
     if (S.picture) gfx_fill_rrect(14, 10, W - 28, hy + 14, 26, GRAY_WHITE);
     centered(36, F(64, true), clock, GRAY_BLACK);
     centered(36 + gfx_line_height(F(64, true)) + 4, F(28, false), date, 0x44);
     ui_draw_battery(W - 28, 24);
+    if (!S.at_boot && S.mode == M_ENTER) draw_news();
+}
+
+static void refresh_part(enum fb_refresh_kind k) { fb_refresh(k); }
+
+/* How many unread notifications there are: only the number, never their text
+ * (setting lock.notifications). */
+static int news_count(void)
+{
+    return settings_get_int("lock.notifications", 1) ? notify_unread() : 0;
+}
+static void draw_news(void)
+{
+    int y = 36 + gfx_line_height(F(64, true)) + 8 + gfx_line_height(F(28, false));
+    const struct pfont *f = F(24, true);
+    fb_fill_rect(260, y - 2, W - 520, gfx_line_height(f) + 4, GRAY_WHITE);
+    if (S.news <= 0) return;
+    char t[64];
+    if (S.news == 1) ksnprintf(t, sizeof(t), "%s", T("1 new notification"));
+    else ksnprintf(t, sizeof(t), T("%d new notifications"), S.news);
+    centered(y, f, t, GRAY_BLACK);
 }
 
 static void avatar(int cx, int cy, int r, const struct user_info *u, bool filled)
@@ -218,7 +244,7 @@ static void draw_keyboard(int pressed)
     int y = y0 + 3 * kh;
     key_box(12, y, kw * 2, kh, S.layer >= K_DIGITS ? "abc" : "123", false, pressed == 102);
     add_key(12, y, kw * 2, kh, "\x02");
-    key_box(12 + kw * 2, y, kw * 5, kh, "space", false, pressed == 103);
+    key_box(12 + kw * 2, y, kw * 5, kh, T("space"), false, pressed == 103);
     add_key(12 + kw * 2, y, kw * 5, kh, " ");
     key_box(12 + kw * 7, y, W - 24 - kw * 7, kh, "OK", true, pressed == 104);
     add_key(12 + kw * 7, y, W - 24 - kw * 7, kh, "\r");
@@ -259,9 +285,9 @@ static void draw_entry_line(void)
         }
         if (!S.len) {
             /* placeholder: a thin outline-like look without gray */
-            gfx_text(bx + 24, y - 6 + (96 - gfx_line_height(F(30, false))) / 2, F(30, false), "Password", GRAY_BLACK);
+            gfx_text(bx + 24, y - 6 + (96 - gfx_line_height(F(30, false))) / 2, F(30, false), T("Password"), GRAY_BLACK);
         }
-        text_button(&S.show_btn, W - 60, y + 4, S.show ? "Hide" : "Show", true);
+        text_button(&S.show_btn, W - 60, y + 4, S.show ? T("Hide") : T("Show"), true);
     }
     gfx_set_mono(was);
 }
@@ -271,7 +297,7 @@ static void draw_message(void)
     int y = 466;
     fb_fill_rect(36, y, W - 72, 56, GRAY_WHITE);
     struct user_info *u = &S.users[S.sel];
-    const char *m = S.msg[0] ? S.msg : u->lock == ULOCK_PIN ? "Enter your PIN" : u->lock == ULOCK_PASSWORD ? "Enter your password" : "";
+    const char *m = S.msg[0] ? S.msg : u->lock == ULOCK_PIN ? T("Enter your PIN") : u->lock == ULOCK_PASSWORD ? T("Enter your password") : "";
     centered(y + 8, F(28, S.msg_bad), m, S.msg_bad ? GRAY_BLACK : 0x55);
 }
 
@@ -289,7 +315,7 @@ static void draw(void)
     memset(&S.show_btn, 0, sizeof(S.show_btn));
     memset(&S.cont_btn, 0, sizeof(S.cont_btn));
     if (S.mode == M_CHOOSE) {
-        centered(250, F(48, true), "Who is reading?", GRAY_BLACK);
+        centered(250, F(48, true), T("Who is reading?"), GRAY_BLACK);
         int cols = S.nusers > 4 ? 3 : 2, cw = (W - 80) / cols, ch = 300;
         for (int i = 0; i < S.nusers; i++) {
             int x = 40 + (i % cols) * cw, y = 360 + (i / cols) * ch;
@@ -299,9 +325,9 @@ static void draw(void)
             char nm[48];
             ksnprintf(nm, sizeof(nm), "%s", u->display);
             gfx_text(x + (cw - gfx_text_width(f, nm)) / 2, y + 205, f, nm, GRAY_BLACK);
-            const char *sub = u->lock == ULOCK_NONE ? "" : u->encrypted ? "PIN or password · encrypted" : "locked";
-            if (u->lock == ULOCK_PIN) sub = u->encrypted ? "PIN · encrypted" : "PIN";
-            else if (u->lock == ULOCK_PASSWORD) sub = u->encrypted ? "Password · encrypted" : "Password";
+            const char *sub = u->lock == ULOCK_NONE ? "" : u->encrypted ? T("PIN or password · encrypted") : T("locked");
+            if (u->lock == ULOCK_PIN) sub = u->encrypted ? T("PIN · encrypted") : "PIN";
+            else if (u->lock == ULOCK_PASSWORD) sub = u->encrypted ? T("Password · encrypted") : T("Password");
             gfx_text(x + (cw - gfx_text_width(F(24, false), sub)) / 2, y + 250, F(24, false), sub, 0x55);
             S.user_cards[i] = (struct rect){ x, y, cw, ch };
         }
@@ -316,13 +342,13 @@ static void draw(void)
             S.cont_btn = (struct rect){ W / 2 - 220, 620, 440, 120 };
             gfx_fill_rrect(S.cont_btn.x, S.cont_btn.y, S.cont_btn.w, S.cont_btn.h, 60, GRAY_BLACK);
             const struct pfont *f = F(40, true);
-            gfx_text(W / 2 - gfx_text_width(f, "Continue") / 2, 620 + (120 - gfx_line_height(f)) / 2, f, "Continue", GRAY_WHITE);
+            gfx_text(W / 2 - gfx_text_width(f, T("Continue")) / 2, 620 + (120 - gfx_line_height(f)) / 2, f, T("Continue"), GRAY_WHITE);
         }
     }
     int by = H - 100;
-    if (S.allow_switch && S.nusers > 1 && S.mode == M_ENTER) text_button(&S.switch_btn, 40, by, "Switch user", false);
-    if (S.mode == M_CHOOSE && !S.at_boot) text_button(&S.switch_btn, 40, by, S.cancelable ? "Cancel" : "Back", false);
-    text_button(&S.power_btn, W - 40, by, S.at_boot ? "Power off" : "Sleep", true);
+    if (S.allow_switch && S.nusers > 1 && S.mode == M_ENTER) text_button(&S.switch_btn, 40, by, T("Switch user"), false);
+    if (S.mode == M_CHOOSE && !S.at_boot) text_button(&S.switch_btn, 40, by, S.cancelable ? T("Cancel") : T("Back"), false);
+    text_button(&S.power_btn, W - 40, by, S.at_boot ? T("Power off") : T("Sleep"), true);
     /* 0.11: the user's own text (Settings > Customize: "If found, please call ..."),
      * between the buttons, up to two lines */
     char note[160];
@@ -338,7 +364,6 @@ static void draw(void)
     }
 }
 
-static void refresh_part(enum fb_refresh_kind k) { fb_refresh(k); }
 
 static int key_at(int x, int y)
 {
@@ -352,9 +377,10 @@ static void wait_message(const char *name)
 {
     uint32_t w = users_wait_seconds(name);
     if (w) {
-        ksnprintf(S.msg, sizeof(S.msg), "Too many wrong tries. Try again in %lu %s.", (unsigned long)(w >= 120 ? (w + 59) / 60 : w),
-                  w >= 120 ? "min" : "s");
+        ksnprintf(S.msg, sizeof(S.msg), T("Too many wrong tries. Try again in %lu %s."), (unsigned long)(w >= 120 ? (w + 59) / 60 : w),
+                  w >= 120 ? T("min") : "s");
         S.msg_bad = true;
+        S.waiting = true;
     }
 }
 
@@ -373,8 +399,8 @@ static void select_user(int i)
 static int try_unlock(char *out_user, size_t n, char *secret_out, size_t sn)
 {
     struct user_info *u = &S.users[S.sel];
-    ksnprintf(S.msg, sizeof(S.msg), u->encrypted ? "Opening your home…" : "Checking…");
-    S.msg_bad = false;
+    ksnprintf(S.msg, sizeof(S.msg), u->encrypted ? T("Opening your home…") : T("Checking…"));
+    S.msg_bad = S.waiting = false;
     draw_message();
     fb_refresh(FB_TEXT);                 /* shown while checking, not before */
     char err[96] = "";
@@ -389,7 +415,7 @@ static int try_unlock(char *out_user, size_t n, char *secret_out, size_t sn)
     }
     wipe();
     int left = 5 - users_failures(u->name);
-    if (r == -EACCES && left > 0) ksnprintf(S.msg, sizeof(S.msg), "%s %d %s before a pause.", err, left, left == 1 ? "try" : "tries");
+    if (r == -EACCES && left > 0) ksnprintf(S.msg, sizeof(S.msg), T("%s %d %s before a pause."), err, left, left == 1 ? T("try") : T("tries"));
     else ksnprintf(S.msg, sizeof(S.msg), "%s", err);
     S.msg_bad = true;
     wait_message(u->name);
@@ -399,9 +425,12 @@ static int try_unlock(char *out_user, size_t n, char *secret_out, size_t sn)
 static bool (*power_hook)(const struct input_event *ev);
 void lockscreen_set_power_hook(bool (*hook)(const struct input_event *ev)) { power_hook = hook; }
 
+static void (*tick_hook)(void);
+void lockscreen_set_tick_hook(void (*hook)(void)) { tick_hook = hook; }
+
 static bool cancelable_next;
 
-/* "Switch user" from the top bar (0.11): who is reading? Cancel goes back. */
+/* T("Switch user") from the top bar (0.11): who is reading? Cancel goes back. */
 int lockscreen_choose(char *out_user, size_t n)
 {
     cancelable_next = true;
@@ -422,6 +451,7 @@ int lockscreen_run(const char *user, bool at_boot, bool allow_switch, char *out_
     S.mode = M_ENTER;
     if (!user && S.nusers > 1) S.mode = M_CHOOSE;
     wait_message(S.users[S.sel].name);
+    if (!at_boot) S.news = news_count();
     draw();
     fb_refresh_sync(FB_FULL);
     LOGI("lock screen (%s, user %s)", at_boot ? "start" : "wake", S.users[S.sel].name);
@@ -430,6 +460,11 @@ int lockscreen_run(const char *user, bool at_boot, bool allow_switch, char *out_
     bool was_open = !cover_closed();
     for (;;) {
         struct input_event ev;
+        if (!at_boot) {
+            if (tick_hook) tick_hook();
+            int news = news_count();
+            if (news != S.news && S.mode == M_ENTER && !S.len) { S.news = news; draw_news(); refresh_part(FB_TEXT); }
+        }
         /* 0.12: the cover works here too. A magnetic cover that opens by
          * accident shows this screen; closing it again must put the reader
          * back to sleep (until 0.11 it stayed awake here for a minute, and
@@ -452,7 +487,7 @@ int lockscreen_run(const char *user, bool at_boot, bool allow_switch, char *out_
                 wait_message(S.users[S.sel].name);
                 draw_message();
                 refresh_part(FB_TEXT);
-            } else if (S.mode == M_ENTER && S.msg_bad && !users_wait_seconds(S.users[S.sel].name) && strstr(S.msg, "Try again in")) {
+            } else if (S.mode == M_ENTER && S.msg_bad && !users_wait_seconds(S.users[S.sel].name) && S.waiting) {
                 S.msg[0] = 0; S.msg_bad = false; draw_message(); refresh_part(FB_TEXT);
             }
             continue;
@@ -517,7 +552,7 @@ int lockscreen_run(const char *user, bool at_boot, bool allow_switch, char *out_
                 refresh_part(FB_FAST);
             }
             if (!strcmp(c, "ok") && !submit) {
-                ksnprintf(S.msg, sizeof(S.msg), "A PIN has at least %d digits", PIN_MIN);
+                ksnprintf(S.msg, sizeof(S.msg), T("A PIN has at least %d digits"), PIN_MIN);
                 S.msg_bad = true;
                 draw_message();
                 refresh_part(FB_TEXT);

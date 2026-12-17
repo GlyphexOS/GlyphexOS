@@ -308,6 +308,8 @@ static int pw_battery(lua_State *L)
     SETF_I("power_mw", s.power_mw); SETF_B("charging", s.charging); SETF_B("usb", s.usb);
     SETF_B("full", s.full); SETF_I("minutes_left", s.minutes_left); SETF_S("state", s.state);
     SETF_B("plugged", s.plugged); SETF_B("paused", s.paused); SETF_S("note", s.note ? s.note : "");
+    SETF_S("reason", s.reason ? s.reason : "");
+    SETF_B("done", s.reason && (!strcmp(s.reason, "limit") || !strcmp(s.reason, "full")));
     lua_pushnumber(L, s.temp_dc / 10.0); lua_setfield(L, -2, "temperature");
     SETF_I("charge_limit", settings_get_int("battery.charge_limit", 100));
     return 1;
@@ -557,7 +559,7 @@ static int pg_reset(lua_State *L)
 static int sy_info(lua_State *L)
 {
     lua_createtable(L, 0, 12);
-    SETF_S("name", GLYPHEX_NAME); SETF_S("version", GLYPHEX_VERSION); SETF_S("codename", GLYPHEX_CODENAME);
+    SETF_S("name", GLYPHEX_NAME); SETF_S("version", GLYPHEX_VERSION); SETF_S("codename", "");
     SETF_S("build", g_build_info); SETF_I("api", GX_API_LEVEL); SETF_S("device", "Kobo Clara HD (N249)");
     SETF_I("uptime_ms", uptime_ms());
     SETF_I("memory_free", heap_total() - heap_used()); SETF_I("memory_total", heap_total());
@@ -736,6 +738,7 @@ static void push_state_fields(lua_State *L, const char *path)
     if (r && r->prefer[0]) SETF_S("open_with", r->prefer);
     if (r && r->pages > 0) { SETF_I("page", r->page); SETF_I("pages", r->pages); }
     if (r) SETF_I("reading_seconds", r->seconds);
+    if (r && r->words > 0) { SETF_I("words", r->words); SETF_I("words_left", r->words_left); }
 }
 
 static bool in_manga_folder(const char *path)
@@ -784,6 +787,8 @@ static void journal_push(const struct reading_journal_entry *e, void *ctx)
     if (!e->finished) {
         SETF_I("seconds", e->seconds); SETF_I("pages", e->pages);
         SETF_I("from", e->progress_from); SETF_I("to", e->progress_to);
+        SETF_B("measured", e->measured);
+        if (e->words) { SETF_I("words", e->words); SETF_I("word_seconds", e->word_seconds); }
     }
     SETF_S("path", e->path);
     lua_rawseti(L, -2, (int)lua_rawlen(L, -2) + 1);
@@ -1001,7 +1006,9 @@ static int rd_state(lua_State *L)
     return 1;
 }
 
-/* gx.reader.save{ position =, progress = 0..1, chapter =, page =, pages =, finished = } */
+/* gx.reader.save{ position =, progress = 0..1, chapter =, page =, pages =, finished =,
+ *                 read = { seconds, pages, words, word_seconds, words_total, words_left } }
+ * read (0.13): what was really read since the last save, see reading.h. */
 static int rd_save(lua_State *L)
 {
     luaL_checktype(L, 1, LUA_TTABLE);
@@ -1012,8 +1019,19 @@ static int rd_save(lua_State *L)
     lua_getfield(L, 1, "page"); int page = (int)lua_tointeger(L, -1);
     lua_getfield(L, 1, "pages"); int pages = (int)lua_tointeger(L, -1);
     lua_getfield(L, 1, "finished"); bool fin = lua_toboolean(L, -1);
+    if (lua_getfield(L, 1, "read") == LUA_TTABLE) {
+        struct reading_measure m = { 0 };
+        lua_getfield(L, -1, "seconds"); m.seconds = (uint32_t)lua_tonumber(L, -1);
+        lua_getfield(L, -2, "pages"); m.pages = (int)lua_tonumber(L, -1);
+        lua_getfield(L, -3, "words"); m.words = (int)lua_tonumber(L, -1);
+        lua_getfield(L, -4, "word_seconds"); m.word_seconds = (uint32_t)lua_tonumber(L, -1);
+        lua_getfield(L, -5, "words_total"); m.words_total = (int32_t)lua_tonumber(L, -1);
+        lua_getfield(L, -6, "words_left"); m.words_left = (int32_t)lua_tonumber(L, -1);
+        lua_pop(L, 6);
+        reading_measured(p->arg, &m);
+    }
     reading_update(p->arg, p->pkg.id, prog, pos, ch, page, pages, fin);
-    lua_pop(L, 6);
+    lua_pop(L, 7);
     return 0;
 }
 

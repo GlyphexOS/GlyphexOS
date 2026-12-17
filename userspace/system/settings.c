@@ -114,13 +114,13 @@ static int info_battery_status(char *b, size_t n)
     struct pm_status s;
     if (!powermon_status(&s)) return ksnprintf(b, n, "fuel gauge not readable");
     if (s.note && s.note[0]) return ksnprintf(b, n, "%s", s.note);
-    if (s.full) return ksnprintf(b, n, "Fully charged");
-    if (s.charging) return ksnprintf(b, n, "Charging (%d mA)", s.current_ma);
-    if (s.usb) return ksnprintf(b, n, "Connected to USB, not charging");
+    if (s.full) return ksnprintf(b, n, "%s", T("Full"));
+    if (s.charging) return ksnprintf(b, n, "%s", T("Charging"));
+    if (s.usb) return ksnprintf(b, n, "%s", T("Plugged in, not charging"));
     if (s.minutes_left >= 0)
-        return ksnprintf(b, n, "On battery, about %d h %02d min left at the current use",
+        return ksnprintf(b, n, T("About %d h %02d min left if you keep using it like now"),
                          s.minutes_left / 60, s.minutes_left % 60);
-    return ksnprintf(b, n, "On battery");
+    return ksnprintf(b, n, "%s", T("Not plugged in"));
 }
 
 static int info_battery_details(char *b, size_t n)
@@ -298,26 +298,27 @@ static int info_battery_health(char *b, size_t n)
 {
     struct battery_stats bs;
     powermon_stats(&bs);
-    if (bs.health < 0)
-        return ksnprintf(b, n, "Calculating (%d%%). Measured over a few discharges and charges.", bs.health_progress);
-    return ksnprintf(b, n, "%d%% (%d of %d mAh), about %d.%d charge cycles", bs.health, bs.capacity_mah, bs.design_mah,
-                     bs.cycles_x10 / 10, bs.cycles_x10 % 10);
+    if (bs.health < 0) return ksnprintf(b, n, T("Not known yet: it shows after a few charges (%d %% done)"), bs.health_progress);
+    const char *w = bs.health >= 85 ? T("Good") : bs.health >= 70 ? T("A little worn") : T("Worn: it holds much less than when new");
+    return ksnprintf(b, n, T("%s. Holds %d %% of what it did when new"), w, MIN(bs.health, 100));
 }
 static int info_battery_learned(char *b, size_t n)
 {
     struct battery_stats bs;
     powermon_stats(&bs);
-    if (!bs.ready) return ksnprintf(b, n, "Learning how long the battery lasts (%d%%)", bs.learn_progress);
-    size_t l = (size_t)ksnprintf(b, n, "In use: about %d h %02d min left (%d.%d%% per hour)",
-                                 bs.minutes_left / 60, bs.minutes_left % 60,
-                                 bs.drain_pct_per_hour_x10 / 10, bs.drain_pct_per_hour_x10 % 10);
-    if (bs.standby_days >= 0 && l < n) ksnprintf(b + l, n - l, "; asleep: about %d days", bs.standby_days);
+    if (!bs.ready) return ksnprintf(b, n, T("Not known yet: GlyphexOS watches how you use it (%d %% done)"), bs.learn_progress);
+    size_t l = (size_t)ksnprintf(b, n, T("About %d h of reading left"), (bs.minutes_left + 30) / 60);
+    if (bs.standby_days >= 0 && l < n) {
+        b[l++] = ' ';
+        ksnprintf(b + l, n - l, T("(or %d days if it only sleeps)"), bs.standby_days);
+    }
     return (int)strlen(b);
 }
 
+
 static int info_version(char *b, size_t n)
 {
-    return ksnprintf(b, n, "%s %s \"%s\"", GLYPHEX_NAME, GLYPHEX_VERSION, GLYPHEX_CODENAME);
+    return ksnprintf(b, n, "%s %s", GLYPHEX_NAME, GLYPHEX_VERSION);
 }
 static bool never_visible(void) { return false; }
 
@@ -703,8 +704,8 @@ static const struct setting_option o_ftp_mode[] = {
 static const struct setting_option o_ftp_port[] = {
     { "21", "21 (standard)" }, { "2121", "2121" }, { 0, 0 } };
 static const struct setting_option o_charge_limit[] = {
-    { "100", "Charge to 100 %" },
-    { "80", "Stop at 80 %", NULL, "The battery lasts more years; about 20 % less reading time per charge" },
+    { "100", "100 %", NULL, "The longest time between charges" },
+    { "80", "80 %", NULL, "Kinder to the battery: it stays good for more years" },
     { 0, 0 } };
 static const struct setting_option o_countdown[] = {
     { "0", "Start immediately" }, { "2", "2 seconds" }, { "3", "3 seconds" }, { "5", "5 seconds" },
@@ -722,6 +723,8 @@ static const struct setting_option o_upd_download[] = {
 static const struct setting_option o_upd_apps[] = {
     { "ask", "Tell me; I update them in the App Store" },
     { "auto", "Install them automatically", NULL, "An app that is open is updated the next time" }, { 0, 0 } };
+static const struct setting_option o_upd_path[] = {
+    { "newest", "Straight to the newest" }, { "each", "One version after the other" }, { 0, 0 } };
 static const struct setting_option o_upd_battery[] = {
     { "0", "At any battery level" }, { "15", "Not below 15 %" }, { "30", "Not below 30 %" }, { "50", "Not below 50 %" },
     { 0, 0 } };
@@ -854,13 +857,12 @@ static const struct setting table[] = {
       .info = info_battery_level),
     S(.key = "battery.status", .category = "power", .label = "Status", .type = SETTING_INFO,
       .info = info_battery_status),
-    S(.key = "battery.learned", .category = "power", .label = "Battery life", .type = SETTING_INFO,
+    S(.key = "battery.learned", .category = "power", .label = "How long it lasts", .type = SETTING_INFO,
       .info = info_battery_learned),
-    S(.key = "battery.health", .category = "power", .label = "Battery health", .type = SETTING_INFO,
+    S(.key = "battery.health", .category = "power", .label = "Battery condition", .type = SETTING_INFO,
       .info = info_battery_health),
-    S(.key = "battery.charge_limit", .category = "power", .label = "Charging limit",
-      .help = "Charging always stops at 100 % and when the battery is too warm or cold. Stopping at 80 % "
-              "slows down battery wear.", .type = SETTING_ENUM, .options = o_charge_limit, .def = "100",
+    S(.key = "battery.charge_limit", .category = "power", .label = "Charge up to",
+      .help = "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip.", .type = SETTING_ENUM, .options = o_charge_limit, .def = "100",
       .apply = apply_charge_limit),
     S(.key = "power.sleep_after", .category = "power", .label = "Go to sleep",
       .help = "Sleep after this long without use. Press the power button to wake.",
@@ -875,7 +877,7 @@ static const struct setting table[] = {
     S(.key = "power.sleep_screen", .category = "power", .label = "Sleep screen",
       .help = "What the screen shows while sleeping.", .type = SETTING_ENUM, .options = o_sleep_screen,
       .def = "logo"),
-    S(.key = "battery.details", .category = "power", .label = "Battery details", .type = SETTING_INFO,
+    S(.key = "battery.details", .category = "power", .label = "Measurements", .type = SETTING_INFO,
       .info = info_battery_details, .flags = SETTING_ADVANCED),
     S(.key = "power.deep_sleep", .category = "power", .label = "Deep sleep",
       .help = "While sleeping, stop the processor and keep only the memory alive (weeks of standby). "
@@ -978,6 +980,9 @@ static const struct setting table[] = {
     S(.key = "ui.custom.dock", .category = "customize", .label = "Home screen bar",
       .help = "The bar at the bottom of the home screen: which sections, in which order, and apps of your choice.",
       .type = SETTING_PAGE, .page = "@dock"),
+    S(.key = "home.folder_popup", .category = "customize", .label = "App folders open as a pop-up",
+      .help = "A card over the Apps page, like on a phone. Off: a folder opens as a page of its own.",
+      .type = SETTING_BOOL, .def = "1"),
     S(.key = "ui.custom.wallpaper", .category = "customize", .label = "Wallpaper",
       .help = "A picture behind your apps on the home screen.", .type = SETTING_PAGE, .page = "@wallpaper"),
     S(.key = "ui.custom.screens", .category = "customize", .label = "Sleep, power-off, restart and lock screens",
@@ -1002,6 +1007,9 @@ static const struct setting table[] = {
     S(.key = "users.manage", .category = "users", .label = "Users",
       .help = "Add people, change your PIN or password, encrypt your home folder, switch user.",
       .type = SETTING_PAGE, .page = "@users", .info = info_users),
+    S(.key = "lock.notifications", .category = "users", .label = "Number of notifications on the lock screen",
+      .help = "Only how many there are; what they say shows after unlocking.", .type = SETTING_BOOL, .def = "1",
+      .visible = locked_user),
     S(.key = "lock.on_wake", .category = "users", .label = "Ask for the PIN or password after sleep",
       .help = "Always asked when the reader starts.", .type = SETTING_BOOL, .def = "1", .visible = locked_user,
       .section = "Lock"),
@@ -1072,6 +1080,13 @@ static const struct setting table[] = {
       .type = SETTING_BOOL, .def = "1", .section = "What happens"),
     S(.key = "update.apps_install", .category = "updates", .label = "App updates",
       .type = SETTING_ENUM, .options = o_upd_apps, .def = "ask", .section = "What happens"),
+    S(.key = "update.new_apps", .category = "updates", .label = "Tell me about new apps",
+      .help = "A notification when an app is added to the App Store.", .type = SETTING_BOOL, .def = "1",
+      .section = "What happens"),
+    S(.key = "update.path", .category = "updates", .label = "When several versions behind",
+      .help = "Every GlyphexOS release is complete, so the newest can be installed at once. Where a version in "
+              "between is needed first, it is installed on the way by itself.",
+      .type = SETTING_ENUM, .options = o_upd_path, .def = "newest", .section = "What happens"),
     S(.key = "update.download", .category = "updates", .label = "Download new GlyphexOS versions",
       .help = "In the background, verified. You choose when to install (App Store > Updates).",
       .type = SETTING_ENUM, .options = o_upd_download, .def = "connected", .section = "What happens"),

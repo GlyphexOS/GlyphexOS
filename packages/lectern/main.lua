@@ -23,6 +23,7 @@ local chrome = require("chrome")
 local marks = require("marks")
 local timer = require("timer")
 local ann = require("annotations")
+local pace_of = require("pace")
 local S = gx.screen
 local W, H = ui.W, ui.H
 
@@ -32,6 +33,7 @@ local opts = {}
 local night = false
 local history = {}             -- link jumps, for "Back"
 local last_input = gx.uptime()
+local pace                     -- pace.lua: what is really read, and how fast
 local save_timer, relayout_timer, prefetch_timer
 local root
 local data = gx.package.data_dir
@@ -117,11 +119,14 @@ end
 local function save_now()
   if not view then return end
   local p, n = view:book_pages()
+  local words, words_left
+  if view.words_left then words, words_left = view:words_left() end
   gx.reader.save{
     position = view:position(),
     progress = view:progress(),
     chapter = chapter_label() or "",
     page = p, pages = n,
+    read = pace and pace:take(words, words_left) or nil,
   }
 end
 
@@ -136,16 +141,19 @@ local function load_counts()
   if kind ~= "reflow" then return end
   local s = read_file(counts_path())
   if not s then return end
-  local sig, rest = s:match("^([^\n]*)\n(.*)$")
-  if sig ~= view.signature then return end
+  local sig, rest, words = s:match("^([^\n]*)\n([^\n]*)\n?([^\n]*)")
   local i = 0
+  for n in (words or ""):gmatch("%d+") do i = i + 1; view.word_counts[i] = tonumber(n) end
+  if i ~= #view.spine then view.word_counts = {} end
+  if sig ~= view.signature then return end
+  i = 0
   for n in rest:gmatch("%d+") do i = i + 1; view.page_counts[i] = tonumber(n) end
 end
 local function save_counts()
   if kind ~= "reflow" then return end
-  local t = {}
-  for i = 1, #view.spine do t[i] = tostring(view.page_counts[i] or 0) end
-  write_file(counts_path(), view.signature .. "\n" .. table.concat(t, " "))
+  local t, w = {}, {}
+  for i = 1, #view.spine do t[i] = tostring(view.page_counts[i] or 0); w[i] = tostring(view.word_counts[i] or 0) end
+  write_file(counts_path(), view.signature .. "\n" .. table.concat(t, " ") .. "\n" .. table.concat(w, " "))
 end
 
 -- ---------------------------------------------------------------- page chrome
@@ -154,6 +162,8 @@ end
 local R = { book = book, history = history, data = data }
 
 local function draw_page(extra_mark)
+  -- a panel over the page (menu, dictionary): the clock waits
+  if pace and ui.top_overlay() then pace:pause() end
   R.view, R.kind, R.opts, R.night = view, kind, opts, night
   if kind == "reflow" then view:draw(night, marks.marks(extra_mark)) else view:draw(night) end
   chrome.draw(R)
@@ -166,6 +176,30 @@ end
 R.draw_page = draw_page
 R.chapter_label = chapter_label
 R.save_now = save_now
+
+--- The clock of the page on the screen: started for a new page, kept when
+--- the same page is drawn again (a menu closed, a setting changed).
+local timed
+local function time_page()
+  if not pace or not view then return end
+  local key = view:position()
+  if key == timed and pace.page then pace:resume() return end
+  timed = key
+  pace:show(key, kind == "reflow" and view:words_here() or nil)
+end
+R.time_page = time_page
+
+--- Seconds left in the chapter and in the book (nil: not known yet).
+function R.time_left(what)
+  if not pace then return nil end
+  if kind == "reflow" then
+    if what == "chapter" then return pace:time_for(view:chapter_words_left()) end
+    local total, left = view:words_left()
+    return total and pace:time_for(left)
+  end
+  local p, n = view:book_pages()
+  return pace:time_for(nil, n - p + 1)
+end
 R.schedule_save = schedule_save
 
 -- ---------------------------------------------------------------- views
@@ -173,7 +207,7 @@ R.schedule_save = schedule_save
 local ReaderView = ui.class(ui.View)
 
 function ReaderView:draw_self()
-  if view then draw_page() end
+  if view then draw_page(); if not ui.top_overlay() then time_page() end end
 end
 
 local menu_open        -- forward
@@ -184,6 +218,7 @@ end
 
 local function show_page(kind_of_refresh)
   draw_page()
+  time_page()
   ui.request_refresh(kind_of_refresh or refresh_kind_for_turn())
   schedule_save()
   if kind == "paged" then
@@ -194,6 +229,7 @@ end
 
 -- the end of the book / chapter
 local function at_end()
+  if pace then pace:leave(); save_now() end
   gx.reader.save{ position = view:position(), progress = 1, chapter = chapter_label() or "", finished = true }
   local nxt = gx.reader.next(1)
   if nxt and opts.continue_series and book.kind == "comic" then
@@ -216,6 +252,7 @@ local function at_start()
   local prv = gx.reader.next(-1)
   if prv and opts.continue_series and book.kind == "comic" then
     write_file(data .. "/handoff", prv.path .. "\nend")
+    if pace then pace:leave(); save_now() end
     gx.reader.open(prv.path)
     return
   end
@@ -525,7 +562,7 @@ menu_open = function()
   local BACK_W = 150
   local back = ui.Button{ x = 20, y = 14, w = BACK_W, h = TOP1 - 28, label = tr("Back"), icon = ui.icon("back", 30),
                           style = "filled", font = ui.font(28, true) }
-  back.on_tap = function() ui.close_overlay(ov); save_now(); gx.exit() end
+  back.on_tap = function() ui.close_overlay(ov); pace:leave(); save_now(); gx.exit() end
   local status = ui.StatusCluster{ x = W // 2 + 20, y = 4, w = W // 2 - 20 - 20, h = TOP1 - 8,
                                    system = true }
   -- row 2: five tools (the sleep timer is in the bottom bar)
@@ -614,6 +651,7 @@ menu_open = function()
       local entry = gx.reader.next(d)
       if entry then
         if d < 0 then write_file(data .. "/handoff", entry.path .. "\nstart") end
+        pace:leave(); save_now()
         gx.reader.open(entry.path)
       end
       return false
@@ -645,6 +683,7 @@ menu_open = function()
   end
   ov.on_close = function() end
   R.menu = ov
+  pace:pause()
   ui.open_overlay(ov)
   ui.request_refresh("fast")
 end
@@ -723,7 +762,7 @@ Contents = function()
     end,
     on_item = function(_, it)
       if it.path then
-        if it.path ~= book.path then save_now(); gx.reader.open(it.path) end
+        if it.path ~= book.path then pace:leave(); save_now(); gx.reader.open(it.path) end
         ui.set_root(root)
         return
       end
@@ -835,6 +874,8 @@ if book.kind == "comic" and book.series and book.number and not start_at then
   ui.after(50, function() ui.toast(book.number, 1400) end)
 end
 
+pace = pace_of.new{ path = book.path, kind = kind == "reflow" and "text" or (book.kind == "comic" and "comic" or "document") }
+
 root = ReaderView{ x = 0, y = 0, w = W, h = H, no_dark = true }   -- the page does its own night mode
 R.view, R.kind, R.opts, R.night, R.root = view, kind, opts, night, root
 marks.init(R)
@@ -871,8 +912,9 @@ ui.run{
       relayout_timer = ui.after(150, function() relayout_timer = nil; apply_settings() end)
     end
   end,
-  on_quit = function() save_now(); timer.on_close() end,
-  on_pause = function() save_now() end,
-  on_sleep = function() save_now(); timer.on_sleep() end,
+  on_quit = function() pace:leave(); save_now(); timer.on_close() end,
+  on_pause = function() pace:pause(); save_now() end,
+  on_sleep = function() pace:pause(); save_now(); timer.on_sleep() end,
+  on_resume = function() time_page() end,
 }
 save_now()

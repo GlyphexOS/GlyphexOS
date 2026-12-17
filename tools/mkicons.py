@@ -1137,3 +1137,174 @@ def hangman_app(c):
     c.line([(68, 50), (78, 60)], 5)
     c.line([(68, 68), (60, 82)], 5)
     c.line([(68, 68), (76, 82)], 5)
+
+
+# ------------------------------------------------------------ 0.13: system icons and new apps
+
+
+@icon(SYS + "bolt.png", 96)
+def bolt(c):
+    c.poly([(58, 6), (22, 56), (47, 56)])
+    c.poly([(58, 6), (47, 56), (54, 42)])
+    c.poly([(42, 94), (78, 44), (53, 44)])
+    c.poly([(42, 94), (53, 44), (46, 58)])
+    c.poly([(58, 6), (22, 56), (42, 56), (42, 94), (78, 44), (58, 44)])
+
+
+@icon(SYS + "check_circle.png", 96)
+def check_circle(c):
+    c.ellipse(6, 6, 94, 94)
+    c.line([(28, 52), (44, 68), (73, 34)], 10, 0)
+
+
+@icon(SYS + "vpn.png", 96)
+def vpn_icon(c):
+    c.poly([(50, 4), (88, 18), (88, 48), (76, 74), (50, 96), (24, 74), (12, 48), (12, 18)])
+    c.ellipse(39, 32, 61, 54, value=0)
+    c.poly([(50, 44), (60, 74), (40, 74)], 0)
+
+
+@icon(SYS + "rss.png", 96)
+def rss_icon(c):
+    c.ellipse(12, 70, 32, 90)
+    c.arc(-36, 42, 60, 138, 270, 360, 11)
+    c.arc(-66, 12, 90, 168, 270, 360, 11)
+
+
+@icon(SYS + "tag.png", 96)
+def tag_icon(c):
+    c.poly([(8, 10), (50, 10), (94, 54), (54, 94), (8, 50)])
+    c.ellipse(20, 22, 36, 38, value=0)
+
+
+@icon(SYS + "layout.png", 96)
+def layout_icon(c):
+    for y in (10, 54):
+        for x in (8, 38, 68):
+            c.rrect(x, y, x + 24, y + 36, 4)
+
+
+@icon("packages/calendar/icon.png", 192)
+def calendar_app(c):
+    c.rrect(8, 14, 92, 92, 12)
+    c.clear_rrect(15, 38, 85, 85, 6)
+    c.rrect(26, 6, 34, 26, 4)
+    c.rrect(66, 6, 74, 26, 4)
+    for r in range(3):
+        for k in range(4):
+            if (r, k) == (1, 2):
+                c.rrect(22 + k * 15, 43 + r * 14, 35 + k * 15, 55 + r * 14, 3)
+            else:
+                c.ellipse(25 + k * 15, 46 + r * 14, 32 + k * 15, 53 + r * 14)
+
+
+@icon("packages/feeds/icon.png", 192)
+def feeds_app(c):
+    c.rrect(6, 6, 94, 94, 18)
+    c.ellipse(20, 66, 34, 80, value=0)
+    for r, w in ((26, 8), (48, 8)):
+        c.d.arc(c.p(20 - r, 80 - r, 20 + r, 80 + r), 270, 360, fill=0, width=int(w * c.s))
+
+
+@icon("packages/quran/icon.png", 192)
+def quran_app(c):
+    # an eight-pointed star (rub el hizb) around an open book
+    for rot in (0, 45):
+        pts = []
+        for k in range(4):
+            a = math.radians(rot + 45 + 90 * k)
+            pts.append((50 + 47 * math.cos(a) * (1.0), 50 + 47 * math.sin(a)))
+        c.poly(pts)
+    c.ellipse(22, 22, 78, 78, value=0)
+    c.poly([(49, 40), (30, 34), (30, 62), (49, 69)])
+    c.poly([(51, 40), (70, 34), (70, 62), (51, 69)])
+
+
+@icon("packages/sefarim/icon.png", 192)
+def sefarim_app(c):
+    # a Torah scroll: two rollers and the parchment between them
+    for x in (12, 74):
+        c.rrect(x, 18, x + 14, 82, 4)
+        c.rrect(x + 4, 4, x + 10, 96, 3)
+        c.ellipse(x + 1, 2, x + 13, 14)
+        c.ellipse(x + 1, 86, x + 13, 98)
+    c.rrect(26, 24, 74, 76, 2, fill=False, width=4)
+    for y in (34, 43, 52, 61):
+        c.line([(36, y), (64, y)], 3)
+
+
+@icon("packages/catalogs/icon.png", 192)
+def catalogs_app(c):
+    c.poly([(50, 4), (96, 30), (4, 30)])
+    c.rrect(8, 34, 92, 41, 2)
+    for x in (14, 34, 54, 74):
+        c.rrect(x, 46, x + 12, 78, 2)
+    c.rrect(8, 83, 92, 95, 3)
+
+
+@icon("packages/mangadl/icon.png", 192)
+def mangadl_app(c):
+    c.rrect(8, 6, 92, 94, 8, fill=False, width=6)
+    c.poly([(14, 12), (58, 12), (44, 46), (14, 46)])
+    c.line([(64, 12), (50, 46)], 5)
+    c.line([(50, 46), (88, 46)], 5)
+    c.line([(14, 53), (88, 53)], 5)
+    c.line([(50, 60), (50, 80)], 8)
+    c.poly([(34, 72), (66, 72), (50, 90)])
+
+
+@icon("packages/anilist/icon.png", 192)
+def anilist_app(c):
+    c.rrect(6, 6, 94, 94, 18)
+    c.poly([(34, 26), (48, 26), (68, 76), (54, 76), (50, 65), (34, 65), (30, 76), (16, 76)], 0)
+    c.poly([(41, 42), (37, 55), (46, 55)])
+    c.clear_rrect(64, 26, 75, 66, 2)
+    c.clear_rrect(64, 65, 86, 76, 2)
+
+
+@icon("packages/checkers/icon.png", 192)
+def checkers_app(c):
+    c.rrect(6, 6, 94, 94, 14, fill=False, width=5)
+    for r in range(4):
+        for k in range(4):
+            if (r + k) % 2:
+                x, y = 11 + k * 19.5, 11 + r * 19.5
+                c.rrect(x, y, x + 19.5, y + 19.5, 0)
+    c.ellipse(27, 27, 73, 73, value=0)
+    c.ellipse(31, 31, 69, 69)
+    c.ellipse(38, 38, 62, 62, fill=False, width=3, value=0)
+
+
+@icon("packages/go/icon.png", 192)
+def go_app(c):
+    c.rrect(6, 6, 94, 94, 14)
+    for k in (24, 50, 76):
+        c.line([(k, 14), (k, 86)], 2.5, 0)
+        c.line([(14, k), (86, k)], 2.5, 0)
+    for (x, y) in ((24, 24), (50, 50), (76, 50)):
+        c.ellipse(x - 12, y - 12, x + 12, y + 12, value=0)
+    for (x, y) in ((50, 24), (24, 50), (50, 76)):
+        c.ellipse(x - 12, y - 12, x + 12, y + 12, value=0)
+        c.ellipse(x - 9, y - 9, x + 9, y + 9)
+
+
+@icon("packages/reversi/icon.png", 192)
+def reversi_app(c):
+    c.rrect(6, 6, 94, 94, 14, fill=False, width=5)
+    c.line([(50, 8), (50, 92)], 3)
+    c.line([(8, 50), (92, 50)], 3)
+    c.ellipse(14, 14, 45, 45)
+    c.ellipse(55, 55, 86, 86)
+    c.ellipse(55, 14, 86, 45, fill=False, width=4)
+    c.ellipse(14, 55, 45, 86, fill=False, width=4)
+
+
+@icon("packages/wordtrail/icon.png", 192)
+def wordtrail_app(c):
+    for (x, y) in ((8, 8), (36, 8), (64, 8), (36, 36), (36, 64)):
+        c.rrect(x, y, x + 26, y + 26, 5)
+    c.ellipse(66, 66, 92, 92, fill=False, width=5)
+    c.line([(60, 60), (72, 72)], 5)
+    for (x, y) in ((21, 21), (49, 21), (77, 21), (49, 49), (49, 77)):
+        c.ellipse(x - 5, y - 5, x + 5, y + 5, value=0)
+

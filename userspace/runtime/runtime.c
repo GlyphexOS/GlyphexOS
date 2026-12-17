@@ -689,7 +689,9 @@ static uint32_t last_activity, sleep_since;
 static uint32_t sleep_wall;                 /* wall clock at sleep: the uptime stops in deep sleep */
 static void deliver(struct gx_event *ev);
 
-bool session_sleeping(void) { return sleeping; }
+static volatile bool lock_shown;
+bool session_sleeping(void) { return sleeping && !lock_shown; }
+void session_lock_shown(bool on) { lock_shown = on; }
 bool session_boot_menu_requested(void) { bool r = boot_menu_req; return r; }
 void session_request_boot_menu(void) { boot_menu_req = true; }
 void session_clear_boot_menu_request(void) { boot_menu_req = false; }
@@ -780,6 +782,11 @@ void session_wake(void)
         uint32_t now = time_wallclock_valid() ? (uint32_t)time_wallclock() : 0;
         uint32_t slept = sleep_wall && now > sleep_wall ? now - sleep_wall : (uptime_ms() - sleep_since) / 1000;
         light_restore();                              /* the lock screen in the light the reader was in */
+        /* apps in the background (chat, sync) go on at once, not after the PIN */
+        struct gx_event bw = { .type = GXE_WAKE, .time = uptime_ms() };
+        kmutex_lock(&stack_lock);
+        for (int i = 0; i < nbg; i++) post(bg[i], &bw);
+        kmutex_unlock(&stack_lock);
         bool go = wake_guard(slept);
         busy = false;
         if (!go) {
@@ -798,7 +805,11 @@ void session_wake(void)
     LOGI("woke up after %lu s", (unsigned long)((uptime_ms() - sleep_since) / 1000));
     session_note_activity();
     struct gx_event ev = { .type = GXE_WAKE, .time = uptime_ms() };
-    session_broadcast(&ev);                       /* 0.11: background apps too (chat apps reconnect) */
+    if (wake_guard) {                             /* background apps got it before the lock screen */
+        kmutex_lock(&stack_lock);
+        for (int i = 0; i < nstack; i++) post(stack[i], &ev);
+        kmutex_unlock(&stack_lock);
+    } else session_broadcast(&ev);
     ev.type = GXE_RESUME;
     deliver(&ev);
 }

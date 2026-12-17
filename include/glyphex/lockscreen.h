@@ -27,6 +27,8 @@ int  lockscreen_choose(char *out_user, size_t n);
  * that release as "sleep" after every wake from deep sleep, and swallowed the
  * 7 s restart hold. */
 struct input_event;
+/* called about once a second while the lock screen waits */
+void lockscreen_set_tick_hook(void (*hook)(void));
 void lockscreen_set_power_hook(bool (*hook)(const struct input_event *ev));    /* gxsim: 0 PIN at start, 1 password, 2 choose a user, 3 a wrong PIN */
 
 #endif

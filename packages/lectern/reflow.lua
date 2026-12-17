@@ -48,6 +48,7 @@ function R.new(doc, opts)
   self.decoded = {}            -- href@wxh -> image (small LRU)
   self.decoded_order = {}
   self.page_counts = {}        -- spine index -> pages (for the book total)
+  self.word_counts = {}        -- spine index -> words (time left; the same in every layout)
   self.cur = { spine = 1, page = 1 }
   self:set_geometry()
   return self
@@ -147,6 +148,7 @@ function R:chapter(i)
   ch = { flow = flow, pages = pages, used = gx.uptime() }
   self.chapters[i] = ch
   self.page_counts[i] = #pages
+  self.word_counts[i] = math.max(0, (flow.words or 0))
   -- keep at most 4 chapters
   local n, oldest, ok_i = 0, nil, nil
   for k, c in pairs(self.chapters) do
@@ -305,16 +307,43 @@ function R:book_pages()
   return before + self.cur.page, total
 end
 
+--- Words of the book and from the current page on; nil until every chapter
+--- has been looked at.
+function R:words_left()
+  local total, left = 0, 0
+  for i = 1, #self.spine do
+    local n = self.word_counts[i]
+    if not n then return nil end
+    total = total + n
+    if i > self.cur.spine then left = left + n end
+  end
+  return total, left + self:chapter_words_left()
+end
+
+function R:chapter_words_left()
+  local ch = self:chapter(self.cur.spine)
+  local p = ch.pages[self.cur.page]
+  return math.max(0, (self.word_counts[self.cur.spine] or 0) - (p and p.word or 0))
+end
+
+--- How many words are on the current page.
+function R:words_here()
+  local ch = self:chapter(self.cur.spine)
+  local p, nxt = ch.pages[self.cur.page], ch.pages[self.cur.page + 1]
+  if not p then return 0 end
+  return math.max(0, (nxt and nxt.word or self.word_counts[self.cur.spine] or 0) - p.word)
+end
+
 -- Count the pages of one more chapter (background work). Returns true when done.
 function R:count_step()
   for i = 1, #self.spine do
-    if not self.page_counts[i] then
+    if not self.page_counts[i] or not self.word_counts[i] then
       local flow_ok, err = pcall(function()
         local had = self.chapters[i]
         self:chapter(i)
         if not had and i ~= self.cur.spine then self.chapters[i] = nil end
       end)
-      if not flow_ok then self.page_counts[i] = 1; gx.warn(tostring(err)) end
+      if not flow_ok then self.page_counts[i] = 1; self.word_counts[i] = 0; gx.warn(tostring(err)) end
       return false
     end
   end

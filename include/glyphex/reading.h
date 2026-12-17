@@ -41,6 +41,7 @@ struct reading_state {
     char     prefer[64];        /* "always open with" ("" = automatic) */
     char     position[200];     /* opaque location for the reading manager */
     char     chapter[96];       /* current chapter title */
+    int32_t  words, words_left; /* in the whole book and from here on (0 = unknown) (0.13) */
 };
 
 void reading_init(void);
@@ -50,6 +51,17 @@ const struct reading_state *reading_state(const char *path);
 /* Update from a reading manager. progress < 0 keeps the old value. */
 void reading_update(const char *path, const char *reader, int progress, const char *position,
                     const char *chapter, int page, int pages, bool finished);
+/* What a reading manager measured since its last report (0.13): only pages
+ * that were really read. Once a session reports this way, the gaps between
+ * page turns are not used any more. */
+struct reading_measure {
+    uint32_t seconds;               /* time on pages that count as read */
+    int      pages;                 /* pages read */
+    int      words;                 /* words on them, text books only */
+    uint32_t word_seconds;          /* the part of seconds those words took */
+    int32_t  words_total, words_left;       /* the book (0 = unknown) */
+};
+void reading_measured(const char *path, const struct reading_measure *m);
 void reading_set_status(const char *path, enum reading_status st);
 void reading_forget(const char *path);
 void reading_set_preferred(const char *path, const char *reader_id);    /* NULL/"" = automatic */
@@ -72,6 +84,9 @@ struct reading_journal_entry {
     uint32_t    seconds;            /* active reading time */
     int         pages;              /* pages turned */
     int         progress_from, progress_to;   /* 0..10000 */
+    bool        measured;           /* 0.13: the reading manager measured it (skipped pages are left out) */
+    int         words;              /* words read, and the seconds they took */
+    uint32_t    word_seconds;
     const char *path;
 };
 typedef void (*reading_journal_fn)(const struct reading_journal_entry *e, void *ctx);

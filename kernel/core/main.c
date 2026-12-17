@@ -83,7 +83,7 @@ void kmain(uint32_t r0, uint32_t machid, uint32_t dtb)
     g_bootinfo.machid = machid;
     g_bootinfo.dtb = dtb;
 
-    klog(KLOG_INFO, "kernel", "%s %s (%s) starting", GLYPHEX_NAME, GLYPHEX_VERSION, GLYPHEX_CODENAME);
+    klog(KLOG_INFO, "kernel", "%s %s starting", GLYPHEX_NAME, GLYPHEX_VERSION);
     LOGI("build: %s", g_build_info);
     LOGI("boot args from U-Boot: r0=0x%08lx machid=0x%08lx dtb=0x%08lx",
          (unsigned long)r0, (unsigned long)machid, (unsigned long)dtb);

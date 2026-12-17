@@ -31,6 +31,7 @@ struct pm_status {
     bool plugged;             /* a cable / charger is connected */
     bool paused;              /* plugged in but charging is stopped (note says why) */
     const char *note;         /* "", "Charging paused at 80 % ...", "Fully charged", ... */
+    const char *reason;       /* why it does not charge: "", "limit", "full", "hot", "cold" */
     int  temp_dc;             /* battery temperature, tenths of a degree C */
 };
 

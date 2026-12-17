@@ -2,14 +2,15 @@
 Atrium: the Apps tab. The apps installed in ~/Apps (.gxa packages), arranged
 by the reader:
 
-  Order    any order: hold an app > Move, then tap the place it should go
-           (new apps are added at the end; the App Store starts first).
+  Order    hold an app > Move. Move mode stays on until Done: tap an app to
+           lift it (or several, with "Several"), tap the place it should go,
+           then the next one. Lifted apps can go into a folder too.
   Size     large (3 per row), medium (4) or small (5): the header's size
            button. Names can be hidden for an even tighter grid.
-  Folders  hold an app > Add to folder (a new one or an existing one); a
-           folder shows its first four icons and opens as its own page.
-           Folders are renamed or dissolved from their page or by holding
-           them; they move like apps.
+  Folders  hold an app > Folder (a new one or an existing one). A folder
+           shows its first four icons and opens as a card over the page, or
+           as a page of its own (Settings > Customize). Its + lists every
+           app to tick what belongs in it.
   Remove   hold an app > Remove (its data can be kept or deleted too).
            Apps built into GlyphexOS cannot be removed.
 
@@ -34,7 +35,7 @@ local SIZES = {
 
 -- arrangement: order = { "app:<id>" | "folder:<name>", ... }, folders = { [name] = { id, ... } }
 local conf = { size = "large", labels = true, order = {}, folders = {} }
-local moving                    -- the entry being moved: key
+local moving                    -- move mode: { picked = { key, ... }, several = bool } or nil
 local open_folder               -- name of the folder whose page is open (or nil)
 
 local function ser(v, ind)
@@ -175,7 +176,9 @@ end
 local function paint_bg(x, y, w, h)
   local wp = not open_folder and wallpaper()          -- a folder's own page stays white
   if wp then
-    local part = wp:crop(x - A.CONTENT.x, y - A.CONTENT.y, w, h)
+    -- the picture itself is never mirrored (right-to-left languages)
+    local px = S.set_mirror() == true and A.W - x - w or x
+    local part = wp:crop(px - A.CONTENT.x, y - A.CONTENT.y, w, h)
     if part then S.image(part, x, y) return end
   end
   S.fill(x, y, w, h, ui.WHITE)
@@ -205,6 +208,10 @@ local function draw_label(text, sub, x, y, w, gray)
   end
 end
 
+local function lifted(key)
+  for i, k in ipairs(moving and moving.picked or {}) do if k == key then return i end end
+end
+
 local function draw_app(it, x, y, w, h, pressed)
   local p = it.p
   local s = sz()
@@ -212,11 +219,11 @@ local function draw_app(it, x, y, w, h, pressed)
   paint_bg(x, y, w, h)
   local ix, iy = x + (w - ICON) // 2, y + (conf.labels and 24 or (h - ICON) // 2)
   if pressed then S.rrect(x + 10, y + 8, w - 20, h - 16, 24, ui.LIGHT) end
-  if moving == it.key then S.rrect_outline(x + 8, y + 6, w - 16, h - 12, 24, 4, ui.BLACK) end
+  if lifted(it.key) then S.rrect_outline(x + 8, y + 6, w - 16, h - 12, 24, 5, ui.BLACK) end
   if not open_folder and wallpaper() and not pressed then S.rrect(ix - 10, iy - 10, ICON + 20, ICON + 20, ICON // 5 + 6, ui.WHITE) end
   local ic = icon_of(p, ICON)
   if ic then
-    S.image(ic, ix + (ICON - ic:width()) // 2, iy + (ICON - ic:height()) // 2, p.valid and nil or ui.GRAY)
+    S.image(ic, ix + (ICON - ic:width()) // 2, iy + (ICON - ic:height()) // 2, not p.valid and ui.GRAY or nil)
   else
     S.rrect_outline(ix, iy, ICON, ICON, ICON // 5, 4, ui.GRAY)
     local f = ui.font(ICON // 2, true)
@@ -232,7 +239,7 @@ local function draw_folder(it, x, y, w, h, pressed)
   paint_bg(x, y, w, h)
   local ix, iy = x + (w - ICON) // 2, y + (conf.labels and 24 or (h - ICON) // 2)
   if pressed then S.rrect(x + 10, y + 8, w - 20, h - 16, 24, ui.LIGHT) end
-  if moving == it.key then S.rrect_outline(x + 8, y + 6, w - 16, h - 12, 24, 4, ui.BLACK) end
+  if lifted(it.key) then S.rrect_outline(x + 8, y + 6, w - 16, h - 12, 24, 5, ui.BLACK) end
   S.rrect(ix, iy, ICON, ICON, ICON // 5, 0xEE)
   S.rrect_outline(ix, iy, ICON, ICON, ICON // 5, 3, ui.BLACK)
   local pad = ICON // 10
@@ -367,29 +374,86 @@ local function dissolve_folder(name)
 end
 
 local function start_move(key)
-  moving = key
+  if open_folder then open_folder = nil end
+  moving = { picked = key and { key } or {}, several = false }
   M.reload()
 end
 
---- Move the entry being moved in front of 'target' (an entry key) on the main page.
+--- Put the lifted entries in front of 'target' (an entry key, nil: the end)
+--- or, when it is a folder, into it. Move mode goes on.
 local function drop(target)
-  local key = moving
-  moving = nil
-  if not key or key == target then M.reload() return end
-  if target and target:match("^folder:") and key:match("^app:") then
-    -- dropping an app on a folder puts it inside
+  local picked = moving.picked
+  moving.picked = {}
+  moving.several = false
+  if target and target:match("^folder:") then
     local name = target:match("^folder:(.+)$")
-    add_to_folder(key:match("^app:(.+)$"), name)
-    ui.toast(trf("Moved to “%s”", name), 2000)
-    M.reload()
-    return
+    local n = 0
+    for _, key in ipairs(picked) do
+      local id = key:match("^app:(.+)$")
+      if id then add_to_folder(id, name); n = n + 1 end
+    end
+    if n > 0 then
+      ui.toast(trf("Moved to “%s”", name), 1800)
+      M.reload()
+      return
+    end
   end
-  take_out(key)
+  for _, key in ipairs(picked) do take_out(key) end
   local pos = #conf.order + 1
   for i, k in ipairs(conf.order) do if k == target then pos = i end end
-  table.insert(conf.order, pos, key)
+  for i, key in ipairs(picked) do table.insert(conf.order, pos + i - 1, key) end
   save()
   M.reload()
+end
+
+--- A tap on an entry while moving: lift it, or put the lifted ones there.
+local function move_tap(key)
+  local i = lifted(key)
+  if i then table.remove(moving.picked, i)
+  elseif moving.several or #moving.picked == 0 then table.insert(moving.picked, key)
+  else drop(key) return end
+  M.reload("fast")
+end
+
+--- A folder made of the lifted apps.
+local function folder_of_picked()
+  local ids = {}
+  for _, key in ipairs(moving.picked) do ids[#ids + 1] = key:match("^app:(.+)$") end
+  if #ids == 0 then ui.toast(tr("Tap the apps for the folder first"), 2200) return end
+  new_folder_for(ids[1], function()
+    local name = folder_of(ids[1])
+    for k = 2, #ids do add_to_folder(ids[k], name) end
+    if moving then moving.picked, moving.several = {}, false end
+  end)
+end
+
+--- Every app with a tick for the ones in the folder: tap to add or take out.
+local function choose_members(name)
+  local scr
+  local list = installed()
+  table.sort(list, function(a, b) return a.name:lower() < b.name:lower() end)
+  local function items()
+    local t = {}
+    for _, p in ipairs(list) do
+      local f = folder_of(p.id)
+      t[#t + 1] = { title = p.name, check = f == name, sub = f and f ~= name and trf("in “%s”", f) or nil,
+        fn = function(it)
+          if folder_of(p.id) == name then
+            take_out("app:" .. p.id)
+            conf.order[#conf.order + 1] = "app:" .. p.id
+            save()
+          else add_to_folder(p.id, name) end
+          local page = scr.pager.page
+          scr:set_items(items())
+          scr.pager.page = page
+          scr.pager:redraw("text")
+        end }
+    end
+    return t
+  end
+  scr = ui.list_screen{ title = name, subtitle = tr("Tick the apps that belong in this folder"), items = items(), item_h = 100,
+    actions = { { label = tr("Done"), filled = true, fn = function() ui.pop_screen(); M.reload() end } },
+    on_back = function() ui.pop_screen(); M.reload() end }
 end
 
 local function app_actions(it, in_folder)
@@ -400,7 +464,7 @@ local function app_actions(it, in_folder)
       take_out(it.key)
       conf.order[#conf.order + 1] = it.key
       save()
-      if #(conf.folders[in_folder] or {}) == 0 then conf.folders[in_folder] = nil; take_out("folder:" .. in_folder); save(); ui.pop_screen(); open_folder = nil end
+      if #(conf.folders[in_folder] or {}) == 0 then conf.folders[in_folder] = nil; take_out("folder:" .. in_folder); save(); if open_folder then ui.pop_screen(); open_folder = nil end end
       M.reload()
     end }
   end
@@ -426,6 +490,7 @@ local function folder_actions(it)
   ui.action_sheet{ title = it.name, subtitle = trf("Folder · %d app%s", n, n == 1 and "" or "s"),
     quick = {
       { label = tr("Open"), icon = "folder", fn = function() M.open_folder(it.name) end },
+      { label = tr("Add apps"), icon = "plus", fn = function() choose_members(it.name) end },
       { label = tr("Move"), icon = "sort", fn = function() start_move(it.key) end },
       { label = tr("Rename"), icon = "edit", fn = function() rename_folder(it.name) end },
     },
@@ -444,12 +509,19 @@ function Head:draw_self()
   local bh, by = self.h - 28, self.y + 14
   self.zones = {}
   if moving then
-    S.text(A.M, self.y + (self.h - fb:height()) // 2, tr("Tap where it should go"), ui.font(28, true))
-    local w = fb:width(tr("Cancel")) + 44
-    local x = self.w - A.M - w
-    S.rrect(x, by, w, bh, bh // 2, ui.BLACK)
-    S.text(x + 22, self.y + (self.h - fb:height()) // 2, tr("Cancel"), fb, ui.WHITE)
-    self.zones[1] = { x = x, w = w, id = "cancel" }
+    local n = #moving.picked
+    local x = self.w - A.M
+    for _, z in ipairs({ { tr("Done"), "done", true }, { tr("New folder"), "newfolder" },
+                         { moving.several and tr("Several: on") or tr("Several: off"), "several", moving.several } }) do
+      local w = fb:width(z[1]) + 40
+      x = x - w
+      if z[3] then S.rrect(x, by, w, bh, bh // 2, ui.BLACK) else S.rrect(x, by, w, bh, bh // 2, ui.WHITE); S.rrect_outline(x, by, w, bh, bh // 2, 2, ui.BLACK) end
+      S.text(x + 20, self.y + (self.h - fb:height()) // 2, z[1], fb, z[3] and ui.WHITE or ui.BLACK)
+      self.zones[#self.zones + 1] = { x = x, w = w, id = z[2] }
+      x = x - 12
+    end
+    local t = n == 0 and tr("Tap an app to move it") or (moving.several and trn("%s lifted", "%s lifted", n) or tr("Tap its new place"))
+    S.text_ellipsis(A.M, self.y + (self.h - fb:height()) // 2, t, fb, x - A.M)
     return
   end
   S.text(A.M, self.y + (self.h - f:height()) // 2, trn("%s app", "%s apps", self.count), f, ui.DARK)
@@ -467,7 +539,12 @@ end
 function Head:on_tap(x)
   for _, z in ipairs(self.zones or {}) do
     if x >= z.x - 6 and x < z.x + z.w + 6 then
-      if z.id == "cancel" then moving = nil; M.reload()
+      if z.id == "done" then moving = nil; M.reload()
+      elseif z.id == "several" then
+        moving.several = not moving.several
+        if not moving.several and #moving.picked > 1 then ui.toast(tr("Now tap where they should go"), 1800) end
+        self:redraw("text")
+      elseif z.id == "newfolder" then folder_of_picked()
       elseif z.id == "size" then
         conf.size = conf.size == "large" and "medium" or conf.size == "medium" and "small" or "large"
         icons = {}
@@ -500,8 +577,8 @@ local function make_pager(x, y, w, h, items, folder)
   p.press_item = function(pg, it, cx, cy, cw, ch) draw_entry(pg, it, cx, cy, cw, ch, 0, true) end
   p.on_item = function(pg, it)
     if not folder then M.page = pg.page end
-    if moving and not folder then drop(it.key) return end
-    if it.kind == "folder" then M.open_folder(it.name) return end
+    if moving and not folder then move_tap(it.key) return end
+    if it.kind == "folder" then pg:draw(); M.open_folder(it.name) return end
     if not it.p.valid then pg:redraw("text"); details(it.p) return end
     if not ui.launch(it.p.id) then pg:redraw("text") end
   end
@@ -511,6 +588,12 @@ local function make_pager(x, y, w, h, items, folder)
       local cx, cy, cw, ch = pg:cell(i)
       local it = pg.items[first + i]
       if it and lx >= cx and lx < cx + cw and ly >= cy and ly < cy + ch then
+        if moving and not folder then                     -- holding lifts one more
+          if not lifted(it.key) then table.insert(moving.picked, it.key) end
+          moving.several = #moving.picked > 1
+          M.reload("fast")
+          return
+        end
         if it.kind == "folder" then folder_actions(it) else app_actions(it, folder) end
         return
       end
@@ -526,7 +609,7 @@ local function make_pager(x, y, w, h, items, folder)
           local cx, cy, cw, ch = self:cell(i)
           if tx >= cx and tx < cx + cw and ty >= cy and ty < cy + ch and self.items[first + i] then return tap(self, tx, ty) end
         end
-        drop(nil)
+        if #moving.picked > 0 then drop(nil) end
         return
       end
       return tap(self, tx, ty)
@@ -556,8 +639,107 @@ local function build()
   M.view:add(pager)
 end
 
+-- A folder as a card over the Apps page, like on a phone: its apps, + to add
+-- more. Tapping beside it closes it.
+function M.folder_card(name, page)
+  local by_id = sync()
+  local items = entries(by_id, name)
+  local cols = math.min(4, math.max(3, #items < 9 and 3 or 4))
+  local W = A.W - 2 * 70
+  local cw = (W - 40) // cols
+  local s = sz()
+  local ICON = math.min(s.icon, 112)
+  local ch = ICON + 84
+  local rows = math.max(1, math.min(4, (#items + cols - 1) // cols))
+  local per = cols * rows
+  local pages = math.max(1, (#items + per - 1) // per)
+  page = math.max(1, math.min(page or 1, pages))
+  local HEAD_C, FOOT_C = 100, pages > 1 and 64 or 16
+  local H = HEAD_C + rows * ch + FOOT_C
+  local x0, y0 = 70, A.CONTENT.y + (A.CONTENT.h - H) // 2
+  local ov = { x = x0, y = y0, w = W, h = H, kind = "popover" }
+  local function cell(i) return x0 + 20 + ((i - 1) % cols) * cw, y0 + HEAD_C + ((i - 1) // cols) * ch end
+  local function draw_one(i, pressed)
+    local it = items[(page - 1) * per + i]
+    if not it then return end
+    local x, y = cell(i)
+    local p = it.p
+    S.fill(x, y, cw, ch, ui.WHITE)
+    if pressed then S.rrect(x + 8, y + 4, cw - 16, ch - 12, 22, ui.LIGHT) end
+    local ic = icon_of(p, ICON)
+    local ix = x + (cw - ICON) // 2
+    if ic then S.image(ic, ix + (ICON - ic:width()) // 2, y + 14 + (ICON - ic:height()) // 2, not p.valid and ui.GRAY or nil)
+    else S.rrect_outline(ix, y + 14, ICON, ICON, ICON // 5, 4, ui.GRAY) end
+    local f = ui.font(24, true)
+    local nw = math.min(f:width(p.name), cw - 16)
+    S.text_ellipsis(x + (cw - nw) // 2, y + 14 + ICON + 12, p.name, f, cw - 16)
+  end
+  function ov.draw()
+    S.rrect(x0 - 4, y0 - 4, W + 8, H + 8, 40, ui.BLACK)
+    S.rrect(x0, y0, W, H, 36, ui.WHITE)
+    local f = ui.font(34, true)
+    S.text_ellipsis(x0 + 36, y0 + (HEAD_C - f:height()) // 2, name, f, W - 260)
+    ui.draw_icon("edit", x0 + W - 200, y0 + 14, 72, 72, 44, ui.BLACK)
+    ui.draw_icon("plus", x0 + W - 110, y0 + 14, 72, 72, 48, ui.BLACK)
+    if #items == 0 then
+      S.text_wrap(x0 + 40, y0 + HEAD_C + 30, tr("This folder is empty. Tap + to add apps."), ui.font(28), W - 80, 3, 4, ui.DARK)
+    end
+    for i = 1, per do draw_one(i) end
+    if pages > 1 then
+      for k = 1, pages do
+        S.circle(x0 + W // 2 + (k * 2 - pages - 1) * 16, y0 + H - 34, 8, ui.BLACK, k ~= page and 2 or nil)
+      end
+    end
+  end
+  local function index_at(x, y)
+    if y < y0 + HEAD_C then return nil end
+    for i = 1, per do
+      local cx, cy = cell(i)
+      if x >= cx and x < cx + cw and y >= cy and y < cy + ch and items[(page - 1) * per + i] then return i end
+    end
+  end
+  function ov.on_tap(x, y)
+    if y < y0 + HEAD_C then
+      if x > x0 + W - 120 then ui.close_overlay(ov); choose_members(name)
+      elseif x > x0 + W - 215 then
+        ui.close_overlay(ov)
+        folder_actions{ name = name, key = "folder:" .. name }
+      end
+      return true
+    end
+    if pages > 1 and y > y0 + H - FOOT_C then
+      page = x < x0 + W // 2 and math.max(1, page - 1) or math.min(pages, page + 1)
+      ov.draw(); ui.request_refresh("text")
+      return true
+    end
+    local i = index_at(x, y)
+    if not i then return true end
+    local it = items[(page - 1) * per + i]
+    draw_one(i, true)
+    S.refresh_sync("fast")
+    if not it.p.valid then draw_one(i); details(it.p) return true end
+    ui.close_overlay(ov)
+    ui.launch(it.p.id)
+    return true
+  end
+  function ov.on_long_press(x, y)
+    local i = index_at(x, y)
+    if i then
+      local it = items[(page - 1) * per + i]
+      ui.close_overlay(ov)
+      app_actions(it, name)
+    end
+  end
+  function ov.on_swipe(dir)
+    local np = math.max(1, math.min(pages, page + (dir == "left" and 1 or dir == "right" and -1 or 0)))
+    if np ~= page then page = np; ov.draw(); ui.request_refresh("text") end
+  end
+  ui.open_overlay(ov)
+end
+
 -- A folder's own page (a screen over the home manager, with Back)
 function M.open_folder(name)
+  if gx.settings.get("home.folder_popup") ~= false then M.folder_card(name) return end
   open_folder = name
   local by_id = sync()
   local items = entries(by_id, name)
@@ -565,7 +747,8 @@ function M.open_folder(name)
   local scr = ui.View{ x = 0, y = 0, w = W, h = H, bg = ui.WHITE }
   scr:add(ui.Header{ title = name, subtitle = trn("%s app", "%s apps", #items),
     back = function() open_folder = nil; ui.pop_screen(); M.reload() end,
-    actions = { { label = tr("Rename"), fn = function() rename_folder(name) end },
+    actions = { { label = tr("Add apps"), fn = function() open_folder = nil; ui.pop_screen(); choose_members(name) end },
+                { label = tr("Rename"), fn = function() rename_folder(name) end },
                 { label = tr("Remove folder"), fn = function() dissolve_folder(name) end } } })
   if #items == 0 then
     local E = ui.class(ui.View)
@@ -581,7 +764,7 @@ function M.open_folder(name)
   ui.push_screen(scr)
 end
 
-function M.reload()
+function M.reload(kind)
   if open_folder then
     ui.pop_screen()
     local name = open_folder
@@ -589,7 +772,7 @@ function M.reload()
   end
   if A and A.current_module() == M then
     build()
-    A.set_content(M.view, tr("Apps"), "text")
+    A.set_content(M.view, tr("Apps"), kind or "text")
   end
 end
 

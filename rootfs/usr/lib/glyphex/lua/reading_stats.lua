@@ -22,7 +22,8 @@ Goals (~/.local/share/glyphex/goals.tsv): kinds
 ]]
 
 local RS = {}
-local GOALS_FILE = "/home/reader/.local/share/glyphex/goals.tsv"
+local STATE = (gx.paths and gx.paths.home or "/home/reader") .. "/.local/share/glyphex"
+local GOALS_FILE = STATE .. "/goals.tsv"
 local MIN_DAY = 60            -- a day counts as a "reading day" from one minute on
 
 -- ---------------------------------------------------------------- calendar maths
@@ -99,13 +100,13 @@ function RS.hm(sec)
   local m = sec // 60
   if m < 60 then return trf("%s min", m) end
   local h, mm = m // 60, m % 60
-  return mm == 0 and (h .. " h") or string.format("%d h %02d", h, mm)
+  return mm == 0 and trf("%d h", h) or trf("%d h %02d", h, mm)
 end
 
 function RS.hours(sec)
   local h = (sec or 0) / 3600
-  if h >= 100 then return string.format("%d h", math.floor(h + 0.5)) end
-  return string.format("%.1f h", h)
+  if h >= 100 then return trf("%d h", math.floor(h + 0.5)) end
+  return trf("%.1f h", h)
 end
 
 function RS.num(n)
@@ -132,15 +133,25 @@ end
 local Stats = {}
 Stats.__index = Stats
 
-function RS.load()
+--- Comics and manga are pages to look at, everything else is text to read.
+function RS.is_comic(path, b)
+  if b then return b.kind == "comic" or b.manga == true end
+  return path:lower():match("%.cb[zr7t]$") ~= nil
+end
+
+--- RS.load([what]): everything, or only "text" (books, documents) or "comic".
+function RS.load(what)
   local st = setmetatable({ days = {}, books = {}, by_path = {}, finished = {}, sessions = {}, hours = {},
-                            weekdays = {}, first_day = nil }, Stats)
+                            weekdays = {}, first_day = nil, what = what }, Stats)
+  local function wanted(path, b)
+    return not what or (what == "comic") == RS.is_comic(path, b)
+  end
   for h = 0, 23 do st.hours[h] = 0 end
   for w = 0, 6 do st.weekdays[w] = 0 end
   local today = RS.today()
   st.today = today
   for _, b in ipairs(gx.books.list() or {}) do
-    st.books[#st.books + 1] = b
+    if wanted(b.path, b) then st.books[#st.books + 1] = b end
     st.by_path[b.path] = b
   end
   local function day(d)
@@ -153,14 +164,16 @@ function RS.load()
   local function pb(path)
     local x = per_book[path]
     if not x then
-      x = { seconds = 0, pages = 0, sessions = 0, progress = 0, first = nil, last = nil, days = {}, ndays = 0, longest = 0 }
+      x = { seconds = 0, pages = 0, sessions = 0, progress = 0, first = nil, last = nil, days = {}, ndays = 0, longest = 0,
+            words = 0, word_seconds = 0, mpages = 0, mseconds = 0 }
       per_book[path] = x
     end
     return x
   end
   local finished_seen = {}
   for _, e in ipairs(gx.books.journal() or {}) do
-    if e.kind == "session" then
+    if not wanted(e.path, st.by_path[e.path]) then
+    elseif e.kind == "session" then
       local d, h = RS.day(e.start)
       local x = day(d)
       x.seconds = x.seconds + e.seconds
@@ -175,6 +188,10 @@ function RS.load()
       b.seconds = b.seconds + e.seconds
       b.pages = b.pages + e.pages
       b.sessions = b.sessions + 1
+      if e.measured then                       -- skipped pages are not in these
+        b.words, b.word_seconds = b.words + (e.words or 0), b.word_seconds + (e.word_seconds or 0)
+        b.mpages, b.mseconds = b.mpages + e.pages, b.mseconds + e.seconds
+      end
       if e.to > e.from then b.progress = b.progress + (e.to - e.from) end
       b.first = b.first and math.min(b.first, e.start) or e.start
       b.last = b.last and math.max(b.last, e.finish) or e.finish
@@ -235,8 +252,8 @@ end
 
 function Stats:year_range(y) return RS.days_from_civil(y, 1, 1), RS.days_from_civil(y, 12, 31) end
 function Stats:month_range(y, m) return RS.days_from_civil(y, m, 1), RS.days_from_civil(y, m, RS.days_in_month(y, m)) end
-function Stats:week_start(d)            -- weeks start on Monday
-  return d - (RS.weekday(d) + 6) % 7
+function Stats:week_start(d)            -- Settings > Language & time > First day of the week
+  return d - (RS.weekday(d) - require("dates").first_day()) % 7
 end
 
 function Stats:finished_in(d0, d1)
@@ -264,14 +281,29 @@ function Stats:streaks()
   return cur, longest, best_end, read(today)
 end
 
---- reading speed: seconds per page (from sessions that turned pages)
-function Stats:speed()
-  local sec, pages = 0, 0
-  for _, s in ipairs(self.sessions) do
-    if s.pages > 0 and s.seconds > 0 then sec = sec + s.seconds; pages = pages + s.pages end
+--- How fast text is read: words per minute, over every book (path: in one).
+--- nil until about two pages of text were measured.
+function Stats:wpm(path)
+  local w, s = 0, 0
+  for p, x in pairs(path and { [path] = self.per_book[path] } or self.per_book) do
+    if not RS.is_comic(p, self.by_path[p]) then w, s = w + x.words, s + x.word_seconds end
   end
-  if pages < 5 then return nil end
-  return sec / pages, pages, sec
+  if w < (path and 300 or 600) or s <= 0 then return nil end
+  return w * 60 / s, w
+end
+
+--- Seconds per page: of comics (comic = true) or of everything else, or of one book.
+function Stats:speed(comic, path)
+  local sec, pages, osec, opages = 0, 0, 0, 0
+  for p, x in pairs(path and { [path] = self.per_book[path] } or self.per_book) do
+    if path or RS.is_comic(p, self.by_path[p]) == (comic == true) then
+      sec, pages = sec + x.mseconds, pages + x.mpages
+      osec, opages = osec + x.seconds, opages + x.pages
+    end
+  end
+  if pages >= 10 then return sec / pages, pages, sec end
+  if opages < 5 then return nil end                -- only sessions from before 0.13
+  return osec / opages, opages, osec
 end
 
 --- per-book figures: time, sessions, days, pages/h, estimated time left
@@ -285,16 +317,35 @@ function Stats:book_stats(path)
     out.status = b.status
     out.total_pages = b.pages
   end
-  -- time left: this book's own pace (progress per second), else pages and the overall speed
+  -- Time left: what is left to read, at the speed this book is read (mixed
+  -- with the usual speed until there is enough of it). Never from how far the
+  -- position moved: skipping chapters made every estimate far too short.
+  out.comic = RS.is_comic(path, b)
   local left
-  if x.progress >= 300 and x.seconds > 0 and out.progress and out.progress < 1 then
-    left = (1 - out.progress) * 10000 * (x.seconds / x.progress)
-  elseif out.total_pages and out.progress and out.progress < 1 then
-    local spp = self:speed()
-    if spp then left = (1 - out.progress) * out.total_pages * spp end
+  if b and (out.progress or 0) < 1 then
+    if out.comic then
+      local own, n = self:speed(true, path)
+      local usual = self:speed(true) or 12
+      local k = own and math.min(1, n / 25) or 0
+      if b.pages and b.pages > 0 then left = (b.pages - (b.page or 0)) * ((own or 0) * k + usual * (1 - k)) end
+    else
+      local own, n = self:wpm(path)
+      local usual = self:wpm() or 230
+      local k = own and math.min(1, n / 1500) or 0
+      local wpm = (own or 0) * k + usual * (1 - k)
+      out.wpm = own
+      if b.words and b.words > 0 then
+        left = b.words_left * 60 / wpm
+        out.words, out.words_left = b.words, b.words_left
+      elseif b.pages and b.pages > 0 then        -- not opened since 0.13: about 220 words on a page
+        left = (1 - (out.progress or 0)) * b.pages * 220 * 60 / wpm
+      end
+    end
   end
+  out.wpm = out.wpm or (not out.comic and self:wpm(path)) or nil
   out.left = left
-  if x.pages > 0 and x.seconds > 0 then out.pages_per_hour = x.pages / (x.seconds / 3600) end
+  local spp = self:speed(out.comic, path)
+  if spp then out.pages_per_hour = 3600 / spp end
   for _, f in ipairs(self.finished) do
     if f.path == path then
       out.finished_day = f.day
@@ -409,7 +460,7 @@ end
 function RS.save_goals(goals)
   local t = {}
   for _, g in ipairs(goals) do t[#t + 1] = string.format("%d\t%s\t%d\t%d", g.id, g.kind, g.target, g.year or 0) end
-  gx.fs.mkdir("/home/reader/.local/share/glyphex")
+  gx.fs.mkdir(STATE)
   gx.fs.write(GOALS_FILE, table.concat(t, "\n") .. "\n")
 end
 
