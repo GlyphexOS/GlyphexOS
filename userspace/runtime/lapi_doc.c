@@ -233,7 +233,7 @@ static void push_attrs(lua_State *L, const struct xnode *n)
 {
     lua_newtable(L);
     const char *p = n->attrs, *end = n->attrs + n->alen;
-    char key[48], val[1024];
+    char key[48], val[3072];
     while (p < end) {
         while (p < end && (isspace((unsigned char)*p) || *p == '/')) p++;
         const char *ks = p;
@@ -271,10 +271,12 @@ static void push_attrs(lua_State *L, const struct xnode *n)
     }
 }
 
-/* gx.xml.parse(text) -> root { tag = "#root", [i] = element or string }
+/* gx.xml.parse(text, [xml]) -> root { tag = "#root", [i] = element or string }
  * element = { tag = "p", attr = { ... }, [i] = children }. Tag and
  * attribute names are lower-case local names. Tolerates HTML: void elements,
- * unclosed <p>/<li>, stray close tags; <script> is dropped. */
+ * unclosed <p>/<li>, stray close tags; <script> is dropped. With xml = true,
+ * or when the first element is that of a feed (rss, feed, rdf, opml), HTML's
+ * rules do not apply: <link>…</link> has text there. */
 static int x_parse(lua_State *L)
 {
     size_t len;
@@ -293,6 +295,8 @@ static int x_parse(lua_State *L)
     counts[0] = 0;
     char *tbuf = NULL;
     size_t tcap = 0;
+    bool strict = lua_toboolean(L, 2), first = true;
+    static const char *const xml_roots[] = { "rss", "feed", "rdf", "opml", NULL };
     luaL_checkstack(L, MAXD + 20, "document too deep");
     while (xml_next(&x, &n) != X_END) {
         if (n.type == X_TEXT) {
@@ -318,12 +322,13 @@ static int x_parse(lua_State *L)
             while (depth >= k) { lua_pop(L, 1); depth--; }
             continue;
         }
-        if (!strcmp(name, "script")) {
+        if (first) { first = false; if (in_list(name, xml_roots)) strict = true; }
+        if (!strict && !strcmp(name, "script")) {
             if (n.type == X_OPEN) xml_skip(&x, &n);
             continue;
         }
         /* implicit closes */
-        if (in_list(name, block_tags) || !strcmp(name, "li") || !strcmp(name, "dt") || !strcmp(name, "dd")) {
+        if (!strict && (in_list(name, block_tags) || !strcmp(name, "li") || !strcmp(name, "dt") || !strcmp(name, "dd"))) {
             for (int k = depth; k > 0; k--) {
                 bool close_p = !strcmp(tags[k], "p");
                 bool close_li = !strcmp(name, "li") && !strcmp(tags[k], "li");
@@ -345,7 +350,7 @@ static int x_parse(lua_State *L)
         lua_setfield(L, -2, "attr");
         lua_pushvalue(L, -1);
         lua_rawseti(L, -3, ++counts[depth]);
-        bool is_void = n.type == X_SELF || in_list(name, void_tags);
+        bool is_void = n.type == X_SELF || (!strict && in_list(name, void_tags));
         if (is_void || depth + 1 >= MAXD) { lua_pop(L, 1); continue; }
         depth++;
         doc_set(tags[depth], sizeof(tags[depth]), name);

@@ -368,7 +368,7 @@ function flow.html(html, opts)
           if cur and #cur.runs > 0 then text("   ", with(st, { pre = true })) end
           walk(c, t == "th" and with(st, { bold = true }) or st, depth + 1)
         elseif BLOCK[t] then
-          close()
+          if not (cur and cur.marker and #cur.runs == 1) then close() end      -- <li><p>: the text goes next to the bullet
           local align = (a.align or (a.style or ""):match("text%-align%s*:%s*(%a+)"))
           local s2 = st
           if align == "center" or align == "right" or t == "center" then s2 = with(st, { align = t == "center" and "center" or align }) end
@@ -450,13 +450,13 @@ function View:area() return self.x + self.margin, self.y + 20, self.w - 2 * self
 
 --- new text; page: a number, or "keep" (about the same place)
 function View:set_blocks(blocks, page)
-  local at = page == "keep" and self.pages and self.page / #self.pages
+  local at = page == "keep" and self.pages and (self.page - 1) / #self.pages
   self.blocks = blocks
   local _, _, w, h = self:area()
   for _, b in ipairs(blocks) do if b.rule and not b.w then b.w = w end end
   self.lines = flow.layout(blocks, w)
   self.pages = flow.paginate(self.lines, h)
-  if at then page = math.floor(at * #self.pages + 0.5) end
+  if at then page = math.floor(at * #self.pages + 0.01) + 1 end
   self.page = math.max(1, math.min(tonumber(page) or 1, #self.pages))
 end
 
