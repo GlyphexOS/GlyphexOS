@@ -1,0 +1,5412 @@
+# GlyphexOS: uk
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=0;\n"
+
+msgid "cannot start"
+msgstr "неможливо запустити"
+
+msgid "%s app"
+msgid_plural "%s apps"
+msgstr[0] "%s апр"
+msgstr[1] "%s додатки"
+msgstr[2] "%s додатків"
+
+msgid ""
+"%sVersion %s%s\n"
+"ID: %s\n"
+"Size: %s%s"
+msgstr ""
+
+msgid " by %s"
+msgstr " %s"
+
+msgid ""
+"\n"
+"Built into GlyphexOS"
+msgstr ""
+"\n"
+"Вбудована в GlyphexOS"
+
+msgid ""
+"%s\n"
+"\n"
+"Cannot start: %s"
+msgstr ""
+"%s\n"
+"\n"
+"Неможливо запустити: %s"
+
+msgid "unknown problem"
+msgstr "невідома проблема"
+
+msgid "Open"
+msgstr "Відкрити"
+
+msgid "The %s is part of GlyphexOS and cannot be removed."
+msgstr "%s є частиною GlyphexOS і не може бути вилучено."
+
+msgid "Remove %s?"
+msgstr "Вилучити %s?"
+
+msgid "The app is removed from this Kobo. Keep its data (downloads, settings, chats) in case you install it again from the App Store, or delete it too."
+msgstr "Програму вилучено з цього Kobo. Зберігайте її дані (завантаження, налаштування, чати) на випадок повторної установки з App Store або вилучіть її також."
+
+msgid "Delete all"
+msgstr "Вилучити все"
+
+msgid "%s and its data were removed"
+msgstr "%s і його дані було вилучено"
+
+msgid "Remove"
+msgstr "Прибрати"
+
+msgid "%s was removed"
+msgstr "%s було вилучено"
+
+msgid "New folder"
+msgstr "Нова тека"
+
+msgid "Name, e.g. Reading, Tools, Games"
+msgstr ""
+
+msgid "There is already a folder called %s"
+msgstr "Тека з назвою %s вже існує"
+
+msgid "Folder “%s” created"
+msgstr "Створена тека «%s"
+
+msgid "%s apps"
+msgstr "%s apps"
+
+msgid "Moved to “%s”"
+msgstr "Пересунуто до «%s»"
+
+msgid "New folder…"
+msgstr "Нова тека…"
+
+msgid "Add %s to"
+msgstr "Додати %s до"
+
+msgid "Rename folder"
+msgstr "Перейменувати теку"
+
+msgid "That name is taken"
+msgstr "Це ім'я вже зайняте"
+
+msgid "Remove the folder “%s”?"
+msgstr "Вилучити теку «%s»?"
+
+msgid "Remove folder"
+msgstr "Вилучити теку"
+
+msgid "Its apps go back to the Apps page; nothing is uninstalled."
+msgstr "Його програми повертаються на сторінку Програми; нічого не буде видалено."
+
+msgid "Tap the apps for the folder first"
+msgstr "Спочатку натисніть програми для теки"
+
+msgid "in “%s”"
+msgstr "в «%s»"
+
+msgid "Tick the apps that belong in this folder"
+msgstr "Позначте програми, які належать до цієї теки"
+
+msgid "Take out of “%s”"
+msgstr "Витягнути з «%s»"
+
+msgid "Remove…"
+msgstr "Вилучити…"
+
+msgid "Uninstall it (you can keep its data)"
+msgstr "Деінсталюйте його (ви можете зберегти дані)"
+
+msgid "Move"
+msgstr "Перемістити"
+
+msgid "Folder"
+msgstr "Тека"
+
+msgid "Version %s"
+msgstr "Версія %s"
+
+msgid "built in"
+msgstr "вбудований"
+
+msgid "Folder · %d app%s"
+msgstr "Тека · %d app%s"
+
+msgid "Add apps"
+msgstr "Додати додатки"
+
+msgid "Rename"
+msgstr "Перейменувати"
+
+msgid "The apps go back to the main page"
+msgstr "Програми повертаються на головну сторінку"
+
+msgid "Several: on"
+msgstr "Несколько: он"
+
+msgid "Several: off"
+msgstr "Декілька: оф"
+
+msgid "Tap an app to move it"
+msgstr "Натисніть програму, щоб пересунути її"
+
+msgid "%s lifted"
+msgid_plural "%s lifted"
+msgstr[0] "%s піднято"
+msgstr[1] "%s піднято"
+msgstr[2] "%s піднято"
+
+msgid "Tap its new place"
+msgstr "Натисніть його нове місце"
+
+msgid "Large"
+msgstr "Великий"
+
+msgid "Medium"
+msgstr "Середній"
+
+msgid "Small"
+msgstr "Малий"
+
+msgid "Size: %s"
+msgstr "Розмір: %s"
+
+msgid "Names: on"
+msgstr "Імена: на"
+
+msgid "Names: off"
+msgstr "Імена: оф"
+
+msgid "Now tap where they should go"
+msgstr "Тепер натисніть, куди вони повинні йти"
+
+msgid "No apps installed"
+msgstr "Програм не встановлено"
+
+msgid "Get apps in the App Store, or copy app packages (.gxa files) into %s on the SD card."
+msgstr "Завантажте додатки в App Store або скопіюйте пакунки додатків (файли .gxa) у %s на SD-карті."
+
+msgid "Apps"
+msgstr "Застосунки"
+
+msgid "This folder is empty. Tap + to add apps."
+msgstr "Ця тека порожня. Натисніть +."
+
+msgid "This folder is empty. Hold an app on the Apps page and choose “Add to folder”."
+msgstr "Ця тека порожня. Утримуйте програму на сторінці Програми і виберіть «Додати до теки»."
+
+msgid "App list updated"
+msgstr "Список програм оновлюється"
+
+msgid "Hidden"
+msgstr "Приховано"
+
+msgid "Left to right, as in the top bar above. Switch an item off to hide it; ‹ and › move it. \"You\" is your picture: tap it in the top bar to switch user, lock the reader or change your picture."
+msgstr "Зліва направо, як у верхній панелі вище. Вимкніть елемент, щоб сховати його; «і» пересунути його. «Ви» — це ваше зображення: натисніть на нього у верхній панелі, щоб переключити користувача, заблокувати читач або змінити своє зображення."
+
+msgid "Shown"
+msgstr "Показано"
+
+msgid "The time. Tap: the calendar"
+msgstr "Час. Натисніть: календар"
+
+msgid "The day and month. Tap: the calendar"
+msgstr "День і місяць. Натисніть: календар"
+
+msgid "Tap for your notifications"
+msgstr "Натисніть"
+
+msgid "Tap: on or off. Hold: networks"
+msgstr "Кнопка: ввімкнено або вимкнуто. Затримка: мережі"
+
+msgid "Tap: brightness and colour"
+msgstr "Натискання: яскравість і колір"
+
+msgid "Tap: level and time left"
+msgstr "Натискання: рівень і час"
+
+msgid "Your picture: switch user, lock, change picture"
+msgstr "Ваша фотографія: переключити користувача, заблокувати, змінити фото"
+
+msgid "Back to the usual top bar"
+msgstr "Повернення до звичайної верхньої панелі"
+
+msgid "Top bar"
+msgstr "Верхня панель"
+
+msgid "Library"
+msgstr "Бібліотека"
+
+msgid "Reading"
+msgstr "Читання"
+
+msgid "Settings"
+msgstr "Налаштування"
+
+msgid "Left to right, as at the bottom of the home screen. Settings always stays (so you can come back here). Add your favourite apps: a tap on them in the bar opens them. At most 6."
+msgstr "Зліва направо, як у нижній частині головного вікна. Налаштування завжди залишаються (тобто ви можете повернутися сюди). Додати свої улюблені програми: натискання на них в панелі відкриває їх. Найбільше 6."
+
+msgid "App"
+msgstr "Додаток"
+
+msgid "Section of the home screen"
+msgstr "Розділ головного вікна"
+
+msgid "Settings stays in the bar"
+msgstr "Параметри залишаються на панелі"
+
+msgid "+ Add an app"
+msgstr "+ Додати програму"
+
+msgid "No more apps to add"
+msgstr "Більше додатків не потрібно"
+
+msgid "Add to the bar"
+msgstr "Додати до панелі"
+
+msgid "Back to the usual bar"
+msgstr "Повернення до звичайного бару"
+
+msgid "Home screen bar"
+msgstr "Панель головного екрана"
+
+msgid "A picture behind your apps on the home screen. It is lightened so the names stay readable; on E Ink a calm picture with few details works best."
+msgstr "Зображення за вашими програмами на домашньому екрані. Вона підсвічена, щоб імена залишалися читабельними; на E Ink найкраще працює спокійне зображення з невеликою кількістю деталей."
+
+msgid "%s %% lighter"
+msgstr "%s%% легше"
+
+msgid "Darker"
+msgstr "Темніше"
+
+msgid "Lighter"
+msgstr "Запалки"
+
+msgid "Choose another picture"
+msgstr "Виберіть інше зображення"
+
+msgid "Wallpaper"
+msgstr "Шпалери"
+
+msgid "Cannot open that picture"
+msgstr "Не вдається відкрити це зображення"
+
+msgid "Could not save the wallpaper"
+msgstr "Не вдалося зберегти тюльпан"
+
+msgid "Wallpaper set: see it under Apps"
+msgstr "Набір шпалер: дивіться його в розділі Програми"
+
+msgid "No wallpaper"
+msgstr "Без шпалер"
+
+msgid "Sleep screen"
+msgstr "Екран сну"
+
+msgid "While the reader sleeps (unless Settings > Power keeps the current page)."
+msgstr "Коли пристрій читання знаходиться в стані сну (якщо не вибрано Параметри > Питання, то поточна сторінка зберігається)."
+
+msgid "Power-off screen"
+msgstr "Екран вимкнення"
+
+msgid "Stays on the screen after powering off: E Ink needs no power to keep it."
+msgstr "Залишається на екрані після вимкнення: E Ink не потребує живлення, щоб залишатися на екрані."
+
+msgid "Restart screen"
+msgstr "Перезавантажте екран"
+
+msgid "While GlyphexOS restarts."
+msgstr "Поки GlyphexOS перезапускається."
+
+msgid "Lock screen"
+msgstr "Екран блокування"
+
+msgid "The picture goes behind the PIN or password (lightened); the text shows under the date, e.g. who to call if it is found."
+msgstr "Зображення знаходиться за ПІН-кодом або паролем (підсвічене); текст показується під датою, наприклад, кому дзвонити, якщо його знайшли."
+
+msgid "Your own picture and text on each screen. A picture fills the screen; the text shows on a card over it, or alone in the middle. These pictures are not encrypted: they show before an encrypted home folder is open."
+msgstr "Ваше власне зображення і текст на кожному екрані. Зображення заповнює екран; текст показується на картці над ним або окремо посередині. Ці зображення не зашифровані: вони відображаються перед відкриттям зашифрованої домашньої теки."
+
+msgid "Picture"
+msgstr "Зображення"
+
+msgid "None (the usual screen)"
+msgstr "Немає (звичайний екран)"
+
+msgid "Change"
+msgstr "Змінити"
+
+msgid "Choose"
+msgstr "Вибрати"
+
+msgid "Picture set"
+msgstr "Набір картинок"
+
+msgid "None"
+msgstr "Немає"
+
+msgid "Edit"
+msgstr "Редагувати"
+
+msgid "%s: text"
+msgstr "%s: текст"
+
+msgid "If found, please call …"
+msgstr "Якщо знайдено, будь ласка, зателефонуйте…"
+
+msgid "Your text"
+msgstr "Ваше повідомлення"
+
+msgid "Clear"
+msgstr "Очистити"
+
+msgid "Screens"
+msgstr "Екрани"
+
+msgid "All books"
+msgstr "Всі книги"
+
+msgid "Books"
+msgstr "Книги"
+
+msgid "Comics"
+msgstr "Комікси"
+
+msgid "Reading now"
+msgstr "Зараз читаю"
+
+msgid "Not started"
+msgstr "Не запущено"
+
+msgid "Finished"
+msgstr "Прочитано"
+
+msgid "Recently added"
+msgstr "Нещодавно додано"
+
+msgid "Series"
+msgstr "Серія"
+
+msgid "Title"
+msgstr "Назва"
+
+msgid "Author"
+msgstr "Автор"
+
+msgid "Added"
+msgstr "Додано"
+
+msgid "Progress"
+msgstr "Прогрес"
+
+msgid "My order"
+msgstr "Моє замовлення"
+
+msgid "%s chapter"
+msgid_plural "%s chapters"
+msgstr[0] "%s глава"
+msgstr[1] "%s глави"
+msgstr[2] "%s розділів"
+
+msgid "Finished%s"
+msgstr "Завершено%s"
+
+msgid "%s%% read"
+msgstr "%s%% прочитано"
+
+msgid "Page %s of %s"
+msgstr "Сторінка %s з %s"
+
+msgid "New"
+msgstr "Нове"
+
+msgid "All read"
+msgstr "Все прочитано"
+
+msgid "%s of %s read"
+msgstr "Прочитано %s з %s"
+
+msgid "%s · next: %s"
+msgstr "%s · наступний: %s"
+
+msgid "%s volume"
+msgid_plural "%s volumes"
+msgstr[0] "%s том"
+msgstr[1] "%s томи"
+msgstr[2] "%s томів"
+
+msgid "Continue reading"
+msgstr "Читайте далі"
+
+msgid "%s book  ›"
+msgid_plural "%s books  ›"
+msgstr[0] "%s книга ›"
+msgstr[1] "%s книги"
+msgstr[2] "%s книг"
+
+msgid "Cannot open this file"
+msgstr "Не вдається відкрити цей файл"
+
+msgid "by %s"
+msgstr "%s"
+
+msgid "Series: %s%s"
+msgstr "Серія: %s%s"
+
+msgid "Format: %s, %s"
+msgstr "Формат: %s, %s"
+
+msgid "Year: %s"
+msgstr "Рік: %s"
+
+msgid "Reading time: %d h %02d min"
+msgstr "Час читання: %d год %02d хв"
+
+msgid "Collections: %s"
+msgstr "Збірки: %s"
+
+msgid "File: %s"
+msgstr "Файл: %s"
+
+msgid "No reading manager can open this file"
+msgstr "Жоден менеджер читання не може відкрити цей файл"
+
+msgid " (default)"
+msgstr " (типовий)"
+
+msgid "Open with"
+msgstr "Відкрити за допомогою"
+
+msgid "Reading managers that open %s files. Choose per format in Settings > Reading managers."
+msgstr "Менеджери читання, які відкривають файли %s. Виберіть за форматом в Параметри > Менеджери читання."
+
+msgid "Removed from Favourites"
+msgstr "Вилучено з улюблених"
+
+msgid "Added to Favourites"
+msgstr "Додано до улюблених"
+
+msgid "%s added to Favourites"
+msgstr "%s додано до Улюблених"
+
+msgid "New collection"
+msgstr "Нова колекція"
+
+msgid "Name, e.g. To read, Summer, Classics"
+msgstr ""
+
+msgid "There is already a collection called %s"
+msgstr "Збірка з назвою %s вже існує"
+
+msgid "Collection “%s” created"
+msgstr "Створено збірку «%s"
+
+msgid "Already in “%s”"
+msgstr "Вже в «%s»"
+
+msgid "Added to “%s”"
+msgstr "Додано до «%s»"
+
+msgid "%s added to “%s”"
+msgstr "%s додано до «%s»"
+
+msgid "already in it"
+msgstr "вже в ній"
+
+msgid "New collection…"
+msgstr "Нова колекція…"
+
+msgid "Add to collection"
+msgstr "Додати до колекції"
+
+msgid "%s files"
+msgstr "%s файли"
+
+msgid "Delete %s?"
+msgstr "Вилучити %s?"
+
+msgid "The file%s deleted from the card and cannot be brought back. Your highlights and notes stay in the Notes folder.%s"
+msgstr ""
+
+msgid " is"
+msgstr " Є"
+
+msgid "s are"
+msgstr "є"
+
+msgid "Delete"
+msgstr "Видалити"
+
+msgid "Deleted"
+msgstr "Видалено"
+
+msgid "%s files deleted"
+msgstr "%s файли вилучено"
+
+msgid "%s could not be deleted"
+msgstr "%s не вдалося вилучити"
+
+msgid "Remove from “%s”"
+msgstr "Вилучити з «%s»"
+
+msgid "Move in this collection…"
+msgstr "Пересунути в цій збірці…"
+
+msgid "Move in “%s”"
+msgstr "Перейти в «%s»"
+
+msgid "To the top"
+msgstr "На вершину"
+
+msgid "Up one"
+msgstr "Один"
+
+msgid "Down one"
+msgstr "Один вниз"
+
+msgid "To the bottom"
+msgstr "Вниз"
+
+msgid "%s read"
+msgstr "%s прочитано"
+
+msgid "not started"
+msgstr "не запущено"
+
+msgid "Open with…"
+msgstr "Відкрити в…"
+
+msgid "Mark as unread"
+msgstr "Позначити як непрочитанний"
+
+msgid "Mark as finished"
+msgstr "Позначте як завершене"
+
+msgid "Start over"
+msgstr "Начнем сначала"
+
+msgid "Select several…"
+msgstr "Вибрати декілька…"
+
+msgid "Delete…"
+msgstr "Вилучити…"
+
+msgid "Continue"
+msgstr "Продовжити"
+
+msgid "Read"
+msgstr "Читати"
+
+msgid "Collection"
+msgstr "Колекція"
+
+msgid "Mark all as finished"
+msgstr "Позначте все як завершене"
+
+msgid "Mark all as unread"
+msgstr "Позначити все як непрочитані"
+
+msgid "Delete the whole series…"
+msgstr "Вилучити всю серію…"
+
+msgid "Series · %d book%s · %d finished"
+msgstr "Серія · %d книга%s · %d завершено"
+
+msgid "All of them"
+msgstr "Всі вони"
+
+msgid "One row"
+msgstr "Один ряд"
+
+msgid "Two rows"
+msgstr "Два ряди"
+
+msgid "Three rows"
+msgstr "Три ряди"
+
+msgid "A category you name yourself and fill with books"
+msgstr "Категорія, яку ви самі називаєте і заповнюєте книгами"
+
+msgid "Add a category"
+msgstr "Додати категорію"
+
+msgid "Categories"
+msgstr "Категорії"
+
+msgid "Top to bottom, as in the library"
+msgstr "Згори вниз, як у бібліотеці"
+
+msgid "Add"
+msgstr "Додати"
+
+msgid "Move up"
+msgstr "Піднімайтеся"
+
+msgid "Move down"
+msgstr "Опустися"
+
+msgid "Take it out of the library page"
+msgstr "Видаліть його зі сторінки бібліотеки"
+
+msgid "How much of it the library page shows"
+msgstr "Скільки з них показано на сторінці бібліотеки"
+
+msgid "On"
+msgstr "Увімк."
+
+msgid "Off"
+msgstr "Вимк."
+
+msgid "Covers"
+msgstr "Обкладинки"
+
+msgid "List"
+msgstr "Список"
+
+msgid "Grid"
+msgstr "Сітка"
+
+msgid "Shelves"
+msgstr "Полки"
+
+msgid "Layout"
+msgstr "Макет"
+
+msgid "How the library looks"
+msgstr "Як виглядає бібліотека"
+
+msgid "Covers side by side: what you are reading first, then your categories"
+msgstr "Обкладинки поруч один з одним: те, що ви читаєте спочатку, а потім ваші категорії"
+
+msgid "One book per line with its details"
+msgstr "Одна книга на рядок з її відомостями"
+
+msgid "One section at a time, as large covers"
+msgstr "Одна секція за раз, як великі обкладинки"
+
+msgid "One row of covers for each section and collection"
+msgstr "Один ряд обкладинок для кожної секції і колекції"
+
+msgid "What is shown, in which order, and how many rows"
+msgstr "Що показано, в якому порядку і скільки рядків"
+
+msgid "Cover size"
+msgstr "Розмір обкладинки"
+
+msgid "%d side by side"
+msgstr "%d поруч один з одним"
+
+msgid "Smaller covers fit more books on a page"
+msgstr "На менші обкладинки вміщується більше книг на одну сторінку"
+
+msgid "Very large"
+msgstr "Дуже великий"
+
+msgid "3 side by side"
+msgstr "3 один біля одного"
+
+msgid "Larger"
+msgstr "Більший"
+
+msgid "4 side by side"
+msgstr "4 один біля одного"
+
+msgid "5 side by side"
+msgstr "5 сторін"
+
+msgid "6 side by side"
+msgstr "6 один біля одного"
+
+msgid "8 side by side"
+msgstr "8 сторін"
+
+msgid "Titles"
+msgstr "Заголовки"
+
+msgid "%s line"
+msgid_plural "%s lines"
+msgstr[0] "%s лінія"
+msgstr[1] "%s рядки"
+msgstr[2] "%s рядків"
+
+msgid "Under the covers"
+msgstr "Під ковдрою"
+
+msgid "Under the title"
+msgstr "Під заголовком"
+
+msgid "Year"
+msgstr "Рік"
+
+msgid "The year the book came out"
+msgstr "Рік виходу книги"
+
+msgid "File type"
+msgstr "Тип файлу"
+
+msgid "EPUB, PDF, CBZ and so on"
+msgstr "EPUB, PDF, CBZ і так далі"
+
+msgid "Each book once"
+msgstr "Кожна книга по одній"
+
+msgid "A book you are reading is not shown again further down"
+msgstr "Книга, яку ви читаєте, не показується знову далі вниз"
+
+msgid "Author and format"
+msgstr "Автор і формат"
+
+msgid "The second line under titles"
+msgstr "Другий рядок під заголовками"
+
+msgid "Series as one entry"
+msgstr "Серія як один запис"
+
+msgid "Off: every book of a series on its own"
+msgstr "Вимкнено: кожна книга серії сама по собі"
+
+msgid "Reading progress"
+msgstr "Поступ читання"
+
+msgid "Progress bars on covers and rows"
+msgstr "Смужки прогресу на обкладинках і рядках"
+
+msgid "Collections"
+msgstr "Збірки"
+
+msgid "Create, rename, order and delete your own categories"
+msgstr "Створюйте, перейменовуйте, впорядковуйте та вилучайте власні категорії"
+
+msgid "Screen orientation"
+msgstr "Орієнтація екрана"
+
+msgid "Upside down"
+msgstr "Вниз головою"
+
+msgid "Normal"
+msgstr "Звичайний"
+
+msgid "For every screen (Settings > Display & light)"
+msgstr "Для кожного екрану (Налаштування > Дисплей і освітлення)"
+
+msgid "Portrait"
+msgstr "Портрет"
+
+msgid "Portrait, upside down"
+msgstr "Портрет, догори дригом"
+
+msgid "Cannot change the orientation"
+msgstr "Неможливо змінити орієнтацію"
+
+msgid "Library view"
+msgstr "Перегляд бібліотеки"
+
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] "%s запис"
+msgstr[1] "%s записи"
+msgstr[2] "%s записів"
+
+msgid "Show it"
+msgstr "Покажи"
+
+msgid "Rename…"
+msgstr "Перейменувати…"
+
+msgid "Rename collection"
+msgstr "Перейменувати збірку"
+
+msgid "Delete collection…"
+msgstr "Вилучити колекцію…"
+
+msgid "Delete “%s”?"
+msgstr "Вилучити «%s»?"
+
+msgid "Only the collection goes; the books stay in your library."
+msgstr "Втрачається тільки колекція, книги залишаються у вашій бібліотеці."
+
+msgid "No collections yet. Collections are sections you name yourself: tap New, or hold a book and choose “Add to collection”."
+msgstr "Поки що немає колекцій. Збірки - це розділи, які ви самі називаєте: натисніть на Створити або утримуйте книгу і виберіть «Додати до збірки»."
+
+msgid "My books"
+msgstr "Мої книги"
+
+msgid "Shown now"
+msgstr "Показано зараз"
+
+msgid "All categories on one page"
+msgstr "Всі категорії на одній сторінці"
+
+msgid "Collection · %s%s"
+msgstr ""
+
+msgid " · shown now"
+msgstr " · показано зараз"
+
+msgid "Manage collections…"
+msgstr "Керувати колекціями…"
+
+msgid "%s selected"
+msgstr "Вибрано %s"
+
+msgid "Tap books to select them"
+msgstr "Натисніть книги"
+
+msgid "Current"
+msgstr "Струм"
+
+msgid "Sort by"
+msgstr "Впорядкувати за"
+
+msgid "“%s” is empty"
+msgstr "«%s» порожній"
+
+msgid "Hold a book or a series in the library and choose “Add to collection”, or select several and tap Collection."
+msgstr "Утримуйте книгу або серію в бібліотеці і виберіть «Додати до колекції», або оберіть декілька і натисніть Збірка."
+
+msgid "No favourites yet"
+msgstr "Поки що немає улюблених"
+
+msgid "Hold a book or a series and choose “Add to Favourites”."
+msgstr "Потримайте книгу або серію і виберіть «Додати до улюблених»."
+
+msgid "Nothing here"
+msgstr "Тут нічого немає"
+
+msgid "No entries in %s. Tap the section button to show another one."
+msgstr "В %s немає записів. Натисніть кнопку розділу, щоб показати інший."
+
+msgid "Your library is empty"
+msgstr "Ваша бібліотека порожня"
+
+msgid ""
+"Copy books, comics and documents into the Books folder (%s). EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML and RTF are supported.\n"
+"\n"
+"Put each series in its own folder and number the files: \"Dune/01 - Dune.epub\", \"Snow White/Chapter 04.5.cbz\"."
+msgstr ""
+"Копіювати книги, комікси та документи в теку Books (%s). Підтримуються EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML і RTF.\n"
+"\n"
+"Покладіть кожну серію у окрему теку і пронумеруйте файли: \"Dune/01 - Dune.epub\", \"Snow White/Chapter 04.5.cbz\"."
+
+msgid "All other books"
+msgstr "Усі інші книги"
+
+msgid "%s · %s read"
+msgstr "%s · прочитано %s"
+
+msgid "Up next"
+msgstr "Наступний"
+
+msgid "Start reading"
+msgstr "Начнем читать"
+
+msgid "%d new, %d removed"
+msgstr "%d нових, %d видалено"
+
+msgid "1 new file in your library"
+msgstr "1 новий файл у вашій бібліотеці"
+
+msgid "%s new files in your library"
+msgstr "%s нові файли у вашій бібліотеці"
+
+msgid "1 file removed"
+msgstr "Вилучено 1 файл"
+
+msgid "%s files removed"
+msgstr "%s файли вилучено"
+
+msgid "Library is up to date (%s"
+msgstr "Бібліотека є оновленою (%s"
+
+msgid "%s file)"
+msgid_plural "%s files)"
+msgstr[0] "%s файл"
+msgstr[1] "%s файли"
+msgstr[2] "%s файлів"
+
+msgid "Networks"
+msgstr "Мережі"
+
+msgid "The app stopped with an error"
+msgstr "Програма зупинилась з помилкою"
+
+msgid "Everything"
+msgstr "Усе"
+
+msgid "Comics and manga"
+msgstr "Комікси та манґа"
+
+msgid "Ahead"
+msgstr "Вперед"
+
+msgid "On track"
+msgstr "На шляху"
+
+msgid "Behind"
+msgstr "Задній"
+
+msgid "Upcoming"
+msgstr "Незабаром"
+
+msgid "Ended"
+msgstr "Закінчено"
+
+msgid "In progress"
+msgstr "В процесі"
+
+msgid "Reading time"
+msgstr "Час читання"
+
+msgid "Sessions"
+msgstr "Сеанси"
+
+msgid "  ·  %s on average"
+msgstr "  ·  %s в середньому"
+
+msgid "Days with this book"
+msgstr "Дні з книгою"
+
+msgid "Pages turned"
+msgstr "Перевертає сторінки"
+
+msgid " of %s"
+msgstr " з %s"
+
+msgid "Reading speed"
+msgstr "Швидкість читання"
+
+msgid "%d words a minute"
+msgstr "%d слів за хвилину"
+
+msgid "after a few pages"
+msgstr "через кілька сторінок"
+
+msgid "%d pages an hour"
+msgstr ""
+
+msgid "Longest session"
+msgstr "Найдовша сесія"
+
+msgid "Started"
+msgstr "Почалося"
+
+msgid "Last read"
+msgstr "Останнє читання"
+
+msgid "Took"
+msgstr "Взяла"
+
+msgid "Time left to finish"
+msgstr "Час залишився"
+
+msgid "Words in the book"
+msgstr "Слова в книзі"
+
+msgid "Minutes on each reading day"
+msgstr "Протоколи на кожен день читання"
+
+msgid "Open the book"
+msgstr "Відкрийте книгу"
+
+msgid "Finished this day"
+msgstr "Завершено сьогодні"
+
+msgid "  ·  %d%% to %d%%"
+msgstr "  ·  Від %d%% до %d%%"
+
+msgid "You did not read on this day."
+msgstr "Ви не читали цього дня."
+
+msgid "Days read"
+msgstr "Дні йдуть"
+
+msgid "%d of %d"
+msgstr "%d з %d"
+
+msgid "Average per reading day"
+msgstr "В середньому за день читання"
+
+msgid "Pages"
+msgstr "Сторінки"
+
+msgid "Best day"
+msgstr "Найкращий день"
+
+msgid "Books finished"
+msgstr "Книги закінчено"
+
+msgid "e.g. read 25 books in %s"
+msgstr "наприклад, прочитати 25 книг у %s"
+
+msgid "a daily habit"
+msgstr "щоденна звичка"
+
+msgid "New goal"
+msgstr "Нова позиція"
+
+msgid "Target"
+msgstr "Ціль"
+
+msgid "Save goal"
+msgstr "Захистити м'яч"
+
+msgid "TODAY"
+msgstr "СЬОГОДНІ"
+
+msgid "goal %d min"
+msgstr "ціль %d хв"
+
+msgid "STREAK"
+msgstr "ДНІВ ПОСПІЛЬ"
+
+msgid "Longest: %s"
+msgstr "Найдовша: %s"
+
+msgid "Read today to keep it"
+msgstr "Прочитайте сьогодні"
+
+msgid "This week"
+msgstr "Цей тиждень"
+
+msgid "  ·  %s%d%% vs last week"
+msgstr "  ·  %s%d%% до минулого тижня"
+
+msgid "%s of %s"
+msgstr "%s з %s"
+
+msgid "No reading goal yet"
+msgstr "Цілі читання ще немає"
+
+msgid "Tap to set one, like 25 books in %s."
+msgstr "Натисніть, щоб встановити одну, наприклад, 25 книг у %s."
+
+msgid "Week"
+msgstr "Тиждень"
+
+msgid "Month"
+msgstr "Місяць"
+
+msgid "All time"
+msgstr "За весь час"
+
+msgid "%s pages"
+msgstr "%s сторінок"
+
+msgid "%s left"
+msgstr "залишилося %s"
+
+msgid "%d days  ·  %s  ·  %s"
+msgstr "%d днів  ·  %s  ·  %s"
+
+msgid "Less"
+msgstr "Менше"
+
+msgid "More"
+msgstr "Більше"
+
+msgid "book finished     tap a day or a month"
+msgstr "book finished    натиснути день або місяць"
+
+msgid "Set yourself a goal: a number of books, pages or hours in a year, books every month or minutes every day. GlyphexOS works out the pace you need and tells you whether you are on track."
+msgstr "Поставте собі мету: кількість книг, сторінок або годин на рік, книжок щомісяця або хвилин щодня. GlyphexOS визначає необхідний вам темп і повідомляє, чи ви на правильному шляху."
+
+msgid "%s of %s  (%d%%)"
+msgstr "%s з %s  (%d%%)"
+
+msgid "Delete this goal?"
+msgstr "Вилучити цю мету?"
+
+msgid "Last 30 days"
+msgstr "Останні 30 днів"
+
+msgid "%s  ·  %s days"
+msgstr "%s  ·  %s днів"
+
+msgid "Hours by month, %s"
+msgstr "Годин за місяць, %s"
+
+msgid "Books finished by month"
+msgstr "Книги закінчувалися за місяць"
+
+msgid "When you read"
+msgstr "Коли ти читаєш"
+
+msgid "Weekdays"
+msgstr "Дні тижня"
+
+msgid "Favourite time"
+msgstr "Улюблений час"
+
+msgid "Favourite day"
+msgstr "Улюблений день"
+
+msgid "Reading speed, books"
+msgstr "Швидкість читання, книги"
+
+msgid "Reading speed, comics"
+msgstr "Швидкість читання, комікси"
+
+msgid "%d pages an hour  ·  %d s a page"
+msgstr ""
+
+msgid "Average book"
+msgstr "Середня книга"
+
+msgid "Average a day this year"
+msgstr "В середньому за день цього року"
+
+msgid "Days read this year"
+msgstr "Дні читання цього року"
+
+msgid "%d of %d (%d%%)"
+msgstr "%d з %d (%d%%)"
+
+msgid "Your library"
+msgstr "Ваша бібліотека"
+
+msgid "Unread"
+msgstr "Непрочитане"
+
+msgid "Books in the library"
+msgstr "Книги в бібліотеці"
+
+msgid "By kind"
+msgstr "Натурою"
+
+msgid "Manga"
+msgstr "Манга"
+
+msgid "Documents"
+msgstr "Документи"
+
+msgid "%d finished of %d"
+msgstr "%d фінішували з %d"
+
+msgid "Authors you read most"
+msgstr "Автори"
+
+msgid "%s  ·  %d of %d read"
+msgstr "%s  ·  %d з %d прочитано"
+
+msgid "Records"
+msgstr "Записів"
+
+msgid "Most reading in a day"
+msgstr "Найбільше прочитано за день"
+
+msgid "Most pages in a day"
+msgstr "Найбільша кількість сторінок за день"
+
+msgid "Best month"
+msgstr "Найкращий місяць"
+
+msgid "Longest streak"
+msgstr "Найдовша серія"
+
+msgid "  ·  until %s"
+msgstr "  ·  до %s"
+
+msgid "Current streak"
+msgstr "Поточний стрибок"
+
+msgid "Fastest book"
+msgstr "Найшвидша книга"
+
+msgid "Reading days"
+msgstr "Дні читання"
+
+msgid "Since"
+msgstr "З тих пір"
+
+msgid "%d%%  ·  %s read%s"
+msgstr "%d%%  ·  %s читає%s"
+
+msgid "  ·  about %s left"
+msgstr "  ·  залишилося близько %s"
+
+msgid "reading"
+msgstr "читання"
+
+msgid "finished"
+msgstr "закінчено"
+
+msgid "Overview"
+msgstr "Огляд"
+
+msgid "Calendar"
+msgstr "Календар"
+
+msgid "Goals"
+msgstr "Цілі"
+
+msgid "Stats"
+msgstr "Статистика"
+
+msgid "The books you read and finish appear here with their reading time."
+msgstr "Книги, які ви прочитали і закінчили, з'являються тут разом із часом читання."
+
+msgid "Used by the reader (coming soon)."
+msgstr "Використовується читачем (згодом)."
+
+msgid "Takes effect after a restart."
+msgstr "Вступає в силу після перезапуску."
+
+msgid "Looking for new files…"
+msgstr "Пошук нових файлів…"
+
+msgid "Library refreshed: %s"
+msgstr "Бібліотека оновлена: %s"
+
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] "%s файл"
+msgstr[1] "%s файли"
+msgstr[2] "%s файлів"
+
+msgid "Atrium will close and the GlyphexOS boot menu opens."
+msgstr "Atrium закривається і відкривається меню завантаження GlyphexOS."
+
+msgid "Are you sure?"
+msgstr "Ви впевнені?"
+
+msgid "Not set"
+msgstr "Не встановлено"
+
+msgid "Leave empty for no password"
+msgstr "Залиште порожнім"
+
+msgid " cleared"
+msgstr " вільно"
+
+msgid " saved"
+msgstr " збережено"
+
+msgid "Looking for updates…"
+msgstr "Пошук оновлень…"
+
+msgid "is downloaded and ready to install"
+msgstr "Програму завантажено і вона готова до встановлення"
+
+msgid "is available"
+msgstr "доступний"
+
+msgid "GlyphexOS %s %s"
+msgstr "GlyphexOS %s %s"
+
+msgid "%sYou have GlyphexOS %s."
+msgstr "%sВам належить GlyphexOS %s."
+
+msgid "Later"
+msgstr "Пізніше"
+
+msgid "Install…"
+msgstr "Встановити…"
+
+msgid "Update…"
+msgstr "Оновити…"
+
+msgid ""
+"\n"
+"\n"
+"App updates: %s (App Store > Updates)."
+msgstr ""
+"\n"
+"\n"
+"Оновлення додатків: %s (App Store > Оновлення)."
+
+msgid "GlyphexOS is up to date"
+msgstr "GlyphexOS є актуальною"
+
+msgid "You have the newest version, %s.%s"
+msgstr ""
+
+msgid "Could not look for updates"
+msgstr "Не вдалося перевірити наявність оновлень"
+
+msgid "Check Wi-Fi and try again."
+msgstr "Перевірте Wi-Fi і спробуйте ще раз."
+
+msgid "%s settings"
+msgstr "%s параметри"
+
+msgid "From the reading manager chosen above %s"
+msgstr "З менеджера читання, обраного вище %s"
+
+msgid "Other"
+msgstr "Інше"
+
+msgid "%s choice"
+msgid_plural "%s choices"
+msgstr[0] "%s вибір"
+msgstr[1] "%s варіанти"
+msgstr[2] "%s варіантів"
+
+msgid "Current: %s"
+msgstr "Current: %s"
+
+msgid "Your books (EPUB, MOBI, FB2, text). Delete what you have read, or keep them on a computer."
+msgstr "Ваші книги (EPUB, MOBI, FB2, текст). Видаліть те, що ви прочитали, або зберігайте їх на комп'ютері."
+
+msgid "Comics and manga (CBZ, CBR, folders of pictures). Pictures take a lot of space."
+msgstr "Комікси і манґа (CBZ, CBR, папки з картинками). Зображення займають багато місця."
+
+msgid "PDF and other page documents."
+msgstr "PDF та інші документи."
+
+msgid "Your highlights, notes and their exports. Small, and worth keeping."
+msgstr "Ваші підсвічені елементи, нотатки та їх експорт. Невеликий, але варто його тримати."
+
+msgid "Pictures, screenshots and drawings."
+msgstr "Зображення, скріншоти і малюнки."
+
+msgid "Files apps downloaded (browser, chat, torrents) that are not in your library."
+msgstr "Файли програми завантажені (браузер, чат, торенти), які не є у вашій бібліотеці."
+
+msgid "The apps themselves. Built-in parts of GlyphexOS cannot be removed."
+msgstr "Самі програми. Вбудовані частини GlyphexOS не можна вилучити."
+
+msgid "What apps keep: chat history, offline pages, settings. Clearing it resets the app."
+msgstr "Що зберігають програми: історія чату, сторінки в режимі автономного роботи, настройки. Очищення його призведе до скасування програми."
+
+msgid "Dictionaries you added, and the built-in English one."
+msgstr "Словники, які ви додали, і вбудований словник англійської мови."
+
+msgid "Fonts you added for reading."
+msgstr "Шрифти."
+
+msgid "Your reading sessions (calendar, streaks, time read). How long they are kept is a setting below."
+msgstr "Ваші сеанси читання (календар, стрічки, час читання). Тривалість зберігання даних визначається нижче."
+
+msgid "Book covers, web pages and other files apps can make again. Safe to clear at any time."
+msgstr "Обкладинки книг, веб-сторінки та інші файли можуть бути створені знову. Безпечно очищати в будь-який час."
+
+msgid "What the system writes about itself, to find problems. Limited by the log settings."
+msgstr "Що система пише про себе, щоб знайти проблеми. Обмежений параметрами журналу."
+
+msgid "A downloaded GlyphexOS update. Deleted after it is installed; it is downloaded again if needed."
+msgstr "Завантажене оновлення GlyphexOS. Видалення після встановлення; при необхідності завантаження знову."
+
+msgid "GlyphexOS itself: programs, fonts, the built-in packages. Needed to start."
+msgstr "Сама GlyphexOS: програми, шрифти, вбудовані пакунки. Треба було починати."
+
+msgid "The home folders of the other people using this reader."
+msgstr "Домашні теки інших людей, які використовують цей читач."
+
+msgid "Everything else in your home folder."
+msgstr "Все інше у вашій домашній теці."
+
+msgid "%s used"
+msgstr "Використано %s"
+
+msgid "%s free of %s"
+msgstr "%s вільний від %s"
+
+msgid "%s · %s %% of the card"
+msgstr "%s · %s %% від картки"
+
+msgid "1 file"
+msgstr "1 файл"
+
+msgid "app %s"
+msgstr "програма %s"
+
+msgid "data %s"
+msgstr "дані %s"
+
+msgid "cache %s"
+msgstr "кеш %s"
+
+msgid " · %s freed"
+msgstr " · %s звільнено"
+
+msgid "Could not clean up: %s"
+msgstr "Не вдалося прибрати: %s"
+
+msgid "Clear cache"
+msgstr "Очистити кеш"
+
+msgid "%s · the app makes it again"
+msgstr "%s · програма робить це знову"
+
+msgid "Clear data…"
+msgstr "Очистити дані…"
+
+msgid "%s · settings, history, sign-ins"
+msgstr "%s · параметри, історія, входи"
+
+msgid "Clear the data of %s?"
+msgstr "Очистити дані %s?"
+
+msgid "%s starts like new: its settings, history and sign-ins are deleted (%s). Your books and files elsewhere are not touched."
+msgstr "%s запускається як новий: його параметри, історію та входи вилучаються (%s). Ваші книги і файли в інших місцях не торкнуться."
+
+msgid "Clear data"
+msgstr "Очистити дані"
+
+msgid "Remove app…"
+msgstr "Вилучити програму…"
+
+msgid "You can install it again from the App Store."
+msgstr "Ви можете встановити її знову з App Store."
+
+msgid "%s removed"
+msgstr "%s вилучено"
+
+msgid "App %s · data %s · cache %s"
+msgstr "Програма %s · дані %s · кеш %s"
+
+msgid "Nothing to clean up"
+msgstr "Нічого не потрібно прибирати"
+
+msgid "It is deleted from the card (%s) and cannot be brought back."
+msgstr "Його вилучено з карти (%s) і неможливо повернути."
+
+msgid "Could not delete it"
+msgstr "Не вдалося його вилучити"
+
+msgid "This cannot be deleted here"
+msgstr "Це не можна вилучити тут"
+
+msgid "Clear caches"
+msgstr "Очистити кеш"
+
+msgid "Delete old logs"
+msgstr "Вилучити старі журнали"
+
+msgid "Delete old logs?"
+msgstr "Вилучити старі журнали?"
+
+msgid "The log of this start is kept. Logs help find problems if something goes wrong."
+msgstr "Журнал цього запуску зберігається. Журнали допомагають знайти проблеми, якщо щось пішло не так."
+
+msgid "Apply limits now"
+msgstr "Застосувати обмеження зараз"
+
+msgid "Limits applied"
+msgstr "Введені обмеження"
+
+msgid "Delete reading statistics…"
+msgstr "Вилучити статистику читання…"
+
+msgid "Delete all reading statistics?"
+msgstr "Вилучити всю статистику читання?"
+
+msgid "The reading calendar, streaks and time read start from zero. Books keep their progress and finished marks. This cannot be undone."
+msgstr "Календар читання, смужки і час читання починаються з нуля. Книги зберігають свої позначки про те, як вони розвиваються і закінчуються. Це не можна скасувати."
+
+msgid "Delete the downloaded update"
+msgstr "Вилучити завантажене оновлення"
+
+msgid "Apps, biggest first"
+msgstr "Прикладання, найбільші першими"
+
+msgid "Biggest files"
+msgstr "Найбільші файли"
+
+msgid "Nothing to show."
+msgstr "Немає чого показувати."
+
+msgid "Measuring what is on the card…"
+msgstr "Вимірювання того, що на картці…"
+
+msgid "What uses the space"
+msgstr "Що використовує простір"
+
+msgid "What is on the card"
+msgstr "Що на картці"
+
+msgid "Free up space"
+msgstr "Звільнити місце"
+
+msgid "Clear caches (%s)"
+msgstr "Очистити кеш (%s)"
+
+msgid "Old logs (%s)"
+msgstr "Старі журнали (%s)"
+
+msgid "The log of this start is kept."
+msgstr "Журнал цього запуску зберігається."
+
+msgid "Measured %d files and folders in %.1f s. Limits for logs and reading statistics are on the Storage page."
+msgstr "Виміряно %d файлів і папок за %.1f с. Обмеження щодо журналів та статистики читання наведено на сторінці Зберігання."
+
+msgid "Measure again"
+msgstr "Знову виміряйте"
+
+msgid "No lock"
+msgstr "Без замка"
+
+msgid "%s · home folder encrypted"
+msgstr "%s · домашня тека зашифрована"
+
+msgid "%s · encryption not finished"
+msgstr "%s · шифрування не завершено"
+
+msgid "Your %s"
+msgstr "Ваш %s"
+
+msgid "Your current %s"
+msgstr "Ваша поточна %s"
+
+msgid "Too many tries. Wait %s s."
+msgstr "Занадто багато спроб. Зачекайте %s с."
+
+msgid "That %s is not right"
+msgstr "Цей %s неправильний"
+
+msgid "4 to 12 digits on a number pad: quick"
+msgstr "Від 4 до 12 цифр на клавіші: швидко"
+
+msgid "letters, digits and symbols: stronger"
+msgstr "букви, цифри і символи: міцніші"
+
+msgid "anyone can open the reader"
+msgstr "будь-хто може відкрити читач"
+
+msgid "New lock"
+msgstr "Новий замок"
+
+msgid "Lock removed"
+msgstr "Блокування знято"
+
+msgid "New %s"
+msgstr "Новий %s"
+
+msgid "Your %s is set"
+msgstr "Ваш %s встановлено"
+
+msgid "Set a lock first"
+msgstr "Спочатку встановіть замок"
+
+msgid "An encrypted home folder opens with your PIN or password. Set one first, then turn encryption on."
+msgstr "Відкривається зашифрована домашня тека з вашим ПІН-кодом або паролем. Спочатку встановіть одну, а потім увімкніть шифрування."
+
+msgid "Not now"
+msgstr "Не зараз"
+
+msgid "Set a lock"
+msgstr "Встановіть замок"
+
+msgid ""
+"Every file in your home folder (books, notes, app data) is encrypted with AES-256, in the gocryptfs format. Without your %s nobody can read them, not even with the card in a computer. On a computer you can open them with gocryptfs and your %s.\n"
+"\n"
+"If you forget it, your files are lost: write down the recovery key afterwards. %sIt takes a few minutes for a big library; keep the reader charged."
+msgstr ""
+
+msgid "A short PIN can be guessed by a computer: use 6 or more digits, or a password. "
+msgstr "Короткий ПІН-код може бути вгадано комп'ютером: використовуйте 6 або більше цифр, або пароль. "
+
+msgid "Your files are decrypted and stored as normal files again. It takes a few minutes for a big library."
+msgstr "Ваші файли розшифровуються і знову зберігаються як звичайні файли. Для великої бібліотеки це займає кілька хвилин."
+
+msgid "Encrypt your home folder?"
+msgstr "Шифрувати вашу домашню теку?"
+
+msgid "Turn encryption off?"
+msgstr "Вимкнути шифрування?"
+
+msgid "Encrypt"
+msgstr "Шифрування"
+
+msgid "Decrypt"
+msgstr "Розшифровка"
+
+msgid "Recovery key"
+msgstr "Ключ відновлення"
+
+msgid ""
+"%s\n"
+"\n"
+"Write it down and keep it safe: with it your home folder opens even without your %s (on a computer: gocryptfs -masterkey=%s-… home/%s.crypt). Anyone with it can read your files."
+msgstr ""
+"%s\n"
+"\n"
+"Запишіть його і зберігайте в безпеці: за допомогою нього ваш домашній каталог відкривається навіть без вашого %s (на комп'ютері: gocryptfs -masterkey=%s-… home/%s.crypt). Будь-хто, хто має його, може читати ваші файли."
+
+msgid "Name of the new person"
+msgstr "Ім'я нової особи"
+
+msgid "Name"
+msgstr "Назва"
+
+msgid "Lock for %s"
+msgstr "Заблоковано для %s"
+
+msgid "%s can use this reader now"
+msgstr "%s може використовувати цей читач зараз"
+
+msgid "%s has their own home folder (books, apps, notes) in /home/%s. Encryption can be turned on in their settings."
+msgstr "%s має свою домашню теку (книги, програми, нотатки) в /home/%s. Шифрування можна ввімкнути у їхніх налаштуваннях."
+
+msgid "Stay"
+msgstr "Залишайтеся"
+
+msgid "Switch to %s"
+msgstr "Перемкнути на %s"
+
+msgid "Users"
+msgstr "Користувачі"
+
+msgid "You"
+msgstr "Ви"
+
+msgid " · first user"
+msgstr " · перший користувач"
+
+msgid "Set a PIN or password"
+msgstr "Встановіть ПІН-код або пароль"
+
+msgid "Change PIN or password"
+msgstr "Змінити ПІН-код або пароль"
+
+msgid "Asked when the reader starts and, if you want, after sleep"
+msgstr "Питання, коли читач запускається і, якщо ви хочете, після сну"
+
+msgid "Turn encryption off"
+msgstr "Вимкнути шифрування"
+
+msgid "Encrypt my home folder"
+msgstr "Шифрувати мою домашню теку"
+
+msgid "Your files are encrypted (AES-256, gocryptfs format)"
+msgstr "Ваші файли зашифровані (AES-256, формат gocryptfs)"
+
+msgid "Nobody can read your files without your PIN or password"
+msgstr "Ніхто не може прочитати ваші файли без вашого ПІН-коду або пароля"
+
+msgid "Opens your files if you forget your PIN or password"
+msgstr "Відкриває ваші файли, якщо ви забули свій ПІН-код або пароль"
+
+msgid "Change my picture"
+msgstr "Змінити моє фото"
+
+msgid "Shown on the lock screen, the list of users and the top bar"
+msgstr "Показується на екрані блокування, у списку користувачів і верхній панелі"
+
+msgid "Remove my picture"
+msgstr "Зніміть мою фотографію"
+
+msgid "Your initial is shown instead"
+msgstr "Натомість буде показано ваш ініціал"
+
+msgid "Change my name"
+msgstr "Зміни моє ім'я"
+
+msgid "Your name"
+msgstr "Ваше ім'я"
+
+msgid "Show the lock screen"
+msgstr "Показати екран блокування"
+
+msgid "Other people"
+msgstr "Інші люди"
+
+msgid "Change their picture"
+msgstr "Змінити їх зображення"
+
+msgid "%s's picture"
+msgstr "Зображення %s"
+
+msgid "Remove %s…"
+msgstr "Вилучити %s…"
+
+msgid "Deletes their home folder and everything in it"
+msgstr "Вилучає домашню теку користувача і все, що в ній міститься"
+
+msgid "Their books, notes and app data are deleted from this reader. This cannot be undone."
+msgstr "Їхні книги, нотатки і дані програм вилучаються з цього читача. Це не можна скасувати."
+
+msgid "%s · /home/%s"
+msgstr "%s · /home/%s"
+
+msgid "Switch"
+msgstr "Перемикнути"
+
+msgid "Only you use this reader. Add people so everyone has their own books, apps, notes and lock."
+msgstr "Цим читачем користуєтесь тільки ви. Додати людей, щоб кожен мав свої власні книги, програми, нотатки і замок."
+
+msgid "+ Add a person"
+msgstr "+ Додати людину"
+
+msgid "Name of this VPN"
+msgstr "Назва цього VPN"
+
+msgid "This file cannot be used"
+msgstr "Цей файл не можна використовувати"
+
+msgid "Delete the original file?"
+msgstr "Вилучити початковий файл?"
+
+msgid "Keep"
+msgstr "Тримай"
+
+msgid "It contains the secret key of your VPN. GlyphexOS has its own copy now."
+msgstr "Він містить секретний ключ вашого VPN. GlyphexOS має свою власну копію зараз."
+
+msgid "Paste from the clipboard"
+msgstr "Вставити з буфера обміну даними"
+
+msgid "My VPN"
+msgstr "My VPN"
+
+msgid "No VPN file found"
+msgstr "Файл VPN не знайдено"
+
+msgid "Download a WireGuard file (.conf) from your VPN provider or server and copy it into the VPN folder of the reader, over USB or Wi-Fi. Or copy its text on your computer with KDE Connect, then come back here."
+msgstr "Завантажте файл WireGuard (.conf) з вашого VPN-провайдера або сервера і скопіюйте його в папку VPN на пристрої читання через USB або Wi-Fi. Або скопіюйте його текст на ваш комп'ютер за допомогою KDE Connect, а потім поверніться сюди."
+
+msgid "Add a VPN"
+msgstr "Додати VPN"
+
+msgid "WireGuard files (.conf)"
+msgstr "Файли WireGuard ("
+
+msgid "Connected"
+msgstr "З'єднано"
+
+msgid "Connecting…"
+msgstr "З'єднання…"
+
+msgid "%s  ·  your address there: %s"
+msgstr "%s  ·  ваш адрес там: %s"
+
+msgid "It connects when one of your apps opens"
+msgstr "Він з'єднується, коли відкривається одна з ваших програм"
+
+msgid "It connects with Wi-Fi"
+msgstr "Він підключається до Wi-Fi"
+
+msgid "Choose below what should go through it"
+msgstr "Виберіть нижче, що має проходити через нього"
+
+msgid "Disconnect"
+msgstr "Від'єднатися"
+
+msgid "Connect"
+msgstr "Під'єднатися"
+
+msgid "What goes through the VPN"
+msgstr "Що проходить через VPN"
+
+msgid "Nothing"
+msgstr "Нічого"
+
+msgid "The VPN is off"
+msgstr "VPN виключений"
+
+msgid "Only the apps I choose"
+msgstr "Тільки ті програми"
+
+msgid "Everything else uses Wi-Fi directly"
+msgstr "Все інше використовує Wi-Fi безпосередньо"
+
+msgid "Except devices in your own network"
+msgstr "Крім пристроїв у вашій власній мережі"
+
+msgid "Add a VPN file first"
+msgstr "Спочатку додайте файл VPN"
+
+msgid "VPN files"
+msgstr "Файли VPN"
+
+msgid "In use"
+msgstr "Використовується"
+
+msgid "Tap the switch to use it"
+msgstr "Натисніть перемикач, щоб скористатися ним"
+
+msgid "Remove “%s”?"
+msgstr "Вилучити «%s»?"
+
+msgid "Its secret key is deleted from this reader."
+msgstr "Його секретний ключ вилучається з цього пристрою."
+
+msgid "GlyphexOS uses WireGuard, which most VPN providers offer (look for “WireGuard” or “router” downloads in your account), or your own server at home."
+msgstr "GlyphexOS використовує WireGuard, який пропонують більшість провайдерів VPN (пошукайте «WireGuard» або «маршрутизатор» у вашому обліковому записі) або власний сервер вдома."
+
+msgid "+ Add a VPN file"
+msgstr "+ Додати файл VPN"
+
+msgid "Apps that use it"
+msgstr "Програми"
+
+msgid "How"
+msgstr "Як"
+
+msgid "Connect by itself"
+msgstr "Підключається самостійно"
+
+msgid "When a chosen app opens; off again a few minutes after it closes"
+msgstr "Коли відкривається вибрана програма; знову вимкнено через кілька хвилин після її закриття"
+
+msgid "As soon as Wi-Fi is there"
+msgstr "Як тільки там буде Wi-Fi"
+
+msgid "Never without the VPN"
+msgstr "Ніколи без VPN"
+
+msgid "If the VPN is down, these apps get no internet instead of going around it"
+msgstr "Якщо VPN не працює, ці програми не отримують доступу до Інтернету, а обходять його"
+
+msgid "Could not connect"
+msgstr "Не вдалося з'єднатися"
+
+msgid "The connection could not be started."
+msgstr "Не вдалося запустити з'єднання."
+
+msgid "%s networks are not supported yet. GlyphexOS connects to WPA2 networks (the most common kind) and open networks. Many routers can be set to “WPA2/WPA3 mixed” mode."
+msgstr "Мережі %s ще не підтримуються. GlyphexOS підключається до мереж WPA2 (найпоширеніший вид) і відкритих мереж. Багато маршрутизаторів можна налаштувати на «змішаний режим WPA2/WPA3."
+
+msgid "Enter the password of “%s”. It is saved on this Kobo, so you only type it once."
+msgstr "Введіть пароль для «%s». Вона зберігається на цьому Kobo, тому вам потрібно ввести її тільки один раз."
+
+msgid "Wi-Fi passwords have at least 8 characters"
+msgstr "Паролі Wi-Fi мають принаймні 8 символів"
+
+msgid "Forget “%s”?"
+msgstr "Забути «%s»?"
+
+msgid "The saved password is deleted and this Kobo stops connecting to it by itself."
+msgstr "Збережений пароль буде вилучено, і цей Kobo перестане підключатися до нього самостійно."
+
+msgid "Forget"
+msgstr "Забудьте"
+
+msgid "“%s” forgotten"
+msgstr "«%s» забутий"
+
+msgid "Address: %s"
+msgstr "Адреса: %s"
+
+msgid "Router: %s"
+msgstr "Маршрутизатор: %s"
+
+msgid "Signal: %d %% (%d dBm), channel %d"
+msgstr "Сигнал: %d %% (%d дБм), канал %d"
+
+msgid "Not in range right now."
+msgstr "Зараз не в діапазоні."
+
+msgid "Security: %s"
+msgstr "Безпека: %s"
+
+msgid "none (open network)"
+msgstr "немає (відкрита мережа)"
+
+msgid "Saved: connects automatically when in range."
+msgstr "Збережено: автоматично з'єднується, коли знаходиться в діапазоні."
+
+msgid "Enter password again"
+msgstr "Введіть пароль ще раз"
+
+msgid "Try again"
+msgstr "Спробувати ще раз"
+
+msgid "The connection failed."
+msgstr "З'єднання зазнало невдачі."
+
+msgid "Connected%s"
+msgstr "З'єднано з%s"
+
+msgid "Connecting…%s"
+msgstr "З'єднання…%s"
+
+msgid "Could not connect: %s"
+msgstr "Не вдалося з'єднатися: %s"
+
+msgid "Saved · not in range"
+msgstr "Збережено · не в діапазоні"
+
+msgid "Saved · connects automatically · tap to connect now"
+msgstr "Збережено · з'єднується автоматично · натисніть, щоб з'єднатися зараз"
+
+msgid "%s · not supported yet"
+msgstr "%s · ще не підтримується"
+
+msgid "Needs a password"
+msgstr "Потрібний пароль"
+
+msgid "Open network (not encrypted)"
+msgstr "Відкрита мережа (незашифрована)"
+
+msgid "Already connecting to %s"
+msgstr "Вже з'єднуюся з %s"
+
+msgid "Your networks"
+msgstr "Ваші мережі"
+
+msgid "Other networks"
+msgstr "Інші мережі"
+
+msgid "Networks in range"
+msgstr "Мережі в діапазоні"
+
+msgid "The list fills in after a few seconds."
+msgstr "Список заповнюється через кілька секунд."
+
+msgid "No other networks found"
+msgstr "Інших мереж не знайдено"
+
+msgid "No networks found"
+msgstr "Мереж не знайдено"
+
+msgid "Move closer to your router, then tap “Scan again”. Networks on 5 GHz only are not visible to this Kobo."
+msgstr "Підійдіть ближче до маршрутизатора, а потім натисніть «Сканувати знову». Мережі, що працюють тільки на частоті 5 ГГц, не видимі для цього Kobo."
+
+msgid "Scanning…"
+msgstr "Сканування…"
+
+msgid "Scan again"
+msgstr "Сканувати ще раз"
+
+msgid "Hidden network…"
+msgstr "Прихована мережа…"
+
+msgid "Network name"
+msgstr "Назва мережі"
+
+msgid "Name (SSID)"
+msgstr "Назва (SSID)"
+
+msgid "The exact name of a network that does not show up in the list."
+msgstr "Точна назва мережі, яка не з'являється в списку."
+
+msgid "Does this network have a password?"
+msgstr "Чи має ця мережа пароль?"
+
+msgid "No (open)"
+msgstr "Ні (відкрито)"
+
+msgid "Yes"
+msgstr "Так"
+
+msgid "Last page in chapter"
+msgstr "Остання сторінка у розділі"
+
+msgid "%s page left in chapter"
+msgid_plural "%s pages left in chapter"
+msgstr[0] "В розділі залишилася %s сторінка"
+msgstr[1] "У розділі залишилося %s сторінки"
+msgstr[2] "У розділі залишилося %s сторінок"
+
+msgid "%d / %d in chapter"
+msgstr "%d / %d в розділі"
+
+msgid "1 min"
+msgstr "1 хв"
+
+msgid "%s left in chapter"
+msgstr "В розділі залишилося %s"
+
+msgid "%s left in book"
+msgstr "В книзі залишилося %s"
+
+msgid "You have finished %s."
+msgstr "Ви закінчили %s."
+
+msgid "this book"
+msgstr "цю книгу"
+
+msgid ""
+"%s\n"
+"\n"
+"Next in %s: %s%s"
+msgstr ""
+"%s\n"
+"\n"
+"Наступне в %s: %s%s"
+
+msgid "the series"
+msgstr "серія"
+
+msgid "Read next"
+msgstr "Читайте далі"
+
+msgid "Stay here"
+msgstr "Залишайтеся тут"
+
+msgid "The end"
+msgstr "Кінець"
+
+msgid "This is the first page"
+msgstr "Це перша сторінка"
+
+msgid "This page"
+msgstr "Ця сторінка"
+
+msgid "Bookmark it or write a note about it."
+msgstr "Зробіть закладку або напишіть про це нотатку."
+
+msgid "Remove bookmark"
+msgstr "Вилучити закладку"
+
+msgid "Tight"
+msgstr "Творожий"
+
+msgid "Compact"
+msgstr "Компактний"
+
+msgid "Relaxed"
+msgstr "Розслаблений"
+
+msgid "Loose"
+msgstr "Розслабтеся"
+
+msgid "Double"
+msgstr "Двоє"
+
+msgid "Light"
+msgstr "Світлий"
+
+msgid "Dark"
+msgstr "Темний"
+
+msgid "Darkest"
+msgstr "Найтемніші"
+
+msgid "Size"
+msgstr "Розмір"
+
+msgid "%s pt"
+msgstr "%s для"
+
+msgid "Darkness"
+msgstr "Темрява"
+
+msgid "Line spacing"
+msgstr "Міжрядковий інтервал"
+
+msgid "Justify"
+msgstr "Обґрунтувати"
+
+msgid "Hyphenation"
+msgstr "Ділення слів"
+
+msgid "Publisher styles"
+msgstr "Стили видавця"
+
+msgid "Dark mode"
+msgstr "Темний режим"
+
+msgid "Font"
+msgstr "Шрифт"
+
+msgid "Margins"
+msgstr "Поля"
+
+msgid "Read right to left (manga)"
+msgstr "Читати справа наліво (манга)"
+
+msgid "Fit page width (scroll down)"
+msgstr "Вставити в ширину сторінки (прокрутити вниз)"
+
+msgid "Flash every page (no ghosting)"
+msgstr "Флеш на кожній сторінці (без дуетів)"
+
+msgid "Trim white margins"
+msgstr "Обрізати білі поля"
+
+msgid "Page %d of %d  ·  %d%%"
+msgstr "Сторінка %d з %d  ·  %d%%"
+
+msgid "%d%% read"
+msgstr "%d%% прочитано"
+
+msgid "Contents"
+msgstr "Зміст"
+
+msgid "View"
+msgstr "Вид"
+
+msgid "Look up"
+msgstr "Знайти у словнику"
+
+msgid "‹ Previous"
+msgstr "‹ Попередня"
+
+msgid "Timer"
+msgstr "Таймер"
+
+msgid "Next ›"
+msgstr "Далі ›"
+
+msgid "This is the first chapter"
+msgstr "Це перша глава"
+
+msgid "No previous chapter"
+msgstr "Попередніх розділів немає"
+
+msgid "This is the last chapter"
+msgstr "Це остання глава"
+
+msgid "No next chapter"
+msgstr "Наступного розділу немає"
+
+msgid "Page %s"
+msgstr "Сторінка %s"
+
+msgid "Chapters"
+msgstr "Розділи"
+
+msgid "Favourite chapters and chapter notes appear in Notes (here and in the Notes app)."
+msgstr "Улюблені розділи та нотатки з’являються в Нотатках (тут і в програмі Нотатки)."
+
+msgid "Add note"
+msgstr "Додати нотатку"
+
+msgid "Cannot open this book"
+msgstr "Не вдається відкрити цю книгу"
+
+msgid "Back to the library"
+msgstr "Поверніться до бібліотеки"
+
+msgid "Lectern is a reading manager: open a book from your library."
+msgstr "Lectern - це менеджер читання: відкрийте книгу зі своєї бібліотеки."
+
+msgid "Opening…"
+msgstr "Відкривається…"
+
+msgid "Bookmark removed"
+msgstr "Закладку вилучено"
+
+msgid "Page bookmarked"
+msgstr "Сторінка закладена"
+
+msgid ""
+"No dictionary is installed.\n"
+"\n"
+"Copy a StarDict dictionary (.ifo, .idx and .dict or .dict.dz files) into the Dictionaries folder on the SD card (/home/reader/Dictionaries) over USB or FTP. GlyphexOS images include the WordNet English dictionary."
+msgstr ""
+"Ніякого словника не встановлено.\n"
+"\n"
+"Скопіюйте словник StarDict (.ifo, .idx і .dict або .dict.dz файли) в папку Dictionary на SD карті (/home/reader/Dictionaries) через USB або FTP. Образи GlyphexOS включають WordNet English dictionary."
+
+msgid "Next (%s/%s)"
+msgstr "Наступний (%s/%s)"
+
+msgid "Not found"
+msgstr "Не знайдено"
+
+msgid "“%s” is not in %s.%s"
+msgstr ""
+
+msgid "your dictionaries"
+msgstr "ваші словники"
+
+msgid ""
+"\n"
+"\n"
+"Similar words:\n"
+"%s"
+msgstr ""
+"\n"
+"\n"
+"Подібні слова:\n"
+"%s"
+
+msgid "Search…"
+msgstr "Пошук…"
+
+msgid "  ·  for “%s”"
+msgstr "  ·  для «%s»"
+
+msgid "Look up a word"
+msgstr "Пошукайте слово"
+
+msgid "Word"
+msgstr "Слово"
+
+msgid "Write your note…"
+msgstr "Напишіть свою нотатку…"
+
+msgid "Note saved"
+msgstr "Заметка збережена"
+
+msgid "Note removed"
+msgstr "Зауваження вилучено"
+
+msgid "Note on this page"
+msgstr "Зауваження на цій сторінці"
+
+msgid "Note on %s"
+msgstr "Зауваження до %s"
+
+msgid "this chapter"
+msgstr "цей розділ"
+
+msgid "Add a note"
+msgstr "Додати нотатку"
+
+msgid "What is the note about?"
+msgstr "Про що йдеться в нотатці?"
+
+msgid "Removed from favourites"
+msgstr "Вилучено з улюблених"
+
+msgid "Chapter added to favourites"
+msgstr "Розділ додано до улюблених"
+
+msgid "Drag, or tap another word, to select more"
+msgstr "Перетягніть або натисніть інше слово, щоб вибрати більше"
+
+msgid "%d words · drag or tap a word to change the end"
+msgstr "%d слів · перетягніть або натисніть на слово, щоб змінити кінець"
+
+msgid "Highlighted"
+msgstr "Підсвічено"
+
+msgid "Note on this passage"
+msgstr "Зауваження до цього пасажу"
+
+msgid "Saved to favourites"
+msgstr "Збережено до улюблених"
+
+msgid "Favourite highlight"
+msgstr "Улюблений момент"
+
+msgid "Edit note"
+msgstr "Редагувати нотатку"
+
+msgid "Unfavourite"
+msgstr "Нелюбов"
+
+msgid "Starred"
+msgstr "Зі зірками"
+
+msgid "Unstarred"
+msgstr "Без зірки"
+
+msgid "Highlight removed"
+msgstr "Підсвічування вилучено"
+
+msgid "All"
+msgstr "Усі"
+
+msgid "+ Add note"
+msgstr "+ Додати замітку"
+
+msgid "Nothing saved in this book yet. Hold a word to highlight it, or tap “+ Add note”."
+msgstr "У цій книзі ще нічого не збережено. Утримуйте слово, щоб підсвічити його, або натисніть «+ Додати нотатку»."
+
+msgid "Favourite chapter: %s"
+msgstr "Улюблена глава: %s"
+
+msgid "%s note%s"
+msgstr "%s нота%s"
+
+msgid "Favourite · "
+msgstr "Улюблене · "
+
+msgid "Go to"
+msgstr "Перейти"
+
+msgid "This page cannot be shown: %s"
+msgstr "Цю сторінку неможливо показати: %s"
+
+msgid "Page layout"
+msgstr "Розкладка сторінки"
+
+msgid "Status bar"
+msgstr "Рядок стану"
+
+msgid "Status bar at the bottom"
+msgstr "Смужка стану внизу"
+
+msgid "A thin line under the text of every page. The menu covers it while it is open."
+msgstr "Тонка лінія під текстом кожної сторінки. Меню покриває його, поки воно відкрите."
+
+msgid "Left"
+msgstr "Ліворуч"
+
+msgid "none=Nothing | clock=Time | battery=Battery icon | battery_pct=Battery icon and % | clock_battery=Time and battery | book_pct=Percent read | book_pages=Page 12 of 340 | book_pages_pct=Page 12 of 340 · 4% | chapter_left=Pages left in chapter | time_chapter=Time left in chapter | time_book=Time left in book | chapter_pages=Page 3 of 18 in chapter | chapter_title=Chapter title | book_title=Book title | wifi=Wi-Fi icon | light=Front light level"
+msgstr "none=Нічого"
+
+msgid "Middle"
+msgstr "Середня"
+
+msgid "Right"
+msgstr "Так"
+
+msgid "Top of the page"
+msgstr "Вгорі сторінки"
+
+msgid "none=Nothing | chapter_title=Chapter title | book_title=Book title | time_book=Time left in book | clock=Time | book_pct=Percent read | clock_battery=Time and battery"
+msgstr "none=Нічого"
+
+msgid "Text size"
+msgstr "Розмір тексту"
+
+msgid "small=Small | normal=Normal | large=Large"
+msgstr "small=Малий"
+
+msgid "Turning pages"
+msgstr "Перевертаю сторінки"
+
+msgid "Highlights & notes"
+msgstr "Підсвічування та нотатки"
+
+msgid "Highlight style"
+msgstr "Стиль підсвічування"
+
+msgid "gray=Gray background | underline=Underline | box=Box around the text"
+msgstr "gray=Сірий фон"
+
+msgid "Mark notes in the text"
+msgstr "Позначте зауваження в тексті"
+
+msgid "A small note sign in the margin next to lines that have a note."
+msgstr "Невеликий знак нотатки на полі поряд з рядками, які мають нотатку."
+
+msgid "Comics and PDF"
+msgstr "Комікси та PDF"
+
+msgid "Flash every comic page"
+msgstr "Флеш на кожній сторінці коміксів"
+
+msgid "A full refresh on every page turn: no ghosting in pictures, a little slower."
+msgstr "Повне оновлення при кожному перегляді сторінки: немає призм на знімках, трохи повільніше."
+
+msgid "Trim white PDF margins"
+msgstr "Обрізати білі поля PDF"
+
+msgid "Usual length"
+msgstr "Звичайна довжина"
+
+msgid "What the reading timer offers first (Timer in the menu while reading)."
+msgstr "Що пропонує таймер читання в першу чергу (Таймер у меню під час читання)."
+
+msgid "The picture on the banner that tells you the time is up."
+msgstr "Зображення на баннері, що говорить вам, що час закінчився."
+
+msgid "cat=Sleepy cat | moon=Moon and stars | tea=Cup of tea | worm=Bookworm | sun=Sunny day | plain=Plain"
+msgstr "cat=Сплячий кіт"
+
+msgid "The big words on the banner."
+msgstr "Великі слова на баннері."
+
+msgid "Smaller words under the message. Leave empty for how long you read."
+msgstr "Мініатюрні слова під повідомленням. Залиште його порожнім, поки ви читаєте."
+
+msgid "When the time is up, show the banner at the next page turn instead of in the middle of a page."
+msgstr "Коли час закінчиться, показуйте банер на наступній сторінці, а не посередині сторінки."
+
+msgid "Sleepy cat"
+msgstr "Сплячий кіт"
+
+msgid "Moon and stars"
+msgstr "Місяць і зірки"
+
+msgid "Cup of tea"
+msgstr "Чашка чаю"
+
+msgid "Bookworm"
+msgstr "Книжковий черв'як"
+
+msgid "Sunny day"
+msgstr "Сонячний день"
+
+msgid "Plain"
+msgstr "Простий"
+
+msgid "%s minute"
+msgid_plural "%s minutes"
+msgstr[0] "%s хвилина"
+msgstr[1] "%s хвилини"
+msgstr[2] "%s хвилин"
+
+msgid " %s min"
+msgstr " %s хв"
+
+msgid "Time for a break!"
+msgstr "Пора на перерву!"
+
+msgid "You read for %s"
+msgstr "Ви читаєте для %s"
+
+msgid " page"
+msgstr " page"
+
+msgid " pages"
+msgstr " стор"
+
+msgid "5 more minutes"
+msgstr "Ще 5 хвилин"
+
+msgid "Reading timer: %s"
+msgstr "Таймер читання: %s"
+
+msgid "Reading timer stopped"
+msgstr "Таймер читання зупинився"
+
+msgid "Reading timer"
+msgstr "Таймер читання"
+
+msgid "Running"
+msgstr "Біг"
+
+msgid "Read for"
+msgstr "Читайте"
+
+msgid "When the time is up a banner covers the page until you close it. The timer stops when you close the book or the Kobo goes to sleep."
+msgstr "Коли час закінчиться, банер покриває сторінку до тих пір, поки ви її не закриєте. Таймер зупиняє роботу, коли ви закриваєте книгу або Kobo переходить у режим сну."
+
+msgid "Banner"
+msgstr "Банер"
+
+msgid "Message"
+msgstr "Повідомлення"
+
+msgid "Second line"
+msgstr "Друга лінія"
+
+msgid "How long you read"
+msgstr "Як довго ти читаєш"
+
+msgid "Let me finish the page"
+msgstr "Дозвольте мені закінчити цю сторінку"
+
+msgid "Banner picture"
+msgstr "Зображення баннера"
+
+msgid "Empty: how long you read"
+msgstr "Порожнє: скільки часу ви читаєте"
+
+msgid "Stop timer"
+msgstr "Зупинити таймер"
+
+msgid "Preview banner"
+msgstr "Банер попереднього перегляду"
+
+msgid "Restart"
+msgstr "Перезапустити"
+
+msgid "How should it charge?"
+msgstr "Як заряджати?"
+
+msgid "A battery that is always charged to the top wears out sooner. If you can plug the reader in now and then, 80 % is the better choice. You can change it any time by tapping the battery at the top of the screen."
+msgstr "Акумулятор, який завжди заряджений до краю, втрачає свою потужність швидше. Якщо ви можете підключити пристрій зчитування іноді, 80% - кращий вибір. Ви можете змінити його в будь-який час, натиснувши на акумулятор у верхній частині екрана."
+
+msgid "Up to 80 %"
+msgstr "До 80%"
+
+msgid "The battery stays good for more years"
+msgstr "Акумулятор залишається хорошим протягом багатьох років"
+
+msgid "Up to 100 %"
+msgstr "До 100%"
+
+msgid "The longest time between charges"
+msgstr "Найдовший час між зарядами"
+
+msgid "Welcome to GlyphexOS"
+msgstr "Ласкаво просимо до GlyphexOS"
+
+msgid "First, the front light. It is on so you can see what you are doing; switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
+msgstr "Спочатку переднє світло. Він ввімкнений, щоб ви могли бачити, що ви робите; вимкніть його, якщо кімната світла. Ви можете змінити його в будь-який час з сонцем у верхній частині екрана."
+
+msgid "Colour"
+msgstr "Колір"
+
+msgid "Cool (white)"
+msgstr "Холодний (білий)"
+
+msgid "Warm (amber)"
+msgstr "Теплий (бурштиновий)"
+
+msgid "What is your name?"
+msgstr "Як вас звати?"
+
+msgid "It is shown on the lock screen and in your settings. Your books, notes and apps are kept in a folder named after you, which you see when you copy books from a computer."
+msgstr "Його показують на екрані блокування і в ваших параметрах. Ваші книги, нотатки і програми зберігаються в папці з вашим ім'ям, яку ви бачите, коли копіюєте книги з комп'ютера."
+
+msgid "Tap to type your name"
+msgstr "Натисніть"
+
+msgid "Folder: /home/%s"
+msgstr "Тека: /home/%s"
+
+msgid "Change the folder name"
+msgstr "Змініть назву теки"
+
+msgid "Folder name"
+msgstr "Назва теки"
+
+msgid "reader"
+msgstr "reader"
+
+msgid "Small letters and digits; '.', '-' and '_' too. No spaces."
+msgstr "Малі літери і цифри; «.», «-» і «_». Без пробілів."
+
+msgid "Use small letters and digits (no spaces)"
+msgstr "Використовуйте малі літери і цифри (без пробілів)"
+
+msgid "Lock your reader?"
+msgstr "Заблокувати ваш читач?"
+
+msgid "Asked when the reader starts and, if you want, when it wakes up. Each person who uses this reader can have their own."
+msgstr "Запитує, коли запускається читач і, якщо ви хочете, коли він прокидається. Кожна людина, яка використовує цей читач може мати свій власний."
+
+msgid "Choose a PIN"
+msgstr "Виберіть ПІН-код"
+
+msgid "Choose a password"
+msgstr "Виберіть пароль"
+
+msgid "4 to 12 digits (6 or more is safer)"
+msgstr "Від 4 до 12 цифр (6 і більше є безпечнішим)"
+
+msgid "Anyone can open the reader"
+msgstr "Будь-хто може відкрити читач"
+
+msgid "  ·  set"
+msgstr ""
+
+msgid "Digits on a round number pad, quick to type"
+msgstr "Цифри на круглій клавіші, швидко вводяться"
+
+msgid "Password%s"
+msgstr "Пароль%s"
+
+msgid "Letters, digits and symbols: the strongest"
+msgstr "Букви, цифри і символи: найсильніший"
+
+msgid "Your books, notes and app data are encrypted (AES-256, in the open gocryptfs format). Without your %s nobody can read them, not even with the card in a computer. On your own computer you can open them with gocryptfs and the same %s."
+msgstr "Ваші книги, нотатки і дані додатків зашифровані (AES-256, в відкритому форматі gocryptfs). Без вашого %s ніхто не зможе їх прочитати, навіть якщо карта в комп'ютері. На своєму комп'ютері ви можете відкрити їх за допомогою gocryptfs і того ж %s."
+
+msgid "Encrypt it"
+msgstr "Зашифруйте його"
+
+msgid "Recommended with a lock. If you forget the %s, the files are lost: Settings shows a recovery key to write down."
+msgstr "Рекомендується з замком. Якщо ви забудете %s, файли будуть втрачені: Налаштування показує ключ відновлення для запису."
+
+msgid "Do not encrypt"
+msgstr "Не зашифровувати"
+
+msgid "The lock keeps people out of the reader, but the files on the card stay readable"
+msgstr "Замок не дозволяє людям дістатися до зчитувача, але файли на карті залишаються читабельними"
+
+msgid "A short PIN can be guessed by a computer that has the card. Use 6 or more digits, or a password, for strong protection."
+msgstr "Короткий ПІН-код може бути вгадано комп'ютером, який має картку. Використовуйте 6 або більше цифр, або пароль для сильного захисту."
+
+msgid "Where are you?"
+msgstr "Де ти?"
+
+msgid "The clock, reading statistics and alarms follow your time zone."
+msgstr "Годинник, статистика читання і нагадування відповідають вашому часовому поясу."
+
+msgid "Choose your city"
+msgstr "Виберіть місто"
+
+msgid "It is %s there now · tap to change"
+msgstr "Зараз там є %s · натисніть, щоб змінити"
+
+msgid "Could not set the time zone: %s"
+msgstr "Не вдалося встановити часовий пояс: %s"
+
+msgid "Region"
+msgstr "Район"
+
+msgid "24-hour clock"
+msgstr "24-годинний годинник"
+
+msgid "13:00 instead of 1:00 PM"
+msgstr "1:00 PM → 13:00"
+
+msgid "Update GlyphexOS automatically"
+msgstr "Оновлення GlyphexOS автоматично"
+
+msgid "Look for new versions and download them; you choose when to install"
+msgstr "Шукайте нові версії і завантажуйте їх; ви самі вирішуєте, коли встановлювати"
+
+msgid "Update apps automatically"
+msgstr "Оновлення програм автоматично"
+
+msgid "App Store apps update by themselves"
+msgstr "Програми App Store оновлюють себе самі"
+
+msgid "Connect to Wi-Fi"
+msgstr "Підключитися до Wi-Fi"
+
+msgid "Wi-Fi lets you get apps from the App Store and GlyphexOS updates, and some apps need it (Browser, Matrix chat, Downloads). It also lets you copy books from a computer over FTP. You can skip this and connect later in Settings > Wi-Fi & FTP; Wi-Fi off saves battery."
+msgstr "Wi-Fi дозволяє отримувати додатки з App Store і оновлення GlyphexOS, а деякі програми потребують його (Браузер, чат Matrix, Завантаження). Він також дозволяє копіювати книги з комп'ютера через FTP. Ви можете пропустити цю процедуру і підключитися пізніше в Налаштування > Wi-Fi & FTP; вимкнення Wi-Fi економить батарею."
+
+msgid "Open network"
+msgstr "Відкрита мережа"
+
+msgid "The password of “%s”. It is saved on this Kobo."
+msgstr "Пароль «%s». Вона збережена на цьому Kobo."
+
+msgid "Skip"
+msgstr "Пропустити"
+
+msgid "Name: %s  (folder /home/%s)"
+msgstr "Назва: %s  (тека /home/%s)"
+
+msgid "Lock: %s"
+msgstr "Замок: %s"
+
+msgid "none"
+msgstr "немає"
+
+msgid "Home folder: %s"
+msgstr "Домашня тека: %s"
+
+msgid "encrypted after you tap Start (a few seconds)"
+msgstr "зашифровані після того, як ви натиснете кнопку «Пуск» (кілька секунд)"
+
+msgid "not encrypted"
+msgstr "не зашифровано"
+
+msgid "connected"
+msgstr "з'єднано"
+
+msgid "not connected yet"
+msgstr "ще не з'єднано"
+
+msgid "Ready"
+msgstr "Готова"
+
+msgid ""
+"Copy books into the Books folder from a computer (USB cable or FTP), or open the App Store for apps like the Browser, a dictionary, games or Hardcover.\n"
+"\n"
+"Press the power button briefly to let the reader sleep; hold it to switch it off."
+msgstr ""
+"Скопіюйте книги в папку Books з комп'ютера (USB-кабель або FTP) або відкрийте App Store для таких додатків, як браузер, словник, ігри або Hardcover.\n"
+"\n"
+"Ненадовго натисніть кнопку живлення, щоб перевести пристрій у режим сну; тримайте її, щоб вимкнути його."
+
+msgid "Could not finish"
+msgstr "Не вдалося завершити"
+
+msgid "Connect to Wi-Fi to see the apps (Settings > Wi-Fi & FTP)."
+msgstr "З'єднайтеся з Wi-Fi, щоб побачити програми (Налаштування > Wi-Fi і FTP)."
+
+msgid "Offline: showing the apps from last time"
+msgstr "Автономний режим: показує програми з останнього разу"
+
+msgid "not reachable"
+msgstr "недоступний"
+
+msgid "Could not load the apps: %s"
+msgstr "Не вдалося завантажити програми: %s"
+
+msgid "%s is installed"
+msgstr "%s встановлено"
+
+msgid "Could not install %s"
+msgstr "Не вдалося встановити %s"
+
+msgid "Install from “%s”?"
+msgstr "Встановити з «%s»?"
+
+msgid "%s comes from a source you added (%s), not from GlyphexOS. Apps run with the same rights as the built-in ones: only install apps from people you trust."
+msgstr "%s походить з джерела, яке ви додали (%s), а не з GlyphexOS. Програми запускаються з такими ж правами, як і вбудовані: встановлюйте тільки програми від людей, яким ви довіряєте."
+
+msgid "Install"
+msgstr "Встановити"
+
+msgid "Connect to Wi-Fi first"
+msgstr "Спочатку підключіть до Wi-Fi"
+
+msgid "This version of %s needs GlyphexOS %s or newer. Update GlyphexOS first (Settings > Updates)."
+msgstr "Ця версія %s потребує GlyphexOS %s або новішу. Спочатку оновіть GlyphexOS (Налаштування > Оновлення)."
+
+msgid "with API level %s"
+msgstr "з рівнем API %s"
+
+msgid "%s needs %s: installing it too"
+msgstr "%s потрібен %s: його також встановлюють"
+
+msgid "%s was updated to %s"
+msgstr "%s було оновлено до %s"
+
+msgid "From version %s."
+msgstr "З версії %s."
+
+msgid "%s app installed"
+msgid_plural "%s apps installed"
+msgstr[0] "%s встановлена програма"
+msgstr[1] "Встановлено %s додатки"
+msgstr[2] "Встановлено %s додатків"
+
+msgid "Waiting"
+msgstr "Чекаємо"
+
+msgid "The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you install it again, or delete it too."
+msgstr "Програму вилучено з цього Kobo. Ви можете зберегти його дані (завантажені файли, налаштування, чати) на випадок повторної установки або також вилучити його."
+
+msgid "Remove app"
+msgstr "Вилучити програму"
+
+msgid "From %s"
+msgstr "Від %s"
+
+msgid "“%s” (not from GlyphexOS)"
+msgstr "“%s” (не від GlyphexOS)"
+
+msgid "Uses"
+msgstr "Використання"
+
+msgid "What's new in %s"
+msgstr "Що нового в %s"
+
+msgid "Part of GlyphexOS: it is updated with the system and cannot be removed."
+msgstr "Частина GlyphexOS: вона оновлюється разом з системою і не може бути вилучена."
+
+msgid "Get  ·  %s"
+msgstr "Отримати  ·  %s"
+
+msgid "Update"
+msgstr "Оновити"
+
+msgid "Installing…"
+msgstr "Встановлення…"
+
+msgid "Get"
+msgstr "Отримати"
+
+msgid "Built in"
+msgstr "Вбудований"
+
+msgid "  ·  %s available"
+msgstr "  ·  %s доступний"
+
+msgid "needs a newer GlyphexOS"
+msgstr "потрібна новіша GlyphexOS"
+
+msgid "Not reachable: %s"
+msgstr "Недоступний: %s"
+
+msgid "Not loaded yet"
+msgstr "Ще не завантажено"
+
+msgid "GlyphexOS (official)"
+msgstr "GlyphexOS (офіційний)"
+
+msgid "Turn off"
+msgstr "Вимкни"
+
+msgid "Turn on"
+msgstr "Ввімкни"
+
+msgid "Refresh"
+msgstr "Оновити"
+
+msgid "Refreshing…"
+msgstr "Освіжаючий…"
+
+msgid "About this source"
+msgstr "Про це джерело"
+
+msgid ""
+"\n"
+"\n"
+"Maintained by %s"
+msgstr ""
+"\n"
+"\n"
+"Супроводжує %s"
+
+msgid "“%s” removed. Apps you installed from it stay."
+msgstr "«%s» вилучено. Програми, які ви встановили з нього залишаються."
+
+msgid "Add a source"
+msgstr "Додати джерело"
+
+msgid "The address of an app repository (the folder with its index.ini), or a GitHub repository as owner/name."
+msgstr "Адреса сховища додатка (теки з її index.ini) або сховища GitHub як owner/name."
+
+msgid "Sources must use https://"
+msgstr "Джерела повинні використовувати https://"
+
+msgid "This source is already in the list"
+msgstr "Це джерело вже в списку"
+
+msgid "Reading %sindex.ini…"
+msgstr "Читання %sindex"
+
+msgid "Not an app repository"
+msgstr "Не сховище програм"
+
+msgid "Could not read %sindex.ini: %s"
+msgstr "Не вдалося прочитати %sindex %s"
+
+msgid "No apps found"
+msgstr "Програм не знайдено"
+
+msgid "%sindex.ini has no apps in the GlyphexOS format (docs/sdk/app-repositories.md)."
+msgstr "%sindex.ini не містить жодних програм у форматі GlyphexOS (docs/sdk/app-repositories.md)."
+
+msgid "Add “%s”?"
+msgstr "Додати «%s»?"
+
+msgid ""
+"%s. %s\n"
+"\n"
+"Apps from added sources are not checked by GlyphexOS. Add only sources you trust."
+msgstr ""
+"%s. %s\n"
+"\n"
+"Програми з доданих джерел не перевіряються GlyphexOS. Додавайте тільки ті джерела, яким ви довіряєте."
+
+msgid "“%s” added"
+msgstr "Додано «%s"
+
+msgid "Sources"
+msgstr "Джерела"
+
+msgid "Where apps come from"
+msgstr "Відкуди походять програми"
+
+msgid "Internet"
+msgstr "Інтернет"
+
+msgid "Writing"
+msgstr "Письменність"
+
+msgid "Drawing"
+msgstr "Рисунок"
+
+msgid "Games"
+msgstr "Ігри"
+
+msgid "Tools"
+msgstr "Інструменти"
+
+msgid "Faith"
+msgstr "Віра"
+
+msgid "Category"
+msgstr "Категорія"
+
+msgid "Installed"
+msgstr "Встановлено"
+
+msgid "Updates"
+msgstr "Оновлення"
+
+msgid "Loading the apps…"
+msgstr "Завантаження програм…"
+
+msgid "No apps found."
+msgstr "Програм не знайдено."
+
+msgid "Nothing found for “%s”."
+msgstr "Для «%s» нічого не знайдено."
+
+msgid "No apps in “%s”."
+msgstr "У «%s» немає програм."
+
+msgid "Every app is up to date."
+msgstr "Кожна програма є оновленою."
+
+msgid "Search"
+msgstr "Пошук"
+
+msgid "Choose several"
+msgstr "Вибрати кілька"
+
+msgid "Search the App Store"
+msgstr "Пошук в App Store"
+
+msgid "Name or what it does"
+msgstr "Назва або що це робить"
+
+msgid "Update %s app"
+msgid_plural "Update all %s apps"
+msgstr[0] "Оновлення %s app"
+msgstr[1] "Оновити всі %s програми"
+msgstr[2] "Оновити всі %s програм"
+
+msgid "Tap the apps you want"
+msgstr "Натисніть бажані програми"
+
+msgid "Install %s app"
+msgid_plural "Install %s apps"
+msgstr[0] "Встановити %s програму"
+msgstr[1] "Встановіть %s додатки"
+msgstr[2] "Встановіть %s додатків"
+
+msgid "Already installed"
+msgstr "Вже встановлено"
+
+msgid "Untitled"
+msgstr "Без назви"
+
+msgid "page %s"
+msgstr "сторінка %s"
+
+msgid "Highlight"
+msgstr "Підсвічування"
+
+msgid "Note"
+msgstr "Нотатка"
+
+msgid "Bookmark"
+msgstr "Закладка"
+
+msgid "Favourite"
+msgstr "Улюблене"
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "Page"
+msgstr "Сторінка"
+
+msgid "Chapter"
+msgstr "Розділ"
+
+msgid "Whole book"
+msgstr "Ця книга"
+
+msgid "Book"
+msgstr "Книга"
+
+msgid "Notes on the whole book"
+msgstr "Замітки до всієї книги"
+
+msgid "Favourites"
+msgstr "Вибране"
+
+msgid "Highlights"
+msgstr "Виділення"
+
+msgid "Notes"
+msgstr "Нотатки"
+
+msgid "Bookmarks"
+msgstr "Закладки"
+
+msgid "January"
+msgstr "Січень"
+
+msgid "February"
+msgstr "Лютий"
+
+msgid "March"
+msgstr "Березень"
+
+msgid "April"
+msgstr "Квітень"
+
+msgid "May"
+msgstr "Травень"
+
+msgid "June"
+msgstr "Червень"
+
+msgid "July"
+msgstr "Липень"
+
+msgid "August"
+msgstr "Серпень"
+
+msgid "September"
+msgstr "Вересень"
+
+msgid "October"
+msgstr "Жовтень"
+
+msgid "November"
+msgstr "Листопад"
+
+msgid "December"
+msgstr "Грудень"
+
+msgid "{month}:January"
+msgstr "січня"
+
+msgid "{month}:February"
+msgstr "лютого"
+
+msgid "{month}:March"
+msgstr "березня"
+
+msgid "{month}:April"
+msgstr "квітня"
+
+msgid "{month}:May"
+msgstr "травня"
+
+msgid "{month}:June"
+msgstr "червня"
+
+msgid "{month}:July"
+msgstr "липня"
+
+msgid "{month}:August"
+msgstr "серпня"
+
+msgid "{month}:September"
+msgstr "вересня"
+
+msgid "{month}:October"
+msgstr "жовтня"
+
+msgid "{month}:November"
+msgstr "листопада"
+
+msgid "{month}:December"
+msgstr "грудня"
+
+msgid "Jan"
+msgstr "січ"
+
+msgid "Feb"
+msgstr "лют"
+
+msgid "Mar"
+msgstr "бер"
+
+msgid "Apr"
+msgstr "квіт"
+
+msgid "May "
+msgstr "трав "
+
+msgid "Jun"
+msgstr "черв"
+
+msgid "Jul"
+msgstr "лип"
+
+msgid "Aug"
+msgstr "серп"
+
+msgid "Sep"
+msgstr "вер"
+
+msgid "Oct"
+msgstr "жовт"
+
+msgid "Nov"
+msgstr "лист"
+
+msgid "Dec"
+msgstr "груд"
+
+msgid "Sunday"
+msgstr "неділя"
+
+msgid "Monday"
+msgstr "понеділок"
+
+msgid "Tuesday"
+msgstr "вівторок"
+
+msgid "Wednesday"
+msgstr "середа"
+
+msgid "Thursday"
+msgstr "четвер"
+
+msgid "Friday"
+msgstr "пʼятниця"
+
+msgid "Saturday"
+msgstr "субота"
+
+msgid "Sun"
+msgstr "нд"
+
+msgid "Mon"
+msgstr "пн"
+
+msgid "Tue"
+msgstr "вт"
+
+msgid "Wed"
+msgstr "ср"
+
+msgid "Thu"
+msgstr "чт"
+
+msgid "Fri"
+msgstr "пт"
+
+msgid "Sat"
+msgstr "сб"
+
+msgid "Su"
+msgstr "нд"
+
+msgid "Mo"
+msgstr "пн"
+
+msgid "Tu"
+msgstr "вт"
+
+msgid "We"
+msgstr "ср"
+
+msgid "Th"
+msgstr "чт"
+
+msgid "Fr"
+msgstr "пт"
+
+msgid "Sa"
+msgstr "сб"
+
+msgid "{weekday}, {day} {month} {year}"
+msgstr "{weekday}, {day} {month} {year} р."
+
+msgid "{weekday}, {day} {month}"
+msgstr "{weekday}, {day} {month}"
+
+msgid "{day} {month} {year}"
+msgstr "{day} {month} {year} р."
+
+msgid "{day} {mon}"
+msgstr "{day} {mon}"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "today"
+msgstr "сьогодні"
+
+msgid "yesterday"
+msgstr "вчора"
+
+msgid "%s day ago"
+msgid_plural "%s days ago"
+msgstr[0] "%s день тому"
+msgstr[1] "%s днів тому"
+msgstr[2] "%s днів тому"
+
+msgid "%s month ago"
+msgid_plural "%s months ago"
+msgstr[0] "%s місяць тому"
+msgstr[1] "%s місяці тому"
+msgstr[2] "%s місяців тому"
+
+msgid "%s year ago"
+msgid_plural "%s years ago"
+msgstr[0] "%s рік тому"
+msgstr[1] "%s років тому"
+msgstr[2] "%s років тому"
+
+msgid "Smileys"
+msgstr "Смайлики"
+
+msgid "People"
+msgstr "Люди"
+
+msgid "Hearts"
+msgstr "Черви"
+
+msgid "Animals"
+msgstr "Тварини"
+
+msgid "Weather"
+msgstr "Погода"
+
+msgid "Food"
+msgstr "Їжа"
+
+msgid "Activities"
+msgstr "Діяльність"
+
+msgid "Travel"
+msgstr "Подорожі"
+
+msgid "Objects"
+msgstr "Об'єкти"
+
+msgid "Symbols"
+msgstr "Символи"
+
+msgid "Page %d of %d"
+msgstr "Сторінка %d з %d"
+
+msgid "Last page"
+msgstr "Остання сторінка"
+
+msgid "%d page left"
+msgid_plural "%d pages left"
+msgstr[0] "%d сторінка вліво"
+msgstr[1] "%d сторінки вліво"
+msgstr[2] "%d сторінок залишилося"
+
+msgid "The last page"
+msgstr "Остання сторінка"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "New game"
+msgstr "Нова гра"
+
+msgid "Start"
+msgstr "Почати"
+
+msgid "%d won  ·  %d lost"
+msgstr "%d перемогла  ·  %d програно"
+
+msgid "%d drawn"
+msgstr "%d виграно"
+
+msgid "Look at the board"
+msgstr "Поглянь на дошку"
+
+msgid "no memory"
+msgstr "немає пам'яті"
+
+msgid "no connection"
+msgstr "немає з'єднання"
+
+msgid "the request was lost"
+msgstr "запит було втрачено"
+
+msgid "the server answered %d"
+msgstr "сервер відповів %d"
+
+msgid "the answer is not readable"
+msgstr "відповідь нечитається"
+
+msgid "<1 min"
+msgstr "<1 хв"
+
+msgid "0 min"
+msgstr "0 хв"
+
+msgid "%s min"
+msgstr "%s хв"
+
+msgid "%d h"
+msgstr "%d h"
+
+msgid "%d h %02d"
+msgstr "%d h %02d"
+
+msgid "%.1f h"
+msgstr "%.1f h"
+
+msgid "%s page"
+msgid_plural "%s pages"
+msgstr[0] "%s сторінка"
+msgstr[1] "%s сторінки"
+msgstr[2] "%s сторінок"
+
+msgid "%s session"
+msgid_plural "%s sessions"
+msgstr[0] "%s сеанс"
+msgstr[1] "%s сеанси"
+msgstr[2] "%s сеансів"
+
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s день"
+msgstr[1] "%s дні"
+msgstr[2] "%s днів"
+
+msgid "%s book"
+msgid_plural "%s books"
+msgstr[0] "%s книга"
+msgstr[1] "%s книги"
+msgstr[2] "%s книг"
+
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] "%s година"
+msgstr[1] "%s години"
+msgstr[2] "%s годин"
+
+msgid "Books in a year"
+msgstr "Книги за рік"
+
+msgid "Pages in a year"
+msgstr "Сторінок за рік"
+
+msgid "Hours in a year"
+msgstr "Годин за рік"
+
+msgid "Books every month"
+msgstr "Книги щомісяця"
+
+msgid "Minutes every day"
+msgstr "Щодня хвилини"
+
+msgid "Read %s in %d"
+msgstr "Прочитано %s за %d"
+
+msgid "Read %s pages in %d"
+msgstr "Прочитано %s сторінок за %d"
+
+msgid "Read %s every month"
+msgstr "Читайте %s щомісяця"
+
+msgid "Read %d minutes every day"
+msgstr "Читайте %d хвилин щодня"
+
+msgid "%.1f hours"
+msgstr ""
+
+msgid " book"
+msgstr " книга"
+
+msgid " books"
+msgstr " books"
+
+msgid "Done for today: %s minutes."
+msgstr "На сьогодні виконано: %s хвилин."
+
+msgid "%d of %d minutes today: %d to go."
+msgstr "%d з %d хвилин сьогодні: До кінця гри залишилося %d."
+
+msgid "Met on %d of %d days this year (%d this week)."
+msgstr "В цьому році зустрічався %d з %d днів (%d цього тижня)."
+
+msgid "%d days in a row."
+msgstr "%d днів поспіль."
+
+msgid "Starts in %s."
+msgstr "Починається в %s."
+
+msgid "That is one book every %.1f days (%.1f a month)."
+msgstr "Це одна книга кожні %.1f днів (%.1f на місяць)."
+
+msgid "Your books take you about %s each, so plan on %s a day."
+msgstr "Ваші книги займають приблизно %s кожної, тому плануйте на %s в день."
+
+msgid "That is %d pages a day."
+msgstr "Це %d сторінок на день."
+
+msgid "That is %s a day."
+msgstr "Це %s в день."
+
+msgid "Goal reached: %s."
+msgstr "Досягнута мета: %s."
+
+msgid "Ended at %s of %s (%d%%)."
+msgstr "Завершено на %s з %s (%d%%)."
+
+msgid "Goal reached with %s to spare."
+msgstr "Ціль досягнута, залишилося %s."
+
+msgid "Ahead of schedule by %s."
+msgstr "Випереджено розклад на %s."
+
+msgid "On track: %s by today keeps the pace."
+msgstr "На шляху: %s до сьогодні підтримує темп."
+
+msgid "Behind by %s: by today you would have read %s."
+msgstr "За %s: до сьогодні ви б прочитали %s."
+
+msgid "%s to go in %s: one book every %.1f days."
+msgstr "%s буде в %s: одна книга кожні %.1f день."
+
+msgid "A book takes you about %s, so that is %s a day. Over the last 30 days you read %s a day%s"
+msgstr "Книга займає у вас близько %s, тобто це %s на день. За останні 30 днів ви читали %s за день%s"
+
+msgid " - enough."
+msgstr " - Досить."
+
+msgid " - a little more is needed."
+msgstr " - треба трохи більше."
+
+msgid "%s pages to go: %d a day (%d a week)."
+msgstr "%s сторінок до закінчення: %d на день (%d на тиждень)."
+
+msgid "%.1f hours to go: %s a day."
+msgstr ""
+
+msgid "At your pace so far you would end at %s (%d%% of the goal)."
+msgstr "При вашому темпі ви б закінчили на %s (%d%% від мети)."
+
+msgid "%d d %d h %02d min"
+msgstr "%d хв %d хв %02d хв"
+
+msgid "%d h %02d min %02d s"
+msgstr ""
+
+msgid "%d h %02d min"
+msgstr "%d год %02d хв"
+
+msgid "%d min %02d s"
+msgstr ""
+
+msgid "%d min"
+msgstr "%d хв"
+
+msgid "%.1f MB"
+msgstr ""
+
+msgid "%.0f KB"
+msgstr ""
+
+msgid "AM"
+msgstr "АМ"
+
+msgid "PM"
+msgstr "П"
+
+msgid "The clock is not set yet (Settings > Language & time)"
+msgstr "Годинник ще не встановлено (Налаштування > Мова і час)"
+
+msgid "tomorrow"
+msgstr "завтра"
+
+msgid "in %s day"
+msgid_plural "in %s days"
+msgstr[0] "за %s день"
+msgstr[1] "за %s дні"
+msgstr[2] "за %s днів"
+
+msgid "%s  ·  day %d of the year"
+msgstr "%s  ·  день %d року"
+
+msgid "Nothing planned"
+msgstr "Нічого не заплановано"
+
+msgid "All day"
+msgstr "Увесь день"
+
+msgid "and %d more"
+msgstr "і %d більше"
+
+msgid "Today"
+msgstr "Сьогодні"
+
+msgid "Open the calendar"
+msgstr "Відкрити календар"
+
+msgid "Get the Calendar app"
+msgstr "Завантажте програму Календар"
+
+msgid "This picture cannot be shown."
+msgstr "Це зображення не можна показати."
+
+msgid "No picture"
+msgstr "Фотографії немає"
+
+msgid "Fit"
+msgstr "Придатний"
+
+msgid "Saved"
+msgstr "Збережено"
+
+msgid "Save"
+msgstr "Зберегти"
+
+msgid "%d × %d pixels"
+msgstr "%d × %d пікселів"
+
+msgid "About this picture"
+msgstr "Про цю картину"
+
+msgid "Close"
+msgstr "Закрити"
+
+msgid "This picture has no file to save."
+msgstr "У цьому зображенні немає файлу для збереження."
+
+msgid "Already in Pictures"
+msgstr "Вже на знімках"
+
+msgid "Saved to Pictures"
+msgstr "Збережено в Зображення"
+
+msgid "Could not save: %s"
+msgstr "Не вдалося зберегти: %s"
+
+msgid "the card is full?"
+msgstr "картка повна?"
+
+msgid "Last picture"
+msgstr "Остання фотографія"
+
+msgid "First picture"
+msgstr "Перше фото"
+
+msgid "Save to Pictures"
+msgstr "Зберегти в зображення"
+
+msgid "Turn right"
+msgstr "Поверніть направо"
+
+msgid "Turn left"
+msgstr "Поверніть наліво"
+
+msgid "Fit to screen"
+msgstr "Розмір на екран"
+
+msgid "Nothing here yet."
+msgstr "Тут ще нічого немає."
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "OK"
+msgstr "Гаразд"
+
+msgid "Cannot open %s"
+msgstr "Неможливо відкрити %s"
+
+msgid "%s keeps stopping"
+msgstr "%s продовжує зупиняти"
+
+msgid ""
+"%s stopped working the last %s times it was used%s\n"
+"\n"
+"Resetting it starts it like new. Its data (downloads, settings) is moved aside, not deleted."
+msgstr ""
+"%s перестав працювати за останні %s разів, коли він використовувався%s\n"
+"\n"
+"Скидання його запускає його як новий. Його дані (завантажені файли, налаштування) пересуваються в сторону, а не вилучаються."
+
+msgid "Open anyway"
+msgstr "Відкрийте все одно"
+
+msgid "Reset"
+msgstr "Скинути"
+
+msgid "%s was reset"
+msgstr "%s було скинуто"
+
+msgid "The update screen is not available"
+msgstr "Екран оновлення недоступний"
+
+msgid "Notifications"
+msgstr "Сповіщення"
+
+msgid "Clear all"
+msgstr "Очистити все"
+
+msgid "Nothing here. Apps you use can send notifications."
+msgstr "Тут нічого немає. Програми, якими ви користуєтесь, можуть надсилати повідомлення."
+
+msgid "Notifications are turned off (Settings > Files & apps)."
+msgstr "Сповіщення вимкнено (Налаштування > Файл і програми)."
+
+msgid "%s more  ·  Show all"
+msgstr "Ще %s  ·  Показати всі"
+
+msgid "Notifications cleared"
+msgstr "Сповіщення очищені"
+
+msgid "No notifications."
+msgstr "Без повідомлень."
+
+msgid "%s  ·  now"
+msgstr "%s  ·  зараз"
+
+msgid "Enter it once more"
+msgstr "Введіть його ще раз"
+
+msgid "4 to 12 digits"
+msgstr "Від 4 до 12 цифр"
+
+msgid "Confirm"
+msgstr "Підтверджую"
+
+msgid "PIN"
+msgstr "ПІН"
+
+msgid "A PIN has at least 4 digits"
+msgstr "ПІН має не менше 4 цифр"
+
+msgid "They do not match. Try again."
+msgstr "Вони не збігаються. Спробуйте ще раз."
+
+msgid "Confirm the password"
+msgstr "Підтвердіть пароль"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "The same password again"
+msgstr "Знову той же пароль"
+
+msgid "At least 4 characters"
+msgstr "Принаймні 4 символи"
+
+msgid "Next"
+msgstr "Далі"
+
+msgid "Use at least 4 characters"
+msgstr "Використовуйте принаймні 4 символи"
+
+msgid "The passwords do not match"
+msgstr "Паролі не збігаються"
+
+msgid " Trying your saved networks again…"
+msgstr " Спроба знову використовувати ваші збережені мережі…"
+
+msgid " Next try in about %s s."
+msgstr " Далі спробуйте за приблизно %s."
+
+msgid " Next try in about %s min."
+msgstr ""
+
+msgid "Wi-Fi is not working"
+msgstr "Wi-Fi не працює"
+
+msgid "%s Restart the Kobo and try again."
+msgstr "%s Перезавантажте Kobo і спробуйте ще раз."
+
+msgid "No Wi-Fi hardware was found."
+msgstr "Не знайдено апаратного забезпечення Wi-Fi."
+
+msgid "Turning Wi-Fi off…"
+msgstr "Вимкнення Wi-Fi…"
+
+msgid "Wi-Fi is off"
+msgstr "Wi-Fi вимкнено"
+
+msgid "Turn it on to connect. Off saves battery."
+msgstr "Ввімкніть його. Вимкнено знижує витрати на акумулятор."
+
+msgid "Turning Wi-Fi on…"
+msgstr "Вмикання Wi-Fi…"
+
+msgid "This takes a few seconds."
+msgstr "Це займе кілька секунд."
+
+msgid "Connecting to %s…"
+msgstr "З'єднання з %s…"
+
+msgid "the network"
+msgstr "мережа"
+
+msgid "Signal %s %%"
+msgstr "Сигнал %s %%"
+
+msgid "%s · address %s"
+msgstr "%s · адреса %s"
+
+msgid "Connected to %s"
+msgstr "Під'єднано до %s"
+
+msgid "Looking for networks…"
+msgstr "Пошук мереж…"
+
+msgid "Your saved networks are connected automatically."
+msgstr "Збережені вами мережі з'єднуються автоматично."
+
+msgid "Choose one below when the list appears."
+msgstr "Виберіть один з них нижче, коли з'явиться список."
+
+msgid "Could not connect to %s"
+msgstr "Не вдалося з'єднатися з %s"
+
+msgid "Something went wrong."
+msgstr "Щось пішло не так."
+
+msgid "Not connected"
+msgstr "Не з'єднано"
+
+msgid "Choose a network below."
+msgstr "Виберіть мережу нижче."
+
+msgid "None of your saved networks is in range.%s"
+msgstr ""
+
+msgid "Wi-Fi could not start: %s"
+msgstr "Не вдалося запустити Wi-Fi: %s"
+
+msgid "unknown error"
+msgstr "невідома помилка"
+
+msgid "Could not connect to %s: %s"
+msgstr "Не вдалося з'єднатися з %s: %s"
+
+msgid "Wi-Fi connection lost. Reconnecting…"
+msgstr "З'єднання Wi-Fi втрачено. Повторне з'єднання…"
+
+msgid "Wi-Fi connection lost"
+msgstr "З'єднання Wi-Fi втрачено"
+
+msgid "Wi-Fi: turning off…"
+msgstr "Wi-Fi: вимкнення…"
+
+msgid "Wi-Fi off"
+msgstr "Wi-Fi вимкнено"
+
+msgid "Wi-Fi: %s"
+msgstr "Wi-Fi: %s"
+
+msgid "Wi-Fi: turning on…"
+msgstr "Wi-Fi: вмикання…"
+
+msgid "Wi-Fi: looking for networks…"
+msgstr "Wi-Fi: пошук мереж…"
+
+msgid "Wi-Fi: connecting to %s"
+msgstr "Wi-Fi: з'єднання з %s"
+
+msgid "Wi-Fi: not connected"
+msgstr "Wi-Fi: не з'єднано"
+
+msgid "Wi-Fi on, not connected"
+msgstr "Wi-Fi ввімкнено, але не з'єднано"
+
+msgid "Wi-Fi is not available"
+msgstr "Wi-Fi недоступний"
+
+msgid "No Wi-Fi hardware found"
+msgstr "Не знайдено обладнання Wi-Fi"
+
+msgid "Wi-Fi could not be switched"
+msgstr "Не вдалося переключити Wi-Fi"
+
+msgid "Wi-Fi is on. Choose a network in Settings > Wi-Fi & FTP"
+msgstr "Wi-Fi ввімкнено. Виберіть мережу в меню Налаштування > Wi-Fi і FTP"
+
+msgid "Disconnecting from %s…"
+msgstr "Відключення від %s…"
+
+msgid "The battery cannot be read."
+msgstr "Неможливо прочитати дані з акумулятора."
+
+msgid "Charging. It reaches %d %% in about %s."
+msgstr "Зарядка. Вона досягає %d %% приблизно в %s."
+
+msgid "Charging."
+msgstr "Зарядка."
+
+msgid "Full. You can unplug the charger."
+msgstr "Повна. Ви можете від’єднати зарядний пристрій."
+
+msgid "Plugged in, not charging."
+msgstr "Підключено, не заряджається."
+
+msgid "Enough for about %s of reading."
+msgstr "Достатньо для приблизно %s читання."
+
+msgid "Not plugged in."
+msgstr "Не підключено."
+
+msgid "If it only sleeps"
+msgstr "Якщо він тільки спить"
+
+msgid "about %s"
+msgstr "про %s"
+
+msgid "Reading uses"
+msgstr "Читання використовується"
+
+msgid "%.1f %% an hour"
+msgstr ""
+
+msgid "Battery condition"
+msgstr "Стан батареї"
+
+msgid "good"
+msgstr "добре"
+
+msgid "a little worn"
+msgstr "трохи ношений"
+
+msgid "worn"
+msgstr "ношений"
+
+msgid "It still holds"
+msgstr "Це все ще вірно"
+
+msgid "%d %% of what it did when new"
+msgstr "%d%% того, що він робив, коли був новим"
+
+msgid "known after a few charges"
+msgstr "відомий після декількох зарядів"
+
+msgid "%d %%"
+msgstr "%d %%"
+
+msgid "Charge up to"
+msgstr "Заряджайте до"
+
+msgid "80 %, lasts longer"
+msgstr "80%, триває довше"
+
+msgid "100 %"
+msgstr ""
+
+msgid "Front light"
+msgstr "Підсвічування"
+
+msgid "Brightness"
+msgstr "Яскравість"
+
+msgid "Color temperature"
+msgstr "Температура кольору"
+
+msgid "Cool"
+msgstr "Холодний"
+
+msgid "Warm"
+msgstr "Теплий"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Clock"
+msgstr "Годинник"
+
+msgid "Battery"
+msgstr "Батарея"
+
+msgid "User"
+msgstr "Користувач"
+
+msgid "Reader"
+msgstr "Читач"
+
+msgid "Switch user"
+msgstr "Перемкнути користувача"
+
+msgid "Lock now"
+msgstr "Заблокувати зараз"
+
+msgid "Change picture"
+msgstr "Змінити зображення"
+
+msgid "Add a picture"
+msgstr "Додати зображення"
+
+msgid "Your picture"
+msgstr "Ваша фотографія"
+
+msgid "Picture changed"
+msgstr "Змінилося зображення"
+
+msgid "Remove picture"
+msgstr "Вилучити зображення"
+
+msgid "Picture removed"
+msgstr "Зображення вилучено"
+
+msgid "  ·  encrypted"
+msgstr "  ·  зашифровано"
+
+msgid "Pictures"
+msgstr "Зображення"
+
+msgid "Downloads"
+msgstr "Завантаження"
+
+msgid "Sketches"
+msgstr "Ескізи"
+
+msgid "Screenshots"
+msgstr "Знімок екрана"
+
+msgid "Choose a picture"
+msgstr "Виберіть зображення"
+
+msgid "%s pictures"
+msgstr "%s картинки"
+
+msgid "No pictures yet. Copy pictures (PNG or JPEG) into the Pictures folder over USB, FTP or KDE Connect, then come back here."
+msgstr "Фотографій ще немає. Скопіюйте зображення (PNG або JPEG) в теку Зображення через USB, FTP або KDE Connect, а потім поверніться сюди."
+
+msgid "space"
+msgstr "пробіл"
+
+msgid "just now"
+msgstr "щойно"
+
+msgid "%s min ago"
+msgstr "%s хв тому"
+
+msgid "%s h ago"
+msgstr ""
+
+msgid "%s days ago"
+msgstr "%s днів тому"
+
+msgid "(spaces only)"
+msgstr "(тільки пробіли)"
+
+msgid "Paste"
+msgstr "Вставити"
+
+msgid "Nothing copied yet. Copy text in an app, or from a computer with the KDE Connect app."
+msgstr "Поки що нічого не скопійовано. Копіювання тексту в програмі або з комп'ютера за допомогою програми KDE Connect."
+
+msgid "This field is full"
+msgstr "Це поле заповнене"
+
+msgid "Only the start fitted into this field"
+msgstr "У це поле вписується тільки початок"
+
+msgid "No emoji on this system"
+msgstr "В цій системі немає емоджи"
+
+msgid "Recent"
+msgstr "Нещодавні"
+
+msgid "Emoji"
+msgstr "Емодзі"
+
+msgid "Nothing copied yet"
+msgstr "Поки що нічого не скопійовано"
+
+msgid "Paste something copied earlier…"
+msgstr "Вставити щось…"
+
+msgid "Copy all"
+msgstr "Зкопировано все"
+
+msgid "Copied"
+msgstr "Скопійовано"
+
+msgid "Cut all"
+msgstr "Відрізати все"
+
+msgid "Cut"
+msgstr "Вирізати"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Show"
+msgstr "Показати"
+
+msgid "Hide"
+msgstr "Сховати"
+
+msgid "Please type something first"
+msgstr "Будь ласка"
+
+msgid "GlyphexOS %s."
+msgstr "GlyphexOS %s."
+
+msgid "UPDATED"
+msgstr "ОНОВЛЕНО"
+
+msgid "WHAT'S NEW"
+msgstr "ЩО НОВОГО"
+
+msgid "GlyphexOS %s"
+msgstr "GlyphexOS %s"
+
+msgid "You are on the newest version, updated from %s. Your books, apps, notes and settings were kept."
+msgstr "Ви користуєтеся найновішою версією, оновленою з %s. Ваші книги, програми, нотатки і параметри були збережені."
+
+msgid "The version on this reader and what changed in it."
+msgstr "Версія на цьому читачі і що змінилося в ній."
+
+msgid "Details"
+msgstr "Подробиці"
+
+msgid "URGENT  ·  GLYPHEXOS"
+msgstr "ТЕРМІНОВО  ·  ГЛІФЕКСОС"
+
+msgid "IMPORTANT  ·  GLYPHEXOS"
+msgstr "ВАЖЛИВО  ·  ГЛІФЕКСОС"
+
+msgid "This is not a WireGuard file: it has no PrivateKey."
+msgstr "Це не файл WireGuard: в ньому немає PrivateKey."
+
+msgid "The file has no server (PublicKey in [Peer])."
+msgstr "Файл не має сервера (PublicKey в [Peer])."
+
+msgid "The file has no IPv4 address. GlyphexOS does not use IPv6."
+msgstr "У файлі немає адреси IPv4. GlyphexOS не використовує IPv6."
+
+msgid "The file has no usable server address (Endpoint)."
+msgstr "Файл не має адреси сервера (кінечної точки), якою можна було б скористатися."
+
+msgid "The PresharedKey in the file is damaged."
+msgstr "Пошкоджено PresharedKey у файлі."
+
+msgid "Choose a VPN file first (Settings > Wi-Fi & FTP > VPN)."
+msgstr "Спочатку виберіть файл VPN (Налаштування > Wi-Fi і FTP > VPN)."
+
+msgid "This file is too large for a VPN file."
+msgstr "Цей файл занадто великий для файлу VPN."
+
+msgid "Give it a short name without slashes."
+msgstr "Надайте йому коротку назву без косих знаків."
+
+msgid "Could not write the file."
+msgstr "Не вдалося записати файл."
+
+msgid "The clock is not set yet; the VPN needs the right time."
+msgstr "Годинник ще не встановлений; VPN-серверу потрібен правильний час."
+
+msgid "The VPN server %s was not found."
+msgstr "Сервер VPN %s не знайдено."
+
+msgid "The VPN could not be started."
+msgstr "Не вдалося запустити VPN."
+
+msgid "The VPN server does not answer. Check the file, or try another server."
+msgstr "Сервер VPN не відповідає. Перевірте файл або спробуйте інший сервер."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Спочатку підключіть до Wi-Fi."
+
+msgid "Display & light"
+msgstr "Екран і підсвічування"
+
+msgid "Front light, screen refresh and orientation"
+msgstr "Передне освітлення, оновлення екрана і орієнтація"
+
+msgid "Reading manager and how books look: fonts, layout, status bar"
+msgstr "Менеджер читання і вигляд книг: шрифти, макет, смужка стану"
+
+msgid "Wi-Fi & FTP"
+msgstr "Wi-Fi і FTP"
+
+msgid "Wireless networks and file access from a computer"
+msgstr "Бездротові мережі та доступ до файлів з комп'ютера"
+
+msgid "Computer connection"
+msgstr "Під'єднання до комп'ютера"
+
+msgid "Using the USB cable to copy books"
+msgstr "Використання кабелю USB для копіювання книг"
+
+msgid "Power & battery"
+msgstr "Живлення і батарея"
+
+msgid "Sleep, power off, battery life and health"
+msgstr "Спіймати, вимкнути, час роботи акумулятора і здоров'я"
+
+msgid "Language & time"
+msgstr "Мова і час"
+
+msgid "Language, clock, time zone and calendar"
+msgstr "Мова, годинник, часовий пояс і календар"
+
+msgid "Home manager, touch screen, restart"
+msgstr "Менеджер дому, сенсорний екран, перезапуск"
+
+msgid "Users & lock"
+msgstr "Користувачі та блокування"
+
+msgid "Who uses this reader, PIN or password, encrypted home folders"
+msgstr "Хто використовує цей пристрій, ПІН-код або пароль, зашифровані домашні теки"
+
+msgid "Customize"
+msgstr "Оформлення"
+
+msgid "Top bar, home screen bar, wallpaper, sleep, power-off and lock screens"
+msgstr ""
+
+msgid "Files & apps"
+msgstr "Файли та застосунки"
+
+msgid "File manager, the apps that open each kind of file, notifications"
+msgstr "Менеджер файлів, програми, які відкривають кожен тип файлу, повідомлення"
+
+msgid "Storage"
+msgstr "Сховище"
+
+msgid "Space used by books and apps"
+msgstr "Простір, який займають книги і програми"
+
+msgid "GlyphexOS and app updates, when to check, notices"
+msgstr "GlyphexOS і оновлення додатків, коли перевіряти, попередження"
+
+msgid "Software and hardware information"
+msgstr "Програмне забезпечення і апаратна інформація"
+
+msgid "Full"
+msgstr "Повна"
+
+msgid "Charging"
+msgstr "Заряджається"
+
+msgid "Plugged in, not charging"
+msgstr "Підключено, не заряджається"
+
+msgid "About %d h %02d min left if you keep using it like now"
+msgstr "Якщо ви будете користуватися ним так само, як зараз, залишиться близько %d год %02d хв"
+
+msgid "Not plugged in"
+msgstr "Не під'єднано до живлення"
+
+msgid "Not known yet: it shows after a few charges (%d %% done)"
+msgstr "Ще невідомо: це з'являється після декількох зарядів (%d %% завершено)"
+
+msgid "Good"
+msgstr "Добрий"
+
+msgid "A little worn"
+msgstr "Трохи ношена"
+
+msgid "Worn: it holds much less than when new"
+msgstr "Ношений: він тримає набагато менше, ніж коли був новим"
+
+msgid "%s. Holds %d %% of what it did when new"
+msgstr "%s. Утримує %d%% того, що він робив коли був новим"
+
+msgid "Not known yet: GlyphexOS watches how you use it (%d %% done)"
+msgstr "Поки що невідомо: GlyphexOS стежить за тим, як ви ним користуєтесь (%d %% виконано)"
+
+msgid "About %d h of reading left"
+msgstr "Залишилося близько %d год читання"
+
+msgid "(or %d days if it only sleeps)"
+msgstr "(або %d днів, якщо він тільки спить)"
+
+msgid "daylight saving time"
+msgstr "літній час"
+
+msgid "Every page"
+msgstr "Кожна сторінка"
+
+msgid "Every 2 pages"
+msgstr "Кожні 2 сторінки"
+
+msgid "Every 3 pages"
+msgstr "Кожні 3 сторінки"
+
+msgid "Every 4 pages"
+msgstr "Кожні 4 сторінки"
+
+msgid "Every 5 pages"
+msgstr "Кожні 5 сторінок"
+
+msgid "Every 6 pages"
+msgstr "Кожні 6 сторінок"
+
+msgid "Every 10 pages"
+msgstr "Кожні 10 сторінок"
+
+msgid "Every 20 pages"
+msgstr "Кожні 20 сторінок"
+
+msgid "Never"
+msgstr "Ніколи"
+
+msgid "Every time it wakes up"
+msgstr "Кожного разу"
+
+msgid "After 1 minute asleep"
+msgstr "Після 1 хвилини сну"
+
+msgid "After 5 minutes asleep"
+msgstr "Після 5 хвилин сну"
+
+msgid "After 15 minutes asleep"
+msgstr "Після 15 хвилин сну"
+
+msgid "After 30 minutes asleep"
+msgstr "Після 30 хвилин сну"
+
+msgid "After 1 hour asleep"
+msgstr "Після 1 години сну"
+
+msgid "After 4 hours asleep"
+msgstr "Після 4 годин сну"
+
+msgid "As usual for the language"
+msgstr "Як і зазвичай для мови"
+
+msgid "Nothing (VPN off)"
+msgstr "Нічого (VPN вимкнутий)"
+
+msgid "Connected (%s)"
+msgstr "З'єднано (%s)"
+
+msgid "Connects with Wi-Fi"
+msgstr "З'єднується з Wi-Fi"
+
+msgid "Connects when a chosen app opens"
+msgstr "З'єднується, коли відкривається вибрана програма"
+
+msgid "5 MB"
+msgstr "5 МБ"
+
+msgid "10 MB"
+msgstr "10 МБ"
+
+msgid "20 MB (recommended)"
+msgstr "20 МБ (рекомендовано)"
+
+msgid "50 MB"
+msgstr "50 МБ"
+
+msgid "100 MB"
+msgstr "100 МБ"
+
+msgid "250 MB"
+msgstr "250 МБ"
+
+msgid "No size limit"
+msgstr "Без обмеження розміру"
+
+msgid "Only this start"
+msgstr "Тільки цей початок"
+
+msgid "The last 2 starts"
+msgstr "Останні 2 старти"
+
+msgid "The last 3 starts (recommended)"
+msgstr "Останні 3 старти (рекомендовано)"
+
+msgid "The last 5 starts"
+msgstr "Останні 5 стартів"
+
+msgid "The last 10 starts"
+msgstr "Останні 10 стартів"
+
+msgid "The last 25 starts"
+msgstr "Останні 25 стартів"
+
+msgid "The last 50 starts"
+msgstr "Останні 50 стартів"
+
+msgid "Any number (size limit only)"
+msgstr "Будь-яке число (лиміт тільки на розмір)"
+
+msgid "Forever (recommended)"
+msgstr "Назавжди (рекомендується)"
+
+msgid "2 years"
+msgstr "2 роки"
+
+msgid "1 year"
+msgstr "1 рік"
+
+msgid "6 months"
+msgstr "6 місяців"
+
+msgid "3 months"
+msgstr "3 місяці"
+
+msgid "30 days"
+msgstr "30 днів"
+
+msgid "7 days"
+msgstr "7 днів"
+
+msgid "Under 100 MB free"
+msgstr "Менше 100 МБ безкоштовно"
+
+msgid "Under 200 MB free (recommended)"
+msgstr "Менше 200 МБ вільного місця (рекомендовано)"
+
+msgid "Under 500 MB free"
+msgstr "Менше 500 МБ безкоштовно"
+
+msgid "Under 1 GB free"
+msgstr "Менше 1 ГБ вільно"
+
+msgid "Automatic (right to left for manga)"
+msgstr "Автоматично (справа наліво для манги)"
+
+msgid "Left to right"
+msgstr "Зліва направо"
+
+msgid "Right to left (manga)"
+msgstr "Зліва направо (манга)"
+
+msgid "Whole page"
+msgstr "Ця сторінка"
+
+msgid "Fit width (scroll down)"
+msgstr "Встановити ширину (прокрутити вниз)"
+
+msgid "Narrow"
+msgstr "Вузький"
+
+msgid "Wide"
+msgstr "Широкий"
+
+msgid "Tap left/right edge"
+msgstr "Натисніть лівий/правий край"
+
+msgid "Tap anywhere, left half goes back"
+msgstr "Натисніть будь-де, ліва половина повертається назад"
+
+msgid "Swipe only"
+msgstr "Тільки натискання"
+
+msgid "After 2 minutes"
+msgstr "Через 2 хвилини"
+
+msgid "After 5 minutes"
+msgstr "Через 5 хвилин"
+
+msgid "After 10 minutes"
+msgstr "Через 10 хвилин"
+
+msgid "After 15 minutes"
+msgstr "Через 15 хвилин"
+
+msgid "After 30 minutes"
+msgstr "Через 30 хвилин"
+
+msgid "After 1 hour"
+msgstr "Через 1 годину"
+
+msgid "After 6 hours asleep"
+msgstr "Після 6 годин сну"
+
+msgid "After 1 day asleep"
+msgstr "Після 1 дня сну"
+
+msgid "After 3 days asleep"
+msgstr "Після 3 днів сну"
+
+msgid "After 1 week asleep"
+msgstr "Після 1 тижня сну"
+
+msgid "GlyphexOS logo"
+msgstr "Логотип GlyphexOS"
+
+msgid "Keep the current page"
+msgstr "Залиште поточну сторінку"
+
+msgid "Blank"
+msgstr "Порожній"
+
+msgid "Automatic"
+msgstr "Автоматично"
+
+msgid "The deepest one that works on this reader, tested after every update"
+msgstr "Найглибший, що працює на цьому читачі, перевіряється після кожного оновлення"
+
+msgid "Lighter (STOP: a few days of standby)"
+msgstr "Запалювання (СТОП: кілька днів у режимі очікування)"
+
+msgid "Lightest (WAIT: less than a day of standby)"
+msgstr "Найлегший (ЧЕКАЙТЕ: менше ніж день у режимі очікування)"
+
+msgid "Only to find out whether sleep causes a problem"
+msgstr "Тільки щоб з'ясувати, чи сон є причиною проблеми"
+
+msgid "On and off together with Wi-Fi"
+msgstr "Вмикання і вимикання разом з Wi-Fi"
+
+msgid "Recommended"
+msgstr "Рекомендується"
+
+msgid "Always on when Wi-Fi is connected"
+msgstr "Завжди ввімкнено, коли підключено Wi-Fi"
+
+msgid "The switch below cannot turn it off"
+msgstr "Перемикач нижче не може його вимкнути"
+
+msgid "Off with Wi-Fi, on only by hand"
+msgstr "Вимкнено з Wi-Fi, ввімкнути можна тільки вручну"
+
+msgid "Turning Wi-Fi on again does not start it"
+msgstr "Знову ввімкнути Wi-Fi не можна"
+
+msgid "Always off"
+msgstr "Завжди вимкнутий"
+
+msgid "No file access over Wi-Fi"
+msgstr "Немає доступу до файлів через Wi-Fi"
+
+msgid "21 (standard)"
+msgstr "21 (стандарт)"
+
+msgid "Kinder to the battery: it stays good for more years"
+msgstr "Менше шкоди для акумулятора: він залишається хорошим протягом більшої кількості років"
+
+msgid "Start immediately"
+msgstr "Почніть негайно"
+
+msgid "2 seconds"
+msgstr "2 секунди"
+
+msgid "3 seconds"
+msgstr "3 секунди"
+
+msgid "5 seconds"
+msgstr "5 секунд"
+
+msgid "10 seconds"
+msgstr "10 секунд"
+
+msgid "Always wait"
+msgstr "Завжди чекайте"
+
+msgid "Every hour"
+msgstr "Кожну годину"
+
+msgid "Every 3 hours"
+msgstr "Кожні 3 години"
+
+msgid "Every 6 hours"
+msgstr "Кожні 6 годин"
+
+msgid "Once a day"
+msgstr "Раз на день"
+
+msgid "Once a week"
+msgstr "Раз на тиждень"
+
+msgid "Switch Wi-Fi on briefly"
+msgstr "Незабаром ввімкніть Wi-Fi"
+
+msgid "Off again after the check (10-20 s with a saved network)"
+msgstr "Знову вимкнути після перевірки (10-20 с зі збереженою мережею)"
+
+msgid "Only when Wi-Fi is on anyway"
+msgstr "Тільки якщо Wi-Fi ввімкнено"
+
+msgid "When Wi-Fi is on anyway"
+msgstr "Якщо Wi-Fi все одно ввімкнено"
+
+msgid "Recommended: installing still waits for you"
+msgstr "Рекомендовано: встановлення все ще чекає на вас"
+
+msgid "Always"
+msgstr "Завжди"
+
+msgid "Keeps Wi-Fi on until the download is done"
+msgstr "Залишає Wi-Fi ввімкненим до завершення завантаження"
+
+msgid "Only when I tap Download"
+msgstr "Тільки коли я натискаю Звантажити"
+
+msgid "Tell me; I update them in the App Store"
+msgstr "Скажіть мені; Я оновлюю їх в App Store"
+
+msgid "Install them automatically"
+msgstr "Встановлюйте їх автоматично"
+
+msgid "An app that is open is updated the next time"
+msgstr "Програма, яка відкрита, буде оновлена наступного разу"
+
+msgid "Straight to the newest"
+msgstr "Прямо до найновіших"
+
+msgid "One version after the other"
+msgstr "Одна версія за іншою"
+
+msgid "At any battery level"
+msgstr "При будь-якому рівні заряду акумулятора"
+
+msgid "Not below 15 %"
+msgstr "Не нижче 15%"
+
+msgid "Not below 30 %"
+msgstr "Не нижче 30%"
+
+msgid "Not below 50 %"
+msgstr "Не нижче 50%"
+
+msgid "All news"
+msgstr "Всі новини"
+
+msgid "Important and urgent only"
+msgstr "Тільки важливі та невідкладні"
+
+msgid "Urgent only"
+msgstr "Тільки критичні"
+
+msgid "Emergencies, such as a release to avoid"
+msgstr "Невідкладні ситуації, такі як випуск, щоб уникнути"
+
+msgid "Turn the ComfortLight PRO front light on or off."
+msgstr "Вмикайте або вимкайте переднє світло ComfortLight PRO."
+
+msgid "Front light level. Low values are very dim for reading in the dark."
+msgstr "Уровень світла на передньому баку. Низькі значення дуже темні для читання в темряві."
+
+msgid "0 % is cool white, 100 % is warm amber light (easier on the eyes at night)."
+msgstr "0 % - холодне біле світло, 100 % - тепло-бурштинове світло (легше для очей вночі)."
+
+msgid "Full page refresh"
+msgstr "Повне оновлення сторінки"
+
+msgid "How often the screen flashes to remove ghosting (Kobo's default is every 6 pages)."
+msgstr "Як часто екран буде мигати, щоб вилучити зірки (типове значення Kobo — кожні 6 сторінок)."
+
+msgid "Fast black-and-white updates"
+msgstr "Швидкі чорно-білі оновлення"
+
+msgid "Use the fastest waveforms for pen strokes and button presses."
+msgstr "Використовуйте найшвидші форми хвиль для рухів ручки і натискання кнопок."
+
+msgid "Turn the picture upside down."
+msgstr "Переверніть картину догори дригом."
+
+msgid "Battery percentage in the top bar"
+msgstr "Відсоток заряду акумулятора в верхній панелі"
+
+msgid "Show the number next to the battery icon."
+msgstr "Показувати число поряд з піктограмою акумулятора."
+
+msgid "Panel power-off delay"
+msgstr "Затримка вимкнення панелі"
+
+msgid "How long the display's high-voltage supply stays on after an update."
+msgstr "Як довго залишається ввімкненим високовольтне живлення дисплея після оновлення."
+
+msgid "Typeface for book text. Add your own TTF/OTF fonts to the Fonts folder."
+msgstr "Шрифт для тексту книги. Додати власні шрифти TTF/OTF до теки Шрифти."
+
+msgid "Font size"
+msgstr "Розмір шрифту"
+
+msgid "Size of book text in points."
+msgstr "Розмір тексту книги в пунктах."
+
+msgid "Font darkness"
+msgstr "Тьмяність шрифту"
+
+msgid "Makes thin letters heavier and blacker on E Ink."
+msgstr "Робить тонкі літери важчими і чорнішими на E Ink."
+
+msgid "Space between lines."
+msgstr "Проміжок між рядками."
+
+msgid "Space around the text."
+msgstr "Проміжок навколо тексту."
+
+msgid "Justify text"
+msgstr "Вирівняти текст"
+
+msgid "Align both edges of paragraphs."
+msgstr "Вирівняти обидва краї абзаців."
+
+msgid "Break long words at line ends (English)."
+msgstr "Переривання довгих слів на кінцях рядків (англійською)."
+
+msgid "Use the book's own alignment, indents and spacing. Turn off for plain, uniform text."
+msgstr "Використовуйте вирівнювання, відступи і інтервали власної книги. Вимкніть для звичайного, однорідного тексту."
+
+msgid "Page turning"
+msgstr "Перегортаю сторінку"
+
+msgid "How to turn pages. The middle of the screen always opens the menu."
+msgstr "Як перевертати сторінки. У середині екрана завжди відкривається меню."
+
+msgid "Show reading progress"
+msgstr "Показувати поступ читання"
+
+msgid "Page numbers and chapter progress at the bottom."
+msgstr "Номери сторінок і прогрес розділів в нижній частині."
+
+msgid "White text on a black page."
+msgstr "Білий текст на чорній сторінці."
+
+msgid "Comic and manga page order"
+msgstr "Порядок сторінок коміксів і манги"
+
+msgid "Which way pages turn. Automatic reads manga (marked in the file, or kept in a Manga folder) right to left."
+msgstr "Яким чином перевертаються сторінки. Автоматично читає мангу (позначену у файлі або зберігається в теці Manga) справа наліво."
+
+msgid "Comic page size"
+msgstr "Розмір сторінки коміксів"
+
+msgid "Show whole pages, or fill the screen width and scroll."
+msgstr "Показуйте цілі сторінки або заповніть ширину екрана і прокрутку."
+
+msgid "Continue the series"
+msgstr "Продовжуйте серію"
+
+msgid "At the end of a chapter or book, offer the next one in the series (manga chapters open directly)."
+msgstr "У кінці глави або книги пропонуйте наступну в серії (глави манги відкриваються безпосередньо)."
+
+msgid "Reading manager"
+msgstr "Застосунок для читання"
+
+msgid "Opens your books. The settings below belong to it and change when you choose another one."
+msgstr "Відкриває ваші книги. Наведені нижче параметри належать до нього і змінюються, коли ви вибираєте інший."
+
+msgid "Reading manager per file type"
+msgstr "Менеджер читання для типу файлів"
+
+msgid "Open some kinds of files with a different reading manager."
+msgstr "Відкривати деякі типи файлів з іншим менеджером читання."
+
+msgid "Installed reading managers"
+msgstr "Встановлені менеджери читання"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
+msgstr "Натисніть піктограму Wi-Fi у верхній панелі, щоб переключити її, потім натисніть і утримуйте, щоб вибрати мережу. Вимкнено знижує витрати на акумулятор."
+
+msgid "Status"
+msgstr "Стан"
+
+msgid "Connect to a network, add a hidden one, forget saved ones."
+msgstr "Підключатися до мережі, додавати приховані мережі, забувати збережені."
+
+msgid "Connection details"
+msgstr "Подробиці з'єднання"
+
+msgid "IP address, router, signal, MAC address."
+msgstr "IP-адреса, маршрутизатор, сигнал, MAC-адреса."
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
+msgstr "Відправляйте все або тільки вибрані вами програми через WireGuard VPN."
+
+msgid "IP address"
+msgstr "IP-адреса"
+
+msgid "Router"
+msgstr "Маршрутизатор"
+
+msgid "Signal"
+msgstr "Сигнал"
+
+msgid "MAC address"
+msgstr "MAC-адреса"
+
+msgid "Traffic"
+msgstr "Транспорт"
+
+msgid "Address for your computer"
+msgstr "Адреса для комп'ютера"
+
+msgid "FTP server (files over Wi-Fi)"
+msgstr "FTP-сервер (файли через Wi-Fi)"
+
+msgid "FTP server"
+msgstr "FTP-сервер"
+
+msgid "Lets a computer on the same network read and change the files on the SD card."
+msgstr "Надає змогу комп'ютеру в тій же мережі читати і змінювати файли на SD-карті."
+
+msgid "Server status"
+msgstr "Стан сервера"
+
+msgid "When Wi-Fi turns on or off"
+msgstr "Коли Wi-Fi вмикається або виключається"
+
+msgid "What happens to the FTP server when you switch Wi-Fi on or off."
+msgstr "Що відбувається з FTP-сервером, коли ви вмикаєте або вимикаєте Wi-Fi."
+
+msgid "Empty: no password (anyone on your network can connect). Set one on shared networks."
+msgstr "Порожній: без пароля (можуть підключитися всі користувачі вашої мережі). Встановіть один у спільних мережах."
+
+msgid "Port"
+msgstr "Порт"
+
+msgid "How to connect"
+msgstr "Як підключитися"
+
+msgid "USB"
+msgstr "USB"
+
+msgid "Ask before connecting"
+msgstr "Запитувати перед з'єднанням"
+
+msgid "When the cable is plugged into a computer, ask whether to share the SD card. Off: share it automatically every time."
+msgstr "Коли кабель підключається до комп'ютера, запитайте, чи бажаєте ви поділитись SD-картою. Вимкнено: автоматично ділитися ним кожен раз."
+
+msgid "About"
+msgstr "Про програму"
+
+msgid "VPN file"
+msgstr "Файл VPN"
+
+msgid "Apps that use the VPN"
+msgstr "Програми"
+
+msgid "Connect the VPN automatically"
+msgstr "Автоматично підключити VPN"
+
+msgid "No connection without the VPN"
+msgstr "Без VPN немає з'єднання"
+
+msgid "How long it lasts"
+msgstr "Як довго вона триває"
+
+msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
+msgstr "Акумулятор, який не заряджений до кінця, зношується повільніше. Перед поїздкою заряджайте до 100%."
+
+msgid "Go to sleep"
+msgstr "Іди спати"
+
+msgid "Sleep after this long without use. Press the power button to wake."
+msgstr "Спати після такого довгого часу без використання. Натисніть кнопку живлення, щоб пробудити."
+
+msgid "Power off"
+msgstr "Вимкнути"
+
+msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
+msgstr "Після такого довгого сну потрібно повністю відключитися. Режим сну використовує дуже мало батареї, а при майже порожньому акумуляторі зчитувач самостійно вимикається."
+
+msgid "Sleep cover"
+msgstr "Наволочка для сну"
+
+msgid "Sleep when a magnetic cover is closed and wake when it opens."
+msgstr "Спати, коли магнітна кришка закрита і прокидатися, коли вона відкривається."
+
+msgid "What the screen shows while sleeping."
+msgstr "Що показує екран під час сну."
+
+msgid "Measurements"
+msgstr "Вимірювання"
+
+msgid "Deep sleep"
+msgstr "Глибокий сон"
+
+msgid "While sleeping, stop the processor and keep only the memory alive (weeks of standby). Turn off only if waking up fails."
+msgstr "Під час сну вимикайте процесор і залишайте живим тільки пам'ять (тижнями у режимі очікування). Вимкнути тільки якщо пробудження не вдалося."
+
+msgid "Deep sleep depth"
+msgstr "Глибина глибокого сну"
+
+msgid "If the reader ever fails to wake, GlyphexOS restarts it by itself and uses a lighter sleep until the next update."
+msgstr "Якщо зчитувачу не вдається пробудити, GlyphexOS перезапускає його самостійно і використовує легший режим сну до наступного оновлення."
+
+msgid "Status LED heartbeat"
+msgstr "Блискучий ритм"
+
+msgid "Blink the white LED every 3 s while running (diagnostics, costs a little battery)."
+msgstr "Білий світлодіод буде мигати кожні 3 с під час роботи (діагностика, витрачає небагато батареї)."
+
+msgid "Language"
+msgstr "Мова"
+
+msgid "The language of GlyphexOS and of the apps that are translated. The home screen starts again when you change it."
+msgstr "Мова GlyphexOS і програм, які перекладаються. Коли ви зміните його, головний екран знову запуститься."
+
+msgid "Current time"
+msgstr "Поточний час"
+
+msgid "Show 13:00 instead of 1:00 PM."
+msgstr "1:00 PM → 13:00"
+
+msgid "First day of the week"
+msgstr "Перший день тижня"
+
+msgid "Used by calendars and reading statistics."
+msgstr "Використовується календарями та статистикою читання."
+
+msgid "Time zone"
+msgstr "Часовий пояс"
+
+msgid "Choose your region, then the nearest city. Daylight saving time changes automatically."
+msgstr "Виберіть свій регіон, а потім найближче місто. Зміна літнього часу відбувається автоматично."
+
+msgid "Day"
+msgstr "День"
+
+msgid "Hour"
+msgstr "Годину"
+
+msgid "Minute"
+msgstr "Хвилина"
+
+msgid "Home manager"
+msgstr "Головний екран"
+
+msgid "The user interface started at boot (installed in /home/reader/Homes)."
+msgstr "Інтерфейс користувача запускався під час завантаження (встановлений у /home/reader/Homes)."
+
+msgid "Boot menu countdown"
+msgstr "Відлік до завантажувального меню"
+
+msgid "How long the boot menu waits before starting the home manager."
+msgstr "Скільки часу меню завантаження чекає перед запуском home manager."
+
+msgid "Calibrate touch screen"
+msgstr "Калібруйте сенсорний екран"
+
+msgid "Run the touch test and orientation calibration."
+msgstr "Запустіть дотиковий тест і калібрування орієнтації."
+
+msgid "Open boot menu"
+msgstr "Відкрити меню завантаження"
+
+msgid "Leave the home manager: hardware status, choose a home manager."
+msgstr "Завершити роботу з домашнім менеджером: стан обладнання, вибрати домашній менеджер."
+
+msgid "File manager"
+msgstr "Менеджер файлів"
+
+msgid "Browses, moves and opens your files, and picks files for other apps (attachments)."
+msgstr "Переглядає, пересуває і відкриває ваші файли, а також вибирає файли для інших програм (долучення)."
+
+msgid "Open text files with"
+msgstr "Відкривати текстові файли за допомогою"
+
+msgid "JSON, code, notes, logs and other text. In the file manager, \"Open with\" can remember another app per file type."
+msgstr "JSON, код, нотатки, журнали та інший текст. У файловому менеджері «Відкрити за допомогою» може запам'ятати іншу програму для типу файлів."
+
+msgid "Default apps"
+msgstr "Типові програми"
+
+msgid "Open pictures with"
+msgstr "Відкривати зображення за допомогою"
+
+msgid "Messages from apps (downloads finished, chat messages). They appear briefly below the top bar and stay in the list behind the bell. Off: apps cannot send any."
+msgstr "Повідомлення з додатків (завантаження завершено, повідомлення чату). Вони з'являються на короткий час під верхньою смужкою і залишаються в списку за дзвоном. Вимкнено: програми не можуть надсилати повідомлення."
+
+msgid "Send a test notification"
+msgstr "Надіслати тестове сповіщення"
+
+msgid "Shows how notifications look."
+msgstr "Показує."
+
+msgid "Clipboard history"
+msgstr "Історія буфера обміну даними"
+
+msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
+msgstr "Зберігати те, що ви скопіювали раніше, щоб вставити його знову пізніше (зберігається у вашій домашній папці; зашифровано, якщо ваша домашня папка). Вимкнено: тільки останнє, що ви скопіювали, і тільки до перезапуску."
+
+msgid "Clipboard"
+msgstr "Буфер обміну"
+
+msgid "Entries to keep"
+msgstr "Записи для збереження"
+
+msgid "Pinned entries are kept in addition."
+msgstr "Пришпилені записи зберігаються додатково."
+
+msgid "Clear the clipboard history"
+msgstr "Очистити історію буфера обміну даними"
+
+msgid "Pinned entries stay."
+msgstr "Пришпилені записи залишаються."
+
+msgid "Books, apps, logs, statistics, caches: how much each takes, the biggest files, and cleaning up."
+msgstr "Книги, програми, журнали, статистика, кеши: скільки займає кожен з них, найбільші файли і прибирання."
+
+msgid "Refresh library"
+msgstr "Оновити бібліотеку"
+
+msgid "Look for books, comics and documents added or removed over FTP, USB or the web browser. This also happens by itself; use it if something is missing."
+msgstr "Пошук книг, коміксів і документів, доданих або видалених через FTP, USB або веб-браузер. Це також відбувається само собою; використовуйте його, якщо чогось не вистачає."
+
+msgid "Warn me when the card is almost full"
+msgstr "Попереджувати мене, коли карта майже повна"
+
+msgid "A notification when free space drops under this."
+msgstr "Повідомлення, коли вільне місце в системі зменшиться до цього."
+
+msgid "Space"
+msgstr "Простір"
+
+msgid "Book covers, web pages and other files apps can make again. Nothing of yours is deleted."
+msgstr "Обкладинки книг, веб-сторінки та інші файли можуть бути створені знову. Нічого з вашого не вилучається."
+
+msgid "What the top bar shows, and in which order: clock, notifications, Wi-Fi, light, battery, you."
+msgstr "Що показує верхня панель і в якому порядку: годинник, сповіщення, Wi-Fi, світло, акумулятор, ви."
+
+msgid "The bar at the bottom of the home screen: which sections, in which order, and apps of your choice."
+msgstr "Панель у нижній частині головного екрана: які розділи, в якому порядку і програми за вашим вибором."
+
+msgid "App folders open as a pop-up"
+msgstr "Теки програм відкриваються у вигляді вигулькного вікна"
+
+msgid "A card over the Apps page, like on a phone. Off: a folder opens as a page of its own."
+msgstr "Карта на сторінці Програми, як на телефоні. Вимкнено: тека відкривається як окрема сторінка."
+
+msgid "A picture behind your apps on the home screen."
+msgstr "Зображення за вашими програмами на домашньому екрані."
+
+msgid "Sleep, power-off, restart and lock screens"
+msgstr "Спіймати, вимкнути, перезапустити і заблокувати екрани"
+
+msgid "Your own picture and text on each of them."
+msgstr "Ваше власне зображення і текст на кожному."
+
+msgid "Top bar items"
+msgstr "Елементи верхньої панелі"
+
+msgid "Home screen bar items"
+msgstr "Елементи панелі головного екрана"
+
+msgid "Wallpaper picture"
+msgstr "Тельне зображення"
+
+msgid "Wallpaper brightness"
+msgstr "Яркість шпалер"
+
+msgid "Sleep screen text"
+msgstr "Текст на екрані"
+
+msgid "Power-off screen text"
+msgstr "Текст на екрані вимкнення"
+
+msgid "Restart screen text"
+msgstr "Перезапустити текст на екрані"
+
+msgid "Lock screen text"
+msgstr "Текст блокування екрана"
+
+msgid "Add people, change your PIN or password, encrypt your home folder, switch user."
+msgstr "Додати людей, змінити PIN-код або пароль, зашифрувати домашню теку, переключитися на іншого користувача."
+
+msgid "Number of notifications on the lock screen"
+msgstr "Кількість сповіщень на екрані блокування"
+
+msgid "Only how many there are; what they say shows after unlocking."
+msgstr "Тільки скільки їх є; те, що вони кажуть, показує після розблокування."
+
+msgid "Ask for the PIN or password after sleep"
+msgstr "Після сну запитайте про PIN-код або пароль"
+
+msgid "Always asked when the reader starts."
+msgstr "Завжди запитується при запуску програми для читання."
+
+msgid "Lock"
+msgstr "Заблокувати"
+
+msgid "Ask after sleep"
+msgstr "Запитайте після сну"
+
+msgid "A short nap does not need the PIN again."
+msgstr "Для короткої сніданку ПІН-код знову не потрібен."
+
+msgid "Ask who is reading at start"
+msgstr "На початку запитайте, хто читає"
+
+msgid "With several users, the reader starts on a screen to choose (users without a lock tap their name)."
+msgstr "Якщо користувачів декілька, читач запускає на екрані вибір (користувачі без блокування натискають своє ім'я)."
+
+msgid "Logs now"
+msgstr "Зараз ведеться журнал"
+
+msgid "Logs"
+msgstr "Журнали"
+
+msgid "Keep logs up to"
+msgstr "Зберігайте журнали до"
+
+msgid "All logs together. When they grow past this, the oldest are deleted, a little at a time."
+msgstr "Всі бруски разом. Коли вони виростають за цей час, найстаріші видаляються, трохи за раз."
+
+msgid "Keep the logs of"
+msgstr "Не запускайте журнали"
+
+msgid "Each start of the reader writes a new log. Whichever limit is reached first applies."
+msgstr "При кожному запуску програми записується новий журнал. Прикладається те обмеження, яке буде досягнуто першим."
+
+msgid "Apply the limits now"
+msgstr "Застосуйте обмеження зараз"
+
+msgid "Otherwise they are applied at every start and every few minutes."
+msgstr "В іншому випадку вони застосовуються при кожному запуску і кожні кілька хвилин."
+
+msgid "Everything except the log of this start (which is needed if something goes wrong now)."
+msgstr "Все, крім журналу цього запуску (який потрібен, якщо щось зараз не так)."
+
+msgid "Keep reading statistics"
+msgstr "Продовжуйте читати статистику"
+
+msgid "Reading sessions older than this are removed from the statistics (calendar, streaks, time read). Your books' progress and finished marks are kept either way."
+msgstr "Сеанси читання, які є старшими за цей термін, вилучаються зі статистики (календар, проміжки часу, час читання). В обох випадках зберігаються хід роботи над книгами та закінчені оцінки."
+
+msgid "Reading statistics"
+msgstr "Читання статистики"
+
+msgid "Software"
+msgstr "Програмне забезпечення"
+
+msgid "User name"
+msgstr "Ім'я користувача"
+
+msgid "Chosen in the first-start setup: the home folder is /home/<name>."
+msgstr "Вибрано під час налаштування при першому запуску: домашня тека - /home/<назва>."
+
+msgid "First-start setup done"
+msgstr "Налаштування першого запуску завершено"
+
+msgid "Software update"
+msgstr "Оновлення системи"
+
+msgid "Check for, download and install a new GlyphexOS (a screen of the system itself)."
+msgstr "Перевірте, завантажте і встановіть нову GlyphexOS (екран самої системи)."
+
+msgid "Check now"
+msgstr "Перевірити зараз"
+
+msgid "GlyphexOS, your apps and notices. Switches Wi-Fi on for it if needed."
+msgstr "GlyphexOS, ваші програми і повідомлення. Вмикає Wi-Fi для нього, якщо це потрібно."
+
+msgid "What's new in this version"
+msgstr "Що нового в цій версії"
+
+msgid "The changes of the GlyphexOS version you have."
+msgstr "Зміни у версії GlyphexOS, яку ви маєте."
+
+msgid "Check for updates automatically"
+msgstr "Автоматична перевірка на оновлення"
+
+msgid "A notification tells you when something new is out. GlyphexOS itself is never installed without asking."
+msgstr "Сповіщення повідомляє вас, коли щось нове вийшло. Сама GlyphexOS ніколи не встановлюється без запитання."
+
+msgid "Automatic checks"
+msgstr "Автоматичні перевірки"
+
+msgid "How often"
+msgstr "Як часто"
+
+msgid "While the reader is in use. A sleeping reader does not check (it stays in deep sleep)."
+msgstr "Поки зчитувач використовується. Спящий читач не перевіряє (він залишається в стані глибокого сну)."
+
+msgid "Check when the reader wakes up"
+msgstr "Перевірте, коли зчитувач прокидається"
+
+msgid "If the last check is at least 30 minutes old. Runs in the background while you read."
+msgstr "Якщо остання перевірка була зроблена не раніше ніж 30 хвилин тому. Запускається у фоновому режимі під час читання."
+
+msgid "When Wi-Fi is off"
+msgstr "Коли Wi-Fi вимкнено"
+
+msgid "Needs a saved network. File access (FTP) does not start for a check."
+msgstr "Потрібна збережена мережа. Доступ до файлів (FTP) не запускається для перевірки."
+
+msgid "No automatic checks below this level, unless the reader is charging."
+msgstr "Автоматичних перевірок нижче цього рівня не буде, якщо зчитувач не заряджається."
+
+msgid "Check apps too"
+msgstr "Перевірте також додатки"
+
+msgid "Apps, home managers and reading managers from the App Store's sources."
+msgstr "Програми, домашні менеджери і менеджери читання з джерел App Store."
+
+msgid "What happens"
+msgstr "Що відбувається"
+
+msgid "App updates"
+msgstr "Оновлення додатків"
+
+msgid "Tell me about new apps"
+msgstr "Розкажіть мені про нові програми"
+
+msgid "A notification when an app is added to the App Store."
+msgstr "Сповіщення про те, що програма додана в App Store."
+
+msgid "When several versions behind"
+msgstr "Коли кілька версій позаду"
+
+msgid "Every GlyphexOS release is complete, so the newest can be installed at once. Where a version in between is needed first, it is installed on the way by itself."
+msgstr "Кожен реліз GlyphexOS є повним, тому найновіший можна встановити відразу. Якщо спочатку потрібна версія, що знаходиться посередині, вона встановлюється сама собою."
+
+msgid "Download new GlyphexOS versions"
+msgstr "Завантажити нові версії GlyphexOS"
+
+msgid "In the background, verified. You choose when to install (App Store > Updates)."
+msgstr "У фоні, перевірено. Ви самі вибираєте, коли встановлювати (App Store > Оновлення)."
+
+msgid "Show what's new after an update"
+msgstr "Показувати нові функції після оновлення"
+
+msgid "Once, when the home screen appears after GlyphexOS was updated."
+msgstr "Один раз, коли після оновлення GlyphexOS з'являється домашній екран."
+
+msgid "Notices"
+msgstr "Повідомлення"
+
+msgid "Notices from GlyphexOS"
+msgstr "Повідомлення від GlyphexOS"
+
+msgid "News and warnings about GlyphexOS, for example when a release should be skipped or you should back up first. Important ones also appear on the home screen until you tap OK."
+msgstr "Новини та попередження про GlyphexOS, наприклад, коли випуск слід пропустити або спочатку зробити резервне копіювання. Важливі повідомлення також з'являються на домашньому екрані, поки ви не натисніть кнопку Гаразд."
+
+msgid "Build"
+msgstr "Збудувати"
+
+msgid "Device"
+msgstr "Пристрій"
+
+msgid "Display"
+msgstr "Дисплей"
+
+msgid "Memory"
+msgstr "Пам'ять"
+
+msgid "Running for"
+msgstr "Біжимо"
+
+msgid "Unique ID"
+msgstr "Унікальний ідентифікатор"
+
+msgid "Important update: GlyphexOS %s"
+msgstr "Важливе оновлення: GlyphexOS %s"
+
+msgid "GlyphexOS %s is available (recommended)"
+msgstr "GlyphexOS %s доступний (рекомендується)"
+
+msgid "GlyphexOS %s is available"
+msgstr "Доступна GlyphexOS %s"
+
+msgid "Back up your files before installing it. "
+msgstr "Перед встановленням програми зробіть резервну копію своїх файлів. "
+
+msgid " Tap for details."
+msgstr " Натисніть."
+
+msgid "Tap to see what is new and update."
+msgstr "Натисніть, щоб побачити нові функції та оновлення."
+
+msgid "New in the App Store: %s"
+msgstr "Що нового в App Store: %s"
+
+msgid "%d new apps in the App Store"
+msgstr "%d нових програм в App Store"
+
+msgid "An update for %s"
+msgstr "Оновлення для %s"
+
+msgid "Updates for %d apps"
+msgstr "Оновлення для %d програм"
+
+msgid "%s. Tap to update them in the App Store."
+msgstr "%s. Натисніть, щоб оновити їх в App Store."
+
+msgid "The update information is incomplete."
+msgstr "Інформація про оновлення неповна."
+
+msgid "GlyphexOS %s needs %s or newer first, and the list of versions in between could not be read. Try again later."
+msgstr "GlyphexOS %s спочатку потребує версії %s або новішої, а список версій між ними неможливо прочитати. Спробуйте ще раз пізніше."
+
+msgid "No release has been published yet."
+msgstr "Поки що не опубліковано жодного випуску."
+
+msgid "Connect to Wi-Fi to check for updates."
+msgstr "З'єднайтеся з Wi-Fi, щоб перевірити наявність оновлень."
+
+msgid "Could not connect to Wi-Fi."
+msgstr "Не вдалося з'єднатися з Wi-Fi."
+
+msgid "Updated: %s"
+msgstr "Оновлено: %s"
+
+msgid "%d apps were updated"
+msgstr "%d програми було оновлено"
+
+msgid "Installed automatically (Settings > Updates)."
+msgstr "Встановлюється автоматично (Налаштування > Оновлення)."
+
+msgid "Not possible now: unplug the USB cable and try again."
+msgstr "Тепер це неможливо: від’єднайте USB-кабель і спробуйте знову."
+
+msgid "Could not switch Wi-Fi on."
+msgstr "Не вдалося ввімкнути Wi-Fi."
+
+msgid "The update information is incomplete: check again."
+msgstr "Інформація про оновлення неповна: перевірте ще раз."
+
+msgid "GlyphexOS %s is ready to install"
+msgstr "GlyphexOS %s готовий до встановлення"
+
+msgid "Tap to install it. It takes a minute and the reader restarts."
+msgstr "Натисніть. Це займає хвилину, після чого зчитувач перезапускається."
+
+msgid "Download failed: %s"
+msgstr "Спроба завантаження зазнала невдачі: %s"
+
+msgid "The download stopped. Try again."
+msgstr "Завантаження припинилося. Спробуйте ще раз."
+
+msgid "Not enough free space on the card (needs %lld MB)."
+msgstr "Недостатньо вільного місця на карті (потрібно %lld МБ)."
+
+msgid "Not enough memory to start the download."
+msgstr "Недостатньо пам'яті для початку звантаження."
+
+msgid "No update has been downloaded."
+msgstr "Жодного оновлення не було завантажено."
+
+msgid "The battery is at %d%%. Charge it to at least 20%% or connect the cable first."
+msgstr "Заряд акумулятора становить %d%%. Зарядьте його принаймні до 20%% або спочатку підключіть кабель."
+
+msgid "Do not switch the reader off."
+msgstr "Не вимкайте пристрій."
+
+msgid "Updating GlyphexOS"
+msgstr "Оновлення GlyphexOS"
+
+msgid "Checking the update…"
+msgstr "Перевірка на оновлення…"
+
+msgid "The update file is damaged. Download it again."
+msgstr "Файл оновлення пошкоджений. Завантажте його ще раз."
+
+msgid "Copying the new system…"
+msgstr "Копіювання нової системи…"
+
+msgid "Update not finished"
+msgstr "Оновлення не завершено"
+
+msgid "Restarting, then %d more to go…"
+msgstr "Перезапуск, потім ще %d…"
+
+msgid "GlyphexOS updated"
+msgstr "GlyphexOS оновлюється"
+
+msgid "Restarting…"
+msgstr "Перезапуск…"
+
+msgid "Update failed"
+msgstr "Оновлення зазнало невдачі"
+
+msgid "GlyphexOS was updated to %s"
+msgstr "GlyphexOS було оновлено до %s"
+
+msgid "Your books, apps and settings were kept. Tap to see what is new."
+msgstr "Ваші книги, програми і настройки були збережені. Натисніть, щоб побачити, що нового."
+
+msgid "never"
+msgstr "ніколи"
+
+msgid "%lu min ago"
+msgstr "%lu хв дії"
+
+msgid "%lu h ago"
+msgstr "%lu год тому"
+
+msgid "%lu days ago"
+msgstr "%lu днів тому"
+
+msgid "Checking now (Wi-Fi on for it)"
+msgstr "Перевірка (Wi-Fi ввімкнено)"
+
+msgid "Checking now"
+msgstr "Перевірка"
+
+msgid "Downloading GlyphexOS %s"
+msgstr "Звантаження GlyphexOS %s"
+
+msgid "Last check failed: %s"
+msgstr "Остання перевірка зазнала невдачі: %s"
+
+msgid "GlyphexOS %s is up to date"
+msgstr "GlyphexOS %s є оновленою"
+
+msgid "%s. Last checked: %s."
+msgstr "%s. Остання перевірка: %s."
+
+msgid " App updates: %s."
+msgstr " Оновлення додатків: %s."
+
+msgid " Next check: in a moment."
+msgstr " Наступна перевірка: за хвилину."
+
+msgid " Next check in %ld min."
+msgstr " Наступна перевірка за %ld хв."
+
+msgid " Next check in %ld h."
+msgstr " Наступна перевірка за %ld год."
+
+msgid " Automatic checks are off."
+msgstr " Автоматичні перевірки вимкнено."
+
+msgid "1 new notification"
+msgstr "1 нове сповіщення"
+
+msgid "%d new notifications"
+msgstr "%d нових сповіщень"
+
+msgid "Enter your PIN"
+msgstr "Введіть PIN-код"
+
+msgid "Enter your password"
+msgstr "Введіть пароль"
+
+msgid "Who is reading?"
+msgstr "Хто читає?"
+
+msgid "PIN or password · encrypted"
+msgstr "ПІН-код або пароль · зашифровано"
+
+msgid "locked"
+msgstr "замкнено"
+
+msgid "PIN · encrypted"
+msgstr "ПІН · зашифровано"
+
+msgid "Password · encrypted"
+msgstr "Пароль · зашифрований"
+
+msgid "Sleep"
+msgstr "Сон"
+
+msgid "Too many wrong tries. Try again in %lu %s."
+msgstr ""
+
+msgid "min"
+msgstr "мін"
+
+msgid "Opening your home…"
+msgstr "Відкриваючи свій дім…"
+
+msgid "Checking…"
+msgstr "Перевірка…"
+
+msgid "%s %d %s before a pause."
+msgstr "%s %d %s перед паузою."
+
+msgid "try"
+msgstr "спробуйте"
+
+msgid "tries"
+msgstr "спробує"
+
+msgid "A PIN has at least %d digits"
+msgstr "ПІН має принаймні %d цифр"
+
+msgid "Update to the newest"
+msgstr "Оновлення до найновішої версії"
+
+msgid "Download"
+msgstr "Завантажити"
+
+msgid "Install now"
+msgstr "Встановити зараз"
+
+msgid "This reader: GlyphexOS %s"
+msgstr "Цей зчитувач: GlyphexOS %s"
+
+msgid "Looking for updates (Wi-Fi is on for it)..."
+msgstr "Пошук оновлень (для цього ввімкнено Wi-Fi)..."
+
+msgid "Looking for updates..."
+msgstr "Пошук оновлень..."
+
+msgid "Installing..."
+msgstr "Встановлення..."
+
+msgid "The update could not be downloaded"
+msgstr "Не вдалося завантажити оновлення"
+
+msgid "Tap Check now to look for a new GlyphexOS"
+msgstr "Натисніть Перевірити зараз, щоб пошукати нову GlyphexOS"
+
+msgid "%d%%  (%lld of %lld MB)"
+msgstr ""
+
+msgid "The newest is GlyphexOS %s. It takes %d updates from here; each one is installed by itself, with a restart in between."
+msgstr "Найновіша з них — GlyphexOS %s. Для цього потрібно %d оновлень; кожне з них встановлюється самостійно, з перезапуском між ними."
+
+msgid "IMPORTANT UPDATE"
+msgstr "ВАЖЛИВЕ ОНОВЛЕННЯ"
+
+msgid "RECOMMENDED"
+msgstr "РЕКОМЕНДУЄТЬСЯ"
+
+msgid "Back up your files before installing (USB cable or FTP). "
+msgstr "Перед встановленням зробіть резервне копіювання файлів (USB-кабель або FTP). "
+
+msgid "What is new"
+msgstr "Що нового"
+
+msgid "Download: %lld MB. Your books, apps, notes and settings are kept."
+msgstr "Скачати: %lld МБ. Ваші книги, програми, нотатки і параметри збережені."
+
+msgid "Installing takes about a minute; every app closes and the reader restarts. A power cut cannot break it: the next start finishes or undoes it."
+msgstr "Встановлення займає близько хвилини; всі програми закриваються і читач перезапускається. Відключення електроенергії не може його розірвати: наступне запуску завершує або скасує його."
+
+msgid "Automatic checks, Wi-Fi and app updates: Settings > Updates"
+msgstr "Автоматичні перевірки, Wi-Fi і оновлення програм: Налаштування > Оновлення"
+
+msgid "Connect to Wi-Fi first (Settings > Wi-Fi & FTP)."
+msgstr "Спочатку підключіть до Wi-Fi (Налаштування > Wi-Fi і FTP)."
+
+msgid "The download could not start."
+msgstr "Не вдалося розпочати звантаження."
+
+msgid "Switching Wi-Fi on for the download..."
+msgstr "Вмикання Wi-Fi для завантаження..."

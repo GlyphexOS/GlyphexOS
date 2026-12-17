@@ -1,0 +1,5359 @@
+# GlyphexOS: ja
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "cannot start"
+msgstr "起動できません"
+
+msgid "%s app"
+msgid_plural "%s apps"
+msgstr[0] "%s回塗る"
+
+msgid ""
+"%sVersion %s%s\n"
+"ID: %s\n"
+"Size: %s%s"
+msgstr ""
+
+msgid " by %s"
+msgstr " %s によって"
+
+msgid ""
+"\n"
+"Built into GlyphexOS"
+msgstr ""
+"\n"
+"GlyphexOSに組み込まれている"
+
+msgid ""
+"%s\n"
+"\n"
+"Cannot start: %s"
+msgstr ""
+"%s\n"
+"\n"
+"起動できません: %s"
+
+msgid "unknown problem"
+msgstr "未知の問題です"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "The %s is part of GlyphexOS and cannot be removed."
+msgstr "%sはGlyphexOSの一部であり、削除できません。"
+
+msgid "Remove %s?"
+msgstr "%s を削除しますか？"
+
+msgid "The app is removed from this Kobo. Keep its data (downloads, settings, chats) in case you install it again from the App Store, or delete it too."
+msgstr "このKoboからアプリが削除されました。 App Storeから再インストールする場合はデータ（ダウンロード、設定、チャット）を保持し、削除した場合も同様に行う。"
+
+msgid "Delete all"
+msgstr "すべて削除"
+
+msgid "%s and its data were removed"
+msgstr "%sとそのデータが削除されました"
+
+msgid "Remove"
+msgstr "取り除く"
+
+msgid "%s was removed"
+msgstr "%s が削除されました"
+
+msgid "New folder"
+msgstr "新しいフォルダです"
+
+msgid "Name, e.g. Reading, Tools, Games"
+msgstr "名前. 読書、道具、ゲーム、それぞれの分野で活躍する"
+
+msgid "There is already a folder called %s"
+msgstr "%sという名前のフォルダは既に存在します"
+
+msgid "Folder “%s” created"
+msgstr "フォルダ “%s” が作成されました"
+
+msgid "%s apps"
+msgstr "%s アプリケーション"
+
+msgid "Moved to “%s”"
+msgstr "“%s”に移動しました"
+
+msgid "New folder…"
+msgstr "新しいフォルダ…"
+
+msgid "Add %s to"
+msgstr "%s を追加します"
+
+msgid "Rename folder"
+msgstr "フォルダの名前を変更します"
+
+msgid "That name is taken"
+msgstr "あの名前は使われてる"
+
+msgid "Remove the folder “%s”?"
+msgstr "フォルダ “%s” を削除しますか？"
+
+msgid "Remove folder"
+msgstr "フォルダを削除します"
+
+msgid "Its apps go back to the Apps page; nothing is uninstalled."
+msgstr "それらのアプリは「アプリケーション」ページに戻り、何もアンインストールされません。"
+
+msgid "Tap the apps for the folder first"
+msgstr "まずフォルダのアプリをタップします"
+
+msgid "in “%s”"
+msgstr "“%s” にある"
+
+msgid "Tick the apps that belong in this folder"
+msgstr "このフォルダに属するアプリケーションをチェックします"
+
+msgid "Take out of “%s”"
+msgstr "“%s”から取り出す"
+
+msgid "Remove…"
+msgstr "削除… をクリックして削除します…"
+
+msgid "Uninstall it (you can keep its data)"
+msgstr "アンインストールしてください（データは保存できます）"
+
+msgid "Move"
+msgstr "移動"
+
+msgid "Folder"
+msgstr "フォルダー"
+
+msgid "Version %s"
+msgstr "バージョン %s"
+
+msgid "built in"
+msgstr "内蔵されている"
+
+msgid "Folder · %d app%s"
+msgstr "フォルダ · %d app%s"
+
+msgid "Add apps"
+msgstr "アプリを追加する"
+
+msgid "Rename"
+msgstr "名前を変更"
+
+msgid "The apps go back to the main page"
+msgstr "アプリはメインページに戻ります"
+
+msgid "Several: on"
+msgstr "いくつか：オン"
+
+msgid "Several: off"
+msgstr "いくつか：オフ"
+
+msgid "Tap an app to move it"
+msgstr "アプリをタップして移動します"
+
+msgid "%s lifted"
+msgid_plural "%s lifted"
+msgstr[0] "%s回目のリフト"
+
+msgid "Tap its new place"
+msgstr "新しい場所をタップします"
+
+msgid "Large"
+msgstr "大"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "Small"
+msgstr "小"
+
+msgid "Size: %s"
+msgstr "寸法: %s"
+
+msgid "Names: on"
+msgstr "名前：オン"
+
+msgid "Names: off"
+msgstr "名前：オフ"
+
+msgid "Now tap where they should go"
+msgstr "次に、移動先をタップしてください"
+
+msgid "No apps installed"
+msgstr "アプリはインストールされていません"
+
+msgid "Get apps in the App Store, or copy app packages (.gxa files) into %s on the SD card."
+msgstr "App Storeでアプリをダウンロードしたり、SDカードの %s にアプリパッケージ（.gxaファイル）をコピーすることができます。"
+
+msgid "Apps"
+msgstr "アプリ"
+
+msgid "This folder is empty. Tap + to add apps."
+msgstr "このフォルダは空です。 +をタップしてアプリケーションを追加します。"
+
+msgid "This folder is empty. Hold an app on the Apps page and choose “Add to folder”."
+msgstr "このフォルダは空です。 アプリケーションページでアプリを選択し、「フォルダに追加」を選択します。"
+
+msgid "App list updated"
+msgstr "アプリリストを更新しました"
+
+msgid "Hidden"
+msgstr "非表示"
+
+msgid "Left to right, as in the top bar above. Switch an item off to hide it; ‹ and › move it. \"You\" is your picture: tap it in the top bar to switch user, lock the reader or change your picture."
+msgstr "左から右へ、上のトップバーと同じ。 アイテムをオフにすると隠し、『および』で移動できます。 「あなた」はあなたの写真です。"
+
+msgid "Shown"
+msgstr "見せた"
+
+msgid "The time. Tap: the calendar"
+msgstr "時間だよ 時間は。 タップ:カレンダー"
+
+msgid "The day and month. Tap: the calendar"
+msgstr "日付と月日。 タップ:カレンダー"
+
+msgid "Tap for your notifications"
+msgstr "タップすると通知が表示されます"
+
+msgid "Tap: on or off. Hold: networks"
+msgstr "タップ:オンまたはオフ。 待機：ネットワーク"
+
+msgid "Tap: brightness and colour"
+msgstr "タップ:明るさと色"
+
+msgid "Tap: level and time left"
+msgstr "タップ：残りレベルと時間"
+
+msgid "Your picture: switch user, lock, change picture"
+msgstr "画像：ユーザーを切り替え、ロック、画像を変更"
+
+msgid "Back to the usual top bar"
+msgstr "上のバーに戻る"
+
+msgid "Top bar"
+msgstr "上のバー"
+
+msgid "Library"
+msgstr "ライブラリ"
+
+msgid "Reading"
+msgstr "読書"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Left to right, as at the bottom of the home screen. Settings always stays (so you can come back here). Add your favourite apps: a tap on them in the bar opens them. At most 6."
+msgstr "ホーム画面の下部と同じように左から右へ。 設定は常に残ります（ここに戻ってくることができます）。 お気に入りのアプリを追加: バーでタップすると開きます。 最高6人まで。"
+
+msgid "App"
+msgstr "応用"
+
+msgid "Section of the home screen"
+msgstr "ホーム画面の一部"
+
+msgid "Settings stays in the bar"
+msgstr "設定はバーに残ります"
+
+msgid "+ Add an app"
+msgstr "+ アプリを追加します"
+
+msgid "No more apps to add"
+msgstr "追加するアプリはもうありません"
+
+msgid "Add to the bar"
+msgstr "バーに追加"
+
+msgid "Back to the usual bar"
+msgstr "いつものバーに戻る"
+
+msgid "Home screen bar"
+msgstr "ホーム画面バー"
+
+msgid "A picture behind your apps on the home screen. It is lightened so the names stay readable; on E Ink a calm picture with few details works best."
+msgstr "ホーム画面のアプリの背後に表示される画像です。 名前が読みやすくなるように明るくしている。"
+
+msgid "%s %% lighter"
+msgstr "%s%% 軽くなった"
+
+msgid "Darker"
+msgstr "暗くなる"
+
+msgid "Lighter"
+msgstr "ライターだ"
+
+msgid "Choose another picture"
+msgstr "別の画像を選んでください"
+
+msgid "Wallpaper"
+msgstr "壁紙"
+
+msgid "Cannot open that picture"
+msgstr "画像を開けません"
+
+msgid "Could not save the wallpaper"
+msgstr "壁紙を保存できませんでした"
+
+msgid "Wallpaper set: see it under Apps"
+msgstr "壁紙セット：アプリケーションの下を参照"
+
+msgid "No wallpaper"
+msgstr "壁紙は無し"
+
+msgid "Sleep screen"
+msgstr "睡眠スクリーン"
+
+msgid "While the reader sleeps (unless Settings > Power keeps the current page)."
+msgstr "リーダーがスリープ状態のとき（設定 > パワーを選択して現在ページを保持しない限り）。"
+
+msgid "Power-off screen"
+msgstr "電源オフ画面"
+
+msgid "Stays on the screen after powering off: E Ink needs no power to keep it."
+msgstr "電源を切った後もスクリーンに残る：Eインクは電源が必要ありません。"
+
+msgid "Restart screen"
+msgstr "スクリーンを再起動"
+
+msgid "While GlyphexOS restarts."
+msgstr "GlyphexOSが再起動する間。"
+
+msgid "Lock screen"
+msgstr "ロックスクリーン"
+
+msgid "The picture goes behind the PIN or password (lightened); the text shows under the date, e.g. who to call if it is found."
+msgstr "画像はPINまたはパスワードの後ろに表示される（明るくなっている）が、テキストは日付の下に表示される。例えば、発見された場合は誰に電話すべきかなど。"
+
+msgid "Your own picture and text on each screen. A picture fills the screen; the text shows on a card over it, or alone in the middle. These pictures are not encrypted: they show before an encrypted home folder is open."
+msgstr "各スクリーンに自分の画像とテキストを表示できます。 画像がスクリーンを埋め尽くし、テキストはその上のカードに表示されるか、中央に単独で表示される。 これらの画像は暗号化されておらず、暗号化されたホームフォルダが開かれる前に表示されます。"
+
+msgid "Picture"
+msgstr "画像"
+
+msgid "None (the usual screen)"
+msgstr "なし（通常のスクリーン）"
+
+msgid "Change"
+msgstr "変更"
+
+msgid "Choose"
+msgstr "選ぶ"
+
+msgid "Picture set"
+msgstr "絵セット"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "%s: text"
+msgstr "%s: テキスト"
+
+msgid "If found, please call …"
+msgstr "見つかったら、電話してください…"
+
+msgid "Your text"
+msgstr "あなたのメールです"
+
+msgid "Clear"
+msgstr "消去"
+
+msgid "Screens"
+msgstr "スクリーン"
+
+msgid "All books"
+msgstr "すべての本"
+
+msgid "Books"
+msgstr "本"
+
+msgid "Comics"
+msgstr "コミック"
+
+msgid "Reading now"
+msgstr "読書中"
+
+msgid "Not started"
+msgstr "起動していません"
+
+msgid "Finished"
+msgstr "読了"
+
+msgid "Recently added"
+msgstr "最近追加されたもの"
+
+msgid "Series"
+msgstr "シリーズ"
+
+msgid "Title"
+msgstr "タイトル"
+
+msgid "Author"
+msgstr "著者"
+
+msgid "Added"
+msgstr "追加"
+
+msgid "Progress"
+msgstr "進行中です"
+
+msgid "My order"
+msgstr "私の注文です"
+
+msgid "%s chapter"
+msgid_plural "%s chapters"
+msgstr[0] "%s章"
+
+msgid "Finished%s"
+msgstr "%s が完了しました"
+
+msgid "%s%% read"
+msgstr "%s%% 読み込まれました"
+
+msgid "Page %s of %s"
+msgstr "%s / %s ページ"
+
+msgid "New"
+msgstr "新規"
+
+msgid "All read"
+msgstr "すべて読んだ"
+
+msgid "%s of %s read"
+msgstr "読み込まれた %2$s の %1$s"
+
+msgid "%s · next: %s"
+msgstr "%s · 次: %s"
+
+msgid "%s volume"
+msgid_plural "%s volumes"
+msgstr[0] "%s巻"
+
+msgid "Continue reading"
+msgstr "読み続けて"
+
+msgid "%s book  ›"
+msgid_plural "%s books  ›"
+msgstr[0] "『%s本』"
+
+msgid "Cannot open this file"
+msgstr "このファイルを開けません"
+
+msgid "by %s"
+msgstr "%s によって"
+
+msgid "Series: %s%s"
+msgstr "シリーズ: %s%s"
+
+msgid "Format: %s, %s"
+msgstr "フォーマット: %s, %s"
+
+msgid "Year: %s"
+msgstr "年: %s"
+
+msgid "Reading time: %d h %02d min"
+msgstr "読み込み時間: %d時間%02d分"
+
+msgid "Collections: %s"
+msgstr "コレクション: %s"
+
+msgid "File: %s"
+msgstr "ファイル: %s"
+
+msgid "No reading manager can open this file"
+msgstr "読み取りマネージャがこのファイルを開けません"
+
+msgid " (default)"
+msgstr " (デフォルト)"
+
+msgid "Open with"
+msgstr "開くには"
+
+msgid "Reading managers that open %s files. Choose per format in Settings > Reading managers."
+msgstr "%s ファイルを開くマネージャを読み込む。 設定 > 読み取りマネージャでフォーマットごとに選択します。"
+
+msgid "Removed from Favourites"
+msgstr "ファブリックから削除しました"
+
+msgid "Added to Favourites"
+msgstr "ファビュラスに追加しました"
+
+msgid "%s added to Favourites"
+msgstr "%s がお気に入りに追加されました"
+
+msgid "New collection"
+msgstr "新作コレクション"
+
+msgid "Name, e.g. To read, Summer, Classics"
+msgstr "名前. 読む、夏、古典"
+
+msgid "There is already a collection called %s"
+msgstr "%sという名前のコレクションは既に存在します"
+
+msgid "Collection “%s” created"
+msgstr "コレクション “%s” が作成されました"
+
+msgid "Already in “%s”"
+msgstr "既に「%s」にあります"
+
+msgid "Added to “%s”"
+msgstr "“%s”に追加しました"
+
+msgid "%s added to “%s”"
+msgstr "%s が “%s” に追加されました"
+
+msgid "already in it"
+msgstr "もう入ってる"
+
+msgid "New collection…"
+msgstr "新作コレクション…"
+
+msgid "Add to collection"
+msgstr "コレクションに追加"
+
+msgid "%s files"
+msgstr "%s ファイル"
+
+msgid "Delete %s?"
+msgstr "%s を削除しますか？"
+
+msgid "The file%s deleted from the card and cannot be brought back. Your highlights and notes stay in the Notes folder.%s"
+msgstr ""
+
+msgid " is"
+msgstr " イスラーム"
+
+msgid "s are"
+msgstr "あなたは"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Deleted"
+msgstr "削除しました"
+
+msgid "%s files deleted"
+msgstr "%s ファイルが削除されました"
+
+msgid "%s could not be deleted"
+msgstr "%sを削除できませんでした"
+
+msgid "Remove from “%s”"
+msgstr "“%s”から削除します"
+
+msgid "Move in this collection…"
+msgstr "このコレクションを移動…"
+
+msgid "Move in “%s”"
+msgstr "“%s” を移動します"
+
+msgid "To the top"
+msgstr "上に行け"
+
+msgid "Up one"
+msgstr ""
+
+msgid "Down one"
+msgstr ""
+
+msgid "To the bottom"
+msgstr "下に行け"
+
+msgid "%s read"
+msgstr "%s を読み込みました"
+
+msgid "not started"
+msgstr "始まらない"
+
+msgid "Open with…"
+msgstr "アプリで開く…"
+
+msgid "Mark as unread"
+msgstr "未読としてマークします"
+
+msgid "Mark as finished"
+msgstr "完了としてマーク"
+
+msgid "Start over"
+msgstr "もう一度始めてみろ"
+
+msgid "Select several…"
+msgstr "複数を選択…"
+
+msgid "Delete…"
+msgstr "削除…"
+
+msgid "Continue"
+msgstr "続ける"
+
+msgid "Read"
+msgstr "読む"
+
+msgid "Collection"
+msgstr "コレクション"
+
+msgid "Mark all as finished"
+msgstr "すべてを完了とマーク"
+
+msgid "Mark all as unread"
+msgstr "すべて未読としてマークします"
+
+msgid "Delete the whole series…"
+msgstr "シリーズ全体を削除…"
+
+msgid "Series · %d book%s · %d finished"
+msgstr "シリーズ · %d巻 %s · %d完結"
+
+msgid "All of them"
+msgstr "すべてだよ"
+
+msgid "One row"
+msgstr ""
+
+msgid "Two rows"
+msgstr ""
+
+msgid "Three rows"
+msgstr ""
+
+msgid "A category you name yourself and fill with books"
+msgstr "あなたが名前を付けて本で埋めるカテゴリ"
+
+msgid "Add a category"
+msgstr "カテゴリを追加します"
+
+msgid "Categories"
+msgstr "カテゴリ"
+
+msgid "Top to bottom, as in the library"
+msgstr "図書館のように上から下へ"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Move up"
+msgstr "上がれ"
+
+msgid "Move down"
+msgstr "下がれ"
+
+msgid "Take it out of the library page"
+msgstr "ライブラリページから取り出してください"
+
+msgid "How much of it the library page shows"
+msgstr "ライブラリページに表示される内容の量です"
+
+msgid "On"
+msgstr "オン"
+
+msgid "Off"
+msgstr "オフ"
+
+msgid "Covers"
+msgstr "表紙"
+
+msgid "List"
+msgstr "リスト"
+
+msgid "Grid"
+msgstr "グリッド"
+
+msgid "Shelves"
+msgstr "棚、棚板"
+
+msgid "Layout"
+msgstr "レイアウト"
+
+msgid "How the library looks"
+msgstr "図書館の様子"
+
+msgid "Covers side by side: what you are reading first, then your categories"
+msgstr "横並びでカバーする：読んでいるものを先に、次にカテゴリを"
+
+msgid "One book per line with its details"
+msgstr ""
+
+msgid "One section at a time, as large covers"
+msgstr "一度に一節ずつ、大きなカバーとして"
+
+msgid "One row of covers for each section and collection"
+msgstr "各部門・コレクションごとに一列ずつのカバー"
+
+msgid "What is shown, in which order, and how many rows"
+msgstr "何が表示され、どの順番で、いくつ行が表示されるか"
+
+msgid "Cover size"
+msgstr "表紙サイズ"
+
+msgid "%d side by side"
+msgstr "%d が並んでいます"
+
+msgid "Smaller covers fit more books on a page"
+msgstr "表紙が小さいほど、一ページに収まる本の数も多くなる"
+
+msgid "Very large"
+msgstr "とても大きい"
+
+msgid "3 side by side"
+msgstr "3枚並べて"
+
+msgid "Larger"
+msgstr "大きくして"
+
+msgid "4 side by side"
+msgstr "4枚並べて"
+
+msgid "5 side by side"
+msgstr "5枚並べて"
+
+msgid "6 side by side"
+msgstr "6枚並べて"
+
+msgid "8 side by side"
+msgstr "8枚並べて"
+
+msgid "Titles"
+msgstr "題名"
+
+msgid "%s line"
+msgid_plural "%s lines"
+msgstr[0] "%s行"
+
+msgid "Under the covers"
+msgstr "布団の下で"
+
+msgid "Under the title"
+msgstr "タイトルの下に"
+
+msgid "Year"
+msgstr "年"
+
+msgid "The year the book came out"
+msgstr "出版年"
+
+msgid "File type"
+msgstr "ファイルタイプ"
+
+msgid "EPUB, PDF, CBZ and so on"
+msgstr "EPUB、PDF、CBZなど様々な形式が存在します"
+
+msgid "Each book once"
+msgstr ""
+
+msgid "A book you are reading is not shown again further down"
+msgstr "読んでいる本は下に戻っても表示されない"
+
+msgid "Author and format"
+msgstr "著者と形式"
+
+msgid "The second line under titles"
+msgstr ""
+
+msgid "Series as one entry"
+msgstr "シリーズは一つのエントリとして"
+
+msgid "Off: every book of a series on its own"
+msgstr "オフ：シリーズの各本を独立して読む"
+
+msgid "Reading progress"
+msgstr "読み込み進行中です"
+
+msgid "Progress bars on covers and rows"
+msgstr "表紙と行の進捗バー"
+
+msgid "Collections"
+msgstr "コレクション"
+
+msgid "Create, rename, order and delete your own categories"
+msgstr "あなたのカテゴリを作成、名前変更、順序付け、削除できます"
+
+msgid "Screen orientation"
+msgstr "スクリーンの方向"
+
+msgid "Upside down"
+msgstr "逆さにして"
+
+msgid "Normal"
+msgstr "標準"
+
+msgid "For every screen (Settings > Display & light)"
+msgstr "すべてのスクリーンに対して（設定 > ディスプレイと照明）"
+
+msgid "Portrait"
+msgstr "肖像画"
+
+msgid "Portrait, upside down"
+msgstr "人物、上下逆さま"
+
+msgid "Cannot change the orientation"
+msgstr "方向を変更できません"
+
+msgid "Library view"
+msgstr "ライブラリビュー"
+
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] "%s件"
+
+msgid "Show it"
+msgstr "見せてくれ"
+
+msgid "Rename…"
+msgstr "名前を変更…"
+
+msgid "Rename collection"
+msgstr "コレクションの名前を変更します"
+
+msgid "Delete collection…"
+msgstr "コレクションを削除…"
+
+msgid "Delete “%s”?"
+msgstr "“%s”を削除しますか？"
+
+msgid "Only the collection goes; the books stay in your library."
+msgstr "コレクションのみが移動するが、本は図書館に残る。"
+
+msgid "No collections yet. Collections are sections you name yourself: tap New, or hold a book and choose “Add to collection”."
+msgstr "まだコレクションはありません。 コレクションは自分で名前を付けるセクションです。"
+
+msgid "My books"
+msgstr "マイブック"
+
+msgid "Shown now"
+msgstr "見せてあげる"
+
+msgid "All categories on one page"
+msgstr "すべてのカテゴリを一ページに"
+
+msgid "Collection · %s%s"
+msgstr ""
+
+msgid " · shown now"
+msgstr " · 今見せた"
+
+msgid "Manage collections…"
+msgstr "コレクションの管理…"
+
+msgid "%s selected"
+msgstr "%s が選択されました"
+
+msgid "Tap books to select them"
+msgstr "書籍をタップして選択します"
+
+msgid "Current"
+msgstr "電流"
+
+msgid "Sort by"
+msgstr "ソートする"
+
+msgid "“%s” is empty"
+msgstr "“%s” は空です"
+
+msgid "Hold a book or a series in the library and choose “Add to collection”, or select several and tap Collection."
+msgstr "ライブラリにある本やシリーズを持ち、「コレクションに追加」を選択するか、複数選択してコレクションをタップします。"
+
+msgid "No favourites yet"
+msgstr "まだお気に入りはありません"
+
+msgid "Hold a book or a series and choose “Add to Favourites”."
+msgstr "本やシリーズを持ち上げて「お気に入りに追加」を選択します。"
+
+msgid "Nothing here"
+msgstr "何もない"
+
+msgid "No entries in %s. Tap the section button to show another one."
+msgstr "%s にエントリがありません。 別のセクションを表示するには、セクションボタンをタップしてください。"
+
+msgid "Your library is empty"
+msgstr "あなたのライブラリは空です"
+
+msgid ""
+"Copy books, comics and documents into the Books folder (%s). EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML and RTF are supported.\n"
+"\n"
+"Put each series in its own folder and number the files: \"Dune/01 - Dune.epub\", \"Snow White/Chapter 04.5.cbz\"."
+msgstr ""
+"本、漫画、文書を Books フォルダ (%s) にコピーします。 EPUB、KEPUB、MOBI、AZW3、FB2、PDF、CBZ、CBR、TXT、HTML、RTFをサポートしており、HTML、RTF、EPUB、KEPUB、MOBI、AZW3、FB2、PDF、CBZ、CBR、TXT、HTMLをサポートしています\n"
+"\n"
+"各シリーズを別のフォルダに入れ、ファイル番号を付けて保存する。"
+
+msgid "All other books"
+msgstr "その他の本"
+
+msgid "%s · %s read"
+msgstr "%s · %s 読み込み"
+
+msgid "Up next"
+msgstr "次は"
+
+msgid "Start reading"
+msgstr "読んでみて"
+
+msgid "%d new, %d removed"
+msgstr "新規%d、削除%d"
+
+msgid "1 new file in your library"
+msgstr "ライブラリに新しいファイルが1つ追加されました"
+
+msgid "%s new files in your library"
+msgstr "ライブラリに新しいファイルが %s あります"
+
+msgid "1 file removed"
+msgstr "1ファイルを削除しました"
+
+msgid "%s files removed"
+msgstr "%s ファイルを削除しました"
+
+msgid "Library is up to date (%s"
+msgstr "ライブラリは最新です (%s"
+
+msgid "%s file)"
+msgid_plural "%s files)"
+msgstr[0] "%sファイル）"
+
+msgid "Networks"
+msgstr "ネットワーク"
+
+msgid "The app stopped with an error"
+msgstr "アプリケーションがエラーと共に停止しました"
+
+msgid "Everything"
+msgstr "すべて"
+
+msgid "Comics and manga"
+msgstr "コミックとマンガ"
+
+msgid "Ahead"
+msgstr "行け"
+
+msgid "On track"
+msgstr "順調だ"
+
+msgid "Behind"
+msgstr "後ろだ"
+
+msgid "Upcoming"
+msgstr "来週"
+
+msgid "Ended"
+msgstr "終了しました"
+
+msgid "In progress"
+msgstr "進行中です"
+
+msgid "Reading time"
+msgstr "読書時間"
+
+msgid "Sessions"
+msgstr "セッションズ"
+
+msgid "  ·  %s on average"
+msgstr "  ·  平均 %s"
+
+msgid "Days with this book"
+msgstr "こんな本を読んでた日々"
+
+msgid "Pages turned"
+msgstr "ページをめくり"
+
+msgid " of %s"
+msgstr ""
+
+msgid "Reading speed"
+msgstr "読み取り速度"
+
+msgid "%d words a minute"
+msgstr ""
+
+msgid "after a few pages"
+msgstr "数ページ後に"
+
+msgid "%d pages an hour"
+msgstr ""
+
+msgid "Longest session"
+msgstr "最長セッション"
+
+msgid "Started"
+msgstr "始めたぞ"
+
+msgid "Last read"
+msgstr "読み終わり"
+
+msgid "Took"
+msgstr "あったよ"
+
+msgid "Time left to finish"
+msgstr "終わるまでに時間が残っている"
+
+msgid "Words in the book"
+msgstr "本の中の言葉"
+
+msgid "Minutes on each reading day"
+msgstr "読書日の分数点"
+
+msgid "Open the book"
+msgstr "本を開けて"
+
+msgid "Finished this day"
+msgstr "今日完成しました"
+
+msgid "  ·  %d%% to %d%%"
+msgstr "  ·  %d%%から%d%%に増加した"
+
+msgid "You did not read on this day."
+msgstr "今日は読まなかった。"
+
+msgid "Days read"
+msgstr "日々が過ぎていく"
+
+msgid "%d of %d"
+msgstr "%2$d件中%1$d件目です"
+
+msgid "Average per reading day"
+msgstr "読書日当たりの平均"
+
+msgid "Pages"
+msgstr "ページ数"
+
+msgid "Best day"
+msgstr "最高の日だった"
+
+msgid "Books finished"
+msgstr "本は完成した"
+
+msgid "e.g. read 25 books in %s"
+msgstr "例えば、%sで25冊の本を読んだ"
+
+msgid "a daily habit"
+msgstr "日常の習慣です"
+
+msgid "New goal"
+msgstr "新たなゴール"
+
+msgid "Target"
+msgstr "ターゲットだ"
+
+msgid "Save goal"
+msgstr "ゴールを守れ"
+
+msgid "TODAY"
+msgstr "今日"
+
+msgid "goal %d min"
+msgstr "ゴール %d 分"
+
+msgid "STREAK"
+msgstr "連続日数"
+
+msgid "Longest: %s"
+msgstr "最長: %s"
+
+msgid "Read today to keep it"
+msgstr "今日読んで"
+
+msgid "This week"
+msgstr "今週"
+
+msgid "  ·  %s%d%% vs last week"
+msgstr "  ·  先週比 %s%d%%"
+
+msgid "%s of %s"
+msgstr "%2$sの%1$s"
+
+msgid "No reading goal yet"
+msgstr "読書目標はまだありません"
+
+msgid "Tap to set one, like 25 books in %s."
+msgstr "%s に25冊の本を設定するにはタップします."
+
+msgid "Week"
+msgstr "週"
+
+msgid "Month"
+msgstr "月"
+
+msgid "All time"
+msgstr "全期間"
+
+msgid "%s pages"
+msgstr "%s ページ"
+
+msgid "%s left"
+msgstr "残り%s"
+
+msgid "%d days  ·  %s  ·  %s"
+msgstr "%d 日  ·  %s  ·  %s"
+
+msgid "Less"
+msgstr "少ないよ"
+
+msgid "More"
+msgstr "その他"
+
+msgid "book finished     tap a day or a month"
+msgstr "本が完成 日または月をタップします"
+
+msgid "Set yourself a goal: a number of books, pages or hours in a year, books every month or minutes every day. GlyphexOS works out the pace you need and tells you whether you are on track."
+msgstr "目標を設定してみてください：本の本数、ページ数、年間の時間、毎月の本の本数、毎日の本の分数。 GlyphexOSは必要なペースを計算し、正しい軌道にあるかどうかを知らせる。"
+
+msgid "%s of %s  (%d%%)"
+msgstr "%2$s の %1$s (%3$d%%)"
+
+msgid "Delete this goal?"
+msgstr "このゴールを削除しますか？"
+
+msgid "Last 30 days"
+msgstr "過去30日間"
+
+msgid "%s  ·  %s days"
+msgstr "%s  ·  %s 日"
+
+msgid "Hours by month, %s"
+msgstr "月ごとの時間数、%s"
+
+msgid "Books finished by month"
+msgstr "月に一冊ずつ完成"
+
+msgid "When you read"
+msgstr "読む時に"
+
+msgid "Weekdays"
+msgstr "平日"
+
+msgid "Favourite time"
+msgstr "好きな時間"
+
+msgid "Favourite day"
+msgstr "いい日だね"
+
+msgid "Reading speed, books"
+msgstr "読み速度、本、本の中身"
+
+msgid "Reading speed, comics"
+msgstr "読み速度、漫画、読書スピード"
+
+msgid "%d pages an hour  ·  %d s a page"
+msgstr ""
+
+msgid "Average book"
+msgstr "平均的な本"
+
+msgid "Average a day this year"
+msgstr ""
+
+msgid "Days read this year"
+msgstr "今年は読書の日々だった"
+
+msgid "%d of %d (%d%%)"
+msgstr ""
+
+msgid "Your library"
+msgstr "あなたの図書館です"
+
+msgid "Unread"
+msgstr "未読"
+
+msgid "Books in the library"
+msgstr "図書館の本"
+
+msgid "By kind"
+msgstr "親族に対しては"
+
+msgid "Manga"
+msgstr "マンガ"
+
+msgid "Documents"
+msgstr "書類"
+
+msgid "%d finished of %d"
+msgstr "%2$d人中%1$d人が終了"
+
+msgid "Authors you read most"
+msgstr "あなたが最も読む著者"
+
+msgid "%s  ·  %d of %d read"
+msgstr ""
+
+msgid "Records"
+msgstr "レコード"
+
+msgid "Most reading in a day"
+msgstr "一日で最も読んだ本"
+
+msgid "Most pages in a day"
+msgstr ""
+
+msgid "Best month"
+msgstr "最高の月だよ"
+
+msgid "Longest streak"
+msgstr "最長連続"
+
+msgid "  ·  until %s"
+msgstr "  ·  %sまで"
+
+msgid "Current streak"
+msgstr "ストリークは続いている"
+
+msgid "Fastest book"
+msgstr "速い本だ"
+
+msgid "Reading days"
+msgstr "読書の日"
+
+msgid "Since"
+msgstr "それ以来"
+
+msgid "%d%%  ·  %s read%s"
+msgstr "%d%%  ·  %s は %s を読み込む"
+
+msgid "  ·  about %s left"
+msgstr "  ·  残りは %sです"
+
+msgid "reading"
+msgstr "読書"
+
+msgid "finished"
+msgstr "終わりました"
+
+msgid "Overview"
+msgstr "概要"
+
+msgid "Calendar"
+msgstr "カレンダー"
+
+msgid "Goals"
+msgstr "目標"
+
+msgid "Stats"
+msgstr "統計"
+
+msgid "The books you read and finish appear here with their reading time."
+msgstr "読み終えた本は、読み終わった時間を示して表示されます。"
+
+msgid "Used by the reader (coming soon)."
+msgstr "読者が使用する（まもなく）。"
+
+msgid "Takes effect after a restart."
+msgstr "再起動後に効果を発揮します。"
+
+msgid "Looking for new files…"
+msgstr "新しいファイルを探しています…"
+
+msgid "Library refreshed: %s"
+msgstr "ライブラリ更新: %s"
+
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] "%sファイル"
+
+msgid "Atrium will close and the GlyphexOS boot menu opens."
+msgstr "Atrium が終了し、GlyphexOS ブートメニューが開きます。"
+
+msgid "Are you sure?"
+msgstr "確かに？"
+
+msgid "Not set"
+msgstr "設定されていません"
+
+msgid "Leave empty for no password"
+msgstr "パスワードがない場合は空にしておく"
+
+msgid " cleared"
+msgstr " クリア"
+
+msgid " saved"
+msgstr " 救われた"
+
+msgid "Looking for updates…"
+msgstr "更新を検索中…"
+
+msgid "is downloaded and ready to install"
+msgstr "ダウンロードしてインストールする準備ができました"
+
+msgid "is available"
+msgstr "利用可能です"
+
+msgid "GlyphexOS %s %s"
+msgstr "GlyphexOS %s %s"
+
+msgid "%sYou have GlyphexOS %s."
+msgstr "%sGlyphexOS %sをご使用ください。"
+
+msgid "Later"
+msgstr "あとで"
+
+msgid "Install…"
+msgstr "インストール…"
+
+msgid "Update…"
+msgstr "更新…"
+
+msgid ""
+"\n"
+"\n"
+"App updates: %s (App Store > Updates)."
+msgstr ""
+"\n"
+"\n"
+"アプリの更新: %s (App Store > アップデート)。"
+
+msgid "GlyphexOS is up to date"
+msgstr "GlyphexOSは最新です"
+
+msgid "You have the newest version, %s.%s"
+msgstr ""
+
+msgid "Could not look for updates"
+msgstr "更新をチェックできませんでした"
+
+msgid "Check Wi-Fi and try again."
+msgstr "Wi-Fiをチェックしてもう一度試してください。"
+
+msgid "%s settings"
+msgstr "%s の設定"
+
+msgid "From the reading manager chosen above %s"
+msgstr "上で選択した読み込みマネージャ %sから"
+
+msgid "Other"
+msgstr "その他"
+
+msgid "%s choice"
+msgid_plural "%s choices"
+msgstr[0] "%sつ選べる"
+
+msgid "Current: %s"
+msgstr "現在: %s"
+
+msgid "Your books (EPUB, MOBI, FB2, text). Delete what you have read, or keep them on a computer."
+msgstr "あなたの本（EPUB、MOBI、FB2、テキスト）。 読んだものを削除したり、コンピュータに保存しておく。"
+
+msgid "Comics and manga (CBZ, CBR, folders of pictures). Pictures take a lot of space."
+msgstr "漫画・マンガ（CBZ、CBR、イラストフォルダ）、コミック・マンガ。 写真は大量のスペースを占めます。"
+
+msgid "PDF and other page documents."
+msgstr "PDFや他のページ文書。"
+
+msgid "Your highlights, notes and their exports. Small, and worth keeping."
+msgstr "ハイライト、メモとそのエクスポート。 小さいけど、守る価値がある。"
+
+msgid "Pictures, screenshots and drawings."
+msgstr "写真、スクリーンショット、図面。"
+
+msgid "Files apps downloaded (browser, chat, torrents) that are not in your library."
+msgstr "ライブラリにないダウンロードしたアプリケーション（ブラウザ、チャット、torrents）のファイル。"
+
+msgid "The apps themselves. Built-in parts of GlyphexOS cannot be removed."
+msgstr "アプリそのものです。 GlyphexOSの内蔵部品は削除できない。"
+
+msgid "What apps keep: chat history, offline pages, settings. Clearing it resets the app."
+msgstr "どのアプリが保持するか：チャット履歴、オフラインページ、設定。 クリアするとアプリがリセットされます。"
+
+msgid "Dictionaries you added, and the built-in English one."
+msgstr "あなたが追加した辞書と、内蔵の英語版です。"
+
+msgid "Fonts you added for reading."
+msgstr "読み込み用に追加したフォントです。"
+
+msgid "Your reading sessions (calendar, streaks, time read). How long they are kept is a setting below."
+msgstr "読書セッション（カレンダー、ストリーク、時間読み）。 保存期間は下記の設定で変更できます。"
+
+msgid "Book covers, web pages and other files apps can make again. Safe to clear at any time."
+msgstr "アプリは本のカバー、ウェブページなどを作成できる。 いつでも安全にクリアできます。"
+
+msgid "What the system writes about itself, to find problems. Limited by the log settings."
+msgstr "システムが自分のことを書いていること、問題を見つける。 ログ設定により制限されます。"
+
+msgid "A downloaded GlyphexOS update. Deleted after it is installed; it is downloaded again if needed."
+msgstr "GlyphexOSのアップデートをダウンロードしました。 インストール後に削除され、必要な場合は再度ダウンロードされます。"
+
+msgid "GlyphexOS itself: programs, fonts, the built-in packages. Needed to start."
+msgstr "GlyphexOS自体：プログラム、フォント、内蔵パッケージ。 始めなければならない。"
+
+msgid "The home folders of the other people using this reader."
+msgstr "このリーダーを使っている他の人のホームフォルダ。"
+
+msgid "Everything else in your home folder."
+msgstr "ホームフォルダの他のすべて。"
+
+msgid "%s used"
+msgstr "%s が使われています"
+
+msgid "%s free of %s"
+msgstr "%s は %s から自由です"
+
+msgid "%s · %s %% of the card"
+msgstr "%s · カードの %s%%"
+
+msgid "1 file"
+msgstr "1ファイル"
+
+msgid "app %s"
+msgstr "アプリ %s"
+
+msgid "data %s"
+msgstr "データ %s"
+
+msgid "cache %s"
+msgstr "キャッシュ %s"
+
+msgid " · %s freed"
+msgstr " · %s が解放された"
+
+msgid "Could not clean up: %s"
+msgstr "クリーンアップできませんでした: %s"
+
+msgid "Clear cache"
+msgstr "キャッシュをクリア"
+
+msgid "%s · the app makes it again"
+msgstr "%s · アプリが再生します"
+
+msgid "Clear data…"
+msgstr "データをクリア…"
+
+msgid "%s · settings, history, sign-ins"
+msgstr "%s · 設定、履歴、ログイン"
+
+msgid "Clear the data of %s?"
+msgstr "%s のデータをクリアしますか？"
+
+msgid "%s starts like new: its settings, history and sign-ins are deleted (%s). Your books and files elsewhere are not touched."
+msgstr ""
+
+msgid "Clear data"
+msgstr "データをクリア"
+
+msgid "Remove app…"
+msgstr "アプリを削除…"
+
+msgid "You can install it again from the App Store."
+msgstr "App Storeから再インストールできます。"
+
+msgid "%s removed"
+msgstr "%s を削除しました"
+
+msgid "App %s · data %s · cache %s"
+msgstr "アプリ %s · データ %s · キャッシュ %s"
+
+msgid "Nothing to clean up"
+msgstr "掃除するものは何もない"
+
+msgid "It is deleted from the card (%s) and cannot be brought back."
+msgstr "カード (%s) から削除され、復元できません。"
+
+msgid "Could not delete it"
+msgstr "削除できませんでした"
+
+msgid "This cannot be deleted here"
+msgstr "ここでは削除できません"
+
+msgid "Clear caches"
+msgstr "キャッシュをクリアし"
+
+msgid "Delete old logs"
+msgstr "古いログを削除し"
+
+msgid "Delete old logs?"
+msgstr "古いログを削除しますか？"
+
+msgid "The log of this start is kept. Logs help find problems if something goes wrong."
+msgstr "この開始のログが保存される。 ログは何かが間違った場合に問題を見つけるための助けとなる。"
+
+msgid "Apply limits now"
+msgstr "今すぐ制限を適用してください"
+
+msgid "Limits applied"
+msgstr "制限が適用されます"
+
+msgid "Delete reading statistics…"
+msgstr "読み込み統計を削除…"
+
+msgid "Delete all reading statistics?"
+msgstr "すべての読み込み統計を削除しますか？"
+
+msgid "The reading calendar, streaks and time read start from zero. Books keep their progress and finished marks. This cannot be undone."
+msgstr "読み取りカレンダー、ストリーク、タイムリーディングはゼロから始まる。 本は進捗状況や完成点を保持する。 これは元に戻せない。"
+
+msgid "Delete the downloaded update"
+msgstr "ダウンロードしたアップデートを削除してください"
+
+msgid "Apps, biggest first"
+msgstr "アプリは最大のものを優先"
+
+msgid "Biggest files"
+msgstr "最大のファイル"
+
+msgid "Nothing to show."
+msgstr "何も見せない."
+
+msgid "Measuring what is on the card…"
+msgstr "カードに書かれているものを測定する…"
+
+msgid "What uses the space"
+msgstr "空間を使うもの"
+
+msgid "What is on the card"
+msgstr "カードに書いてあるのは"
+
+msgid "Free up space"
+msgstr "空きスペースを確保してください"
+
+msgid "Clear caches (%s)"
+msgstr "キャッシュをクリア (%s)"
+
+msgid "Old logs (%s)"
+msgstr "古いログ (%s)"
+
+msgid "The log of this start is kept."
+msgstr "この開始のログが保存される。"
+
+msgid "Measured %d files and folders in %.1f s. Limits for logs and reading statistics are on the Storage page."
+msgstr "%2$.1f秒で%1$dファイルとフォルダを測定。 ログと読み込み統計の制限はストレージページに記載されています。"
+
+msgid "Measure again"
+msgstr "もう一度測定してみる"
+
+msgid "No lock"
+msgstr "ロックはない"
+
+msgid "%s · home folder encrypted"
+msgstr "%s · ホームフォルダが暗号化されました"
+
+msgid "%s · encryption not finished"
+msgstr "%s · 暗号化が完了していません"
+
+msgid "Your %s"
+msgstr "あなたの %s"
+
+msgid "Your current %s"
+msgstr "あなたの現在の %s"
+
+msgid "Too many tries. Wait %s s."
+msgstr "やり過ぎだった 何度もやってる。 %s 秒待ち。"
+
+msgid "That %s is not right"
+msgstr "あの %s は正しくありません"
+
+msgid "4 to 12 digits on a number pad: quick"
+msgstr "数字キーボードで4桁から12桁まで：速く"
+
+msgid "letters, digits and symbols: stronger"
+msgstr "文字、数字、記号:強化"
+
+msgid "anyone can open the reader"
+msgstr "誰でも開けられるから"
+
+msgid "New lock"
+msgstr "新しいロックです"
+
+msgid "Lock removed"
+msgstr "ロック解除"
+
+msgid "New %s"
+msgstr "新しい %s"
+
+msgid "Your %s is set"
+msgstr "あなたの %s は設定されています"
+
+msgid "Set a lock first"
+msgstr "まずロックを設定してください"
+
+msgid "An encrypted home folder opens with your PIN or password. Set one first, then turn encryption on."
+msgstr ""
+
+msgid "Not now"
+msgstr "今はしない"
+
+msgid "Set a lock"
+msgstr "ロックを設定して"
+
+msgid ""
+"Every file in your home folder (books, notes, app data) is encrypted with AES-256, in the gocryptfs format. Without your %s nobody can read them, not even with the card in a computer. On a computer you can open them with gocryptfs and your %s.\n"
+"\n"
+"If you forget it, your files are lost: write down the recovery key afterwards. %sIt takes a few minutes for a big library; keep the reader charged."
+msgstr ""
+
+msgid "A short PIN can be guessed by a computer: use 6 or more digits, or a password. "
+msgstr "短いPINはコンピュータが推測できる：6桁以上の数字またはパスワードを使用する。 "
+
+msgid "Your files are decrypted and stored as normal files again. It takes a few minutes for a big library."
+msgstr "ファイルは復号され、通常のファイルとして保存されます。 大型の図書館では数分かかります。"
+
+msgid "Encrypt your home folder?"
+msgstr "ホームフォルダを暗号化しますか？"
+
+msgid "Turn encryption off?"
+msgstr "暗号化を無効にしますか？"
+
+msgid "Encrypt"
+msgstr "暗号化"
+
+msgid "Decrypt"
+msgstr "解読しろ"
+
+msgid "Recovery key"
+msgstr "復旧キーだ"
+
+msgid ""
+"%s\n"
+"\n"
+"Write it down and keep it safe: with it your home folder opens even without your %s (on a computer: gocryptfs -masterkey=%s-… home/%s.crypt). Anyone with it can read your files."
+msgstr ""
+"%s\n"
+"\n"
+"これを書き留めて安全に保管しておくと、%sがない場合でもホームフォルダが開きます（コンピュータではgocryptfs -masterkey=%s-… home/%s.crypt）。 誰でもファイルを読める。"
+
+msgid "Name of the new person"
+msgstr "新しい人物の名前"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Lock for %s"
+msgstr "%s のロックです"
+
+msgid "%s can use this reader now"
+msgstr "%s はこのリーダーを使用できます"
+
+msgid "%s has their own home folder (books, apps, notes) in /home/%s. Encryption can be turned on in their settings."
+msgstr "%sは/home/%sに自身のホームフォルダ（本、アプリケーション、メモ）を持っています。 暗号化は設定で有効にできます."
+
+msgid "Stay"
+msgstr "待っててくれ"
+
+msgid "Switch to %s"
+msgstr "%s に切り替えます"
+
+msgid "Users"
+msgstr "ユーザー"
+
+msgid "You"
+msgstr "あなた"
+
+msgid " · first user"
+msgstr " 初期ユーザー"
+
+msgid "Set a PIN or password"
+msgstr "PINまたはパスワードを設定します"
+
+msgid "Change PIN or password"
+msgstr "PINまたはパスワードを変更してください"
+
+msgid "Asked when the reader starts and, if you want, after sleep"
+msgstr "読み込みが始まったときに問いかけ、お好きな場合は睡眠後にも"
+
+msgid "Turn encryption off"
+msgstr "暗号化をオフにします"
+
+msgid "Encrypt my home folder"
+msgstr "ホームフォルダを暗号化する"
+
+msgid "Your files are encrypted (AES-256, gocryptfs format)"
+msgstr "ファイルは暗号化されています（AES-256、gocryptfsフォーマット）"
+
+msgid "Nobody can read your files without your PIN or password"
+msgstr "PINやパスワードなしでは誰もあなたのファイルを読めません"
+
+msgid "Opens your files if you forget your PIN or password"
+msgstr "PINやパスワードを忘れた場合にファイルを開くことができます"
+
+msgid "Change my picture"
+msgstr "写真を変えてくれ"
+
+msgid "Shown on the lock screen, the list of users and the top bar"
+msgstr "ロック画面、ユーザーリスト、上部バーに表示されます"
+
+msgid "Remove my picture"
+msgstr "私の写真を削除してください"
+
+msgid "Your initial is shown instead"
+msgstr "代わりにイニシャルが表示されます"
+
+msgid "Change my name"
+msgstr "名前を変えてくれ"
+
+msgid "Your name"
+msgstr "あなたの名前です"
+
+msgid "Show the lock screen"
+msgstr "ロック画面を表示する"
+
+msgid "Other people"
+msgstr "他の人たち"
+
+msgid "Change their picture"
+msgstr "写真を変えて"
+
+msgid "%s's picture"
+msgstr "%sの写真です"
+
+msgid "Remove %s…"
+msgstr "%s を削除…"
+
+msgid "Deletes their home folder and everything in it"
+msgstr "ホームフォルダとその中のすべてを削除します"
+
+msgid "Their books, notes and app data are deleted from this reader. This cannot be undone."
+msgstr "彼らの本、メモ、アプリデータはこのリーダーから削除されます。 これは元に戻せない。"
+
+msgid "%s · /home/%s"
+msgstr "%s · /home/%s"
+
+msgid "Switch"
+msgstr "スイッチだ"
+
+msgid "Only you use this reader. Add people so everyone has their own books, apps, notes and lock."
+msgstr "あなただけがこのリーダーを使う。 人を追加して、誰もが自分の本、アプリ、メモ、ロックを持つようにする。"
+
+msgid "+ Add a person"
+msgstr "+ 人を追加します"
+
+msgid "Name of this VPN"
+msgstr "このVPNの名前です"
+
+msgid "This file cannot be used"
+msgstr "このファイルは使用できません"
+
+msgid "Delete the original file?"
+msgstr "元のファイルを削除しますか？"
+
+msgid "Keep"
+msgstr "持ってて"
+
+msgid "It contains the secret key of your VPN. GlyphexOS has its own copy now."
+msgstr "それにはVPNの秘密鍵が含まれています。 GlyphexOSは現在独自のコピーを持っています。"
+
+msgid "Paste from the clipboard"
+msgstr "クリップボードから貼り付けます"
+
+msgid "My VPN"
+msgstr "私のVPN"
+
+msgid "No VPN file found"
+msgstr "VPNファイルが見つかりません"
+
+msgid "Download a WireGuard file (.conf) from your VPN provider or server and copy it into the VPN folder of the reader, over USB or Wi-Fi. Or copy its text on your computer with KDE Connect, then come back here."
+msgstr "VPNプロバイダまたはサーバからWireGuardファイル（.conf）をダウンロードし、USBまたはWi-Fi経由でリーダーのVPNフォルダにコピーします。 または、KDE Connectでコンピュータにテキストをコピーして、ここに戻ってください。"
+
+msgid "Add a VPN"
+msgstr "VPNを追加する"
+
+msgid "WireGuard files (.conf)"
+msgstr "WireGuardファイル ("
+
+msgid "Connected"
+msgstr "接続済み"
+
+msgid "Connecting…"
+msgstr "接続中…"
+
+msgid "%s  ·  your address there: %s"
+msgstr "%s  ·  住所はこちら: %s"
+
+msgid "It connects when one of your apps opens"
+msgstr "アプリケーションが開くと接続します"
+
+msgid "It connects with Wi-Fi"
+msgstr "ワイヤレスで接続できるので"
+
+msgid "Choose below what should go through it"
+msgstr "下の項目を選択してください"
+
+msgid "Disconnect"
+msgstr "切断"
+
+msgid "Connect"
+msgstr "接続"
+
+msgid "What goes through the VPN"
+msgstr "何がVPNを通過するのか"
+
+msgid "Nothing"
+msgstr "何もない"
+
+msgid "The VPN is off"
+msgstr "VPNはオフです"
+
+msgid "Only the apps I choose"
+msgstr "私が選ぶアプリだけ"
+
+msgid "Everything else uses Wi-Fi directly"
+msgstr "その他の機能はすべてWi-Fiを直接利用する"
+
+msgid "Except devices in your own network"
+msgstr "ネットワーク内のデバイスを除く"
+
+msgid "Add a VPN file first"
+msgstr "まずVPNファイルを追加します"
+
+msgid "VPN files"
+msgstr "VPNファイル"
+
+msgid "In use"
+msgstr "使用中"
+
+msgid "Tap the switch to use it"
+msgstr "スイッチをタップして使用する"
+
+msgid "Remove “%s”?"
+msgstr "“%s”を削除しますか？"
+
+msgid "Its secret key is deleted from this reader."
+msgstr "その秘密鍵はこのリーダーから削除されます。"
+
+msgid "GlyphexOS uses WireGuard, which most VPN providers offer (look for “WireGuard” or “router” downloads in your account), or your own server at home."
+msgstr "GlyphexOSは、ほとんどのVPNプロバイダが提供するWireGuard（アカウントで「WireGuard」または「ルーター」を検索してダウンロード）または自宅のサーバを使用します。"
+
+msgid "+ Add a VPN file"
+msgstr "+ VPNファイルを追加"
+
+msgid "Apps that use it"
+msgstr "使用するアプリケーション"
+
+msgid "How"
+msgstr "どうやって"
+
+msgid "Connect by itself"
+msgstr "それ自身で接続する"
+
+msgid "When a chosen app opens; off again a few minutes after it closes"
+msgstr "選択したアプリが開くときにオフにし、閉じた後数分で再びオフにする"
+
+msgid "As soon as Wi-Fi is there"
+msgstr "ワイヤレスがついたらすぐに"
+
+msgid "Never without the VPN"
+msgstr "VPNなしではいけない"
+
+msgid "If the VPN is down, these apps get no internet instead of going around it"
+msgstr "VPNがダウンした場合、これらのアプリはVPNを回避する代わりにインターネット接続ができなくなる"
+
+msgid "Could not connect"
+msgstr "接続できませんでした"
+
+msgid "The connection could not be started."
+msgstr "接続を開始できませんでした。"
+
+msgid "%s networks are not supported yet. GlyphexOS connects to WPA2 networks (the most common kind) and open networks. Many routers can be set to “WPA2/WPA3 mixed” mode."
+msgstr "%s ネットワークはまだサポートされていません。 GlyphexOSはWPA2ネットワーク（最も一般的なタイプ）とオープンネットワークに接続する。 多くのルーターは「WPA2/WPA3混合」モードに設定できる。"
+
+msgid "Enter the password of “%s”. It is saved on this Kobo, so you only type it once."
+msgstr "“%s” のパスワードを入力してください。 これはこのKoboに保存されるので、一度だけ入力する必要があります。"
+
+msgid "Wi-Fi passwords have at least 8 characters"
+msgstr "Wi-Fiパスワードは8文字以上でなければならない"
+
+msgid "Forget “%s”?"
+msgstr "“%s”を忘れますか？"
+
+msgid "The saved password is deleted and this Kobo stops connecting to it by itself."
+msgstr "保存されたパスワードが削除され、Koboは自動的に接続を停止します。"
+
+msgid "Forget"
+msgstr "忘れろ"
+
+msgid "“%s” forgotten"
+msgstr "“%s” を忘れました"
+
+msgid "Address: %s"
+msgstr "住所: %s"
+
+msgid "Router: %s"
+msgstr "ルーター: %s"
+
+msgid "Signal: %d %% (%d dBm), channel %d"
+msgstr "信号: %d%% (%d dBm)、チャンネル%d"
+
+msgid "Not in range right now."
+msgstr "範囲外だ 近くにいない。"
+
+msgid "Security: %s"
+msgstr "セキュリティ: %s"
+
+msgid "none (open network)"
+msgstr "なし(オープンネットワーク)"
+
+msgid "Saved: connects automatically when in range."
+msgstr "保存: 範囲内にあるときは自動的に接続する。"
+
+msgid "Enter password again"
+msgstr "パスワードを入力してください"
+
+msgid "Try again"
+msgstr "もう一度"
+
+msgid "The connection failed."
+msgstr "接続に失敗しました。"
+
+msgid "Connected%s"
+msgstr "%sに接続しました"
+
+msgid "Connecting…%s"
+msgstr "接続中…%s"
+
+msgid "Could not connect: %s"
+msgstr "接続できませんでした: %s"
+
+msgid "Saved · not in range"
+msgstr "保存 · 範囲外"
+
+msgid "Saved · connects automatically · tap to connect now"
+msgstr "保存 · 自動接続 · 今すぐタップして接続します"
+
+msgid "%s · not supported yet"
+msgstr "%s · まだサポートされていません"
+
+msgid "Needs a password"
+msgstr "パスワードが必要です"
+
+msgid "Open network (not encrypted)"
+msgstr "ネットワークを開く（暗号化されていない）"
+
+msgid "Already connecting to %s"
+msgstr "%sに既に接続しています"
+
+msgid "Your networks"
+msgstr "ネットワーク"
+
+msgid "Other networks"
+msgstr "他のネットワーク"
+
+msgid "Networks in range"
+msgstr "ネットワークは範囲内です"
+
+msgid "The list fills in after a few seconds."
+msgstr "リストは数秒後に満たされます。"
+
+msgid "No other networks found"
+msgstr "他のネットワークは見つかりません"
+
+msgid "No networks found"
+msgstr "ネットワークが見つかりません"
+
+msgid "Move closer to your router, then tap “Scan again”. Networks on 5 GHz only are not visible to this Kobo."
+msgstr "ルーターに近づいて「もう一度スキャン」をタップします。 5GHzのみのネットワークはこのKoboには見えません。"
+
+msgid "Scanning…"
+msgstr "スキャン中…"
+
+msgid "Scan again"
+msgstr "もう一度スキャンしてみろ"
+
+msgid "Hidden network…"
+msgstr "隠しネットワーク…"
+
+msgid "Network name"
+msgstr "ネットワーク名"
+
+msgid "Name (SSID)"
+msgstr "名前（SSID）"
+
+msgid "The exact name of a network that does not show up in the list."
+msgstr "リストに表示されないネットワークの正確な名前です。"
+
+msgid "Does this network have a password?"
+msgstr "このネットワークにはパスワードがありますか？"
+
+msgid "No (open)"
+msgstr "いや（開けてない）"
+
+msgid "Yes"
+msgstr "はい"
+
+msgid "Last page in chapter"
+msgstr "章の最後のページ"
+
+msgid "%s page left in chapter"
+msgid_plural "%s pages left in chapter"
+msgstr[0] "残り%sページ"
+
+msgid "%d / %d in chapter"
+msgstr "%d/%dの章"
+
+msgid "1 min"
+msgstr "1分間"
+
+msgid "%s left in chapter"
+msgstr "章に残り %s"
+
+msgid "%s left in book"
+msgstr "カードは %s 残っています"
+
+msgid "You have finished %s."
+msgstr "あなたは %s を終了しました。"
+
+msgid "this book"
+msgstr "この本です"
+
+msgid ""
+"%s\n"
+"\n"
+"Next in %s: %s%s"
+msgstr ""
+"%s\n"
+"\n"
+"%s の次の項目: %s%s"
+
+msgid "the series"
+msgstr "シリーズ"
+
+msgid "Read next"
+msgstr "次を読んでください"
+
+msgid "Stay here"
+msgstr "ここにいてくれ"
+
+msgid "The end"
+msgstr "終わりだ"
+
+msgid "This is the first page"
+msgstr "これが最初のページです"
+
+msgid "This page"
+msgstr "このページです"
+
+msgid "Bookmark it or write a note about it."
+msgstr "それをブックマークにしたり、メモを書いたりしてください。"
+
+msgid "Remove bookmark"
+msgstr "ブックマークを削除します"
+
+msgid "Tight"
+msgstr "しっかりと"
+
+msgid "Compact"
+msgstr "コンパクトで"
+
+msgid "Relaxed"
+msgstr "リラックスして"
+
+msgid "Loose"
+msgstr "ゆっくりと"
+
+msgid "Double"
+msgstr "ダブルだ"
+
+msgid "Light"
+msgstr "明るい"
+
+msgid "Dark"
+msgstr "暗い"
+
+msgid "Darkest"
+msgstr "暗い"
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "%s pt"
+msgstr "%s 代表"
+
+msgid "Darkness"
+msgstr "暗闇"
+
+msgid "Line spacing"
+msgstr "行間"
+
+msgid "Justify"
+msgstr "正当化しろ"
+
+msgid "Hyphenation"
+msgstr "句読点"
+
+msgid "Publisher styles"
+msgstr "出版社のスタイル"
+
+msgid "Dark mode"
+msgstr "ダークモード"
+
+msgid "Font"
+msgstr "フォント"
+
+msgid "Margins"
+msgstr "余白"
+
+msgid "Read right to left (manga)"
+msgstr "右から左へ読む（マンガ）"
+
+msgid "Fit page width (scroll down)"
+msgstr "ページ幅に合わせる(スクロールダウン)"
+
+msgid "Flash every page (no ghosting)"
+msgstr "すべてのページがフラッシュする（ゴーストなし）"
+
+msgid "Trim white margins"
+msgstr "白い辺をカット"
+
+msgid "Page %d of %d  ·  %d%%"
+msgstr "%d / %d ページ  ·  %d%%"
+
+msgid "%d%% read"
+msgstr "読み込み率 %d%%"
+
+msgid "Contents"
+msgstr "目次"
+
+msgid "View"
+msgstr "景色"
+
+msgid "Look up"
+msgstr "辞書で調べる"
+
+msgid "‹ Previous"
+msgstr "前へ"
+
+msgid "Timer"
+msgstr "タイマー"
+
+msgid "Next ›"
+msgstr "次へ ›"
+
+msgid "This is the first chapter"
+msgstr ""
+
+msgid "No previous chapter"
+msgstr "前の章はありません"
+
+msgid "This is the last chapter"
+msgstr "これが最後の章です"
+
+msgid "No next chapter"
+msgstr "次の章はない"
+
+msgid "Page %s"
+msgstr "ページ %s"
+
+msgid "Chapters"
+msgstr "章、章、章"
+
+msgid "Favourite chapters and chapter notes appear in Notes (here and in the Notes app)."
+msgstr "ノートアプリにお気に入りの章と章ノートが表示されます。"
+
+msgid "Add note"
+msgstr "メモを追加"
+
+msgid "Cannot open this book"
+msgstr "この本を開けません"
+
+msgid "Back to the library"
+msgstr "図書館に戻れ"
+
+msgid "Lectern is a reading manager: open a book from your library."
+msgstr "レクターンは読書マネージャーであり、ライブラリから本を開くことができます。"
+
+msgid "Opening…"
+msgstr "開く…"
+
+msgid "Bookmark removed"
+msgstr "ブックマークを削除しました"
+
+msgid "Page bookmarked"
+msgstr "ページをブックマークしました"
+
+msgid ""
+"No dictionary is installed.\n"
+"\n"
+"Copy a StarDict dictionary (.ifo, .idx and .dict or .dict.dz files) into the Dictionaries folder on the SD card (/home/reader/Dictionaries) over USB or FTP. GlyphexOS images include the WordNet English dictionary."
+msgstr ""
+"辞書がインストールされていません。\n"
+"\n"
+"USBまたはFTPを使って、SDカードのDictionariesフォルダ（/home/reader/Dictionaries）にStarDict辞書（.ifo、.idx、.dictまたは.dict.dzファイル）をコピーします。GlyphexOSイメージにはWordNet English Dictionaryが含まれています。"
+
+msgid "Next (%s/%s)"
+msgstr "次 (%s/%s)"
+
+msgid "Not found"
+msgstr "見つかりません"
+
+msgid "“%s” is not in %s.%s"
+msgstr ""
+
+msgid "your dictionaries"
+msgstr "辞書を持ってきてくれ"
+
+msgid ""
+"\n"
+"\n"
+"Similar words:\n"
+"%s"
+msgstr ""
+"\n"
+"\n"
+"類似の言葉:\n"
+"%s"
+
+msgid "Search…"
+msgstr "検索…"
+
+msgid "  ·  for “%s”"
+msgstr "  ·  “%s” に対して"
+
+msgid "Look up a word"
+msgstr "単語を見つけてみろ"
+
+msgid "Word"
+msgstr "単語"
+
+msgid "Write your note…"
+msgstr "メモを書いて…"
+
+msgid "Note saved"
+msgstr "メモを保存しました"
+
+msgid "Note removed"
+msgstr "注釈は削除しました"
+
+msgid "Note on this page"
+msgstr "このページの注釈"
+
+msgid "Note on %s"
+msgstr "%s に関する注釈"
+
+msgid "this chapter"
+msgstr "この章"
+
+msgid "Add a note"
+msgstr "メモを追加します"
+
+msgid "What is the note about?"
+msgstr "何のメモですか？"
+
+msgid "Removed from favourites"
+msgstr "ファミリーリストから削除しました"
+
+msgid "Chapter added to favourites"
+msgstr "章をお気に入りに追加しました"
+
+msgid "Drag, or tap another word, to select more"
+msgstr "ドラッグまたは他の単語をタップして選択する"
+
+msgid "%d words · drag or tap a word to change the end"
+msgstr "%d 単語 · 単語をドラッグまたはタップして終わりを変更します"
+
+msgid "Highlighted"
+msgstr "強調表示"
+
+msgid "Note on this passage"
+msgstr "この節につきましては"
+
+msgid "Saved to favourites"
+msgstr "ファンクラブに保存しました"
+
+msgid "Favourite highlight"
+msgstr "いいね"
+
+msgid "Edit note"
+msgstr "メモを編集します"
+
+msgid "Unfavourite"
+msgstr "嫌われ者"
+
+msgid "Starred"
+msgstr "スターリング"
+
+msgid "Unstarred"
+msgstr "スターなし"
+
+msgid "Highlight removed"
+msgstr "強調表示を削除しました"
+
+msgid "All"
+msgstr "すべて"
+
+msgid "+ Add note"
+msgstr "+メモを追加"
+
+msgid "Nothing saved in this book yet. Hold a word to highlight it, or tap “+ Add note”."
+msgstr "この本にはまだ何も保存されていません。 単語を長押ししてハイライトするか、「+メモを追加」をタップします。"
+
+msgid "Favourite chapter: %s"
+msgstr "好きな章: %s"
+
+msgid "%s note%s"
+msgstr "%s ノート %s"
+
+msgid "Favourite · "
+msgstr "ファブリック・・・ "
+
+msgid "Go to"
+msgstr "移動"
+
+msgid "This page cannot be shown: %s"
+msgstr "このページは表示できません: %s"
+
+msgid "Page layout"
+msgstr "ページレイアウト"
+
+msgid "Status bar"
+msgstr "ステータスバー"
+
+msgid "Status bar at the bottom"
+msgstr "ステータスバーが下にある"
+
+msgid "A thin line under the text of every page. The menu covers it while it is open."
+msgstr "各ページのテキストの下に細い線。 開いている間はメニューがそれを覆っている。"
+
+msgid "Left"
+msgstr "左だ"
+
+msgid "none=Nothing | clock=Time | battery=Battery icon | battery_pct=Battery icon and % | clock_battery=Time and battery | book_pct=Percent read | book_pages=Page 12 of 340 | book_pages_pct=Page 12 of 340 · 4% | chapter_left=Pages left in chapter | time_chapter=Time left in chapter | time_book=Time left in book | chapter_pages=Page 3 of 18 in chapter | chapter_title=Chapter title | book_title=Book title | wifi=Wi-Fi icon | light=Front light level"
+msgstr "none=None"
+
+msgid "Middle"
+msgstr "中央"
+
+msgid "Right"
+msgstr "はい"
+
+msgid "Top of the page"
+msgstr "ページの先頭へ"
+
+msgid "none=Nothing | chapter_title=Chapter title | book_title=Book title | time_book=Time left in book | clock=Time | book_pct=Percent read | clock_battery=Time and battery"
+msgstr "none=None"
+
+msgid "Text size"
+msgstr "文字サイズ"
+
+msgid "small=Small | normal=Normal | large=Large"
+msgstr "small=小さい"
+
+msgid "Turning pages"
+msgstr "ページをめくりながら"
+
+msgid "Highlights & notes"
+msgstr "注釈とハイライト"
+
+msgid "Highlight style"
+msgstr "強調表示スタイル"
+
+msgid "gray=Gray background | underline=Underline | box=Box around the text"
+msgstr "gray=グレーの背景"
+
+msgid "Mark notes in the text"
+msgstr "テキストにノートをマークしてください"
+
+msgid "A small note sign in the margin next to lines that have a note."
+msgstr "注記がある行の横の小さな注記記号."
+
+msgid "Comics and PDF"
+msgstr "漫画とPDF"
+
+msgid "Flash every comic page"
+msgstr "漫画のページが全てフラッシュする"
+
+msgid "A full refresh on every page turn: no ghosting in pictures, a little slower."
+msgstr "ページを回すごとにフルリフレッシュ: 画像のゴーストはありません、少し遅い。"
+
+msgid "Trim white PDF margins"
+msgstr "白いPDFの余白をカットします"
+
+msgid "Usual length"
+msgstr "通常の長さ"
+
+msgid "What the reading timer offers first (Timer in the menu while reading)."
+msgstr "読み込みタイマーが最初に提供するもの（読み込み中のメニューでタイマー）。"
+
+msgid "The picture on the banner that tells you the time is up."
+msgstr "時間を示すバナーの絵は終了しました。"
+
+msgid "cat=Sleepy cat | moon=Moon and stars | tea=Cup of tea | worm=Bookworm | sun=Sunny day | plain=Plain"
+msgstr "cat=眠い猫"
+
+msgid "The big words on the banner."
+msgstr "バナーの大きな文字。"
+
+msgid "Smaller words under the message. Leave empty for how long you read."
+msgstr "メッセージの下に小さな文字。 読みたい時間は空にしておく。"
+
+msgid "When the time is up, show the banner at the next page turn instead of in the middle of a page."
+msgstr "時間が過ぎたら、ページの中央ではなく次のページにバナーを表示する。"
+
+msgid "Sleepy cat"
+msgstr "眠い猫"
+
+msgid "Moon and stars"
+msgstr "月と星々"
+
+msgid "Cup of tea"
+msgstr "お茶を"
+
+msgid "Bookworm"
+msgstr "ブックウォーム"
+
+msgid "Sunny day"
+msgstr "晴れの日"
+
+msgid "Plain"
+msgstr "シンプルで"
+
+msgid "%s minute"
+msgid_plural "%s minutes"
+msgstr[0] "%s分"
+
+msgid " %s min"
+msgstr " %s分"
+
+msgid "Time for a break!"
+msgstr "休憩の時間だ！"
+
+msgid "You read for %s"
+msgstr "あなたは %s のために読んでいます"
+
+msgid " page"
+msgstr " ページ"
+
+msgid " pages"
+msgstr " ページ"
+
+msgid "5 more minutes"
+msgstr "もう5分だ もう5分"
+
+msgid "Reading timer: %s"
+msgstr "読み終わり時間: %s"
+
+msgid "Reading timer stopped"
+msgstr "読み込みタイマーが止まりました"
+
+msgid "Reading timer"
+msgstr "読み込みタイマー"
+
+msgid "Running"
+msgstr "走ってるよ"
+
+msgid "Read for"
+msgstr "読んでください"
+
+msgid "When the time is up a banner covers the page until you close it. The timer stops when you close the book or the Kobo goes to sleep."
+msgstr "時間が切れたら、閉じるまでバナーがページを覆う。 タイマーは本を閉じたり、Koboがスリープ状態に入ったときに止まります。"
+
+msgid "Banner"
+msgstr "旗"
+
+msgid "Message"
+msgstr "メッセージ"
+
+msgid "Second line"
+msgstr ""
+
+msgid "How long you read"
+msgstr "読み進める時間は"
+
+msgid "Let me finish the page"
+msgstr "ページを終わらせてくれ"
+
+msgid "Banner picture"
+msgstr "バナー画像"
+
+msgid "Empty: how long you read"
+msgstr "空:読み終わった時間"
+
+msgid "Stop timer"
+msgstr "タイマーを止めて"
+
+msgid "Preview banner"
+msgstr "プレビューバナー"
+
+msgid "Restart"
+msgstr "再起動"
+
+msgid "How should it charge?"
+msgstr "どうすれば充電できる？"
+
+msgid "A battery that is always charged to the top wears out sooner. If you can plug the reader in now and then, 80 % is the better choice. You can change it any time by tapping the battery at the top of the screen."
+msgstr "常に充電が最も高い状態のバッテリーは、より早く消耗する。 たまに読み取り装置を接続できる場合は、80%が良い選択である。 画面の上部にあるバッテリーをタップするといつでも変更できます。"
+
+msgid "Up to 80 %"
+msgstr "最大80%"
+
+msgid "The battery stays good for more years"
+msgstr "バッテリーは長年使える"
+
+msgid "Up to 100 %"
+msgstr "最大100%"
+
+msgid "The longest time between charges"
+msgstr "充電間隔が最も長い"
+
+msgid "Welcome to GlyphexOS"
+msgstr "GlyphexOSへようこそ"
+
+msgid "First, the front light. It is on so you can see what you are doing; switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
+msgstr "まずはフロントライトです。 明るい場所ではオフにしてください. 画面の上部にある太陽を使っていつでも変更できます。"
+
+msgid "Colour"
+msgstr "色彩"
+
+msgid "Cool (white)"
+msgstr "冷たい（白）"
+
+msgid "Warm (amber)"
+msgstr "暖かい（琥珀色）"
+
+msgid "What is your name?"
+msgstr "あなたの名前は？"
+
+msgid "It is shown on the lock screen and in your settings. Your books, notes and apps are kept in a folder named after you, which you see when you copy books from a computer."
+msgstr "ロックスクリーンや設定に表示されます。 あなたの本、メモ、アプリは、コンピュータから本をコピーするときに見られるフォルダの名前にあなたの名前が付けられています。"
+
+msgid "Tap to type your name"
+msgstr "タップして名前を入力します"
+
+msgid "Folder: /home/%s"
+msgstr "フォルダ: /home/%s"
+
+msgid "Change the folder name"
+msgstr "フォルダ名を変更してください"
+
+msgid "Folder name"
+msgstr "フォルダ名"
+
+msgid "reader"
+msgstr "読者"
+
+msgid "Small letters and digits; '.', '-' and '_' too. No spaces."
+msgstr "小文字と数字、「.」、「-」、「_」も。 スペースは無し。"
+
+msgid "Use small letters and digits (no spaces)"
+msgstr "小文字と数字（スペースなし）を使用してください"
+
+msgid "Lock your reader?"
+msgstr "読み物をロックしたの？"
+
+msgid "Asked when the reader starts and, if you want, when it wakes up. Each person who uses this reader can have their own."
+msgstr "読み込みが始まった時に問いかけ、望むならそれが起動したときにも。 このリーダーを使う人は誰でも自分のものができる。"
+
+msgid "Choose a PIN"
+msgstr "PINを選択してください"
+
+msgid "Choose a password"
+msgstr "パスワードを選択してください"
+
+msgid "4 to 12 digits (6 or more is safer)"
+msgstr "4桁から12桁（6桁以上は安全）である"
+
+msgid "Anyone can open the reader"
+msgstr "誰でも開ける"
+
+msgid "  ·  set"
+msgstr "  ·  セット"
+
+msgid "Digits on a round number pad, quick to type"
+msgstr "丸い数字ペンで簡単に入力できる"
+
+msgid "Password%s"
+msgstr "パスワードは%sです"
+
+msgid "Letters, digits and symbols: the strongest"
+msgstr ""
+
+msgid "Your books, notes and app data are encrypted (AES-256, in the open gocryptfs format). Without your %s nobody can read them, not even with the card in a computer. On your own computer you can open them with gocryptfs and the same %s."
+msgstr "あなたの本、メモ、アプリデータは暗号化されます（AES-256、オープン gocryptfs フォーマット）。 あなたの %sがないと、誰もそれらを読めません。 あなたのコンピュータでは、gocryptfsと同じ %s。"
+
+msgid "Encrypt it"
+msgstr "暗号化して"
+
+msgid "Recommended with a lock. If you forget the %s, the files are lost: Settings shows a recovery key to write down."
+msgstr "鍵付きを推奨します。 %s を忘れた場合、ファイルは失われます: 設定では書き込むための復旧鍵が表示されます。"
+
+msgid "Do not encrypt"
+msgstr "暗号化しない"
+
+msgid "The lock keeps people out of the reader, but the files on the card stay readable"
+msgstr "ロックは読み取り装置から人間を遠ざけるが、カード上のファイルは読み取り可能である"
+
+msgid "A short PIN can be guessed by a computer that has the card. Use 6 or more digits, or a password, for strong protection."
+msgstr "短いPINはカードを持つコンピュータが推測できる。 強力な保護のために6桁以上の数字またはパスワードを使用してください。"
+
+msgid "Where are you?"
+msgstr "どこにいるの？"
+
+msgid "The clock, reading statistics and alarms follow your time zone."
+msgstr "時計、読み取り統計値、アラームはあなたのタイムゾーンに従う。"
+
+msgid "Choose your city"
+msgstr "都市を選んでください"
+
+msgid "It is %s there now · tap to change"
+msgstr ""
+
+msgid "Could not set the time zone: %s"
+msgstr "タイムゾーンを設定できませんでした: %s"
+
+msgid "Region"
+msgstr "地域"
+
+msgid "24-hour clock"
+msgstr "24時間表示"
+
+msgid "13:00 instead of 1:00 PM"
+msgstr "1:00 PM → 13:00"
+
+msgid "Update GlyphexOS automatically"
+msgstr "GlyphexOSを自動的にアップデートします"
+
+msgid "Look for new versions and download them; you choose when to install"
+msgstr "新しいバージョンを探し、ダウンロードしてインストールする時期を選択します"
+
+msgid "Update apps automatically"
+msgstr "アプリを自動的に更新します"
+
+msgid "App Store apps update by themselves"
+msgstr "App Storeアプリは自動的に更新される"
+
+msgid "Connect to Wi-Fi"
+msgstr "Wi-Fiに接続してください"
+
+msgid "Wi-Fi lets you get apps from the App Store and GlyphexOS updates, and some apps need it (Browser, Matrix chat, Downloads). It also lets you copy books from a computer over FTP. You can skip this and connect later in Settings > Wi-Fi & FTP; Wi-Fi off saves battery."
+msgstr "Wi-Fiを使えばApp StoreからアプリやGlyphexOSのアップデートをダウンロードできるし、一部のアプリはWi-Fiが必要なものもある（ブラウザ、Matrixチャット、ダウンロード）。 また、FTPを使ってコンピュータから本をコピーすることもできます。 この操作は省略して後で「設定」 > 「Wi-FiとFTP」で接続することができます。"
+
+msgid "Open network"
+msgstr "ネットワークを開けて"
+
+msgid "The password of “%s”. It is saved on this Kobo."
+msgstr "“%s” のパスワードです。 このKoboに保存されています。"
+
+msgid "Skip"
+msgstr "スキップ"
+
+msgid "Name: %s  (folder /home/%s)"
+msgstr "名前: %s  (フォルダ /home/%s)"
+
+msgid "Lock: %s"
+msgstr "ロック: %s"
+
+msgid "none"
+msgstr "いません"
+
+msgid "Home folder: %s"
+msgstr "ホームフォルダ: %s"
+
+msgid "encrypted after you tap Start (a few seconds)"
+msgstr "スタートをタップすると暗号化されます"
+
+msgid "not encrypted"
+msgstr "暗号化されていません"
+
+msgid "connected"
+msgstr "つながってる"
+
+msgid "not connected yet"
+msgstr "まだ接続していません"
+
+msgid "Ready"
+msgstr "準備完了"
+
+msgid ""
+"Copy books into the Books folder from a computer (USB cable or FTP), or open the App Store for apps like the Browser, a dictionary, games or Hardcover.\n"
+"\n"
+"Press the power button briefly to let the reader sleep; hold it to switch it off."
+msgstr ""
+"コンピュータから本をBooksフォルダにコピー（USBケーブルまたはFTP）するか、App Storeでブラウザ、辞書、ゲーム、ハードカバーなどのアプリケーションを開く。\n"
+"\n"
+"読み取り装置をスリープ状態にするには、電源ボタンを短時間押し、消すには押しておく。"
+
+msgid "Could not finish"
+msgstr "終了できませんでした"
+
+msgid "Connect to Wi-Fi to see the apps (Settings > Wi-Fi & FTP)."
+msgstr "Wi-Fiに接続してアプリケーションを見る(設定 > Wi-FiとFTP)。"
+
+msgid "Offline: showing the apps from last time"
+msgstr "オフライン: 前回のアプリを表示します"
+
+msgid "not reachable"
+msgstr "連絡できません"
+
+msgid "Could not load the apps: %s"
+msgstr "アプリケーションをロードできませんでした: %s"
+
+msgid "%s is installed"
+msgstr "%s がインストールされています"
+
+msgid "Could not install %s"
+msgstr "%sをインストールできませんでした"
+
+msgid "Install from “%s”?"
+msgstr "“%s” からインストールしますか？"
+
+msgid "%s comes from a source you added (%s), not from GlyphexOS. Apps run with the same rights as the built-in ones: only install apps from people you trust."
+msgstr "%sは、GlyphexOSではなくあなたが追加したソースから来ています(%s)。 アプリケーションは内蔵アプリと同じ権限で実行されます: 信頼できる人からのアプリケーションのみをインストールします。"
+
+msgid "Install"
+msgstr "インストール"
+
+msgid "Connect to Wi-Fi first"
+msgstr "まずWi-Fiに接続してください"
+
+msgid "This version of %s needs GlyphexOS %s or newer. Update GlyphexOS first (Settings > Updates)."
+msgstr "このバージョンの %s には GlyphexOS %s またはそれ以上が必要です。 まずGlyphexOSをアップデートしてください(設定 > 更新)。"
+
+msgid "with API level %s"
+msgstr "aPIレベル %s である"
+
+msgid "%s needs %s: installing it too"
+msgstr "%sには%sが必要です: それもインストール中です"
+
+msgid "%s was updated to %s"
+msgstr "%s が %s に更新されました"
+
+msgid "From version %s."
+msgstr "バージョン %s から。"
+
+msgid "%s app installed"
+msgid_plural "%s apps installed"
+msgstr[0] "%sつのアプリがインストールされている"
+
+msgid "Waiting"
+msgstr "待ってる"
+
+msgid "The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you install it again, or delete it too."
+msgstr "このKoboからアプリが削除されました。 再インストールの際にデータ（ダウンロード、設定、チャット）を保持するか、削除することもできます。"
+
+msgid "Remove app"
+msgstr "アプリを削除します"
+
+msgid "From %s"
+msgstr "%s からです"
+
+msgid "“%s” (not from GlyphexOS)"
+msgstr "“%s” (GlyphexOS からではありません)"
+
+msgid "Uses"
+msgstr "用途"
+
+msgid "What's new in %s"
+msgstr "%s の新機能です"
+
+msgid "Part of GlyphexOS: it is updated with the system and cannot be removed."
+msgstr "GlyphexOSの一部: システムと共に更新され、削除できない。"
+
+msgid "Get  ·  %s"
+msgstr "入手  ·  %s"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Installing…"
+msgstr "インストール中…"
+
+msgid "Get"
+msgstr "入手"
+
+msgid "Built in"
+msgstr "内蔵式です"
+
+msgid "  ·  %s available"
+msgstr "  ·  %s が利用可能です"
+
+msgid "needs a newer GlyphexOS"
+msgstr "最新のGlyphexOSが必要だ"
+
+msgid "Not reachable: %s"
+msgstr "アクセスできない: %s"
+
+msgid "Not loaded yet"
+msgstr "まだロードされていません"
+
+msgid "GlyphexOS (official)"
+msgstr "GlyphexOS (公式)"
+
+msgid "Turn off"
+msgstr "切れ"
+
+msgid "Turn on"
+msgstr "電源を入れろ"
+
+msgid "Refresh"
+msgstr "更新"
+
+msgid "Refreshing…"
+msgstr "清涼感…"
+
+msgid "About this source"
+msgstr "このソースについて"
+
+msgid ""
+"\n"
+"\n"
+"Maintained by %s"
+msgstr ""
+"\n"
+"\n"
+"%s がメンテナンスしています"
+
+msgid "“%s” removed. Apps you installed from it stay."
+msgstr "“%s” を削除しました。 それからインストールしたアプリは残ります。"
+
+msgid "Add a source"
+msgstr "ソースを追加します"
+
+msgid "The address of an app repository (the folder with its index.ini), or a GitHub repository as owner/name."
+msgstr "アプリケーションリポジトリのアドレス（index.ini を含むフォルダ）またはGitHubリポジトリのアドレス（オーナ/名前として）。"
+
+msgid "Sources must use https://"
+msgstr "ソースはhttps://を使用しなければなりません"
+
+msgid "This source is already in the list"
+msgstr "このソースは既にリストにあります"
+
+msgid "Reading %sindex.ini…"
+msgstr "%sindex"
+
+msgid "Not an app repository"
+msgstr "アプリケーションリポジトリではありません"
+
+msgid "Could not read %sindex.ini: %s"
+msgstr "%sindex %s"
+
+msgid "No apps found"
+msgstr "アプリケーションが見つかりません"
+
+msgid "%sindex.ini has no apps in the GlyphexOS format (docs/sdk/app-repositories.md)."
+msgstr "%sindex.iniにはGlyphexOSフォーマットのアプリケーション (docs/sdk/app-repositories.md) が含まれていません。"
+
+msgid "Add “%s”?"
+msgstr "“%s” を追加しますか？"
+
+msgid ""
+"%s. %s\n"
+"\n"
+"Apps from added sources are not checked by GlyphexOS. Add only sources you trust."
+msgstr ""
+"%s. %s\n"
+"\n"
+"追加されたソースからのアプリケーションはGlyphexOSでチェックされません。信頼できるソースのみを追加してください。"
+
+msgid "“%s” added"
+msgstr "“%s”が追加されました"
+
+msgid "Sources"
+msgstr "ソース"
+
+msgid "Where apps come from"
+msgstr "アプリの出所"
+
+msgid "Internet"
+msgstr "インターネット"
+
+msgid "Writing"
+msgstr "書き込み"
+
+msgid "Drawing"
+msgstr "絵を描く"
+
+msgid "Games"
+msgstr "ゲーム"
+
+msgid "Tools"
+msgstr "ツール"
+
+msgid "Faith"
+msgstr "信仰"
+
+msgid "Category"
+msgstr "カテゴリ"
+
+msgid "Installed"
+msgstr "インストール済み"
+
+msgid "Updates"
+msgstr "アップデート"
+
+msgid "Loading the apps…"
+msgstr "アプリを読み込んでいます…"
+
+msgid "No apps found."
+msgstr "アプリケーションが見つかりません。"
+
+msgid "Nothing found for “%s”."
+msgstr "“%s” に対するものが見つかりません。"
+
+msgid "No apps in “%s”."
+msgstr "“%s”にはアプリケーションがありません。"
+
+msgid "Every app is up to date."
+msgstr "すべてのアプリは最新です。"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Choose several"
+msgstr "複数選択"
+
+msgid "Search the App Store"
+msgstr "App Storeを検索してください"
+
+msgid "Name or what it does"
+msgstr "何かの名前だろうが"
+
+msgid "Update %s app"
+msgid_plural "Update all %s apps"
+msgstr[0] "%sつのアプリをすべてアップデートします"
+
+msgid "Tap the apps you want"
+msgstr "必要なアプリをタップしてください"
+
+msgid "Install %s app"
+msgid_plural "Install %s apps"
+msgstr[0] "%sつのアプリをインストール"
+
+msgid "Already installed"
+msgstr "既にインストールされています"
+
+msgid "Untitled"
+msgstr "タイトルなし"
+
+msgid "page %s"
+msgstr "%sページ"
+
+msgid "Highlight"
+msgstr "ハイライト"
+
+msgid "Note"
+msgstr "メモ"
+
+msgid "Bookmark"
+msgstr "ブックマーク"
+
+msgid "Favourite"
+msgstr "お気に入りです"
+
+msgid "Text"
+msgstr "テキスト"
+
+msgid "Page"
+msgstr "ページ"
+
+msgid "Chapter"
+msgstr "章"
+
+msgid "Whole book"
+msgstr "本全体"
+
+msgid "Book"
+msgstr "本"
+
+msgid "Notes on the whole book"
+msgstr "本全体に関する注釈"
+
+msgid "Favourites"
+msgstr "お気に入り"
+
+msgid "Highlights"
+msgstr "ハイライト"
+
+msgid "Notes"
+msgstr "メモ"
+
+msgid "Bookmarks"
+msgstr "ブックマーク"
+
+msgid "January"
+msgstr "1月"
+
+msgid "February"
+msgstr "2月"
+
+msgid "March"
+msgstr "3月"
+
+msgid "April"
+msgstr "4月"
+
+msgid "May"
+msgstr "5月"
+
+msgid "June"
+msgstr "6月"
+
+msgid "July"
+msgstr "7月"
+
+msgid "August"
+msgstr "8月"
+
+msgid "September"
+msgstr "9月"
+
+msgid "October"
+msgstr "10月"
+
+msgid "November"
+msgstr "11月"
+
+msgid "December"
+msgstr "12月"
+
+msgid "{month}:January"
+msgstr "1月"
+
+msgid "{month}:February"
+msgstr "2月"
+
+msgid "{month}:March"
+msgstr "3月"
+
+msgid "{month}:April"
+msgstr "4月"
+
+msgid "{month}:May"
+msgstr "5月"
+
+msgid "{month}:June"
+msgstr "6月"
+
+msgid "{month}:July"
+msgstr "7月"
+
+msgid "{month}:August"
+msgstr "8月"
+
+msgid "{month}:September"
+msgstr "9月"
+
+msgid "{month}:October"
+msgstr "10月"
+
+msgid "{month}:November"
+msgstr "11月"
+
+msgid "{month}:December"
+msgstr "12月"
+
+msgid "Jan"
+msgstr "1月"
+
+msgid "Feb"
+msgstr "2月"
+
+msgid "Mar"
+msgstr "3月"
+
+msgid "Apr"
+msgstr "4月"
+
+msgid "May "
+msgstr "5月 "
+
+msgid "Jun"
+msgstr "6月"
+
+msgid "Jul"
+msgstr "7月"
+
+msgid "Aug"
+msgstr "8月"
+
+msgid "Sep"
+msgstr "9月"
+
+msgid "Oct"
+msgstr "10月"
+
+msgid "Nov"
+msgstr "11月"
+
+msgid "Dec"
+msgstr "12月"
+
+msgid "Sunday"
+msgstr "日曜日"
+
+msgid "Monday"
+msgstr "月曜日"
+
+msgid "Tuesday"
+msgstr "火曜日"
+
+msgid "Wednesday"
+msgstr "水曜日"
+
+msgid "Thursday"
+msgstr "木曜日"
+
+msgid "Friday"
+msgstr "金曜日"
+
+msgid "Saturday"
+msgstr "土曜日"
+
+msgid "Sun"
+msgstr "日"
+
+msgid "Mon"
+msgstr "月"
+
+msgid "Tue"
+msgstr "火"
+
+msgid "Wed"
+msgstr "水"
+
+msgid "Thu"
+msgstr "木"
+
+msgid "Fri"
+msgstr "金"
+
+msgid "Sat"
+msgstr "土"
+
+msgid "Su"
+msgstr "日"
+
+msgid "Mo"
+msgstr "月"
+
+msgid "Tu"
+msgstr "火"
+
+msgid "We"
+msgstr "水"
+
+msgid "Th"
+msgstr "木"
+
+msgid "Fr"
+msgstr "金"
+
+msgid "Sa"
+msgstr "土"
+
+msgid "{weekday}, {day} {month} {year}"
+msgstr "{year}年{month}{day}日 {weekday}"
+
+msgid "{weekday}, {day} {month}"
+msgstr "{month}{day}日 {weekday}"
+
+msgid "{day} {month} {year}"
+msgstr "{year}年{month}{day}日"
+
+msgid "{day} {mon}"
+msgstr "{mon}{day}日"
+
+msgid "{month} {year}"
+msgstr "{year}年{month}"
+
+msgid "today"
+msgstr "今日"
+
+msgid "yesterday"
+msgstr "昨日"
+
+msgid "%s day ago"
+msgid_plural "%s days ago"
+msgstr[0] "%s日前"
+
+msgid "%s month ago"
+msgid_plural "%s months ago"
+msgstr[0] "%sヶ月前"
+
+msgid "%s year ago"
+msgid_plural "%s years ago"
+msgstr[0] "%s年前のことです"
+
+msgid "Smileys"
+msgstr "スマイル"
+
+msgid "People"
+msgstr "人々よ"
+
+msgid "Hearts"
+msgstr "ハート"
+
+msgid "Animals"
+msgstr "動物"
+
+msgid "Weather"
+msgstr "天気"
+
+msgid "Food"
+msgstr "食べ物"
+
+msgid "Activities"
+msgstr "活動内容"
+
+msgid "Travel"
+msgstr "旅行"
+
+msgid "Objects"
+msgstr "物体"
+
+msgid "Symbols"
+msgstr "記号"
+
+msgid "Page %d of %d"
+msgstr "%d / %d ページ"
+
+msgid "Last page"
+msgstr "最後のページ"
+
+msgid "%d page left"
+msgid_plural "%d pages left"
+msgstr[0] "残り%dページ"
+
+msgid "The last page"
+msgstr "最後のページです"
+
+msgid "Back"
+msgstr "戻る"
+
+msgid "New game"
+msgstr "新しいゲーム"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "%d won  ·  %d lost"
+msgstr "%d 勝利  ·  %d 負け"
+
+msgid "%d drawn"
+msgstr "引き分け %d"
+
+msgid "Look at the board"
+msgstr "板を見てみろ"
+
+msgid "no memory"
+msgstr "記憶がない"
+
+msgid "no connection"
+msgstr "繋がらない"
+
+msgid "the request was lost"
+msgstr "要求が失われました"
+
+msgid "the server answered %d"
+msgstr "サーバは %d と返信しました"
+
+msgid "the answer is not readable"
+msgstr "答えが読めません"
+
+msgid "<1 min"
+msgstr "1分以下"
+
+msgid "0 min"
+msgstr "0分0秒"
+
+msgid "%s min"
+msgstr "%s分"
+
+msgid "%d h"
+msgstr "%d h"
+
+msgid "%d h %02d"
+msgstr "%d h %02d"
+
+msgid "%.1f h"
+msgstr "%.1f h"
+
+msgid "%s page"
+msgid_plural "%s pages"
+msgstr[0] "%sページ"
+
+msgid "%s session"
+msgid_plural "%s sessions"
+msgstr[0] "%sセッション"
+
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s日間"
+
+msgid "%s book"
+msgid_plural "%s books"
+msgstr[0] "%s冊"
+
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] "%s時間"
+
+msgid "Books in a year"
+msgstr ""
+
+msgid "Pages in a year"
+msgstr ""
+
+msgid "Hours in a year"
+msgstr "年間の時間"
+
+msgid "Books every month"
+msgstr "毎月本を読んでいます"
+
+msgid "Minutes every day"
+msgstr ""
+
+msgid "Read %s in %d"
+msgstr "%s を %d で読み込みました"
+
+msgid "Read %s pages in %d"
+msgstr "%2$d ページ中 %1$s ページを読みました"
+
+msgid "Read %s every month"
+msgstr "毎月 %s を読んでください"
+
+msgid "Read %d minutes every day"
+msgstr "毎日 %d 分読む"
+
+msgid "%.1f hours"
+msgstr ""
+
+msgid " book"
+msgstr " 本"
+
+msgid " books"
+msgstr " 書籍"
+
+msgid "Done for today: %s minutes."
+msgstr "今日は終わりました: %s分。"
+
+msgid "%d of %d minutes today: %d to go."
+msgstr ""
+
+msgid "Met on %d of %d days this year (%d this week)."
+msgstr "今年は%2$d日中%1$d日に会った（この週は%3$d日）。"
+
+msgid "%d days in a row."
+msgstr "連続して %d 日。"
+
+msgid "Starts in %s."
+msgstr "%s で開始します。"
+
+msgid "That is one book every %.1f days (%.1f a month)."
+msgstr ""
+
+msgid "Your books take you about %s each, so plan on %s a day."
+msgstr "1冊に約 %sの本が必要なので、一日に %sを計画してください。"
+
+msgid "That is %d pages a day."
+msgstr ""
+
+msgid "That is %s a day."
+msgstr ""
+
+msgid "Goal reached: %s."
+msgstr "目標達成: %s."
+
+msgid "Ended at %s of %s (%d%%)."
+msgstr ""
+
+msgid "Goal reached with %s to spare."
+msgstr "ゴールは %s で達成された。"
+
+msgid "Ahead of schedule by %s."
+msgstr "予定より %s 早く完了しました。"
+
+msgid "On track: %s by today keeps the pace."
+msgstr "オン・トラック: %s by todayはペースを保っている。"
+
+msgid "Behind by %s: by today you would have read %s."
+msgstr "%s が遅れている: 今日までに %s を読んだはずです。"
+
+msgid "%s to go in %s: one book every %.1f days."
+msgstr "%s が %s に移動します: %.1f日ごとに本を1冊。"
+
+msgid "A book takes you about %s, so that is %s a day. Over the last 30 days you read %s a day%s"
+msgstr ""
+
+msgid " - enough."
+msgstr " もういい。"
+
+msgid " - a little more is needed."
+msgstr " - もう少し必要だ。"
+
+msgid "%s pages to go: %d a day (%d a week)."
+msgstr ""
+
+msgid "%.1f hours to go: %s a day."
+msgstr ""
+
+msgid "At your pace so far you would end at %s (%d%% of the goal)."
+msgstr "これまでのペースで行けば %s（目標の%d%%）に終わる。"
+
+msgid "%d d %d h %02d min"
+msgstr "%d日%d時間%02d分"
+
+msgid "%d h %02d min %02d s"
+msgstr "%d時%02d分%02d秒"
+
+msgid "%d h %02d min"
+msgstr "%d時間%02d分"
+
+msgid "%d min %02d s"
+msgstr "%d分%02d秒"
+
+msgid "%d min"
+msgstr "%d分"
+
+msgid "%.1f MB"
+msgstr ""
+
+msgid "%.0f KB"
+msgstr ""
+
+msgid "AM"
+msgstr "AM"
+
+msgid "PM"
+msgstr "午後"
+
+msgid "The clock is not set yet (Settings > Language & time)"
+msgstr "時計はまだ設定されていません（設定 > 言語と時間）"
+
+msgid "tomorrow"
+msgstr "明日"
+
+msgid "in %s day"
+msgid_plural "in %s days"
+msgstr[0] "%s日後"
+
+msgid "%s  ·  day %d of the year"
+msgstr "%s  ·  年の %d 日"
+
+msgid "Nothing planned"
+msgstr "予定はありません"
+
+msgid "All day"
+msgstr "終日"
+
+msgid "and %d more"
+msgstr "と %d 以上"
+
+msgid "Today"
+msgstr "今日"
+
+msgid "Open the calendar"
+msgstr "カレンダーを開いて"
+
+msgid "Get the Calendar app"
+msgstr "カレンダーアプリをダウンロードしてください"
+
+msgid "This picture cannot be shown."
+msgstr "この画像は表示できません。"
+
+msgid "No picture"
+msgstr "写真はない"
+
+msgid "Fit"
+msgstr "フィット"
+
+msgid "Saved"
+msgstr "保存しました"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "%d × %d pixels"
+msgstr "%d × %dピクセル"
+
+msgid "About this picture"
+msgstr "この絵について"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "This picture has no file to save."
+msgstr "この画像には保存するファイルがありません。"
+
+msgid "Already in Pictures"
+msgstr "すでに写真にも"
+
+msgid "Saved to Pictures"
+msgstr "画像に保存しました"
+
+msgid "Could not save: %s"
+msgstr "保存できませんでした: %s"
+
+msgid "the card is full?"
+msgstr "カードが満タン？"
+
+msgid "Last picture"
+msgstr "最後の写真"
+
+msgid "First picture"
+msgstr "最初の写真"
+
+msgid "Save to Pictures"
+msgstr "画像に保存します"
+
+msgid "Turn right"
+msgstr "右折し"
+
+msgid "Turn left"
+msgstr "左折し"
+
+msgid "Fit to screen"
+msgstr "スクリーンにフィット"
+
+msgid "Nothing here yet."
+msgstr "まだ何もない。"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "OK"
+msgstr "わかった"
+
+msgid "Cannot open %s"
+msgstr "%sを開けません"
+
+msgid "%s keeps stopping"
+msgstr "%s が止まらない"
+
+msgid ""
+"%s stopped working the last %s times it was used%s\n"
+"\n"
+"Resetting it starts it like new. Its data (downloads, settings) is moved aside, not deleted."
+msgstr ""
+
+msgid "Open anyway"
+msgstr "とにかく開けて"
+
+msgid "Reset"
+msgstr "リセット"
+
+msgid "%s was reset"
+msgstr "%s がリセットされました"
+
+msgid "The update screen is not available"
+msgstr "更新スクリーンは使用できません"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Clear all"
+msgstr "すべてクリアだ"
+
+msgid "Nothing here. Apps you use can send notifications."
+msgstr "何もない　ここは何もない。 使っているアプリは通知を送ることができる。"
+
+msgid "Notifications are turned off (Settings > Files & apps)."
+msgstr "通知はオフになります（設定 > ファイルとアプリ）。"
+
+msgid "%s more  ·  Show all"
+msgstr "もう %s  ·  すべて表示する"
+
+msgid "Notifications cleared"
+msgstr "通知はクリア"
+
+msgid "No notifications."
+msgstr "通知はありません。"
+
+msgid "%s  ·  now"
+msgstr "%s  ·  さあ"
+
+msgid "Enter it once more"
+msgstr "もう一度入力してください"
+
+msgid "4 to 12 digits"
+msgstr "4桁から12桁まで"
+
+msgid "Confirm"
+msgstr "確認する"
+
+msgid "PIN"
+msgstr "ピン"
+
+msgid "A PIN has at least 4 digits"
+msgstr "PINは少なくとも4桁である"
+
+msgid "They do not match. Try again."
+msgstr "合わないよ。 もう一度やってみて。"
+
+msgid "Confirm the password"
+msgstr "パスワードを確認してください"
+
+msgid "Password"
+msgstr "パスワード"
+
+msgid "The same password again"
+msgstr "また同じパスワード"
+
+msgid "At least 4 characters"
+msgstr "少なくとも4文字"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "Use at least 4 characters"
+msgstr "4文字以上を使用してください"
+
+msgid "The passwords do not match"
+msgstr "パスワードが一致しない"
+
+msgid " Trying your saved networks again…"
+msgstr " 保存したネットワークを再度試しています…"
+
+msgid " Next try in about %s s."
+msgstr " 次は約 %s 秒で試してみてください。"
+
+msgid " Next try in about %s min."
+msgstr " 次は約 %s 分後にやり直す。"
+
+msgid "Wi-Fi is not working"
+msgstr "Wi-Fiが動作しません"
+
+msgid "%s Restart the Kobo and try again."
+msgstr "%s Koboを再起動してもう一度試してください。"
+
+msgid "No Wi-Fi hardware was found."
+msgstr "Wi-Fiハードウェアが見つかりません。"
+
+msgid "Turning Wi-Fi off…"
+msgstr "Wi-Fiをオフにしています…"
+
+msgid "Wi-Fi is off"
+msgstr "Wi-Fiはオフです"
+
+msgid "Turn it on to connect. Off saves battery."
+msgstr "接続するにはスイッチを入れてください。 バッテリーを節約するためオフにします。"
+
+msgid "Turning Wi-Fi on…"
+msgstr "Wi-Fiをオンにしています…"
+
+msgid "This takes a few seconds."
+msgstr "数秒かかりますが."
+
+msgid "Connecting to %s…"
+msgstr "%s に接続中…"
+
+msgid "the network"
+msgstr "ネットワークです"
+
+msgid "Signal %s %%"
+msgstr "信号 %s %%"
+
+msgid "%s · address %s"
+msgstr "%s · アドレス %s"
+
+msgid "Connected to %s"
+msgstr "%sに接続済み"
+
+msgid "Looking for networks…"
+msgstr "ネットワークを探す…"
+
+msgid "Your saved networks are connected automatically."
+msgstr "保存されたネットワークは自動的に接続されます。"
+
+msgid "Choose one below when the list appears."
+msgstr "リストが表示されると、下の一つを選択してください。"
+
+msgid "Could not connect to %s"
+msgstr "%sに接続できませんでした"
+
+msgid "Something went wrong."
+msgstr "何かおかしいです。"
+
+msgid "Not connected"
+msgstr "接続していません"
+
+msgid "Choose a network below."
+msgstr "下のネットワークを選択してください。"
+
+msgid "None of your saved networks is in range.%s"
+msgstr ""
+
+msgid "Wi-Fi could not start: %s"
+msgstr "Wi-Fiを起動できませんでした: %s"
+
+msgid "unknown error"
+msgstr "未知のエラー"
+
+msgid "Could not connect to %s: %s"
+msgstr "%sに接続できませんでした: %s"
+
+msgid "Wi-Fi connection lost. Reconnecting…"
+msgstr "Wi-Fi接続が失われました。 再接続中…"
+
+msgid "Wi-Fi connection lost"
+msgstr "Wi-Fi接続が失われました"
+
+msgid "Wi-Fi: turning off…"
+msgstr "Wi-Fi: 切り替え中…"
+
+msgid "Wi-Fi off"
+msgstr "Wi-Fiオフ"
+
+msgid "Wi-Fi: %s"
+msgstr "Wi-Fi: %s"
+
+msgid "Wi-Fi: turning on…"
+msgstr "Wi-Fi: 起動中…"
+
+msgid "Wi-Fi: looking for networks…"
+msgstr "Wi-Fi: ネットワークを探しています…"
+
+msgid "Wi-Fi: connecting to %s"
+msgstr "Wi-Fi: %s に接続中"
+
+msgid "Wi-Fi: not connected"
+msgstr "Wi-Fi: 接続されていません"
+
+msgid "Wi-Fi on, not connected"
+msgstr "Wi-Fiはオンですが、接続されていません"
+
+msgid "Wi-Fi is not available"
+msgstr "Wi-Fiは利用できません"
+
+msgid "No Wi-Fi hardware found"
+msgstr "Wi-Fiハードウェアが見つかりません"
+
+msgid "Wi-Fi could not be switched"
+msgstr "Wi-Fiを切り替えることはできませんでした"
+
+msgid "Wi-Fi is on. Choose a network in Settings > Wi-Fi & FTP"
+msgstr "Wi-Fiがオンです。 設定 > Wi-FiとFTPでネットワークを選択します"
+
+msgid "Disconnecting from %s…"
+msgstr "%s からの接続を切断中…"
+
+msgid "The battery cannot be read."
+msgstr "バッテリーが読み込めません。"
+
+msgid "Charging. It reaches %d %% in about %s."
+msgstr "充電中です。 約 %2$s で%1$d%%に達する。"
+
+msgid "Charging."
+msgstr "充電中です。"
+
+msgid "Full. You can unplug the charger."
+msgstr "満杯。 充電器のプラグを抜けてもいい。"
+
+msgid "Plugged in, not charging."
+msgstr "充電中だが、プラグは入っていない。"
+
+msgid "Enough for about %s of reading."
+msgstr "読み込み量の %s 分に十分です。"
+
+msgid "Not plugged in."
+msgstr "プラグが入っていない。"
+
+msgid "If it only sleeps"
+msgstr "寝ているだけならね"
+
+msgid "about %s"
+msgstr "%s についてです"
+
+msgid "Reading uses"
+msgstr "読み方"
+
+msgid "%.1f %% an hour"
+msgstr ""
+
+msgid "Battery condition"
+msgstr "バッテリーの状態"
+
+msgid "good"
+msgstr "よし"
+
+msgid "a little worn"
+msgstr "少し汚れがあります"
+
+msgid "worn"
+msgstr "着用感はありますが"
+
+msgid "It still holds"
+msgstr "それは今もそうだ"
+
+msgid "%d %% of what it did when new"
+msgstr "新品時の %d%% です"
+
+msgid "known after a few charges"
+msgstr "数件の告発で知られた"
+
+msgid "%d %%"
+msgstr "%d %%"
+
+msgid "Charge up to"
+msgstr "最大で"
+
+msgid "80 %, lasts longer"
+msgstr "80%、長持ち"
+
+msgid "100 %"
+msgstr ""
+
+msgid "Front light"
+msgstr "フロントライト"
+
+msgid "Brightness"
+msgstr "明るさ"
+
+msgid "Color temperature"
+msgstr "色温度"
+
+msgid "Cool"
+msgstr "寒色"
+
+msgid "Warm"
+msgstr "暖色"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Clock"
+msgstr "時計"
+
+msgid "Battery"
+msgstr "バッテリー"
+
+msgid "User"
+msgstr "ユーザー"
+
+msgid "Reader"
+msgstr "読者"
+
+msgid "Switch user"
+msgstr "ユーザーを切り替えます"
+
+msgid "Lock now"
+msgstr "今すぐロック"
+
+msgid "Change picture"
+msgstr "写真を変えて"
+
+msgid "Add a picture"
+msgstr "写真を追加してください"
+
+msgid "Your picture"
+msgstr "あなたの写真です"
+
+msgid "Picture changed"
+msgstr "画像が変わりました"
+
+msgid "Remove picture"
+msgstr "画像を削除"
+
+msgid "Picture removed"
+msgstr "画像は削除しました"
+
+msgid "  ·  encrypted"
+msgstr "  ·  暗号化されている"
+
+msgid "Pictures"
+msgstr "画像"
+
+msgid "Downloads"
+msgstr "ダウンロード"
+
+msgid "Sketches"
+msgstr "スケッチ"
+
+msgid "Screenshots"
+msgstr "スクリーンショット"
+
+msgid "Choose a picture"
+msgstr "画像を選んでください"
+
+msgid "%s pictures"
+msgstr "画像 %s"
+
+msgid "No pictures yet. Copy pictures (PNG or JPEG) into the Pictures folder over USB, FTP or KDE Connect, then come back here."
+msgstr "まだ写真はありません。 USB、FTPまたはKDE Connectを使って画像（PNGまたはJPEG）をPicturesフォルダにコピーし、ここに戻ってください。"
+
+msgid "space"
+msgstr "スペース"
+
+msgid "just now"
+msgstr "たった今"
+
+msgid "%s min ago"
+msgstr "%s 分前"
+
+msgid "%s h ago"
+msgstr "%s 時間前"
+
+msgid "%s days ago"
+msgstr "%s 日前"
+
+msgid "(spaces only)"
+msgstr "(スペースのみ)"
+
+msgid "Paste"
+msgstr "貼り付け"
+
+msgid "Nothing copied yet. Copy text in an app, or from a computer with the KDE Connect app."
+msgstr "まだ何もコピーされていません。 アプリケーション内のテキストをコピーするか、KDE Connectアプリケーションを使ってコンピュータからテキストをコピーします。"
+
+msgid "This field is full"
+msgstr "このフィールドは空です"
+
+msgid "Only the start fitted into this field"
+msgstr "スタートのみがこのフィールドに入っています"
+
+msgid "No emoji on this system"
+msgstr "このシステムにはエモーションがありません"
+
+msgid "Recent"
+msgstr "最近"
+
+msgid "Emoji"
+msgstr "感情アイコン"
+
+msgid "Nothing copied yet"
+msgstr "まだ何もコピーされていません"
+
+msgid "Paste something copied earlier…"
+msgstr "先ほどコピーしたものを貼り付ける…"
+
+msgid "Copy all"
+msgstr "了解"
+
+msgid "Copied"
+msgstr "コピーしました"
+
+msgid "Cut all"
+msgstr "すべて切れ"
+
+msgid "Cut"
+msgstr "切り取り"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "Show"
+msgstr "表示"
+
+msgid "Hide"
+msgstr "隠す"
+
+msgid "Please type something first"
+msgstr "まず何かを入力してください"
+
+msgid "GlyphexOS %s."
+msgstr "GlyphexOS %s。"
+
+msgid "UPDATED"
+msgstr "更新"
+
+msgid "WHAT'S NEW"
+msgstr "ニュース"
+
+msgid "GlyphexOS %s"
+msgstr "GlyphexOS %s"
+
+msgid "You are on the newest version, updated from %s. Your books, apps, notes and settings were kept."
+msgstr ""
+
+msgid "The version on this reader and what changed in it."
+msgstr "このリーダーのバージョンとその中で何が変わったか。"
+
+msgid "Details"
+msgstr "詳細"
+
+msgid "URGENT  ·  GLYPHEXOS"
+msgstr "緊急です  ·  グリフェクス"
+
+msgid "IMPORTANT  ·  GLYPHEXOS"
+msgstr "重要です  ·  グリフェクス"
+
+msgid "This is not a WireGuard file: it has no PrivateKey."
+msgstr "これはWireGuardファイルではなく、PrivateKeyがない。"
+
+msgid "The file has no server (PublicKey in [Peer])."
+msgstr "ファイルにはサーバがありません（[ピア]内のPublicKey）。"
+
+msgid "The file has no IPv4 address. GlyphexOS does not use IPv6."
+msgstr "ファイルにはIPv4アドレスがありません。 GlyphexOSはIPv6を使用していない。"
+
+msgid "The file has no usable server address (Endpoint)."
+msgstr "ファイルには使用可能なサーバアドレス（エンドポイント）がありません。"
+
+msgid "The PresharedKey in the file is damaged."
+msgstr "ファイルのPresharedKeyが損傷しています。"
+
+msgid "Choose a VPN file first (Settings > Wi-Fi & FTP > VPN)."
+msgstr "まず、VPNファイルを選択します(設定 > Wi-FiとFTP > VPN)。"
+
+msgid "This file is too large for a VPN file."
+msgstr "このファイルはVPNファイルにとって大きすぎます。"
+
+msgid "Give it a short name without slashes."
+msgstr "短い名前をスラッシュなしで付けて下さい。"
+
+msgid "Could not write the file."
+msgstr "ファイルに書き込めませんでした。"
+
+msgid "The clock is not set yet; the VPN needs the right time."
+msgstr "まだ時計は設定されていません。"
+
+msgid "The VPN server %s was not found."
+msgstr "VPNサーバ %s が見つかりませんでした。"
+
+msgid "The VPN could not be started."
+msgstr "VPN を開始できませんでした。"
+
+msgid "The VPN server does not answer. Check the file, or try another server."
+msgstr "VPNサーバが応答しません。 ファイルを確認したり、別のサーバを試してみてください。"
+
+msgid "Connect to Wi-Fi first."
+msgstr "まずWi-Fiに接続してください。"
+
+msgid "Display & light"
+msgstr "画面とライト"
+
+msgid "Front light, screen refresh and orientation"
+msgstr "フロントライト、スクリーンリフレッシュ、方位"
+
+msgid "Reading manager and how books look: fonts, layout, status bar"
+msgstr "読書マネージャと本の見た目：フォント、レイアウト、ステータスバー"
+
+msgid "Wi-Fi & FTP"
+msgstr "Wi-FiとFTP"
+
+msgid "Wireless networks and file access from a computer"
+msgstr "ワイヤレスネットワークとコンピュータからのファイルアクセス"
+
+msgid "Computer connection"
+msgstr "パソコンとの接続"
+
+msgid "Using the USB cable to copy books"
+msgstr "USBケーブルを使って本をコピーする"
+
+msgid "Power & battery"
+msgstr "電源とバッテリー"
+
+msgid "Sleep, power off, battery life and health"
+msgstr "スリープ、パワーオフ、バッテリー寿命、健康状態"
+
+msgid "Language & time"
+msgstr "言語と時刻"
+
+msgid "Language, clock, time zone and calendar"
+msgstr "言語、時計、タイムゾーン、カレンダー"
+
+msgid "Home manager, touch screen, restart"
+msgstr "ホームマネージャー、タッチスクリーン、再起動"
+
+msgid "Users & lock"
+msgstr "ユーザーとロック"
+
+msgid "Who uses this reader, PIN or password, encrypted home folders"
+msgstr "誰がこのリーダーを使っているか、PINまたはパスワード、暗号化されたホームフォルダ"
+
+msgid "Customize"
+msgstr "カスタマイズ"
+
+msgid "Top bar, home screen bar, wallpaper, sleep, power-off and lock screens"
+msgstr "トップバー、ホーム画面バー、壁紙、スリープ、パワーオフ、ロックスクリーン"
+
+msgid "Files & apps"
+msgstr "ファイルとアプリ"
+
+msgid "File manager, the apps that open each kind of file, notifications"
+msgstr "ファイルマネージャ、各種ファイルを開くアプリケーション、通知など"
+
+msgid "Storage"
+msgstr "ストレージ"
+
+msgid "Space used by books and apps"
+msgstr "本やアプリが使うスペース"
+
+msgid "GlyphexOS and app updates, when to check, notices"
+msgstr "GlyphexOSとアプリの更新、チェックする時期、注意点"
+
+msgid "Software and hardware information"
+msgstr "ソフトウェアとハードウェアの情報"
+
+msgid "Full"
+msgstr "満杯"
+
+msgid "Charging"
+msgstr "充電中"
+
+msgid "Plugged in, not charging"
+msgstr "充電中だが、プラグは入っていない"
+
+msgid "About %d h %02d min left if you keep using it like now"
+msgstr "今のように使い続ければ残り%d時間%02d分"
+
+msgid "Not plugged in"
+msgstr "電源に未接続"
+
+msgid "Not known yet: it shows after a few charges (%d %% done)"
+msgstr "まだ分かっていない: 数回の充電後に表示される (%d %% 完了)"
+
+msgid "Good"
+msgstr "良好"
+
+msgid "A little worn"
+msgstr "少し汚れがあります"
+
+msgid "Worn: it holds much less than when new"
+msgstr "使用感：新品よりもずっと持ちやすさが劣る"
+
+msgid "%s. Holds %d %% of what it did when new"
+msgstr "%s. 新しい時の %d%% を保持します"
+
+msgid "Not known yet: GlyphexOS watches how you use it (%d %% done)"
+msgstr "まだ分かっていない: GlyphexOSは、あなたの使用方法を監視しています (%d %% done)"
+
+msgid "About %d h of reading left"
+msgstr "読み込み時間は約 %d h 残っています"
+
+msgid "(or %d days if it only sleeps)"
+msgstr "(睡眠のみの場合は %d 日)"
+
+msgid "daylight saving time"
+msgstr "夏時間です"
+
+msgid "Every page"
+msgstr "ページごとに"
+
+msgid "Every 2 pages"
+msgstr "2ページごとに"
+
+msgid "Every 3 pages"
+msgstr "3ページごとに"
+
+msgid "Every 4 pages"
+msgstr "4ページごとに"
+
+msgid "Every 5 pages"
+msgstr "5ページごとに"
+
+msgid "Every 6 pages"
+msgstr "6ページごとに"
+
+msgid "Every 10 pages"
+msgstr "10ページごとに"
+
+msgid "Every 20 pages"
+msgstr "20ページごとに"
+
+msgid "Never"
+msgstr "しない"
+
+msgid "Every time it wakes up"
+msgstr "目覚めるたびに"
+
+msgid "After 1 minute asleep"
+msgstr "1分で眠る"
+
+msgid "After 5 minutes asleep"
+msgstr "5分寝たら"
+
+msgid "After 15 minutes asleep"
+msgstr "15分寝たら"
+
+msgid "After 30 minutes asleep"
+msgstr "30分寝た後"
+
+msgid "After 1 hour asleep"
+msgstr "睡眠1時間後"
+
+msgid "After 4 hours asleep"
+msgstr "4時間寝た後"
+
+msgid "As usual for the language"
+msgstr "言語の標準"
+
+msgid "Nothing (VPN off)"
+msgstr "何もありません（VPNオフ）"
+
+msgid "Connected (%s)"
+msgstr "接続しました (%s)"
+
+msgid "Connects with Wi-Fi"
+msgstr "Wi-Fiに接続できます"
+
+msgid "Connects when a chosen app opens"
+msgstr "選択したアプリが開くと接続します"
+
+msgid "5 MB"
+msgstr "5MB"
+
+msgid "10 MB"
+msgstr "10MB"
+
+msgid "20 MB (recommended)"
+msgstr "20MB（推奨）です"
+
+msgid "50 MB"
+msgstr "50MB"
+
+msgid "100 MB"
+msgstr "100MB"
+
+msgid "250 MB"
+msgstr "250MB"
+
+msgid "No size limit"
+msgstr "大きさ制限はありません"
+
+msgid "Only this start"
+msgstr "これからだけだ"
+
+msgid "The last 2 starts"
+msgstr "前2戦はスタート"
+
+msgid "The last 3 starts (recommended)"
+msgstr "最後の3回（推奨）"
+
+msgid "The last 5 starts"
+msgstr "前5戦の出走馬"
+
+msgid "The last 10 starts"
+msgstr "前10戦目のスタートで"
+
+msgid "The last 25 starts"
+msgstr "過去25回のスタート"
+
+msgid "The last 50 starts"
+msgstr "50回目のスタートで"
+
+msgid "Any number (size limit only)"
+msgstr "任意の数（サイズ制限のみ）"
+
+msgid "Forever (recommended)"
+msgstr "永遠（推奨）"
+
+msgid "2 years"
+msgstr "2年"
+
+msgid "1 year"
+msgstr "1年間"
+
+msgid "6 months"
+msgstr "6ヶ月"
+
+msgid "3 months"
+msgstr "3ヶ月"
+
+msgid "30 days"
+msgstr "30日間"
+
+msgid "7 days"
+msgstr "7日間"
+
+msgid "Under 100 MB free"
+msgstr "100MB未満のフリースペース"
+
+msgid "Under 200 MB free (recommended)"
+msgstr "200MB以下のフリースペース（推奨）が必要です"
+
+msgid "Under 500 MB free"
+msgstr "500MB未満のフリー空間"
+
+msgid "Under 1 GB free"
+msgstr "1GB未満の空き容量です"
+
+msgid "Automatic (right to left for manga)"
+msgstr "自動（マンガは右から左）"
+
+msgid "Left to right"
+msgstr "左から右へ"
+
+msgid "Right to left (manga)"
+msgstr "右から左（マンガ）"
+
+msgid "Whole page"
+msgstr "全ページ"
+
+msgid "Fit width (scroll down)"
+msgstr "幅に合わせる（スクロールダウン）"
+
+msgid "Narrow"
+msgstr "狭い"
+
+msgid "Wide"
+msgstr "広い"
+
+msgid "Tap left/right edge"
+msgstr "左/右端をタップする"
+
+msgid "Tap anywhere, left half goes back"
+msgstr "左半分をタップすると、左半分が戻る"
+
+msgid "Swipe only"
+msgstr "スワイプのみ"
+
+msgid "After 2 minutes"
+msgstr "2分後"
+
+msgid "After 5 minutes"
+msgstr "5分後に"
+
+msgid "After 10 minutes"
+msgstr "10分後に"
+
+msgid "After 15 minutes"
+msgstr "15分後に"
+
+msgid "After 30 minutes"
+msgstr "30分後に洗い流す"
+
+msgid "After 1 hour"
+msgstr "1時間後に飲む"
+
+msgid "After 6 hours asleep"
+msgstr "睡眠6時間後"
+
+msgid "After 1 day asleep"
+msgstr "1日寝た後"
+
+msgid "After 3 days asleep"
+msgstr "3日間寝た後"
+
+msgid "After 1 week asleep"
+msgstr "1週間寝た後"
+
+msgid "GlyphexOS logo"
+msgstr "GlyphexOSロゴ"
+
+msgid "Keep the current page"
+msgstr "現在のページを保持します"
+
+msgid "Blank"
+msgstr "空白です"
+
+msgid "Automatic"
+msgstr "自動"
+
+msgid "The deepest one that works on this reader, tested after every update"
+msgstr "このリーダーで動作する最も深いものは、毎回のアップデート後にテストされています"
+
+msgid "Lighter (STOP: a few days of standby)"
+msgstr "ライトアップ（STOP：数日間の待機）"
+
+msgid "Lightest (WAIT: less than a day of standby)"
+msgstr ""
+
+msgid "Only to find out whether sleep causes a problem"
+msgstr "睡眠が問題なのかどうかを調べるためだ"
+
+msgid "On and off together with Wi-Fi"
+msgstr "ワイヤレスでON/OFFが同時に行えます"
+
+msgid "Recommended"
+msgstr "推奨します"
+
+msgid "Always on when Wi-Fi is connected"
+msgstr "Wi-Fiに接続しているときは常にオン"
+
+msgid "The switch below cannot turn it off"
+msgstr "下のスイッチではオフできません"
+
+msgid "Off with Wi-Fi, on only by hand"
+msgstr "ワイヤレスでオフ、手動でのみオン"
+
+msgid "Turning Wi-Fi on again does not start it"
+msgstr "再度Wi-Fiをオンにしても起動しない"
+
+msgid "Always off"
+msgstr "いつもオフだ"
+
+msgid "No file access over Wi-Fi"
+msgstr "Wi-Fi経由でのファイルアクセスはできません"
+
+msgid "21 (standard)"
+msgstr "21（標準）"
+
+msgid "Kinder to the battery: it stays good for more years"
+msgstr "バッテリーにやさしい：長く使える"
+
+msgid "Start immediately"
+msgstr "すぐに始めてくれ"
+
+msgid "2 seconds"
+msgstr "2秒"
+
+msgid "3 seconds"
+msgstr "3秒"
+
+msgid "5 seconds"
+msgstr "5秒"
+
+msgid "10 seconds"
+msgstr "10秒"
+
+msgid "Always wait"
+msgstr "いつも待ってるんだよ"
+
+msgid "Every hour"
+msgstr "毎時間"
+
+msgid "Every 3 hours"
+msgstr "3時間ごとに"
+
+msgid "Every 6 hours"
+msgstr "6時間ごとに"
+
+msgid "Once a day"
+msgstr ""
+
+msgid "Once a week"
+msgstr "週に一度"
+
+msgid "Switch Wi-Fi on briefly"
+msgstr "短時間Wi-Fiをオンにしてください"
+
+msgid "Off again after the check (10-20 s with a saved network)"
+msgstr "チェック後に再度オフ（ネットワークを保存した場合は10-20秒）"
+
+msgid "Only when Wi-Fi is on anyway"
+msgstr "とにかくWi-Fiがオンの時だけだ"
+
+msgid "When Wi-Fi is on anyway"
+msgstr "とにかくWi-Fiがオンの時"
+
+msgid "Recommended: installing still waits for you"
+msgstr "推奨: インストールはまだ待っています"
+
+msgid "Always"
+msgstr "常に"
+
+msgid "Keeps Wi-Fi on until the download is done"
+msgstr "ダウンロードが完了するまでWi-Fiをオンに保つ"
+
+msgid "Only when I tap Download"
+msgstr "ダウンロードをタップするときだけだ"
+
+msgid "Tell me; I update them in the App Store"
+msgstr "教えてくれ App Storeで更新するから"
+
+msgid "Install them automatically"
+msgstr "自動的にインストールします"
+
+msgid "An app that is open is updated the next time"
+msgstr "開いているアプリは次回更新されます"
+
+msgid "Straight to the newest"
+msgstr "最新のものに直接移行します"
+
+msgid "One version after the other"
+msgstr "バージョンが続く"
+
+msgid "At any battery level"
+msgstr "どんな電池レベルでも"
+
+msgid "Not below 15 %"
+msgstr "15%以下ではない"
+
+msgid "Not below 30 %"
+msgstr "30%以下ではない"
+
+msgid "Not below 50 %"
+msgstr "50%以下ではない"
+
+msgid "All news"
+msgstr "すべてのニュース"
+
+msgid "Important and urgent only"
+msgstr "重要・緊急のみです"
+
+msgid "Urgent only"
+msgstr "緊急のみです"
+
+msgid "Emergencies, such as a release to avoid"
+msgstr "放出を避けるなどの緊急事態"
+
+msgid "Turn the ComfortLight PRO front light on or off."
+msgstr "コンフォートライトプロの前面灯をオンオフします。"
+
+msgid "Front light level. Low values are very dim for reading in the dark."
+msgstr "前面照明レベル。 暗いところで読むには低値が非常に暗くなる。"
+
+msgid "0 % is cool white, 100 % is warm amber light (easier on the eyes at night)."
+msgstr "0%はクールホワイト、100%は暖かい琥珀色の光（夜間は目にやさしい）。"
+
+msgid "Full page refresh"
+msgstr "全ページリフレッシュ"
+
+msgid "How often the screen flashes to remove ghosting (Kobo's default is every 6 pages)."
+msgstr "ゴーストを除去するためにスクリーンが点滅する頻度（Koboのデフォルトは6ページごと）。"
+
+msgid "Fast black-and-white updates"
+msgstr "白黒画像の速い更新"
+
+msgid "Use the fastest waveforms for pen strokes and button presses."
+msgstr "ペンストロークやボタン押しに最も速い波形を使う。"
+
+msgid "Turn the picture upside down."
+msgstr "絵を逆さまにして."
+
+msgid "Battery percentage in the top bar"
+msgstr "上部のバーにバッテリーの割合が表示されます"
+
+msgid "Show the number next to the battery icon."
+msgstr "バッテリーアイコンの隣に数字を表示します。"
+
+msgid "Panel power-off delay"
+msgstr "パネルの停止遅延"
+
+msgid "How long the display's high-voltage supply stays on after an update."
+msgstr "更新後、ディスプレイの高電圧供給がどれだけ続くか。"
+
+msgid "Typeface for book text. Add your own TTF/OTF fonts to the Fonts folder."
+msgstr "本のテキスト用のフォント。 フォントフォルダに自分のTTF/OTFフォントを追加できます。"
+
+msgid "Font size"
+msgstr "文字サイズ"
+
+msgid "Size of book text in points."
+msgstr "点で表す本のテキストサイズ。"
+
+msgid "Font darkness"
+msgstr "フォントの暗さ"
+
+msgid "Makes thin letters heavier and blacker on E Ink."
+msgstr "Eインクで薄い文字を重く黒くする。"
+
+msgid "Space between lines."
+msgstr "行間隔。"
+
+msgid "Space around the text."
+msgstr "テキストの周りに空白を入れる。"
+
+msgid "Justify text"
+msgstr "テキストを正面から並べる"
+
+msgid "Align both edges of paragraphs."
+msgstr "段落の両端を整列する。"
+
+msgid "Break long words at line ends (English)."
+msgstr "行末に長い単語を分割する。"
+
+msgid "Use the book's own alignment, indents and spacing. Turn off for plain, uniform text."
+msgstr "本の自身のアラインメント、字下げ、間隔を使用します。 単純な一様なテキストの場合はオフにします。"
+
+msgid "Page turning"
+msgstr "ページをめくる"
+
+msgid "How to turn pages. The middle of the screen always opens the menu."
+msgstr "ページをめくる方法。 画面の中央は常にメニューを開く。"
+
+msgid "Show reading progress"
+msgstr "読み込みの進捗を表示します"
+
+msgid "Page numbers and chapter progress at the bottom."
+msgstr "ページ番号と章の進行は下に表示される。"
+
+msgid "White text on a black page."
+msgstr "黒いページに白いテキスト。"
+
+msgid "Comic and manga page order"
+msgstr "漫画・コミックのページ順"
+
+msgid "Which way pages turn. Automatic reads manga (marked in the file, or kept in a Manga folder) right to left."
+msgstr "ページをどの方向に回すか。 自動的にマンガを右から左へ読む（ファイルにマークされたり、マンガフォルダに保存されている）。"
+
+msgid "Comic page size"
+msgstr "漫画ページサイズ"
+
+msgid "Show whole pages, or fill the screen width and scroll."
+msgstr "ページ全体を表示するか、スクリーン幅にフィルタリングしてスクロールします。"
+
+msgid "Continue the series"
+msgstr "続けてみよう"
+
+msgid "At the end of a chapter or book, offer the next one in the series (manga chapters open directly)."
+msgstr ""
+
+msgid "Reading manager"
+msgstr "読書アプリ"
+
+msgid "Opens your books. The settings below belong to it and change when you choose another one."
+msgstr "あなたの本を開く。 以下の設定はそれに属し、他のものを選択すると変更されます。"
+
+msgid "Reading manager per file type"
+msgstr "ファイルタイプごとの読み込みマネージャ"
+
+msgid "Open some kinds of files with a different reading manager."
+msgstr "別の読み取りマネージャであるいくつかのファイルを開きます。"
+
+msgid "Installed reading managers"
+msgstr "読み込みマネージャをインストールしました"
+
+msgid "Wi-Fi"
+msgstr "ワイヤレスLAN"
+
+msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
+msgstr "上部バーのWi-Fiアイコンをタップして切り替え、タップし続けてネットワークを選択します。 バッテリーを節約するためオフにします。"
+
+msgid "Status"
+msgstr "状態"
+
+msgid "Connect to a network, add a hidden one, forget saved ones."
+msgstr "ネットワークに接続し、隠しネットワークを追加し、保存したものを忘れることもできます。"
+
+msgid "Connection details"
+msgstr "接続の詳細"
+
+msgid "IP address, router, signal, MAC address."
+msgstr "IPアドレス、ルーター、信号、MACアドレス。"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
+msgstr "すべてのデータをWireGuard VPN経由で送信するか、選択したアプリケーションだけを送信します。"
+
+msgid "IP address"
+msgstr "IPアドレス"
+
+msgid "Router"
+msgstr "ルーター"
+
+msgid "Signal"
+msgstr "信号だ"
+
+msgid "MAC address"
+msgstr "MACアドレス"
+
+msgid "Traffic"
+msgstr "交通渋滞"
+
+msgid "Address for your computer"
+msgstr "コンピュータのアドレスです"
+
+msgid "FTP server (files over Wi-Fi)"
+msgstr "FTPサーバ（Wi-Fi経由でファイルを送信） 無料"
+
+msgid "FTP server"
+msgstr "FTPサーバ"
+
+msgid "Lets a computer on the same network read and change the files on the SD card."
+msgstr "同じネットワーク上のコンピュータがSDカードにあるファイルを読み込み変更できるようにする。"
+
+msgid "Server status"
+msgstr "サーバの状態"
+
+msgid "When Wi-Fi turns on or off"
+msgstr "Wi-Fiがオン/オフになったとき"
+
+msgid "What happens to the FTP server when you switch Wi-Fi on or off."
+msgstr "Wi-Fiをオン/オフにすると、FTPサーバに何が起こるか。"
+
+msgid "Empty: no password (anyone on your network can connect). Set one on shared networks."
+msgstr ""
+
+msgid "Port"
+msgstr "港湾"
+
+msgid "How to connect"
+msgstr "接続方法"
+
+msgid "USB"
+msgstr "USB"
+
+msgid "Ask before connecting"
+msgstr "接続前に確認する"
+
+msgid "When the cable is plugged into a computer, ask whether to share the SD card. Off: share it automatically every time."
+msgstr "ケーブルをコンピュータに接続するときは、SDカードを共有するかどうかを確認してください。 オフ: 毎回自動的に共有します。"
+
+msgid "About"
+msgstr "情報"
+
+msgid "VPN file"
+msgstr "VPNファイル"
+
+msgid "Apps that use the VPN"
+msgstr "VPNを使用するアプリケーション"
+
+msgid "Connect the VPN automatically"
+msgstr "VPNに自動的に接続します"
+
+msgid "No connection without the VPN"
+msgstr "VPNなしでは接続できません"
+
+msgid "How long it lasts"
+msgstr "どれだけ持続するか"
+
+msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
+msgstr "充電が十分に行われていないバッテリーは、より遅く消耗する。 出発前に100%まで充電してください。"
+
+msgid "Go to sleep"
+msgstr "寝てろよ"
+
+msgid "Sleep after this long without use. Press the power button to wake."
+msgstr "こんなに長い間使わないのに寝てる。 電源ボタンを押して起動します。"
+
+msgid "Power off"
+msgstr "電源を切る"
+
+msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
+msgstr "こんなに長く眠った後は完全にスイッチを切ってください。 睡眠時は非常に少ない電池を使い、バッテリーがほとんど使えなくなったら自動的にスイッチを切る。"
+
+msgid "Sleep cover"
+msgstr "寝袋だよ"
+
+msgid "Sleep when a magnetic cover is closed and wake when it opens."
+msgstr "磁気カバーが閉じるとスリープ、開けると起動する。"
+
+msgid "What the screen shows while sleeping."
+msgstr "睡眠中にスクリーンが表示するもの。"
+
+msgid "Measurements"
+msgstr "測定"
+
+msgid "Deep sleep"
+msgstr "深い睡眠"
+
+msgid "While sleeping, stop the processor and keep only the memory alive (weeks of standby). Turn off only if waking up fails."
+msgstr "睡眠中はプロセッサを停止し、メモリのみを活性化しておく（数週間の待機）。 起動に失敗した場合のみオフにする。"
+
+msgid "Deep sleep depth"
+msgstr "深い睡眠の深さ"
+
+msgid "If the reader ever fails to wake, GlyphexOS restarts it by itself and uses a lighter sleep until the next update."
+msgstr "リーダーが起動できない場合、GlyphexOSは自動的に再起動し、次のアップデートまで軽いスリープを使用します。"
+
+msgid "Status LED heartbeat"
+msgstr "ステータスLEDハートビート"
+
+msgid "Blink the white LED every 3 s while running (diagnostics, costs a little battery)."
+msgstr "走行中は3秒ごとに白色LEDが点滅する（診断、電池消費量少ない）。"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "The language of GlyphexOS and of the apps that are translated. The home screen starts again when you change it."
+msgstr "GlyphexOSと翻訳されたアプリケーションの言語。 変更するとホーム画面が再び表示されます。"
+
+msgid "Current time"
+msgstr "現在の時間"
+
+msgid "Show 13:00 instead of 1:00 PM."
+msgstr "1:00 PM → 13:00"
+
+msgid "First day of the week"
+msgstr "週の始めの日"
+
+msgid "Used by calendars and reading statistics."
+msgstr "日付と読書統計に使用される。"
+
+msgid "Time zone"
+msgstr "時区"
+
+msgid "Choose your region, then the nearest city. Daylight saving time changes automatically."
+msgstr "地域を選び、最寄りの都市を選択します。 夏時間は自動的に変更される。"
+
+msgid "Day"
+msgstr "あの日は"
+
+msgid "Hour"
+msgstr ""
+
+msgid "Minute"
+msgstr "ちょっと待って"
+
+msgid "Home manager"
+msgstr "ホーム画面アプリ"
+
+msgid "The user interface started at boot (installed in /home/reader/Homes)."
+msgstr "ユーザインタフェースはブート時に開始される（/home/reader/Homesにインストールされている）。"
+
+msgid "Boot menu countdown"
+msgstr "ブートメニューカウントダウン"
+
+msgid "How long the boot menu waits before starting the home manager."
+msgstr "ホームマネージャを起動する前にブートメニューが待つ時間。"
+
+msgid "Calibrate touch screen"
+msgstr "タッチスクリーンを調整します"
+
+msgid "Run the touch test and orientation calibration."
+msgstr "タッチテストと方位校正を実行します。"
+
+msgid "Open boot menu"
+msgstr "ブートメニューを開く"
+
+msgid "Leave the home manager: hardware status, choose a home manager."
+msgstr "ホームマネージャを離れる：ハードウェアの状態、ホームマネージャを選択。"
+
+msgid "File manager"
+msgstr "ファイルマネージャ"
+
+msgid "Browses, moves and opens your files, and picks files for other apps (attachments)."
+msgstr "ファイルをブラウズ、移動、開くこともでき、他のアプリケーション用のファイル（添付ファイル）を選択することもできます。"
+
+msgid "Open text files with"
+msgstr "テキストファイルを開くには"
+
+msgid "JSON, code, notes, logs and other text. In the file manager, \"Open with\" can remember another app per file type."
+msgstr "JSON、コード、ノート、ログなどのテキスト。 ファイルマネージャでは、「開く」はファイルタイプごとに別のアプリを記憶することができます。"
+
+msgid "Default apps"
+msgstr "デフォルトのアプリ"
+
+msgid "Open pictures with"
+msgstr "画像を開くには"
+
+msgid "Messages from apps (downloads finished, chat messages). They appear briefly below the top bar and stay in the list behind the bell. Off: apps cannot send any."
+msgstr "アプリケーションからのメッセージ（ダウンロード完了、チャットメッセージ）。 上部のバーの下に短時間表示され、ベルの後ろのリストに残る。 オフ: アプリケーションは送信できません。"
+
+msgid "Send a test notification"
+msgstr "テスト通知を送信します"
+
+msgid "Shows how notifications look."
+msgstr "通知の見え方を表示します。"
+
+msgid "Clipboard history"
+msgstr "クリップボードの履歴"
+
+msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
+msgstr "先にコピーしたものを保持し、後で再度貼り付ける（ホームフォルダに保持されます）。 オフ: 最後にコピーしたもののみ、再起動するまでのみ。"
+
+msgid "Clipboard"
+msgstr "クリップボード"
+
+msgid "Entries to keep"
+msgstr "保管するエントリ"
+
+msgid "Pinned entries are kept in addition."
+msgstr "ピンされたエントリは追加で保持されます。"
+
+msgid "Clear the clipboard history"
+msgstr "クリップボードの履歴を消去します"
+
+msgid "Pinned entries stay."
+msgstr "ピンされたエントリは残る。"
+
+msgid "Books, apps, logs, statistics, caches: how much each takes, the biggest files, and cleaning up."
+msgstr "本、アプリケーション、ログ、統計、キャッシュ：それぞれの使用量、最大のファイル、クリーニング。"
+
+msgid "Refresh library"
+msgstr "ライブラリを更新"
+
+msgid "Look for books, comics and documents added or removed over FTP, USB or the web browser. This also happens by itself; use it if something is missing."
+msgstr "FTP、USBまたはウェブブラウザを使って追加された本や漫画、文書などを検索してください。 これも自動的に行われ、何かが欠けている場合は使ってください。"
+
+msgid "Warn me when the card is almost full"
+msgstr "カードが満タンになったら警告を出す"
+
+msgid "A notification when free space drops under this."
+msgstr "空き容量がこの値以下になると通知します。"
+
+msgid "Space"
+msgstr "宇宙"
+
+msgid "Book covers, web pages and other files apps can make again. Nothing of yours is deleted."
+msgstr "アプリは本のカバー、ウェブページなどを作成できる。 あなたのデータは何も削除されません。"
+
+msgid "What the top bar shows, and in which order: clock, notifications, Wi-Fi, light, battery, you."
+msgstr "上部のバーに表示されるものとその順番：時計、通知、Wi-Fi、ライト、バッテリー、あなた。"
+
+msgid "The bar at the bottom of the home screen: which sections, in which order, and apps of your choice."
+msgstr "ホーム画面の下部にあるバー：どのセクション、どの順番で、お好きなアプリ。"
+
+msgid "App folders open as a pop-up"
+msgstr "アプリケーションフォルダはポップアップで開きます"
+
+msgid "A card over the Apps page, like on a phone. Off: a folder opens as a page of its own."
+msgstr "スマホのようにアプリケーションページ上にカードが表示されます。 オフ: フォルダは別のページとして開きます。"
+
+msgid "A picture behind your apps on the home screen."
+msgstr "ホーム画面のアプリの背後に表示される画像です。"
+
+msgid "Sleep, power-off, restart and lock screens"
+msgstr "スリープ、パワーオフ、再起動、ロックスクリーン"
+
+msgid "Your own picture and text on each of them."
+msgstr "写真とテキストを自分で入れて、それぞれに自分の名前を書いてあげてください。"
+
+msgid "Top bar items"
+msgstr "トップバーのアイテム"
+
+msgid "Home screen bar items"
+msgstr "ホーム画面のバーアイテム"
+
+msgid "Wallpaper picture"
+msgstr "壁紙の絵"
+
+msgid "Wallpaper brightness"
+msgstr "壁紙の明るさ"
+
+msgid "Sleep screen text"
+msgstr "スリープスクリーンテキスト"
+
+msgid "Power-off screen text"
+msgstr "パワーオフスクリーンテキスト"
+
+msgid "Restart screen text"
+msgstr "スクリーンテキストを再起動します"
+
+msgid "Lock screen text"
+msgstr "ロックスクリーンテキスト"
+
+msgid "Add people, change your PIN or password, encrypt your home folder, switch user."
+msgstr "人を追加、PINやパスワードを変更、ホームフォルダを暗号化、ユーザを切り替えたりできます。"
+
+msgid "Number of notifications on the lock screen"
+msgstr "ロック画面に表示される通知の数"
+
+msgid "Only how many there are; what they say shows after unlocking."
+msgstr "ただいくつあるかだけで、ロック解除後に言われていることを見ることができます。"
+
+msgid "Ask for the PIN or password after sleep"
+msgstr "睡眠状態が終了した後に、PINまたはパスワードを入力してください"
+
+msgid "Always asked when the reader starts."
+msgstr "リーダーが始まるときに常に問い合わせる。"
+
+msgid "Lock"
+msgstr "ロック"
+
+msgid "Ask after sleep"
+msgstr "寝た後に聞いてみて"
+
+msgid "A short nap does not need the PIN again."
+msgstr "短い昼寝はもうPINが必要ない。"
+
+msgid "Ask who is reading at start"
+msgstr "読み始める前に誰が読んでいるか聞いてみましょう"
+
+msgid "With several users, the reader starts on a screen to choose (users without a lock tap their name)."
+msgstr "複数のユーザーがいる場合、リーダーは選択するスクリーンで起動します（ロックされていないユーザーは名前をタップしてください）。"
+
+msgid "Logs now"
+msgstr "ログを取る"
+
+msgid "Logs"
+msgstr "ログ"
+
+msgid "Keep logs up to"
+msgstr "ログを最新に保持してください"
+
+msgid "All logs together. When they grow past this, the oldest are deleted, a little at a time."
+msgstr "すべてのログを一緒に。 これを超えたとき、最も古いものは少しずつ削除される。"
+
+msgid "Keep the logs of"
+msgstr "ログを保管しておけ"
+
+msgid "Each start of the reader writes a new log. Whichever limit is reached first applies."
+msgstr "リーダを起動する度に新しいログが書き込まれる。 先に到達した限界が適用される。"
+
+msgid "Apply the limits now"
+msgstr "制限を適用してください"
+
+msgid "Otherwise they are applied at every start and every few minutes."
+msgstr "それ以外の場合は、始動のたびに数分ごとに適用される。"
+
+msgid "Everything except the log of this start (which is needed if something goes wrong now)."
+msgstr "起動時のログを除くすべて（今何かが間違った場合に必要なもの）。"
+
+msgid "Keep reading statistics"
+msgstr "統計を読んでいってください"
+
+msgid "Reading sessions older than this are removed from the statistics (calendar, streaks, time read). Your books' progress and finished marks are kept either way."
+msgstr "これより古い読書セッションは統計（カレンダー、ストリーク、時間読み）から削除されます。 どちらの方法でも、本の進捗や完成点は保持されます。"
+
+msgid "Reading statistics"
+msgstr "統計を読み込む"
+
+msgid "Software"
+msgstr "ソフトウェア"
+
+msgid "User name"
+msgstr "ユーザー名"
+
+msgid "Chosen in the first-start setup: the home folder is /home/<name>."
+msgstr "初期設定で選択: ホームフォルダは /home/<name>です。"
+
+msgid "First-start setup done"
+msgstr "初期設定完了"
+
+msgid "Software update"
+msgstr "システムの更新"
+
+msgid "Check for, download and install a new GlyphexOS (a screen of the system itself)."
+msgstr "新しいGlyphexOSを検索し、ダウンロードしてインストールします。"
+
+msgid "Check now"
+msgstr "今すぐ確認"
+
+msgid "GlyphexOS, your apps and notices. Switches Wi-Fi on for it if needed."
+msgstr "GlyphexOS、あなたのアプリケーションと通知。 必要に応じてWi-Fiをオンにする。"
+
+msgid "What's new in this version"
+msgstr "このバージョンの新機能は何ですか"
+
+msgid "The changes of the GlyphexOS version you have."
+msgstr "あなたが持っているGlyphexOSのバージョンの変更。"
+
+msgid "Check for updates automatically"
+msgstr "更新が自動的にチェックされます"
+
+msgid "A notification tells you when something new is out. GlyphexOS itself is never installed without asking."
+msgstr "新しいものが出たときに通知が表示されます。 GlyphexOS自体は問い合わせなしにインストールされない。"
+
+msgid "Automatic checks"
+msgstr "自動チェック"
+
+msgid "How often"
+msgstr "頻度"
+
+msgid "While the reader is in use. A sleeping reader does not check (it stays in deep sleep)."
+msgstr "リーダーが使用されている間。 睡眠状態のリーダーはチェックしない（深い睡眠状態に留まる）。"
+
+msgid "Check when the reader wakes up"
+msgstr "読み取り装置が起動したらチェックしてください"
+
+msgid "If the last check is at least 30 minutes old. Runs in the background while you read."
+msgstr "30分以上前に最後のチェックが行われた場合。 読むときにバックグラウンドで実行されます。"
+
+msgid "When Wi-Fi is off"
+msgstr "Wi-Fiがオフの場合"
+
+msgid "Needs a saved network. File access (FTP) does not start for a check."
+msgstr "ネットワークを保存する必要がある。 ファイルアクセス（FTP）がチェックのために開始されません。"
+
+msgid "No automatic checks below this level, unless the reader is charging."
+msgstr "リーダーが充電中でない限り、このレベル以下の自動チェックは行われません。"
+
+msgid "Check apps too"
+msgstr "あとアプリもチェックしてみて"
+
+msgid "Apps, home managers and reading managers from the App Store's sources."
+msgstr "App Storeのソースからアプリ、ホームマネージャ、読み取りマネージャ。"
+
+msgid "What happens"
+msgstr "何が起こるか"
+
+msgid "App updates"
+msgstr "アプリの更新"
+
+msgid "Tell me about new apps"
+msgstr "新しいアプリを教えてくれ"
+
+msgid "A notification when an app is added to the App Store."
+msgstr "App Storeにアプリが追加されたときの通知。"
+
+msgid "When several versions behind"
+msgstr "数バージョン後ろにいる時"
+
+msgid "Every GlyphexOS release is complete, so the newest can be installed at once. Where a version in between is needed first, it is installed on the way by itself."
+msgstr "GlyphexOSのリリースはすべて完了しており、最新版を一度にインストールできる。 まず中間のバージョンが必要な場合は、途中で自動的にインストールされます。"
+
+msgid "Download new GlyphexOS versions"
+msgstr "GlyphexOSの新バージョンをダウンロードしてください"
+
+msgid "In the background, verified. You choose when to install (App Store > Updates)."
+msgstr "バックグラウンドで、確認。 いつインストールするかはあなたが選択します（App Store > Updates）。"
+
+msgid "Show what's new after an update"
+msgstr "更新後の新機能を表示します"
+
+msgid "Once, when the home screen appears after GlyphexOS was updated."
+msgstr "GlyphexOSが更新された後にホーム画面が表示される時に一度。"
+
+msgid "Notices"
+msgstr "注意事項"
+
+msgid "Notices from GlyphexOS"
+msgstr "GlyphexOSからの通知"
+
+msgid "News and warnings about GlyphexOS, for example when a release should be skipped or you should back up first. Important ones also appear on the home screen until you tap OK."
+msgstr "GlyphexOSに関するニュースと警告、例えばリリースをスキップしたりバックアップを行った場合の注意点。 重要なものはOKをタップするまでホームスクリーンに表示されます。"
+
+msgid "Build"
+msgstr "建設"
+
+msgid "Device"
+msgstr "デバイス"
+
+msgid "Display"
+msgstr "ディスプレイ"
+
+msgid "Memory"
+msgstr "記憶力"
+
+msgid "Running for"
+msgstr "逃げてるよ"
+
+msgid "Unique ID"
+msgstr "ユニークなID"
+
+msgid "Important update: GlyphexOS %s"
+msgstr "重要な更新: GlyphexOS %s"
+
+msgid "GlyphexOS %s is available (recommended)"
+msgstr "GlyphexOS %s が利用可能です（推奨）"
+
+msgid "GlyphexOS %s is available"
+msgstr "GlyphexOS %s が利用可能です"
+
+msgid "Back up your files before installing it. "
+msgstr "インストールする前にファイルをバックアップしてください。 "
+
+msgid " Tap for details."
+msgstr " 詳細はタップしてください。"
+
+msgid "Tap to see what is new and update."
+msgstr "何が新しいのかを見るにはタップして更新します。"
+
+msgid "New in the App Store: %s"
+msgstr "App Storeの新機能: %s"
+
+msgid "%d new apps in the App Store"
+msgstr "App Storeで %d の新しいアプリが見つかりました"
+
+msgid "An update for %s"
+msgstr "%s の更新です"
+
+msgid "Updates for %d apps"
+msgstr "%d アプリの更新"
+
+msgid "%s. Tap to update them in the App Store."
+msgstr "%s. これをタップするとApp Storeで更新されます。"
+
+msgid "The update information is incomplete."
+msgstr "更新情報が不完全です。"
+
+msgid "GlyphexOS %s needs %s or newer first, and the list of versions in between could not be read. Try again later."
+msgstr "GlyphexOS %sは先に %s またはそれ以上のバージョンが必要で、その間のバージョンのリストを読み込めません。 後でやり直してください。"
+
+msgid "No release has been published yet."
+msgstr "まだリリースはない。"
+
+msgid "Connect to Wi-Fi to check for updates."
+msgstr "Wi-Fiに接続して更新をチェックします。"
+
+msgid "Could not connect to Wi-Fi."
+msgstr "Wi-Fiに接続できませんでした。"
+
+msgid "Updated: %s"
+msgstr "更新日時: %s"
+
+msgid "%d apps were updated"
+msgstr "アプリ %d が更新されました"
+
+msgid "Installed automatically (Settings > Updates)."
+msgstr "自動でインストールされます（設定 > 更新）。"
+
+msgid "Not possible now: unplug the USB cable and try again."
+msgstr "USBケーブルを抜いてもう一度試してください。"
+
+msgid "Could not switch Wi-Fi on."
+msgstr "Wi-Fiをオンにできませんでした。"
+
+msgid "The update information is incomplete: check again."
+msgstr "更新情報が不完全です。"
+
+msgid "GlyphexOS %s is ready to install"
+msgstr "GlyphexOS %s がインストールされました"
+
+msgid "Tap to install it. It takes a minute and the reader restarts."
+msgstr ""
+
+msgid "Download failed: %s"
+msgstr "ダウンロードに失敗しました: %s"
+
+msgid "The download stopped. Try again."
+msgstr "ダウンロードが停止しました。 もう一度やってみて。"
+
+msgid "Not enough free space on the card (needs %lld MB)."
+msgstr "カードの空き容量が不足しています（%lldMB必要）。"
+
+msgid "Not enough memory to start the download."
+msgstr "ダウンロードを開始するにはメモリが不足しています。"
+
+msgid "No update has been downloaded."
+msgstr "更新がダウンロードされていません。"
+
+msgid "The battery is at %d%%. Charge it to at least 20%% or connect the cable first."
+msgstr "バッテリーは %d%%です。少なくとも20%%まで充電したり、ケーブルを接続してください。"
+
+msgid "Do not switch the reader off."
+msgstr "リーダーをオフにしないでください。"
+
+msgid "Updating GlyphexOS"
+msgstr "GlyphexOSを更新中"
+
+msgid "Checking the update…"
+msgstr "更新をチェック中…"
+
+msgid "The update file is damaged. Download it again."
+msgstr "更新ファイルが損傷しています。 もう一度ダウンロードしてください。"
+
+msgid "Copying the new system…"
+msgstr "新しいシステムをコピー中…"
+
+msgid "Update not finished"
+msgstr "更新が完了していません"
+
+msgid "Restarting, then %d more to go…"
+msgstr "再起動中、残り %d…"
+
+msgid "GlyphexOS updated"
+msgstr "GlyphexOSを更新"
+
+msgid "Restarting…"
+msgstr "再起動中…"
+
+msgid "Update failed"
+msgstr "更新に失敗しました"
+
+msgid "GlyphexOS was updated to %s"
+msgstr "GlyphexOSは %s にアップデートされました"
+
+msgid "Your books, apps and settings were kept. Tap to see what is new."
+msgstr "あなたの本、アプリケーション、設定は保持されます。 何が新しいのかを見るにはタップしてください。"
+
+msgid "never"
+msgstr "絶対に"
+
+msgid "%lu min ago"
+msgstr "前回は %lu 分前"
+
+msgid "%lu h ago"
+msgstr "%lu h 前"
+
+msgid "%lu days ago"
+msgstr "%lu 日前"
+
+msgid "Checking now (Wi-Fi on for it)"
+msgstr "確認中（Wi-Fiはオン）"
+
+msgid "Checking now"
+msgstr "チェック中です"
+
+msgid "Downloading GlyphexOS %s"
+msgstr "GlyphexOS %sをダウンロード中です"
+
+msgid "Last check failed: %s"
+msgstr "最後のチェックに失敗しました: %s"
+
+msgid "GlyphexOS %s is up to date"
+msgstr "GlyphexOS %s は最新です"
+
+msgid "%s. Last checked: %s."
+msgstr "%s. 更新日時: %s."
+
+msgid " App updates: %s."
+msgstr " アプリの更新: %s."
+
+msgid " Next check: in a moment."
+msgstr " 次のチェックは."
+
+msgid " Next check in %ld min."
+msgstr " 次のチェックは %ld 分後に行う。"
+
+msgid " Next check in %ld h."
+msgstr " 次のチェックは %ld h。"
+
+msgid " Automatic checks are off."
+msgstr " 自動チェックはオフです。"
+
+msgid "1 new notification"
+msgstr "新規通知1件"
+
+msgid "%d new notifications"
+msgstr "%d 新しい通知"
+
+msgid "Enter your PIN"
+msgstr "PINを入力"
+
+msgid "Enter your password"
+msgstr "パスワードを入力"
+
+msgid "Who is reading?"
+msgstr "誰が読みますか？"
+
+msgid "PIN or password · encrypted"
+msgstr "PINまたはパスワード · 暗号化"
+
+msgid "locked"
+msgstr "鍵がかかってる"
+
+msgid "PIN · encrypted"
+msgstr "PIN · 暗号化"
+
+msgid "Password · encrypted"
+msgstr "パスワード · 暗号化されています"
+
+msgid "Sleep"
+msgstr "スリープ"
+
+msgid "Too many wrong tries. Try again in %lu %s."
+msgstr ""
+
+msgid "min"
+msgstr "少なくとも"
+
+msgid "Opening your home…"
+msgstr "家を開ける…"
+
+msgid "Checking…"
+msgstr "チェック中…"
+
+msgid "%s %d %s before a pause."
+msgstr "%s %d 一時停止前の %s。"
+
+msgid "try"
+msgstr "やってみて"
+
+msgid "tries"
+msgstr "やってみる"
+
+msgid "A PIN has at least %d digits"
+msgstr "PINは少なくとも %d 桁の長さがある"
+
+msgid "Update to the newest"
+msgstr "最新バージョンにアップデートしました"
+
+msgid "Download"
+msgstr "ダウンロード"
+
+msgid "Install now"
+msgstr "今すぐインストール"
+
+msgid "This reader: GlyphexOS %s"
+msgstr "これはリーダー: GlyphexOS %s"
+
+msgid "Looking for updates (Wi-Fi is on for it)..."
+msgstr "更新をチェック中（Wi-Fiがオン）..."
+
+msgid "Looking for updates..."
+msgstr "更新をチェック中..."
+
+msgid "Installing..."
+msgstr "インストール中..."
+
+msgid "The update could not be downloaded"
+msgstr "更新をダウンロードできませんでした"
+
+msgid "Tap Check now to look for a new GlyphexOS"
+msgstr "「今チェック」をタップして新しいGlyphexOSを検索します"
+
+msgid "%d%%  (%lld of %lld MB)"
+msgstr ""
+
+msgid "The newest is GlyphexOS %s. It takes %d updates from here; each one is installed by itself, with a restart in between."
+msgstr "最新のものはGlyphexOS %sである。 ここから %d の更新が必要で、それぞれは自動的にインストールされ、その間に再起動する。"
+
+msgid "IMPORTANT UPDATE"
+msgstr "重要な更新です"
+
+msgid "RECOMMENDED"
+msgstr "推奨します"
+
+msgid "Back up your files before installing (USB cable or FTP). "
+msgstr "インストールする前にファイルをバックアップしてください（USBケーブルまたはFTP）。 "
+
+msgid "What is new"
+msgstr "新しい機能は何か"
+
+msgid "Download: %lld MB. Your books, apps, notes and settings are kept."
+msgstr "ダウンロード: %lldMB。 あなたの本、アプリケーション、メモ、設定は保持されます。"
+
+msgid "Installing takes about a minute; every app closes and the reader restarts. A power cut cannot break it: the next start finishes or undoes it."
+msgstr ""
+
+msgid "Automatic checks, Wi-Fi and app updates: Settings > Updates"
+msgstr "自動チェック、Wi-Fi、アプリの更新: 設定 > アップデート"
+
+msgid "Connect to Wi-Fi first (Settings > Wi-Fi & FTP)."
+msgstr "まずWi-Fiに接続してください（設定 > Wi-FiとFTP）。"
+
+msgid "The download could not start."
+msgstr "ダウンロードを開始できませんでした。"
+
+msgid "Switching Wi-Fi on for the download..."
+msgstr "ダウンロードのためにWi-Fiをオンにしています..."

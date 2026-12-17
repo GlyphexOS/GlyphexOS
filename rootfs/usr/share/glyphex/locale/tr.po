@@ -1,0 +1,5387 @@
+# GlyphexOS: tr
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "cannot start"
+msgstr "başlatılamıyor"
+
+msgid "%s app"
+msgid_plural "%s apps"
+msgstr[0] "%s ap"
+msgstr[1] "%s uygulama"
+
+msgid ""
+"%sVersion %s%s\n"
+"ID: %s\n"
+"Size: %s%s"
+msgstr ""
+
+msgid " by %s"
+msgstr " %s tarafından"
+
+msgid ""
+"\n"
+"Built into GlyphexOS"
+msgstr ""
+"\n"
+"GlyphexOS'a inşa edilmiştir"
+
+msgid ""
+"%s\n"
+"\n"
+"Cannot start: %s"
+msgstr ""
+"%s\n"
+"\n"
+"Başlatılamadı: %s"
+
+msgid "unknown problem"
+msgstr "bilinmeyen sorun"
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "The %s is part of GlyphexOS and cannot be removed."
+msgstr "%s GlyphexOS'un bir parçasıdır ve kaldırılamaz."
+
+msgid "Remove %s?"
+msgstr "%s'yi silmek mi?"
+
+msgid "The app is removed from this Kobo. Keep its data (downloads, settings, chats) in case you install it again from the App Store, or delete it too."
+msgstr "Uygulama bu Kobo'dan kaldırıldı. App Store'dan yeniden yükleme durumunda verilerini (indirmeler, ayarları, sohbetleri) koruyun veya onu da siliniz."
+
+msgid "Delete all"
+msgstr "Hepsini sil"
+
+msgid "%s and its data were removed"
+msgstr "%s ve verileri kaldırıldı"
+
+msgid "Remove"
+msgstr "Kaldır"
+
+msgid "%s was removed"
+msgstr "%s kaldırıldı"
+
+msgid "New folder"
+msgstr "Yeni klasör"
+
+msgid "Name, e.g. Reading, Tools, Games"
+msgstr "İsim, örneğin. Okuma, alet ve oyunlar"
+
+msgid "There is already a folder called %s"
+msgstr "%s adındaki bir klasör zaten mevcuttur"
+
+msgid "Folder “%s” created"
+msgstr "“%s” dizini oluşturuldu"
+
+msgid "%s apps"
+msgstr "%s uygulamaları"
+
+msgid "Moved to “%s”"
+msgstr "“%s”e taşındı"
+
+msgid "New folder…"
+msgstr "Yeni klasör…"
+
+msgid "Add %s to"
+msgstr "%s'yi ekle"
+
+msgid "Rename folder"
+msgstr "Dizinin adını değiştir"
+
+msgid "That name is taken"
+msgstr "Bu isim kullanılıyor"
+
+msgid "Remove the folder “%s”?"
+msgstr "“%s” dizinini silmek mi?"
+
+msgid "Remove folder"
+msgstr "Dizini sil"
+
+msgid "Its apps go back to the Apps page; nothing is uninstalled."
+msgstr "Uygulamaları, Uygulamalar sayfasına geri döner; hiçbir şey kaldırılmaz."
+
+msgid "Tap the apps for the folder first"
+msgstr "Önce klasör için uygulamalara dokunun"
+
+msgid "in “%s”"
+msgstr "“%s” içinde"
+
+msgid "Tick the apps that belong in this folder"
+msgstr "Bu klasöre ait olan uygulamaları işaretleyin"
+
+msgid "Take out of “%s”"
+msgstr "“%s”den çıkar"
+
+msgid "Remove…"
+msgstr "Sil…"
+
+msgid "Uninstall it (you can keep its data)"
+msgstr "Kurulumunu kaldırın (verilerini koruyabilirsiniz)"
+
+msgid "Move"
+msgstr "Taşı"
+
+msgid "Folder"
+msgstr "Klasör"
+
+msgid "Version %s"
+msgstr "Sürüm %s"
+
+msgid "built in"
+msgstr "inşa edilmiş"
+
+msgid "Folder · %d app%s"
+msgstr "Dizin · %d app%s"
+
+msgid "Add apps"
+msgstr "Uygulamalar ekle"
+
+msgid "Rename"
+msgstr "Yeniden adlandır"
+
+msgid "The apps go back to the main page"
+msgstr "Uygulamaların ana sayfaya geri dönmesi"
+
+msgid "Several: on"
+msgstr ""
+
+msgid "Several: off"
+msgstr "Çok sayıda: off"
+
+msgid "Tap an app to move it"
+msgstr "Bir uygulamayı hareket ettirmek için ona dokunun"
+
+msgid "%s lifted"
+msgid_plural "%s lifted"
+msgstr[0] "%s kaldırıldı"
+msgstr[1] "%s kaldırıldı"
+
+msgid "Tap its new place"
+msgstr "Yeni yerine dokunun"
+
+msgid "Large"
+msgstr "Büyük"
+
+msgid "Medium"
+msgstr "Orta"
+
+msgid "Small"
+msgstr "Küçük"
+
+msgid "Size: %s"
+msgstr "Boyut: %s"
+
+msgid "Names: on"
+msgstr "İsimler: on"
+
+msgid "Names: off"
+msgstr "İsimler: off"
+
+msgid "Now tap where they should go"
+msgstr "Şimdi nereye gitmeleri gerektiğine dokunun"
+
+msgid "No apps installed"
+msgstr "Uygulama yüklenmedi"
+
+msgid "Get apps in the App Store, or copy app packages (.gxa files) into %s on the SD card."
+msgstr "App Store'dan uygulamalar indirin veya uygulama paketlerini (.gxa dosyaları) SD karttaki %s'ye kopyalayın."
+
+msgid "Apps"
+msgstr "Uygulamalar"
+
+msgid "This folder is empty. Tap + to add apps."
+msgstr "Bu dizin boştur. Uygulamalar eklemek için + tuşuna dokunun."
+
+msgid "This folder is empty. Hold an app on the Apps page and choose “Add to folder”."
+msgstr "Bu dizin boştur. Uygulama sayfasında bir uygulamayı tutarak “Dizine Ekle”yi seçin."
+
+msgid "App list updated"
+msgstr "Uygulama listesi güncellendi"
+
+msgid "Hidden"
+msgstr "Gizli"
+
+msgid "Left to right, as in the top bar above. Switch an item off to hide it; ‹ and › move it. \"You\" is your picture: tap it in the top bar to switch user, lock the reader or change your picture."
+msgstr "Soldan sağa, yukarıdaki üst çubukta olduğu gibi. Bir nesneyi gizlemek için onu kapat; hareket ettirmek için de ‹ ve › tuşuna basın. \"Siz\" sizin resiminizdir: kullanıcı değiştirmek, okuyucuyu kilitlemek veya resminizi değiştirmek için üst çubukta ona dokunun."
+
+msgid "Shown"
+msgstr "Gösterildi"
+
+msgid "The time. Tap: the calendar"
+msgstr "Zaman. Tap: the calendar"
+
+msgid "The day and month. Tap: the calendar"
+msgstr "Gün ve ay. Tap: the calendar"
+
+msgid "Tap for your notifications"
+msgstr "Uyarılarınız için dokun"
+
+msgid "Tap: on or off. Hold: networks"
+msgstr "Tap: aç veya kapa. Hold: networks"
+
+msgid "Tap: brightness and colour"
+msgstr "Tap: parlaklık ve renk"
+
+msgid "Tap: level and time left"
+msgstr "Tap: seviye ve geri kalan zaman"
+
+msgid "Your picture: switch user, lock, change picture"
+msgstr "Resminiz: kullanıcı değiştirin, kilitleyin, resim değiştirin"
+
+msgid "Back to the usual top bar"
+msgstr "Her zamanki üst çubuğa geri dönün"
+
+msgid "Top bar"
+msgstr "En üst bar"
+
+msgid "Library"
+msgstr "Kitaplık"
+
+msgid "Reading"
+msgstr "Okuma"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Left to right, as at the bottom of the home screen. Settings always stays (so you can come back here). Add your favourite apps: a tap on them in the bar opens them. At most 6."
+msgstr "Soldan sağa, ana ekranın alt kısmında olduğu gibi. Ayarlarınız her zaman kalır (bu yüzden buraya geri dönebilirsiniz). En sevdiğiniz uygulamaları ekleyin: çubukta onlara dokunmanız onları açar. En fazla 6."
+
+msgid "App"
+msgstr "App"
+
+msgid "Section of the home screen"
+msgstr "Ana ekranın bir bölümü"
+
+msgid "Settings stays in the bar"
+msgstr "Ayarlar barda kalır"
+
+msgid "+ Add an app"
+msgstr "+ Bir uygulama ekle"
+
+msgid "No more apps to add"
+msgstr "Eklenecek daha fazla uygulama yok"
+
+msgid "Add to the bar"
+msgstr "Bar'a ekle"
+
+msgid "Back to the usual bar"
+msgstr "Her zamanki bara döndük"
+
+msgid "Home screen bar"
+msgstr "Ana ekran çubuğu"
+
+msgid "A picture behind your apps on the home screen. It is lightened so the names stay readable; on E Ink a calm picture with few details works best."
+msgstr "Başlangıç ekranındaki uygulamalarınızın arkasında bir resim. İsimler okunabilir kalsın diye aydınlatılmış; E Ink'te birkaç detayı olan sakin bir resim en iyi çalışır."
+
+msgid "%s %% lighter"
+msgstr "%%%s daha hafif"
+
+msgid "Darker"
+msgstr "Daha koyu"
+
+msgid "Lighter"
+msgstr "Daha ışıklı"
+
+msgid "Choose another picture"
+msgstr "Başka bir resim seçin"
+
+msgid "Wallpaper"
+msgstr "Duvar kâğıdı"
+
+msgid "Cannot open that picture"
+msgstr "Bu resim açılamadı"
+
+msgid "Could not save the wallpaper"
+msgstr "Duvar kağıdı kaydedilemedi"
+
+msgid "Wallpaper set: see it under Apps"
+msgstr "Duvar kağıdı set: uygulamalar altında görün"
+
+msgid "No wallpaper"
+msgstr "Duvar kağıdı yok"
+
+msgid "Sleep screen"
+msgstr "Uyku ekranı"
+
+msgid "While the reader sleeps (unless Settings > Power keeps the current page)."
+msgstr "Okuyucu uyku halindeyken (Ayarlar > Güç mevcut sayfayı tutmazsa)."
+
+msgid "Power-off screen"
+msgstr "Ekran kapatıldı"
+
+msgid "Stays on the screen after powering off: E Ink needs no power to keep it."
+msgstr "Kapatıldığında ekranda kalır: E Ink'in ekranda kalması için güç gerekmez."
+
+msgid "Restart screen"
+msgstr "Ekranı yeniden başlat"
+
+msgid "While GlyphexOS restarts."
+msgstr "GlyphexOS yeniden başlarken."
+
+msgid "Lock screen"
+msgstr "Ekranı kilitleyin"
+
+msgid "The picture goes behind the PIN or password (lightened); the text shows under the date, e.g. who to call if it is found."
+msgstr "Resim PIN veya parolanın arkasına geçer (ışıklandırılmış); metin tarihin altında gösteriliyor, örneğin bulunduğu takdirde kimi arayacağınız."
+
+msgid "Your own picture and text on each screen. A picture fills the screen; the text shows on a card over it, or alone in the middle. These pictures are not encrypted: they show before an encrypted home folder is open."
+msgstr "Her ekranda kendi resim ve metininiz. Ekranı bir resim doldurur; metni onun üzerindeki bir kartta veya tek başına ortada gösterir. Bu resimler şifrelenmiş değildir: şifreli bir ana dizin açılmadan önce gösterilir."
+
+msgid "Picture"
+msgstr "Resim"
+
+msgid "None (the usual screen)"
+msgstr "Hiç (olağan ekran)"
+
+msgid "Change"
+msgstr "Değiştir"
+
+msgid "Choose"
+msgstr "Seç"
+
+msgid "Picture set"
+msgstr "Resim set"
+
+msgid "None"
+msgstr "Yok"
+
+msgid "Edit"
+msgstr "Düzenle"
+
+msgid "%s: text"
+msgstr "%s: metin"
+
+msgid "If found, please call …"
+msgstr "Eğer bulursanız, lütfen arayın…"
+
+msgid "Your text"
+msgstr "Mesajınız"
+
+msgid "Clear"
+msgstr "Temizle"
+
+msgid "Screens"
+msgstr "Ekranlar"
+
+msgid "All books"
+msgstr "Tüm kitaplar"
+
+msgid "Books"
+msgstr "Kitaplar"
+
+msgid "Comics"
+msgstr "Çizgi romanlar"
+
+msgid "Reading now"
+msgstr "Şu an okunan"
+
+msgid "Not started"
+msgstr "Başlamadı"
+
+msgid "Finished"
+msgstr "Bitti"
+
+msgid "Recently added"
+msgstr "Son zamanlarda eklenmiş"
+
+msgid "Series"
+msgstr "Seri"
+
+msgid "Title"
+msgstr "Başlık"
+
+msgid "Author"
+msgstr "Yazar"
+
+msgid "Added"
+msgstr "Eklendi"
+
+msgid "Progress"
+msgstr "İlerleme"
+
+msgid "My order"
+msgstr "Benim siparişim"
+
+msgid "%s chapter"
+msgid_plural "%s chapters"
+msgstr[0] "%s bölüm"
+msgstr[1] "%s bölüm"
+
+msgid "Finished%s"
+msgstr "%s bitti"
+
+msgid "%s%% read"
+msgstr "%s%% okunmuş"
+
+msgid "Page %s of %s"
+msgstr "Sayfa %s / %s"
+
+msgid "New"
+msgstr "Yeni"
+
+msgid "All read"
+msgstr "Hepsi okudu"
+
+msgid "%s of %s read"
+msgstr "%2$s'den %1$s okunmuştur"
+
+msgid "%s · next: %s"
+msgstr "%s · sonraki: %s"
+
+msgid "%s volume"
+msgid_plural "%s volumes"
+msgstr[0] "%s cilt"
+msgstr[1] "%s cilt"
+
+msgid "Continue reading"
+msgstr "Okumaya devam et"
+
+msgid "%s book  ›"
+msgid_plural "%s books  ›"
+msgstr[0] "%s kitap"
+msgstr[1] "%s kitap"
+
+msgid "Cannot open this file"
+msgstr "Bu dosya açılamadı"
+
+msgid "by %s"
+msgstr "%s tarafından"
+
+msgid "Series: %s%s"
+msgstr "Seri: %s%s"
+
+msgid "Format: %s, %s"
+msgstr "Format: %s, %s"
+
+msgid "Year: %s"
+msgstr "Yıl: %s"
+
+msgid "Reading time: %d h %02d min"
+msgstr "Okuma süresi: %d sa %02d dk"
+
+msgid "Collections: %s"
+msgstr "Koleksiyonlar: %s"
+
+msgid "File: %s"
+msgstr "Dosya: %s"
+
+msgid "No reading manager can open this file"
+msgstr "Hiçbir okuma yöneticisi bu dosyayı açamıyor"
+
+msgid " (default)"
+msgstr " (varsayılan)"
+
+msgid "Open with"
+msgstr "Aç"
+
+msgid "Reading managers that open %s files. Choose per format in Settings > Reading managers."
+msgstr "%s dosyalarını açan yöneticileri okur. Seçenekler > Okuma yöneticileri'nde biçim başına seçin."
+
+msgid "Removed from Favourites"
+msgstr "Favorilerden kaldırıldı"
+
+msgid "Added to Favourites"
+msgstr "Favorilere Eklendi"
+
+msgid "%s added to Favourites"
+msgstr "%s Favorilere eklendi"
+
+msgid "New collection"
+msgstr "Yeni koleksiyon"
+
+msgid "Name, e.g. To read, Summer, Classics"
+msgstr "İsim, örneğin. Okumak, Yaz, Klasikler"
+
+msgid "There is already a collection called %s"
+msgstr "%s adında bir koleksiyon zaten mevcuttur"
+
+msgid "Collection “%s” created"
+msgstr "“%s” koleksiyonu oluşturuldu"
+
+msgid "Already in “%s”"
+msgstr "“%s” içinde zaten var"
+
+msgid "Added to “%s”"
+msgstr "“%s”e eklendi"
+
+msgid "%s added to “%s”"
+msgstr "%s “%s”ye eklendi"
+
+msgid "already in it"
+msgstr "zaten içindeyiz"
+
+msgid "New collection…"
+msgstr "Yeni koleksiyon…"
+
+msgid "Add to collection"
+msgstr "Koleksiyona ekle"
+
+msgid "%s files"
+msgstr "%s dosyaları"
+
+msgid "Delete %s?"
+msgstr "%s'yi silmek ister misiniz?"
+
+msgid "The file%s deleted from the card and cannot be brought back. Your highlights and notes stay in the Notes folder.%s"
+msgstr ""
+
+msgid " is"
+msgstr " İs"
+
+msgid "s are"
+msgstr "onlar"
+
+msgid "Delete"
+msgstr "Sil"
+
+msgid "Deleted"
+msgstr "Silindi"
+
+msgid "%s files deleted"
+msgstr "%s dosyaları silindi"
+
+msgid "%s could not be deleted"
+msgstr "%s silinemedi"
+
+msgid "Remove from “%s”"
+msgstr "“%s”den kaldır"
+
+msgid "Move in this collection…"
+msgstr "Bu koleksiyonda hareket et…"
+
+msgid "Move in “%s”"
+msgstr "“%s” içinde hareket et"
+
+msgid "To the top"
+msgstr "Tepeye"
+
+msgid "Up one"
+msgstr "Bir"
+
+msgid "Down one"
+msgstr "Bir düştü"
+
+msgid "To the bottom"
+msgstr "Altına"
+
+msgid "%s read"
+msgstr "%s okunmuştur"
+
+msgid "not started"
+msgstr "başlatılmadı"
+
+msgid "Open with…"
+msgstr "Şununla aç…"
+
+msgid "Mark as unread"
+msgstr "Okunmamış olarak işaretle"
+
+msgid "Mark as finished"
+msgstr "Bitti olarak işaretle"
+
+msgid "Start over"
+msgstr "Baştan başla"
+
+msgid "Select several…"
+msgstr "Birden fazlasını seç…"
+
+msgid "Delete…"
+msgstr "Sil…"
+
+msgid "Continue"
+msgstr "Devam et"
+
+msgid "Read"
+msgstr "Oku"
+
+msgid "Collection"
+msgstr "Koleksiyon"
+
+msgid "Mark all as finished"
+msgstr "Her şeyi tamamlanmış olarak işaretle"
+
+msgid "Mark all as unread"
+msgstr "Hepsini okunmamış olarak işaretle"
+
+msgid "Delete the whole series…"
+msgstr "Tüm seriyi sil…"
+
+msgid "Series · %d book%s · %d finished"
+msgstr "Seri · %d kitap%s · %d bitmiştir"
+
+msgid "All of them"
+msgstr "Hepsi"
+
+msgid "One row"
+msgstr "Bir sıra"
+
+msgid "Two rows"
+msgstr "İki sıra"
+
+msgid "Three rows"
+msgstr "Üç sıra"
+
+msgid "A category you name yourself and fill with books"
+msgstr "Kendi adınıza bir kategori oluşturup kitaplarla doldurursunuz"
+
+msgid "Add a category"
+msgstr "Bir kategori ekle"
+
+msgid "Categories"
+msgstr "Kategoriler"
+
+msgid "Top to bottom, as in the library"
+msgstr "Kütüphanede olduğu gibi, yukarıdan aşağıya doğru"
+
+msgid "Add"
+msgstr "Ekle"
+
+msgid "Move up"
+msgstr "Yukarıya çık"
+
+msgid "Move down"
+msgstr "Aşağıya çekilin"
+
+msgid "Take it out of the library page"
+msgstr "Kütüphane sayfasından çıkarın"
+
+msgid "How much of it the library page shows"
+msgstr "Kütüphane sayfasının ne kadarını gösterdiği"
+
+msgid "On"
+msgstr "Açık"
+
+msgid "Off"
+msgstr "Kapalı"
+
+msgid "Covers"
+msgstr "Kapaklar"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Grid"
+msgstr "Izgara"
+
+msgid "Shelves"
+msgstr "Raflar"
+
+msgid "Layout"
+msgstr "Düzen"
+
+msgid "How the library looks"
+msgstr "Kütüphanenin nasıl olduğu"
+
+msgid "Covers side by side: what you are reading first, then your categories"
+msgstr "Kapakların yan yana sıralanması: önce okuduğunuz şey, sonra kategorileriniz"
+
+msgid "One book per line with its details"
+msgstr "Her satırda ayrıntıları ile bir kitap"
+
+msgid "One section at a time, as large covers"
+msgstr "Büyük kapaklarda, bir seferde tek bölüm olarak"
+
+msgid "One row of covers for each section and collection"
+msgstr "Her bölüm ve koleksiyon için bir satır kapaklar"
+
+msgid "What is shown, in which order, and how many rows"
+msgstr "Ne gösterileceği, hangi sırayla ve kaç satırda gösterileceği"
+
+msgid "Cover size"
+msgstr "Kapak boyutu"
+
+msgid "%d side by side"
+msgstr "%d yan yana"
+
+msgid "Smaller covers fit more books on a page"
+msgstr "Küçük kapaklarda bir sayfaya daha fazla kitap sığabilir"
+
+msgid "Very large"
+msgstr "Çok büyük"
+
+msgid "3 side by side"
+msgstr "3 yan yana"
+
+msgid "Larger"
+msgstr "Daha büyük"
+
+msgid "4 side by side"
+msgstr "4 yan yana"
+
+msgid "5 side by side"
+msgstr "5 yan yana"
+
+msgid "6 side by side"
+msgstr "6 yan yana"
+
+msgid "8 side by side"
+msgstr "8 yan yana"
+
+msgid "Titles"
+msgstr "Başlıklar"
+
+msgid "%s line"
+msgid_plural "%s lines"
+msgstr[0] "%s satır"
+msgstr[1] "%s satır"
+
+msgid "Under the covers"
+msgstr "Çalışma odalarına"
+
+msgid "Under the title"
+msgstr "Başlığın altında"
+
+msgid "Year"
+msgstr "Yıl"
+
+msgid "The year the book came out"
+msgstr "Kitap çıktığı yıl"
+
+msgid "File type"
+msgstr "Dosya türü"
+
+msgid "EPUB, PDF, CBZ and so on"
+msgstr "EPUB, PDF, CBZ vb"
+
+msgid "Each book once"
+msgstr "Her kitap bir kez"
+
+msgid "A book you are reading is not shown again further down"
+msgstr "Okuduğunuz bir kitap daha aşağıda tekrar gösterilmiyor"
+
+msgid "Author and format"
+msgstr "Yazar ve format"
+
+msgid "The second line under titles"
+msgstr "Başlıkların altındaki ikinci satır"
+
+msgid "Series as one entry"
+msgstr "Seriler tek bir giriş olarak"
+
+msgid "Off: every book of a series on its own"
+msgstr "Off: Serinin her kitabı kendi başına"
+
+msgid "Reading progress"
+msgstr "Okuma ilerlemesi"
+
+msgid "Progress bars on covers and rows"
+msgstr "Kapaklarda ve sıralarda ilerleme çubukları"
+
+msgid "Collections"
+msgstr "Koleksiyonlar"
+
+msgid "Create, rename, order and delete your own categories"
+msgstr "Kendi kategorilerinizi oluşturun, yeniden adlandırın, düzenleyin ve siliniz"
+
+msgid "Screen orientation"
+msgstr "Ekran yönlendirmesi"
+
+msgid "Upside down"
+msgstr "Alt üst"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "For every screen (Settings > Display & light)"
+msgstr "Her ekran için (Ayarlar > Ekran ve ışık)"
+
+msgid "Portrait"
+msgstr "Portre"
+
+msgid "Portrait, upside down"
+msgstr "Duvar, ters"
+
+msgid "Cannot change the orientation"
+msgstr "Yön değiştirilemez"
+
+msgid "Library view"
+msgstr "Kütüphane görünümü"
+
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] "%s giriş"
+msgstr[1] "%s kayıt"
+
+msgid "Show it"
+msgstr "Göster bakalım"
+
+msgid "Rename…"
+msgstr "Adı Değiştir…"
+
+msgid "Rename collection"
+msgstr "Koleksiyonun adını değiştirin"
+
+msgid "Delete collection…"
+msgstr "Koleksiyonu Sil…"
+
+msgid "Delete “%s”?"
+msgstr "“%s”'i silmek ister misiniz?"
+
+msgid "Only the collection goes; the books stay in your library."
+msgstr "Sadece koleksiyonunuz gider; kitaplar kütüphanenizde kalıyor."
+
+msgid "No collections yet. Collections are sections you name yourself: tap New, or hold a book and choose “Add to collection”."
+msgstr "Henüz koleksiyon yok. Koleksiyonlar, kendi adınızı verdiğiniz bölümlerdir: Yeni'ye dokunun veya bir kitabı tutarak \"Koleksiyona Ekle\"yi seçin."
+
+msgid "My books"
+msgstr "Kitaplarım"
+
+msgid "Shown now"
+msgstr "Şimdi gösterilmiştir"
+
+msgid "All categories on one page"
+msgstr "Tüm kategoriler tek bir sayfada"
+
+msgid "Collection · %s%s"
+msgstr ""
+
+msgid " · shown now"
+msgstr " · şimdi gösterilmektedir"
+
+msgid "Manage collections…"
+msgstr "Koleksiyonları yönet…"
+
+msgid "%s selected"
+msgstr "%s seçildi"
+
+msgid "Tap books to select them"
+msgstr "Kitapları seçmek için dokun"
+
+msgid "Current"
+msgstr "Akım"
+
+msgid "Sort by"
+msgstr "Sırala"
+
+msgid "“%s” is empty"
+msgstr "“%s” boş"
+
+msgid "Hold a book or a series in the library and choose “Add to collection”, or select several and tap Collection."
+msgstr "Kütüphanede bir kitap veya diziyi tutarak “Koleksiyona Ekle”yi seçin, ya da birden fazlasını seçip Koleksiyon'a dokunun."
+
+msgid "No favourites yet"
+msgstr "Henüz favori yok"
+
+msgid "Hold a book or a series and choose “Add to Favourites”."
+msgstr "Bir kitap veya diziyi tutarak “Beğendiklerime Ekle” seçeneğini seçin."
+
+msgid "Nothing here"
+msgstr "Burada hiçbir şey yok"
+
+msgid "No entries in %s. Tap the section button to show another one."
+msgstr "%s'de giriş yok. Bir başkasını göstermek için bölüm düğmesine dokunun."
+
+msgid "Your library is empty"
+msgstr "Kütüphaneniz boş"
+
+msgid ""
+"Copy books, comics and documents into the Books folder (%s). EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML and RTF are supported.\n"
+"\n"
+"Put each series in its own folder and number the files: \"Dune/01 - Dune.epub\", \"Snow White/Chapter 04.5.cbz\"."
+msgstr ""
+"Kitapları, çizgi romanları ve belgeleri Kitaplar klasörüne (%s) kopyalayın. EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML ve RTF desteklenmektedir.\n"
+"\n"
+"Her diziyi kendi dizinine koyun ve dosyaları numaralandırın: \"Dune/01 - Dune.epub\", \"Snow White/Chapter 04.5.cbz\"."
+
+msgid "All other books"
+msgstr "Diğer tüm kitaplar"
+
+msgid "%s · %s read"
+msgstr "%s · %s okunmuştur"
+
+msgid "Up next"
+msgstr "Sıradaki"
+
+msgid "Start reading"
+msgstr "Okumaya başla"
+
+msgid "%d new, %d removed"
+msgstr "%d yeni, %d kaldırıldı"
+
+msgid "1 new file in your library"
+msgstr "Kütüphanenizde 1 yeni dosya"
+
+msgid "%s new files in your library"
+msgstr "%s kütüphanenizde yeni dosyalar var"
+
+msgid "1 file removed"
+msgstr "1 dosya kaldırıldı"
+
+msgid "%s files removed"
+msgstr "%s dosyaları kaldırıldı"
+
+msgid "Library is up to date (%s"
+msgstr "Kütüphane güncel (%s"
+
+msgid "%s file)"
+msgid_plural "%s files)"
+msgstr[0] "%s dosya"
+msgstr[1] "%s"
+
+msgid "Networks"
+msgstr "Ağlar"
+
+msgid "The app stopped with an error"
+msgstr "Uygulama bir hata ile durdu"
+
+msgid "Everything"
+msgstr "Her şey"
+
+msgid "Comics and manga"
+msgstr "Çizgi roman ve manga"
+
+msgid "Ahead"
+msgstr "Hadi"
+
+msgid "On track"
+msgstr "Yola devam ediyoruz"
+
+msgid "Behind"
+msgstr "Arka tarafta"
+
+msgid "Upcoming"
+msgstr "Yakında"
+
+msgid "Ended"
+msgstr "Bitti"
+
+msgid "In progress"
+msgstr "Çalışmalar devam ediyor"
+
+msgid "Reading time"
+msgstr "Okuma süresi"
+
+msgid "Sessions"
+msgstr "Seslendirmeler"
+
+msgid "  ·  %s on average"
+msgstr "  ·  Ortalama %s"
+
+msgid "Days with this book"
+msgstr "Bu kitapla günler geçirdim"
+
+msgid "Pages turned"
+msgstr "Sayfalar çevrildi"
+
+msgid " of %s"
+msgstr " %s'nin bir parçası"
+
+msgid "Reading speed"
+msgstr "Okuma hızı"
+
+msgid "%d words a minute"
+msgstr "Dakikada %d kelime"
+
+msgid "after a few pages"
+msgstr "bir kaç sayfa sonra"
+
+msgid "%d pages an hour"
+msgstr "Saatte %d sayfa"
+
+msgid "Longest session"
+msgstr "En uzun oturum"
+
+msgid "Started"
+msgstr "Başladı"
+
+msgid "Last read"
+msgstr "Son okunuş"
+
+msgid "Took"
+msgstr "Aldım"
+
+msgid "Time left to finish"
+msgstr "Bitirmeye kalan zaman"
+
+msgid "Words in the book"
+msgstr "Kitaptaki kelimeler"
+
+msgid "Minutes on each reading day"
+msgstr "Her okuma gününde dakikalar"
+
+msgid "Open the book"
+msgstr "Kitabı aç"
+
+msgid "Finished this day"
+msgstr "Bugün bitti"
+
+msgid "  ·  %d%% to %d%%"
+msgstr "  ·  %%%d ile %%%d arasında değişti"
+
+msgid "You did not read on this day."
+msgstr "Bugün Kur'an okumadın."
+
+msgid "Days read"
+msgstr "Günler geçiyor"
+
+msgid "%d of %d"
+msgstr "%2$d'ten %1$d"
+
+msgid "Average per reading day"
+msgstr "Okuma günü ortalaması"
+
+msgid "Pages"
+msgstr "Sayfalar"
+
+msgid "Best day"
+msgstr "En iyi gün"
+
+msgid "Books finished"
+msgstr "Kitaplar bitti"
+
+msgid "e.g. read 25 books in %s"
+msgstr "örneğin %s.'de 25 kitap okudum"
+
+msgid "a daily habit"
+msgstr "günlük bir alışkanlık"
+
+msgid "New goal"
+msgstr "Yeni gol"
+
+msgid "Target"
+msgstr "Hedef"
+
+msgid "Save goal"
+msgstr "Gol at"
+
+msgid "TODAY"
+msgstr "BUGÜN"
+
+msgid "goal %d min"
+msgstr "%d gol min"
+
+msgid "STREAK"
+msgstr "ART ARDA GÜN"
+
+msgid "Longest: %s"
+msgstr "En uzunu: %s"
+
+msgid "Read today to keep it"
+msgstr "Onu korumak için bugün okuyun"
+
+msgid "This week"
+msgstr "Bu hafta"
+
+msgid "  ·  %s%d%% vs last week"
+msgstr "  ·  geçen haftaya göre %s%d%%"
+
+msgid "%s of %s"
+msgstr "%2$s'den %1$s"
+
+msgid "No reading goal yet"
+msgstr "Henüz okuma hedefi yok"
+
+msgid "Tap to set one, like 25 books in %s."
+msgstr "%s'de 25 kitap gibi bir tane ayarlamak için tıklayınız."
+
+msgid "Week"
+msgstr "Hafta"
+
+msgid "Month"
+msgstr "Ay"
+
+msgid "All time"
+msgstr "Tüm zamanlar"
+
+msgid "%s pages"
+msgstr "%s sayfa"
+
+msgid "%s left"
+msgstr "%s kaldı"
+
+msgid "%d days  ·  %s  ·  %s"
+msgstr "%d gün  ·  %s  ·  %s"
+
+msgid "Less"
+msgstr "Daha az"
+
+msgid "More"
+msgstr "Daha fazla"
+
+msgid "book finished     tap a day or a month"
+msgstr "kitap bitti  bir gün veya ay seçin"
+
+msgid "Set yourself a goal: a number of books, pages or hours in a year, books every month or minutes every day. GlyphexOS works out the pace you need and tells you whether you are on track."
+msgstr "Kendinize bir hedef belirleyin: Yılda kaç kitap, sayfa veya saat, ayda kaç kitap ya da günde kaç dakika okuyacağınızı. GlyphexOS ihtiyacınız olan hızı hesaplar ve size doğru yolda olup olmadığınızı söyler."
+
+msgid "%s of %s  (%d%%)"
+msgstr "%2$s'den %1$s (%%%3$d)"
+
+msgid "Delete this goal?"
+msgstr "Bu hedefi silmek ister misiniz?"
+
+msgid "Last 30 days"
+msgstr "Son 30 gün"
+
+msgid "%s  ·  %s days"
+msgstr "%s  ·  %s gün"
+
+msgid "Hours by month, %s"
+msgstr "Aylık saatler, %s"
+
+msgid "Books finished by month"
+msgstr "Kitaplar ay içinde bitti"
+
+msgid "When you read"
+msgstr "Okuduğunuzda"
+
+msgid "Weekdays"
+msgstr "Hafta içi"
+
+msgid "Favourite time"
+msgstr "En sevdiğim zaman"
+
+msgid "Favourite day"
+msgstr "En sevdiğim gün"
+
+msgid "Reading speed, books"
+msgstr "Okuma hızı, kitaplar"
+
+msgid "Reading speed, comics"
+msgstr "Okuma hızı, çizgi romanlar"
+
+msgid "%d pages an hour  ·  %d s a page"
+msgstr "Saatte %d sayfa  ·  %d bir sayfadır"
+
+msgid "Average book"
+msgstr "Ortalama bir kitap"
+
+msgid "Average a day this year"
+msgstr "Bu yıl ortalama bir gün"
+
+msgid "Days read this year"
+msgstr "Bu yıl okuduğum günler"
+
+msgid "%d of %d (%d%%)"
+msgstr "%2$d kişiden %1$d'si (%%%3$d) öyle diyor"
+
+msgid "Your library"
+msgstr "Kütüphanen"
+
+msgid "Unread"
+msgstr "Okunmamış"
+
+msgid "Books in the library"
+msgstr "Kütüphanede kitaplar var"
+
+msgid "By kind"
+msgstr "Birbirimize benzeyerek"
+
+msgid "Manga"
+msgstr "Manga"
+
+msgid "Documents"
+msgstr "Belgeler"
+
+msgid "%d finished of %d"
+msgstr ""
+
+msgid "Authors you read most"
+msgstr "En çok okuduğunuz yazarların listesi"
+
+msgid "%s  ·  %d of %d read"
+msgstr ""
+
+msgid "Records"
+msgstr "Kayıtlar"
+
+msgid "Most reading in a day"
+msgstr "Bir günde en çok okunan kitap"
+
+msgid "Most pages in a day"
+msgstr "Bir günde en çok sayfa"
+
+msgid "Best month"
+msgstr "En iyi ay"
+
+msgid "Longest streak"
+msgstr "En uzun seri"
+
+msgid "  ·  until %s"
+msgstr "  ·  %s'ye kadar"
+
+msgid "Current streak"
+msgstr "Şu anki seri"
+
+msgid "Fastest book"
+msgstr "En hızlı kitap"
+
+msgid "Reading days"
+msgstr "Okuma günleri"
+
+msgid "Since"
+msgstr "O zamandan beri"
+
+msgid "%d%%  ·  %s read%s"
+msgstr ""
+
+msgid "  ·  about %s left"
+msgstr "  ·  geriye yaklaşık %s kaldı"
+
+msgid "reading"
+msgstr "okuma"
+
+msgid "finished"
+msgstr "bitti"
+
+msgid "Overview"
+msgstr "Genel bakış"
+
+msgid "Calendar"
+msgstr "Takvim"
+
+msgid "Goals"
+msgstr "Hedefler"
+
+msgid "Stats"
+msgstr "İstatistik"
+
+msgid "The books you read and finish appear here with their reading time."
+msgstr "Okuduğunuz ve bitirdiğiniz kitaplar burada okuma süreleriyle birlikte görüntülenir."
+
+msgid "Used by the reader (coming soon)."
+msgstr "Okuyucu tarafından kullanılır (yakında gelecek)."
+
+msgid "Takes effect after a restart."
+msgstr "Yeniden başlatmadan sonra etkin hale gelir."
+
+msgid "Looking for new files…"
+msgstr "Yeni dosyalar aranıyor…"
+
+msgid "Library refreshed: %s"
+msgstr "Kütüphane güncellendi: %s"
+
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] "%s dosya"
+msgstr[1] "%s dosya"
+
+msgid "Atrium will close and the GlyphexOS boot menu opens."
+msgstr "Atrium kapanacak ve GlyphexOS başlatma menüsü açılacaktır."
+
+msgid "Are you sure?"
+msgstr "Emin misin?"
+
+msgid "Not set"
+msgstr "Hayır"
+
+msgid "Leave empty for no password"
+msgstr "Parola yoksa boş bırakın"
+
+msgid " cleared"
+msgstr " temiz"
+
+msgid " saved"
+msgstr " kaydedildi"
+
+msgid "Looking for updates…"
+msgstr "Güncellemeler aranıyor…"
+
+msgid "is downloaded and ready to install"
+msgstr "İndirildi ve kurulum için hazır"
+
+msgid "is available"
+msgstr "mevcuttur"
+
+msgid "GlyphexOS %s %s"
+msgstr "GlyphexOS %s %s"
+
+msgid "%sYou have GlyphexOS %s."
+msgstr "%sGlyphexOS %s'nize sahipsiniz."
+
+msgid "Later"
+msgstr "Daha sonra"
+
+msgid "Install…"
+msgstr "Kurulum…"
+
+msgid "Update…"
+msgstr "Güncelle…"
+
+msgid ""
+"\n"
+"\n"
+"App updates: %s (App Store > Updates)."
+msgstr ""
+"\n"
+"\n"
+"Uygulama güncellemeleri: %s (App Store > Güncellemeler)."
+
+msgid "GlyphexOS is up to date"
+msgstr "GlyphexOS güncel"
+
+msgid "You have the newest version, %s.%s"
+msgstr ""
+
+msgid "Could not look for updates"
+msgstr "Güncellemeler kontrol edilemedi"
+
+msgid "Check Wi-Fi and try again."
+msgstr "Wi-Fi'yi kontrol edin ve tekrar deneyin."
+
+msgid "%s settings"
+msgstr "%s ayarları"
+
+msgid "From the reading manager chosen above %s"
+msgstr "Yukarıda %s seçilen okuma yöneticisinden"
+
+msgid "Other"
+msgstr "Diğer"
+
+msgid "%s choice"
+msgid_plural "%s choices"
+msgstr[0] "%s seçim"
+msgstr[1] "%s seçenek"
+
+msgid "Current: %s"
+msgstr "Current: %s"
+
+msgid "Your books (EPUB, MOBI, FB2, text). Delete what you have read, or keep them on a computer."
+msgstr "Kitaplarınız (EPUB, MOBI, FB2, metin). Okuduğunuz şeyleri sil, ya da bir bilgisayarda sakla."
+
+msgid "Comics and manga (CBZ, CBR, folders of pictures). Pictures take a lot of space."
+msgstr "Çizgi roman ve manga (CBZ, CBR, resim dosyaları). Resimler çok fazla alan kaplar."
+
+msgid "PDF and other page documents."
+msgstr "PDF ve diğer sayfa belgeleri."
+
+msgid "Your highlights, notes and their exports. Small, and worth keeping."
+msgstr "İzlenimleriniz, notlarınız ve bunların ihracatları. Küçük ve tutmaya değer."
+
+msgid "Pictures, screenshots and drawings."
+msgstr "Fotoğraflar, ekran görüntüleri ve çizimler."
+
+msgid "Files apps downloaded (browser, chat, torrents) that are not in your library."
+msgstr "Kütüphanenizde olmayan uygulamalar (tarayıcı, sohbet, torrent) indirilmiş dosyalar."
+
+msgid "The apps themselves. Built-in parts of GlyphexOS cannot be removed."
+msgstr "Uygulamaların kendileri. GlyphexOS'un iç içe geçmiş parçaları kaldırılamaz."
+
+msgid "What apps keep: chat history, offline pages, settings. Clearing it resets the app."
+msgstr "Uygulamaların sakladığı şeyler: sohbet geçmişi, çevrimdışı sayfalar, ayarlamalar. Bunu temizlerseniz uygulamayı ayarlayacaksınız."
+
+msgid "Dictionaries you added, and the built-in English one."
+msgstr "Eklediğiniz sözlükler ve İngilizce'nin içindeki."
+
+msgid "Fonts you added for reading."
+msgstr "Okumak için eklediğiniz yazı tipleri."
+
+msgid "Your reading sessions (calendar, streaks, time read). How long they are kept is a setting below."
+msgstr "Okuma oturumlarınız (takvim, çizgiler, okuma zamanı). Ne kadar süre saklanacakları aşağıda belirtilmiştir."
+
+msgid "Book covers, web pages and other files apps can make again. Safe to clear at any time."
+msgstr "Uygulamaların yeniden oluşturabileceği kitap kapakları, web sayfaları ve diğer dosyalar. Her zaman temizlenebilen güvenli bir uygulamadır."
+
+msgid "What the system writes about itself, to find problems. Limited by the log settings."
+msgstr "Sistemin kendisi hakkında ne yazdığını, sorunları bulmak için. Log ayarları tarafından sınırlıdır."
+
+msgid "A downloaded GlyphexOS update. Deleted after it is installed; it is downloaded again if needed."
+msgstr "GlyphexOS güncellemesi indirildi. Kurulduktan sonra silinir; gerektiğinde tekrar indirilir."
+
+msgid "GlyphexOS itself: programs, fonts, the built-in packages. Needed to start."
+msgstr "GlyphexOS kendisi: programlar, yazı tipleri, iç içe geçmiş paketler. Başlamalıydık."
+
+msgid "The home folders of the other people using this reader."
+msgstr "Bu okuyucuyu kullanan diğer insanların ana dizinleri."
+
+msgid "Everything else in your home folder."
+msgstr "Ana dizininizdeki diğer her şey."
+
+msgid "%s used"
+msgstr "%s kullanıldı"
+
+msgid "%s free of %s"
+msgstr "%s, %s'den boş"
+
+msgid "%s · %s %% of the card"
+msgstr "%s · Kartın %%%s'si"
+
+msgid "1 file"
+msgstr "1 dosya"
+
+msgid "app %s"
+msgstr "%s uygulaması"
+
+msgid "data %s"
+msgstr "%s veri"
+
+msgid "cache %s"
+msgstr "önbellek %s"
+
+msgid " · %s freed"
+msgstr " · %s serbest bırakıldı"
+
+msgid "Could not clean up: %s"
+msgstr "Temizlenemedi: %s"
+
+msgid "Clear cache"
+msgstr "Önbelleği temizle"
+
+msgid "%s · the app makes it again"
+msgstr "%s · uygulama bunu tekrar yapıyor"
+
+msgid "Clear data…"
+msgstr "Verileri temizle…"
+
+msgid "%s · settings, history, sign-ins"
+msgstr "%s · ayarlamalar, geçmiş, girişler"
+
+msgid "Clear the data of %s?"
+msgstr "%s'nin verilerini silmek ister misiniz?"
+
+msgid "%s starts like new: its settings, history and sign-ins are deleted (%s). Your books and files elsewhere are not touched."
+msgstr "%s yeni gibi başlatıldı: ayarları, geçmişi ve girişleri silinmiştir (%s). Diğer yerlerdeki kitaplarınız ve dosyalarınıza dokunulmuyor."
+
+msgid "Clear data"
+msgstr "Verileri temizle"
+
+msgid "Remove app…"
+msgstr "Uygulamayı kaldır…"
+
+msgid "You can install it again from the App Store."
+msgstr "App Store'dan tekrar yükleyebilirsiniz."
+
+msgid "%s removed"
+msgstr "%s kaldırıldı"
+
+msgid "App %s · data %s · cache %s"
+msgstr "Uygulama %s · Veri %s · Önbellek %s"
+
+msgid "Nothing to clean up"
+msgstr "Temizleyecek bir şey yok"
+
+msgid "It is deleted from the card (%s) and cannot be brought back."
+msgstr "Bu kartı (%s) silindi ve geri getirilemez."
+
+msgid "Could not delete it"
+msgstr "Silmedim"
+
+msgid "This cannot be deleted here"
+msgstr "Bu burada silinmez"
+
+msgid "Clear caches"
+msgstr "Önbellekleri temizle"
+
+msgid "Delete old logs"
+msgstr "Eski günlüğü sil"
+
+msgid "Delete old logs?"
+msgstr "Eski günlüğü silmek ister misiniz?"
+
+msgid "The log of this start is kept. Logs help find problems if something goes wrong."
+msgstr "Bu başlatma log'u tutulur. Bir şeyler ters giderse, loglar sorunları bulmaya yardımcı olur."
+
+msgid "Apply limits now"
+msgstr "Limitleri şimdi uygulayın"
+
+msgid "Limits applied"
+msgstr "Kısıtlamalar uygulanmaktadır"
+
+msgid "Delete reading statistics…"
+msgstr "Okuma istatistiklerini sil…"
+
+msgid "Delete all reading statistics?"
+msgstr "Tüm okuma istatistiklerini silmek ister misiniz?"
+
+msgid "The reading calendar, streaks and time read start from zero. Books keep their progress and finished marks. This cannot be undone."
+msgstr "Okuma takvimi, çizgiler ve zaman okuma sıfırdan başlar. Kitaplar ilerleme ve bitirme notlarını tutar. Bu geri alınamaz."
+
+msgid "Delete the downloaded update"
+msgstr "İndirdiğiniz güncellemeyi siliniz"
+
+msgid "Apps, biggest first"
+msgstr "Uygulamalar, en büyük önce"
+
+msgid "Biggest files"
+msgstr "En büyük dosyalar"
+
+msgid "Nothing to show."
+msgstr "Gösterecek bir şey yok."
+
+msgid "Measuring what is on the card…"
+msgstr "Kart üzerindeki neyi ölçmek… … kart üzerindeki neyi ölçmek…"
+
+msgid "What uses the space"
+msgstr "Ne boşluğu kullanıyor"
+
+msgid "What is on the card"
+msgstr "Kartta ne var"
+
+msgid "Free up space"
+msgstr "Boşluk bırakın"
+
+msgid "Clear caches (%s)"
+msgstr "Önbellekleri temizle (%s)"
+
+msgid "Old logs (%s)"
+msgstr "Eski günlüğüm (%s)"
+
+msgid "The log of this start is kept."
+msgstr "Bu başlatma log'u tutulur."
+
+msgid "Measured %d files and folders in %.1f s. Limits for logs and reading statistics are on the Storage page."
+msgstr "%2$.1f saniye içinde %1$d dosya ve klasör ölçüldü. Loglar ve okuma istatistikleri için sınırlar Depolama sayfasındadır."
+
+msgid "Measure again"
+msgstr "Tekrar ölçün"
+
+msgid "No lock"
+msgstr "Kilit yok"
+
+msgid "%s · home folder encrypted"
+msgstr "%s · ana dizin şifrelendi"
+
+msgid "%s · encryption not finished"
+msgstr "%s · şifreleme tamamlanmadı"
+
+msgid "Your %s"
+msgstr "%s'niz"
+
+msgid "Your current %s"
+msgstr "Mevcut %s'niz"
+
+msgid "Too many tries. Wait %s s."
+msgstr "Çok fazla deneme. %s s bekleyin."
+
+msgid "That %s is not right"
+msgstr "Bu %s doğru değil"
+
+msgid "4 to 12 digits on a number pad: quick"
+msgstr "4 ila 12 rakam arasında bir sayı tuşu: hızlı"
+
+msgid "letters, digits and symbols: stronger"
+msgstr "harfler, rakamlar ve semboller: daha güçlü"
+
+msgid "anyone can open the reader"
+msgstr "okuyucuyu herkes açabilir"
+
+msgid "New lock"
+msgstr "Yeni kilit"
+
+msgid "Lock removed"
+msgstr "Kilit kaldırıldı"
+
+msgid "New %s"
+msgstr "Yeni %s"
+
+msgid "Your %s is set"
+msgstr "%s'niz belirlendi"
+
+msgid "Set a lock first"
+msgstr "Önce bir kilit ayarlayınız"
+
+msgid "An encrypted home folder opens with your PIN or password. Set one first, then turn encryption on."
+msgstr "Şifrelenmiş bir ana dizin PIN veya parolanızla açılır. Önce bir tane ayarlayın, sonra şifreyi etkinleştirin."
+
+msgid "Not now"
+msgstr "Şimdi değil"
+
+msgid "Set a lock"
+msgstr "Kilitleyeceğiz"
+
+msgid ""
+"Every file in your home folder (books, notes, app data) is encrypted with AES-256, in the gocryptfs format. Without your %s nobody can read them, not even with the card in a computer. On a computer you can open them with gocryptfs and your %s.\n"
+"\n"
+"If you forget it, your files are lost: write down the recovery key afterwards. %sIt takes a few minutes for a big library; keep the reader charged."
+msgstr ""
+
+msgid "A short PIN can be guessed by a computer: use 6 or more digits, or a password. "
+msgstr "Kısa bir PIN, bilgisayar tarafından tahmin edilebilir: 6 veya daha fazla rakamdan oluşur ya da bir paroladır. "
+
+msgid "Your files are decrypted and stored as normal files again. It takes a few minutes for a big library."
+msgstr "Dosyalarınızın şifresi çözülür ve tekrar normal dosyalar olarak depolanır. Büyük bir kütüphane için birkaç dakika alır."
+
+msgid "Encrypt your home folder?"
+msgstr "Ana dizinizi şifreleyin mi?"
+
+msgid "Turn encryption off?"
+msgstr "Şifrelemeyi kapat?"
+
+msgid "Encrypt"
+msgstr "Şifrele"
+
+msgid "Decrypt"
+msgstr "Şifreyi çöz"
+
+msgid "Recovery key"
+msgstr "Kurtarma anahtarı"
+
+msgid ""
+"%s\n"
+"\n"
+"Write it down and keep it safe: with it your home folder opens even without your %s (on a computer: gocryptfs -masterkey=%s-… home/%s.crypt). Anyone with it can read your files."
+msgstr ""
+"%s\n"
+"\n"
+"Yazıp güvende tutun: bununla ana diziniz %s'iniz olmadan bile açılır (bilgisayarda: gocryptfs -masterkey=%s-… home/%s.crypt). Bu şifreye sahip olan herkes dosyalarınızı okuyabiliyor."
+
+msgid "Name of the new person"
+msgstr "Yeni kişinin adı"
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Lock for %s"
+msgstr "%s için kilitlenmiştir"
+
+msgid "%s can use this reader now"
+msgstr "%s artık bu okuyucuyu kullanabilir"
+
+msgid "%s has their own home folder (books, apps, notes) in /home/%s. Encryption can be turned on in their settings."
+msgstr "%s'in /home/%s'de kendi ana dizini (kitaplar, uygulamalar, notlar) vardır. Şifreleme, ayarlarında etkinleştirilebilir."
+
+msgid "Stay"
+msgstr "Kal"
+
+msgid "Switch to %s"
+msgstr "%s'e geçin"
+
+msgid "Users"
+msgstr "Kullanıcılar"
+
+msgid "You"
+msgstr "Sen"
+
+msgid " · first user"
+msgstr " · ilk kullanıcı"
+
+msgid "Set a PIN or password"
+msgstr "Bir PIN veya parola belirleyin"
+
+msgid "Change PIN or password"
+msgstr "PIN veya parola değiştirin"
+
+msgid "Asked when the reader starts and, if you want, after sleep"
+msgstr "Okuyucu başlatıldığında ve istediğinizde uykudan sonra sorulur"
+
+msgid "Turn encryption off"
+msgstr "Şifrelemeyi kapat"
+
+msgid "Encrypt my home folder"
+msgstr "Ana dizinimi şifrele"
+
+msgid "Your files are encrypted (AES-256, gocryptfs format)"
+msgstr "Dosyalarınız şifrelenmiştir (AES-256, gocryptfs biçimi)"
+
+msgid "Nobody can read your files without your PIN or password"
+msgstr "Kimse PIN veya parolanız olmadan dosyalarınızı okuyamaz"
+
+msgid "Opens your files if you forget your PIN or password"
+msgstr "PIN veya parolanızı unutursanız dosyalarınızı açar"
+
+msgid "Change my picture"
+msgstr "Resimimi değiştir"
+
+msgid "Shown on the lock screen, the list of users and the top bar"
+msgstr "Kilit ekranında, kullanıcı listesi ve üst çubukta gösterilir"
+
+msgid "Remove my picture"
+msgstr "Resimimi kaldırın"
+
+msgid "Your initial is shown instead"
+msgstr "Onun yerine baş harfiniz gösterilir"
+
+msgid "Change my name"
+msgstr "Adımı değiştir"
+
+msgid "Your name"
+msgstr "Adınız"
+
+msgid "Show the lock screen"
+msgstr "Kilitlenen ekranı göster"
+
+msgid "Other people"
+msgstr "Diğer insanlar"
+
+msgid "Change their picture"
+msgstr "Resimlerini değiştirin"
+
+msgid "%s's picture"
+msgstr "%s'nin resmi"
+
+msgid "Remove %s…"
+msgstr "%s'yi sil…"
+
+msgid "Deletes their home folder and everything in it"
+msgstr "Ana dizinini ve içindeki her şeyi siler"
+
+msgid "Their books, notes and app data are deleted from this reader. This cannot be undone."
+msgstr "Kitapları, notları ve uygulama verileri bu okuyucudan silinir. Bu geri alınamaz."
+
+msgid "%s · /home/%s"
+msgstr "%s · /home/%s"
+
+msgid "Switch"
+msgstr "Değişken"
+
+msgid "Only you use this reader. Add people so everyone has their own books, apps, notes and lock."
+msgstr "Bu okuyucuyu sadece siz kullanabilirsiniz. Herkesin kendi kitapları, uygulamaları, notları ve kilidi olsun diye insanlar ekleyin."
+
+msgid "+ Add a person"
+msgstr "+ Bir kişi ekle"
+
+msgid "Name of this VPN"
+msgstr "Bu VPN'nin adı"
+
+msgid "This file cannot be used"
+msgstr "Bu dosya kullanılamaz"
+
+msgid "Delete the original file?"
+msgstr "Orijinal dosyayı silmek ister misiniz?"
+
+msgid "Keep"
+msgstr "Tut"
+
+msgid "It contains the secret key of your VPN. GlyphexOS has its own copy now."
+msgstr "Bu dosya, VPN'nizin gizli anahtarını içerir. GlyphexOS artık kendi kopyasına sahiptir."
+
+msgid "Paste from the clipboard"
+msgstr "Klipboard'dan yapıştır"
+
+msgid "My VPN"
+msgstr "My VPN"
+
+msgid "No VPN file found"
+msgstr "VPN dosyası bulunamamıştır"
+
+msgid "Download a WireGuard file (.conf) from your VPN provider or server and copy it into the VPN folder of the reader, over USB or Wi-Fi. Or copy its text on your computer with KDE Connect, then come back here."
+msgstr "VPN sağlayıcınızdan veya sunucudan bir WireGuard dosyası (.conf) indirin ve USB veya Wi-Fi üzerinden okuyucunun VPN klasörüne kopyalayın. Ya da KDE Connect ile bilgisayarınıza kopyalayıp buraya geri dönün."
+
+msgid "Add a VPN"
+msgstr "Bir VPN ekleyin"
+
+msgid "WireGuard files (.conf)"
+msgstr "WireGuard dosyaları ("
+
+msgid "Connected"
+msgstr "Bağlı"
+
+msgid "Connecting…"
+msgstr "Bağlanıyor…"
+
+msgid "%s  ·  your address there: %s"
+msgstr "%s  ·  adresiniz: %s"
+
+msgid "It connects when one of your apps opens"
+msgstr "Uygulamalarınızdan biri açıldığında bağlanır"
+
+msgid "It connects with Wi-Fi"
+msgstr "Wi-Fi ile bağlanıyor"
+
+msgid "Choose below what should go through it"
+msgstr "Aşağıdan neyin geçeceğini seçin"
+
+msgid "Disconnect"
+msgstr "Bağlantıyı kes"
+
+msgid "Connect"
+msgstr "Bağlan"
+
+msgid "What goes through the VPN"
+msgstr "VPN üzerinden geçen nedir"
+
+msgid "Nothing"
+msgstr "Hiçbir şey"
+
+msgid "The VPN is off"
+msgstr "VPN kapalı"
+
+msgid "Only the apps I choose"
+msgstr "Sadece benim seçtiğim uygulamalar"
+
+msgid "Everything else uses Wi-Fi directly"
+msgstr "Diğer her şey doğrudan Wi-Fi kullanır"
+
+msgid "Except devices in your own network"
+msgstr "Kendi ağınızdaki cihazlar hariç"
+
+msgid "Add a VPN file first"
+msgstr "Önce bir VPN dosyası ekleyin"
+
+msgid "VPN files"
+msgstr "VPN dosyaları"
+
+msgid "In use"
+msgstr "Kullanımda"
+
+msgid "Tap the switch to use it"
+msgstr "Kullanmak için düğmeye dokun"
+
+msgid "Remove “%s”?"
+msgstr "“%s”ü silmek mi?"
+
+msgid "Its secret key is deleted from this reader."
+msgstr "Gizli anahtarı bu okuyucudan silinir."
+
+msgid "GlyphexOS uses WireGuard, which most VPN providers offer (look for “WireGuard” or “router” downloads in your account), or your own server at home."
+msgstr "GlyphexOS, çoğu VPN sağlayıcısının sunduğu WireGuard'ı (hesabınızda “WireGuard” veya “router” indirmeleri için bakınız) ya da evdeki kendi sunucunuzu kullanır."
+
+msgid "+ Add a VPN file"
+msgstr "+ VPN dosyasını ekle"
+
+msgid "Apps that use it"
+msgstr "Bunu kullanan uygulamalar"
+
+msgid "How"
+msgstr "Nasıl"
+
+msgid "Connect by itself"
+msgstr "Kendi kendine bağlanır"
+
+msgid "When a chosen app opens; off again a few minutes after it closes"
+msgstr "Seçilmiş bir uygulama açıldığında; kapatıldıktan birkaç dakika sonra tekrar kapatılabilir"
+
+msgid "As soon as Wi-Fi is there"
+msgstr "Wi-Fi bağlantısı sağlandığında, hemen başlayabilirsiniz"
+
+msgid "Never without the VPN"
+msgstr "VPN olmadan asla"
+
+msgid "If the VPN is down, these apps get no internet instead of going around it"
+msgstr "Eğer VPN kapalı ise, bu uygulamalar interneti kapatıyor"
+
+msgid "Could not connect"
+msgstr "Bağlantı sağlanamadı"
+
+msgid "The connection could not be started."
+msgstr "Bağlantı başlatılamadı."
+
+msgid "%s networks are not supported yet. GlyphexOS connects to WPA2 networks (the most common kind) and open networks. Many routers can be set to “WPA2/WPA3 mixed” mode."
+msgstr "%s ağları henüz desteklenmiyor. GlyphexOS WPA2 ağlarına (en yaygın tür) ve açık ağlara bağlanır. Birçok yönlendirici “WPA2/WPA3 karışık” moduna ayarlanabilir."
+
+msgid "Enter the password of “%s”. It is saved on this Kobo, so you only type it once."
+msgstr "“%s” için şifreyi girin. Bu Kobo'da kaydedilir, bu yüzden sadece bir kez yazıyorsunuz."
+
+msgid "Wi-Fi passwords have at least 8 characters"
+msgstr "Wi-Fi şifreleri en az 8 karakter uzunluğundadır"
+
+msgid "Forget “%s”?"
+msgstr "“%s” unutuldu mu?"
+
+msgid "The saved password is deleted and this Kobo stops connecting to it by itself."
+msgstr "Depolanmış parola silinir ve bu Kobo kendiliğinden ona bağlanmayı durdurur."
+
+msgid "Forget"
+msgstr "Unut gitsin"
+
+msgid "“%s” forgotten"
+msgstr "“%s” unutuldu"
+
+msgid "Address: %s"
+msgstr "Adres: %s"
+
+msgid "Router: %s"
+msgstr "Router: %s"
+
+msgid "Signal: %d %% (%d dBm), channel %d"
+msgstr "Sinyal: %%%d (%d dBm), kanal %d"
+
+msgid "Not in range right now."
+msgstr "Şu anda menzilde değil."
+
+msgid "Security: %s"
+msgstr "Güvenlik: %s"
+
+msgid "none (open network)"
+msgstr "hiç (açık ağ)"
+
+msgid "Saved: connects automatically when in range."
+msgstr "Depolanmıştır: menzilde olduğunda otomatik olarak bağlanır."
+
+msgid "Enter password again"
+msgstr "Parolayı tekrar girin"
+
+msgid "Try again"
+msgstr "Yeniden dene"
+
+msgid "The connection failed."
+msgstr "Bağlantı başarısız oldu."
+
+msgid "Connected%s"
+msgstr "%s bağlandı"
+
+msgid "Connecting…%s"
+msgstr "Bağlanıyor…%s"
+
+msgid "Could not connect: %s"
+msgstr "Bağlantı sağlanamadı: %s"
+
+msgid "Saved · not in range"
+msgstr "Kaydedildi · aralığında değil"
+
+msgid "Saved · connects automatically · tap to connect now"
+msgstr "Kayıtlandı · otomatik olarak bağlanır · şimdi bağlanmak için dokunun"
+
+msgid "%s · not supported yet"
+msgstr "%s · henüz desteklenmiyor"
+
+msgid "Needs a password"
+msgstr "Şifre gerekiyor"
+
+msgid "Open network (not encrypted)"
+msgstr "Açık ağ (şifrelenmemiştir)"
+
+msgid "Already connecting to %s"
+msgstr "%s'e bağlanılıyor bile"
+
+msgid "Your networks"
+msgstr "Ağılarınız"
+
+msgid "Other networks"
+msgstr "Diğer ağlar"
+
+msgid "Networks in range"
+msgstr "Ağım menzilde"
+
+msgid "The list fills in after a few seconds."
+msgstr "Liste birkaç saniye sonra doldurulur."
+
+msgid "No other networks found"
+msgstr "Diğer ağlar bulunmadı"
+
+msgid "No networks found"
+msgstr "Ağ bulunamadı"
+
+msgid "Move closer to your router, then tap “Scan again”. Networks on 5 GHz only are not visible to this Kobo."
+msgstr "Routerinize daha yakından yaklaşın, sonra “Tekrar tara”ya dokunun. Sadece 5 GHz'de çalışan ağlar bu Kobo için görünmez."
+
+msgid "Scanning…"
+msgstr "Tarama…"
+
+msgid "Scan again"
+msgstr "Tekrar tara"
+
+msgid "Hidden network…"
+msgstr "Gizli ağ…"
+
+msgid "Network name"
+msgstr "Ağın adı"
+
+msgid "Name (SSID)"
+msgstr "Ad (SSID)"
+
+msgid "The exact name of a network that does not show up in the list."
+msgstr "Listede görünmeyen bir ağın kesin adı."
+
+msgid "Does this network have a password?"
+msgstr "Bu ağın bir şifresi var mı?"
+
+msgid "No (open)"
+msgstr "Hayır (açık)"
+
+msgid "Yes"
+msgstr "Evet"
+
+msgid "Last page in chapter"
+msgstr "Bölümün son sayfası"
+
+msgid "%s page left in chapter"
+msgid_plural "%s pages left in chapter"
+msgstr[0] "Bölümde %s sayfa kaldı"
+msgstr[1] "Bölümde %s sayfa kaldı"
+
+msgid "%d / %d in chapter"
+msgstr "%d / %d"
+
+msgid "1 min"
+msgstr "1 dk"
+
+msgid "%s left in chapter"
+msgstr "Bölümde %s kaldı"
+
+msgid "%s left in book"
+msgstr "Kitapta %s kaldı"
+
+msgid "You have finished %s."
+msgstr "%s'yi bitirdiniz."
+
+msgid "this book"
+msgstr "bu kitap"
+
+msgid ""
+"%s\n"
+"\n"
+"Next in %s: %s%s"
+msgstr ""
+"%s\n"
+"\n"
+"%s'de Sıradaki: %s%s"
+
+msgid "the series"
+msgstr "seri"
+
+msgid "Read next"
+msgstr "Sıradaki bölümü okuyun"
+
+msgid "Stay here"
+msgstr "Burada kalın"
+
+msgid "The end"
+msgstr "Sonuç"
+
+msgid "This is the first page"
+msgstr "Bu ilk sayfa"
+
+msgid "This page"
+msgstr "Bu sayfa"
+
+msgid "Bookmark it or write a note about it."
+msgstr "Bu sayfayı bir not defterinize ekleyin veya bu konu hakkında bir not yazın."
+
+msgid "Remove bookmark"
+msgstr "İpucu sil"
+
+msgid "Tight"
+msgstr "Sıkıştır"
+
+msgid "Compact"
+msgstr "Kompakt"
+
+msgid "Relaxed"
+msgstr "Gevşek"
+
+msgid "Loose"
+msgstr "Gevşe"
+
+msgid "Double"
+msgstr "İkili"
+
+msgid "Light"
+msgstr "Açık"
+
+msgid "Dark"
+msgstr "Koyu"
+
+msgid "Darkest"
+msgstr "En karanlık"
+
+msgid "Size"
+msgstr "Boyut"
+
+msgid "%s pt"
+msgstr "%s için"
+
+msgid "Darkness"
+msgstr "Karanlık"
+
+msgid "Line spacing"
+msgstr "Satır aralığı"
+
+msgid "Justify"
+msgstr "Açıkla"
+
+msgid "Hyphenation"
+msgstr "İptal"
+
+msgid "Publisher styles"
+msgstr "Yayıncı tarzları"
+
+msgid "Dark mode"
+msgstr "Karanlık mod"
+
+msgid "Font"
+msgstr "Yazı tipi"
+
+msgid "Margins"
+msgstr "Kenar boşlukları"
+
+msgid "Read right to left (manga)"
+msgstr "Sağdan sola okuyun (manga)"
+
+msgid "Fit page width (scroll down)"
+msgstr "Sayfa genişliğine uygun hale getir (aşağı kaydır)"
+
+msgid "Flash every page (no ghosting)"
+msgstr "Her sayfa flash (hayalet görüntüsü yok)"
+
+msgid "Trim white margins"
+msgstr "Beyaz kenarları kesin"
+
+msgid "Page %d of %d  ·  %d%%"
+msgstr "Sayfa %d / %d  ·  %d%%"
+
+msgid "%d%% read"
+msgstr "%d%% okunmuş"
+
+msgid "Contents"
+msgstr "İçindekiler"
+
+msgid "View"
+msgstr "Manzara"
+
+msgid "Look up"
+msgstr "Sözlükte ara"
+
+msgid "‹ Previous"
+msgstr "‹ Önceki"
+
+msgid "Timer"
+msgstr "Zamanlayıcı"
+
+msgid "Next ›"
+msgstr "Sonraki ›"
+
+msgid "This is the first chapter"
+msgstr "Bu ilk bölüm"
+
+msgid "No previous chapter"
+msgstr "Önceki bölüm yok"
+
+msgid "This is the last chapter"
+msgstr "Bu son bölüm"
+
+msgid "No next chapter"
+msgstr "Bir sonraki bölüm yok"
+
+msgid "Page %s"
+msgstr "Sayfa %s"
+
+msgid "Chapters"
+msgstr "Bölümler"
+
+msgid "Favourite chapters and chapter notes appear in Notes (here and in the Notes app)."
+msgstr "Favori bölümler ve bölüm notları Notlar'da (burada ve Notlar uygulamasında) görüntülenir."
+
+msgid "Add note"
+msgstr "Not ekle"
+
+msgid "Cannot open this book"
+msgstr "Bu kitap açılamadı"
+
+msgid "Back to the library"
+msgstr "Kütüphaneye dönelim"
+
+msgid "Lectern is a reading manager: open a book from your library."
+msgstr "Lectern bir okuma yöneticisi: kütüphanenizden bir kitap açın."
+
+msgid "Opening…"
+msgstr "Açılıyor…"
+
+msgid "Bookmark removed"
+msgstr "İndirim kodu kaldırıldı"
+
+msgid "Page bookmarked"
+msgstr "Sayfa not düştü"
+
+msgid ""
+"No dictionary is installed.\n"
+"\n"
+"Copy a StarDict dictionary (.ifo, .idx and .dict or .dict.dz files) into the Dictionaries folder on the SD card (/home/reader/Dictionaries) over USB or FTP. GlyphexOS images include the WordNet English dictionary."
+msgstr ""
+"Sözlük yüklenmedi.\n"
+"\n"
+"USB veya FTP üzerinden bir StarDict sözlüğünü (.ifo, .idx ve .dict ya da .dict.dz dosyaları) SD karttaki Sözlükler klasörüne (/home/reader/Dictionaries) kopyalayın. GlyphexOS görüntüleri WordNet İngilizce sözlüğünü içerir."
+
+msgid "Next (%s/%s)"
+msgstr "Sıradaki (%s/%s)"
+
+msgid "Not found"
+msgstr "Bulunamadı"
+
+msgid "“%s” is not in %s.%s"
+msgstr ""
+
+msgid "your dictionaries"
+msgstr "sözlüklerinizi"
+
+msgid ""
+"\n"
+"\n"
+"Similar words:\n"
+"%s"
+msgstr ""
+"\n"
+"\n"
+"Benzer kelimeler:\n"
+"%s"
+
+msgid "Search…"
+msgstr "Ara…"
+
+msgid "  ·  for “%s”"
+msgstr "  ·  “%s” için"
+
+msgid "Look up a word"
+msgstr "Bir kelimeyi ara"
+
+msgid "Word"
+msgstr "Kelime"
+
+msgid "Write your note…"
+msgstr "Notunuzu yazın…"
+
+msgid "Note saved"
+msgstr "Not kaydedildi"
+
+msgid "Note removed"
+msgstr "Not kaldırıldı"
+
+msgid "Note on this page"
+msgstr "Bu sayfada not"
+
+msgid "Note on %s"
+msgstr "%s hakkında not"
+
+msgid "this chapter"
+msgstr "bu bölümde"
+
+msgid "Add a note"
+msgstr "Not ekle"
+
+msgid "What is the note about?"
+msgstr "- Bu not ne hakkında?"
+
+msgid "Removed from favourites"
+msgstr "Favorilerden kaldırıldı"
+
+msgid "Chapter added to favourites"
+msgstr "Bölüm favorilere eklendi"
+
+msgid "Drag, or tap another word, to select more"
+msgstr "Daha fazlasını seçmek için başka bir kelimeyi çekin veya dokun"
+
+msgid "%d words · drag or tap a word to change the end"
+msgstr ""
+
+msgid "Highlighted"
+msgstr "İfade edilmiş"
+
+msgid "Note on this passage"
+msgstr "Bu bölüme dikkat"
+
+msgid "Saved to favourites"
+msgstr "Favorilere kaydedildi"
+
+msgid "Favourite highlight"
+msgstr "En sevdiğim"
+
+msgid "Edit note"
+msgstr "Not düzenleyebilirsiniz"
+
+msgid "Unfavourite"
+msgstr "Sevmiyorum"
+
+msgid "Starred"
+msgstr "Yıldızlı"
+
+msgid "Unstarred"
+msgstr "Yıldızsız"
+
+msgid "Highlight removed"
+msgstr "İyileştirme kaldırıldı"
+
+msgid "All"
+msgstr "Tümü"
+
+msgid "+ Add note"
+msgstr "+ Not ekle"
+
+msgid "Nothing saved in this book yet. Hold a word to highlight it, or tap “+ Add note”."
+msgstr "Bu kitapta henüz hiçbir şey kaydedilmedi. Bir kelimeyi işaretlemek için tutarak tutun veya “+ Not Ekle”ye dokunun."
+
+msgid "Favourite chapter: %s"
+msgstr "En sevdiğim bölüm: %s"
+
+msgid "%s note%s"
+msgstr "%s not%s"
+
+msgid "Favourite · "
+msgstr "Favori · "
+
+msgid "Go to"
+msgstr "Git"
+
+msgid "This page cannot be shown: %s"
+msgstr "Bu sayfa gösterilemez: %s"
+
+msgid "Page layout"
+msgstr "Sayfa düzeni"
+
+msgid "Status bar"
+msgstr "Durum çubuğu"
+
+msgid "Status bar at the bottom"
+msgstr "Altta durum çubuğu"
+
+msgid "A thin line under the text of every page. The menu covers it while it is open."
+msgstr "Her sayfanın metninin altında ince bir çizgi. Açıldığı sürece menü onu örtmektedir."
+
+msgid "Left"
+msgstr "Sola"
+
+msgid "none=Nothing | clock=Time | battery=Battery icon | battery_pct=Battery icon and % | clock_battery=Time and battery | book_pct=Percent read | book_pages=Page 12 of 340 | book_pages_pct=Page 12 of 340 · 4% | chapter_left=Pages left in chapter | time_chapter=Time left in chapter | time_book=Time left in book | chapter_pages=Page 3 of 18 in chapter | chapter_title=Chapter title | book_title=Book title | wifi=Wi-Fi icon | light=Front light level"
+msgstr "none=Hiçbir şey"
+
+msgid "Middle"
+msgstr "Orta"
+
+msgid "Right"
+msgstr "Doğru"
+
+msgid "Top of the page"
+msgstr "Sayfanın üst kısmı"
+
+msgid "none=Nothing | chapter_title=Chapter title | book_title=Book title | time_book=Time left in book | clock=Time | book_pct=Percent read | clock_battery=Time and battery"
+msgstr "none=Hiçbir şey"
+
+msgid "Text size"
+msgstr "Metin boyutu"
+
+msgid "small=Small | normal=Normal | large=Large"
+msgstr "small=Küçük"
+
+msgid "Turning pages"
+msgstr "Sayfaları çeviriyorum"
+
+msgid "Highlights & notes"
+msgstr "Önemli noktalar ve notlar"
+
+msgid "Highlight style"
+msgstr "Stili vurgulayın"
+
+msgid "gray=Gray background | underline=Underline | box=Box around the text"
+msgstr "gray=Gri arka plan"
+
+msgid "Mark notes in the text"
+msgstr "Mark"
+
+msgid "A small note sign in the margin next to lines that have a note."
+msgstr "Not içeren satırların yanındaki marjinde küçük bir not işareti."
+
+msgid "Comics and PDF"
+msgstr "Çizgi roman ve PDF"
+
+msgid "Flash every comic page"
+msgstr "Her çizgi roman sayfası flash"
+
+msgid "A full refresh on every page turn: no ghosting in pictures, a little slower."
+msgstr "Her sayfa döndüğünde tam bir yenileme: resimlerde hayalet görüntüler yok, biraz daha yavaş."
+
+msgid "Trim white PDF margins"
+msgstr "PDF'nin beyaz kenarlarını kesin"
+
+msgid "Usual length"
+msgstr "Normal uzunlukta"
+
+msgid "What the reading timer offers first (Timer in the menu while reading)."
+msgstr "Okuma zamanlayıcısının ilk olarak sunduğu şey (Okurken menüde Zamanlayıcı)."
+
+msgid "The picture on the banner that tells you the time is up."
+msgstr "Bander üzerindeki resim size zamanın dolduğunu söylüyor."
+
+msgid "cat=Sleepy cat | moon=Moon and stars | tea=Cup of tea | worm=Bookworm | sun=Sunny day | plain=Plain"
+msgstr "cat=Uykusuz kedi"
+
+msgid "The big words on the banner."
+msgstr "Bayrağın üzerindeki büyük kelimeler."
+
+msgid "Smaller words under the message. Leave empty for how long you read."
+msgstr "Mesajın altında daha küçük kelimeler. Okuduğunuz süre boyunca boş bırakın."
+
+msgid "When the time is up, show the banner at the next page turn instead of in the middle of a page."
+msgstr "Zaman dolduğunda, banneri sayfanın ortasında değil de bir sonraki sayfada gösterin."
+
+msgid "Sleepy cat"
+msgstr "Uykusuz kedi"
+
+msgid "Moon and stars"
+msgstr "Ay ve yıldızlar"
+
+msgid "Cup of tea"
+msgstr "Bir fincan çay"
+
+msgid "Bookworm"
+msgstr "Kitap kurtları"
+
+msgid "Sunny day"
+msgstr "Güneşli bir gün"
+
+msgid "Plain"
+msgstr "Sade"
+
+msgid "%s minute"
+msgid_plural "%s minutes"
+msgstr[0] "%s dakika"
+msgstr[1] "%s dakika"
+
+msgid " %s min"
+msgstr " %s dk"
+
+msgid "Time for a break!"
+msgstr "Bir mola zamanı!"
+
+msgid "You read for %s"
+msgstr "%s için okudu"
+
+msgid " page"
+msgstr " page"
+
+msgid " pages"
+msgstr " sayfalar"
+
+msgid "5 more minutes"
+msgstr "5 dakika daha"
+
+msgid "Reading timer: %s"
+msgstr "Okuma zamanlayıcı: %s"
+
+msgid "Reading timer stopped"
+msgstr "Okuma zamanlayıcısı durdu"
+
+msgid "Reading timer"
+msgstr "Okuma zamanlayıcı"
+
+msgid "Running"
+msgstr "Koşuyorum"
+
+msgid "Read for"
+msgstr "Oku"
+
+msgid "When the time is up a banner covers the page until you close it. The timer stops when you close the book or the Kobo goes to sleep."
+msgstr "Zaman dolduğunda, kapatıncaya kadar sayfayı bir banner kaplar. Kitap kapatıldıktan veya Kobo'nun uyku moduna girdiğinde saat durur."
+
+msgid "Banner"
+msgstr "Banner"
+
+msgid "Message"
+msgstr "Mesaj"
+
+msgid "Second line"
+msgstr "İkinci satır"
+
+msgid "How long you read"
+msgstr "Ne kadar uzun okudun"
+
+msgid "Let me finish the page"
+msgstr "Sayfayı bitireyim"
+
+msgid "Banner picture"
+msgstr "Banner resmi"
+
+msgid "Empty: how long you read"
+msgstr "Boş: ne kadar uzun okudun"
+
+msgid "Stop timer"
+msgstr "Saati durdur"
+
+msgid "Preview banner"
+msgstr "Önizleme banneri"
+
+msgid "Restart"
+msgstr "Yeniden başlat"
+
+msgid "How should it charge?"
+msgstr "Nasıl şarj edilmelidir?"
+
+msgid "A battery that is always charged to the top wears out sooner. If you can plug the reader in now and then, 80 % is the better choice. You can change it any time by tapping the battery at the top of the screen."
+msgstr "Her zaman en üste kadar şarj edilmiş bir pil daha çabuk tükenir. Okuyucuyu ara sıra takabilirseniz, %80 daha iyi bir seçimdir. Ekranın üst kısmındaki pil simgesine dokunarak bunu her zaman değiştirebilirsiniz."
+
+msgid "Up to 80 %"
+msgstr "%80'e kadar"
+
+msgid "The battery stays good for more years"
+msgstr "Pil daha uzun yıllar iyi durumda kalır"
+
+msgid "Up to 100 %"
+msgstr "%100'e kadar"
+
+msgid "The longest time between charges"
+msgstr "Şarjlar arasındaki en uzun süre"
+
+msgid "Welcome to GlyphexOS"
+msgstr "GlyphexOS'a hoş geldiniz"
+
+msgid "First, the front light. It is on so you can see what you are doing; switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
+msgstr "Önce ön ışık. Ne yaptığınızı görebilmeniz için açıktır; oda aydınlıksa onu kapatınız. Ekranın üst kısmındaki güneş ile bunu her zaman değiştirebilirsiniz."
+
+msgid "Colour"
+msgstr "Renk"
+
+msgid "Cool (white)"
+msgstr "Soğuk (beyaz)"
+
+msgid "Warm (amber)"
+msgstr "Sıcak (amber)"
+
+msgid "What is your name?"
+msgstr "- Adın ne?"
+
+msgid "It is shown on the lock screen and in your settings. Your books, notes and apps are kept in a folder named after you, which you see when you copy books from a computer."
+msgstr "Bu, kilit ekranında ve ayarlarınızda gösterilir. Kitaplarınız, notlarınız ve uygulamalarınız bilgisayardan kitaplar kopyaladığınızda göreceğiniz adınıza ait bir klasörde saklanır."
+
+msgid "Tap to type your name"
+msgstr "Adınızı yazmak için dokun"
+
+msgid "Folder: /home/%s"
+msgstr "Dizin: /home/%s"
+
+msgid "Change the folder name"
+msgstr "Dizin adını değiştirin"
+
+msgid "Folder name"
+msgstr "Dizin adı"
+
+msgid "reader"
+msgstr "okuyucu"
+
+msgid "Small letters and digits; '.', '-' and '_' too. No spaces."
+msgstr "Küçük harfler ve rakamlar; '.', '-' ve '_' da dahil. Boşluk yok."
+
+msgid "Use small letters and digits (no spaces)"
+msgstr "Küçük harfler ve rakamlar kullanın (boşluklar yok)"
+
+msgid "Lock your reader?"
+msgstr "Okuyucunuzu kilitledin mi?"
+
+msgid "Asked when the reader starts and, if you want, when it wakes up. Each person who uses this reader can have their own."
+msgstr "Okuyucunun ne zaman başlayacağını ve istediğiniz takdirde ne zaman uyanacağını sorar. Bu okuyucuyu kullanan her kişi kendine ait bir tane sahibi olabilir."
+
+msgid "Choose a PIN"
+msgstr "Bir PIN seçin"
+
+msgid "Choose a password"
+msgstr "Bir şifre seçin"
+
+msgid "4 to 12 digits (6 or more is safer)"
+msgstr "4 ila 12 rakam (6 veya daha fazlası daha güvenlidir)"
+
+msgid "Anyone can open the reader"
+msgstr "Herkes okuyucuyu açabilir"
+
+msgid "  ·  set"
+msgstr ""
+
+msgid "Digits on a round number pad, quick to type"
+msgstr "Yuvarlak bir sayı tuşu üzerindeki rakamlar, hızlı yazmak için"
+
+msgid "Password%s"
+msgstr "Şifre %s"
+
+msgid "Letters, digits and symbols: the strongest"
+msgstr "Harfler, rakamlar ve semboller: en güçlü"
+
+msgid "Your books, notes and app data are encrypted (AES-256, in the open gocryptfs format). Without your %s nobody can read them, not even with the card in a computer. On your own computer you can open them with gocryptfs and the same %s."
+msgstr "Kitaplarınız, notlarınız ve uygulama verileriniz şifrelenmiştir (AES-256, açık gocryptfs biçiminde). %s'niz olmadan, kart bilgisayarda bile olsa kimse onları okuyamaz. Kendi bilgisayarınızda, onları gocryptfs ve aynı %s."
+
+msgid "Encrypt it"
+msgstr "Şifrele"
+
+msgid "Recommended with a lock. If you forget the %s, the files are lost: Settings shows a recovery key to write down."
+msgstr "Kilitli olması tavsiye edilir. Eğer %s'yi unutursanız, dosyalar kaybolur: Seçenekler yazılacak bir kurtarma anahtarı gösterir."
+
+msgid "Do not encrypt"
+msgstr "Şifreleme yapma"
+
+msgid "The lock keeps people out of the reader, but the files on the card stay readable"
+msgstr "Kilit, okuyucuya giren kişileri uzak tutar, fakat kartındaki dosyalar okunabilir olarak kalır"
+
+msgid "A short PIN can be guessed by a computer that has the card. Use 6 or more digits, or a password, for strong protection."
+msgstr "Kısa bir PIN, kartı taşıyan bilgisayar tarafından tahmin edilebilir. Güçlü bir koruma için 6 veya daha fazla rakamlı ya da şifre kullanın."
+
+msgid "Where are you?"
+msgstr "Neredesin?"
+
+msgid "The clock, reading statistics and alarms follow your time zone."
+msgstr "Saat, okuma istatistikleri ve alarmlar zaman bölgesinize göre ayarlanır."
+
+msgid "Choose your city"
+msgstr "Şehrinizi seçin"
+
+msgid "It is %s there now · tap to change"
+msgstr "Şimdi orada %s var · değiştirmek için dokunun"
+
+msgid "Could not set the time zone: %s"
+msgstr "Saat bölgesi ayarlanamadı: %s"
+
+msgid "Region"
+msgstr "Bölge"
+
+msgid "24-hour clock"
+msgstr "24 saatlik saat"
+
+msgid "13:00 instead of 1:00 PM"
+msgstr "1:00 PM → 13:00"
+
+msgid "Update GlyphexOS automatically"
+msgstr "GlyphexOS'u otomatik olarak güncelleyin"
+
+msgid "Look for new versions and download them; you choose when to install"
+msgstr "Yeni sürümleri arayın ve indiriniz; ne zaman yükleneceğini siz seçin"
+
+msgid "Update apps automatically"
+msgstr "Uygulamaları otomatik olarak güncelleyin"
+
+msgid "App Store apps update by themselves"
+msgstr "App Store uygulamaları kendi kendilerini günceller"
+
+msgid "Connect to Wi-Fi"
+msgstr "Wi-Fi'ye bağlanın"
+
+msgid "Wi-Fi lets you get apps from the App Store and GlyphexOS updates, and some apps need it (Browser, Matrix chat, Downloads). It also lets you copy books from a computer over FTP. You can skip this and connect later in Settings > Wi-Fi & FTP; Wi-Fi off saves battery."
+msgstr "Wi-Fi, App Store'dan uygulamalar ve GlyphexOS güncellemeleri almanıza olanak tanır. Ayrıca FTP üzerinden bilgisayardan kitapları kopyalamanıza da olanak tanır.Bunu atlayıp, Ayarlar > Wi-Fi ve FTP'de daha sonra bağlanabilirsiniz; Wi-Fi kapalı ise pil tasarrufu sağlar."
+
+msgid "Open network"
+msgstr "Açık ağ"
+
+msgid "The password of “%s”. It is saved on this Kobo."
+msgstr "“%s” için şifre. Bu Kobo'da kaydedildi."
+
+msgid "Skip"
+msgstr "Atla"
+
+msgid "Name: %s  (folder /home/%s)"
+msgstr "Adı: %s  (/home/%s dizini)"
+
+msgid "Lock: %s"
+msgstr "Lock: %s"
+
+msgid "none"
+msgstr "hiç"
+
+msgid "Home folder: %s"
+msgstr "Ana dizin: %s"
+
+msgid "encrypted after you tap Start (a few seconds)"
+msgstr "başlat'a dokununca (birkaç saniye) şifrelenir"
+
+msgid "not encrypted"
+msgstr "şifrelenmiş değil"
+
+msgid "connected"
+msgstr "bağlandı"
+
+msgid "not connected yet"
+msgstr "henüz bağlanmamış"
+
+msgid "Ready"
+msgstr "Hazır"
+
+msgid ""
+"Copy books into the Books folder from a computer (USB cable or FTP), or open the App Store for apps like the Browser, a dictionary, games or Hardcover.\n"
+"\n"
+"Press the power button briefly to let the reader sleep; hold it to switch it off."
+msgstr ""
+"Bilgisayardan (USB kablosu veya FTP) kitapları Kitaplar klasörüne kopyalayın, ya da Tarayıcınız, sözlük, oyunlar veya Kağıt Defter gibi uygulamalar için App Store'u açın.\n"
+"\n"
+"Okuyucuyu uykuya sokmak için güç düğmesine kısaca basın; kapatmak için onu tutarak tutun."
+
+msgid "Could not finish"
+msgstr "Bitirilemedi"
+
+msgid "Connect to Wi-Fi to see the apps (Settings > Wi-Fi & FTP)."
+msgstr "Uygulamaları görmek için Wi-Fi'ye bağlanın (Ayarlar > Wi-Fi ve FTP)."
+
+msgid "Offline: showing the apps from last time"
+msgstr "Kablosuz: son kullandığınız uygulamaları gösterir"
+
+msgid "not reachable"
+msgstr "ulaşılamaz"
+
+msgid "Could not load the apps: %s"
+msgstr "Uygulama yüklenemedi: %s"
+
+msgid "%s is installed"
+msgstr "%s yüklendi"
+
+msgid "Could not install %s"
+msgstr "%s yüklenemedi"
+
+msgid "Install from “%s”?"
+msgstr "“%s”den Kurulum Yapılır mı?"
+
+msgid "%s comes from a source you added (%s), not from GlyphexOS. Apps run with the same rights as the built-in ones: only install apps from people you trust."
+msgstr "%s, GlyphexOS'tan değil, sizin eklediğiniz bir kaynaktan (%s) geliyor. Uygulamaları, dahili olanlarla aynı haklar ile çalıştırın: sadece güvendiğiniz kişilerden gelen uygulamaları yükleyin."
+
+msgid "Install"
+msgstr "Yükle"
+
+msgid "Connect to Wi-Fi first"
+msgstr "Önce Wi-Fi'ye bağlanın"
+
+msgid "This version of %s needs GlyphexOS %s or newer. Update GlyphexOS first (Settings > Updates)."
+msgstr "%s'in bu sürümü için GlyphexOS %s veya daha yeni bir sürüm gerekiyor. Önce GlyphexOS'u güncelleyin (Ayarlar > Güncellemeler)."
+
+msgid "with API level %s"
+msgstr "aPI seviyesi %s"
+
+msgid "%s needs %s: installing it too"
+msgstr "%s'in %s'ye ihtiyacı var: onu da kuruluyorum"
+
+msgid "%s was updated to %s"
+msgstr "%s, %s'ye güncellendi"
+
+msgid "From version %s."
+msgstr "%s sürümünden."
+
+msgid "%s app installed"
+msgid_plural "%s apps installed"
+msgstr[0] "%s uygulama yüklenmiştir"
+msgstr[1] "%s uygulama yüklenmiştir"
+
+msgid "Waiting"
+msgstr "Bekliyor"
+
+msgid "The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you install it again, or delete it too."
+msgstr "Uygulama bu Kobo'dan kaldırıldı. Yeniden yükleme durumunda verilerini (indirmeler, ayarlamalar, sohbetler) koruyabilir veya aynı zamanda silebilirsiniz."
+
+msgid "Remove app"
+msgstr "Uygulamayı kaldırın"
+
+msgid "From %s"
+msgstr "%s tarafından"
+
+msgid "“%s” (not from GlyphexOS)"
+msgstr "“%s” (GlyphexOS'tan değil)"
+
+msgid "Uses"
+msgstr "Kullanımlar"
+
+msgid "What's new in %s"
+msgstr "%s'de yeni ne var"
+
+msgid "Part of GlyphexOS: it is updated with the system and cannot be removed."
+msgstr "GlyphexOS'un bir parçasıdır: sistemle birlikte güncellenir ve kaldırılamaz."
+
+msgid "Get  ·  %s"
+msgstr "Al  ·  %s"
+
+msgid "Update"
+msgstr "Güncelle"
+
+msgid "Installing…"
+msgstr "Kuruluyor…"
+
+msgid "Get"
+msgstr "Al"
+
+msgid "Built in"
+msgstr "İçe inşa edilmiş"
+
+msgid "  ·  %s available"
+msgstr "  ·  %s mevcut"
+
+msgid "needs a newer GlyphexOS"
+msgstr "daha yeni bir GlyphexOS'a ihtiyacı var"
+
+msgid "Not reachable: %s"
+msgstr "Ulaşılamaz: %s"
+
+msgid "Not loaded yet"
+msgstr "Henüz yüklenmedi"
+
+msgid "GlyphexOS (official)"
+msgstr "GlyphexOS (resmi)"
+
+msgid "Turn off"
+msgstr "Kapat"
+
+msgid "Turn on"
+msgstr "Aç"
+
+msgid "Refresh"
+msgstr "Yenile"
+
+msgid "Refreshing…"
+msgstr "Tertemiz…"
+
+msgid "About this source"
+msgstr "Bu kaynak hakkında"
+
+msgid ""
+"\n"
+"\n"
+"Maintained by %s"
+msgstr ""
+"\n"
+"\n"
+"%s tarafından bakım görmektedir"
+
+msgid "“%s” removed. Apps you installed from it stay."
+msgstr "“%s” kaldırıldı. Bu uygulamadan yüklediğiniz uygulamalar kalacaktır."
+
+msgid "Add a source"
+msgstr "Kaynağı ekle"
+
+msgid "The address of an app repository (the folder with its index.ini), or a GitHub repository as owner/name."
+msgstr "Bir uygulama deposunun adresi (index.ini dosyası bulunan klasör) veya sahip/ad olarak bir GitHub deposu."
+
+msgid "Sources must use https://"
+msgstr "Kaynaklar https://"
+
+msgid "This source is already in the list"
+msgstr "Bu kaynak zaten listede"
+
+msgid "Reading %sindex.ini…"
+msgstr "%sindex"
+
+msgid "Not an app repository"
+msgstr "Bir uygulama deposu değil"
+
+msgid "Could not read %sindex.ini: %s"
+msgstr "%sindex %s"
+
+msgid "No apps found"
+msgstr "Uygulama bulunamamıştır"
+
+msgid "%sindex.ini has no apps in the GlyphexOS format (docs/sdk/app-repositories.md)."
+msgstr "%sindex.ini dosyasında GlyphexOS biçiminde (docs/sdk/app-repositories.md) uygulamalar bulunmamaktadır."
+
+msgid "Add “%s”?"
+msgstr "“%s”ü Ekle?"
+
+msgid ""
+"%s. %s\n"
+"\n"
+"Apps from added sources are not checked by GlyphexOS. Add only sources you trust."
+msgstr ""
+"%s. %s\n"
+"\n"
+"Eklenen kaynaklardan gelen uygulamalar GlyphexOS tarafından kontrol edilmez. Sadece güvendiğiniz kaynakları ekleyin."
+
+msgid "“%s” added"
+msgstr "“%s” eklendi"
+
+msgid "Sources"
+msgstr "Kaynaklar"
+
+msgid "Where apps come from"
+msgstr "Uygulamaların nereden geldiği"
+
+msgid "Internet"
+msgstr "İnternet"
+
+msgid "Writing"
+msgstr "Yazma"
+
+msgid "Drawing"
+msgstr "Çizmek"
+
+msgid "Games"
+msgstr "Oyunlar"
+
+msgid "Tools"
+msgstr "Araçlar"
+
+msgid "Faith"
+msgstr "İnanç"
+
+msgid "Category"
+msgstr "Kategori"
+
+msgid "Installed"
+msgstr "Yüklü"
+
+msgid "Updates"
+msgstr "Güncellemeler"
+
+msgid "Loading the apps…"
+msgstr "Uygulama yükleniyor…"
+
+msgid "No apps found."
+msgstr "Uygulama bulunamamıştır."
+
+msgid "Nothing found for “%s”."
+msgstr "“%s” için bir şey bulunamamıştır."
+
+msgid "No apps in “%s”."
+msgstr "“%s”de uygulamalar yok."
+
+msgid "Every app is up to date."
+msgstr "Her uygulama güncel."
+
+msgid "Search"
+msgstr "Ara"
+
+msgid "Choose several"
+msgstr "Birden çok seç"
+
+msgid "Search the App Store"
+msgstr "App Store'da arayın"
+
+msgid "Name or what it does"
+msgstr "Adını söyleyin ya da ne yaptığını"
+
+msgid "Update %s app"
+msgid_plural "Update all %s apps"
+msgstr[0] "Güncelleme %s uygulama"
+msgstr[1] "%s uygulamayı da güncelleyin"
+
+msgid "Tap the apps you want"
+msgstr "İstediğiniz uygulamalara dokunun"
+
+msgid "Install %s app"
+msgid_plural "Install %s apps"
+msgstr[0] "%s uygulama yükleyin"
+msgstr[1] "%s uygulama yükleyin"
+
+msgid "Already installed"
+msgstr "Çoktan yüklendi"
+
+msgid "Untitled"
+msgstr "Başlıksız"
+
+msgid "page %s"
+msgstr "%s sayfası"
+
+msgid "Highlight"
+msgstr "İzle"
+
+msgid "Note"
+msgstr "Not"
+
+msgid "Bookmark"
+msgstr "Yer imi"
+
+msgid "Favourite"
+msgstr "Favori"
+
+msgid "Text"
+msgstr "Metin"
+
+msgid "Page"
+msgstr "Sayfa"
+
+msgid "Chapter"
+msgstr "Bölüm"
+
+msgid "Whole book"
+msgstr "Tüm kitap"
+
+msgid "Book"
+msgstr "Kitap"
+
+msgid "Notes on the whole book"
+msgstr "Tüm kitap hakkında notlar"
+
+msgid "Favourites"
+msgstr "Favoriler"
+
+msgid "Highlights"
+msgstr "Vurgular"
+
+msgid "Notes"
+msgstr "Notlar"
+
+msgid "Bookmarks"
+msgstr "Yer imleri"
+
+msgid "January"
+msgstr "Ocak"
+
+msgid "February"
+msgstr "Şubat"
+
+msgid "March"
+msgstr "Mart"
+
+msgid "April"
+msgstr "Nisan"
+
+msgid "May"
+msgstr "Mayıs"
+
+msgid "June"
+msgstr "Haziran"
+
+msgid "July"
+msgstr "Temmuz"
+
+msgid "August"
+msgstr "Ağustos"
+
+msgid "September"
+msgstr "Eylül"
+
+msgid "October"
+msgstr "Ekim"
+
+msgid "November"
+msgstr "Kasım"
+
+msgid "December"
+msgstr "Aralık"
+
+msgid "{month}:January"
+msgstr "Ocak"
+
+msgid "{month}:February"
+msgstr "Şubat"
+
+msgid "{month}:March"
+msgstr "Mart"
+
+msgid "{month}:April"
+msgstr "Nisan"
+
+msgid "{month}:May"
+msgstr "Mayıs"
+
+msgid "{month}:June"
+msgstr "Haziran"
+
+msgid "{month}:July"
+msgstr "Temmuz"
+
+msgid "{month}:August"
+msgstr "Ağustos"
+
+msgid "{month}:September"
+msgstr "Eylül"
+
+msgid "{month}:October"
+msgstr "Ekim"
+
+msgid "{month}:November"
+msgstr "Kasım"
+
+msgid "{month}:December"
+msgstr "Aralık"
+
+msgid "Jan"
+msgstr "Oca"
+
+msgid "Feb"
+msgstr "Şub"
+
+msgid "Mar"
+msgstr "Mar"
+
+msgid "Apr"
+msgstr "Nis"
+
+msgid "May "
+msgstr "May "
+
+msgid "Jun"
+msgstr "Haz"
+
+msgid "Jul"
+msgstr "Tem"
+
+msgid "Aug"
+msgstr "Ağu"
+
+msgid "Sep"
+msgstr "Eyl"
+
+msgid "Oct"
+msgstr "Eki"
+
+msgid "Nov"
+msgstr "Kas"
+
+msgid "Dec"
+msgstr "Ara"
+
+msgid "Sunday"
+msgstr "Pazar"
+
+msgid "Monday"
+msgstr "Pazartesi"
+
+msgid "Tuesday"
+msgstr "Salı"
+
+msgid "Wednesday"
+msgstr "Çarşamba"
+
+msgid "Thursday"
+msgstr "Perşembe"
+
+msgid "Friday"
+msgstr "Cuma"
+
+msgid "Saturday"
+msgstr "Cumartesi"
+
+msgid "Sun"
+msgstr "Paz"
+
+msgid "Mon"
+msgstr "Pzt"
+
+msgid "Tue"
+msgstr "Sal"
+
+msgid "Wed"
+msgstr "Çar"
+
+msgid "Thu"
+msgstr "Per"
+
+msgid "Fri"
+msgstr "Cum"
+
+msgid "Sat"
+msgstr "Cmt"
+
+msgid "Su"
+msgstr "Pa"
+
+msgid "Mo"
+msgstr "Pt"
+
+msgid "Tu"
+msgstr "Sa"
+
+msgid "We"
+msgstr "Ça"
+
+msgid "Th"
+msgstr "Pe"
+
+msgid "Fr"
+msgstr "Cu"
+
+msgid "Sa"
+msgstr "Ct"
+
+msgid "{weekday}, {day} {month} {year}"
+msgstr "{day} {month} {year} {weekday}"
+
+msgid "{weekday}, {day} {month}"
+msgstr "{day} {month} {weekday}"
+
+msgid "{day} {month} {year}"
+msgstr "{day} {month} {year}"
+
+msgid "{day} {mon}"
+msgstr "{day} {mon}"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "today"
+msgstr "bugün"
+
+msgid "yesterday"
+msgstr "dün"
+
+msgid "%s day ago"
+msgid_plural "%s days ago"
+msgstr[0] "%s gün önce"
+msgstr[1] "%s gün önce"
+
+msgid "%s month ago"
+msgid_plural "%s months ago"
+msgstr[0] "%s ay önce"
+msgstr[1] "%s ay önce"
+
+msgid "%s year ago"
+msgid_plural "%s years ago"
+msgstr[0] "%s yıl önce"
+msgstr[1] "%s yıl önce"
+
+msgid "Smileys"
+msgstr "Smileys"
+
+msgid "People"
+msgstr "İnsanlar"
+
+msgid "Hearts"
+msgstr "Kupa"
+
+msgid "Animals"
+msgstr "Hayvanlar"
+
+msgid "Weather"
+msgstr "Hava durumu"
+
+msgid "Food"
+msgstr "Yemek"
+
+msgid "Activities"
+msgstr "Etkinlikler"
+
+msgid "Travel"
+msgstr "Seyahat"
+
+msgid "Objects"
+msgstr "Nesneler"
+
+msgid "Symbols"
+msgstr "Semboller"
+
+msgid "Page %d of %d"
+msgstr "Sayfa %d / %d"
+
+msgid "Last page"
+msgstr "Son sayfa"
+
+msgid "%d page left"
+msgid_plural "%d pages left"
+msgstr[0] "%d sayfa kaldı"
+msgstr[1] "%d sayfa kaldı"
+
+msgid "The last page"
+msgstr "Son sayfa"
+
+msgid "Back"
+msgstr "Geri"
+
+msgid "New game"
+msgstr "Yeni oyun"
+
+msgid "Start"
+msgstr "Başla"
+
+msgid "%d won  ·  %d lost"
+msgstr "%d kazandı  ·  %d kaybetti"
+
+msgid "%d drawn"
+msgstr "%d çekildi"
+
+msgid "Look at the board"
+msgstr "Tahtaya bak"
+
+msgid "no memory"
+msgstr "hafıza yok"
+
+msgid "no connection"
+msgstr "bağlantı yok"
+
+msgid "the request was lost"
+msgstr "i̇stek kayboldu"
+
+msgid "the server answered %d"
+msgstr "sunucu %d cevabı verdi"
+
+msgid "the answer is not readable"
+msgstr "cevap okunmaz"
+
+msgid "<1 min"
+msgstr "<1 dk"
+
+msgid "0 min"
+msgstr "0 dakika"
+
+msgid "%s min"
+msgstr "%s dk"
+
+msgid "%d h"
+msgstr "%d h"
+
+msgid "%d h %02d"
+msgstr "%d h %02d"
+
+msgid "%.1f h"
+msgstr "%.1f h"
+
+msgid "%s page"
+msgid_plural "%s pages"
+msgstr[0] "%s sayfa"
+msgstr[1] "%s sayfa"
+
+msgid "%s session"
+msgid_plural "%s sessions"
+msgstr[0] "%s seans"
+msgstr[1] "%s seans"
+
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s gün"
+msgstr[1] "%s gün"
+
+msgid "%s book"
+msgid_plural "%s books"
+msgstr[0] "%s kitap"
+msgstr[1] "%s kitap"
+
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] "%s saat"
+msgstr[1] "%s saat"
+
+msgid "Books in a year"
+msgstr "Bir yıl içinde kitaplar"
+
+msgid "Pages in a year"
+msgstr "Bir yılda bir sayfa"
+
+msgid "Hours in a year"
+msgstr "Yılda saatler"
+
+msgid "Books every month"
+msgstr "Her ay kitaplar"
+
+msgid "Minutes every day"
+msgstr "Her gün dakikalar"
+
+msgid "Read %s in %d"
+msgstr "%s %d'te okundu"
+
+msgid "Read %s pages in %d"
+msgstr "%2$d sayfada %1$s sayfa okundu"
+
+msgid "Read %s every month"
+msgstr "Her ay %s okuyun"
+
+msgid "Read %d minutes every day"
+msgstr "Her gün %d dakika okuyun"
+
+msgid "%.1f hours"
+msgstr ""
+
+msgid " book"
+msgstr " kitap"
+
+msgid " books"
+msgstr " books"
+
+msgid "Done for today: %s minutes."
+msgstr "Bugün için bitti: %s dakika."
+
+msgid "%d of %d minutes today: %d to go."
+msgstr ""
+
+msgid "Met on %d of %d days this year (%d this week)."
+msgstr "Bu yıl %2$d günün %1$d'sinde (bu hafta %3$d) buluştuk."
+
+msgid "%d days in a row."
+msgstr "Arka arkaya %d gün."
+
+msgid "Starts in %s."
+msgstr "%s'de başlar."
+
+msgid "That is one book every %.1f days (%.1f a month)."
+msgstr "Bu da her %.1f günde bir kitap demektir (ayda %.1f)."
+
+msgid "Your books take you about %s each, so plan on %s a day."
+msgstr "Kitaplarınız size her biri yaklaşık %s tutar, bu yüzden günde %s planlayın."
+
+msgid "That is %d pages a day."
+msgstr "Bu da günde %d sayfa demektir."
+
+msgid "That is %s a day."
+msgstr "Bu da günde %s demek."
+
+msgid "Goal reached: %s."
+msgstr "Hedefe ulaşıldı: %s."
+
+msgid "Ended at %s of %s (%d%%)."
+msgstr "%2$s'den %1$s (%%%3$d) bitmiş."
+
+msgid "Goal reached with %s to spare."
+msgstr "Geriye %s kala hedefe ulaşıldı."
+
+msgid "Ahead of schedule by %s."
+msgstr "Planlandığından %s daha erken."
+
+msgid "On track: %s by today keeps the pace."
+msgstr "Yola devam: %s by today bu hızı koruyor."
+
+msgid "Behind by %s: by today you would have read %s."
+msgstr "%s geride: bugüne kadar %s'yi okumuş olacaktınız."
+
+msgid "%s to go in %s: one book every %.1f days."
+msgstr "%s %s'de gidecek: her %.1f günde bir kitap."
+
+msgid "A book takes you about %s, so that is %s a day. Over the last 30 days you read %s a day%s"
+msgstr "Bir kitap size yaklaşık %s zaman alır, yani bu günde %s. Son 30 gün içinde günde %s okudunuz%s"
+
+msgid " - enough."
+msgstr " - Yeter."
+
+msgid " - a little more is needed."
+msgstr " - biraz daha fazlası gerekir."
+
+msgid "%s pages to go: %d a day (%d a week)."
+msgstr "Geriye %s sayfa: Günde %d (haftada %d)."
+
+msgid "%.1f hours to go: %s a day."
+msgstr ""
+
+msgid "At your pace so far you would end at %s (%d%% of the goal)."
+msgstr "Şu ana kadarki hızınızla %s (hedefin %%%d'ü) ile bitirirsiniz."
+
+msgid "%d d %d h %02d min"
+msgstr ""
+
+msgid "%d h %02d min %02d s"
+msgstr "%d saat %02d dakika %02d saniye"
+
+msgid "%d h %02d min"
+msgstr "%d sa %02d dk"
+
+msgid "%d min %02d s"
+msgstr "%d dakika %02d saniye"
+
+msgid "%d min"
+msgstr "%d dk"
+
+msgid "%.1f MB"
+msgstr ""
+
+msgid "%.0f KB"
+msgstr ""
+
+msgid "AM"
+msgstr "AM"
+
+msgid "PM"
+msgstr "PM"
+
+msgid "The clock is not set yet (Settings > Language & time)"
+msgstr "Saat henüz ayarlanmadı (Ayarlar > Dil ve zaman)"
+
+msgid "tomorrow"
+msgstr "yarın"
+
+msgid "in %s day"
+msgid_plural "in %s days"
+msgstr[0] "%s gün içinde"
+msgstr[1] "%s gün içinde"
+
+msgid "%s  ·  day %d of the year"
+msgstr "%s  ·  yılın %d"
+
+msgid "Nothing planned"
+msgstr "Planlanmış bir şey yok"
+
+msgid "All day"
+msgstr "Tüm gün"
+
+msgid "and %d more"
+msgstr "ve %d daha fazla"
+
+msgid "Today"
+msgstr "Bugün"
+
+msgid "Open the calendar"
+msgstr "Takvimi açın"
+
+msgid "Get the Calendar app"
+msgstr "Takvim uygulamasını indirin"
+
+msgid "This picture cannot be shown."
+msgstr "Bu resim gösterilemez."
+
+msgid "No picture"
+msgstr "Fotoğraf yok"
+
+msgid "Fit"
+msgstr "Uygun"
+
+msgid "Saved"
+msgstr "Kaydedildi"
+
+msgid "Save"
+msgstr "Kaydet"
+
+msgid "%d × %d pixels"
+msgstr "%d × %d piksel"
+
+msgid "About this picture"
+msgstr "Bu resim hakkında"
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "This picture has no file to save."
+msgstr "Bu resimde kaydedilecek bir dosya yok."
+
+msgid "Already in Pictures"
+msgstr "Çoktan resimlerde"
+
+msgid "Saved to Pictures"
+msgstr "Resimler'e kaydedildi"
+
+msgid "Could not save: %s"
+msgstr "Kaydedilemedi: %s"
+
+msgid "the card is full?"
+msgstr "kartınız dolu mu?"
+
+msgid "Last picture"
+msgstr "Son fotoğraf"
+
+msgid "First picture"
+msgstr "İlk resim"
+
+msgid "Save to Pictures"
+msgstr "Resimlere Kaydet"
+
+msgid "Turn right"
+msgstr "Sağa dön"
+
+msgid "Turn left"
+msgstr "Sola dön"
+
+msgid "Fit to screen"
+msgstr "Ekrana uygun"
+
+msgid "Nothing here yet."
+msgstr "Burada henüz bir şey yok."
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "OK"
+msgstr "Tamam"
+
+msgid "Cannot open %s"
+msgstr "%s açılamadı"
+
+msgid "%s keeps stopping"
+msgstr "%s durmadan duruyor"
+
+msgid ""
+"%s stopped working the last %s times it was used%s\n"
+"\n"
+"Resetting it starts it like new. Its data (downloads, settings) is moved aside, not deleted."
+msgstr ""
+"%s son %s kez kullanıldığında çalışmayı bıraktı%s\n"
+"\n"
+"Geri yükleme onu yeni gibi başlatır. Verileri (indirmeler, ayarlamalar) silinmez, bir kenara atılır."
+
+msgid "Open anyway"
+msgstr "Yine de aç"
+
+msgid "Reset"
+msgstr "Sıfırla"
+
+msgid "%s was reset"
+msgstr "%s yeniden ayarlandı"
+
+msgid "The update screen is not available"
+msgstr "Güncelleme ekranı mevcut değil"
+
+msgid "Notifications"
+msgstr "Bildirimler"
+
+msgid "Clear all"
+msgstr "Her şeyi temizle"
+
+msgid "Nothing here. Apps you use can send notifications."
+msgstr "Burada bir şey yok. Kullandığınız uygulamalar size bildirimler gönderebilir."
+
+msgid "Notifications are turned off (Settings > Files & apps)."
+msgstr "Uyarıların kapatılması (Ayarlar > Dosyalar ve uygulamalar)."
+
+msgid "%s more  ·  Show all"
+msgstr "%s daha  ·  Hepsini göster"
+
+msgid "Notifications cleared"
+msgstr "Uyarıların silinmesi"
+
+msgid "No notifications."
+msgstr "Uyarı yok."
+
+msgid "%s  ·  now"
+msgstr "%s  ·  şimdi"
+
+msgid "Enter it once more"
+msgstr "Bir kez daha oraya girin"
+
+msgid "4 to 12 digits"
+msgstr "4 ila 12 rakam"
+
+msgid "Confirm"
+msgstr "İptal et"
+
+msgid "PIN"
+msgstr "PIN"
+
+msgid "A PIN has at least 4 digits"
+msgstr "Bir PIN en az 4 rakamdan oluşur"
+
+msgid "They do not match. Try again."
+msgstr "Bu iki rakam birbirine uymuyor. Tekrar deneyelim."
+
+msgid "Confirm the password"
+msgstr "Şifreyi doğrulayın"
+
+msgid "Password"
+msgstr "Parola"
+
+msgid "The same password again"
+msgstr "Yine aynı şifre"
+
+msgid "At least 4 characters"
+msgstr "En az 4 karakter uzunluğunda"
+
+msgid "Next"
+msgstr "Sonraki"
+
+msgid "Use at least 4 characters"
+msgstr "En az 4 karakter kullanın"
+
+msgid "The passwords do not match"
+msgstr "Şifreler aynı değil"
+
+msgid " Trying your saved networks again…"
+msgstr " Depolanan ağları tekrar deniyor…"
+
+msgid " Next try in about %s s."
+msgstr " Sonraki deneme yaklaşık %s s."
+
+msgid " Next try in about %s min."
+msgstr " Bir sonraki denemeyi yaklaşık %s dakika içinde yapabilirsiniz."
+
+msgid "Wi-Fi is not working"
+msgstr "Wi-Fi çalışmaz"
+
+msgid "%s Restart the Kobo and try again."
+msgstr "%s Kobo'nu yeniden başlatın ve tekrar deneyin."
+
+msgid "No Wi-Fi hardware was found."
+msgstr "Wi-Fi donanım bulunamamıştır."
+
+msgid "Turning Wi-Fi off…"
+msgstr "Wi-Fi kapatılırken…"
+
+msgid "Wi-Fi is off"
+msgstr "Wi-Fi kapalı"
+
+msgid "Turn it on to connect. Off saves battery."
+msgstr "Bağlanmak için onu aç. Kapalı durumda pil tasarrufu sağlar."
+
+msgid "Turning Wi-Fi on…"
+msgstr "Wi-Fi ayarlanıyor…"
+
+msgid "This takes a few seconds."
+msgstr "Bu işlem birkaç saniye sürer."
+
+msgid "Connecting to %s…"
+msgstr "%s'e bağlanılıyor…"
+
+msgid "the network"
+msgstr "ağı"
+
+msgid "Signal %s %%"
+msgstr "%s %%"
+
+msgid "%s · address %s"
+msgstr "%s · adresi %s"
+
+msgid "Connected to %s"
+msgstr "%s ağına bağlı"
+
+msgid "Looking for networks…"
+msgstr "Ağı arıyorum…"
+
+msgid "Your saved networks are connected automatically."
+msgstr "Depoladığınız ağlar otomatik olarak bağlanır."
+
+msgid "Choose one below when the list appears."
+msgstr "Liste göründüğünde, aşağıda bir tanesini seçin."
+
+msgid "Could not connect to %s"
+msgstr "%s'e bağlanamadı"
+
+msgid "Something went wrong."
+msgstr "Yanlış bir şey oldu."
+
+msgid "Not connected"
+msgstr "Bağlanmadı"
+
+msgid "Choose a network below."
+msgstr "Aşağıda bir ağ seçin."
+
+msgid "None of your saved networks is in range.%s"
+msgstr ""
+
+msgid "Wi-Fi could not start: %s"
+msgstr "Wi-Fi başlatılamadı: %s"
+
+msgid "unknown error"
+msgstr "bilinmeyen hata"
+
+msgid "Could not connect to %s: %s"
+msgstr "%s'ye bağlanamadı: %s"
+
+msgid "Wi-Fi connection lost. Reconnecting…"
+msgstr "Wi-Fi bağlantısı kayboldu. Tekrar bağlanıyor…"
+
+msgid "Wi-Fi connection lost"
+msgstr "Wi-Fi bağlantısı kayboldu"
+
+msgid "Wi-Fi: turning off…"
+msgstr "Wi-Fi: kapatıyor…"
+
+msgid "Wi-Fi off"
+msgstr "Wi-Fi kapalı"
+
+msgid "Wi-Fi: %s"
+msgstr "Wi-Fi: %s"
+
+msgid "Wi-Fi: turning on…"
+msgstr "Wi-Fi: ayarlanıyor…"
+
+msgid "Wi-Fi: looking for networks…"
+msgstr "Wi-Fi: ağlar arıyor…"
+
+msgid "Wi-Fi: connecting to %s"
+msgstr "Wi-Fi: %s'ye bağlanıyor"
+
+msgid "Wi-Fi: not connected"
+msgstr "Wi-Fi: bağlanmamış"
+
+msgid "Wi-Fi on, not connected"
+msgstr "Wi-Fi açık, bağlantı yok"
+
+msgid "Wi-Fi is not available"
+msgstr "Wi-Fi mevcut değil"
+
+msgid "No Wi-Fi hardware found"
+msgstr "Wi-Fi donanım bulunamamıştır"
+
+msgid "Wi-Fi could not be switched"
+msgstr "Wi-Fi değiştirilemedi"
+
+msgid "Wi-Fi is on. Choose a network in Settings > Wi-Fi & FTP"
+msgstr "Wi-Fi ayarlandı. Ayarlar > Wi-Fi ve FTP'de bir ağ seçin"
+
+msgid "Disconnecting from %s…"
+msgstr "%s'den bağlantı kesiliyor…"
+
+msgid "The battery cannot be read."
+msgstr "Batarya okunamıyor."
+
+msgid "Charging. It reaches %d %% in about %s."
+msgstr "Şarj ediliyor. Bu oran %2$s civarında %%%1$d'ye ulaşır."
+
+msgid "Charging."
+msgstr "Şarj ediliyor."
+
+msgid "Full. You can unplug the charger."
+msgstr "Tam. Şarj aletini çıkarabilirsiniz."
+
+msgid "Plugged in, not charging."
+msgstr "Şarj ediliyor, şarj edilmedi."
+
+msgid "Enough for about %s of reading."
+msgstr "Yaklaşık %s okuma için yeterli."
+
+msgid "Not plugged in."
+msgstr "Bağlanmamış."
+
+msgid "If it only sleeps"
+msgstr "Eğer sadece uyuyorsa"
+
+msgid "about %s"
+msgstr "%s hakkında"
+
+msgid "Reading uses"
+msgstr "Okuma kullanımları"
+
+msgid "%.1f %% an hour"
+msgstr ""
+
+msgid "Battery condition"
+msgstr "Batarya durumu"
+
+msgid "good"
+msgstr "güzel"
+
+msgid "a little worn"
+msgstr "biraz kullanılmış"
+
+msgid "worn"
+msgstr "giyilmiş"
+
+msgid "It still holds"
+msgstr "Hâlâ geçerli"
+
+msgid "%d %% of what it did when new"
+msgstr ""
+
+msgid "known after a few charges"
+msgstr "birkaç suçlamadan sonra bilinen"
+
+msgid "%d %%"
+msgstr "%d %%"
+
+msgid "Charge up to"
+msgstr "En fazla"
+
+msgid "80 %, lasts longer"
+msgstr "%80, daha uzun sürer"
+
+msgid "100 %"
+msgstr ""
+
+msgid "Front light"
+msgstr "Ön ışık"
+
+msgid "Brightness"
+msgstr "Parlaklık"
+
+msgid "Color temperature"
+msgstr "Renk sıcaklığı"
+
+msgid "Cool"
+msgstr "Soğuk"
+
+msgid "Warm"
+msgstr "Sıcak"
+
+msgid "Date"
+msgstr "Tarih"
+
+msgid "Clock"
+msgstr "Saat"
+
+msgid "Battery"
+msgstr "Pil"
+
+msgid "User"
+msgstr "Kullanıcı"
+
+msgid "Reader"
+msgstr "Okuyucu"
+
+msgid "Switch user"
+msgstr "Kullanıcı değiştir"
+
+msgid "Lock now"
+msgstr "Şimdi kilitle"
+
+msgid "Change picture"
+msgstr "Resim değiştir"
+
+msgid "Add a picture"
+msgstr "Bir resim ekleyin"
+
+msgid "Your picture"
+msgstr "Resiminiz"
+
+msgid "Picture changed"
+msgstr "Resim değişti"
+
+msgid "Remove picture"
+msgstr "Resim kaldır"
+
+msgid "Picture removed"
+msgstr "Resim kaldırıldı"
+
+msgid "  ·  encrypted"
+msgstr "  ·  şifrelenmiştir"
+
+msgid "Pictures"
+msgstr "Resimler"
+
+msgid "Downloads"
+msgstr "İndirilenler"
+
+msgid "Sketches"
+msgstr "Skits"
+
+msgid "Screenshots"
+msgstr "Ekran görüntüleri"
+
+msgid "Choose a picture"
+msgstr "Bir resim seçin"
+
+msgid "%s pictures"
+msgstr "%s resimleri"
+
+msgid "No pictures yet. Copy pictures (PNG or JPEG) into the Pictures folder over USB, FTP or KDE Connect, then come back here."
+msgstr "Henüz resim yok. USB, FTP veya KDE Connect üzerinden resimleri (PNG veya JPEG) Resimler dizinine kopyalayın ve buraya geri dönün."
+
+msgid "space"
+msgstr "boşluk"
+
+msgid "just now"
+msgstr "az önce"
+
+msgid "%s min ago"
+msgstr "%s dakika önce"
+
+msgid "%s h ago"
+msgstr "%s saat önce"
+
+msgid "%s days ago"
+msgstr "%s gün önce"
+
+msgid "(spaces only)"
+msgstr "(yalnızca boşluklar)"
+
+msgid "Paste"
+msgstr "Yapıştır"
+
+msgid "Nothing copied yet. Copy text in an app, or from a computer with the KDE Connect app."
+msgstr "Henüz hiçbir şey kopyalanmadı. Bir uygulamada veya KDE Connect uygulaması ile bilgisayardan metin kopyalayın."
+
+msgid "This field is full"
+msgstr "Bu alan dolu"
+
+msgid "Only the start fitted into this field"
+msgstr "Bu alana sadece start uyum sağladı"
+
+msgid "No emoji on this system"
+msgstr "Bu sistemde emoji yok"
+
+msgid "Recent"
+msgstr "Son kullanılanlar"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "Nothing copied yet"
+msgstr "Henüz hiçbir şey kopyalanmadı"
+
+msgid "Paste something copied earlier…"
+msgstr "Daha önce kopyaladığın bir şeyi yapıştır…"
+
+msgid "Copy all"
+msgstr "Anlaşıldı"
+
+msgid "Copied"
+msgstr "Kopyalandı"
+
+msgid "Cut all"
+msgstr "Hepsini kesin"
+
+msgid "Cut"
+msgstr "Kes"
+
+msgid "Done"
+msgstr "Bitti"
+
+msgid "Show"
+msgstr "Göster"
+
+msgid "Hide"
+msgstr "Gizle"
+
+msgid "Please type something first"
+msgstr "Lütfen önce bir şeyler yazın"
+
+msgid "GlyphexOS %s."
+msgstr "GlyphexOS %s."
+
+msgid "UPDATED"
+msgstr "GÜNCELLENDI"
+
+msgid "WHAT'S NEW"
+msgstr "YENI NE VAR"
+
+msgid "GlyphexOS %s"
+msgstr "GlyphexOS %s"
+
+msgid "You are on the newest version, updated from %s. Your books, apps, notes and settings were kept."
+msgstr "%s'den güncellenen en yeni sürümü kullanıyorsunuz. Kitaplarınız, uygulamalarınız, notlarınız ve ayarlarınız korundu."
+
+msgid "The version on this reader and what changed in it."
+msgstr "Bu okuyucu üzerindeki sürüm ve içinde neler değişti."
+
+msgid "Details"
+msgstr "Ayrıntılar"
+
+msgid "URGENT  ·  GLYPHEXOS"
+msgstr "ACIL  ·  GLYPHEXOS"
+
+msgid "IMPORTANT  ·  GLYPHEXOS"
+msgstr "ÖNEMLI  ·  GLYPHEXOS"
+
+msgid "This is not a WireGuard file: it has no PrivateKey."
+msgstr "Bu bir WireGuard dosyası değil: PrivateKey'i yok."
+
+msgid "The file has no server (PublicKey in [Peer])."
+msgstr "Dosyanın sunucusu yoktur (PublicKey in [Peer])."
+
+msgid "The file has no IPv4 address. GlyphexOS does not use IPv6."
+msgstr "Dosyada IPv4 adresi bulunmamaktadır. GlyphexOS IPv6 kullanmıyor."
+
+msgid "The file has no usable server address (Endpoint)."
+msgstr "Dosyanın kullanılabilir bir sunucu adresi (son nokta) yoktur."
+
+msgid "The PresharedKey in the file is damaged."
+msgstr "Dosyadaki PresharedKey hasar görmüştür."
+
+msgid "Choose a VPN file first (Settings > Wi-Fi & FTP > VPN)."
+msgstr "Önce bir VPN dosyası seçin (Ayarlar > Wi-Fi ve FTP > VPN)."
+
+msgid "This file is too large for a VPN file."
+msgstr "Bu dosya VPN dosyası için çok büyük."
+
+msgid "Give it a short name without slashes."
+msgstr "Slash'siz kısa bir isim verin."
+
+msgid "Could not write the file."
+msgstr "Dosya yazılamadı."
+
+msgid "The clock is not set yet; the VPN needs the right time."
+msgstr "Saat henüz ayarlanmamıştır; VPN'nin doğru saatine ihtiyacı vardır."
+
+msgid "The VPN server %s was not found."
+msgstr "%s VPN sunucusu bulunamamıştır."
+
+msgid "The VPN could not be started."
+msgstr "VPN başlatılamadı."
+
+msgid "The VPN server does not answer. Check the file, or try another server."
+msgstr "VPN sunucusu cevap vermiyor. Dosyayı kontrol edin veya başka bir sunucuyu deneyin."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Önce Wi-Fi'ye bağlanın."
+
+msgid "Display & light"
+msgstr "Ekran ve ışık"
+
+msgid "Front light, screen refresh and orientation"
+msgstr "Ön ışık, ekran yenileme ve yönlendirme"
+
+msgid "Reading manager and how books look: fonts, layout, status bar"
+msgstr "Okuma yöneticisi ve kitapların nasıl göründüğü: yazı tipleri, düzenleme, durum çubuğu"
+
+msgid "Wi-Fi & FTP"
+msgstr "Wi-Fi ve FTP"
+
+msgid "Wireless networks and file access from a computer"
+msgstr "Kablosuz ağlar ve bilgisayardan dosya erişimi"
+
+msgid "Computer connection"
+msgstr "Bilgisayar bağlantısı"
+
+msgid "Using the USB cable to copy books"
+msgstr "Kitapları kopyalamak için USB kablosu kullanın"
+
+msgid "Power & battery"
+msgstr "Güç ve pil"
+
+msgid "Sleep, power off, battery life and health"
+msgstr "Uyku, güç kapama, pil ömrü ve sağlık"
+
+msgid "Language & time"
+msgstr "Dil ve saat"
+
+msgid "Language, clock, time zone and calendar"
+msgstr "Dil, saat, zaman dilimi ve takvim"
+
+msgid "Home manager, touch screen, restart"
+msgstr "Ev yöneticisi, dokunmatik ekran, yeniden başlat"
+
+msgid "Users & lock"
+msgstr "Kullanıcılar ve kilit"
+
+msgid "Who uses this reader, PIN or password, encrypted home folders"
+msgstr "Bu okuyucuyu kim kullanıyor, PIN veya parola, şifreli ana dizinler"
+
+msgid "Customize"
+msgstr "Özelleştir"
+
+msgid "Top bar, home screen bar, wallpaper, sleep, power-off and lock screens"
+msgstr "Üst bar, ana ekran bar, duvar kağıdı, uyku, güç kapama ve kilit ekranlar"
+
+msgid "Files & apps"
+msgstr "Dosyalar ve uygulamalar"
+
+msgid "File manager, the apps that open each kind of file, notifications"
+msgstr "Dosya yöneticisi, her türlü dosyayı açan uygulamalar, bildirimler"
+
+msgid "Storage"
+msgstr "Depolama"
+
+msgid "Space used by books and apps"
+msgstr "Kitaplar ve uygulamalar tarafından kullanılan alan"
+
+msgid "GlyphexOS and app updates, when to check, notices"
+msgstr "GlyphexOS ve uygulama güncellemeleri, ne zaman kontrol edilmesi gerektiği, bildirimler"
+
+msgid "Software and hardware information"
+msgstr "Yazılım ve donanım bilgisi"
+
+msgid "Full"
+msgstr "Tam"
+
+msgid "Charging"
+msgstr "Şarj oluyor"
+
+msgid "Plugged in, not charging"
+msgstr "Şarj ediliyor, şarj edilmedi"
+
+msgid "About %d h %02d min left if you keep using it like now"
+msgstr "Şu anki gibi kullanmaya devam ederseniz yaklaşık %d saat %02d dakika kaldı"
+
+msgid "Not plugged in"
+msgstr "Takılı değil"
+
+msgid "Not known yet: it shows after a few charges (%d %% done)"
+msgstr ""
+
+msgid "Good"
+msgstr "İyi"
+
+msgid "A little worn"
+msgstr "Biraz kullanılmış"
+
+msgid "Worn: it holds much less than when new"
+msgstr "Kullanılmış: yeni olduğundan çok daha az yer tutar"
+
+msgid "%s. Holds %d %% of what it did when new"
+msgstr "%s. Yeniyken yaptığının %%%d'sini tutar"
+
+msgid "Not known yet: GlyphexOS watches how you use it (%d %% done)"
+msgstr "Henüz bilinmiyor: GlyphexOS onu nasıl kullandığınızı izliyor (%d %% tamamlandı)"
+
+msgid "About %d h of reading left"
+msgstr "Okuma süresinin geri kalan %d saati"
+
+msgid "(or %d days if it only sleeps)"
+msgstr "(veya sadece uyku halinde %d gün)"
+
+msgid "daylight saving time"
+msgstr "yaz saati"
+
+msgid "Every page"
+msgstr "Her sayfa"
+
+msgid "Every 2 pages"
+msgstr "Her 2 sayfada"
+
+msgid "Every 3 pages"
+msgstr "Her 3 sayfada"
+
+msgid "Every 4 pages"
+msgstr "Her 4 sayfada"
+
+msgid "Every 5 pages"
+msgstr "Her 5 sayfada"
+
+msgid "Every 6 pages"
+msgstr "Her 6 sayfada"
+
+msgid "Every 10 pages"
+msgstr "Her 10 sayfada"
+
+msgid "Every 20 pages"
+msgstr "Her 20 sayfada"
+
+msgid "Never"
+msgstr "Asla"
+
+msgid "Every time it wakes up"
+msgstr "Her uyandığında"
+
+msgid "After 1 minute asleep"
+msgstr "1 dakika sonra uyur"
+
+msgid "After 5 minutes asleep"
+msgstr "5 dakika sonra uyudum"
+
+msgid "After 15 minutes asleep"
+msgstr "15 dakika sonra uyudum"
+
+msgid "After 30 minutes asleep"
+msgstr "30 dakika uyuduktan sonra"
+
+msgid "After 1 hour asleep"
+msgstr "1 saat uyuduktan sonra"
+
+msgid "After 4 hours asleep"
+msgstr "4 saat uyuduktan sonra"
+
+msgid "As usual for the language"
+msgstr "Dil için her zaman olduğu gibi"
+
+msgid "Nothing (VPN off)"
+msgstr "Hiçbir şey (VPN kapalı)"
+
+msgid "Connected (%s)"
+msgstr "Bağlanıldı (%s)"
+
+msgid "Connects with Wi-Fi"
+msgstr "Wi-Fi ile bağlanır"
+
+msgid "Connects when a chosen app opens"
+msgstr "Seçili bir uygulama açıldığında bağlanır"
+
+msgid "5 MB"
+msgstr "5 MB"
+
+msgid "10 MB"
+msgstr "10 MB"
+
+msgid "20 MB (recommended)"
+msgstr "20 MB (önerilir)"
+
+msgid "50 MB"
+msgstr "50 MB"
+
+msgid "100 MB"
+msgstr "100 MB"
+
+msgid "250 MB"
+msgstr "250 MB"
+
+msgid "No size limit"
+msgstr "Boyut sınırı yok"
+
+msgid "Only this start"
+msgstr "Sadece bu başlangıç"
+
+msgid "The last 2 starts"
+msgstr "Son 2 start"
+
+msgid "The last 3 starts (recommended)"
+msgstr "Son 3 start (önerilir)"
+
+msgid "The last 5 starts"
+msgstr "Son 5 start"
+
+msgid "The last 10 starts"
+msgstr "Son 10 start"
+
+msgid "The last 25 starts"
+msgstr "Son 25 start"
+
+msgid "The last 50 starts"
+msgstr "Son 50 start"
+
+msgid "Any number (size limit only)"
+msgstr "Herhangi bir sayı (yalnızca boyut sınırı)"
+
+msgid "Forever (recommended)"
+msgstr "Sonsuza dek (önerilir)"
+
+msgid "2 years"
+msgstr "2 yıl"
+
+msgid "1 year"
+msgstr "1 yıl"
+
+msgid "6 months"
+msgstr "6 ay"
+
+msgid "3 months"
+msgstr "3 ay"
+
+msgid "30 days"
+msgstr "30 gün"
+
+msgid "7 days"
+msgstr "7 gün"
+
+msgid "Under 100 MB free"
+msgstr "100 MB'nin altında ücretsiz"
+
+msgid "Under 200 MB free (recommended)"
+msgstr "200 MB'nin altında ücretsiz (önerilir)"
+
+msgid "Under 500 MB free"
+msgstr "500 MB'den az ücretsiz"
+
+msgid "Under 1 GB free"
+msgstr "1 GB'ın altında ücretsiz"
+
+msgid "Automatic (right to left for manga)"
+msgstr "Otomatik (manga için sağdan sola)"
+
+msgid "Left to right"
+msgstr "Soldan sağa"
+
+msgid "Right to left (manga)"
+msgstr "Sağdan sola (manga)"
+
+msgid "Whole page"
+msgstr "Tüm sayfa"
+
+msgid "Fit width (scroll down)"
+msgstr "Genişliğe uygun hale getir (aşağı kaydır)"
+
+msgid "Narrow"
+msgstr "Dar"
+
+msgid "Wide"
+msgstr "Geniş"
+
+msgid "Tap left/right edge"
+msgstr "Sol/sağ kenarını dokun"
+
+msgid "Tap anywhere, left half goes back"
+msgstr "Herhangi bir yere dokunduğunuzda, sol yarısı geri gider"
+
+msgid "Swipe only"
+msgstr "Sadece parmağınızı sürükleyin"
+
+msgid "After 2 minutes"
+msgstr "2 dakika sonra"
+
+msgid "After 5 minutes"
+msgstr "5 dakika sonra"
+
+msgid "After 10 minutes"
+msgstr "10 dakika sonra"
+
+msgid "After 15 minutes"
+msgstr "15 dakika sonra"
+
+msgid "After 30 minutes"
+msgstr "30 dakika sonra"
+
+msgid "After 1 hour"
+msgstr "1 saat sonra"
+
+msgid "After 6 hours asleep"
+msgstr "6 saat uyuduktan sonra"
+
+msgid "After 1 day asleep"
+msgstr "1 gün uyuduktan sonra"
+
+msgid "After 3 days asleep"
+msgstr "3 gün uyuduktan sonra"
+
+msgid "After 1 week asleep"
+msgstr "1 hafta uyuduktan sonra"
+
+msgid "GlyphexOS logo"
+msgstr "GlyphexOS logosu"
+
+msgid "Keep the current page"
+msgstr "Mevcut sayfayı tut"
+
+msgid "Blank"
+msgstr "Boş"
+
+msgid "Automatic"
+msgstr "Otomatik"
+
+msgid "The deepest one that works on this reader, tested after every update"
+msgstr "Bu okuyucuda çalışan en derin olan, her güncellemeden sonra test edildi"
+
+msgid "Lighter (STOP: a few days of standby)"
+msgstr "Daha ışıklı (STOP: birkaç gün bekleme)"
+
+msgid "Lightest (WAIT: less than a day of standby)"
+msgstr "En hafif (BEKLEYİN: bir günden az bekleme süresi)"
+
+msgid "Only to find out whether sleep causes a problem"
+msgstr "Sadece uykunun bir sorun olup olmadığını öğrenmek için"
+
+msgid "On and off together with Wi-Fi"
+msgstr "Wi-Fi ile birlikte açıp kapatın"
+
+msgid "Recommended"
+msgstr "Öneriliyor"
+
+msgid "Always on when Wi-Fi is connected"
+msgstr "Wi-Fi bağlandığında her zaman açıktır"
+
+msgid "The switch below cannot turn it off"
+msgstr "Aşağıdaki anahtarla kapatılamaz"
+
+msgid "Off with Wi-Fi, on only by hand"
+msgstr "Wi-Fi ile kapalı, sadece elle açın"
+
+msgid "Turning Wi-Fi on again does not start it"
+msgstr "Wi-Fi'yi tekrar açmak onu başlatmaz"
+
+msgid "Always off"
+msgstr "Her zaman kapalı"
+
+msgid "No file access over Wi-Fi"
+msgstr "Wi-Fi üzerinden dosya erişimi yok"
+
+msgid "21 (standard)"
+msgstr "21 (standart)"
+
+msgid "Kinder to the battery: it stays good for more years"
+msgstr "Batarya için daha iyi: daha uzun yıllar iyi kalır"
+
+msgid "Start immediately"
+msgstr "Derhal başla"
+
+msgid "2 seconds"
+msgstr "2 saniye"
+
+msgid "3 seconds"
+msgstr "3 saniye"
+
+msgid "5 seconds"
+msgstr "5 saniye"
+
+msgid "10 seconds"
+msgstr "10 saniye"
+
+msgid "Always wait"
+msgstr "Her zaman bekle"
+
+msgid "Every hour"
+msgstr "Her saat"
+
+msgid "Every 3 hours"
+msgstr "3 saatte bir"
+
+msgid "Every 6 hours"
+msgstr "6 saatte bir"
+
+msgid "Once a day"
+msgstr "Günde bir kez"
+
+msgid "Once a week"
+msgstr "Haftada bir kez"
+
+msgid "Switch Wi-Fi on briefly"
+msgstr "Wi-Fi'yi kısa bir süre için açın"
+
+msgid "Off again after the check (10-20 s with a saved network)"
+msgstr "Kontrolden sonra tekrar kapatın (depolanan bir ağla 10-20 saniye)"
+
+msgid "Only when Wi-Fi is on anyway"
+msgstr "Sadece Wi-Fi'nin açık olduğunda"
+
+msgid "When Wi-Fi is on anyway"
+msgstr "Wi-Fi her neyse açıkken"
+
+msgid "Recommended: installing still waits for you"
+msgstr "Öneriliyor: kurulum hala sizi bekliyor"
+
+msgid "Always"
+msgstr "Her zaman"
+
+msgid "Keeps Wi-Fi on until the download is done"
+msgstr "Wi-Fi'yi indirme tamamlanana kadar açık tutar"
+
+msgid "Only when I tap Download"
+msgstr "Sadece İndir'e bastığımda"
+
+msgid "Tell me; I update them in the App Store"
+msgstr "Söyle bana; App Store'da güncellerim"
+
+msgid "Install them automatically"
+msgstr "Bunları otomatik olarak yükleyin"
+
+msgid "An app that is open is updated the next time"
+msgstr "Açık olan bir uygulama, bir sonraki sefere güncellenir"
+
+msgid "Straight to the newest"
+msgstr "En yenisine doğru"
+
+msgid "One version after the other"
+msgstr "Bir versiyonun ardından diğeri"
+
+msgid "At any battery level"
+msgstr "Her pil seviyesinde"
+
+msgid "Not below 15 %"
+msgstr "%15'in altında olmamak üzere"
+
+msgid "Not below 30 %"
+msgstr "%30'un altında olmamak üzere"
+
+msgid "Not below 50 %"
+msgstr "%50'nin altında olmamak üzere"
+
+msgid "All news"
+msgstr "Tüm haberler"
+
+msgid "Important and urgent only"
+msgstr "Sadece önemli ve acil durumlar için"
+
+msgid "Urgent only"
+msgstr "Sadece acil durumlar için"
+
+msgid "Emergencies, such as a release to avoid"
+msgstr "Acil durumlar, örneğin serbest bırakılmak gibi"
+
+msgid "Turn the ComfortLight PRO front light on or off."
+msgstr "ComfortLight PRO ön ışığını aç veya kapat."
+
+msgid "Front light level. Low values are very dim for reading in the dark."
+msgstr "Ön ışık seviyesi. Düşük değerler karanlıkta okuma için çok soluk olur."
+
+msgid "0 % is cool white, 100 % is warm amber light (easier on the eyes at night)."
+msgstr ""
+
+msgid "Full page refresh"
+msgstr "Sayfayı tamamen yenile"
+
+msgid "How often the screen flashes to remove ghosting (Kobo's default is every 6 pages)."
+msgstr "Ekran görüntülerini kaldırmak için ekranın ne sıklıkla parıldaması (Kobo'nun varsayımı her 6 sayfada bir)."
+
+msgid "Fast black-and-white updates"
+msgstr "Hızlı siyah-beyaz güncellemeler"
+
+msgid "Use the fastest waveforms for pen strokes and button presses."
+msgstr "Kalem vuruşları ve düğme basmaları için en hızlı dalga biçimlerini kullanın."
+
+msgid "Turn the picture upside down."
+msgstr "Resim ters çevrilir."
+
+msgid "Battery percentage in the top bar"
+msgstr "Üst çubukta pil yüzdesi"
+
+msgid "Show the number next to the battery icon."
+msgstr "Batarya simgesinin yanındaki rakamı göster."
+
+msgid "Panel power-off delay"
+msgstr "Panel güç kapatma gecikmesi"
+
+msgid "How long the display's high-voltage supply stays on after an update."
+msgstr "Ekranın yüksek voltajlı güç kaynağının güncelleme yapıldıktan sonra ne kadar süre açık kalacağı."
+
+msgid "Typeface for book text. Add your own TTF/OTF fonts to the Fonts folder."
+msgstr "Kitap metni için yazı tipi. Kendi TTF/OTF yazı tiplerinizi Fonts klasörüne ekleyin."
+
+msgid "Font size"
+msgstr "Yazı boyutu"
+
+msgid "Size of book text in points."
+msgstr "Kitap metninin boyutları noktalarda gösterilmiştir."
+
+msgid "Font darkness"
+msgstr "Yazı tipi karanlığı"
+
+msgid "Makes thin letters heavier and blacker on E Ink."
+msgstr "E Ink üzerinde ince harfleri daha ağır ve siyah yapar."
+
+msgid "Space between lines."
+msgstr "Satırlar arası boşluk."
+
+msgid "Space around the text."
+msgstr "Metin etrafında boşluk."
+
+msgid "Justify text"
+msgstr "Metin doğrultusuna göre düzelt"
+
+msgid "Align both edges of paragraphs."
+msgstr "Parçaların her iki kenarını da doğrula."
+
+msgid "Break long words at line ends (English)."
+msgstr "Sayfa sonlarında uzun kelimeleri böl."
+
+msgid "Use the book's own alignment, indents and spacing. Turn off for plain, uniform text."
+msgstr "Kitaptaki doğrulama, içe aktarma ve aralıklara uyunuz. Sade, eşit metin için kapatın."
+
+msgid "Page turning"
+msgstr "Sayfa dönüyor"
+
+msgid "How to turn pages. The middle of the screen always opens the menu."
+msgstr "Nasıl sayfa çevirirsin. Ekranın ortasındaki düğme her zaman menüyü açar."
+
+msgid "Show reading progress"
+msgstr "Okuma ilerlemesini göster"
+
+msgid "Page numbers and chapter progress at the bottom."
+msgstr "Sayfa numaraları ve bölüm ilerlemesi altta."
+
+msgid "White text on a black page."
+msgstr "Siyah sayfada beyaz metin."
+
+msgid "Comic and manga page order"
+msgstr "Comic ve manga sayfa sırası"
+
+msgid "Which way pages turn. Automatic reads manga (marked in the file, or kept in a Manga folder) right to left."
+msgstr "Sayfaların döndüğü yön. Otomatik olarak mangayı (dosyada işaretlenmiş veya bir Manga dizininde saklanmış) sağdan sola okur."
+
+msgid "Comic page size"
+msgstr "Çizgi roman sayfası boyutu"
+
+msgid "Show whole pages, or fill the screen width and scroll."
+msgstr "Tüm sayfaları göster, veya ekran genişliğini doldur ve kaydır."
+
+msgid "Continue the series"
+msgstr "Seriye devam edin"
+
+msgid "At the end of a chapter or book, offer the next one in the series (manga chapters open directly)."
+msgstr "Bir bölüm veya kitabın sonunda, serinin bir sonraki bölümünü önerin (manga bölümleri doğrudan açılır)."
+
+msgid "Reading manager"
+msgstr "Okuma uygulaması"
+
+msgid "Opens your books. The settings below belong to it and change when you choose another one."
+msgstr "Defterlerinizi açar. Aşağıdaki ayarlamalar ona aittir ve başka bir seçeneği seçtiğinizde değişiyor."
+
+msgid "Reading manager per file type"
+msgstr "Dosya türüne göre okuma yöneticisi"
+
+msgid "Open some kinds of files with a different reading manager."
+msgstr "Bazı dosya türlerini farklı bir okuma yöneticisi ile açın."
+
+msgid "Installed reading managers"
+msgstr "Okuma yöneticileri yüklendi"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
+msgstr "Üst çubukta Wi-Fi simgesine dokunarak değiştirin, bir ağ seçmek için onu tutarak tutun. Kapalı durumda pil tasarrufu sağlar."
+
+msgid "Status"
+msgstr "Durum"
+
+msgid "Connect to a network, add a hidden one, forget saved ones."
+msgstr "Bir ağına bağlanın, gizli bir ağ ekleyin, kaydedilmiş olanları unutun."
+
+msgid "Connection details"
+msgstr "Bağlantı ayrıntıları"
+
+msgid "IP address, router, signal, MAC address."
+msgstr "IP adresi, yönlendirici, sinyal, MAC adresi."
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
+msgstr "Her şeyi veya sadece seçtiğiniz uygulamaları WireGuard VPN üzerinden gönderin."
+
+msgid "IP address"
+msgstr "IP adresi"
+
+msgid "Router"
+msgstr "Router"
+
+msgid "Signal"
+msgstr "Sinyal"
+
+msgid "MAC address"
+msgstr "MAC adresi"
+
+msgid "Traffic"
+msgstr "Trafik"
+
+msgid "Address for your computer"
+msgstr "Bilgisayarınız için bir adres"
+
+msgid "FTP server (files over Wi-Fi)"
+msgstr "FTP sunucusu (Wi-Fi üzerinden dosyalar)"
+
+msgid "FTP server"
+msgstr "FTP sunucusu"
+
+msgid "Lets a computer on the same network read and change the files on the SD card."
+msgstr "Aynı ağdaki bir bilgisayarın SD kartındaki dosyaları okumasına ve değiştirmesine izin verir."
+
+msgid "Server status"
+msgstr "Sunucu durumu"
+
+msgid "When Wi-Fi turns on or off"
+msgstr "Wi-Fi ağı çalıştırılıp kapatılırken"
+
+msgid "What happens to the FTP server when you switch Wi-Fi on or off."
+msgstr "Wi-Fi'yi açıp kapattığınızda FTP sunucusuna ne olur."
+
+msgid "Empty: no password (anyone on your network can connect). Set one on shared networks."
+msgstr "Boş: parola yok (ağınızdaki herkes bağlanabilir). Paylaşılmış ağlarda bir tane ayarlayabilirsiniz."
+
+msgid "Port"
+msgstr "Liman"
+
+msgid "How to connect"
+msgstr "Nasıl bağlanılır"
+
+msgid "USB"
+msgstr "USB"
+
+msgid "Ask before connecting"
+msgstr "Bağlanmadan önce sor"
+
+msgid "When the cable is plugged into a computer, ask whether to share the SD card. Off: share it automatically every time."
+msgstr "Kablo bir bilgisayara bağlandığında, SD kartını paylaşıp paylaşmadığınızı sorunuz. Kapalı: her paylaşımda otomatik olarak paylaşılır."
+
+msgid "About"
+msgstr "Hakkında"
+
+msgid "VPN file"
+msgstr "VPN dosyası"
+
+msgid "Apps that use the VPN"
+msgstr "VPN kullanan uygulamalar"
+
+msgid "Connect the VPN automatically"
+msgstr "VPN'yi otomatik olarak bağlayın"
+
+msgid "No connection without the VPN"
+msgstr "VPN olmadan bağlantı kurulamaz"
+
+msgid "How long it lasts"
+msgstr "Ne kadar sürer"
+
+msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
+msgstr "Tam olarak şarj edilmeyen bir pil daha yavaş tükenir. Bir yolculuktan önce %100'e kadar şarj edin."
+
+msgid "Go to sleep"
+msgstr "Git uyu"
+
+msgid "Sleep after this long without use. Press the power button to wake."
+msgstr "Bu kadar uzun bir süre sonra uyuyamadıysanız. Uyanmak için güç düğmesine basın."
+
+msgid "Power off"
+msgstr "Kapat"
+
+msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
+msgstr "Bu kadar uzun uyuduktan sonra tamamen kapat. Uyku modunda çok az pil kullanılır ve neredeyse boş bir pille okuyucu kendiliğinden kapanır."
+
+msgid "Sleep cover"
+msgstr "Uyku örtüsü"
+
+msgid "Sleep when a magnetic cover is closed and wake when it opens."
+msgstr "Manyetik bir kapak kapatılınca uykuya girer ve açıldığında uyanır."
+
+msgid "What the screen shows while sleeping."
+msgstr "Uyku sırasında ekranın gösterdiği şey."
+
+msgid "Measurements"
+msgstr "Ölçümler"
+
+msgid "Deep sleep"
+msgstr "Derin uyku"
+
+msgid "While sleeping, stop the processor and keep only the memory alive (weeks of standby). Turn off only if waking up fails."
+msgstr "Uyku sırasında işlemciyi kapat ve sadece belleği canlı tut (haftalarca bekleme). Sadece uyandırma başarısız olursa kapat."
+
+msgid "Deep sleep depth"
+msgstr "Derin uyku derinliği"
+
+msgid "If the reader ever fails to wake, GlyphexOS restarts it by itself and uses a lighter sleep until the next update."
+msgstr "Okuyucu uyanmayı başarırsa, GlyphexOS kendiliğinden yeniden başlar ve bir sonraki güncellemeye kadar daha hafif bir uyku modu kullanır."
+
+msgid "Status LED heartbeat"
+msgstr "Durum LED kalp atış hızı"
+
+msgid "Blink the white LED every 3 s while running (diagnostics, costs a little battery)."
+msgstr "Çalışırken beyaz LED'i her 3 saniyede bir parıldatın (teşhis, biraz pil harcar)."
+
+msgid "Language"
+msgstr "Dil"
+
+msgid "The language of GlyphexOS and of the apps that are translated. The home screen starts again when you change it."
+msgstr "GlyphexOS ve tercüme edilen uygulamaların dili. Başlangıç ekranı değiştirdiğinizde yeniden başlar."
+
+msgid "Current time"
+msgstr "Mevcut zaman"
+
+msgid "Show 13:00 instead of 1:00 PM."
+msgstr "1:00 PM → 13:00"
+
+msgid "First day of the week"
+msgstr "Haftanın ilk günü"
+
+msgid "Used by calendars and reading statistics."
+msgstr "Takvimler ve okuma istatistikleri tarafından kullanılır."
+
+msgid "Time zone"
+msgstr "Saat dilimi"
+
+msgid "Choose your region, then the nearest city. Daylight saving time changes automatically."
+msgstr "Bölgenizi, sonra en yakın şehri seçin. Yaz saati otomatik olarak değişir."
+
+msgid "Day"
+msgstr "Gün"
+
+msgid "Hour"
+msgstr "Bir saat"
+
+msgid "Minute"
+msgstr "Bir dakika"
+
+msgid "Home manager"
+msgstr "Ana ekran uygulaması"
+
+msgid "The user interface started at boot (installed in /home/reader/Homes)."
+msgstr "Kullanıcı arayüzü başlatma sırasında başladı (/home/reader/Homes'a kurulu)."
+
+msgid "Boot menu countdown"
+msgstr "Yükleme menüsünün geri sayımı"
+
+msgid "How long the boot menu waits before starting the home manager."
+msgstr "Başlatma menüsünün ev yöneticisini başlatmak için ne kadar beklemesi gerektiğini belirler."
+
+msgid "Calibrate touch screen"
+msgstr "Dokunmatik ekranı kalibre edin"
+
+msgid "Run the touch test and orientation calibration."
+msgstr "Dokunma testi ve yön kalibrasyonunu çalıştırın."
+
+msgid "Open boot menu"
+msgstr "Aç yükleme menüsünü"
+
+msgid "Leave the home manager: hardware status, choose a home manager."
+msgstr "Ev yöneticisini bırakın: donanım durumu, ev yöneticisi seçin."
+
+msgid "File manager"
+msgstr "Dosya yöneticisi"
+
+msgid "Browses, moves and opens your files, and picks files for other apps (attachments)."
+msgstr "Dosyalarınızı tarayıyor, taşıyor ve açıyorsunuz ve diğer uygulamalar için dosyalar (eşler) seçiyorsunuz."
+
+msgid "Open text files with"
+msgstr "Yazma dosyalarını"
+
+msgid "JSON, code, notes, logs and other text. In the file manager, \"Open with\" can remember another app per file type."
+msgstr "JSON, kod, notlar, log ve diğer metinler. Dosya yöneticisinde, \"Açmak için\" dosya türüne göre başka bir uygulamayı hatırlayabilir."
+
+msgid "Default apps"
+msgstr "Varsayılan uygulamalar"
+
+msgid "Open pictures with"
+msgstr "Resimleri şuyla açın"
+
+msgid "Messages from apps (downloads finished, chat messages). They appear briefly below the top bar and stay in the list behind the bell. Off: apps cannot send any."
+msgstr "Uygulamalardan gelen mesajlar (indirmeler tamamlandı, sohbet mesajları). Bu düğmeler üst çubuğun altında kısa süreli olarak görüntülenir ve çan arkasındaki listede kalır. Kapalı: uygulamalar hiçbir şey gönderemez."
+
+msgid "Send a test notification"
+msgstr "Test bildirimi gönder"
+
+msgid "Shows how notifications look."
+msgstr "Uyarıların nasıl göründüğünü gösterir."
+
+msgid "Clipboard history"
+msgstr "Klipboard geçmişi"
+
+msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
+msgstr "Daha önce kopyaladığınızı daha sonra tekrar yapıştırmak için saklayın (ev dizininizde saklanır; eğer eviniz varsa şifrelenir). Kapalı: sadece kopyaladığınız son şeyi ve yalnızca yeniden başlatıncaya kadar."
+
+msgid "Clipboard"
+msgstr "Pano"
+
+msgid "Entries to keep"
+msgstr "Kayıtları sakla"
+
+msgid "Pinned entries are kept in addition."
+msgstr "Ek olarak, sabitlenen girdiler de saklanır."
+
+msgid "Clear the clipboard history"
+msgstr "Klipboard geçmişini temizle"
+
+msgid "Pinned entries stay."
+msgstr "Dikilmiş girdiler kalır."
+
+msgid "Books, apps, logs, statistics, caches: how much each takes, the biggest files, and cleaning up."
+msgstr "Kitaplar, uygulamalar, günlükler, istatistikler, önbellekler: her biri ne kadar yer kaplıyor, en büyük dosyalar ve temizleme."
+
+msgid "Refresh library"
+msgstr "Kütüphaneyi güncelleştir"
+
+msgid "Look for books, comics and documents added or removed over FTP, USB or the web browser. This also happens by itself; use it if something is missing."
+msgstr "FTP, USB veya web tarayıcısı üzerinden eklenen veya kaldırılan kitaplar, çizgi romanlar ve belgeleri arayın. Bu da kendiliğinden olur; eğer bir şey eksikse bunu kullanın."
+
+msgid "Warn me when the card is almost full"
+msgstr "Kartım neredeyse doluysa beni uyar"
+
+msgid "A notification when free space drops under this."
+msgstr "Bu boş alan bu sınırın altına düştüğünde bir bildirim."
+
+msgid "Space"
+msgstr "Uzay"
+
+msgid "Book covers, web pages and other files apps can make again. Nothing of yours is deleted."
+msgstr "Uygulamaların yeniden oluşturabileceği kitap kapakları, web sayfaları ve diğer dosyalar. Hiçbir şeyiniz silinmiyor."
+
+msgid "What the top bar shows, and in which order: clock, notifications, Wi-Fi, light, battery, you."
+msgstr "Üst çubuğun ne gösterdiğini ve hangi sırayla gösterdiğini: saat, bildirimler, Wi-Fi, ışık, pil, siz."
+
+msgid "The bar at the bottom of the home screen: which sections, in which order, and apps of your choice."
+msgstr "Ana ekranın alt kısmındaki çubuğunda: hangi bölümler, hangi sırayla ve seçtiğiniz uygulamalar."
+
+msgid "App folders open as a pop-up"
+msgstr "Uygulama dizinleri pop-up olarak açılır"
+
+msgid "A card over the Apps page, like on a phone. Off: a folder opens as a page of its own."
+msgstr "Bir telefonda olduğu gibi, Uygulamalar sayfasının üzerinde bir kart. Kapalı: bir klasör kendi sayfası olarak açılır."
+
+msgid "A picture behind your apps on the home screen."
+msgstr "Başlangıç ekranındaki uygulamalarınızın arkasında bir resim."
+
+msgid "Sleep, power-off, restart and lock screens"
+msgstr "Uyku, güç kapatıcısı, yeniden başlatma ve ekran kilitleme"
+
+msgid "Your own picture and text on each of them."
+msgstr "Her birine kendi resim ve yazın."
+
+msgid "Top bar items"
+msgstr "Üst bar öğeleri"
+
+msgid "Home screen bar items"
+msgstr "Ana ekran çubuğu öğeleri"
+
+msgid "Wallpaper picture"
+msgstr "Duvar kağıdı resmi"
+
+msgid "Wallpaper brightness"
+msgstr "Duvar kağıdı parlaklığı"
+
+msgid "Sleep screen text"
+msgstr "Uyku ekranı metin"
+
+msgid "Power-off screen text"
+msgstr "Ekran menüsü"
+
+msgid "Restart screen text"
+msgstr "Ekran metnini yeniden başlat"
+
+msgid "Lock screen text"
+msgstr "Ekranı kilitle"
+
+msgid "Add people, change your PIN or password, encrypt your home folder, switch user."
+msgstr "Kişiler ekleyebilirsiniz, PIN veya parolanızı değiştirebilirsiniz, ana dizinizi şifreleyebilirsiniz, kullanıcıyı değiştirebilirsiniz."
+
+msgid "Number of notifications on the lock screen"
+msgstr "Kilitlenen ekranda görünen bildirim sayısı"
+
+msgid "Only how many there are; what they say shows after unlocking."
+msgstr "Sadece kaç tane var; ne dediklerini açıktan sonra görürsünüz."
+
+msgid "Ask for the PIN or password after sleep"
+msgstr "Uykuda PIN veya parolayı sor"
+
+msgid "Always asked when the reader starts."
+msgstr "Okuyucu başladığında her zaman sorulur."
+
+msgid "Lock"
+msgstr "Kilitle"
+
+msgid "Ask after sleep"
+msgstr "Uykudan sonra sor"
+
+msgid "A short nap does not need the PIN again."
+msgstr "Kısa bir uyku için PIN'e tekrar ihtiyaç yoktur."
+
+msgid "Ask who is reading at start"
+msgstr "Başlangıçta kimin okuduğunu sor"
+
+msgid "With several users, the reader starts on a screen to choose (users without a lock tap their name)."
+msgstr "Birden fazla kullanıcı varsa, okuyucu seçmek için bir ekranda başlar (kilitsiz kullanıcılar adlarına dokunur)."
+
+msgid "Logs now"
+msgstr "Şimdi kaydediliyor"
+
+msgid "Logs"
+msgstr "Loglar"
+
+msgid "Keep logs up to"
+msgstr "Günlükleri güncel tut"
+
+msgid "All logs together. When they grow past this, the oldest are deleted, a little at a time."
+msgstr ""
+
+msgid "Keep the logs of"
+msgstr "Kayıtları tut"
+
+msgid "Each start of the reader writes a new log. Whichever limit is reached first applies."
+msgstr "Okuyucunun her başlatılması yeni bir log yazır. İlk ulaşılan limit geçerlidir."
+
+msgid "Apply the limits now"
+msgstr "Limitleri hemen uygulayın"
+
+msgid "Otherwise they are applied at every start and every few minutes."
+msgstr "Aksi takdirde, her bir başlangıçta ve birkaç dakikada bir uygulanırlar."
+
+msgid "Everything except the log of this start (which is needed if something goes wrong now)."
+msgstr "Bu başlatma log'u dışında her şey (eğer bir şeyler ters giderse artık gereklidir)."
+
+msgid "Keep reading statistics"
+msgstr "İstatistikleri okumaya devam edin"
+
+msgid "Reading sessions older than this are removed from the statistics (calendar, streaks, time read). Your books' progress and finished marks are kept either way."
+msgstr "Bu süreden daha eski okuma oturumları istatistiklerden (takvim, çizgiler, okuma zamanı) çıkarılır. Her iki durumda da kitaplarınızın ilerlemesi ve bitirme notları korunur."
+
+msgid "Reading statistics"
+msgstr "İstatistikler okumak"
+
+msgid "Software"
+msgstr "Yazılım"
+
+msgid "User name"
+msgstr "Kullanıcı adı"
+
+msgid "Chosen in the first-start setup: the home folder is /home/<name>."
+msgstr "İlk başlatma kurulumunda seçilir: ana dizin /home/<ad>'dır."
+
+msgid "First-start setup done"
+msgstr "İlk başlatma ayarları tamamlandı"
+
+msgid "Software update"
+msgstr "Sistem güncellemesi"
+
+msgid "Check for, download and install a new GlyphexOS (a screen of the system itself)."
+msgstr "Yeni bir GlyphexOS (sistemin kendisinin bir ekranı) için kontrol edin, indirin ve kurun."
+
+msgid "Check now"
+msgstr "Şimdi denetle"
+
+msgid "GlyphexOS, your apps and notices. Switches Wi-Fi on for it if needed."
+msgstr "GlyphexOS, uygulamalarınız ve bildirimleriniz. Wi-Fi'yi gerekli olduğunda açıyor."
+
+msgid "What's new in this version"
+msgstr "Bu sürümde yeni ne var"
+
+msgid "The changes of the GlyphexOS version you have."
+msgstr "GlyphexOS sürümünün değişiklikleri."
+
+msgid "Check for updates automatically"
+msgstr "Güncellemeler için otomatik olarak bakınız"
+
+msgid "A notification tells you when something new is out. GlyphexOS itself is never installed without asking."
+msgstr "Yeni bir şey çıktığında size bir bildirim ile haber verilir. GlyphexOS'un kendisi asla sormadan yüklenmez."
+
+msgid "Automatic checks"
+msgstr "Otomatik kontroller"
+
+msgid "How often"
+msgstr "Ne sıklıkla"
+
+msgid "While the reader is in use. A sleeping reader does not check (it stays in deep sleep)."
+msgstr "Okuyucu kullanılırken. Uyanmış bir okuyucu kontrol etmez (derin uykuda kalır)."
+
+msgid "Check when the reader wakes up"
+msgstr "Okuyucu uyandığında kontrol et"
+
+msgid "If the last check is at least 30 minutes old. Runs in the background while you read."
+msgstr "Son kontrol en az 30 dakika önce yapıldıysa. Okurken arka planda çalışır."
+
+msgid "When Wi-Fi is off"
+msgstr "Wi-Fi kapalı olduğunda"
+
+msgid "Needs a saved network. File access (FTP) does not start for a check."
+msgstr "Sağlanmış bir ağ gerektirir. Dosya erişimi (FTP) bir kontrol için başlatılamıyor."
+
+msgid "No automatic checks below this level, unless the reader is charging."
+msgstr "Okuyucu şarj olmadıysa, bu seviyenin altında otomatik kontrol yapılmaz."
+
+msgid "Check apps too"
+msgstr "Uygulamaları da kontrol et"
+
+msgid "Apps, home managers and reading managers from the App Store's sources."
+msgstr "App Store'un kaynaklarından uygulamalar, ev yöneticileri ve okuma yöneticileri."
+
+msgid "What happens"
+msgstr "Ne olacak"
+
+msgid "App updates"
+msgstr "Uygulama güncellemeleri"
+
+msgid "Tell me about new apps"
+msgstr "Yeni uygulamaları bana anlat"
+
+msgid "A notification when an app is added to the App Store."
+msgstr "App Store'a bir uygulama eklendiğinde gelen bir bildirim."
+
+msgid "When several versions behind"
+msgstr "Birkaç versiyon geride kaldığında"
+
+msgid "Every GlyphexOS release is complete, so the newest can be installed at once. Where a version in between is needed first, it is installed on the way by itself."
+msgstr "Her GlyphexOS sürümü tamamlanmış, bu yüzden en yenisi hemen kurulabilir. İlk olarak aradaki bir sürüme ihtiyaç duyulduğunda, yol üzerinde kendiliğinden kurulur."
+
+msgid "Download new GlyphexOS versions"
+msgstr "Yeni GlyphexOS sürümlerini indirin"
+
+msgid "In the background, verified. You choose when to install (App Store > Updates)."
+msgstr "Arka planda, doğrulandı. Ne zaman yükleneceğini siz seçiyorsunuz (App Store > Güncellemeler)."
+
+msgid "Show what's new after an update"
+msgstr "Güncellemeden sonra yeni neler olduğunu göster"
+
+msgid "Once, when the home screen appears after GlyphexOS was updated."
+msgstr "Bir kez, GlyphexOS güncellendikten sonra ana ekran göründüğünde."
+
+msgid "Notices"
+msgstr "İletişim"
+
+msgid "Notices from GlyphexOS"
+msgstr "GlyphexOS'tan bildirimler"
+
+msgid "News and warnings about GlyphexOS, for example when a release should be skipped or you should back up first. Important ones also appear on the home screen until you tap OK."
+msgstr "GlyphexOS ile ilgili haberler ve uyarılar, örneğin bir sürümün ne zaman atlanması gerektiği veya önce yedekleme yapmanız gerektiği. Önemli olanlar da, Tamam'a dokununcaya kadar ana ekranda görüntülenir."
+
+msgid "Build"
+msgstr "İnşa et"
+
+msgid "Device"
+msgstr "Cihaz"
+
+msgid "Display"
+msgstr "Ekran"
+
+msgid "Memory"
+msgstr "Hafıza"
+
+msgid "Running for"
+msgstr "Koştu"
+
+msgid "Unique ID"
+msgstr "Benzersiz kimlik"
+
+msgid "Important update: GlyphexOS %s"
+msgstr "Önemli güncelleme: GlyphexOS %s"
+
+msgid "GlyphexOS %s is available (recommended)"
+msgstr "GlyphexOS %s mevcuttur (önerilir)"
+
+msgid "GlyphexOS %s is available"
+msgstr "GlyphexOS %s mevcuttur"
+
+msgid "Back up your files before installing it. "
+msgstr "Kurulumdan önce dosyalarınızın birer kopyasını oluşturun. "
+
+msgid " Tap for details."
+msgstr " Detaylar için tıklayınız."
+
+msgid "Tap to see what is new and update."
+msgstr "Yeni neler olduğunu görmek ve güncellemek için dokun."
+
+msgid "New in the App Store: %s"
+msgstr "App Store'da Yeni: %s"
+
+msgid "%d new apps in the App Store"
+msgstr "App Store'da %d yeni uygulama"
+
+msgid "An update for %s"
+msgstr "%s için bir güncelleme"
+
+msgid "Updates for %d apps"
+msgstr "%d uygulama için güncellemeler"
+
+msgid "%s. Tap to update them in the App Store."
+msgstr "%s. App Store'da güncellemek için dokun."
+
+msgid "The update information is incomplete."
+msgstr "Güncelleme bilgisi eksiktir."
+
+msgid "GlyphexOS %s needs %s or newer first, and the list of versions in between could not be read. Try again later."
+msgstr "GlyphexOS %s öncelikle %s veya daha yenisine ihtiyaç duyar ve aradaki sürümlerin listesi okunamamıştır. Daha sonra tekrar deneyin."
+
+msgid "No release has been published yet."
+msgstr "Henüz bir yayınlanma yapılmadı."
+
+msgid "Connect to Wi-Fi to check for updates."
+msgstr "Güncellemeler için Wi-Fi'ye bağlanın."
+
+msgid "Could not connect to Wi-Fi."
+msgstr "Wi-Fi'ye bağlanamadı."
+
+msgid "Updated: %s"
+msgstr "Güncellendi: %s"
+
+msgid "%d apps were updated"
+msgstr "%d uygulama güncellendi"
+
+msgid "Installed automatically (Settings > Updates)."
+msgstr "Otomatik olarak yüklenir (Ayarlar > Güncellemeler)."
+
+msgid "Not possible now: unplug the USB cable and try again."
+msgstr "Şimdi mümkün değil: USB kablosunu çıkarın ve tekrar deneyin."
+
+msgid "Could not switch Wi-Fi on."
+msgstr "Wi-Fi ayarlanamadı."
+
+msgid "The update information is incomplete: check again."
+msgstr "Güncelleme bilgisi eksik: tekrar kontrol edin."
+
+msgid "GlyphexOS %s is ready to install"
+msgstr "GlyphexOS %s kurulum hazır"
+
+msgid "Tap to install it. It takes a minute and the reader restarts."
+msgstr "Kurulumu için dokun. Bir dakika sürer ve okuyucu yeniden başlar."
+
+msgid "Download failed: %s"
+msgstr "İndirim başarısız oldu: %s"
+
+msgid "The download stopped. Try again."
+msgstr "İndirme durdu. Tekrar deneyelim."
+
+msgid "Not enough free space on the card (needs %lld MB)."
+msgstr "Kartta yeterli boş alan yok (%lld MB gerekiyor)."
+
+msgid "Not enough memory to start the download."
+msgstr "İndirimi başlatmak için yeterli bellek yok."
+
+msgid "No update has been downloaded."
+msgstr "Güncelleme indirilmemiştir."
+
+msgid "The battery is at %d%%. Charge it to at least 20%% or connect the cable first."
+msgstr "Batarya %d%%'de. En az %%20'ye kadar şarj edin veya önce kabloyu bağlayın."
+
+msgid "Do not switch the reader off."
+msgstr "Okuyucuyu kapatmayın."
+
+msgid "Updating GlyphexOS"
+msgstr "GlyphexOS güncelleniyor"
+
+msgid "Checking the update…"
+msgstr "Güncelleme kontrol ediliyor…"
+
+msgid "The update file is damaged. Download it again."
+msgstr "Güncelleme dosyası bozuk. Tekrar indirin."
+
+msgid "Copying the new system…"
+msgstr "Yeni sistem kopyalanıyor…"
+
+msgid "Update not finished"
+msgstr "Güncelleme tamamlanmadı"
+
+msgid "Restarting, then %d more to go…"
+msgstr "Yeniden başlatılıyor, sonra %d daha var…"
+
+msgid "GlyphexOS updated"
+msgstr "GlyphexOS güncellendi"
+
+msgid "Restarting…"
+msgstr "Yeniden başlatılıyor…"
+
+msgid "Update failed"
+msgstr "Güncelleme başarısız oldu"
+
+msgid "GlyphexOS was updated to %s"
+msgstr "GlyphexOS %s'ye güncellendi"
+
+msgid "Your books, apps and settings were kept. Tap to see what is new."
+msgstr "Kitaplarınız, uygulamalarınız ve ayarlarınız korundu. Yeni neler olduğunu görmek için dokun."
+
+msgid "never"
+msgstr "asla"
+
+msgid "%lu min ago"
+msgstr "%lu dk"
+
+msgid "%lu h ago"
+msgstr "%lu saat önce"
+
+msgid "%lu days ago"
+msgstr "%lu gün önce"
+
+msgid "Checking now (Wi-Fi on for it)"
+msgstr "Şimdi kontrol ediliyor (Wi-Fi açık)"
+
+msgid "Checking now"
+msgstr "Şimdi kontrol ediyorum"
+
+msgid "Downloading GlyphexOS %s"
+msgstr "GlyphexOS %s indiriliyor"
+
+msgid "Last check failed: %s"
+msgstr "Son kontrol başarısız oldu: %s"
+
+msgid "GlyphexOS %s is up to date"
+msgstr "GlyphexOS %s güncel"
+
+msgid "%s. Last checked: %s."
+msgstr "%s. Son kontrol tarihi: %s."
+
+msgid " App updates: %s."
+msgstr " Uygulama güncellemeleri: %s."
+
+msgid " Next check: in a moment."
+msgstr " Bir sonraki kontrol: bir an içinde."
+
+msgid " Next check in %ld min."
+msgstr " Bir sonraki kontrol %ld dakikada."
+
+msgid " Next check in %ld h."
+msgstr " Bir sonraki kontrol %ld saat içinde yapılacaktır."
+
+msgid " Automatic checks are off."
+msgstr " Otomatik kontroller kapatıldı."
+
+msgid "1 new notification"
+msgstr "1 yeni bildirim"
+
+msgid "%d new notifications"
+msgstr "%d yeni bildirim"
+
+msgid "Enter your PIN"
+msgstr "PIN'inizi girin"
+
+msgid "Enter your password"
+msgstr "Parolanızı girin"
+
+msgid "Who is reading?"
+msgstr "Kim okuyor?"
+
+msgid "PIN or password · encrypted"
+msgstr "PIN veya parola · şifrelenmiştir"
+
+msgid "locked"
+msgstr "kilitli"
+
+msgid "PIN · encrypted"
+msgstr "PIN · şifrelenmiştir"
+
+msgid "Password · encrypted"
+msgstr "Şifre · şifrelenmiştir"
+
+msgid "Sleep"
+msgstr "Uyku"
+
+msgid "Too many wrong tries. Try again in %lu %s."
+msgstr ""
+
+msgid "min"
+msgstr "min"
+
+msgid "Opening your home…"
+msgstr "Evinizi açın…"
+
+msgid "Checking…"
+msgstr "Değerlendiriliyor…"
+
+msgid "%s %d %s before a pause."
+msgstr "%s %d %s bir moladan önce."
+
+msgid "try"
+msgstr "deneyin"
+
+msgid "tries"
+msgstr "dener"
+
+msgid "A PIN has at least %d digits"
+msgstr "Bir PIN en az %d rakamdan oluşur"
+
+msgid "Update to the newest"
+msgstr "En yeni sürüme güncelleyin"
+
+msgid "Download"
+msgstr "İndir"
+
+msgid "Install now"
+msgstr "Şimdi yükle"
+
+msgid "This reader: GlyphexOS %s"
+msgstr "Bu okuyucu: GlyphexOS %s"
+
+msgid "Looking for updates (Wi-Fi is on for it)..."
+msgstr "Güncellemeler arıyorum (Wi-Fi bu amaçla açık)..."
+
+msgid "Looking for updates..."
+msgstr "Güncellemeler aranıyor..."
+
+msgid "Installing..."
+msgstr "Kuruluyor..."
+
+msgid "The update could not be downloaded"
+msgstr "Güncelleme indirilemedi"
+
+msgid "Tap Check now to look for a new GlyphexOS"
+msgstr "Yeni bir GlyphexOS aramak için Şimdi Kontrol Et'e dokunun"
+
+msgid "%d%%  (%lld of %lld MB)"
+msgstr ""
+
+msgid "The newest is GlyphexOS %s. It takes %d updates from here; each one is installed by itself, with a restart in between."
+msgstr "En yenisi GlyphexOS %s. Buradan %d güncelleme gerekiyor; her biri kendi başına kuruluyor, aralarında bir yeniden başlatma ile."
+
+msgid "IMPORTANT UPDATE"
+msgstr "ÖNEMLI GÜNCELLEME"
+
+msgid "RECOMMENDED"
+msgstr "ÖNERILIYOR"
+
+msgid "Back up your files before installing (USB cable or FTP). "
+msgstr "Kurulumdan önce dosyalarınızın birer kopyasını (USB kablosu veya FTP) oluşturun. "
+
+msgid "What is new"
+msgstr "Yeni ne var"
+
+msgid "Download: %lld MB. Your books, apps, notes and settings are kept."
+msgstr "İndirim: %lld MB. Kitaplarınız, uygulamalarınız, notlarınız ve ayarlarınız korunur."
+
+msgid "Installing takes about a minute; every app closes and the reader restarts. A power cut cannot break it: the next start finishes or undoes it."
+msgstr "Kurulum yaklaşık bir dakika sürer; her uygulama kapanır ve okuyucu yeniden başlar. Bir güç kesintisini kıramaz: bir sonraki başlatma onu bitirir veya geri alır."
+
+msgid "Automatic checks, Wi-Fi and app updates: Settings > Updates"
+msgstr "Otomatik kontroller, Wi-Fi ve uygulama güncellemeleri: Ayarlar > Güncellemeler"
+
+msgid "Connect to Wi-Fi first (Settings > Wi-Fi & FTP)."
+msgstr "Önce Wi-Fi'ye bağlanın (Ayarlar > Wi-Fi ve FTP)."
+
+msgid "The download could not start."
+msgstr "İndirme başlatılamadı."
+
+msgid "Switching Wi-Fi on for the download..."
+msgstr "Wi-Fi'yi indirme için açıyor..."
