@@ -370,7 +370,7 @@ class Marker:
         elif k == "call":
             name = fn_name(s.src, n.e)
             if name == "string.format" and n.args and n.args[0].kind == "str" and plain and texty(value(n.args[0].v).replace("%d", "").replace("%s", ""), strong) \
-                    and re.search(r"[A-Za-z]{2,}", re.sub(r"%[-+ #0-9.]*[a-zA-Z]", "", value(n.args[0].v))):
+                    and re.search(r"[A-Za-z]{2,}", re.sub(r"%[-+#0-9.]*[a-zA-Z]", "", value(n.args[0].v))):
                 for a in n.args[1:]:
                     s.visit(a, True)
                 inner = s.out(n.args[0].a, n.b)
@@ -601,9 +601,9 @@ def write_po(path, texts, tr, lang, name):
 
 def check(one, t):
     """the same % fields, or why not"""
-    want = sorted(re.findall(r"%(?:\d+\$)?[-+ #0-9.]*([a-zA-Z])", one.replace("%%", "")))
+    want = sorted(re.findall(r"%(?:\d+\$)?[-+#0-9.]*([a-zA-Z])", one.replace("%%", "")))
     for s in t:
-        if s and sorted(re.findall(r"%(?:\d+\$)?[-+ #0-9.]*([a-zA-Z])", s.replace("%%", ""))) != want:
+        if s and sorted(re.findall(r"%(?:\d+\$)?[-+#0-9.]*([a-zA-Z])", s.replace("%%", ""))) != want:
             return f"fields differ: {one!r} -> {s!r}"
     return None
 

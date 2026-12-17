@@ -579,8 +579,10 @@ int pm_deep_sleep(int depth, uint32_t max_seconds, uint32_t *slept_ms, char *why
         writel(1, SNVS_LPSR);
     }
     crumb(depth, STEP_RESTORED);
+    int32_t tick_off = tick_check();
     if (pmic_wake) gpio_irq_enable(PIN_RICOH_IRQ, false);    /* level interrupt: off until the PMIC is cleared */
     irq_restore(flags);
+    if (tick_off) LOGW("the tick was %ld us away after sleep: set again", (long)tick_off);
     bool pmic_key = false;
     if (pmic_wake) rc5t619_key_wake_disarm(&pmic_key);
 

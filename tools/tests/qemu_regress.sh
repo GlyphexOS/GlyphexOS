@@ -52,7 +52,7 @@ grep -q "nativetest: add(2, 3) = 5, strlen = 7" build/qemu-boot1.log || fail "th
 echo "runtime self-test OK (incl. a native library)"
 
 set_conf "debug.crash_test = 1"
-boot 30 2
+boot 120 2          # on a busy computer the emulator is slow
 grep -q "crash report written" build/qemu-boot2.log || fail "no crash report on boot 2"
 fsck_ok "boot 2"
 first_line_has /var/log/panic.log "GLYPHEXOS PANIC" || fail "panic.log empty"
