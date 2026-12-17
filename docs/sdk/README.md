@@ -53,5 +53,5 @@ under **Apps** in Atrium.
   home manager can do everything Atrium does: library, apps, all settings,
   battery, front light.
 
-API level: **7** (`gx.api`). The runtime refuses packages that need a
+API level: **8** (`gx.api`). The runtime refuses packages that need a
 newer level than the system provides.

@@ -140,7 +140,9 @@ panel wear and battery.
    bistable: a static image does not wear the panel.
 7. **Flash sparingly but regularly.** GC16 full refreshes happen only on
    screen changes and when the ghost debt says so. INIT (the slowest and most
-   aggressive) is used once per boot to start from a known white state.
+   aggressive) is used only when nobody knows what the panel shows: after flashing, a
+   crash or an empty battery. Otherwise the picture saved at power-off is taken over
+   and the start does not flash (docs/sdk/architecture.md).
 
 ## Why these rules
 

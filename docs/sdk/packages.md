@@ -33,9 +33,24 @@ formats = epub, pdf             ; reading managers only: the formats they open (
 topbar = yes                    ; apps: the system top bar above the app (default yes; no = whole screen)
 category = Games                ; App Store: Reading, Internet, Writing, Drawing, Pictures, Games, Tools
 min_system = 0.9.0              ; App Store: the oldest GlyphexOS it runs on
-changes = What is new.          ; App Store: shown with an update
 background = auto               ; (API 4) start without a screen with every session (see below)
 ```
+
+**Changelog.** Put a `CHANGELOG.md` next to the manifest, the newest version first:
+
+```markdown
+## 1.2.0 (2026-01-31)
+
+- Tides for the whole week on one screen.
+
+## 1.1.0
+
+- …
+```
+
+`tools/mkappsrepo.py` reads it: the App Store shows the newest entry with an update and all of
+them under *All versions*. The newest entry must be the `version` of the manifest. The file itself is
+not packed. (`changes = …` in the manifest still works for a single line.)
 
 **Starting in the background (API level 4).** An app with
 `background = auto` (a reading tracker that syncs while you read) is started

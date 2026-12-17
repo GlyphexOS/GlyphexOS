@@ -1,0 +1,25 @@
+name: Something does not work
+description: Display, battery, sleep, Wi-Fi, the library, reading, updates
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes: { label: GlyphexOS version, placeholder: "0.13.1", description: "Settings › System" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+      description: What did you do before it happened? Does it happen every time? About what time was it?
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        Drag `/var/log/latest.log` in here (over FTP, or *Logs* in GlyphexOS Desktop). If the reader has restarted
+        since, take the `boot-NNNN.log` before it. Look through it first: it can contain the names of your Wi-Fi
+        network and your books.
+  - type: input
+    id: board
+    attributes: { label: Board marking, placeholder: "37NB-E60K00+4A4", description: "Only for problems with the hardware, if you have the case open" }

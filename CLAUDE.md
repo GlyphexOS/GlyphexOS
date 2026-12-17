@@ -64,6 +64,7 @@ glyphexos/
 ├── CLAUDE.md
 ├── README.md
 ├── Makefile                 ← `make` builds the kernel, `make image` the SD card image
+├── brand/                   ← the logo (SVG and PNG) and how to use it
 ├── docs/                    ← hardware.md, overview.md, waveform.md, known-issues.md, building.md
 ├── hardware/                ← pinmux.md, board-revisions.md, serial-console.md
 ├── boot/                    ← startup assembly, vectors, linker script
@@ -111,6 +112,25 @@ Every text a user sees goes through `tr("...")` (Lua), `T("...")` (C) or a
 manifest field, in plain English. Translations are gettext files
 (`rootfs/usr/share/glyphex/locale/<lang>.po`, `locale/<lang>.po` in packages);
 `tools/i18n.py` collects, updates and checks them. See docs/sdk/translations.md.
+
+**Every new or changed text is translated by hand into every supported language, in the
+same change.** This holds for everything that is not code itself: the kernel, the toolkit, the
+built-in packages, every app in GlyphexOS-apps, setup, error messages, settings and their
+help. Languages: `ar cs de el es fa fr he hi id it ja ko nl pl pt ru sv th tr uk vi zh` (plus
+English in the source).
+
+- "By hand" means: you write each translation yourself, knowing where the text stands on the
+  screen. No translation model, no service, no copying the English. Short words are the ones
+  that go wrong ("Play" a game, "Open" network, "Back"), so look at the code first.
+- Use the words the catalogue already uses for the same thing (search the `.po` files),
+  keep `%s`/`%d` (numbered when the order changes) and fill every plural form.
+- Never glue sentences from pieces; use `trn` for numbers.
+- After a change: `tools/i18n.py update [app folder]`, then `tools/i18n.py missing [app folder]`
+  must print nothing. `tools/publish.sh` refuses to go on otherwise.
+- Look at one right-to-left (ar) and one wide-script (ja or zh) screen in gxsim when the
+  layout changed. Boards, clocks, English words and ticks are not mirrored (`no_mirror`, `ui.tick`).
+- Scripture and literature are never translated by you.
+- Names, descriptions and changelogs of apps, release notes and the website are in plain English.
 Right-to-left languages mirror the whole interface: never assume left to right.
 
 ## Releases, updates and the App Store (how to ship)
@@ -128,6 +148,13 @@ docs/updates.md and docs/sdk/app-repositories.md.
   (Rust): backup, install, repair, books, settings and encrypted homes from a
   PC. Its own ext2 and install code must keep matching `tools/mksdimage.py`
   and `kernel/vfs/ext2.c`. Pushing a tag `v<version>` there builds a release.
+- **Website**: **GlyphexOS/glyphexos.github.io** (https://glyphexos.github.io), kept locally
+  in `../glyphexos.github.io`. `./build.py` there turns `pages/` and the guides of this
+  repository, GlyphexOS-apps and the desktop app into `docs/…`; the result is committed
+  and served by GitHub Pages. Guides are only edited in their own repository. Run it and push
+  after a release or when a guide changed.
+- **Organisation**: **GlyphexOS/.github** holds the profile page, SECURITY.md and
+  CODE_OF_CONDUCT.md, kept locally in `../GlyphexOS-org`.
 - **Built in** (in the image and in updates, `/usr/share/glyphex/packages`):
   atrium, lectern, store, setup (`SYSTEM_PACKAGES` in tools/mksdimage.py), the
   only packages in this repository (`packages/`). The user decided: the home
@@ -138,12 +165,14 @@ docs/updates.md and docs/sdk/app-repositories.md.
   preinstalled apps into this repository or the image.
 - **Changing an app**: edit it in `GlyphexOS-apps/src/<app>`, bump `version`
   in its `manifest.ini` (devices only see newer versions) and say what changed
-  in `changes =`; if it needs a newer GlyphexOS raise `api` and set
+  at the top of its `CHANGELOG.md` (`## 1.2.0 (2026-01-31)` and a list, for the people who
+  use it); `python3 tools/check_apps.py` must find no problems; if it needs a newer GlyphexOS raise `api` and set
   `min_system`. Then run `tools/publish.sh`.
 - **New GlyphexOS version**: bump `GLYPHEX_VERSION` (include/glyphex/kernel.h) and `rootfs/etc/os-release`, write
   `docs/release-notes/<version>.md` (first paragraph = text shown on the
   device; only what changed in the kernel and the built-in managers, no app
-  changes, no code names), run `make test` (includes the updater test), then `tools/publish.sh`.
+  changes, no code names), run `make test` (includes the updater
+  test), then `tools/publish.sh`; commit the `releases.ini` it writes. Afterwards rebuild and push the website.
 - **tools/publish.sh** builds the kernel, `build/release/` (the `.gxu` + `.ini`)
   and runs `make repo` in GlyphexOS-apps (native libraries checked against the
   kernel's exports, catalogue regenerated) and commits it. It prints the two
@@ -168,8 +197,8 @@ without asking each time. Rules:
   already in use get the same system over Wi-Fi. Never reuse a version number
   that is already released: bump it.
 - **Every app change goes to the store**: when you change an app or add a new
-  one, bump its `version` in `manifest.ini` (new apps: a unique id, an icon, a
-  `category =` in the manifest), then `tools/publish.sh` and
+  one, bump its `version` in `manifest.ini` (new apps: `tools/new_app.py`, a unique id, an
+  icon, a `category =` in the manifest, a `CHANGELOG.md`), follow POLICIES.md there, then `tools/publish.sh` and
   push GlyphexOS-apps. A built-in package (SYSTEM_PACKAGES) ships with the
   next system update instead.
 - **Do not screw anything up**: never force-push, never rewrite or delete

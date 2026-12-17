@@ -114,8 +114,16 @@ app's own drawing starts below it (`gx.screen.set_viewport`).
 | `ui.topbar` | the bar view (screen coordinates), nil without one |
 | `ui.draw_unclipped(fn)` | run drawing code on the whole screen (outside the app's area) |
 
-A `ui.Header` back arrow on the app's first screen (nothing left to pop)
-also closes the app.
+Back in the bar goes one screen back and, on the first screen, closes the app. A
+`ui.Header` therefore shows no arrow of its own on the first screen; set `back = false`
+on screens that have no way back, and do not draw another arrow yourself.
+
+`ui.is_covered(view)` (0.13.1) tells whether a menu, dialog or other screen is over the
+view. Ask it before drawing something that arrives late (a picture that has loaded):
+drawing then would paint over the menu. Skip it, the view is drawn again when the menu goes.
+
+`ui.tick(cx, cy, r, line width, gray)` (0.13.1) draws a check mark that is not
+mirrored in right-to-left languages.
 
 **Full screen** (API level 3, GlyphexOS 0.8): a screen that should look like
 a page of a book (the Bible's reader) is pushed with `fullscreen = true`:

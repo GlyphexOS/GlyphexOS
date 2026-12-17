@@ -177,7 +177,7 @@ card on the home screen.
 # 1. version: include/glyphex/kernel.h (GLYPHEX_VERSION), rootfs/etc/os-release
 # 2. notes: docs/release-notes/<version>.md (first paragraph = the text devices show;
 #    optional <!-- importance / backup / notice --> comment, see above). Only the system and the
-#    built-in packages: apps have their own notes in the App Store (changes = in their manifest)
+#    built-in packages: apps have their own notes in the App Store (CHANGELOG.md next to their manifest)
 make release
 # 3. commit releases.ini with it
 ```

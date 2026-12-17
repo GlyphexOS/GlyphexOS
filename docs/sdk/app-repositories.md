@@ -36,7 +36,7 @@ homepage = https://example.com
 name = Hello Kobo
 version = 1.2.0                  ; compared with the installed version (1.10.0 > 1.9.2)
 author = Example Person
-category = Tools                 ; Reading, Internet, Writing, Drawing, Pictures, Tools
+category = Tools                 ; Reading, Internet, Writing, Drawing, Pictures, Games, Tools, Faith
 description = One line or a paragraph shown on the app's page.
 file = apps/com.example.hello.gxa      ; relative to the base URL
 size = 5123                      ; bytes
@@ -45,8 +45,8 @@ icon = icons/com.example.hello.png     ; optional
 api = 2                          ; the API level the app needs (manifest 'api')
 permissions = files, network     ; shown on the app's page
 ; GlyphexOS 0.8+ (older stores ignore them), from the same keys in manifest.ini:
-category = Reading               ; Reading, Internet, Writing, Drawing, Pictures, Tools
 changes = What is new in this version: on the app's page and in the "updated" notification
+changelog = changelogs/com.example.hello.md    ; all versions, newest first (0.13.1+)
 requires = org.glyphex.files     ; apps installed together with this one
 min_system = 0.8.0               ; the oldest GlyphexOS it runs on
 ```
@@ -70,7 +70,8 @@ tools/mkappsrepo.py --packages my-packages --out my-repo \
 
 Push `my-repo` to a GitHub repository (or upload it anywhere) and give
 people its address. Publishing a new version: bump `version` in the app's
-`manifest.ini` (and say what changed in `changes`), run the tool again,
+`manifest.ini`, say what changed at the top of its `CHANGELOG.md`
+([packages.md](packages.md)), run the tool again,
 push. Devices see it at their next automatic check (hourly by default,
 Settings > Updates) or when the store is opened, and can install it by
 themselves (Settings > Updates > App updates).

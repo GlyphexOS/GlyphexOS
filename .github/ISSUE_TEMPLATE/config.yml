@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A problem with an app from the App Store
+    url: https://github.com/GlyphexOS/apps/issues/new/choose
+    about: Browser, Matrix, Manga Downloads, games and all the others
+  - name: A problem with GlyphexOS Desktop
+    url: https://github.com/GlyphexOS/desktop/issues/new
+    about: The program for Windows, macOS and Linux
+  - name: How do I ...?
+    url: https://glyphexos.github.io/docs/
+    about: Installing, files, VPN, encryption, writing apps
