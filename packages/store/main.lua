@@ -1,12 +1,12 @@
 --[[
-App Store - apps for GlyphexOS, and GlyphexOS updates (built in).
+App Store - apps for GlyphexOS (built in).
 
   Apps        everything in the catalogue (GlyphexOS/apps on GitHub: index.ini,
-              apps/<id>.gxa, icons/<id>.png), by category
+              apps/<id>.gxa, icons/<id>.png), by category, with search; choose
+              several to install them in one go
   Installed   the apps on this Kobo: open, update, remove
-  Updates     the apps that have a newer version. GlyphexOS itself is
-              updated by the system (its Software update screen, Settings >
-              Updates): one row here opens it, nothing more (0.8.1)
+  Updates     the apps that have a newer version, one by one or all of them.
+              GlyphexOS itself is updated in Settings > Updates
 
 Sources (docs/sdk/app-repositories.md): the official GlyphexOS repository
 is always first; anyone can host another one (a folder with index.ini on
@@ -21,7 +21,7 @@ SHA-256 in the catalogue before they replace anything. Apps go into
 ~/Apps/<id>.gxa; removing one never touches its data unless asked.
 
 Arguments: "updates" (from the update notifications) opens the Updates tab,
-"installed" the Installed tab, "whatsnew" shows what is new in GlyphexOS.
+"installed" the Installed tab, "show <id>" the page of one app, "whatsnew" shows what is new in GlyphexOS.
 
 Catalogue keys read since 0.8: changes (what is new in this version: shown
 on the app's page and in the "updated" notification), requires (apps
@@ -49,7 +49,7 @@ local API = gx.api or 2
 local category = "All"
 local jobs = {}                  -- net job id -> function(status)
 local installing = {}            -- app id -> { job = id, done, total }
-local root, header, tabs, list
+local root, tabs, list
 local show_tab, refresh_list, sources_screen   -- forward
 
 -- ---------------------------------------------------------------- network jobs
@@ -219,6 +219,8 @@ local function app_state(a, inst)
   return "open"
 end
 
+local want_app                     -- an app to open once the catalogue is there
+local show_app                     -- fn(a), set below
 local function load_catalog(quiet)
   if loading then return end
   for _, r in ipairs(repos) do
@@ -258,6 +260,11 @@ local function load_catalog(quiet)
             for _, x in ipairs(repos) do if x.enabled and x.error then ui.toast(x.name .. ": " .. x.error, 3000) break end end
           end
           refresh_list()
+          if want_app and by_id[want_app] then
+            local a = by_id[want_app]
+            want_app = nil
+            show_app(a)
+          end
         end
       end)
     end
@@ -296,12 +303,15 @@ end
 
 -- ---------------------------------------------------------------- installing
 
+local running_job, queue, batch = nil, {}, nil
+
 local function finish_install(a, ok, err)
   installing[a.id] = nil
   if ok then
     gx.packages.rescan()
     for key in pairs(icon_cache) do if key:find(a.id, 1, true) == 1 then icon_cache[key] = nil end end
-    ui.toast(trf("%s is installed", a.name), 2500)
+    if batch then batch.ok = batch.ok + 1 end
+    if not batch or batch.n == 1 then ui.toast(trf("%s is installed", a.name), 2500) end
   else
     ui.dialog{ title = trf("Could not install %s", a.name), text = tostring(err), buttons = { { label = tr("OK") } } }
   end
@@ -323,7 +333,7 @@ install = function(a, on_done)
   if installing[a.id] then return end
   if not gx.net.online() then ui.toast(tr("Connect to Wi-Fi first"), 2500) return end
   if a.api > API or (a.min_system and a.min_system ~= "" and gx.update.compare(gx.version, a.min_system) < 0) then
-    ui.dialog{ title = a.name, text = trf("This version of %s needs GlyphexOS %s or newer. Update GlyphexOS first (Updates tab).", a.name, ((a.min_system and a.min_system ~= "") and a.min_system or (trf("with API level %s", a.api)))), buttons = { { label = tr("OK") } } }
+    ui.dialog{ title = a.name, text = trf("This version of %s needs GlyphexOS %s or newer. Update GlyphexOS first (Settings > Updates).", a.name, ((a.min_system and a.min_system ~= "") and a.min_system or (trf("with API level %s", a.api)))), buttons = { { label = tr("OK") } } }
     return
   end
   -- apps it needs (requires = id, id): installed first
@@ -334,6 +344,13 @@ install = function(a, on_done)
       ui.toast(trf("%s needs %s: installing it too", a.name, dep.name), 2500)
       install(dep)
     end
+  end
+  -- one download at a time: the others wait their turn
+  if running_job then
+    installing[a.id] = { done = 0, total = a.size, waiting = true }
+    queue[#queue + 1] = { a = a, on_done = on_done }
+    if list then list:redraw("text") end
+    return
   end
   local was = inst[a.id]
   local dest = APPS .. "/" .. a.id .. ".gxa"
@@ -347,10 +364,20 @@ install = function(a, on_done)
                         action = "app:" .. a.id }
       end
     end
+    running_job = nil
     finish_install(a, st.state == "done", st.error)
     if on_done then on_done(st.state == "done") end
+    local nxt = table.remove(queue, 1)
+    if nxt then
+      installing[nxt.a.id] = nil
+      install(nxt.a, nxt.on_done)
+    elseif batch and batch.n > 1 then
+      ui.toast(trn("%s app installed", "%s apps installed", batch.ok), 2500)
+      batch = nil
+    end
   end)
   if not job then return end
+  running_job = job
   installing[a.id] = { job = job, done = 0, total = a.size }
   local t
   t = ui.every(800, function()
@@ -363,9 +390,22 @@ install = function(a, on_done)
   if list then list:redraw("text") end
 end
 
+--- Install several apps, one after the other.
+local install_all
+install_all = function(apps)
+  if #apps == 0 then return end
+  if not gx.net.online() then ui.toast(tr("Connect to Wi-Fi first"), 2500) return end
+  for _, a in ipairs(apps) do                  -- ask once per source, then install them all
+    if not a.repo.official and not a.repo.trusted_once then return confirm_source(a, function() install_all(apps) end) end
+  end
+  batch = { n = #apps, ok = 0 }
+  for _, a in ipairs(apps) do install(a) end
+end
+
 local function progress_text(a)
   local inf = installing[a.id]
   if not inf then return "" end
+  if inf.waiting then return tr("Waiting") end
   if inf.total and inf.total > 0 then return math.floor(100 * inf.done / inf.total) .. "%" end
   return "…"
 end
@@ -405,7 +445,7 @@ local function app_page(a, p)
     local by = (a and a.author) or (p and p.author) or ""
     if by ~= "" then S.text_ellipsis(x, self.y + 100, trf("by %s", by), ui.font(26), W - x - M, ui.DARK) end
     local facts = {}
-    if a then facts[#facts + 1] = a.category end
+    if a then facts[#facts + 1] = tr(a.category) end
     local v = (p and p.version) or (a and a.version)
     if p and a and newer(a.version, p.version) then v = p.version .. " → " .. a.version end
     if v then facts[#facts + 1] = trf("Version %s", v) end
@@ -461,12 +501,23 @@ local function app_page(a, p)
   ui.push_screen(scr)
 end
 
+show_app = function(a) app_page(a, installed()[a.id]) end
+
 -- ---------------------------------------------------------------- lists
 
 local function draw_row(it, x, y, w, h)
   S.fill(x, y, w, h, ui.WHITE)
   local ic = it.app and icon_of(it.app, 88) or (it.pkg and gx.image.icon(it.pkg.id, 88)) or
-             (it.sysupdate and ui.icon("download", 88))
+             nil
+  if it.mark ~= nil then                        -- choosing several
+    local cx, cy = x + M + 20, y + h // 2
+    S.circle(cx, cy, 22, ui.BLACK, 3)
+    if it.mark then
+      S.circle(cx, cy, 22, ui.BLACK)
+      S.line(cx - 10, cy, cx - 3, cy + 8, 5, ui.WHITE); S.line(cx - 3, cy + 8, cx + 11, cy - 8, 5, ui.WHITE)
+    end
+    x, w = x + 64, w - 64
+  end
   if ic then S.image(ic, x + M, y + (h - 88) // 2, ui.BLACK)
   else S.rrect_outline(x + M, y + (h - 88) // 2, 88, 88, 18, 2, ui.LIGHT) end
   local tx = x + M + 88 + 28
@@ -484,17 +535,36 @@ local function draw_row(it, x, y, w, h)
   S.fill(tx, y + h - 1, w - tx - M, 1, ui.LIGHT)
 end
 
+-- search: every word of the query in the name, the description, the author or
+-- the category; names first
+local query = ""
+local chosen                        -- choosing several: id -> true, or nil
+local function score(a)
+  if query == "" then return 1 end
+  local name = (a.name or ""):lower()
+  local all = (name .. " " .. (a.description or "") .. " " .. (a.author or "") .. " " .. a.category .. " " .. a.id):lower()
+  local n = 0
+  for w in query:lower():gmatch("%S+") do
+    if not all:find(w, 1, true) then return nil end
+    if name:find(w, 1, true) == 1 then n = n + 4 elseif name:find(w, 1, true) then n = n + 3 else n = n + 1 end
+  end
+  return n
+end
+
 local function apps_items()
   local inst = installed()
   local items = {}
   for _, a in ipairs(catalog) do
-    if category == "All" or a.category == category then
+    local n = score(a)
+    if n and (category == "All" or a.category == category) then
       local st = app_state(a, inst)
-      items[#items + 1] = { app = a, title = a.name, sub = a.category .. "  ·  " .. (a.description or ""),
+      items[#items + 1] = { app = a, title = a.name, sub = tr(a.category) .. "  ·  " .. (a.description or ""),
         right = st == "get" and tr("Get") or st == "update" and tr("Update") or st == "installing" and progress_text(a) or tr("Open"),
-        filled = st == "update", state = st }
+        filled = st == "update", state = st, n = n }
+      if chosen then items[#items].mark = chosen[a.id] == true end
     end
   end
+  if query ~= "" then table.sort(items, function(x, y) if x.n ~= y.n then return x.n > y.n end return x.title:lower() < y.title:lower() end) end
   return items
 end
 
@@ -513,7 +583,7 @@ local function installed_items()
   return items
 end
 
--- Updates tab: the apps; then a row that opens the system's own update screen
+-- Updates tab: the apps (GlyphexOS itself is updated in Settings > Updates)
 local function update_items()
   local items = {}
   local inst = installed()
@@ -527,11 +597,6 @@ local function update_items()
         right = installing[a.id] and progress_text(a) or tr("Update"), filled = true }
     end
   end
-  local u = gx.update.status()
-  local sys_new = u.state == "available" or u.state == "ready"
-  items[#items + 1] = { title = trf("GlyphexOS %s", (sys_new and (trf("%s is available", u.latest)) or gx.version)),
-                        sub = tr("System updates are done by GlyphexOS itself: Settings > Updates"),
-                        right = tr("Open"), filled = sys_new, sysupdate = true }
   return items
 end
 
@@ -610,18 +675,34 @@ end
 
 -- ---------------------------------------------------------------- the screen
 
-local CATS = { tr("All"), tr("Reading"), tr("Internet"), tr("Writing"), tr("Drawing"), tr("Pictures"), tr("Games"), tr("Tools") }
+-- names for the translators (the catalogue has them in English)
+local _ = { tr("All"), tr("Reading"), tr("Internet"), tr("Writing"), tr("Drawing"), tr("Pictures"), tr("Games"), tr("Tools"), tr("Faith") }
+
+local function choose_category()
+  local count = {}
+  for _, a in ipairs(catalog) do count[a.category] = (count[a.category] or 0) + 1 end
+  local names = {}
+  for c in pairs(count) do names[#names + 1] = c end
+  table.sort(names, function(a, b) return tr(a):lower() < tr(b):lower() end)
+  local opts = { { id = "All", label = tr("All"), sub = trn("%s app", "%s apps", #catalog) } }
+  for _, c in ipairs(names) do opts[#opts + 1] = { id = c, label = tr(c), sub = trn("%s app", "%s apps", count[c]) } end
+  ui.choose{ title = tr("Category"), options = opts, selected = category, on_choose = function(c) category = c; show_tab(1, "full") end }
+end
+
+-- Where each list was left: opening an app and going back shows the same page.
+local page_of = {}
+local function page_key() return tab .. "|" .. (tab == 1 and category .. "|" .. query or "") end
 
 local Tabs = ui.class(ui.View)
-local NAMES = { tr("Apps"), tr("Installed"), tr("Updates") }
+local NAMES = { tr("Apps"), tr("Installed"), tr("Updates"), tr("Sources") }
 function Tabs:draw_self()
   S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
-  local tw = self.w // 3
+  local tw = self.w // 4
   for i, n in ipairs(NAMES) do
     local f = ui.font(28, i == tab)
     local label = n
     if i == 3 then
-      local c = #update_items() - 1          -- the apps (the last row is the system's)
+      local c = #update_items()
       if c > 0 then label = n .. " (" .. c .. ")" end
     end
     S.text((i - 1) * tw + (tw - f:width(label)) // 2, self.y + 22, label, f, i == tab and ui.BLACK or ui.DARK)
@@ -630,8 +711,8 @@ function Tabs:draw_self()
   S.fill(0, self.y + self.h - 2, self.w, 2, ui.LIGHT)
 end
 function Tabs:on_tap(x)
-  local i = math.min(3, x // (self.w // 3) + 1)
-  if i ~= tab then show_tab(i) end
+  local i = math.min(4, x // (self.w // 4) + 1)
+  if i == 4 then sources_screen() elseif i ~= tab then show_tab(i, "text") end
 end
 
 local Empty = ui.class(ui.View)
@@ -647,15 +728,17 @@ end
 
 function refresh_list()
   if not list then return end
+  local want = page_of[page_key()] or list.page       -- a list that is still loading has one page
   list:set_items(current_items())
+  list.page = math.max(1, math.min(want, list:pages()))
   if list.empty then
     local msg
     if tab == 1 and #catalog == 0 then msg = loading and tr("Loading the apps…") or load_error or tr("No apps found.")
-    elseif tab == 1 then msg = trf("No apps in “%s”.", category) end
+    elseif tab == 1 then msg = query ~= "" and trf("Nothing found for “%s”.", query) or trf("No apps in “%s”.", tr(category))
+    elseif tab == 3 then msg = tr("Every app is up to date.") end
     list.empty.text = msg
     list.empty.hidden = not msg or #list.items > 0
   end
-  header.subtitle = loading and tr("Loading…") or (#catalog > 0 and (trf("%s apps", #catalog)) or nil)
   if root and ui.app.root == root then root:draw(); ui.request_refresh("text") end
 end
 
@@ -663,53 +746,107 @@ function show_tab(i, kind)
   tab = i
   local CAT_H = tab == 1 and 84 or 0
   root = ui.View{ x = 0, y = 0, w = W, h = H, bg = ui.WHITE }
-  header = root:add(ui.Header{ title = tr("App Store"), back = false,
-    actions = { { label = tr("Sources"), fn = function() sources_screen() end },
-                { icon = "refresh", fn = function() load_catalog() end } } })
-  tabs = root:add(Tabs{ x = 0, y = 112, w = W, h = 76 })
-  local top = 112 + 76
+  tabs = root:add(Tabs{ x = 0, y = 0, w = W, h = 84 })
+  local top = 84
   if tab == 1 then
-    local Cats = ui.class(ui.View)
-    function Cats:draw_self()
+    local Tools = ui.class(ui.View)
+    function Tools:draw_self()
       S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
       local f = ui.font(24, true)
-      local x = M
       self.rects = {}
-      -- the padding shrinks until every category fits on the row
-      local text, gap = 0, 10
-      for _, c in ipairs(CATS) do text = text + f:width(c) end
-      local pad = math.max(14, math.min(40, (W - 2 * M - text - gap * (#CATS - 1)) // #CATS))
-      for _, c in ipairs(CATS) do
-        local cw = f:width(c) + pad
-        if x + cw > W - M then break end
-        if c == category then S.rrect(x, self.y + 16, cw, 52, 26, ui.BLACK)
-        else S.rrect_outline(x, self.y + 16, cw, 52, 26, 2, ui.BLACK) end
-        S.text(x + pad // 2, self.y + 16 + (52 - f:height()) // 2, c, f, c == category and ui.WHITE or ui.BLACK)
-        self.rects[#self.rects + 1] = { x = x, w = cw, c = c }
-        x = x + cw + gap
+      local x = M
+      local function chip(text, id, on, icon)
+        local w = math.min(self.w // 2, f:width(text) + 44 + (icon and 36 or 0))
+        if on then S.rrect(x, self.y + 14, w, 56, 28, ui.BLACK) else S.rrect_outline(x, self.y + 14, w, 56, 28, 2, ui.BLACK) end
+        local tx = x + 22
+        if icon then
+          local ic = ui.icon(icon, 30)
+          if ic then S.image(ic, tx - 4, self.y + 27, on and ui.WHITE or ui.BLACK) end
+          tx = tx + 36
+        end
+        S.text_ellipsis(tx, self.y + 14 + (56 - f:height()) // 2, text, f, w - (tx - x) - 18, on and ui.WHITE or ui.BLACK)
+        self.rects[#self.rects + 1] = { x = x, w = w, id = id }
+        x = x + w + 14
       end
+      chip(query == "" and tr("Search") or ("“" .. query .. "”  ✕"), "search", query ~= "", "search")
+      chip(category == "All" and tr("Category") or tr(category), "cat", category ~= "All", "tag")
+      ui.draw_icon("refresh", W - M - 64, self.y + 10, 64, 64, 40, loading and ui.GRAY or ui.BLACK)
+      self.rects[#self.rects + 1] = { x = W - M - 64, w = 64, id = "refresh" }
+      chip(chosen and tr("Cancel") or tr("Choose several"), "select", chosen ~= nil, "select")
     end
-    function Cats:on_tap(x)
+    function Tools:on_tap(x)
       for _, r in ipairs(self.rects or {}) do
-        if x >= r.x and x < r.x + r.w then category = r.c; show_tab(1, "text") return end
+        if x >= r.x and x < r.x + r.w then
+          if r.id == "refresh" then load_catalog()
+          elseif r.id == "cat" then choose_category()
+          elseif r.id == "select" then chosen = not chosen and {} or nil; show_tab(1, "text")
+          elseif query ~= "" then query = ""; show_tab(1, "text")
+          else
+            ui.ask_text{ title = tr("Search the App Store"), placeholder = tr("Name or what it does"), done_label = tr("Search"), allow_empty = true,
+              on_done = function(t) query = (t or ""):gsub("^%s+", ""):gsub("%s+$", ""); category = "All"; show_tab(1, "text") end }
+          end
+          return
+        end
       end
     end
-    root:add(Cats{ x = 0, y = top, w = W, h = CAT_H })
+    root:add(Tools{ x = 0, y = top, w = W, h = CAT_H })
   end
   top = top + CAT_H
-  list = root:add(ui.Pager{ x = 0, y = top, w = W, h = H - top, item_h = 140, items = current_items(),
+  local key = page_key()
+  local items = current_items()
+  -- the bar at the bottom: the chosen apps, or "Update all"
+  local bar
+  local function chosen_apps()
+    local t, bytes = {}, 0
+    for _, a in ipairs(catalog) do if chosen and chosen[a.id] then t[#t + 1] = a; bytes = bytes + a.size end end
+    return t, bytes
+  end
+  local function bar_label()
+    if tab == 3 then return trn("Update %s app", "Update all %s apps", #items) end
+    local t, bytes = chosen_apps()
+    return #t == 0 and tr("Tap the apps you want") or trn("Install %s app", "Install %s apps", #t) .. "  ·  " .. ui.size_text(bytes)
+  end
+  local BAR = ((tab == 3 and #items > 1) or (tab == 1 and chosen)) and 130 or 0
+  if BAR > 0 then
+    bar = root:add(ui.Button{ x = M, y = H - 118, w = W - 2 * M, h = 100, style = "filled", label = bar_label() })
+    function bar:on_tap()
+      if tab == 3 then
+        local t = {}
+        for _, it in ipairs(items) do t[#t + 1] = it.app end
+        install_all(t)
+        show_tab(3, "keep")
+        return
+      end
+      local t = chosen_apps()
+      if #t == 0 then return end
+      chosen = nil
+      install_all(t)
+      show_tab(1, "text")
+    end
+  end
+  list = root:add(ui.Pager{ x = 0, y = top, w = W, h = H - top - BAR, item_h = 140, items = items, page = page_of[key],
     draw_item = function(_, it, x, y, w, h)
       if it.system then return end
       draw_row(it, x, y, w, h)
     end,
     on_item = function(_, it)
-      if it.sysupdate then ui.software_update() return end
-
+      if chosen then
+        if it.state ~= "get" and it.state ~= "update" then ui.toast(tr("Already installed"), 1200) return end
+        chosen[it.app.id] = not chosen[it.app.id] or nil
+        it.mark = chosen[it.app.id] == true
+        list:redraw("fast")
+        bar.label = bar_label()
+        bar:redraw("text")
+        return
+      end
       if it.state == "installing" then return end
       if tab == 3 and it.app then install(it.app) return end
       if (it.right == "Update") and it.app and tab ~= 1 then install(it.app) return end
       app_page(it.app, it.pkg)
     end })
+  list.page = math.max(1, math.min(list.page, list:pages()))
+  local flip = list.flip
+  function list:flip(d) local r = flip(self, d); page_of[key] = self.page; return r end
   list.empty = root:add(Empty{ x = 0, y = top, w = W, h = 400, hidden = true })
   refresh_list()
   -- replace the screen in place: "full" only for a new start, else a calm update
@@ -723,6 +860,16 @@ load_repos()
 load_origins()
 show_tab(tab)
 load_catalog(true)
+-- "show <id>": the page of one app (from a notification, the calendar, ...)
+local function open_arg(arg)
+  local id = arg:match("^show%s+(%S+)")
+  if not id then return false end
+  local p = installed()[id]
+  if by_id[id] or p then app_page(by_id[id], p) return true end
+  want_app = id
+  return true
+end
+open_arg(ARG)
 if ARG:match("^whatsnew") then
   -- old (0.8.0) "updated" notifications pointed here
   if not ui.check_whats_new() then ui.whats_new{ to = gx.version, only = true } end
@@ -739,7 +886,10 @@ ui.run{
     if gx.net.online() and #catalog == 0 and not loading then load_catalog(true) end
   end,
   on_resume = function(ev)
-    if (ev.result or ""):match("^launch:updates") then tab = 3 end
-    show_tab(tab, "full")
+    local arg = (ev.result or ""):match("^launch:(.*)$")
+    if arg then while ui.screen_depth() > 0 do ui.pop_screen() end end
+    if arg and arg:match("^updates") then tab = 3 end
+    if ui.screen_depth() == 0 then show_tab(tab, "full") end
+    if arg then open_arg(arg) end
   end,
 }

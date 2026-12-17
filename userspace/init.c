@@ -702,6 +702,7 @@ void system_restart(void)
 #define PENDING_UPDATE  0x8
 static volatile unsigned pending;
 static volatile bool language_changed;
+static bool setup_again;
 static void hook_boot_menu(void) { session_request_boot_menu(); }
 static void hook_touch(void) { pending |= PENDING_TOUCH; }
 static void hook_off(void) { pending |= PENDING_OFF; }
@@ -1502,11 +1503,15 @@ static void session_loop(void)
         if (handle_user_requests()) { restart_home_directly = true; break; }
         if (language_changed) {
             language_changed = false;
-            if (settings_get_int("system.setup_done", 0)) {    /* the setup app changes it itself */
+            if (settings_get_int("system.setup_done", 0) == 0) {       /* the setup: again, in the new language */
+                setup_again = true;
+                runtime_stop_all(5000);
+                break;
+            } else {
                 LOGI("language changed: restarting the home manager");
                 runtime_stop_all(5000);
                 packages_scan();
-                restart_home_directly = true;
+                restart_home_directly = skip_menu_once = true;
                 break;
             }
         }
@@ -1775,6 +1780,11 @@ void init_main(void *arg)
             if (setup && setup->valid && runtime_start_home(setup, err, sizeof(err)) == 0) {
                 LOGI("first start: running the setup");
                 session_loop();
+                while (setup_again) {
+                    setup_again = false;
+                    if (runtime_start_home(setup, err, sizeof(err)) < 0) break;
+                    session_loop();
+                }
                 if (runtime_home_failed()) LOGE("setup stopped with an error: %s", runtime_home_error());
                 packages_scan();               /* the home folder may have a new name */
                 books_scan();

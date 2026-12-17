@@ -472,7 +472,10 @@ bool proc_wait_event(struct gx_proc *p, struct gx_event *ev, int timeout_ms)
             usleep((useconds_t)a * 1000);
             wait_until_ms = t + (uint32_t)a;
         } else if (!strcmp(cmd, "tap") && sscanf(line, "%*s %d %d", &a, &b) == 2) {
-            *ev = (struct gx_event){ .type = GXE_TAP, .x = (int16_t)a, .y = (int16_t)b, .time = t };
+            /* like the device: finger down, up, then the tap */
+            evq[evq_n++] = (struct gx_event){ .type = GXE_UP, .x = (int16_t)a, .y = (int16_t)b, .time = t };
+            evq[evq_n++] = (struct gx_event){ .type = GXE_TAP, .x = (int16_t)a, .y = (int16_t)b, .time = t };
+            *ev = (struct gx_event){ .type = GXE_DOWN, .x = (int16_t)a, .y = (int16_t)b, .time = t };
             return true;
         } else if (!strcmp(cmd, "long") && sscanf(line, "%*s %d %d", &a, &b) == 2) {
             *ev = (struct gx_event){ .type = GXE_LONG_PRESS, .x = (int16_t)a, .y = (int16_t)b, .time = t };
