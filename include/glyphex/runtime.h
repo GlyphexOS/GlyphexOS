@@ -65,6 +65,12 @@ int  runtime_start_home(const struct package *p, char *err, size_t errlen);
 /* Move the calling app (on top) behind the home manager, still running.
  * Launching it again brings it back (resume event key "launch:<arg>"). */
 int  runtime_background(struct gx_proc *p);
+/* Stop an app in the background (1 stopped, 0 not there, -1 still running);
+ * restart background apps whose package has a new version. Both wait for the
+ * session, so never call them from the init task. */
+int  runtime_stop_background(const char *id, const char *why, uint32_t timeout_ms);
+void runtime_packages_changed(void);
+void runtime_packages_changed_later(void);   /* the same from a task of its own */
 void runtime_autostart(void);              /* apps with background = auto (0.9) */
 /* Start an app on top of the stack. */
 int  runtime_launch(const char *id, const char *arg, char *err, size_t errlen);

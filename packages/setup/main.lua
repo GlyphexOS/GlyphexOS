@@ -4,7 +4,8 @@ Setup - the first start of a freshly flashed GlyphexOS (built in).
 The system runs it once, before the home manager, on a card that has never
 been set up (init.c). The pages:
 
-  language   the language of everything that follows
+  language   the language of everything that follows, readable without English;
+             the front light is here too, with pictures instead of words
   light      the front light: on, brightness and colour
   you        your name; your home folder is named after it
   lock       none, a PIN (round number pad) or a password; asked when the
@@ -133,41 +134,85 @@ local function toggle_row(v, y, label, sub, get, set)
   t.on_change = function(_, val) set(val) end
 end
 
+-- The first page is for people who may not read English: the question and the
+-- button are written in the language that is chosen right now, so these texts
+-- are here for every language instead of in the translations.
+local ASK = {
+  en = { "Choose your language", "Continue" }, ar = { "اختر لغتك", "متابعة" }, cs = { "Vyberte jazyk", "Pokračovat" },
+  de = { "Sprache wählen", "Weiter" }, el = { "Επιλέξτε γλώσσα", "Συνέχεια" }, es = { "Elige tu idioma", "Continuar" },
+  fa = { "زبان خود را انتخاب کنید", "ادامه" }, fr = { "Choisissez votre langue", "Continuer" }, he = { "בחרו שפה", "המשך" },
+  hi = { "अपनी भाषा चुनें", "आगे बढ़ें" }, id = { "Pilih bahasa", "Lanjutkan" }, it = { "Scegli la lingua", "Continua" },
+  ja = { "言語を選んでください", "続ける" }, ko = { "언어를 선택하세요", "계속" }, nl = { "Kies je taal", "Doorgaan" },
+  pl = { "Wybierz język", "Dalej" }, pt = { "Escolha o idioma", "Continuar" }, ru = { "Выберите язык", "Продолжить" },
+  sv = { "Välj språk", "Fortsätt" }, th = { "เลือกภาษา", "ดำเนินการต่อ" }, tr = { "Dilinizi seçin", "Devam" },
+  uk = { "Виберіть мову", "Продовжити" }, vi = { "Chọn ngôn ngữ", "Tiếp tục" }, zh = { "选择语言", "继续" },
+}
+local WORDS = "Language · Idioma · Langue · Sprache · Язык · 语言 · 言語 · اللغة · भाषा · 언어"
+
 local function language_page()
-  local v = frame("GlyphexOS", nil)
+  local v = ui.View{ x = 0, y = 0, w = W, h = H, bg = ui.WHITE }
   local cur = gx.i18n.code
+  local picked = cur
   local langs = gx.i18n.languages()
+  local function ask() return ASK[picked] or ASK.en end
+  local Head = ui.class(ui.View)
+  function Head:draw_self()
+    S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+    ui.draw_icon("globe", M, self.y + 18, 104, 104, 96, ui.BLACK)
+    local f = ui.font(48, true)
+    S.text_ellipsis(M + 132, self.y + 14, ask()[1], f, W - 2 * M - 132)
+    S.text_ellipsis(M + 132, self.y + 84, WORDS, ui.font(24), W - 2 * M - 132, ui.DARK)
+  end
+  local head = v:add(Head{ x = 0, y = 40, w = W, h = 150 })
   local cols = 2
   local rows = (#langs + 1) // cols
-  local top, gap = 270, 14
-  local cw = (W - 2 * M - gap) // cols
-  local ch = (H - 48 - 110 - 40 - top) // rows
+  local top, gap = 210, 14
+  local cw, ch = (W - 2 * M - gap) // cols, 72
   local G = ui.class(ui.View)
   local g = v:add(G{ x = M, y = top, w = W - 2 * M, h = rows * ch })
-  local picked = cur
   function G:draw_self()
     S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
     for i, l in ipairs(langs) do
       local x, y = self.x + ((i - 1) // rows) * (cw + gap), self.y + ((i - 1) % rows) * ch
       local on = l.code == picked
-      if on then S.rrect(x, y + 4, cw, ch - 8, 16, ui.BLACK) else S.rrect_outline(x, y + 4, cw, ch - 8, 16, 2, ui.BLACK) end
-      local f = ui.font(28, on)
+      if on then S.rrect(x, y + 3, cw, ch - 6, 16, ui.BLACK) else S.rrect_outline(x, y + 3, cw, ch - 6, 16, 2, ui.BLACK) end
+      local f = ui.font(30, on)
       S.text_ellipsis(x + 26, y + (ch - f:height()) // 2, l.name, f, cw - 52, on and ui.WHITE or ui.BLACK)
     end
   end
-  function G:on_tap(x, y)
-    local i = ((x - self.x) // (cw + gap)) * rows + (y - self.y) // ch + 1
-    if not langs[i] then return end
-    picked = langs[i].code
-    self:draw()
-    S.refresh("fast")
+  -- the front light, with pictures instead of words: off .. a small sun, a slider, a big sun
+  local ly = top + rows * ch + 28
+  local L = gx.light.get()
+  local Suns = ui.class(ui.View)
+  function Suns:draw_self()
+    S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+    ui.draw_icon("sun", M, self.y, 72, 72, 36, ui.BLACK)
+    ui.draw_icon("sun", W - M - 96 - 100, self.y, 72, 72, 60, ui.BLACK)
   end
-  nav(v, "→", function()
+  v:add(Suns{ x = 0, y = ly, w = W, h = 72 })
+  local toggle = v:add(ui.Toggle{ x = W - M - 96, y = ly + 10, value = L.on })
+  local bright = v:add(ui.Slider{ x = M + 80, y = ly, w = W - 2 * M - 96 - 110 - 80, min = 1, max = 100, value = math.max(1, L.brightness or 30) })
+  toggle.on_change = function(_, on) gx.light.set{ on = on } end
+  bright.on_preview = function(_, val) gx.light.preview(val) end
+  bright.on_change = function(_, val) gx.light.set{ brightness = val, on = true }; toggle.value = true; toggle:redraw("fast") end
+  local bh = 110
+  local n = v:add(ui.Button{ x = M, y = H - bh - 40, w = W - 2 * M, h = bh, label = ask()[2], style = "filled", font = ui.font(36, true) })
+  n.on_tap = function()
     if picked == cur then go(1) return end
     gx.fs.mkdir(gx.package.data_dir)
     gx.fs.write(RESUME, tostring(page + 1))
     gx.settings.set("system.language", picked)       -- the system starts the setup again
-  end, false)
+  end
+  function G:on_tap(x, y)
+    local i = ((x - self.x) // (cw + gap)) * rows + (y - self.y) // ch + 1
+    if not langs[i] or langs[i].code == picked then return end
+    picked = langs[i].code
+    self:draw()
+    S.refresh("fast")
+    n.label = ask()[2]
+    head:draw()
+    n:redraw("text")
+  end
   return v
 end
 
@@ -186,7 +231,7 @@ end
 
 local function light_page()
   local v = frame(tr("Welcome to GlyphexOS"),
-    tr("First, the front light. It is on so you can see what you are doing; switch it off if the room is bright. You can change it any time with the sun at the top of the screen."))
+    tr("How bright and how warm should the front light be? Switch it off if the room is bright. You can change it any time with the sun at the top of the screen."))
   local L = gx.light.get()
   local y = 560
   local Row = ui.class(ui.View)

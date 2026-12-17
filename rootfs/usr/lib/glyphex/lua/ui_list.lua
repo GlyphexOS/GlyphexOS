@@ -32,6 +32,16 @@ function Header:init()
   self.h = (h and h > 0) and h or 112
 end
 
+-- The arrow goes back inside the app. On its first screen there is nothing to
+-- go back to: Back in the top bar closes the app, a second arrow below it
+-- would look like a menu one can leave. (A function given as `back` is used:
+-- the screen has something to go back to, like a folder above.)
+function Header:has_back()
+  if self.back == false then return false end
+  if self.back or not ui.topbar or ui.fullscreen then return true end
+  return not ui.is_first_screen(self)
+end
+
 function Header:layout_actions()
   local fa = ui.font(26, true)
   local x = self.w - M
@@ -50,7 +60,7 @@ function Header:draw_self()
   S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
   S.fill(self.x, self.y + self.h - 2, self.w, 2, ui.BLACK)
   local tx = M
-  if self.back ~= false then ui.draw_icon("back", 8, self.y + 14, 92, 84, 52, ui.BLACK); tx = 110 end
+  if self:has_back() then ui.draw_icon("back", 8, self.y + 14, 92, 84, 52, ui.BLACK); tx = 110 end
   local right = self:layout_actions()
   local f = ui.font(self.title_size or 36, true)
   if self.subtitle then
@@ -86,7 +96,7 @@ function Header:on_tap(x, y)
       return
     end
   end
-  if self.back ~= false and x < 320 then
+  if self:has_back() and x < 320 then
     if type(self.back) == "function" then self.back()
     elseif not ui.pop_screen() then ui.exit_app() end      -- the app's first screen: close it
   end
@@ -122,7 +132,7 @@ ui.draw_list_row = draw_row
 
 function ui.list_screen(o)
   local v = ui.View{ x = 0, y = 0, w = W, h = H, bg = ui.WHITE }
-  v.header = v:add(Header{ title = o.title, subtitle = o.subtitle, actions = o.actions, back = o.on_back or nil })
+  v.header = v:add(Header{ title = o.title, subtitle = o.subtitle, actions = o.actions, back = o.on_back })
   local Empty = ui.class(ui.View)
   function Empty:draw_self()
     S.fill(self.x, self.y, self.w, self.h, ui.WHITE)

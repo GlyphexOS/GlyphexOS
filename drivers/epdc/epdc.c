@@ -491,6 +491,20 @@ static int clear_init_locked(void)
     return r;
 }
 
+const uint8_t *epdc_panel_image(void) { return ready ? shadow : NULL; }
+
+int epdc_adopt_image(const uint8_t *img)
+{
+    if (!ready || !shadow) return -1;
+    kmutex_lock(&epdc_lock);
+    volatile uint16_t *wb = (volatile uint16_t *)working_buf;
+    for (size_t i = 0; i < (size_t)EPD_WIDTH * EPD_HEIGHT; i++) wb[i] = (uint16_t)(img[i] & 0xF0);
+    memcpy(shadow, img, (size_t)EPD_WIDTH * EPD_HEIGHT);
+    memcpy(update_buf, img, (size_t)EPD_WIDTH * EPD_HEIGHT);
+    kmutex_unlock(&epdc_lock);
+    return 0;
+}
+
 static bool clip(int *x, int *y, int *w, int *h)
 {
     if (*x < 0) { *w += *x; *x = 0; }

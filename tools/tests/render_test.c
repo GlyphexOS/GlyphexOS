@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdarg.h>
+#include <sys/stat.h>
 
 const char *i18n_tr(const char *t) { return t; }   /* the test is in English */
 int g_log_errors;
@@ -31,6 +32,37 @@ bool powermon_status(struct pm_status *st)
     st->minutes_left = 640; st->charging = getenv("CHARGING") != NULL; st->usb = st->charging;
     return true;
 }
+/* splash.c: the saved picture of the panel */
+static uint8_t file[2 << 20]; static size_t file_len; static uint8_t *panel; static uint8_t adopted[EPD_WIDTH * EPD_HEIGHT];
+const uint8_t *epdc_panel_image(void) { return panel; }
+int epdc_adopt_image(const uint8_t *i) { memcpy(adopted, i, sizeof(adopted)); return 0; }
+long vfs_write_file(const char *p, const void *d, size_t n, bool a) { memcpy(file, d, n); file_len = n; return (long)n; }
+long vfs_read_file(const char *p, void *d, size_t n) { memcpy(d, file, n); return (long)n; }
+int vfs_unlink(const char *p) { file_len = 0; return 0; }
+int vfs_stat(const char *p, struct stat *st) { memset(st, 0, sizeof(*st)); st->st_size = (long)file_len; return file_len ? 0 : -2; }
+
+static int panel_test(void)
+{
+    int bad = 0;
+    size_t n = EPD_WIDTH * EPD_HEIGHT;
+    panel = malloc(n);
+    for (int k = 0; k < 3; k++) {
+        if (k == 0) memcpy(panel, fb_native(), n);
+        else for (size_t i = 0; i < n; i++) panel[i] = (uint8_t)((k == 1 ? (i / 20 * 7919) >> 4 & 15 : rand() >> 5 & 15) * 0x11);
+        panel_state_save();
+        size_t len = file_len;
+        memset(adopted, 1, n);
+        bool ok = panel_state_restore();
+        bool same = !memcmp(adopted, panel, n);
+        /* noise does not fit in one byte per pixel: then nothing is saved and the panel gets cleared */
+        bool good = ok ? same : (k == 2 && !len);
+        printf("%s: panel picture %d: %zu bytes, %s\n", good ? "ok" : "FAIL", k, len, ok ? "adopted" : "cleared instead");
+        if (!good || panel_state_restore()) bad = 1;             /* used once only */
+    }
+    panel_state_save(); if (file_len) { file[file_len / 2] ^= 0x10; if (panel_state_restore()) { printf("FAIL: damaged picture used\n"); bad = 1; } }
+    return bad;
+}
+
 int main(int argc, char **argv)
 {
     fb_init(FB_ROT_CW);
@@ -50,7 +82,11 @@ int main(int argc, char **argv)
     bootscreen_finish(21, 0, 0);
     if (argc > 2 && !strcmp(argv[2], "off"))
         ui_message("Powered off", "GlyphexOS has shut down.", "Press the power button to start.");
-    else
+    else if (argc > 2 && !strcmp(argv[2], "splash")) {
+        splash_draw();
+        splash_progress(60);
+        if (panel_test()) return 1;
+    } else
         bootscreen_draw_all();
     FILE *f = fopen(argv[1], "wb");
     int w = fb_width(), h = fb_height();

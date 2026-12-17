@@ -48,7 +48,6 @@ local tab = ARG:match("^updates") and 3 or ARG:match("^installed") and 2 or ARG:
 local API = gx.api or 2
 local category = "All"
 local jobs = {}                  -- net job id -> function(status)
-local installing = {}            -- app id -> { job = id, done, total }
 local root, tabs, list
 local show_tab, refresh_list, sources_screen   -- forward
 
@@ -208,10 +207,11 @@ end
 
 local function newer(a, b) return gx.update.compare(a or "0", b or "0") > 0 end
 
+local is_installing               -- fn(id), set below
 local function app_state(a, inst)
   inst = inst or installed()
   local p = inst[a.id]
-  if installing[a.id] then return "installing" end
+  if is_installing(a.id) then return "installing" end
   if not p then return "get" end
   -- updates only from the source the app came from (or the official one)
   local from = origins[a.id] or OFFICIAL
@@ -302,112 +302,312 @@ local function icon_of(a, size)
 end
 
 -- ---------------------------------------------------------------- installing
+--
+-- Q is everything the user asked for since the queue was last empty: one app
+-- or forty. One is downloaded at a time. Its screen (installs_screen) shows
+-- every app with its state; the lists show a line at the bottom while it runs.
+-- There is one message at the end, not one per app.
 
-local running_job, queue, batch = nil, {}, nil
+local Q = { items = {}, running = nil }
+local in_background = false
+local installs_view                  -- the open progress screen
+local page_view                      -- the open app page: { id = , update = fn() }
+local strip                          -- the line at the bottom of the lists
 
-local function finish_install(a, ok, err)
-  installing[a.id] = nil
-  if ok then
-    gx.packages.rescan()
-    for key in pairs(icon_cache) do if key:find(a.id, 1, true) == 1 then icon_cache[key] = nil end end
-    if batch then batch.ok = batch.ok + 1 end
-    if not batch or batch.n == 1 then ui.toast(trf("%s is installed", a.name), 2500) end
-  else
-    ui.dialog{ title = trf("Could not install %s", a.name), text = tostring(err), buttons = { { label = tr("OK") } } }
+local function q_find(id)
+  for i = #Q.items, 1, -1 do if Q.items[i].a.id == id then return Q.items[i] end end
+end
+local function q_open(it) return it.state == "waiting" or it.state == "loading" end
+local function q_active() return Q.running ~= nil end
+function is_installing(id) local it = q_find(id) return it ~= nil and q_open(it) end
+local function q_counts()
+  local c = { total = #Q.items, done = 0, failed = 0, stopped = 0, left = 0, bytes = 0, size = 0 }
+  for _, it in ipairs(Q.items) do
+    local size = math.max(it.total or 0, it.a.size or 0, 1)
+    c.size = c.size + size
+    if it.state == "done" then c.done = c.done + 1; c.bytes = c.bytes + size
+    elseif it.state == "failed" then c.failed = c.failed + 1
+    elseif it.state == "stopped" then c.stopped = c.stopped + 1
+    else c.left = c.left + 1; c.bytes = c.bytes + math.min(size, it.got or 0) end
   end
-  if root and ui.screen_depth() == 0 then show_tab(tab, "keep") end
+  return c
+end
+local function item_pct(it) return math.floor(100 * math.min(1, (it.got or 0) / math.max(it.total or 0, it.a.size or 0, 1))) end
+
+local function progress_text(a)
+  local it = q_find(a.id)
+  if not it or not q_open(it) then return "" end
+  return it.state == "waiting" and tr("Waiting") or item_pct(it) .. "%"
 end
 
-local install
+local function q_changed(what)           -- "tick": only numbers moved; "state": an app began or ended
+  if in_background then return end
+  if installs_view then installs_view:update(what) return end
+  if page_view then page_view.update(what) return end
+  if ui.screen_depth() > 0 or not root then return end
+  if what == "state" then show_tab(tab, "keep")
+  elseif strip then
+    strip:redraw("text")
+    for _, it in ipairs(list and list.items or {}) do
+      if it.app and it.state == "installing" then it.right = progress_text(it.app) end
+    end
+    list:redraw("text")
+  end
+end
+
+local function names_of(state, max)
+  local t = {}
+  for _, it in ipairs(Q.items) do if it.state == state then t[#t + 1] = it.a.name end end
+  if #t > max then return table.concat(t, ", ", 1, max) .. "…" end
+  return table.concat(t, ", ")
+end
+
+local function q_finished()
+  if Q.timer then ui.cancel(Q.timer); Q.timer = nil end
+  local c = q_counts()
+  if in_background then                  -- nobody saw it: one notification for all of them, then close
+    local title = c.done == 0 and tr("The apps could not be installed") or
+                  c.done == 1 and trf("%s is installed", names_of("done", 1)) or trn("%s app installed", "%s apps installed", c.done)
+    local body = c.done > 1 and names_of("done", 8) or ""
+    if c.failed > 0 then body = body .. (body ~= "" and ". " or "") .. trf("Not installed: %s", names_of("failed", 4)) end
+    if c.done + c.failed > 0 then gx.notify.send{ title = title, body = body, action = "app:org.glyphex.store installed" } end
+    gx.exit()
+    return
+  end
+  if not installs_view and c.total > 0 then
+    if c.failed > 0 then ui.toast(trf("Not installed: %s", names_of("failed", 4)), 4000)
+    elseif c.done == 0 then                                -- the user stopped it: no message
+    elseif c.total == 1 then ui.toast(trf("%s is installed", Q.items[1].a.name), 2500)
+    else ui.toast(trn("%s app installed", "%s apps installed", c.done), 2500) end
+  end
+  q_changed("state")
+end
+
+local function q_next()
+  if Q.running then return end
+  local it
+  for _, x in ipairs(Q.items) do if x.state == "waiting" then it = x break end end
+  if not it then q_finished() return end
+  it.state, it.got, it.total = "loading", 0, it.a.size
+  Q.running = it
+  local a = it.a
+  local was = installed()[a.id]
+  it.from = was and was.version or nil
+  it.job = fetch(a.repo.url .. a.file, { to = APPS .. "/" .. a.id .. ".gxa", sha256 = a.sha256 }, function(st)
+    it.job = nil
+    Q.running = nil
+    if st.state == "done" then
+      save_origin(a.id, a.repo.url)
+      gx.packages.rescan()               -- a copy that runs in the background starts again with the new version
+      for key in pairs(icon_cache) do if key:find(a.id, 1, true) == 1 then icon_cache[key] = nil end end
+      it.state = "done"
+    elseif it.state ~= "stopped" then
+      it.state, it.err = "failed", st.error or tr("the download failed")
+    end
+    q_changed("state")
+    q_next()
+  end)
+  if not it.job and it.state == "loading" and Q.running == it then       -- it did not even begin
+    Q.running = nil
+    it.state, it.err = "failed", it.err or tr("the download failed")
+    q_next()
+    return
+  end
+  if not Q.timer then
+    Q.timer = ui.every(1000, function()
+      local r = Q.running
+      local st = r and r.job and gx.net.status(r.job)
+      if not st then return end
+      local before = item_pct(r)
+      r.got = st.done
+      if st.total > 0 then r.total = st.total end
+      if item_pct(r) ~= before then q_changed("tick") end
+    end)
+  end
+  q_changed("state")
+end
+
+local function q_stop(it)                -- one app, or everything that is left
+  for _, x in ipairs(Q.items) do
+    if (it == nil or x == it) and q_open(x) then
+      local job = x.job
+      x.state = "stopped"
+      if job then gx.net.cancel(job) end
+    end
+  end
+  q_changed("state")
+end
+
+local function too_new(a) return a.api > API or (a.min_system and a.min_system ~= "" and gx.update.compare(gx.version, a.min_system) < 0) end
+
 local function confirm_source(a, go)
-  if a.repo.official or a.repo.trusted_once then return go() end
   ui.dialog{ title = trf("Install from “%s”?", a.repo.name),
     text = trf("%s comes from a source you added (%s), not from GlyphexOS. Apps run with the same rights as the built-in ones: only install apps from people you trust.", a.name, a.repo.url),
     buttons = { { label = tr("Cancel") }, { label = tr("Install"), on_tap = function() a.repo.trusted_once = true; go() end } } }
 end
 
-install = function(a, on_done)
-  if not a.repo.official and not a.repo.trusted_once then
-    return confirm_source(a, function() install(a, on_done) end)
-  end
-  if installing[a.id] then return end
+local installs_screen                    -- below
+
+--- Install or update apps, one after the other. Returns true when it began.
+local function install(apps)
+  if #apps == 0 then return end
   if not gx.net.online() then ui.toast(tr("Connect to Wi-Fi first"), 2500) return end
-  if a.api > API or (a.min_system and a.min_system ~= "" and gx.update.compare(gx.version, a.min_system) < 0) then
+  for _, a in ipairs(apps) do            -- ask once per source, then install them all
+    if not a.repo.official and not a.repo.trusted_once then confirm_source(a, function() install(apps) end) return end
+  end
+  if #apps == 1 and too_new(apps[1]) then
+    local a = apps[1]
     ui.dialog{ title = a.name, text = trf("This version of %s needs GlyphexOS %s or newer. Update GlyphexOS first (Settings > Updates).", a.name, ((a.min_system and a.min_system ~= "") and a.min_system or (trf("with API level %s", a.api)))), buttons = { { label = tr("OK") } } }
     return
   end
-  -- apps it needs (requires = id, id): installed first
+  if not q_active() then Q.items = {} end                 -- a new round
   local inst = installed()
-  for id in (a.requires or ""):gmatch("[^,%s]+") do
-    local dep = by_id[id]
-    if not inst[id] and dep and not installing[id] then
-      ui.toast(trf("%s needs %s: installing it too", a.name, dep.name), 2500)
-      install(dep)
+  local function add(a, for_app)
+    local have = q_find(a.id)
+    if have and q_open(have) then return end
+    if too_new(a) then
+      Q.items[#Q.items + 1] = { a = a, state = "failed", err = tr("needs a newer GlyphexOS") }
+      return
     end
+    for id in (a.requires or ""):gmatch("[^,%s]+") do     -- apps it needs, first
+      local dep = by_id[id]
+      if dep and dep ~= a and not inst[id] then add(dep, a.name) end
+    end
+    Q.items[#Q.items + 1] = { a = a, state = "waiting", for_app = for_app }
   end
-  -- one download at a time: the others wait their turn
-  if running_job then
-    installing[a.id] = { done = 0, total = a.size, waiting = true }
-    queue[#queue + 1] = { a = a, on_done = on_done }
-    if list then list:redraw("text") end
-    return
+  for _, a in ipairs(apps) do add(a) end
+  q_next()
+  return true
+end
+
+-- The progress screen: a bar for all of them, and one row per app.
+function installs_screen()
+  if installs_view then return end
+  local scr = ui.View{ x = 0, y = 0, w = W, h = H, bg = ui.WHITE }
+  local header = scr:add(ui.Header{ title = "", subtitle = "", back = function()
+    installs_view = nil
+    ui.pop_screen()
+    show_tab(tab, "keep")
+  end })
+  local Total = ui.class(ui.View)
+  function Total:draw_self()
+    S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+    local c = q_counts()
+    local frac = c.bytes / math.max(1, c.size)
+    local f = ui.font(34, true)
+    local t = math.floor(frac * 100 + 0.5) .. "%"
+    local bw = self.w - 2 * M - f:width("100%") - 24
+    local by = self.y + 34
+    S.rrect_outline(M, by, bw, 28, 14, 2, ui.BLACK)
+    if frac > 0 then S.rrect(M, by, math.max(28, math.floor(bw * frac)), 28, 14, ui.BLACK) end
+    S.text(self.w - M - f:width(t), by + 14 - f:height() // 2, t, f)
+    S.fill(0, self.y + self.h - 2, self.w, 2, ui.LIGHT)
   end
-  local was = inst[a.id]
-  local dest = APPS .. "/" .. a.id .. ".gxa"
-  local job = fetch(a.repo.url .. a.file, { to = dest, sha256 = a.sha256 }, function(st)
-    if st.state == "done" then
-      save_origin(a.id, a.repo.url)
-      -- an update: say what is new (the notification stays in the list)
-      if was and not was.system and gx.notify and gx.notify.send then
-        gx.notify.send{ title = trf("%s was updated to %s", a.name, a.version),
-                        body = (a.changes and a.changes ~= "") and a.changes or (trf("From version %s.", was.version)),
-                        action = "app:" .. a.id }
+  local total = scr:add(Total{ x = 0, y = 112, w = W, h = 96 })
+  local TOP, FOOT, RH = 208, 150, 128
+  local function state_text(it)
+    if it.state == "waiting" then return it.for_app and trf("Waiting  ·  needed by %s", it.for_app) or tr("Waiting") end
+    if it.state == "loading" then
+      return trf("Downloading  ·  %s of %s", ui.size_text(it.got or 0), ui.size_text(math.max(it.total or 0, it.a.size)))
+    end
+    if it.state == "done" then return it.from and trf("Updated from %s to %s", it.from, it.a.version) or trf("Installed  ·  version %s", it.a.version) end
+    if it.state == "stopped" then return tr("Stopped") end
+    return trf("Not installed: %s", tostring(it.err))
+  end
+  local rows = scr:add(ui.Pager{ x = 0, y = TOP, w = W, h = H - TOP - FOOT, item_h = RH, items = Q.items,
+    draw_item = function(_, it, x, y, w, h)
+      S.fill(x, y, w, h, ui.WHITE)
+      local ic = icon_of(it.a, 80)
+      if ic then S.image(ic, M, y + (h - 80) // 2, ui.BLACK) else S.rrect_outline(M, y + (h - 80) // 2, 80, 80, 16, 2, ui.LIGHT) end
+      local tx, tw = M + 106, w - 2 * M - 106 - 90
+      local f, fs = ui.font(30, it.state == "loading"), ui.font(22)
+      S.text_ellipsis(tx, y + 18, it.a.name, f, tw)
+      S.text_ellipsis(tx, y + 60, state_text(it), fs, tw, it.state == "failed" and ui.BLACK or ui.DARK)
+      local cx, cy = w - M - 26, y + h // 2
+      if it.state == "done" then
+        S.circle(cx, cy, 24, ui.BLACK)
+        S.line(cx - 11, cy, cx - 3, cy + 9, 5, ui.WHITE); S.line(cx - 3, cy + 9, cx + 12, cy - 9, 5, ui.WHITE)
+      elseif it.state == "failed" then
+        S.circle(cx, cy, 24, ui.BLACK, 3)
+        S.fill(cx - 2, cy - 13, 5, 17, ui.BLACK); S.fill(cx - 2, cy + 9, 5, 5, ui.BLACK)
+      elseif it.state == "loading" then
+        local t = item_pct(it) .. "%"
+        local fb = ui.font(26, true)
+        S.text(w - M - fb:width(t), cy - fb:height() // 2, t, fb)
+        S.rrect(tx, y + 96, tw, 10, 5, ui.LIGHT)
+        if (it.got or 0) > 0 then S.rrect(tx, y + 96, math.max(10, tw * item_pct(it) // 100), 10, 5, ui.BLACK) end
+      elseif it.state == "waiting" then
+        ui.draw_icon("close", cx - 30, cy - 30, 60, 60, 36, ui.GRAY)
       end
+      S.fill(tx, y + h - 1, w - tx - M, 1, ui.LIGHT)
+    end })
+  local tap = rows.on_tap
+  function rows:on_tap(x, y) self.tap_x = x; return tap(self, x, y) end
+  function rows.on_item(p, it)
+    if it.state == "waiting" and (p.tap_x or 0) > W - M - 90 then q_stop(it) return end
+    if it.state == "done" and it.a.changes and it.a.changes ~= "" then
+      ui.dialog{ title = trf("What's new in %s", it.a.version), text = it.a.changes, buttons = { { label = tr("Close") },
+        { label = tr("Open"), on_tap = function() ui.launch(it.a.id) end } } }
+    elseif it.state == "failed" then
+      ui.dialog{ title = trf("Could not install %s", it.a.name), text = tostring(it.err), buttons = { { label = tr("OK") } } }
     end
-    running_job = nil
-    finish_install(a, st.state == "done", st.error)
-    if on_done then on_done(st.state == "done") end
-    local nxt = table.remove(queue, 1)
-    if nxt then
-      installing[nxt.a.id] = nil
-      install(nxt.a, nxt.on_done)
-    elseif batch and batch.n > 1 then
-      ui.toast(trn("%s app installed", "%s apps installed", batch.ok), 2500)
-      batch = nil
-    end
-  end)
-  if not job then return end
-  running_job = job
-  installing[a.id] = { job = job, done = 0, total = a.size }
-  local t
-  t = ui.every(800, function()
-    local inf = installing[a.id]
-    if not inf then ui.cancel(t) return end
-    local st = gx.net.status(inf.job)
-    if st then inf.done = st.done; inf.total = st.total > 0 and st.total or a.size end
-    if list then list:redraw("fast") end
-  end)
-  if list then list:redraw("text") end
-end
-
---- Install several apps, one after the other.
-local install_all
-install_all = function(apps)
-  if #apps == 0 then return end
-  if not gx.net.online() then ui.toast(tr("Connect to Wi-Fi first"), 2500) return end
-  for _, a in ipairs(apps) do                  -- ask once per source, then install them all
-    if not a.repo.official and not a.repo.trusted_once then return confirm_source(a, function() install_all(apps) end) end
   end
-  batch = { n = #apps, ok = 0 }
-  for _, a in ipairs(apps) do install(a) end
+  local bw = (W - 2 * M - 24) // 2
+  local left = scr:add(ui.Button{ x = M, y = H - 128, w = bw, h = 104, label = "" })
+  local right = scr:add(ui.Button{ x = W - M - bw, y = H - 128, w = bw, h = 104, label = "", style = "filled" })
+  function left:on_tap()
+    if q_active() then q_stop() return end
+    local again = {}
+    for _, it in ipairs(Q.items) do if it.state == "failed" or it.state == "stopped" then again[#again + 1] = it.a end end
+    install(again)
+    rows:set_items(Q.items)
+    scr:update("state")
+  end
+  function right:on_tap() header.back() end
+  local last_running
+  function scr:update(what)
+    local c = q_counts()
+    local at = math.min(c.total, c.total - c.left + 1)
+    if q_active() then
+      header.title = c.total == 1 and trf("Installing %s", Q.items[1].a.name) or trf("Installing %s of %s", at, c.total)
+      header.subtitle = trf("%s of %s", ui.size_text(c.bytes), ui.size_text(c.size))
+    else
+      header.title = c.failed > 0 and trn("%s app was not installed", "%s apps were not installed", c.failed) or
+                     c.stopped > 0 and tr("Stopped") or tr("All done")
+      header.subtitle = trn("%s app installed", "%s apps installed", c.done)
+    end
+    left.hidden = not q_active() and c.failed + c.stopped == 0
+    left.label = q_active() and (c.left > 1 and tr("Stop all") or tr("Stop")) or tr("Try again")
+    right.label = q_active() and tr("Hide") or tr("Done")
+    -- keep the app that is loading in sight
+    if Q.running and Q.running ~= last_running then
+      last_running = Q.running
+      for i, it in ipairs(Q.items) do if it == Q.running then rows.page = (i - 1) // rows:per_page() + 1 end end
+    end
+    if ui.is_covered(scr) then return end
+    if what == "tick" then header:redraw("text"); total:redraw("text"); rows:redraw("text")
+    else scr:redraw("text") end
+  end
+  installs_view = scr
+  scr:update("tick")
+  ui.push_screen(scr)
 end
 
-local function progress_text(a)
-  local inf = installing[a.id]
-  if not inf then return "" end
-  if inf.waiting then return tr("Waiting") end
-  if inf.total and inf.total > 0 then return math.floor(100 * inf.done / inf.total) .. "%" end
-  return "…"
+--- Start installing and show how it goes.
+local function install_and_show(apps)
+  if install(apps) then installs_screen() end
+end
+
+-- Back in the top bar while apps are being installed: go on in the background
+-- and say it once when everything is there.
+ui.on_exit = function()
+  if not q_active() then return end
+  in_background = true
+  if gx.system.background() then return false end
+  in_background = false
+  ui.dialog{ title = tr("Apps are being installed"), text = tr("Too many apps run in the background for the App Store to go on there. Closing it now stops the installation."),
+    buttons = { { label = tr("Stay here"), }, { label = tr("Stop and close"), on_tap = function() q_stop(); gx.exit() end } } }
+  return false
 end
 
 local function remove(p)
@@ -418,23 +618,52 @@ local function remove(p)
       { label = tr("Delete all"), on_tap = function()
           local ok, err = gx.packages.uninstall(p.id, true)
           if ok then ui.toast(trf("%s and its data were removed", p.name), 2500) else ui.toast(tostring(err), 3000) end
-          ui.pop_screen(); show_tab(tab)
+          page_view = nil; ui.pop_screen(); show_tab(tab)
         end },
       { label = tr("Remove app"), on_tap = function()
           local ok, err = gx.packages.uninstall(p.id, false)
           if ok then ui.toast(trf("%s was removed", p.name), 2500) else ui.toast(tostring(err), 3000) end
-          ui.pop_screen(); show_tab(tab)
+          page_view = nil; ui.pop_screen(); show_tab(tab)
         end },
     } }
 end
 
 -- ---------------------------------------------------------------- app page
 
-local function app_page(a, p)
+--- What changed in every version (the app's CHANGELOG.md in the catalogue).
+local function history(a)
+  local t = ui.toast(tr("Loading…"), 20000)
+  fetch(a.repo.url .. a.changelog, { max = 262144 }, function(st)
+    ui.close_overlay(t)
+    if st.state ~= "done" or not st.body then ui.toast(trf("Could not load it: %s", st.error or "?"), 3000) return end
+    local items, cur = {}, nil
+    for line in st.body:gmatch("[^\r\n]+") do
+      local v = line:match("^##%s+(.+)$")
+      if v then cur = { title = (v:gsub("[%[%]]", "")), text = {} }; items[#items + 1] = cur
+      elseif cur and line:match("^[%-%*]%s") then cur.text[#cur.text + 1] = "•  " .. line:sub(3)
+      elseif cur and line:match("^%s+%S") and #cur.text > 0 then cur.text[#cur.text] = cur.text[#cur.text] .. " " .. line:gsub("^%s+", "")
+      elseif cur and not line:match("^#") then cur.text[#cur.text + 1] = line end
+    end
+    local f, ft = ui.font(26), ui.font(30, true)
+    local p = installed()[a.id]
+    local blocks = {}
+    for i, e in ipairs(items) do
+      local v = e.title:match("^(%S+)")
+      blocks[#blocks + 1] = { text = e.title .. (p and p.version == v and ("  ·  " .. tr("installed")) or ""), font = ft, before = i > 1 and 30 or 0, after = 8, keep = true }
+      for _, x in ipairs(e.text) do blocks[#blocks + 1] = { text = x, font = f, after = 6 } end
+    end
+    if #blocks == 0 then blocks[1] = { text = tr("Nothing is written here yet."), font = f } end
+    local flow = require("flow")
+    flow.screen{ title = a.name, subtitle = tr("What changed"), blocks = blocks }
+  end)
+end
+
+local app_page
+function app_page(a, p)
   -- a: catalogue entry (or nil for apps that are not in it), p: installed package (or nil)
   local name = (a and a.name) or (p and p.name) or "?"
   local scr = ui.View{ x = 0, y = 0, w = W, h = H, bg = ui.WHITE }
-  scr:add(ui.Header{ title = name, back = function() ui.pop_screen(); show_tab(tab, "keep") end })
+  scr:add(ui.Header{ title = name, back = function() page_view = nil; ui.pop_screen(); show_tab(tab, "keep") end })
   local Body = ui.class(ui.View)
   function Body:draw_self()
     S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
@@ -453,7 +682,7 @@ local function app_page(a, p)
     if size and size > 0 then facts[#facts + 1] = ui.size_text(size) end
     if a then
       S.text_ellipsis(x, self.y + 186, trf("From %s", (a.repo.official and "GlyphexOS" or (trf("“%s” (not from GlyphexOS)", a.repo.name)))),
-                      ui.font(22), W - x - M, ui.DARK)
+                      ui.font(22), W - x - M - (a.changelog and 320 or 0), ui.DARK)
     end
     S.text_ellipsis(x, self.y + 146, table.concat(facts, "  ·  "), ui.font(24), W - x - M, ui.DARK)
     local desc = (a and a.description) or (p and p.description) or ""
@@ -484,20 +713,39 @@ local function app_page(a, p)
   local inst = installed()
   p = p or (a and inst[a.id])
   local state = a and app_state(a, inst) or "open"
-  local main = scr:add(ui.Button{ x = W - M - bw, y = by, w = bw, h = 110, style = "filled",
-    label = state == "get" and (trf("Get  ·  %s", ui.size_text(a.size))) or state == "update" and tr("Update") or
-            state == "installing" and tr("Installing…") or tr("Open") })
+  local main = scr:add(ui.Button{ x = W - M - bw, y = by, w = bw, h = 110, style = "filled", label = "" })
+  local function label()
+    state = a and app_state(a) or "open"
+    local it = a and q_find(a.id)
+    main.label = state == "get" and (trf("Get  ·  %s", ui.size_text(a.size))) or state == "update" and tr("Update") or
+                 state == "installing" and (it.state == "waiting" and tr("Waiting…") or trf("Installing… %s%%", item_pct(it))) or tr("Open")
+    main.style = state == "installing" and "outline" or "filled"
+  end
+  label()
   main.on_tap = function()
-    if state == "open" and p then ui.launch(p.id)
-    elseif state == "get" or state == "update" then
-      install(a, function(ok) if ok then ui.pop_screen(); app_page(a, installed()[a.id]) end end)
-      if installing[a.id] then main.label = tr("Installing…"); main:redraw("text") end
-    end
+    if state == "open" and (p or installed()[a.id]) then ui.launch(p and p.id or a.id)
+    elseif state == "installing" then page_view = nil; ui.pop_screen(); installs_screen()
+    elseif install({ a }) then label(); main:redraw("text") end
   end
   if p and not p.system then
     local rm = scr:add(ui.Button{ x = M, y = by, w = bw, h = 110, label = tr("Remove") })
     rm.on_tap = function() remove(p) end
   end
+  if a and a.changelog then
+    local all = scr:add(ui.Button{ x = W - M - 300, y = 112 + 186, w = 300, h = 56, style = "outline", radius = 28, font = ui.font(22, true), label = tr("All versions") })
+    all.on_tap = function() history(a) end
+  end
+  page_view = { id = a and a.id or p.id, update = function(what)
+    local before = state
+    label()
+    if state == before then
+      if state == "installing" then main:redraw("text") end
+    elseif what == "state" and before == "installing" then     -- installed: the page with its new state
+      page_view = nil
+      ui.pop_screen()
+      app_page(a, installed()[a.id])
+    else main:redraw("text") end
+  end }
   ui.push_screen(scr)
 end
 
@@ -570,13 +818,15 @@ end
 
 local function installed_items()
   local items = {}
+  local inst = installed()
   for _, p in ipairs(gx.packages.list()) do
     if (p.type == "app" or p.type == "files") and p.id ~= gx.package.id and p.id ~= "org.glyphex.setup" then
       local a = by_id[p.id]
-      local upd = a and app_state(a) == "update"
+      local st = a and app_state(a, inst) or "open"
+      local upd = st == "update"
       items[#items + 1] = { pkg = p, app = a, title = p.name,
         sub = (p.system and tr("Built in") or (trf("Version %s", p.version))) .. (upd and (trf("  ·  %s available", a.version)) or ""),
-        right = upd and tr("Update") or tr("Open"), filled = upd }
+        right = st == "installing" and progress_text(a) or upd and tr("Update") or tr("Open"), filled = upd, state = st }
     end
   end
   table.sort(items, function(x, y) return x.title:lower() < y.title:lower() end)
@@ -589,12 +839,13 @@ local function update_items()
   local inst = installed()
   for _, a in ipairs(catalog) do
     local p = inst[a.id]
-    if p and app_state(a, inst) == "update" then
-      local needs = a.api > API or (a.min_system and a.min_system ~= "" and gx.update.compare(gx.version, a.min_system) < 0)
+    local st = p and app_state(a, inst)
+    if st == "update" or (st == "installing" and newer(a.version, p.version)) then
+      local needs = too_new(a)
       items[#items + 1] = { app = a, pkg = p, title = a.name,
         sub = p.version .. " → " .. a.version .. "  ·  " .. (needs and tr("needs a newer GlyphexOS") or
               ((a.changes and a.changes ~= "") and a.changes or ui.size_text(a.size))),
-        right = installing[a.id] and progress_text(a) or tr("Update"), filled = true }
+        right = st == "installing" and progress_text(a) or tr("Update"), filled = st ~= "installing", state = st }
     end
   end
   return items
@@ -739,7 +990,11 @@ function refresh_list()
     list.empty.text = msg
     list.empty.hidden = not msg or #list.items > 0
   end
-  if root and ui.app.root == root then root:draw(); ui.request_refresh("text") end
+  if not root or ui.app.root ~= root then return end
+  -- "Update all" appears when there is something to update (the catalogue came after the tab)
+  if tab == 3 and not q_active() and (root.bar ~= nil) ~= (#list.items > 1) then show_tab(3, "text") return end
+  root:draw()
+  ui.request_refresh("text")
 end
 
 function show_tab(i, kind)
@@ -806,22 +1061,42 @@ function show_tab(i, kind)
     local t, bytes = chosen_apps()
     return #t == 0 and tr("Tap the apps you want") or trn("Install %s app", "Install %s apps", #t) .. "  ·  " .. ui.size_text(bytes)
   end
-  local BAR = ((tab == 3 and #items > 1) or (tab == 1 and chosen)) and 130 or 0
-  if BAR > 0 then
+  local BAR = (q_active() or (tab == 3 and #items > 1) or (tab == 1 and chosen)) and 130 or 0
+  strip = nil
+  if q_active() then
+    -- what is being installed right now; a tap shows all of it
+    local Strip = ui.class(ui.View)
+    function Strip:draw_self()
+      S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+      S.rrect(M, self.y + 12, self.w - 2 * M, 100, 22, ui.BLACK)
+      local it, c = Q.running, q_counts()
+      if not it then return end
+      local f, fs = ui.font(26, true), ui.font(22)
+      local pct = math.floor(100 * c.bytes / math.max(1, c.size) + 0.5) .. "%"
+      S.text(self.w - M - 30 - f:width(pct), self.y + 26, pct, f, ui.WHITE)
+      S.text_ellipsis(M + 30, self.y + 26, c.total > 1 and trf("Installing %s  ·  %s of %s", it.a.name, c.total - c.left + 1, c.total) or
+                      trf("Installing %s", it.a.name), f, self.w - 2 * M - 90 - f:width(pct), ui.WHITE)
+      local bw = self.w - 2 * M - 60
+      S.rrect_outline(M + 30, self.y + 78, bw, 16, 8, 2, ui.WHITE)
+      S.rrect(M + 30, self.y + 78, math.max(16, math.floor(bw * c.bytes / math.max(1, c.size))), 16, 8, ui.WHITE)
+    end
+    function Strip:on_tap() installs_screen() end
+    strip = root:add(Strip{ x = 0, y = H - BAR, w = W, h = BAR })
+  elseif BAR > 0 then
+    root.bar = true
     bar = root:add(ui.Button{ x = M, y = H - 118, w = W - 2 * M, h = 100, style = "filled", label = bar_label() })
     function bar:on_tap()
       if tab == 3 then
         local t = {}
-        for _, it in ipairs(items) do t[#t + 1] = it.app end
-        install_all(t)
-        show_tab(3, "keep")
+        for _, it in ipairs(items) do if not too_new(it.app) then t[#t + 1] = it.app end end
+        if #t == 0 then ui.toast(tr("These updates need a newer GlyphexOS (Settings > Updates)."), 3500) return end
+        install_and_show(t)
         return
       end
       local t = chosen_apps()
       if #t == 0 then return end
       chosen = nil
-      install_all(t)
-      show_tab(1, "text")
+      install_and_show(t)
     end
   end
   list = root:add(ui.Pager{ x = 0, y = top, w = W, h = H - top - BAR, item_h = 140, items = items, page = page_of[key],
@@ -839,12 +1114,17 @@ function show_tab(i, kind)
         bar:redraw("text")
         return
       end
-      if it.state == "installing" then return end
-      if tab == 3 and it.app then install(it.app) return end
-      if (it.right == "Update") and it.app and tab ~= 1 then install(it.app) return end
+      if it.state == "installing" then installs_screen() return end
+      -- the button at the right does what it says, the rest of the row opens the app's page
+      if (list.tap_x or 0) > W - M - 190 then
+        if it.state == "get" or it.state == "update" then install({ it.app }) return end
+        if it.state == "open" then ui.launch(it.pkg and it.pkg.id or it.app.id) return end
+      end
       app_page(it.app, it.pkg)
     end })
   list.page = math.max(1, math.min(list.page, list:pages()))
+  local row_tap = list.on_tap
+  function list:on_tap(x, y) self.tap_x = x; return row_tap(self, x, y) end
   local flip = list.flip
   function list:flip(d) local r = flip(self, d); page_of[key] = self.page; return r end
   list.empty = root:add(Empty{ x = 0, y = top, w = W, h = 400, hidden = true })
@@ -880,14 +1160,21 @@ ui.run{
   on_setting = function(ev)
     if ev.key == "system.update" and ui.screen_depth() == 0 then show_tab(tab, "keep") end
   end,
-  on_packages = function() if ui.screen_depth() == 0 then show_tab(tab, "keep") end end,
+  on_packages = function() if ui.screen_depth() == 0 and not q_active() then show_tab(tab, "keep") end end,
   on_wifi = function(ev)
     ui.wifi_event(ev.what)
     if gx.net.online() and #catalog == 0 and not loading then load_catalog(true) end
   end,
   on_resume = function(ev)
     local arg = (ev.result or ""):match("^launch:(.*)$")
-    if arg then while ui.screen_depth() > 0 do ui.pop_screen() end end
+    if arg and in_background then        -- opened again while it installs
+      in_background = false
+      if q_active() then
+        if installs_view then installs_view:update("state") else installs_screen() end
+        return
+      end
+    end
+    if arg then while ui.screen_depth() > 0 do ui.pop_screen() end; installs_view, page_view = nil, nil end
     if arg and arg:match("^updates") then tab = 3 end
     if ui.screen_depth() == 0 then show_tab(tab, "full") end
     if arg then open_arg(arg) end

@@ -55,7 +55,7 @@
 #define WAKE_MIN_GAP_S  (30u * 60u)        /* a wake-up checks only if the last check is this old */
 #define WIFI_WAIT_MS    75000u             /* background Wi-Fi: give up when not online by then */
 
-bool proc_is_running(const char *pkg_id);  /* userspace/runtime/runtime.c */
+bool proc_is_open(const char *pkg_id);     /* userspace/runtime/runtime.c */
 
 #define KERNEL_SECTOR 2048u
 #define KERNEL_MAX    (9216u * 512u)       /* what the stock U-Boot loads */
@@ -376,7 +376,8 @@ static void install_app_updates(void)
         struct app_cand *c = &cands[i];
         const struct package *p = packages_find(c->id);
         if (!p || p->system) continue;
-        if (proc_is_running(c->id)) { LOGI("app update %s: open, left for later", c->id); continue; }
+        /* in the background is fine: it starts again with the new version */
+        if (proc_is_open(c->id)) { LOGI("app update %s: open, left for later", c->id); continue; }
         char dest[200], old[192];
         ksnprintf(dest, sizeof(dest), "%s/Apps/%s.gxa", gx_home(), c->id);
         ksnprintf(old, sizeof(old), "%s", p->path);
@@ -1069,6 +1070,7 @@ static void after_apps_installed(void)
     int n = apps_installed;
     apps_installed = 0;
     packages_scan();
+    runtime_packages_changed_later();
     struct gx_event ev = { .type = GXE_PACKAGES, .time = uptime_ms() };
     session_broadcast(&ev);
     char t[96], b[400];

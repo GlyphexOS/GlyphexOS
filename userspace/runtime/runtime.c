@@ -164,11 +164,16 @@ static void *l_alloc(void *ud, void *ptr, size_t osize, size_t nsize)
     return np;
 }
 
+#define SAVE_MS 2500
+
 static void l_hook(lua_State *L, lua_Debug *ar)
 {
     (void)ar;
     struct gx_proc *p = proc_of(L);
-    if (p->kill)
+    /* Told to stop in good order: it gets the quit event and time to save what it
+     * has (until 0.13 the next few Lua instructions ended it, in the middle of
+     * writing its files, and that counted as a crash of the app). */
+    if (p->kill && (p->kill_hard || uptime_ms() - p->kill_ms > SAVE_MS))
         luaL_error(L, "stopped by the system: %s", p->kill_reason);
 }
 
@@ -331,7 +336,13 @@ static void proc_main(void *arg)
     fb_set_viewport(0, 0, 0, 0);                      /* free this task's viewport slot */
     zip_close(p->zip);
     p->zip = NULL;
-    if (p->error[0]) {
+    if (p->error[0] && p->kill && !p->kill_hard) {
+        /* stopped by us, not by a fault of its own */
+        LOGW("%s was still working %lu ms after '%s': ended", p->pkg.id,
+             (unsigned long)(uptime_ms() - p->kill_ms), p->kill_reason);
+        p->error[0] = '\0';
+        p->state = PS_EXITED;
+    } else if (p->error[0]) {
         LOGE("%s stopped with an error (peak memory %lu KB): %s", p->pkg.id,
              (unsigned long)(p->mem_peak / 1024), p->error);
         crash_record(p->pkg.id, p->error);
@@ -476,6 +487,92 @@ void runtime_autostart(void)
     }
 }
 
+static void kill_proc(struct gx_proc *p, const char *why, bool hard);
+
+/* Start one app in the background again (after its package was replaced). */
+static bool start_background(const char *id)
+{
+    const struct package *pk = packages_find(id);
+    char key[96], err[128] = "";
+    ksnprintf(key, sizeof(key), "apps.background.%s", id);
+    if (!pk || !pk->valid || !pk->autostart || pk->type != PKG_APP || !config_get_bool(key, true)) return false;
+    kmutex_lock(&stack_lock);
+    struct gx_proc *p = nbg < MAX_BG ? spawn(pk, "background", err, sizeof(err)) : NULL;
+    if (p) bg[nbg++] = p;
+    kmutex_unlock(&stack_lock);
+    if (p) LOGI("%s started in the background", id);
+    return p != NULL;
+}
+
+/* Stop an app that runs in the background, for example because its package was
+ * replaced or its data is being reset: until 0.13 an updated app went on
+ * running the old version until the reader was restarted. 1: it was stopped,
+ * 0: it was not in the background, -1: it did not stop. Called from a package's
+ * task; the session takes the finished process away. */
+int runtime_stop_background(const char *id, const char *why, uint32_t timeout_ms)
+{
+    bool found = false;
+    kmutex_lock(&stack_lock);
+    for (int i = 0; i < nbg; i++)
+        if (!strcmp(bg[i]->pkg.id, id)) { kill_proc(bg[i], why, false); found = true; }
+    kmutex_unlock(&stack_lock);
+    if (!found) return 0;
+    LOGI("stopping %s in the background: %s", id, why);
+    struct input_event wake = { .type = EV_NONE };
+    uint32_t t0 = uptime_ms();
+    while (uptime_ms() - t0 < timeout_ms) {
+        bool running = false;
+        kmutex_lock(&stack_lock);
+        for (int i = 0; i < nbg; i++) running |= !strcmp(bg[i]->pkg.id, id);
+        kmutex_unlock(&stack_lock);
+        if (!running) return 1;
+        input_post(&wake);                             /* the session reaps it */
+        runtime_keepalive();
+        vTaskDelay(pdMS_TO_TICKS(50));
+    }
+    LOGW("%s did not stop within %lu ms", id, (unsigned long)timeout_ms);
+    return -1;
+}
+
+/* Packages were installed or replaced: apps running in the background from an
+ * older version start again with the new one. */
+void runtime_packages_changed(void)
+{
+    char ids[MAX_BG][64];
+    int n = 0;
+    kmutex_lock(&stack_lock);
+    for (int i = 0; i < nbg; i++) {
+        const struct package *pk = packages_find(bg[i]->pkg.id);
+        if (pk && !strcmp(pk->version, bg[i]->pkg.version)) continue;
+        ksnprintf(ids[n++], sizeof(ids[0]), "%s", bg[i]->pkg.id);
+    }
+    kmutex_unlock(&stack_lock);
+    for (int i = 0; i < n; i++)
+        if (runtime_stop_background(ids[i], "a new version was installed", 5000) >= 0) start_background(ids[i]);
+}
+
+static void changed_task(void *arg)
+{
+    (void)arg;
+    runtime_packages_changed();
+    vTaskDelete(NULL);
+}
+void runtime_packages_changed_later(void)
+{
+    if (xTaskCreate(changed_task, "appupdate", 4096, NULL, tskIDLE_PRIORITY + 2, NULL) != pdPASS)
+        LOGW("cannot restart updated background apps (no task)");
+}
+
+/* Is the app open (in front or under another one), not just in the background? */
+bool proc_is_open(const char *id)
+{
+    bool r = false;
+    kmutex_lock(&stack_lock);
+    for (int i = 0; i < nstack && !r; i++) r = !strcmp(stack[i]->pkg.id, id);
+    kmutex_unlock(&stack_lock);
+    return r;
+}
+
 int runtime_background(struct gx_proc *p)
 {
     kmutex_lock(&stack_lock);
@@ -504,9 +601,11 @@ void runtime_keepalive(void)
 const char *runtime_home_error(void) { return home_error; }
 bool runtime_home_failed(void) { return home_failed; }
 
-static void kill_proc(struct gx_proc *p, const char *why)
+/* hard: it hangs, end it at its next instruction and count it as a failure */
+static void kill_proc(struct gx_proc *p, const char *why, bool hard)
 {
     if (!p->kill) {
+        p->kill_hard = hard;
         ksnprintf(p->kill_reason, sizeof(p->kill_reason), "%s", why);
         p->kill_ms = uptime_ms();
         p->kill = true;
@@ -572,6 +671,7 @@ void runtime_native_fault(const char *what)
     if (owner) {
         ksnprintf(owner->error, sizeof(owner->error), "a native library failed: %s", what);
         if (!owner->kill) { ksnprintf(owner->kill_reason, sizeof(owner->kill_reason), "native fault"); owner->kill = true; }
+        owner->kill_hard = true;
         owner->kill_ms = uptime_ms() - STUCK_MS;          /* removed at the next session tick */
     }
     kmutex_unlock(&stack_lock);
@@ -609,8 +709,8 @@ static bool reap(void)
         if (i == 0) {
             home_failed = p->state == PS_FAILED;
             ksnprintf(home_error, sizeof(home_error), "%s", p->error);
-            for (int j = 1; j < nstack; j++) kill_proc(stack[j], "the home manager stopped");
-            for (int j = 0; j < nbg; j++) kill_proc(bg[j], "the home manager stopped");
+            for (int j = 1; j < nstack; j++) kill_proc(stack[j], "the home manager stopped", false);
+            for (int j = 0; j < nbg; j++) kill_proc(bg[j], "the home manager stopped", false);
         }
         char result[48];
         ksnprintf(result, sizeof(result), "%s", p->state == PS_FAILED ? "error" : p->result);
@@ -649,8 +749,8 @@ static bool reap(void)
 void runtime_stop_all(uint32_t timeout_ms)
 {
     kmutex_lock(&stack_lock);
-    for (int i = nstack - 1; i >= 0; i--) kill_proc(stack[i], "the system is stopping it");
-    for (int i = 0; i < nbg; i++) kill_proc(bg[i], "the system is stopping it");
+    for (int i = nstack - 1; i >= 0; i--) kill_proc(stack[i], "the system is stopping it", false);
+    for (int i = 0; i < nbg; i++) kill_proc(bg[i], "the system is stopping it", false);
     kmutex_unlock(&stack_lock);
     uint32_t t0 = uptime_ms();
     while ((nstack || nbg) && uptime_ms() - t0 < timeout_ms) {
@@ -909,7 +1009,7 @@ uint32_t session_tick(void)
         if (p->state == PS_RUNNING && !p->waiting && !p->kill && now - p->busy_since > limit) {
             LOGE("%s is not responding (busy for %lu s); stopping it", p->pkg.id,
                  (unsigned long)((now - p->busy_since) / 1000));
-            kill_proc(p, "not responding");
+            kill_proc(p, "not responding", true);
         }
     }
     kmutex_unlock(&stack_lock);

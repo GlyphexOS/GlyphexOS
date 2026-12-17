@@ -21,7 +21,7 @@ qemu:
 
 # Host render of the boot screen and the power-off screen (layout and font
 # check): writes build/tests/bootscreen.pgm and poweroff.pgm.
-RENDER_SRC := render_test.c $(REPO)/userspace/ui/fb.c $(REPO)/userspace/ui/bootscreen.c \
+RENDER_SRC := render_test.c $(REPO)/userspace/ui/fb.c $(REPO)/userspace/ui/bootscreen.c $(REPO)/userspace/ui/splash.c \
               $(REPO)/kernel/core/hwstatus.c $(REPO)/kernel/core/kprintf.c $(REPO)/build/gen/font_data.c \
               $(REPO)/userspace/lib/gfx.c $(REPO)/userspace/lib/ttf.c $(REPO)/userspace/lib/shape.c
 WEBP_SRC := $(wildcard $(REPO)/third_party/libwebp/src/dec/*.c $(REPO)/third_party/libwebp/src/dsp/*.c $(REPO)/third_party/libwebp/src/utils/*.c)
@@ -38,7 +38,8 @@ $(OUT)/render_test: $(RENDER_SRC) $(SHAPE_OBJ) hostinc/*.h hostinc/glyphex/*.h
 render: $(OUT)/render_test
 	$(OUT)/render_test $(OUT)/bootscreen.pgm 2>/dev/null
 	$(OUT)/render_test $(OUT)/poweroff.pgm off 2>/dev/null
-	@echo "rendered $(OUT)/bootscreen.pgm and $(OUT)/poweroff.pgm"
+	$(OUT)/render_test $(OUT)/splash.pgm splash 2>/dev/null
+	@echo "rendered $(OUT)/bootscreen.pgm, $(OUT)/splash.pgm and $(OUT)/poweroff.pgm"
 
 # Refresh policy decisions (waveform choice, ghosting -> full refresh).
 POLICY_SRC := policy_test.c $(REPO)/userspace/ui/fb.c $(REPO)/kernel/core/kprintf.c $(REPO)/build/gen/font_data.c

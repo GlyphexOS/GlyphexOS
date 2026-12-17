@@ -96,6 +96,11 @@ uint32_t epdc_count_changed(const uint8_t *src, int x, int y, int w, int h);
 bool epdc_region_is_bw(const uint8_t *src, int x, int y, int w, int h, bool *panel_bw);
 /* Drive the whole panel to white with the INIT waveform (slow, clears ghosting). */
 int  epdc_clear_init(void);
+/* What the panel shows (native orientation, 8 bpp), or NULL. */
+const uint8_t *epdc_panel_image(void);
+/* The panel already shows this picture (saved by the last session): go on from
+ * it instead of clearing the panel. */
+int  epdc_adopt_image(const uint8_t *img);
 int  epdc_fill_fixed(int x, int y, int w, int h, uint8_t from, uint8_t to, enum wf_role role);
 void epdc_set_temperature(int celsius);
 void epdc_log_regs(const char *why);

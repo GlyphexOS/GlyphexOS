@@ -278,6 +278,8 @@ const char *soc_name(void) { return "i.MX6SLL"; }
 static struct waveform_info wfi = { .loaded = true, .wf_version = 0x27, .wf_subversion = 1 };
 const struct waveform_info *waveform_info(void) { return &wfi; }
 int epdc_temperature(void) { return 24; }
+const uint8_t *epdc_panel_image(void) { return 0; }
+int epdc_adopt_image(const uint8_t *i) { (void)i; return -1; }
 bool epdc_ready(void) { return true; }
 static int nupd;
 int epdc_update(const uint8_t *s, int x, int y, int w, int h, enum wf_role r, bool f)
@@ -324,6 +326,8 @@ static void sim_setting_changed(const char *key, const char *value)
 }
 int frontlight_self_test(void) { return 0; }
 bool proc_is_running(const char *id) { (void)id; return false; }
+int runtime_stop_background(const char *id, const char *why, uint32_t ms) { (void)id; (void)why; (void)ms; return 0; }
+void runtime_packages_changed(void) {}
 void vfs_set_home_alias(const char *h) { (void)h; }
 int vfs_stat(const char *path, struct stat *st) { return stat(path, st) < 0 ? -errno : 0; }
 int vfs_rename(const char *a, const char *b) { return rename(a, b) < 0 ? -errno : 0; }

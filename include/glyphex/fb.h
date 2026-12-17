@@ -88,6 +88,10 @@ void fb_damage_all(void);
  * without flashing the whole screen. */
 enum fb_refresh_kind { FB_FAST = 0, FB_TEXT = 1, FB_FULL = 2, FB_TYPING = 3, FB_CLEAN = 4 };
 void fb_refresh(enum fb_refresh_kind kind);
+/* While calm, nothing flashes: full refreshes and ghosting clean-ups are done
+ * as FB_TEXT. On from the first picture until the first screen is in use. */
+void fb_set_calm(bool on);
+bool fb_calm(void);
 int  fb_refresh_sync(enum fb_refresh_kind kind);      /* waits until it is on the panel */
 bool fb_wait_idle(uint32_t timeout_ms);
 int  fb_start_display_task(void);
