@@ -1,3 +1,5 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="brand/glyphexos-logo-white.svg"><img src="brand/glyphexos-logo.svg" width="320" alt="GlyphexOS"></picture>
+
 # GlyphexOS
 
 **An operating system for the Kobo Clara HD, written from scratch.**
@@ -9,6 +11,8 @@ with its own drivers, file system, display engine and user interface, all for
 this one device. If you know Unix you will feel at home: there is one file
 tree, `/dev`, `/proc`, text files in `/etc` and logs in `/var/log`. Apps are
 written in Lua, with C where it has to be fast.
+
+Guides and screenshots: **[glyphexos.github.io](https://glyphexos.github.io)**
 
 ## Before you go on
 
@@ -124,10 +128,9 @@ can be replaced the same way.
 
 ## Helping
 
-Bug reports are welcome. Attach `/var/log/latest.log` from the card: it says
-what the hardware did, line by line. Translations are easy to fix: they are
-plain text files, see [docs/sdk/translations.md](docs/sdk/translations.md). Most of them
-were made by a machine and will have silly mistakes.
+Bug reports, corrected translations, apps and changes to the system are welcome:
+[CONTRIBUTING.md](CONTRIBUTING.md) says how. Attach `/var/log/latest.log` from the card to
+a bug report: it says what the hardware did, line by line.
 
 ## Licence and thanks
 

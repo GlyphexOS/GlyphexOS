@@ -104,7 +104,7 @@ switches by itself. The value is the IANA zone id (`America/New_York`, or
 | Key | Type | |
 |---|---|---|
 | `system.home` | enum of installed home managers | default home manager (restart) |
-| `system.boot_menu_timeout` | enum s: 0, 2, 3, 5, 10, -1 (always wait) | boot menu countdown |
+| `system.boot_menu_timeout` | enum s: 0 (default, start at once), 2, 3, 5, 10, -1 (always wait) | boot menu countdown |
 | `system.touch_test` | action | touch test and calibration (the system takes over the screen, then sends `resume`) |
 | `system.boot_menu` | action | stop all packages, show the boot menu |
 | `system.restart`, `system.power_off` | action | |

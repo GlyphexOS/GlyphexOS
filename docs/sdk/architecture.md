@@ -34,9 +34,9 @@ It works even when every package is broken.
 - **First boot after flashing**: no home manager has been chosen yet. The
   menu waits until the user taps one, which then becomes the default
   (`system.home`).
-- **Later boots**: a countdown starts the default home manager
-  (`system.boot_menu_timeout`, 3 s; *Always wait* or *Start immediately*
-  are options). Tapping anywhere stops the countdown.
+- **Later boots**: the default home manager starts right away. Touch the screen
+  while the logo shows to get the menu instead. `system.boot_menu_timeout` brings
+  back a countdown, or makes the menu always wait.
 - **Hardware status**: the bring-up screen with every component, the
   battery, and the **touch test**.
 - **Power off**.
@@ -47,6 +47,17 @@ It works even when every package is broken.
 
 A home manager can return to the boot menu with `gx.system.boot_menu()`
 (Atrium: *Settings → Device → Open boot menu*).
+
+### Starting without flashing
+
+The last picture before power-off is kept in `/var/lib/glyphex/panel.img`. E Ink still
+shows it at the next start, so the display engine takes it over (`epdc_adopt_image`)
+instead of clearing the panel: the logo, the progress and the home screen are drawn
+over it with updates that do not flash (`userspace/ui/splash.c`, `fb_set_calm`). Full
+refreshes begin again with the first touch or 15 s after the home screen is up. If the
+file is missing (first start after flashing, a crash, an empty battery), the panel is
+cleared once, as every start used to do. `debug.boot_details = 1` shows the list of hardware
+checks instead of the logo.
 
 ## Processes
 
@@ -88,7 +99,7 @@ the book's reading time.
 | Lua error not caught | the process stops; the error and traceback go to the log. An app's parent gets `resume` with `failed = true`; a home manager returns the system to the boot menu, which shows the error |
 | Busy for 20 s without waiting for events (60 s in the background) | the system stops it ("not responding"), same as an error |
 | Out of memory (its limit) | Lua error, same as an error |
-| System asks it to stop (boot menu, power off) | it gets a `quit` event and should return quickly |
+| System asks it to stop (boot menu, power off, an update of the app) | it gets a `quit` event and has 2.5 s to save and return (`on_quit` of `ui.run`); then it is stopped. Being stopped this way is never counted as a crash |
 
 ## Events
 

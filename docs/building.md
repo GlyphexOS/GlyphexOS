@@ -48,13 +48,16 @@ logs off first if you still need them (`/var/log/*.log`, `power.log`).
 
 1. Press the power button. The stock U-Boot starts GlyphexOS (a few seconds).
 2. The white LED turns on as soon as the GlyphexOS kernel runs.
-3. The screen is cleared to white (INIT waveform), then the boot screen appears and
-   fills in, one line per hardware component: `OK`, `WARN`, `FAIL` or `SKIP`.
+3. On the very first start the screen is cleared to white once (it flashes), then the
+   logo appears with a line that fills up. Later starts do not flash at all: the logo is
+   drawn over whatever the screen showed when the reader was switched off.
+   `debug.boot_details = 1` in `/etc/glyphex.conf` shows a list instead, one line per
+   hardware component: `OK`, `WARN`, `FAIL` or `SKIP`.
 4. The front light briefly ramps warm, then cold (self test), then turns off.
 5. On the first start the setup asks for the language, the light, your name and
    Wi-Fi. After that the home screen comes up by itself. The **boot menu**, with the
-   hardware status and the touch test, is under *Settings › System*, and appears
-   when a home manager crashes.
+   hardware status and the touch test, is under *Settings › Device*; it also appears
+   when you touch the screen during the logo, and when a home manager crashes.
 6. Press the power button briefly to sleep and again to wake.
 7. Hold the power button for 2 seconds to power off (clean shutdown, "Powered off"
    screen stays on the panel). If a home manager crashes, the boot menu comes

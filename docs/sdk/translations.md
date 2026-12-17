@@ -26,8 +26,9 @@ Keep the `%s` and `%d`: names and numbers go there. If your language needs them 
 order, number them: `"%2$s von %1$s"`. Texts that depend on a number have one line per
 plural form of the language (`msgstr[0]`, `msgstr[1]`, …).
 
-Most of the files were translated by a machine, with the common words done by hand. If you
-speak one of the languages well, an hour of reading through it is worth a lot. Send a pull
+Short texts and everything since 0.13.1 were written by hand, text by text, with the screen in
+mind. Many longer explanations are older machine translations. Neither was done by people who
+grew up with the language. If you did, an hour of reading through it is worth a lot. Send a pull
 request, or put the file on your reader first to see how it looks.
 
 ## In an app
@@ -52,6 +53,14 @@ Apps that use these functions need `api = 8` and `min_system = 0.13.0`.
 
 In C: `T("text")` where it is shown, `N_("text")` in tables.
 
+## The rule for this project
+
+A text that is added or changed in the system, a built-in package or an app of GlyphexOS/apps is
+translated **in the same change, by hand, into every language**. Not with a translation
+service: short texts need to know where they stand ("Open" a book, or an "Open" network?). Look at
+how the words around it were translated and use the same ones. Contributors are not held to this:
+send the English text, we add the rest before it is released.
+
 ## The tool
 
 ```bash
@@ -60,6 +69,7 @@ tools/i18n.py update   ../GlyphexOS-apps/src/notes     # bring every .po in step
 tools/i18n.py todo de  ../GlyphexOS-apps/src/notes     # what has no German yet
 tools/i18n.py fill de german.tsv ../GlyphexOS-apps/src/notes   # add "English<TAB>German" lines
 tools/i18n.py stats
+tools/i18n.py missing [DIR ...]                        # fails if any language lacks a text (tools/publish.sh asks it)
 tools/i18n.py mark main.lua                            # wrap the texts of an old app (read the diff!)
 ```
 

@@ -11,6 +11,9 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"
 APPS="$(dirname "$REPO")/GlyphexOS-apps"
 cd "$REPO"
 VER=$(sed -n 's/#define GLYPHEX_VERSION *"\(.*\)"/\1/p' include/glyphex/kernel.h)
+# every text in every language (CLAUDE.md "Texts and languages")
+python3 tools/i18n.py missing
+[ -d "$APPS/src" ] && python3 tools/i18n.py missing "$APPS"/src/*/
 make -j"$(nproc)" >/dev/null
 make release >/dev/null
 if [ ! -f "$APPS/Makefile" ]; then

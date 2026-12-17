@@ -11,6 +11,7 @@
   tools/i18n.py fill LANG FILE [DIR ...] add translations from FILE (lines "english<TAB>translation",
                                          plural forms separated by " | ")
   tools/i18n.py stats [DIR ...]
+  tools/i18n.py missing [DIR ...]        list texts some language lacks; exit status 1 if there are any
 
 DIR: a package folder (with manifest.ini); without one, the system: the Lua
 toolkit, the built-in packages and the C code, in rootfs/usr/share/glyphex/locale.
@@ -640,6 +641,7 @@ def main():
             if "\t" in line:
                 a, b = line.split("\t", 1)
                 fill[a.replace("\\n", "\n")] = [x.replace("\\n", "\n") for x in (b.split(" | ") if " | " in b else [b])]
+    gaps = 0
     for d in dirs:
         texts, loc, name = collect(d)
         pos = sorted(loc.glob("*.po"))
@@ -670,6 +672,14 @@ def main():
             for p in pos:
                 have = read_po(p)
                 print(f"{name:16} {p.stem:4} {sum(1 for t in texts if any(have.get(t, []))):5} of {len(texts)}")
+        elif cmd == "missing":
+            for p in pos:
+                have = read_po(p)
+                for t in texts:
+                    if not any(have.get(t, [])):
+                        print(f"{name} {p.stem}: {t!r}"); gaps += 1
+    if gaps:
+        sys.exit(f"{gaps} translations are missing")
 
 
 main()

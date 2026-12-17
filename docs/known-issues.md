@@ -41,8 +41,11 @@ history and the release notes.
 
 ## Translations
 
-- Most were made by a machine and checked only for form. Expect odd words; corrections
-  are very welcome ([sdk/translations.md](sdk/translations.md)).
+- Labels, buttons and everything new since 0.13.1 were translated by hand (by the AI
+  that helps to write this, not by native speakers). Many longer explanations are older machine
+  translations and can sound odd. Corrections are very welcome
+  ([sdk/translations.md](sdk/translations.md)).
+- Names and descriptions of apps in the App Store are in English.
 
 ## For developers
 
