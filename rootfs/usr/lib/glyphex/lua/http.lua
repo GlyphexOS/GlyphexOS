@@ -11,7 +11,8 @@ GlyphexOS: HTTP requests with callbacks (API 8). A thin layer over gx.net:
   http.resolve(base, href)                             an absolute address
 
   opts: headers = { name = value }, method, body, content_type, max (bytes),
-        retry = n (tries again after a network error or a busy server)
+        retry = n (tries again after a network error or a busy server),
+        low = true (pictures and the like: everything else goes first)
 
 ui.run hands it the network's events; nothing else to do. At most four
 requests run at a time, the others wait their turn. Programs without ui.run
@@ -42,9 +43,14 @@ local function start(job)
   count = count + 1
 end
 
+--- the next one to start: the first that is not marked low, else the first
 local function pump()
-  while count < http.parallel and #waiting > 0 do
-    local job = table.remove(waiting, 1)
+  while #waiting > 0 do
+    local at
+    for i, j in ipairs(waiting) do if not j.opts.low then at = i break end end
+    -- two more at a time for what somebody waits for, so a page of pictures never holds it up
+    if count >= http.parallel + (at and 2 or 0) then return end
+    local job = table.remove(waiting, at or 1)
     if not job.cancelled then start(job) end
   end
 end
@@ -82,7 +88,8 @@ end
 local function submit(job)
   job.id = next_id
   next_id = next_id + 1
-  if count < http.parallel then start(job) else waiting[#waiting + 1] = job end
+  waiting[#waiting + 1] = job
+  pump()
   return job.id
 end
 
