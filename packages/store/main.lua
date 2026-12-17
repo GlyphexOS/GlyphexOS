@@ -526,7 +526,7 @@ function installs_screen()
       local cx, cy = w - M - 26, y + h // 2
       if it.state == "done" then
         S.circle(cx, cy, 24, ui.BLACK)
-        S.line(cx - 11, cy, cx - 3, cy + 9, 5, ui.WHITE); S.line(cx - 3, cy + 9, cx + 12, cy - 9, 5, ui.WHITE)
+        ui.tick(cx, cy, 24, 5, ui.WHITE)
       elseif it.state == "failed" then
         S.circle(cx, cy, 24, ui.BLACK, 3)
         S.fill(cx - 2, cy - 13, 5, 17, ui.BLACK); S.fill(cx - 2, cy + 9, 5, 5, ui.BLACK)
@@ -762,7 +762,7 @@ local function draw_row(it, x, y, w, h)
     S.circle(cx, cy, 22, ui.BLACK, 3)
     if it.mark then
       S.circle(cx, cy, 22, ui.BLACK)
-      S.line(cx - 10, cy, cx - 3, cy + 8, 5, ui.WHITE); S.line(cx - 3, cy + 8, cx + 11, cy - 8, 5, ui.WHITE)
+      ui.tick(cx, cy, 22, 5, ui.WHITE)
     end
     x, w = x + 64, w - 64
   end

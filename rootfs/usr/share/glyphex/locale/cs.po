@@ -14,14 +14,14 @@ msgstr[0] "%s app"
 msgstr[1] "%s aplikace"
 msgstr[2] "%s aplikací"
 
-msgid ""
-"%sVersion %s%s\n"
-"ID: %s\n"
-"Size: %s%s"
-msgstr ""
+msgid "Version %s"
+msgstr "Verze %s"
 
 msgid " by %s"
 msgstr " od %s"
+
+msgid "Size: %s"
+msgstr "Velikost: %s"
 
 msgid ""
 "\n"
@@ -76,13 +76,13 @@ msgid "There is already a folder called %s"
 msgstr "Složka s názvem %s již existuje"
 
 msgid "Folder “%s” created"
-msgstr "Byla vytvořena složka „%s"
+msgstr "Byla vytvořena složka „%s“"
 
 msgid "%s apps"
 msgstr "%s apps"
 
 msgid "Moved to “%s”"
-msgstr "Přesunuto na „%s“”"
+msgstr "Přesunuto na „%s“"
 
 msgid "New folder…"
 msgstr "Nová složka…"
@@ -109,13 +109,13 @@ msgid "Tap the apps for the folder first"
 msgstr "Nejprve klepněte na aplikace pro danou složku"
 
 msgid "in “%s”"
-msgstr "v „%s“”"
+msgstr "v „%s“"
 
 msgid "Tick the apps that belong in this folder"
 msgstr "Zaškrtněte aplikace, které patří do této složky"
 
 msgid "Take out of “%s”"
-msgstr "Vyjměte z „%s“”"
+msgstr "Vyjměte z „%s“"
 
 msgid "Remove…"
 msgstr "Odstranit…"
@@ -129,14 +129,8 @@ msgstr "Přesunout"
 msgid "Folder"
 msgstr "Složka"
 
-msgid "Version %s"
-msgstr "Verze %s"
-
 msgid "built in"
-msgstr "vestavěný"
-
-msgid "Folder · %d app%s"
-msgstr "Složka · %d app%s"
+msgstr "vestavěná"
 
 msgid "Add apps"
 msgstr "Přidávejte aplikace"
@@ -148,10 +142,10 @@ msgid "The apps go back to the main page"
 msgstr "Aplikace se vrátí na hlavní stránku"
 
 msgid "Several: on"
-msgstr "Několik: on"
+msgstr "Více: zap."
 
 msgid "Several: off"
-msgstr "Několik: off"
+msgstr "Více: vyp."
 
 msgid "Tap an app to move it"
 msgstr "Klepnutím aplikaci přesunete"
@@ -174,14 +168,11 @@ msgstr "Střední"
 msgid "Small"
 msgstr "Malé"
 
-msgid "Size: %s"
-msgstr "Velikost: %s"
-
 msgid "Names: on"
-msgstr "Jména: on"
+msgstr "Názvy: zap."
 
 msgid "Names: off"
-msgstr "Jména: off"
+msgstr "Názvy: vyp."
 
 msgid "Now tap where they should go"
 msgstr "Nyní klepněte na místo, kam by měly jít"
@@ -199,7 +190,7 @@ msgid "This folder is empty. Tap + to add apps."
 msgstr "Tato složka je prázdná. Klepnutím na + přidáte aplikace."
 
 msgid "This folder is empty. Hold an app on the Apps page and choose “Add to folder”."
-msgstr "Tato složka je prázdná. Podržte aplikaci na stránce Aplikace a zvolte „Přidat do složky“”."
+msgstr "Tato složka je prázdná. Podržte aplikaci na stránce Aplikace a zvolte „Přidat do složky“."
 
 msgid "App list updated"
 msgstr "Seznam aplikací byl aktualizován"
@@ -211,7 +202,7 @@ msgid "Left to right, as in the top bar above. Switch an item off to hide it; �
 msgstr "Zleva doprava, jako v horním panelu výše. Chcete-li položku skrýt, vypněte ji; ‹ a › přesuňte ji. „Vy“ jste váš obrázek: klepnutím na něj v horním panelu přepnete uživatele, zamknete čtečku nebo změníte svůj obrázek."
 
 msgid "Shown"
-msgstr "Zobrazeno"
+msgstr "Zobrazené"
 
 msgid "The time. Tap: the calendar"
 msgstr "Čas. Klepněte na: kalendář"
@@ -286,7 +277,7 @@ msgid "Darker"
 msgstr "Tmavší"
 
 msgid "Lighter"
-msgstr "Zapalovač"
+msgstr "Světlejší"
 
 msgid "Choose another picture"
 msgstr "Vyberte jiný obrázek"
@@ -304,7 +295,7 @@ msgid "Wallpaper set: see it under Apps"
 msgstr "Sada tapet: viz v části Aplikace"
 
 msgid "No wallpaper"
-msgstr "Žádná tapeta"
+msgstr "Bez tapety"
 
 msgid "Sleep screen"
 msgstr "Obrazovka spánku"
@@ -319,13 +310,13 @@ msgid "Stays on the screen after powering off: E Ink needs no power to keep it."
 msgstr "Zůstává na obrazovce i po vypnutí: E Ink nepotřebuje k udržení napájení."
 
 msgid "Restart screen"
-msgstr "Restartujte obrazovku"
+msgstr "Obrazovka restartu"
 
 msgid "While GlyphexOS restarts."
 msgstr "Zatímco se GlyphexOS restartuje."
 
 msgid "Lock screen"
-msgstr "Zamknutí obrazovky"
+msgstr "Zamykací obrazovka"
 
 msgid "The picture goes behind the PIN or password (lightened); the text shows under the date, e.g. who to call if it is found."
 msgstr "Obrázek je za kódem PIN nebo heslem (rozsvícený); text se zobrazuje pod datem, např. komu zavolat v případě nalezení."
@@ -346,7 +337,7 @@ msgid "Choose"
 msgstr "Vybrat"
 
 msgid "Picture set"
-msgstr "Sada obrázků"
+msgstr "Obrázek nastaven"
 
 msgid "None"
 msgstr "Žádné"
@@ -382,7 +373,7 @@ msgid "Reading now"
 msgstr "Právě čtu"
 
 msgid "Not started"
-msgstr "Nezahájeno"
+msgstr "Nezačaté"
 
 msgid "Finished"
 msgstr "Dočteno"
@@ -406,7 +397,7 @@ msgid "Progress"
 msgstr "Pokrok"
 
 msgid "My order"
-msgstr "Moje objednávka"
+msgstr "Moje pořadí"
 
 msgid "%s chapter"
 msgid_plural "%s chapters"
@@ -442,7 +433,7 @@ msgstr[1] "%s svazky"
 msgstr[2] "%s svazků"
 
 msgid "Continue reading"
-msgstr "Pokračujte ve čtení"
+msgstr "Pokračovat ve čtení"
 
 msgid "%s book  ›"
 msgid_plural "%s books  ›"
@@ -496,7 +487,7 @@ msgid "%s added to Favourites"
 msgstr "%s byl přidán do oblíbených"
 
 msgid "New collection"
-msgstr "Nová kolekce"
+msgstr "Nová sbírka"
 
 msgid "Name, e.g. To read, Summer, Classics"
 msgstr "Jméno, např. K přečtení, Léto, Klasika"
@@ -505,22 +496,22 @@ msgid "There is already a collection called %s"
 msgstr "Kolekce s názvem %s již existuje"
 
 msgid "Collection “%s” created"
-msgstr "Byla vytvořena kolekce „%s"
+msgstr "Byla vytvořena kolekce „%s“"
 
 msgid "Already in “%s”"
-msgstr "Již v „%s“”"
+msgstr "Již v „%s“"
 
 msgid "Added to “%s”"
-msgstr "Přidáno do „%s“”"
+msgstr "Přidáno do „%s“"
 
 msgid "%s added to “%s”"
-msgstr "%s přidáno do „%s“”"
+msgstr "%s přidáno do „%s“"
 
 msgid "already in it"
 msgstr "už v něm"
 
 msgid "New collection…"
-msgstr "Nová kolekce…"
+msgstr "Nová sbírka…"
 
 msgid "Add to collection"
 msgstr "Přidat do sbírky"
@@ -531,14 +522,14 @@ msgstr "%s soubory"
 msgid "Delete %s?"
 msgstr "Smazat %s?"
 
-msgid "The file%s deleted from the card and cannot be brought back. Your highlights and notes stay in the Notes folder.%s"
-msgstr ""
+msgid "The file is deleted from the card and cannot be brought back."
+msgstr "Soubor se smaže z karty a nelze ho obnovit."
 
-msgid " is"
-msgstr " is"
+msgid "The files are deleted from the card and cannot be brought back."
+msgstr "Soubory se smažou z karty a nelze je obnovit."
 
-msgid "s are"
-msgstr "jsou"
+msgid "Your highlights and notes stay in the Notes folder."
+msgstr "Zvýraznění a poznámky zůstanou ve složce Notes."
 
 msgid "Delete"
 msgstr "Smazat"
@@ -553,31 +544,31 @@ msgid "%s could not be deleted"
 msgstr "%s nelze smazat"
 
 msgid "Remove from “%s”"
-msgstr "Odebrat z „%s“”"
+msgstr "Odebrat z „%s“"
 
 msgid "Move in this collection…"
 msgstr "Přesunout v této sbírce…"
 
 msgid "Move in “%s”"
-msgstr "Přesunout do „%s“”"
+msgstr "Přesunout do „%s“"
 
 msgid "To the top"
-msgstr "Na vrchol"
+msgstr "Na začátek"
 
 msgid "Up one"
-msgstr "Jednu nahoru"
+msgstr "O jedno výš"
 
 msgid "Down one"
-msgstr "Jeden dole"
+msgstr "O jedno níž"
 
 msgid "To the bottom"
-msgstr "Do dna"
+msgstr "Na konec"
 
 msgid "%s read"
 msgstr "%s přečteno"
 
 msgid "not started"
-msgstr "nebyl spuštěn"
+msgstr "nezačato"
 
 msgid "Open with…"
 msgstr "Otevřít v…"
@@ -589,7 +580,7 @@ msgid "Mark as finished"
 msgstr "Označit jako dokončené"
 
 msgid "Start over"
-msgstr "Začněte znovu"
+msgstr "Začít znovu"
 
 msgid "Select several…"
 msgstr "Vyberte několik…"
@@ -615,8 +606,8 @@ msgstr "Označit vše jako nepřečtené"
 msgid "Delete the whole series…"
 msgstr "Smazat celou řadu…"
 
-msgid "Series · %d book%s · %d finished"
-msgstr "Série · %d kniha%s · %d dokončeno"
+msgid "%d finished"
+msgstr "dočteno %d"
 
 msgid "All of them"
 msgstr "Všechny"
@@ -646,10 +637,10 @@ msgid "Add"
 msgstr "Přidat"
 
 msgid "Move up"
-msgstr "Jdi nahoru"
+msgstr "Posunout nahoru"
 
 msgid "Move down"
-msgstr "Pohyb dolů"
+msgstr "Posunout dolů"
 
 msgid "Take it out of the library page"
 msgstr "Vyjměte ji ze stránky knihovny"
@@ -673,7 +664,7 @@ msgid "Grid"
 msgstr "Mřížka"
 
 msgid "Shelves"
-msgstr "Police"
+msgstr "Poličky"
 
 msgid "Layout"
 msgstr "Rozvržení"
@@ -706,7 +697,7 @@ msgid "Smaller covers fit more books on a page"
 msgstr "Menší obálky se vejdou na více knih a na jednu stránku"
 
 msgid "Very large"
-msgstr "Velmi velký"
+msgstr "Velmi velké"
 
 msgid "3 side by side"
 msgstr "3 vedle sebe"
@@ -736,7 +727,7 @@ msgstr[1] "%s řádky"
 msgstr[2] "%s řádků"
 
 msgid "Under the covers"
-msgstr "Pod přikrývkami"
+msgstr "Pod obálkami"
 
 msgid "Under the title"
 msgstr "Pod titulem"
@@ -771,11 +762,23 @@ msgstr "Série jako jeden záznam"
 msgid "Off: every book of a series on its own"
 msgstr "Vypnuto: každá kniha série samostatně"
 
-msgid "Reading progress"
-msgstr "Pokrok při čtení"
+msgid "Bar and percentage"
+msgstr "Pruh a procenta"
 
-msgid "Progress bars on covers and rows"
-msgstr "Indikátory průběhu na krytech a řádcích"
+msgid "Percentage in the corner"
+msgstr "Procenta v rohu"
+
+msgid "Percentage under the cover"
+msgstr "Procenta pod obálkou"
+
+msgid "Bar only"
+msgstr "Jen pruh"
+
+msgid "Reading progress"
+msgstr "Průběh čtení"
+
+msgid "How far each book is read, on covers and rows"
+msgstr "Kolik je z každé knihy přečteno, na obálkách a v řádcích"
 
 msgid "Collections"
 msgstr "Sbírky"
@@ -796,7 +799,7 @@ msgid "For every screen (Settings > Display & light)"
 msgstr "Pro každou obrazovku (Nastavení > Zobrazení a osvětlení)"
 
 msgid "Portrait"
-msgstr "Portrét"
+msgstr "Na výšku"
 
 msgid "Portrait, upside down"
 msgstr "Na výšku, vzhůru nohama"
@@ -814,7 +817,7 @@ msgstr[1] "%s záznamů"
 msgstr[2] "%s záznamů"
 
 msgid "Show it"
-msgstr "Ukažte to"
+msgstr "Zobrazit"
 
 msgid "Rename…"
 msgstr "Přejmenovat…"
@@ -832,19 +835,19 @@ msgid "Only the collection goes; the books stay in your library."
 msgstr "Knihy zůstanou ve vaší knihovně."
 
 msgid "No collections yet. Collections are sections you name yourself: tap New, or hold a book and choose “Add to collection”."
-msgstr "Zatím žádné sbírky. Sbírky jsou sekce, které si pojmenujete sami: klepněte na Nový nebo podržte knihu a zvolte „Přidat do sbírky“”."
+msgstr "Zatím žádné sbírky. Sbírky jsou sekce, které si pojmenujete sami: klepněte na Nový nebo podržte knihu a zvolte „Přidat do sbírky“."
 
 msgid "My books"
 msgstr "Moje knihy"
 
 msgid "Shown now"
-msgstr "Ukazuje se nyní"
+msgstr "Právě zobrazeno"
 
 msgid "All categories on one page"
 msgstr "Všechny kategorie na jedné stránce"
 
-msgid "Collection · %s%s"
-msgstr ""
+msgid "Collection · %s"
+msgstr "Sbírka · %s"
 
 msgid " · shown now"
 msgstr " · zobrazeno nyní"
@@ -874,7 +877,7 @@ msgid "No favourites yet"
 msgstr "Zatím žádné oblíbené položky"
 
 msgid "Hold a book or a series and choose “Add to Favourites”."
-msgstr "Podržte knihu nebo seriál a zvolte „Přidat do oblíbených“”."
+msgstr "Podržte knihu nebo seriál a zvolte „Přidat do oblíbených“."
 
 msgid "Nothing here"
 msgstr "Nic tady není"
@@ -901,10 +904,10 @@ msgid "%s · %s read"
 msgstr "%s · %s čteno"
 
 msgid "Up next"
-msgstr "Další"
+msgstr "Následuje"
 
 msgid "Start reading"
-msgstr "Začněte číst"
+msgstr "Začít číst"
 
 msgid "%d new, %d removed"
 msgstr "%d nových, %d odstraněno"
@@ -943,19 +946,19 @@ msgid "Comics and manga"
 msgstr "Komiksy a manga"
 
 msgid "Ahead"
-msgstr "Vpřed"
+msgstr "Napřed"
 
 msgid "On track"
-msgstr "Na trati"
+msgstr "Podle plánu"
 
 msgid "Behind"
-msgstr "Za ním"
+msgstr "Pozadu"
 
 msgid "Upcoming"
-msgstr "Už brzy"
+msgstr "Nadcházející"
 
 msgid "Ended"
-msgstr "Ukončeno"
+msgstr "Skončilo"
 
 msgid "In progress"
 msgstr "Probíhá"
@@ -964,7 +967,7 @@ msgid "Reading time"
 msgstr "Doba čtení"
 
 msgid "Sessions"
-msgstr "Sessions"
+msgstr "Relace"
 
 msgid "  ·  %s on average"
 msgstr "  ·  %s v průměru"
@@ -973,7 +976,7 @@ msgid "Days with this book"
 msgstr "Dny s touto knihou"
 
 msgid "Pages turned"
-msgstr "Stránky se otáčejí"
+msgstr "Otočené stránky"
 
 msgid " of %s"
 msgstr " z %s"
@@ -994,13 +997,13 @@ msgid "Longest session"
 msgstr "Nejdelší relace"
 
 msgid "Started"
-msgstr "Začalo"
+msgstr "Začátek"
 
 msgid "Last read"
 msgstr "Poslední čtení"
 
 msgid "Took"
-msgstr "Vzal"
+msgstr "Trvání"
 
 msgid "Time left to finish"
 msgstr "Zbývá čas na dokončení"
@@ -1015,7 +1018,7 @@ msgid "Open the book"
 msgstr "Otevřete knihu"
 
 msgid "Finished this day"
-msgstr "Dneska hotovo"
+msgstr "Dočteno v tento den"
 
 msgid "  ·  %d%% to %d%%"
 msgstr "  ·  %d%% na %d%%"
@@ -1024,7 +1027,7 @@ msgid "You did not read on this day."
 msgstr "V tento den jste nic nečetli."
 
 msgid "Days read"
-msgstr "Dny se čítají"
+msgstr "Dny čtení"
 
 msgid "%d of %d"
 msgstr "%d z %d"
@@ -1039,22 +1042,22 @@ msgid "Best day"
 msgstr "Nejlepší den"
 
 msgid "Books finished"
-msgstr "Knihy hotové"
+msgstr "Dočtené knihy"
 
 msgid "e.g. read 25 books in %s"
-msgstr ""
+msgstr "např. přečíst 25 knih v roce %s"
 
 msgid "a daily habit"
 msgstr "denní zvyk"
 
 msgid "New goal"
-msgstr "Nový gól"
+msgstr "Nový cíl"
 
 msgid "Target"
 msgstr "Cíl"
 
 msgid "Save goal"
-msgstr "Zastavte gól"
+msgstr "Uložit cíl"
 
 msgid "TODAY"
 msgstr "DNES"
@@ -1063,7 +1066,7 @@ msgid "goal %d min"
 msgstr "goal %d min"
 
 msgid "STREAK"
-msgstr "DNŮ V ŘADĚ"
+msgstr "SÉRIE"
 
 msgid "Longest: %s"
 msgstr "Nejdelší: %s"
@@ -1138,7 +1141,7 @@ msgid "When you read"
 msgstr "Když čtete"
 
 msgid "Weekdays"
-msgstr "Ve všední dny"
+msgstr "Všední dny"
 
 msgid "Favourite time"
 msgstr "Oblíbený čas"
@@ -1177,7 +1180,7 @@ msgid "Books in the library"
 msgstr "Knihy v knihovně"
 
 msgid "By kind"
-msgstr "Vlastní"
+msgstr "Podle druhu"
 
 msgid "Manga"
 msgstr "Manga"
@@ -1195,7 +1198,7 @@ msgid "%s  ·  %d of %d read"
 msgstr "%s  ·  %d z %d přečteno"
 
 msgid "Records"
-msgstr "Záznamy"
+msgstr "Rekordy"
 
 msgid "Most reading in a day"
 msgstr "Nejvíce přečtených knih za den"
@@ -1213,16 +1216,16 @@ msgid "  ·  until %s"
 msgstr "  ·  až do %s"
 
 msgid "Current streak"
-msgstr "Současná série"
+msgstr "Aktuální série"
 
 msgid "Fastest book"
-msgstr "Nejrychlejší kniha"
+msgstr "Nejrychleji přečtená kniha"
 
 msgid "Reading days"
 msgstr "Dny čtení"
 
 msgid "Since"
-msgstr "Od té doby"
+msgstr "Od"
 
 msgid "%d%%  ·  %s read%s"
 msgstr "%d%%  ·  %s čte%s"
@@ -1234,7 +1237,7 @@ msgid "reading"
 msgstr "čtení"
 
 msgid "finished"
-msgstr "hotovo"
+msgstr "dočteno"
 
 msgid "Overview"
 msgstr "Přehled"
@@ -1261,7 +1264,7 @@ msgid "Looking for new files…"
 msgstr "Hledání nových souborů…"
 
 msgid "Library refreshed: %s"
-msgstr "Knihovna byla obnovena: %s"
+msgstr "Knihovna aktualizována: %s"
 
 msgid "%s file"
 msgid_plural "%s files"
@@ -1282,7 +1285,7 @@ msgid "Leave empty for no password"
 msgstr "Pokud nechcete zadávat heslo"
 
 msgid " cleared"
-msgstr " vyčištěno"
+msgstr " vymazáno"
 
 msgid " saved"
 msgstr " uloženo"
@@ -1323,8 +1326,8 @@ msgstr ""
 msgid "GlyphexOS is up to date"
 msgstr "GlyphexOS je aktuální"
 
-msgid "You have the newest version, %s.%s"
-msgstr ""
+msgid "You have the newest version, %s."
+msgstr "Máte nejnovější verzi, %s."
 
 msgid "Could not look for updates"
 msgstr "Nelze zkontrolovat aktualizace"
@@ -1348,7 +1351,7 @@ msgstr[1] "%s možnosti"
 msgstr[2] "%s možností"
 
 msgid "Current: %s"
-msgstr "Current: %s"
+msgstr "Aktuální: %s"
 
 msgid "Your books (EPUB, MOBI, FB2, text). Delete what you have read, or keep them on a computer."
 msgstr "Vaše knihy (EPUB, MOBI, FB2, text). Odstraňte to, co jste četli, nebo si je nechte v počítači."
@@ -1423,7 +1426,7 @@ msgid "cache %s"
 msgstr "mezipaměti %s"
 
 msgid " · %s freed"
-msgstr " · %s byl osvobozen"
+msgstr " · uvolněno %s"
 
 msgid "Could not clean up: %s"
 msgstr "Nelze vyčistit: %s"
@@ -1447,7 +1450,7 @@ msgid "%s starts like new: its settings, history and sign-ins are deleted (%s). 
 msgstr "%s se spustí jako nový: jeho nastavení, historie a přihlášení budou smazány (%s). Vaše knihy a soubory na jiných místech zůstanou nedotčeny."
 
 msgid "Clear data"
-msgstr "Vyčistěte data"
+msgstr "Vymazat data"
 
 msgid "Remove app…"
 msgstr "Odstranit aplikaci…"
@@ -1486,10 +1489,10 @@ msgid "The log of this start is kept. Logs help find problems if something goes 
 msgstr "Protokol o tomto startu je uchováván. Protokoly pomáhají najít problémy, pokud se něco pokazí."
 
 msgid "Apply limits now"
-msgstr "Nastavte si limity nyní"
+msgstr "Použít limity hned"
 
 msgid "Limits applied"
-msgstr "Platí limity"
+msgstr "Limity použity"
 
 msgid "Delete reading statistics…"
 msgstr "Smazat statistiky čtení…"
@@ -1573,7 +1576,7 @@ msgid "New lock"
 msgstr "Nový zámek"
 
 msgid "Lock removed"
-msgstr "Zámek odstraněn"
+msgstr "Zámek zrušen"
 
 msgid "New %s"
 msgstr "Nový %s"
@@ -1598,6 +1601,9 @@ msgid ""
 "\n"
 "If you forget it, your files are lost: write down the recovery key afterwards. %sIt takes a few minutes for a big library; keep the reader charged."
 msgstr ""
+"Všechny soubory ve vaší domovské složce (knihy, poznámky, data aplikací) se zašifrují pomocí AES-256 ve formátu gocryptfs. Bez údaje „%s“ je nikdo nepřečte, ani s kartou v počítači. V počítači je otevřete programem gocryptfs a údajem „%s“.\n"
+"\n"
+"Když ho zapomenete, soubory jsou ztracené: potom si opište obnovovací klíč. %sU velké knihovny to trvá několik minut; nechte čtečku nabíjet."
 
 msgid "A short PIN can be guessed by a computer: use 6 or more digits, or a password. "
 msgstr "Krátký PIN může být uhodnut počítačem: použijte 6 nebo více číslic, nebo heslo. "
@@ -1645,7 +1651,7 @@ msgid "%s has their own home folder (books, apps, notes) in /home/%s. Encryption
 msgstr "%s má vlastní domovskou složku (knihy, aplikace, poznámky) v /home/%s. Šifrování lze zapnout v jejich nastavení, které je k dispozici na webu."
 
 msgid "Stay"
-msgstr "Zůstaň"
+msgstr "Zůstat"
 
 msgid "Switch to %s"
 msgstr "Přepnout na %s"
@@ -1708,7 +1714,7 @@ msgid "Other people"
 msgstr "Jiní lidé"
 
 msgid "Change their picture"
-msgstr "Změňte jejich obrázek"
+msgstr "Změnit obrázek této osoby"
 
 msgid "%s's picture"
 msgstr "Obrázek uživatele %s"
@@ -1726,7 +1732,7 @@ msgid "%s · /home/%s"
 msgstr "%s · /home/%s"
 
 msgid "Switch"
-msgstr "Přepínač"
+msgstr "Přepnout"
 
 msgid "Only you use this reader. Add people so everyone has their own books, apps, notes and lock."
 msgstr "Tuto čtečku používáte pouze vy. Přidejte lidi, aby měl každý své vlastní knihy, aplikace, poznámky a zámek."
@@ -1744,7 +1750,7 @@ msgid "Delete the original file?"
 msgstr "Smazat původní soubor?"
 
 msgid "Keep"
-msgstr "Držte se"
+msgstr "Ponechat"
 
 msgid "It contains the secret key of your VPN. GlyphexOS has its own copy now."
 msgstr "Obsahuje tajný klíč vaší VPN. GlyphexOS má nyní svou vlastní kopii, takže si můžete vytvořit vlastní kopii."
@@ -1765,7 +1771,7 @@ msgid "Add a VPN"
 msgstr "Přidejte VPN"
 
 msgid "WireGuard files (.conf)"
-msgstr "Soubory WireGuard ("
+msgstr "Soubory WireGuard (.conf)"
 
 msgid "Connected"
 msgstr "Připojeno"
@@ -1840,7 +1846,7 @@ msgid "How"
 msgstr "Jak"
 
 msgid "Connect by itself"
-msgstr "Připojte se sami"
+msgstr "Připojovat automaticky"
 
 msgid "When a chosen app opens; off again a few minutes after it closes"
 msgstr "Při spuštění vybrané aplikace; opět vypnuto několik minut po jejím zavření"
@@ -1864,7 +1870,7 @@ msgid "%s networks are not supported yet. GlyphexOS connects to WPA2 networks (t
 msgstr "Sítě %s nejsou zatím podporovány. GlyphexOS se připojuje k sítím WPA2 (nejběžnější typ) a otevřeným sítím. Mnoho směrovačů lze nastavit na „smíšený režim WPA2/WPA3."
 
 msgid "Enter the password of “%s”. It is saved on this Kobo, so you only type it once."
-msgstr "Zadejte heslo pro „%s“”. Je uložena v tomto zařízení Kobo, takže ji zadáte pouze jednou."
+msgstr "Zadejte heslo pro „%s“. Je uložena v tomto zařízení Kobo, takže ji zadáte pouze jednou."
 
 msgid "Wi-Fi passwords have at least 8 characters"
 msgstr "Hesla Wi-Fi mají minimálně 8 znaků a nejsou nijak složitá"
@@ -1876,7 +1882,7 @@ msgid "The saved password is deleted and this Kobo stops connecting to it by its
 msgstr "Uložené heslo je smazáno a toto zařízení Kobo se k němu přestane připojovat samo."
 
 msgid "Forget"
-msgstr "Zapomeň na to"
+msgstr "Zapomenout"
 
 msgid "“%s” forgotten"
 msgstr "„%s“ zapomenuto"
@@ -1910,12 +1916,6 @@ msgstr "Zkusit znovu"
 
 msgid "The connection failed."
 msgstr "Připojení se nezdařilo."
-
-msgid "Connected%s"
-msgstr "Připojeno %s"
-
-msgid "Connecting…%s"
-msgstr "Připojuji…%s"
 
 msgid "Could not connect: %s"
 msgstr "Nelze se připojit: %s"
@@ -1957,13 +1957,13 @@ msgid "No networks found"
 msgstr "Nenalezeny žádné sítě"
 
 msgid "Move closer to your router, then tap “Scan again”. Networks on 5 GHz only are not visible to this Kobo."
-msgstr "Přibližte se k routeru a klepněte na možnost „Znovu prohledat“”. Sítě pouze v pásmu 5 GHz nejsou pro toto zařízení Kobo viditelné, takže je nemůžete použít."
+msgstr "Přibližte se k routeru a klepněte na možnost „Znovu prohledat“. Sítě pouze v pásmu 5 GHz nejsou pro toto zařízení Kobo viditelné, takže je nemůžete použít."
 
 msgid "Scanning…"
-msgstr "Skenování…"
+msgstr "Hledají se sítě…"
 
 msgid "Scan again"
-msgstr "Znovu skenujte"
+msgstr "Hledat znovu"
 
 msgid "Hidden network…"
 msgstr "Skrytá síť…"
@@ -2026,10 +2026,10 @@ msgid "the series"
 msgstr "série"
 
 msgid "Read next"
-msgstr "Čtěte dál"
+msgstr "Číst další"
 
 msgid "Stay here"
-msgstr "Zůstaň tady"
+msgstr "Zůstat zde"
 
 msgid "The end"
 msgstr "Konec"
@@ -2047,19 +2047,19 @@ msgid "Remove bookmark"
 msgstr "Odebrat záložku"
 
 msgid "Tight"
-msgstr "Pevný"
+msgstr "Těsné"
 
 msgid "Compact"
-msgstr "Kompaktní"
+msgstr "Úsporné"
 
 msgid "Relaxed"
-msgstr "Uvolněný"
+msgstr "Volné"
 
 msgid "Loose"
-msgstr "Volně"
+msgstr "Široké"
 
 msgid "Double"
-msgstr "Dvojitá"
+msgstr "Dvojité"
 
 msgid "Light"
 msgstr "Světlé"
@@ -2068,13 +2068,13 @@ msgid "Dark"
 msgstr "Tmavé"
 
 msgid "Darkest"
-msgstr "Nejtemnější"
+msgstr "Nejtmavší"
 
 msgid "Size"
 msgstr "Velikost"
 
 msgid "%s pt"
-msgstr "%s pro"
+msgstr "%s pt"
 
 msgid "Darkness"
 msgstr "Temnota"
@@ -2083,13 +2083,13 @@ msgid "Line spacing"
 msgstr "Řádkování"
 
 msgid "Justify"
-msgstr "Ospravedlňte"
+msgstr "Do bloku"
 
 msgid "Hyphenation"
 msgstr "Dělení slov"
 
 msgid "Publisher styles"
-msgstr "Styly Publisheru"
+msgstr "Styly vydavatele"
 
 msgid "Dark mode"
 msgstr "Tmavý režim"
@@ -2110,7 +2110,7 @@ msgid "Flash every page (no ghosting)"
 msgstr "Flash každá stránka (bez duchů)"
 
 msgid "Trim white margins"
-msgstr "Ořízněte bílé okraje"
+msgstr "Oříznout bílé okraje"
 
 msgid "Page %d of %d  ·  %d%%"
 msgstr "Strana %d z %d  ·  %d%%"
@@ -2122,7 +2122,7 @@ msgid "Contents"
 msgstr "Obsah"
 
 msgid "View"
-msgstr "Pohled"
+msgstr "Zobrazení"
 
 msgid "Look up"
 msgstr "Vyhledat"
@@ -2170,7 +2170,7 @@ msgid "Lectern is a reading manager: open a book from your library."
 msgstr "Lectern je správce čtení: otevřete knihu z vaší knihovny."
 
 msgid "Opening…"
-msgstr "Otevírám…"
+msgstr "Otevírá se…"
 
 msgid "Bookmark removed"
 msgstr "Záložka byla odebrána"
@@ -2193,11 +2193,11 @@ msgstr "Další (%s/%s)"
 msgid "Not found"
 msgstr "Nenalezeno"
 
-msgid "“%s” is not in %s.%s"
-msgstr ""
+msgid "“%s” is not in %s."
+msgstr "„%s“ není v %s."
 
 msgid "your dictionaries"
-msgstr "vaše slovníky"
+msgstr "vašich slovnících"
 
 msgid ""
 "\n"
@@ -2214,7 +2214,7 @@ msgid "Search…"
 msgstr "Vyhledat…"
 
 msgid "  ·  for “%s”"
-msgstr "  ·  pro „%s“”"
+msgstr "  ·  pro „%s“"
 
 msgid "Look up a word"
 msgstr "Vyhledejte slovo"
@@ -2268,19 +2268,19 @@ msgid "Saved to favourites"
 msgstr "Uloženo do oblíbených"
 
 msgid "Favourite highlight"
-msgstr "Oblíbený vrchol"
+msgstr "Oblíbené zvýraznění"
 
 msgid "Edit note"
 msgstr "Upravte poznámku"
 
 msgid "Unfavourite"
-msgstr "Neoblíbený"
+msgstr "Odebrat z oblíbených"
 
 msgid "Starred"
-msgstr "Hvězdné"
+msgstr "S hvězdičkou"
 
 msgid "Unstarred"
-msgstr "Bez hvězdiček"
+msgstr "Hvězdička odebrána"
 
 msgid "Highlight removed"
 msgstr "Zvýraznění odstraněno"
@@ -2292,13 +2292,13 @@ msgid "+ Add note"
 msgstr "+ Přidat poznámku"
 
 msgid "Nothing saved in this book yet. Hold a word to highlight it, or tap “+ Add note”."
-msgstr "V této knize zatím není nic uloženo. Podržte slovo a zvýrazněte ho, nebo klepněte na „+ Přidat poznámku“”."
+msgstr "V této knize zatím není nic uloženo. Podržte slovo a zvýrazněte ho, nebo klepněte na „+ Přidat poznámku“."
 
 msgid "Favourite chapter: %s"
 msgstr "Oblíbená kapitola: %s"
 
-msgid "%s note%s"
-msgstr "%s poznámka%s"
+msgid "%s note"
+msgstr "%s poznámka"
 
 msgid "Favourite · "
 msgstr "Oblíbené · "
@@ -2324,26 +2324,62 @@ msgstr "Tenká čára pod textem každé stránky, která je označena jako „t
 msgid "Left"
 msgstr "Vlevo"
 
-msgid "none=Nothing | clock=Time | battery=Battery icon | battery_pct=Battery icon and % | clock_battery=Time and battery | book_pct=Percent read | book_pages=Page 12 of 340 | book_pages_pct=Page 12 of 340 · 4% | chapter_left=Pages left in chapter | time_chapter=Time left in chapter | time_book=Time left in book | chapter_pages=Page 3 of 18 in chapter | chapter_title=Chapter title | book_title=Book title | wifi=Wi-Fi icon | light=Front light level"
-msgstr "none=Nic"
+msgid "Time"
+msgstr "Čas"
+
+msgid "Battery icon"
+msgstr "Ikona baterie"
+
+msgid "Battery icon and %"
+msgstr "Ikona baterie a %"
+
+msgid "Time and battery"
+msgstr "Čas a baterie"
+
+msgid "Percent read"
+msgstr "Přečteno v procentech"
+
+msgid "Page 12 of 340"
+msgstr "Strana 12 z 340"
+
+msgid "Page 12 of 340 · 4%"
+msgstr "Strana 12 z 340 · 4 %"
+
+msgid "Pages left in chapter"
+msgstr "Zbývající strany kapitoly"
+
+msgid "Time left in chapter"
+msgstr "Zbývající čas kapitoly"
+
+msgid "Time left in book"
+msgstr "Zbývající čas knihy"
+
+msgid "Page 3 of 18 in chapter"
+msgstr "Strana 3 z 18 v kapitole"
+
+msgid "Chapter title"
+msgstr "Název kapitoly"
+
+msgid "Book title"
+msgstr "Název knihy"
+
+msgid "Wi-Fi icon"
+msgstr "Ikona Wi-Fi"
+
+msgid "Front light level"
+msgstr "Úroveň osvětlení"
 
 msgid "Middle"
-msgstr "Střední"
+msgstr "Uprostřed"
 
 msgid "Right"
-msgstr "Dobře"
+msgstr "Vpravo"
 
 msgid "Top of the page"
 msgstr "Začátek stránky"
 
-msgid "none=Nothing | chapter_title=Chapter title | book_title=Book title | time_book=Time left in book | clock=Time | book_pct=Percent read | clock_battery=Time and battery"
-msgstr "none=Nic"
-
 msgid "Text size"
 msgstr "Velikost textu"
-
-msgid "small=Small | normal=Normal | large=Large"
-msgstr "small=Malý"
 
 msgid "Turning pages"
 msgstr "Otáčení stránek"
@@ -2352,10 +2388,16 @@ msgid "Highlights & notes"
 msgstr "Zvýraznění a poznámky"
 
 msgid "Highlight style"
-msgstr "Zvýrazněte svůj styl"
+msgstr "Styl zvýraznění"
 
-msgid "gray=Gray background | underline=Underline | box=Box around the text"
-msgstr "gray=Šedé pozadí"
+msgid "Gray background"
+msgstr "Šedé pozadí"
+
+msgid "Underline"
+msgstr "Podtržené"
+
+msgid "Box around the text"
+msgstr "Rámeček kolem textu"
 
 msgid "Mark notes in the text"
 msgstr "Označte si poznámky v textu"
@@ -2384,9 +2426,6 @@ msgstr "Co nabízí časovač čtení jako první (Časovač v menu při čtení
 msgid "The picture on the banner that tells you the time is up."
 msgstr "Obrázek na banneru, který vám říká, že čas vypršel."
 
-msgid "cat=Sleepy cat | moon=Moon and stars | tea=Cup of tea | worm=Bookworm | sun=Sunny day | plain=Plain"
-msgstr "cat=Ospalá kočka"
-
 msgid "The big words on the banner."
 msgstr "Velká slova na transparentu."
 
@@ -2406,13 +2445,13 @@ msgid "Cup of tea"
 msgstr "Šálek čaje"
 
 msgid "Bookworm"
-msgstr "Knihomolek"
+msgstr "Knihomol"
 
 msgid "Sunny day"
 msgstr "Slunečný den"
 
 msgid "Plain"
-msgstr "Jednoduché"
+msgstr "Prosté"
 
 msgid "%s minute"
 msgid_plural "%s minutes"
@@ -2433,25 +2472,25 @@ msgid " page"
 msgstr " page"
 
 msgid " pages"
-msgstr ""
+msgstr " stran"
 
 msgid "5 more minutes"
-msgstr "5 minut"
+msgstr "Ještě 5 minut"
 
 msgid "Reading timer: %s"
 msgstr "Časovač čtení: %s"
 
 msgid "Reading timer stopped"
-msgstr "Časovač čtení se zastavil"
+msgstr "Časovač čtení zastaven"
 
 msgid "Reading timer"
 msgstr "Časovač čtení"
 
 msgid "Running"
-msgstr "Běh"
+msgstr "Běží"
 
 msgid "Read for"
-msgstr "Přečtěte si"
+msgstr "Číst po dobu"
 
 msgid "When the time is up a banner covers the page until you close it. The timer stops when you close the book or the Kobo goes to sleep."
 msgstr "Po uplynutí časového limitu se na stránce zobrazí banner, který bude zobrazen až do jejího zavření. Časovač se zastaví, když zavřete knihu nebo když zařízení Kobo přejde do režimu spánku."
@@ -2478,10 +2517,10 @@ msgid "Empty: how long you read"
 msgstr "Prázdné: jak dlouho jste četli"
 
 msgid "Stop timer"
-msgstr "Stop časovač"
+msgstr "Zastavit časovač"
 
 msgid "Preview banner"
-msgstr "Náhled banneru"
+msgstr "Náhled upozornění"
 
 msgid "Restart"
 msgstr "Restartovat"
@@ -2507,14 +2546,14 @@ msgstr "Nejdelší doba mezi nabíjeními"
 msgid "Welcome to GlyphexOS"
 msgstr "Vítejte v GlyphexOS"
 
-msgid "First, the front light. It is on so you can see what you are doing; switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
-msgstr "Nejprve přední světlo. Je zapnutý, abyste viděli, co děláte. Můžete ji kdykoliv změnit pomocí slunce v horní části obrazovky."
+msgid "How bright and how warm should the front light be? Switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
+msgstr "Jak jasné a jak teplé má být světlo? Když je v místnosti světlo, vypněte ho. Kdykoli ho změníte sluncem v horní části obrazovky."
 
 msgid "Colour"
 msgstr "Barva"
 
 msgid "Cool (white)"
-msgstr "Chladné (bílé)"
+msgstr "Studené (bílé)"
 
 msgid "Warm (amber)"
 msgstr "Teplá (jantarová)"
@@ -2538,7 +2577,7 @@ msgid "Folder name"
 msgstr "Název složky"
 
 msgid "reader"
-msgstr "čtečka"
+msgstr "ctenar"
 
 msgid "Small letters and digits; '.', '-' and '_' too. No spaces."
 msgstr "Malá písmena a číslice; také '.', '-' a '_'. Žádné mezery."
@@ -2580,7 +2619,7 @@ msgid "Your books, notes and app data are encrypted (AES-256, in the open gocryp
 msgstr "Vaše knihy, poznámky a data aplikací jsou šifrována (AES-256, v otevřeném formátu gocryptfs). Bez vašeho %s je nemůže nikdo číst, ani když je karta v počítači. Na vlastním počítači je můžete otevřít pomocí gocryptfs a stejného %s."
 
 msgid "Encrypt it"
-msgstr "Zašifrujte ho"
+msgstr "Zašifrovat"
 
 msgid "Recommended with a lock. If you forget the %s, the files are lost: Settings shows a recovery key to write down."
 msgstr "Doporučujeme s bezpečnostním zámkem. Pokud zapomenete %s, soubory budou ztraceny: Nastavení zobrazí obnovovací klíč, který si zapíšete."
@@ -2595,7 +2634,7 @@ msgid "A short PIN can be guessed by a computer that has the card. Use 6 or more
 msgstr "Krátký PIN může být uhodnut počítačem, který má kartu. Pro silnou ochranu použijte 6 nebo více číslic, případně heslo."
 
 msgid "Where are you?"
-msgstr "Kde jsi?"
+msgstr "Kde jste?"
 
 msgid "The clock, reading statistics and alarms follow your time zone."
 msgstr "Hodiny, statistiky čtení a alarmy se řídí vaším časovým pásmem."
@@ -2640,7 +2679,7 @@ msgid "Open network"
 msgstr "Otevřená síť"
 
 msgid "The password of “%s”. It is saved on this Kobo."
-msgstr "Heslo uživatele „%s“”. Je uložena v tomto zařízení Kobo."
+msgstr "Heslo uživatele „%s“. Je uložena v tomto zařízení Kobo."
 
 msgid "Skip"
 msgstr "Přeskočit"
@@ -2667,10 +2706,10 @@ msgid "connected"
 msgstr "připojen"
 
 msgid "not connected yet"
-msgstr "ještě nejste připojeni"
+msgstr "zatím nepřipojeno"
 
 msgid "Ready"
-msgstr "Připraveno"
+msgstr "Hotovo"
 
 msgid ""
 "Copy books into the Books folder from a computer (USB cable or FTP), or open the App Store for apps like the Browser, a dictionary, games or Hardcover.\n"
@@ -2691,16 +2730,31 @@ msgid "Offline: showing the apps from last time"
 msgstr "Offline: zobrazí aplikace z posledního spuštění"
 
 msgid "not reachable"
-msgstr "nedosažitelný"
+msgstr "nedostupné"
 
 msgid "Could not load the apps: %s"
 msgstr "Nelze načíst aplikace: %s"
 
+msgid "Waiting"
+msgstr "Čeká"
+
+msgid "The apps could not be installed"
+msgstr "Aplikace se nepodařilo nainstalovat"
+
 msgid "%s is installed"
 msgstr "%s je nainstalován"
 
-msgid "Could not install %s"
-msgstr "Nelze nainstalovat %s"
+msgid "%s app installed"
+msgid_plural "%s apps installed"
+msgstr[0] "%s nainstalovaná aplikace"
+msgstr[1] "%s nainstalované aplikace"
+msgstr[2] "%s nainstalovaných aplikací"
+
+msgid "Not installed: %s"
+msgstr "Nenainstalováno: %s"
+
+msgid "the download failed"
+msgstr "stahování se nezdařilo"
 
 msgid "Install from “%s”?"
 msgstr "Nainstalovat z „%s“?"
@@ -2720,29 +2774,80 @@ msgstr "Tato verze %s vyžaduje GlyphexOS %s nebo novější. Nejprve aktualizuj
 msgid "with API level %s"
 msgstr "s úrovní rozhraní API %s"
 
-msgid "%s needs %s: installing it too"
-msgstr "%s potřebuje %s: instaluji ho taky"
+msgid "needs a newer GlyphexOS"
+msgstr "potřebuje novější GlyphexOS"
 
-msgid "%s was updated to %s"
-msgstr "%s byl aktualizován na %s"
+msgid "Waiting  ·  needed by %s"
+msgstr "Čeká  ·  potřebuje ji %s"
 
-msgid "From version %s."
-msgstr "Z verze %s."
+msgid "Downloading  ·  %s of %s"
+msgstr "Stahuje se  ·  %s z %s"
 
-msgid "%s app installed"
-msgid_plural "%s apps installed"
-msgstr[0] "%s nainstalovaná aplikace"
-msgstr[1] "%s nainstalované aplikace"
-msgstr[2] "%s nainstalovaných aplikací"
+msgid "Updated from %s to %s"
+msgstr "Aktualizováno z %s na %s"
 
-msgid "Waiting"
-msgstr "Čekám"
+msgid "Installed  ·  version %s"
+msgstr "Nainstalováno  ·  verze %s"
+
+msgid "Stopped"
+msgstr "Zastaveno"
+
+msgid "What's new in %s"
+msgstr "Co je nového v %s"
+
+msgid "Could not install %s"
+msgstr "Nelze nainstalovat %s"
+
+msgid "Installing %s"
+msgstr "Instaluje se %s"
+
+msgid "Installing %s of %s"
+msgstr "Instaluje se %s z %s"
+
+msgid "%s app was not installed"
+msgid_plural "%s apps were not installed"
+msgstr[0] "%s aplikace se nenainstalovala"
+msgstr[1] "%s aplikace se nenainstalovaly"
+msgstr[2] "%s aplikací se nenainstalovalo"
+
+msgid "All done"
+msgstr "Hotovo"
+
+msgid "Stop all"
+msgstr "Zastavit vše"
+
+msgid "Stop"
+msgstr "Zastavit"
+
+msgid "Apps are being installed"
+msgstr "Instalují se aplikace"
+
+msgid "Too many apps run in the background for the App Store to go on there. Closing it now stops the installation."
+msgstr "Na pozadí běží příliš mnoho aplikací, App Store tam nemůže pokračovat. Když ho teď zavřete, instalace se zastaví."
+
+msgid "Stop and close"
+msgstr "Zastavit a zavřít"
 
 msgid "The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you install it again, or delete it too."
 msgstr "Aplikace je z tohoto zařízení Kobo odebrána. Můžete si ponechat její data (stažená data, nastavení, chaty) pro případ, že ji znovu nainstalujete, nebo ji také smazat."
 
 msgid "Remove app"
 msgstr "Odstraňte aplikaci"
+
+msgid "Loading…"
+msgstr "Načítání…"
+
+msgid "Could not load it: %s"
+msgstr "Nelze načíst: %s"
+
+msgid "installed"
+msgstr "nainstalován"
+
+msgid "Nothing is written here yet."
+msgstr "Zatím tu nic není."
+
+msgid "What changed"
+msgstr "Co se změnilo"
 
 msgid "From %s"
 msgstr "Od %s"
@@ -2751,10 +2856,7 @@ msgid "“%s” (not from GlyphexOS)"
 msgstr "„%s“ (ne z GlyphexOS)"
 
 msgid "Uses"
-msgstr "Použití"
-
-msgid "What's new in %s"
-msgstr "Co je nového v %s"
+msgstr "Používá"
 
 msgid "Part of GlyphexOS: it is updated with the system and cannot be removed."
 msgstr "Součást systému GlyphexOS: aktualizuje se spolu se systémem a nelze jej odstranit."
@@ -2765,20 +2867,23 @@ msgstr "Získat  ·  %s"
 msgid "Update"
 msgstr "Aktualizovat"
 
-msgid "Installing…"
-msgstr "Instalace…"
+msgid "Waiting…"
+msgstr "Čeká…"
+
+msgid "Installing… %s%%"
+msgstr "Instaluje se… %s%%"
+
+msgid "All versions"
+msgstr "Všechny verze"
 
 msgid "Get"
 msgstr "Získat"
 
 msgid "Built in"
-msgstr "Vestavěný"
+msgstr "Vestavěná"
 
 msgid "  ·  %s available"
 msgstr "  ·  %s k dispozici"
-
-msgid "needs a newer GlyphexOS"
-msgstr "potřebuje novější GlyphexOS"
 
 msgid "Not reachable: %s"
 msgstr "Nedostupné: %s"
@@ -2799,7 +2904,7 @@ msgid "Refresh"
 msgstr "Obnovit"
 
 msgid "Refreshing…"
-msgstr "Osvěžující…"
+msgstr "Obnovuje se…"
 
 msgid "About this source"
 msgstr "O tomto zdroji"
@@ -2829,13 +2934,13 @@ msgid "This source is already in the list"
 msgstr "Tento zdroj je již v seznamu"
 
 msgid "Reading %sindex.ini…"
-msgstr "Čtení souboru %sindex"
+msgstr "Čte se %sindex.ini…"
 
 msgid "Not an app repository"
 msgstr "Není to úložiště aplikací"
 
 msgid "Could not read %sindex.ini: %s"
-msgstr "Nelze číst soubor %sindex %s"
+msgstr "Nelze přečíst %sindex.ini: %s"
 
 msgid "No apps found"
 msgstr "Nebyly nalezeny žádné aplikace"
@@ -2856,7 +2961,7 @@ msgstr ""
 "Aplikace z přidaných zdrojů nejsou kontrolovány systémem GlyphexOS.Přidejte pouze důvěryhodné zdroje, které jsou pro vás relevantní."
 
 msgid "“%s” added"
-msgstr "Přidáno „%s"
+msgstr "Přidáno „%s“"
 
 msgid "Sources"
 msgstr "Zdroje"
@@ -2871,7 +2976,7 @@ msgid "Writing"
 msgstr "Psaní"
 
 msgid "Drawing"
-msgstr "Kresba"
+msgstr "Kreslení"
 
 msgid "Games"
 msgstr "Hry"
@@ -2898,10 +3003,10 @@ msgid "No apps found."
 msgstr "Nebyly nalezeny žádné aplikace."
 
 msgid "Nothing found for “%s”."
-msgstr "Pro „%s“ nebylo nic nalezeno”."
+msgstr "Pro „%s“ nebylo nic nalezeno."
 
 msgid "No apps in “%s”."
-msgstr "V „%s“ nejsou žádné aplikace”."
+msgstr "V „%s“ nejsou žádné aplikace."
 
 msgid "Every app is up to date."
 msgstr "Každá aplikace je aktuální."
@@ -2932,6 +3037,12 @@ msgid_plural "Install %s apps"
 msgstr[0] "Nainstalujte %s aplikaci"
 msgstr[1] "Nainstalujte si %s aplikace"
 msgstr[2] "Nainstalujte %s aplikací"
+
+msgid "Installing %s  ·  %s of %s"
+msgstr "Instaluje se %s  ·  %s z %s"
+
+msgid "These updates need a newer GlyphexOS (Settings > Updates)."
+msgstr "Tyto aktualizace potřebují novější GlyphexOS (Nastavení > Aktualizace)."
 
 msgid "Already installed"
 msgstr "Již nainstalováno"
@@ -3348,7 +3459,7 @@ msgid "Read %d minutes every day"
 msgstr "Čtení %d minut každý den"
 
 msgid "%.1f hours"
-msgstr ""
+msgstr "%.1f hodin"
 
 msgid " book"
 msgstr " kniha"
@@ -3408,7 +3519,7 @@ msgid "A book takes you about %s, so that is %s a day. Over the last 30 days you
 msgstr "Kniha vás zabere asi %s, takže to je %s denně. Za posledních 30 dní jste četli %s denně%s"
 
 msgid " - enough."
-msgstr " - Dost."
+msgstr " – to stačí."
 
 msgid " - a little more is needed."
 msgstr " - je zapotřebí trochu víc."
@@ -3417,7 +3528,7 @@ msgid "%s pages to go: %d a day (%d a week)."
 msgstr "Zbývá %s stránek: %d denně (%d týdně)."
 
 msgid "%.1f hours to go: %s a day."
-msgstr ""
+msgstr "Zbývá %.1f hodin: %s denně."
 
 msgid "At your pace so far you would end at %s (%d%% of the goal)."
 msgstr "Při dosavadním tempu byste skončili na %s (%d%% cíle)."
@@ -3432,16 +3543,16 @@ msgid "%d h %02d min"
 msgstr "%d h %02d min"
 
 msgid "%d min %02d s"
-msgstr ""
+msgstr "%d min %02d s"
 
 msgid "%d min"
 msgstr "%d min"
 
 msgid "%.1f MB"
-msgstr ""
+msgstr "%.1f MB"
 
 msgid "%.0f KB"
-msgstr ""
+msgstr "%.0f KB"
 
 msgid "AM"
 msgstr "AM"
@@ -3477,7 +3588,7 @@ msgid "Today"
 msgstr "Dnes"
 
 msgid "Open the calendar"
-msgstr "Otevřete kalendář"
+msgstr "Otevřít kalendář"
 
 msgid "Get the Calendar app"
 msgstr "Stáhněte si aplikaci Kalendář"
@@ -3489,7 +3600,7 @@ msgid "No picture"
 msgstr "Žádný obrázek"
 
 msgid "Fit"
-msgstr "Fit"
+msgstr "Přizpůsobit"
 
 msgid "Saved"
 msgstr "Uloženo"
@@ -3528,13 +3639,13 @@ msgid "First picture"
 msgstr "První obrázek"
 
 msgid "Save to Pictures"
-msgstr "Uložit do složky Obrázky"
+msgstr "Uložit do Obrázků"
 
 msgid "Turn right"
-msgstr "Odbočte doprava"
+msgstr "Otočit doprava"
 
 msgid "Turn left"
-msgstr "Odbočte vlevo"
+msgstr "Otočit doleva"
 
 msgid "Fit to screen"
 msgstr "Přizpůsobit obrazovce"
@@ -3552,7 +3663,7 @@ msgid "Cannot open %s"
 msgstr "Nelze otevřít %s"
 
 msgid "%s keeps stopping"
-msgstr "%s se neustále zastavuje"
+msgstr "Aplikace %s se opakovaně zastavuje"
 
 msgid ""
 "%s stopped working the last %s times it was used%s\n"
@@ -3564,7 +3675,7 @@ msgstr ""
 "Resetováním se spustí jako nový. Jeho data (stažené soubory, nastavení) jsou přesunuta stranou, nikoli vymazána."
 
 msgid "Open anyway"
-msgstr "Otevřete to stejně"
+msgstr "Přesto otevřít"
 
 msgid "Reset"
 msgstr "Obnovit výchozí"
@@ -3707,8 +3818,8 @@ msgstr "Není připojen"
 msgid "Choose a network below."
 msgstr "Níže vyberte síť."
 
-msgid "None of your saved networks is in range.%s"
-msgstr ""
+msgid "None of your saved networks is in range."
+msgstr "Žádná z uložených sítí není v dosahu."
 
 msgid "Wi-Fi could not start: %s"
 msgstr "Wi-Fi se nepodařilo spustit: %s"
@@ -3789,28 +3900,28 @@ msgid "If it only sleeps"
 msgstr "Pokud jen spí"
 
 msgid "about %s"
-msgstr "o %s"
+msgstr "asi %s"
 
 msgid "Reading uses"
-msgstr "Čtení používá"
+msgstr "Čtení spotřebuje"
 
 msgid "%.1f %% an hour"
-msgstr ""
+msgstr "%.1f %% za hodinu"
 
 msgid "Battery condition"
 msgstr "Stav baterie"
 
 msgid "good"
-msgstr "dobře"
+msgstr "dobrý"
 
 msgid "a little worn"
 msgstr "trochu opotřebované"
 
 msgid "worn"
-msgstr "opotřebované"
+msgstr "opotřebovaná"
 
 msgid "It still holds"
-msgstr "Stále to platí"
+msgstr "Zbývající kapacita"
 
 msgid "%d %% of what it did when new"
 msgstr "%d %% toho, co dělalo, když bylo nové"
@@ -3822,13 +3933,13 @@ msgid "%d %%"
 msgstr "%d %%"
 
 msgid "Charge up to"
-msgstr "Nabíjejte až do"
+msgstr "Nabíjet do"
 
 msgid "80 %, lasts longer"
 msgstr "80 %, vydrží déle"
 
 msgid "100 %"
-msgstr ""
+msgstr "100 %"
 
 msgid "Front light"
 msgstr "Podsvícení"
@@ -3858,7 +3969,7 @@ msgid "User"
 msgstr "Uživatel"
 
 msgid "Reader"
-msgstr "Čtečka"
+msgstr "Čtenář"
 
 msgid "Switch user"
 msgstr "Přepnout uživatele"
@@ -3867,7 +3978,7 @@ msgid "Lock now"
 msgstr "Zamknout nyní"
 
 msgid "Change picture"
-msgstr "Změna obrázku"
+msgstr "Změnit obrázek"
 
 msgid "Add a picture"
 msgstr "Přidat obrázek"
@@ -3876,13 +3987,13 @@ msgid "Your picture"
 msgstr "Váš obrázek"
 
 msgid "Picture changed"
-msgstr "Změna obrázku"
+msgstr "Obrázek změněn"
 
 msgid "Remove picture"
 msgstr "Odstranit obrázek"
 
 msgid "Picture removed"
-msgstr "Obrázek byl odstraněn"
+msgstr "Obrázek odebrán"
 
 msgid "  ·  encrypted"
 msgstr "  ·  šifrováno"
@@ -3975,7 +4086,7 @@ msgid "Hide"
 msgstr "Skrýt"
 
 msgid "Please type something first"
-msgstr "Napište prosím nejprve něco"
+msgstr "Nejdřív něco napište"
 
 msgid "GlyphexOS %s."
 msgstr "GlyphexOS %s."
@@ -4032,7 +4143,7 @@ msgid "Could not write the file."
 msgstr "Do souboru se nepodařilo zapsat."
 
 msgid "The clock is not set yet; the VPN needs the right time."
-msgstr "Hodiny ještě nejsou nastaveny."
+msgstr "Hodiny ještě nejsou nastavené; VPN potřebuje správný čas."
 
 msgid "The VPN server %s was not found."
 msgstr "VPN server %s nebyl nalezen."
@@ -4092,7 +4203,7 @@ msgid "Customize"
 msgstr "Přizpůsobení"
 
 msgid "Top bar, home screen bar, wallpaper, sleep, power-off and lock screens"
-msgstr ""
+msgstr "Horní lišta, lišta domovské obrazovky, tapeta, obrazovky spánku, vypnutí a zámku"
 
 msgid "Files & apps"
 msgstr "Soubory a aplikace"
@@ -4125,7 +4236,7 @@ msgid "About %d h %02d min left if you keep using it like now"
 msgstr "Zbývá asi %d h %02d min, pokud budete pokračovat v používání jako teď"
 
 msgid "Not plugged in"
-msgstr "Nepřipojeno k napájení"
+msgstr "Není zapojeno"
 
 msgid "Not known yet: it shows after a few charges (%d %% done)"
 msgstr "Zatím neznámé: ukáže se po několika nabití (%d %% hotové)"
@@ -4134,7 +4245,7 @@ msgid "Good"
 msgstr "Dobrý"
 
 msgid "A little worn"
-msgstr "Trochu opotřebené"
+msgstr "Trochu opotřebená"
 
 msgid "Worn: it holds much less than when new"
 msgstr "Opotřebený: drží mnohem méně než když je nový"
@@ -4212,7 +4323,7 @@ msgid "Connected (%s)"
 msgstr "Připojeno (%s)"
 
 msgid "Connects with Wi-Fi"
-msgstr "Připojuje se k síti Wi-Fi"
+msgstr "Připojí se s Wi-Fi"
 
 msgid "Connects when a chosen app opens"
 msgstr "Připojí se při spuštění vybrané aplikace"
@@ -4239,7 +4350,7 @@ msgid "No size limit"
 msgstr "Žádný limit velikosti"
 
 msgid "Only this start"
-msgstr "Jen tento start"
+msgstr "Jen toto spuštění"
 
 msgid "The last 2 starts"
 msgstr "Poslední 2 starty"
@@ -4314,10 +4425,10 @@ msgid "Narrow"
 msgstr "Úzký"
 
 msgid "Wide"
-msgstr "Široký"
+msgstr "Široké"
 
 msgid "Tap left/right edge"
-msgstr "Klepněte na levý/pravý okraj"
+msgstr "Klepnutí na levý/pravý okraj"
 
 msgid "Tap anywhere, left half goes back"
 msgstr "Klepněte kdekoliv, levá polovina jde zpět"
@@ -4362,7 +4473,7 @@ msgid "Keep the current page"
 msgstr "Ponechání aktuální stránky"
 
 msgid "Blank"
-msgstr "Prázdné"
+msgstr "Prázdná"
 
 msgid "Automatic"
 msgstr "Automaticky"
@@ -4410,7 +4521,7 @@ msgid "Kinder to the battery: it stays good for more years"
 msgstr "Je šetrnější k baterii: vydrží déle"
 
 msgid "Start immediately"
-msgstr "Začněte ihned"
+msgstr "Spustit hned"
 
 msgid "2 seconds"
 msgstr "2 sekundy"
@@ -4425,7 +4536,7 @@ msgid "10 seconds"
 msgstr "10 sekund"
 
 msgid "Always wait"
-msgstr "Vždy počkejte"
+msgstr "Vždy čekat"
 
 msgid "Every hour"
 msgstr "Každou hodinu"
@@ -4500,7 +4611,7 @@ msgid "Important and urgent only"
 msgstr "Pouze důležité a naléhavé"
 
 msgid "Urgent only"
-msgstr "Pouze naléhavé"
+msgstr "Jen naléhavé"
 
 msgid "Emergencies, such as a release to avoid"
 msgstr "Nouzové situace, jako je propuštění, aby se zabránilo"
@@ -4515,7 +4626,7 @@ msgid "0 % is cool white, 100 % is warm amber light (easier on the eyes at night
 msgstr "0 % je studená bílá, 100 % je teplé oranžové světlo (v noci šetrnější k očím)."
 
 msgid "Full page refresh"
-msgstr "Obnovit celou stránku"
+msgstr "Úplné překreslení stránky"
 
 msgid "How often the screen flashes to remove ghosting (Kobo's default is every 6 pages)."
 msgstr "Jak často obrazovka bliká, aby se odstranilo duchování (výchozí nastavení Kobo je každých 6 stránek)."
@@ -4542,7 +4653,7 @@ msgid "How long the display's high-voltage supply stays on after an update."
 msgstr "Jak dlouho zůstane po aktualizaci zapnuté napájení displeje vysokým napětím."
 
 msgid "Typeface for book text. Add your own TTF/OTF fonts to the Fonts folder."
-msgstr ""
+msgstr "Písmo pro text knih. Vlastní písma TTF/OTF přidejte do složky Fonts."
 
 msgid "Font size"
 msgstr "Velikost písma"
@@ -4551,7 +4662,7 @@ msgid "Size of book text in points."
 msgstr "Velikost textu knihy v bodech."
 
 msgid "Font darkness"
-msgstr "Tmavost písma"
+msgstr "Tučnost písma"
 
 msgid "Makes thin letters heavier and blacker on E Ink."
 msgstr "Tenká písmena jsou na E Ink těžší a černější."
@@ -4563,7 +4674,7 @@ msgid "Space around the text."
 msgstr "Mezera kolem textu."
 
 msgid "Justify text"
-msgstr "Zarovnání textu"
+msgstr "Zarovnat do bloku"
 
 msgid "Align both edges of paragraphs."
 msgstr "Zarovnejte oba okraje odstavců."
@@ -4575,7 +4686,7 @@ msgid "Use the book's own alignment, indents and spacing. Turn off for plain, un
 msgstr "Použijte vlastní zarovnání, odsazení a mezery knihy. Vypněte pro prostý, jednotný text."
 
 msgid "Page turning"
-msgstr "Otáčím stránkou"
+msgstr "Otáčení stránek"
 
 msgid "How to turn pages. The middle of the screen always opens the menu."
 msgstr "Jak otáčet stránky. Uprostřed obrazovky se vždy otevře menu."
@@ -4659,7 +4770,7 @@ msgid "MAC address"
 msgstr "MAC adresa"
 
 msgid "Traffic"
-msgstr "Doprava"
+msgstr "Přenesená data"
 
 msgid "Address for your computer"
 msgstr "Adresa pro váš počítač"
@@ -4695,7 +4806,7 @@ msgid "USB"
 msgstr "USB"
 
 msgid "Ask before connecting"
-msgstr "Před připojením se zeptat"
+msgstr "Zeptat se před připojením"
 
 msgid "When the cable is plugged into a computer, ask whether to share the SD card. Off: share it automatically every time."
 msgstr "Po připojení kabelu k počítači se zeptejte, zda chcete sdílet SD kartu. Vypnuto: sdílení se provádí pokaždé automaticky."
@@ -4722,7 +4833,7 @@ msgid "A battery that is not charged to the top wears out more slowly. Charge to
 msgstr "Baterie, která není nabitá na maximum, se opotřebovává pomaleji a vybíjí se rychleji. Před cestou nabijte na 100 %."
 
 msgid "Go to sleep"
-msgstr "Jdi spát"
+msgstr "Uspat"
 
 msgid "Sleep after this long without use. Press the power button to wake."
 msgstr "Po tak dlouhé době bez použití se nemůžete vyspat. Probuďte telefon stisknutím tlačítka napájení."
@@ -4734,7 +4845,7 @@ msgid "Switch off completely after sleeping this long. Sleeping uses very little
 msgstr "Po tak dlouhém spánku se úplně vypněte. Režim spánku spotřebovává velmi málo baterie a při téměř vybité baterii se čtečka sama vypne."
 
 msgid "Sleep cover"
-msgstr "Spánek kryt"
+msgstr "Uspávací pouzdro"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "Uspí se, když je magnetický kryt zavřený a probudí se, když se otevře."
@@ -4743,7 +4854,7 @@ msgid "What the screen shows while sleeping."
 msgstr "Co se zobrazuje na obrazovce během spánku."
 
 msgid "Measurements"
-msgstr "Měření"
+msgstr "Naměřené hodnoty"
 
 msgid "Deep sleep"
 msgstr "Hluboký spánek"
@@ -4752,13 +4863,13 @@ msgid "While sleeping, stop the processor and keep only the memory alive (weeks 
 msgstr "Během spánku vypněte procesor a ponechte pouze paměť naživu (týdenní pohotovostní režim). Vypněte pouze v případě, že se probuzení nezdaří."
 
 msgid "Deep sleep depth"
-msgstr "Hloubka hlubokého spánku"
+msgstr "Úroveň hlubokého spánku"
 
 msgid "If the reader ever fails to wake, GlyphexOS restarts it by itself and uses a lighter sleep until the next update."
 msgstr "Pokud se čtečka někdy neprobudí, GlyphexOS ji sám restartuje a do příští aktualizace přejde do lehčího režimu spánku."
 
 msgid "Status LED heartbeat"
-msgstr "Stavová LED srdeční tep"
+msgstr "Blikání stavové LED"
 
 msgid "Blink the white LED every 3 s while running (diagnostics, costs a little battery)."
 msgstr "Během běhu bliká bílá LED každé 3 sekundy (diagnostika, vybíjí trochu baterie)."
@@ -4773,7 +4884,7 @@ msgid "Current time"
 msgstr "Aktuální čas"
 
 msgid "Show 13:00 instead of 1:00 PM."
-msgstr "1:00 PM → 13:00"
+msgstr "Zobrazovat 13:00 místo 1:00 PM."
 
 msgid "First day of the week"
 msgstr "Ježíš řekl"
@@ -4805,8 +4916,8 @@ msgstr "Uživatelské rozhraní se spustilo při startu (nainstalováno v /home/
 msgid "Boot menu countdown"
 msgstr "Odpočítávání od spuštění nabídky"
 
-msgid "How long the boot menu waits before starting the home manager."
-msgstr "Jak dlouho bude bootovací menu čekat před spuštěním správce domácího prostředí."
+msgid "How long the boot menu waits before starting the home manager. Touch the screen while GlyphexOS starts to open it at any time."
+msgstr "Jak dlouho čeká spouštěcí nabídka, než se otevře domovská obrazovka. Dotkněte se obrazovky při startu GlyphexOS a otevřete ji kdykoli."
 
 msgid "Calibrate touch screen"
 msgstr "Kalibrace dotykové obrazovky"
@@ -4845,7 +4956,7 @@ msgid "Send a test notification"
 msgstr "Odeslat zkušební upozornění"
 
 msgid "Shows how notifications look."
-msgstr "Zobrazuje."
+msgstr "Ukáže, jak vypadají oznámení."
 
 msgid "Clipboard history"
 msgstr "Historie schránky"
@@ -4857,7 +4968,7 @@ msgid "Clipboard"
 msgstr "Schránka"
 
 msgid "Entries to keep"
-msgstr "Záznamy k uchování"
+msgstr "Kolik položek uchovat"
 
 msgid "Pinned entries are kept in addition."
 msgstr "Připnuté položky jsou navíc uchovávány."
@@ -4884,7 +4995,7 @@ msgid "A notification when free space drops under this."
 msgstr "Upozornění, když volné místo klesne pod tuto hodnotu."
 
 msgid "Space"
-msgstr "Prostor"
+msgstr "Místo"
 
 msgid "Book covers, web pages and other files apps can make again. Nothing of yours is deleted."
 msgstr "Obálky knih, webové stránky a další soubory mohou aplikace vytvářet znovu. Nic z vašeho se nesmaže."
@@ -4929,7 +5040,7 @@ msgid "Power-off screen text"
 msgstr "Text na obrazovce vypnutí"
 
 msgid "Restart screen text"
-msgstr "Restartujte text na obrazovce"
+msgstr "Text na obrazovce restartu"
 
 msgid "Lock screen text"
 msgstr "Text na zamykací obrazovce"
@@ -4953,7 +5064,7 @@ msgid "Lock"
 msgstr "Zamknout"
 
 msgid "Ask after sleep"
-msgstr "Zeptejte se po spánku"
+msgstr "Ptát se po spánku"
 
 msgid "A short nap does not need the PIN again."
 msgstr "Krátké zdřímnutí už PIN kód znovu nepotřebuje, takže se nemusíte bát."
@@ -4965,7 +5076,7 @@ msgid "With several users, the reader starts on a screen to choose (users withou
 msgstr "U více uživatelů se čtečka spustí na obrazovce, ze které si můžete vybrat (uživatelé bez zámku klepnou na své jméno)."
 
 msgid "Logs now"
-msgstr "Přihlaste se nyní"
+msgstr "Protokoly nyní"
 
 msgid "Logs"
 msgstr "Protokoly"
@@ -4992,13 +5103,13 @@ msgid "Everything except the log of this start (which is needed if something goe
 msgstr "Vše kromě protokolu tohoto spuštění (který je potřeba, pokud se něco pokazí teď)."
 
 msgid "Keep reading statistics"
-msgstr "Čtěte dál"
+msgstr "Vést statistiku čtení"
 
 msgid "Reading sessions older than this are removed from the statistics (calendar, streaks, time read). Your books' progress and finished marks are kept either way."
 msgstr "Relace čtení starší než tento čas jsou ze statistik odstraněny (kalendář, série, čas čtení). Postup a dokončené známky ve vašich knihách jsou uchovávány v obou případech."
 
 msgid "Reading statistics"
-msgstr "Čtení statistik"
+msgstr "Statistiky čtení"
 
 msgid "Software"
 msgstr "Software"
@@ -5061,7 +5172,7 @@ msgid "No automatic checks below this level, unless the reader is charging."
 msgstr "Pod touto úrovní se neprovádí žádná automatická kontrola, pokud se čtečka nenabíjí."
 
 msgid "Check apps too"
-msgstr "Zkontrolujte také aplikace"
+msgstr "Hledat i aktualizace aplikací"
 
 msgid "Apps, home managers and reading managers from the App Store's sources."
 msgstr "Aplikace, domácí správci a správci čtení ze zdrojů App Storu."
@@ -5112,13 +5223,13 @@ msgid "Device"
 msgstr "Zařízení"
 
 msgid "Display"
-msgstr "Displej"
+msgstr "Obrazovka"
 
 msgid "Memory"
 msgstr "Paměť"
 
 msgid "Running for"
-msgstr "Běžím za"
+msgstr "Zapnuto"
 
 msgid "Unique ID"
 msgstr "Jedinečné ID"
@@ -5228,6 +5339,9 @@ msgstr "Soubor aktualizace je poškozen. Stáhněte si ji znovu."
 msgid "Copying the new system…"
 msgstr "Kopírování nového systému…"
 
+msgid "Installing…"
+msgstr "Instaluje se…"
+
 msgid "Update not finished"
 msgstr "Aktualizace nebyla dokončena"
 
@@ -5313,7 +5427,7 @@ msgid "PIN or password · encrypted"
 msgstr "PIN nebo heslo · šifrováno"
 
 msgid "locked"
-msgstr "zamčené"
+msgstr "zamčeno"
 
 msgid "PIN · encrypted"
 msgstr "PIN · šifrováno"
@@ -5325,13 +5439,13 @@ msgid "Sleep"
 msgstr "Spánek"
 
 msgid "Too many wrong tries. Try again in %lu %s."
-msgstr ""
+msgstr "Příliš mnoho chybných pokusů. Zkuste to znovu za %lu %s."
 
 msgid "min"
 msgstr "min"
 
 msgid "Opening your home…"
-msgstr "Otevíráme váš domov…"
+msgstr "Otevírá se vaše složka…"
 
 msgid "Checking…"
 msgstr "Kontrola…"
@@ -5340,10 +5454,10 @@ msgid "%s %d %s before a pause."
 msgstr "%s %d %s před pauzou."
 
 msgid "try"
-msgstr "zkuste"
+msgstr "pokus"
 
 msgid "tries"
-msgstr "tries"
+msgstr "pokusy"
 
 msgid "A PIN has at least %d digits"
 msgstr "Kód PIN má nejméně %d číslic"
@@ -5376,7 +5490,7 @@ msgid "Tap Check now to look for a new GlyphexOS"
 msgstr "Klepnutím na možnost Zkontrolovat nyní vyhledejte nový systém GlyphexOS"
 
 msgid "%d%%  (%lld of %lld MB)"
-msgstr ""
+msgstr "%d%%  (%lld z %lld MB)"
 
 msgid "The newest is GlyphexOS %s. It takes %d updates from here; each one is installed by itself, with a restart in between."
 msgstr "Nejnovější je GlyphexOS %s. Odsud trvá %d aktualizací; každá z nich se instaluje sama od sebe, s restartem mezitím."

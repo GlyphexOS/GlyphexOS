@@ -13,14 +13,14 @@ msgid_plural "%s apps"
 msgstr[0] "%s برنامه"
 msgstr[1] "%s برنامه"
 
-msgid ""
-"%sVersion %s%s\n"
-"ID: %s\n"
-"Size: %s%s"
-msgstr ""
+msgid "Version %s"
+msgstr "نسخه %s"
 
 msgid " by %s"
 msgstr " توسط %s"
+
+msgid "Size: %s"
+msgstr "اندازه: %s"
 
 msgid ""
 "\n"
@@ -128,14 +128,8 @@ msgstr "جابه‌جایی"
 msgid "Folder"
 msgstr "پوشه"
 
-msgid "Version %s"
-msgstr "نسخه %s"
-
 msgid "built in"
-msgstr "ساخته شده"
-
-msgid "Folder · %d app%s"
-msgstr ""
+msgstr "پیش‌ساخته"
 
 msgid "Add apps"
 msgstr "اضافه کردن برنامه ها"
@@ -147,18 +141,18 @@ msgid "The apps go back to the main page"
 msgstr "برنامه‌ها به صفحه اصلی برمی‌گردند"
 
 msgid "Several: on"
-msgstr "چند: روشن"
+msgstr "چندتایی: روشن"
 
 msgid "Several: off"
-msgstr "چند: off"
+msgstr "چندتایی: خاموش"
 
 msgid "Tap an app to move it"
 msgstr "برای حرکت دادن یک برنامه به آن ضربه بزنید"
 
 msgid "%s lifted"
 msgid_plural "%s lifted"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s قاب برداشته شد"
+msgstr[1] "%s قاب برداشته شد"
 
 msgid "Tap its new place"
 msgstr "روی مکان جدید آن ضربه بزنید"
@@ -172,14 +166,11 @@ msgstr "متوسط"
 msgid "Small"
 msgstr "کوچک"
 
-msgid "Size: %s"
-msgstr "اندازه: %s"
-
 msgid "Names: on"
-msgstr "نام‌ها: on"
+msgstr "نام‌ها: روشن"
 
 msgid "Names: off"
-msgstr "نام‌ها: افسر"
+msgstr "نام‌ها: خاموش"
 
 msgid "Now tap where they should go"
 msgstr "حالا به جایی که باید بروند ضربه بزنید"
@@ -209,7 +200,7 @@ msgid "Left to right, as in the top bar above. Switch an item off to hide it; �
 msgstr "از چپ به راست، همانند نوار بالا. برای مخفی کردن یک شیء آن را خاموش کنید؛ با «و» آن را حرکت دهید. \"شما\" تصویر شماست: برای تغییر کاربر، قفل کردن خواننده یا تغییر عکس خود به آن در نوار بالا ضربه بزنید."
 
 msgid "Shown"
-msgstr "نشان داده شده"
+msgstr "نمایش داده‌شده"
 
 msgid "The time. Tap: the calendar"
 msgstr "زمان. لمس کنید: تقویم"
@@ -236,7 +227,7 @@ msgid "Back to the usual top bar"
 msgstr "برگردیم به نوار بالایی معمول"
 
 msgid "Top bar"
-msgstr "نوار بالايی"
+msgstr "نوار بالا"
 
 msgid "Library"
 msgstr "کتابخانه"
@@ -278,13 +269,13 @@ msgid "A picture behind your apps on the home screen. It is lightened so the nam
 msgstr "تصویری که پشت برنامه‌های شما در صفحه اصلی قرار دارد. این رنگ روشن تر است تا نام‌ها قابل خواندن بمانند؛ در E Ink یک تصویر آرام با جزئیات کمی بهترین کار را می‌کند."
 
 msgid "%s %% lighter"
-msgstr ""
+msgstr "%s %% سبک‌تر"
 
 msgid "Darker"
-msgstr "تاریک تر"
+msgstr "تیره‌تر"
 
 msgid "Lighter"
-msgstr "آتيش"
+msgstr "روشن‌تر"
 
 msgid "Choose another picture"
 msgstr "عکس دیگری انتخاب کنید"
@@ -302,28 +293,28 @@ msgid "Wallpaper set: see it under Apps"
 msgstr "مجموعه والپیپر: آن را در بخش برنامه‌ها ببینید"
 
 msgid "No wallpaper"
-msgstr "بدون ديوارپوش"
+msgstr "بدون کاغذدیواری"
 
 msgid "Sleep screen"
-msgstr "صفحه خواب"
+msgstr "صفحهٔ خواب"
 
 msgid "While the reader sleeps (unless Settings > Power keeps the current page)."
 msgstr "در حالی که خواننده خواب است (مگر اینکه تنظیمات > قدرت صفحه فعلی را نگه دارد)."
 
 msgid "Power-off screen"
-msgstr "صفحه خاموش"
+msgstr "صفحهٔ خاموشی"
 
 msgid "Stays on the screen after powering off: E Ink needs no power to keep it."
 msgstr "پس از خاموش شدن روی صفحه باقی می‌ماند: ای ینک برای ماندن نیازی به برق ندارد."
 
 msgid "Restart screen"
-msgstr "صفحه را دوباره شروع کنید"
+msgstr "صفحهٔ راه‌اندازی دوباره"
 
 msgid "While GlyphexOS restarts."
 msgstr "در حالی که GlyphexOS دوباره شروع می شود."
 
 msgid "Lock screen"
-msgstr "قفل کردن صفحه نمایش"
+msgstr "صفحهٔ قفل"
 
 msgid "The picture goes behind the PIN or password (lightened); the text shows under the date, e.g. who to call if it is found."
 msgstr "تصویر پشت کد PIN یا رمز عبور قرار می‌گیرد (روشن‌تر)؛ متن زیر تاریخ نمایش داده می‌شود، برای مثال در صورت پیدا شدن با چه کسی تماس بگیرید."
@@ -344,7 +335,7 @@ msgid "Choose"
 msgstr "انتخاب"
 
 msgid "Picture set"
-msgstr "مجموعه عکس"
+msgstr "تصویر تنظیم شد"
 
 msgid "None"
 msgstr "هیچ‌کدام"
@@ -359,7 +350,7 @@ msgid "If found, please call …"
 msgstr "اگر پیدا شد، لطفاً با شماره … تماس بگیرید…"
 
 msgid "Your text"
-msgstr "پیامک شما"
+msgstr "متن شما"
 
 msgid "Clear"
 msgstr "پاک کردن"
@@ -380,7 +371,7 @@ msgid "Reading now"
 msgstr "در حال خواندن"
 
 msgid "Not started"
-msgstr "شروع نشده است"
+msgstr "شروع‌نشده"
 
 msgid "Finished"
 msgstr "تمام‌شده"
@@ -404,7 +395,7 @@ msgid "Progress"
 msgstr "پیشرفت"
 
 msgid "My order"
-msgstr "دستور من"
+msgstr "ترتیب من"
 
 msgid "%s chapter"
 msgid_plural "%s chapters"
@@ -415,7 +406,7 @@ msgid "Finished%s"
 msgstr "%s تمام شد"
 
 msgid "%s%% read"
-msgstr ""
+msgstr "%s%% خوانده شده"
 
 msgid "Page %s of %s"
 msgstr "صفحهٔ %s از %s"
@@ -438,7 +429,7 @@ msgstr[0] "%s جلد"
 msgstr[1] "%s جلد"
 
 msgid "Continue reading"
-msgstr "به خواندن ادامه دهید"
+msgstr "ادامهٔ خواندن"
 
 msgid "%s book  ›"
 msgid_plural "%s books  ›"
@@ -491,7 +482,7 @@ msgid "%s added to Favourites"
 msgstr "%s به مورد علاقه‌ها اضافه شد"
 
 msgid "New collection"
-msgstr "مجموعه جدید"
+msgstr "مجموعهٔ تازه"
 
 msgid "Name, e.g. To read, Summer, Classics"
 msgstr "نام، برای مثال نام خانوادگی. برای خواندن، تابستان، کلاسیک‌ها"
@@ -515,7 +506,7 @@ msgid "already in it"
 msgstr "الان هم توش هستم"
 
 msgid "New collection…"
-msgstr "مجموعه جدید…"
+msgstr "مجموعهٔ تازه…"
 
 msgid "Add to collection"
 msgstr "اضافه کردن به مجموعه"
@@ -526,20 +517,20 @@ msgstr "%s files"
 msgid "Delete %s?"
 msgstr "حذف %s؟"
 
-msgid "The file%s deleted from the card and cannot be brought back. Your highlights and notes stay in the Notes folder.%s"
-msgstr ""
+msgid "The file is deleted from the card and cannot be brought back."
+msgstr "پرونده از کارت حذف می‌شود و قابل بازگرداندن نیست."
 
-msgid " is"
-msgstr " یعقوب بن"
+msgid "The files are deleted from the card and cannot be brought back."
+msgstr "پرونده‌ها از کارت حذف می‌شوند و قابل بازگرداندن نیستند."
 
-msgid "s are"
-msgstr "هستند"
+msgid "Your highlights and notes stay in the Notes folder."
+msgstr "برجسته‌سازی‌ها و یادداشت‌های شما در پوشهٔ Notes می‌مانند."
 
 msgid "Delete"
 msgstr "حذف"
 
 msgid "Deleted"
-msgstr "حذف شد"
+msgstr "پاک شد"
 
 msgid "%s files deleted"
 msgstr "%s پرونده ها حذف شدند"
@@ -557,22 +548,22 @@ msgid "Move in “%s”"
 msgstr "حرکت در «%s»"
 
 msgid "To the top"
-msgstr "به بالا برو"
+msgstr "به بالاترین جا"
 
 msgid "Up one"
-msgstr "يک بالا"
+msgstr "یکی بالاتر"
 
 msgid "Down one"
-msgstr "يک فرود"
+msgstr "یکی پایین‌تر"
 
 msgid "To the bottom"
-msgstr "به پایین"
+msgstr "به پایین‌ترین جا"
 
 msgid "%s read"
 msgstr "%s خوانده شد"
 
 msgid "not started"
-msgstr "آغاز نشده است"
+msgstr "شروع نشده"
 
 msgid "Open with…"
 msgstr "باز کردن با…"
@@ -584,7 +575,7 @@ msgid "Mark as finished"
 msgstr "علامت بزنید که تمام شده است"
 
 msgid "Start over"
-msgstr "از اول شروع کنيد"
+msgstr "از نو شروع کن"
 
 msgid "Select several…"
 msgstr "انتخاب چند تا…"
@@ -610,8 +601,8 @@ msgstr "علامت گذاری همه به عنوان نخوانده"
 msgid "Delete the whole series…"
 msgstr "حذف تمام سری…"
 
-msgid "Series · %d book%s · %d finished"
-msgstr ""
+msgid "%d finished"
+msgstr "%d تمام‌شده"
 
 msgid "All of them"
 msgstr "همشون"
@@ -641,10 +632,10 @@ msgid "Add"
 msgstr "افزودن"
 
 msgid "Move up"
-msgstr "بالا برو"
+msgstr "بردن به بالا"
 
 msgid "Move down"
-msgstr "پایین بیاین"
+msgstr "بردن به پایین"
 
 msgid "Take it out of the library page"
 msgstr "از صفحه کتابخانه بیرونش ببرید"
@@ -668,7 +659,7 @@ msgid "Grid"
 msgstr "شبکه‌ای"
 
 msgid "Shelves"
-msgstr "قفسه ها"
+msgstr "قفسه‌ها"
 
 msgid "Layout"
 msgstr "چیدمان"
@@ -707,7 +698,7 @@ msgid "3 side by side"
 msgstr "3 در کنار هم"
 
 msgid "Larger"
-msgstr "بزرگتر"
+msgstr "بزرگ‌تر"
 
 msgid "4 side by side"
 msgstr "4 در کنار هم"
@@ -730,7 +721,7 @@ msgstr[0] "%s سطر"
 msgstr[1] "%s سطر"
 
 msgid "Under the covers"
-msgstr "زیر پتو"
+msgstr "زیر جلدها"
 
 msgid "Under the title"
 msgstr "زیر عنوان"
@@ -765,11 +756,23 @@ msgstr "سری به عنوان یک ورودی"
 msgid "Off: every book of a series on its own"
 msgstr "OFF: هر کتاب از یک سری به تنهایی"
 
+msgid "Bar and percentage"
+msgstr "نوار و درصد"
+
+msgid "Percentage in the corner"
+msgstr "درصد در گوشه"
+
+msgid "Percentage under the cover"
+msgstr "درصد زیر جلد"
+
+msgid "Bar only"
+msgstr "فقط نوار"
+
 msgid "Reading progress"
 msgstr "پیشرفت خواندن"
 
-msgid "Progress bars on covers and rows"
-msgstr "نوارهای پیشرفت روی جلدها و ردیف‌ها"
+msgid "How far each book is read, on covers and rows"
+msgstr "هر کتاب تا کجا خوانده شده، روی جلدها و ردیف‌ها"
 
 msgid "Collections"
 msgstr "مجموعه‌ها"
@@ -781,7 +784,7 @@ msgid "Screen orientation"
 msgstr "جهت‌گیری صفحه نمایش"
 
 msgid "Upside down"
-msgstr "سر به پایین"
+msgstr "وارونه"
 
 msgid "Normal"
 msgstr "معمولی"
@@ -790,7 +793,7 @@ msgid "For every screen (Settings > Display & light)"
 msgstr "برای هر صفحه (گزینه‌ها > نمایش و نور)"
 
 msgid "Portrait"
-msgstr "پرتره"
+msgstr "عمودی"
 
 msgid "Portrait, upside down"
 msgstr "پرتره، سر به پایین"
@@ -807,7 +810,7 @@ msgstr[0] "%s entry"
 msgstr[1] "%s ورودی"
 
 msgid "Show it"
-msgstr "نشونش بده"
+msgstr "نمایش"
 
 msgid "Rename…"
 msgstr "تغییر نام…"
@@ -831,13 +834,13 @@ msgid "My books"
 msgstr "کتاب‌های من"
 
 msgid "Shown now"
-msgstr "الان نشون داده شد"
+msgstr "اکنون نمایش داده می‌شود"
 
 msgid "All categories on one page"
 msgstr "همه دسته‌ها در یک صفحه"
 
-msgid "Collection · %s%s"
-msgstr ""
+msgid "Collection · %s"
+msgstr "مجموعه · %s"
 
 msgid " · shown now"
 msgstr " · حالا نشان داده می‌شود"
@@ -852,7 +855,7 @@ msgid "Tap books to select them"
 msgstr "برای انتخاب کتاب‌ها به آن‌ها ضربه بزنید"
 
 msgid "Current"
-msgstr "جریان"
+msgstr "کنونی"
 
 msgid "Sort by"
 msgstr "مرتب کردن بر اساس"
@@ -894,13 +897,13 @@ msgid "%s · %s read"
 msgstr "%s · %s خوانده شد"
 
 msgid "Up next"
-msgstr "بعدي"
+msgstr "بعدی"
 
 msgid "Start reading"
-msgstr "شروع کنيد به خواندن"
+msgstr "شروع خواندن"
 
 msgid "%d new, %d removed"
-msgstr ""
+msgstr "%d تازه، %d حذف‌شده"
 
 msgid "1 new file in your library"
 msgstr "یک فایل جدید در کتابخانه شما"
@@ -935,28 +938,28 @@ msgid "Comics and manga"
 msgstr "کمیک و مانگا"
 
 msgid "Ahead"
-msgstr "برو"
+msgstr "جلوتر"
 
 msgid "On track"
-msgstr "در مسیر درست"
+msgstr "طبق برنامه"
 
 msgid "Behind"
-msgstr "پشت سر"
+msgstr "عقب‌تر"
 
 msgid "Upcoming"
-msgstr "در حال حاضر"
+msgstr "در راه"
 
 msgid "Ended"
-msgstr "پایان یافت"
+msgstr "پایان‌یافته"
 
 msgid "In progress"
-msgstr "در حال اجراست"
+msgstr "در جریان"
 
 msgid "Reading time"
 msgstr "زمان مطالعه"
 
 msgid "Sessions"
-msgstr "جلسات"
+msgstr "نشست‌ها"
 
 msgid "  ·  %s on average"
 msgstr "  ·  %s به طور متوسط"
@@ -965,7 +968,7 @@ msgid "Days with this book"
 msgstr "روزها با این کتاب"
 
 msgid "Pages turned"
-msgstr "صفحه‌ها را می‌گرداند"
+msgstr "صفحه‌های ورق‌خورده"
 
 msgid " of %s"
 msgstr " از %s"
@@ -986,13 +989,13 @@ msgid "Longest session"
 msgstr "طولانی‌ترین جلسه"
 
 msgid "Started"
-msgstr "شروع شد"
+msgstr "شروع"
 
 msgid "Last read"
 msgstr "آخرین خواندن"
 
 msgid "Took"
-msgstr "گرفتم"
+msgstr "مدت"
 
 msgid "Time left to finish"
 msgstr "زمان برای تموم کردن باقی مونده"
@@ -1007,19 +1010,19 @@ msgid "Open the book"
 msgstr "کتاب رو باز کن"
 
 msgid "Finished this day"
-msgstr "امروز کار تمام شد"
+msgstr "در این روز تمام شد"
 
 msgid "  ·  %d%% to %d%%"
-msgstr ""
+msgstr "  ·  %d%% تا %d%%"
 
 msgid "You did not read on this day."
 msgstr "امروز کتاب نخواندی."
 
 msgid "Days read"
-msgstr "روزها می‌گذرند"
+msgstr "روزهای مطالعه"
 
 msgid "%d of %d"
-msgstr ""
+msgstr "%d از %d"
 
 msgid "Average per reading day"
 msgstr "میانگین در هر روز خواندن"
@@ -1031,7 +1034,7 @@ msgid "Best day"
 msgstr "بهترین روز"
 
 msgid "Books finished"
-msgstr "کتاب‌ها تمام شدند"
+msgstr "کتاب‌های تمام‌شده"
 
 msgid "e.g. read 25 books in %s"
 msgstr "برای مثال، ۲۵ کتاب در %s"
@@ -1040,13 +1043,13 @@ msgid "a daily habit"
 msgstr "عادت روزانه"
 
 msgid "New goal"
-msgstr "هدف جدید"
+msgstr "هدف تازه"
 
 msgid "Target"
 msgstr "هدف"
 
 msgid "Save goal"
-msgstr "گل رو بزن"
+msgstr "ذخیرهٔ هدف"
 
 msgid "TODAY"
 msgstr "امروز"
@@ -1109,7 +1112,7 @@ msgid "Set yourself a goal: a number of books, pages or hours in a year, books e
 msgstr "برای خود هدفی بگذارید: تعداد کتاب‌ها، صفحات یا ساعت‌ها در سال، کتاب‌های هر ماه یا دقیقه‌های هر روز. گلایفکس‌اواس سرعتی را که نیاز دارید محاسبه می‌کند و به شما می‌گوید که آیا در مسیر درست هستید یا نه."
 
 msgid "%s of %s  (%d%%)"
-msgstr ""
+msgstr "%s از %s  (%d%%)"
 
 msgid "Delete this goal?"
 msgstr "این هدف را حذف می‌کنید؟"
@@ -1130,16 +1133,16 @@ msgid "When you read"
 msgstr "وقتی می‌خوانید"
 
 msgid "Weekdays"
-msgstr "روزهای هفته"
+msgstr "روزهای کاری"
 
 msgid "Favourite time"
 msgstr "وقت مورد علاقه ام"
 
 msgid "Favourite day"
-msgstr "روز مورد علاقه ام"
+msgstr "روز محبوب"
 
 msgid "Reading speed, books"
-msgstr ""
+msgstr "سرعت خواندن، کتاب‌ها"
 
 msgid "Reading speed, comics"
 msgstr "سرعت خواندن، کمیک"
@@ -1148,7 +1151,7 @@ msgid "%d pages an hour  ·  %d s a page"
 msgstr "%d صفحه در ساعت  ·  %d یک صفحه است"
 
 msgid "Average book"
-msgstr "کتاب متوسط"
+msgstr "میانگین کتاب"
 
 msgid "Average a day this year"
 msgstr "متوسط یک روز امسال"
@@ -1157,10 +1160,10 @@ msgid "Days read this year"
 msgstr "روزهای سال امسال را بخوانید"
 
 msgid "%d of %d (%d%%)"
-msgstr ""
+msgstr "%d از %d (%d%%)"
 
 msgid "Your library"
-msgstr "کتابخانه تو"
+msgstr "کتابخانهٔ شما"
 
 msgid "Unread"
 msgstr "خوانده‌نشده"
@@ -1169,7 +1172,7 @@ msgid "Books in the library"
 msgstr "کتاب‌ها در کتابخانه"
 
 msgid "By kind"
-msgstr "به صورت یکسان"
+msgstr "بر اساس نوع"
 
 msgid "Manga"
 msgstr "مانگا"
@@ -1178,13 +1181,13 @@ msgid "Documents"
 msgstr "اسناد"
 
 msgid "%d finished of %d"
-msgstr ""
+msgstr "%d تمام‌شده از %d"
 
 msgid "Authors you read most"
 msgstr "نویسندگانی که بیشتر می‌خوانید"
 
 msgid "%s  ·  %d of %d read"
-msgstr ""
+msgstr "%s  ·  %d از %d خوانده شده"
 
 msgid "Records"
 msgstr "رکوردها"
@@ -1205,16 +1208,16 @@ msgid "  ·  until %s"
 msgstr "  ·  تا %s"
 
 msgid "Current streak"
-msgstr "روند فعلی"
+msgstr "روزهای پیاپی کنونی"
 
 msgid "Fastest book"
-msgstr "سریعترین کتاب"
+msgstr "سریع‌ترین کتاب"
 
 msgid "Reading days"
 msgstr "روزهای خواندن"
 
 msgid "Since"
-msgstr "از آن زمان"
+msgstr "از"
 
 msgid "%d%%  ·  %s read%s"
 msgstr "%d%%  ·  %s می خواند%s"
@@ -1223,10 +1226,10 @@ msgid "  ·  about %s left"
 msgstr "  ·  حدود %s باقی مانده است"
 
 msgid "reading"
-msgstr "خواندن"
+msgstr "مطالعه"
 
 msgid "finished"
-msgstr "تموم شد"
+msgstr "تمام شد"
 
 msgid "Overview"
 msgstr "نمای کلی"
@@ -1253,7 +1256,7 @@ msgid "Looking for new files…"
 msgstr "در حال جستجوی پرونده های جدید…"
 
 msgid "Library refreshed: %s"
-msgstr "کتابخانه بازسازی شده: %s"
+msgstr "کتابخانه تازه شد: %s"
 
 msgid "%s file"
 msgid_plural "%s files"
@@ -1314,8 +1317,8 @@ msgstr ""
 msgid "GlyphexOS is up to date"
 msgstr "گلایفکس‌اس به روز است"
 
-msgid "You have the newest version, %s.%s"
-msgstr ""
+msgid "You have the newest version, %s."
+msgstr "شما تازه‌ترین نسخه را دارید، %s."
 
 msgid "Could not look for updates"
 msgstr "نتوانست به روزرسانی‌ها را بررسی کند"
@@ -1338,7 +1341,7 @@ msgstr[0] "%s گزینه"
 msgstr[1] "%s گزینه"
 
 msgid "Current: %s"
-msgstr "Current: %s"
+msgstr "کنونی: %s"
 
 msgid "Your books (EPUB, MOBI, FB2, text). Delete what you have read, or keep them on a computer."
 msgstr "کتابهای شما (EPUB, MOBI, FB2, متن). آنچه را که خوانده‌اید حذف کنید یا در کامپیوتر نگه دارید."
@@ -1398,7 +1401,7 @@ msgid "%s free of %s"
 msgstr "%s از %s خالی است"
 
 msgid "%s · %s %% of the card"
-msgstr ""
+msgstr "%s · %s %% از کارت"
 
 msgid "1 file"
 msgstr "1 فایل"
@@ -1425,7 +1428,7 @@ msgid "%s · the app makes it again"
 msgstr "%s · برنامه دوباره آن را می سازد"
 
 msgid "Clear data…"
-msgstr "پاک کردن داده ها…"
+msgstr "پاک کردن داده‌ها…"
 
 msgid "%s · settings, history, sign-ins"
 msgstr "%s · تنظیمات، تاریخچه، ورود"
@@ -1437,7 +1440,7 @@ msgid "%s starts like new: its settings, history and sign-ins are deleted (%s). 
 msgstr "%s به صورت جدید شروع می‌شود: تنظیمات، تاریخچه و ورودی‌های آن حذف می‌شوند (%s). کتاب‌ها و پرونده‌های شما در جای دیگر دست نخورده باقی می‌مانند."
 
 msgid "Clear data"
-msgstr "داده ها پاک شده اند"
+msgstr "پاک کردن داده‌ها"
 
 msgid "Remove app…"
 msgstr "حذف برنامه…"
@@ -1476,7 +1479,7 @@ msgid "The log of this start is kept. Logs help find problems if something goes 
 msgstr "ثبت این شروع نگه داشته می‌شود. ثبت‌ها به پیدا کردن مشکلات در صورتی که چیزی اشتباه پیش رود کمک می‌کنند."
 
 msgid "Apply limits now"
-msgstr "هم‌اکنون محدودیت‌ها را اعمال کنید"
+msgstr "اعمال محدودیت‌ها"
 
 msgid "Limits applied"
 msgstr "محدودیت‌ها اعمال شد"
@@ -1497,7 +1500,7 @@ msgid "Apps, biggest first"
 msgstr "برنامه‌ها، اولویت بزرگ‌ترین آن‌ها"
 
 msgid "Biggest files"
-msgstr "بزرگترین فایل ها"
+msgstr "بزرگ‌ترین پرونده‌ها"
 
 msgid "Nothing to show."
 msgstr "چيز نشان دادني ندارم."
@@ -1524,13 +1527,13 @@ msgid "The log of this start is kept."
 msgstr "ثبت این شروع نگه داشته می‌شود."
 
 msgid "Measured %d files and folders in %.1f s. Limits for logs and reading statistics are on the Storage page."
-msgstr ""
+msgstr "‏%d پرونده و پوشه در %.1f ثانیه اندازه‌گیری شد. محدودیت گزارش‌ها و آمار مطالعه در صفحهٔ حافظه است."
 
 msgid "Measure again"
 msgstr "دوباره اندازه بگیر"
 
 msgid "No lock"
-msgstr "قفل نداره"
+msgstr "بدون قفل"
 
 msgid "%s · home folder encrypted"
 msgstr "%s · پوشه خانگی رمزگذاری شده است"
@@ -1560,7 +1563,7 @@ msgid "anyone can open the reader"
 msgstr "هر کسی می‌تواند خواننده را باز کند"
 
 msgid "New lock"
-msgstr "قفل جدید"
+msgstr "قفل تازه"
 
 msgid "Lock removed"
 msgstr "قفل برداشته شد"
@@ -1588,6 +1591,9 @@ msgid ""
 "\n"
 "If you forget it, your files are lost: write down the recovery key afterwards. %sIt takes a few minutes for a big library; keep the reader charged."
 msgstr ""
+"همهٔ پرونده‌های پوشهٔ شخصی شما (کتاب‌ها، یادداشت‌ها، داده‌های برنامه‌ها) با AES-256 و در قالب gocryptfs رمزگذاری می‌شوند. بدون %s کسی نمی‌تواند آن‌ها را بخواند، حتی با گذاشتن کارت در رایانه. در رایانه با gocryptfs و %s بازشان کنید.\n"
+"\n"
+"اگر فراموشش کنید پرونده‌هایتان از دست می‌روند: بعد کلید بازیابی را یادداشت کنید. %sبرای کتابخانهٔ بزرگ چند دقیقه طول می‌کشد؛ دستگاه را در شارژ نگه دارید."
 
 msgid "A short PIN can be guessed by a computer: use 6 or more digits, or a password. "
 msgstr "یک کد PIN کوتاه را می‌توان توسط کامپیوتر حدس زد: از 6 یا بیشتر رقم استفاده کنید، یا یک کلمه عبور. "
@@ -1608,13 +1614,16 @@ msgid "Decrypt"
 msgstr "رمزگشایی"
 
 msgid "Recovery key"
-msgstr "کليدِ بازيابي"
+msgstr "کلید بازیابی"
 
 msgid ""
 "%s\n"
 "\n"
 "Write it down and keep it safe: with it your home folder opens even without your %s (on a computer: gocryptfs -masterkey=%s-… home/%s.crypt). Anyone with it can read your files."
 msgstr ""
+"%s\n"
+"\n"
+"آن را بنویسید و جای امنی نگه دارید: با آن پوشهٔ خانهٔ شما حتی بدون %s هم باز می‌شود (در رایانه: gocryptfs -masterkey=%s-… home/%s.crypt). هر کس آن را داشته باشد می‌تواند پرونده‌های شما را بخواند."
 
 msgid "Name of the new person"
 msgstr "نام شخص جدید"
@@ -1632,7 +1641,7 @@ msgid "%s has their own home folder (books, apps, notes) in /home/%s. Encryption
 msgstr "%s پوشه اصلی خود را (کتاب‌ها، برنامه‌ها، یادداشت‌ها) در /home/%s دارد. رمزگذاری را می‌توان در تنظیمات آن‌ها فعال کرد."
 
 msgid "Stay"
-msgstr "بمونين"
+msgstr "ماندن"
 
 msgid "Switch to %s"
 msgstr "به %s تغییر دهید"
@@ -1695,7 +1704,7 @@ msgid "Other people"
 msgstr "مردم دیگر"
 
 msgid "Change their picture"
-msgstr "عکسشان را عوض کنيد"
+msgstr "تغییر تصویر این کاربر"
 
 msgid "%s's picture"
 msgstr "عکس %s"
@@ -1713,7 +1722,7 @@ msgid "%s · /home/%s"
 msgstr "%s · /home/%s"
 
 msgid "Switch"
-msgstr "سوئیچ"
+msgstr "جابه‌جایی"
 
 msgid "Only you use this reader. Add people so everyone has their own books, apps, notes and lock."
 msgstr "فقط شما از این خواننده استفاده می کنید. افراد را اضافه کنید تا هر کسی کتاب، برنامه، یادداشت و قفل خود را داشته باشد."
@@ -1731,7 +1740,7 @@ msgid "Delete the original file?"
 msgstr "حذف پرونده اصلی؟"
 
 msgid "Keep"
-msgstr "نگه دار"
+msgstr "نگه داشتن"
 
 msgid "It contains the secret key of your VPN. GlyphexOS has its own copy now."
 msgstr "این فایل شامل کلید مخفی VPN شماست. GlyphexOS هم اکنون یک نسخه از آن را دارد."
@@ -1752,7 +1761,7 @@ msgid "Add a VPN"
 msgstr "اضافه کردن VPN"
 
 msgid "WireGuard files (.conf)"
-msgstr "فایل‌های وایرگارد ("
+msgstr "پرونده‌های WireGuard ‏(.conf)"
 
 msgid "Connected"
 msgstr "متصل"
@@ -1782,7 +1791,7 @@ msgid "What goes through the VPN"
 msgstr "آنچه از طریق VPN می گذرد"
 
 msgid "Nothing"
-msgstr "هيچي"
+msgstr "هیچ‌چیز"
 
 msgid "The VPN is off"
 msgstr "VPN خاموش است"
@@ -1824,10 +1833,10 @@ msgid "Apps that use it"
 msgstr "برنامه‌هایی که از آن استفاده می‌کنند"
 
 msgid "How"
-msgstr "چطور"
+msgstr "چگونه"
 
 msgid "Connect by itself"
-msgstr "خود به خود اتصال پیدا می کند"
+msgstr "اتصال خودکار"
 
 msgid "When a chosen app opens; off again a few minutes after it closes"
 msgstr "هنگامی که یک برنامه انتخاب شده باز می‌شود؛ چند دقیقه بعد از بستن آن دوباره خاموش می‌شود"
@@ -1863,19 +1872,19 @@ msgid "The saved password is deleted and this Kobo stops connecting to it by its
 msgstr "رمز عبور ذخیره شده حذف می‌شود و این کوبو به خودی خود از اتصال به آن جلوگیری می‌کند."
 
 msgid "Forget"
-msgstr "فراموشش کن"
+msgstr "فراموش کردن"
 
 msgid "“%s” forgotten"
 msgstr "“%s” فراموش شد"
 
 msgid "Address: %s"
-msgstr "آدرس: %s"
+msgstr "نشانی: %s"
 
 msgid "Router: %s"
 msgstr "روتر: %s"
 
 msgid "Signal: %d %% (%d dBm), channel %d"
-msgstr ""
+msgstr "سیگنال: %d %% (%d dBm)، کانال %d"
 
 msgid "Not in range right now."
 msgstr "الان در محدوده نيست."
@@ -1893,16 +1902,10 @@ msgid "Enter password again"
 msgstr "رمز عبور را دوباره وارد کنید"
 
 msgid "Try again"
-msgstr "دوباره امتحان کنید"
+msgstr "تلاش دوباره"
 
 msgid "The connection failed."
 msgstr "اتصال شکست خورد."
-
-msgid "Connected%s"
-msgstr "به %s متصل شده است"
-
-msgid "Connecting…%s"
-msgstr "در حال اتصال…%s"
 
 msgid "Could not connect: %s"
 msgstr "نتوانست اتصال برقرار کند: %s"
@@ -1947,10 +1950,10 @@ msgid "Move closer to your router, then tap “Scan again”. Networks on 5 GHz 
 msgstr "به روتر نزدیک شوید، سپس روی \"باز هم اسکن\" ضربه بزنید. شبکه‌هایی که تنها در ۵ گیگاهرتز هستند برای این کوبو قابل مشاهده نیستند."
 
 msgid "Scanning…"
-msgstr "در حال مرور…"
+msgstr "جست‌وجوی شبکه‌ها…"
 
 msgid "Scan again"
-msgstr "دوباره اسکن کنيد"
+msgstr "جست‌وجوی دوباره"
 
 msgid "Hidden network…"
 msgstr "شبکه مخفی…"
@@ -1982,7 +1985,7 @@ msgstr[0] "%s صفحه تا پایان فصل"
 msgstr[1] "%s صفحه تا پایان فصل"
 
 msgid "%d / %d in chapter"
-msgstr ""
+msgstr "%d / %d در فصل"
 
 msgid "1 min"
 msgstr "۱ دقیقه"
@@ -2012,10 +2015,10 @@ msgid "the series"
 msgstr "سریال"
 
 msgid "Read next"
-msgstr "ادامه را بخوانید"
+msgstr "خواندن بعدی"
 
 msgid "Stay here"
-msgstr "اينجا بمون"
+msgstr "همین‌جا بمان"
 
 msgid "The end"
 msgstr "پایان"
@@ -2033,19 +2036,19 @@ msgid "Remove bookmark"
 msgstr "حذف چوب الف"
 
 msgid "Tight"
-msgstr "محکم"
+msgstr "فشرده"
 
 msgid "Compact"
 msgstr "فشرده"
 
 msgid "Relaxed"
-msgstr "آروم"
+msgstr "راحت"
 
 msgid "Loose"
-msgstr "رها"
+msgstr "باز"
 
 msgid "Double"
-msgstr "دو برابر"
+msgstr "دوبرابر"
 
 msgid "Light"
 msgstr "روشن"
@@ -2054,13 +2057,13 @@ msgid "Dark"
 msgstr "تیره"
 
 msgid "Darkest"
-msgstr "تاریک ترین"
+msgstr "تیره‌ترین"
 
 msgid "Size"
 msgstr "اندازه"
 
 msgid "%s pt"
-msgstr "%s برای"
+msgstr "%s pt"
 
 msgid "Darkness"
 msgstr "تاریکی"
@@ -2069,13 +2072,13 @@ msgid "Line spacing"
 msgstr "فاصلهٔ خطوط"
 
 msgid "Justify"
-msgstr "توجیه کن"
+msgstr "تراز دوطرفه"
 
 msgid "Hyphenation"
 msgstr "حروف جداکننده"
 
 msgid "Publisher styles"
-msgstr "سبک‌های ناشر"
+msgstr "سبک ناشر"
 
 msgid "Dark mode"
 msgstr "حالت تیره"
@@ -2096,7 +2099,7 @@ msgid "Flash every page (no ghosting)"
 msgstr "هر صفحه فلش می‌شود (بدون ارواح)"
 
 msgid "Trim white margins"
-msgstr "حاشیه‌های سفید را کوتاه کنید"
+msgstr "برش حاشیه‌های سفید"
 
 msgid "Page %d of %d  ·  %d%%"
 msgstr "صفحهٔ %d از %d  ·  %d%%"
@@ -2108,7 +2111,7 @@ msgid "Contents"
 msgstr "فهرست مطالب"
 
 msgid "View"
-msgstr "منظره"
+msgstr "نما"
 
 msgid "Look up"
 msgstr "جستجوی واژه"
@@ -2179,11 +2182,11 @@ msgstr "بعدی (%s/%s)"
 msgid "Not found"
 msgstr "پیدا نشد"
 
-msgid "“%s” is not in %s.%s"
-msgstr ""
+msgid "“%s” is not in %s."
+msgstr "«%s» در %s نیست."
 
 msgid "your dictionaries"
-msgstr "لغت‌نامه‌هایتان را"
+msgstr "واژه‌نامه‌های شما"
 
 msgid ""
 "\n"
@@ -2242,7 +2245,7 @@ msgid "Drag, or tap another word, to select more"
 msgstr "برای انتخاب بیشتر، کلمه دیگری را بکشید یا روی آن ضربه بزنید"
 
 msgid "%d words · drag or tap a word to change the end"
-msgstr ""
+msgstr "%d واژه · برای تغییر پایان، واژه‌ای را بکشید یا لمس کنید"
 
 msgid "Highlighted"
 msgstr "مشخص شده"
@@ -2254,19 +2257,19 @@ msgid "Saved to favourites"
 msgstr "در مورد علاقه ذخیره شد"
 
 msgid "Favourite highlight"
-msgstr "نقطه قوت مورد علاقه"
+msgstr "برجسته‌سازی محبوب"
 
 msgid "Edit note"
 msgstr "ویرایش یادداشت"
 
 msgid "Unfavourite"
-msgstr "مورد پسند نبود"
+msgstr "برداشتن از دلخواه‌ها"
 
 msgid "Starred"
-msgstr "ستاره دار"
+msgstr "ستاره‌دار"
 
 msgid "Unstarred"
-msgstr "بدون ستاره"
+msgstr "ستاره برداشته شد"
 
 msgid "Highlight removed"
 msgstr "روشن کردن حذف شد"
@@ -2283,11 +2286,11 @@ msgstr "هنوز چیزی در این کتاب ذخیره نشده است. یک 
 msgid "Favourite chapter: %s"
 msgstr "فصل مورد علاقه: %s"
 
-msgid "%s note%s"
-msgstr "%s یادداشت%s"
+msgid "%s note"
+msgstr "%s یادداشت"
 
 msgid "Favourite · "
-msgstr "مورد علاقه · "
+msgstr "محبوب · "
 
 msgid "Go to"
 msgstr "رفتن به"
@@ -2310,38 +2313,80 @@ msgstr "یک خط نازک زیر متن هر صفحه. منو آن را تا ز
 msgid "Left"
 msgstr "چپ"
 
-msgid "none=Nothing | clock=Time | battery=Battery icon | battery_pct=Battery icon and % | clock_battery=Time and battery | book_pct=Percent read | book_pages=Page 12 of 340 | book_pages_pct=Page 12 of 340 · 4% | chapter_left=Pages left in chapter | time_chapter=Time left in chapter | time_book=Time left in book | chapter_pages=Page 3 of 18 in chapter | chapter_title=Chapter title | book_title=Book title | wifi=Wi-Fi icon | light=Front light level"
-msgstr "none=هیچ چیز"
+msgid "Time"
+msgstr "ساعت"
+
+msgid "Battery icon"
+msgstr "نماد باتری"
+
+msgid "Battery icon and %"
+msgstr "نماد باتری و %"
+
+msgid "Time and battery"
+msgstr "ساعت و باتری"
+
+msgid "Percent read"
+msgstr "درصد خوانده‌شده"
+
+msgid "Page 12 of 340"
+msgstr "صفحهٔ 12 از 340"
+
+msgid "Page 12 of 340 · 4%"
+msgstr "صفحهٔ 12 از 340 · 4%"
+
+msgid "Pages left in chapter"
+msgstr "صفحه‌های مانده از فصل"
+
+msgid "Time left in chapter"
+msgstr "زمان مانده از فصل"
+
+msgid "Time left in book"
+msgstr "زمان مانده از کتاب"
+
+msgid "Page 3 of 18 in chapter"
+msgstr "صفحهٔ 3 از 18 در فصل"
+
+msgid "Chapter title"
+msgstr "عنوان فصل"
+
+msgid "Book title"
+msgstr "عنوان کتاب"
+
+msgid "Wi-Fi icon"
+msgstr "نماد Wi-Fi"
+
+msgid "Front light level"
+msgstr "میزان نور صفحه"
 
 msgid "Middle"
 msgstr "میانه"
 
 msgid "Right"
-msgstr "درسته"
+msgstr "راست"
 
 msgid "Top of the page"
 msgstr "در بالای صفحه"
 
-msgid "none=Nothing | chapter_title=Chapter title | book_title=Book title | time_book=Time left in book | clock=Time | book_pct=Percent read | clock_battery=Time and battery"
-msgstr "none=هیچ چیز"
-
 msgid "Text size"
 msgstr "اندازهٔ متن"
 
-msgid "small=Small | normal=Normal | large=Large"
-msgstr "کوچک=کوچک"
-
 msgid "Turning pages"
-msgstr "صفحات را می چرخانم"
+msgstr "ورق زدن"
 
 msgid "Highlights & notes"
 msgstr "نکات برجسته و یادداشت‌ها"
 
 msgid "Highlight style"
-msgstr "سبک برجسته"
+msgstr "سبک برجسته‌سازی"
 
-msgid "gray=Gray background | underline=Underline | box=Box around the text"
-msgstr "gray=پایین‌زمینه خاکستری"
+msgid "Gray background"
+msgstr "زمینهٔ خاکستری"
+
+msgid "Underline"
+msgstr "زیرخط"
+
+msgid "Box around the text"
+msgstr "کادر دور متن"
 
 msgid "Mark notes in the text"
 msgstr "مارک در متن اشاره می‌کند"
@@ -2370,9 +2415,6 @@ msgstr "آنچه که تایمر خواندن اول ارائه می‌دهد (�
 msgid "The picture on the banner that tells you the time is up."
 msgstr "تصویر روی بنر که به شما می‌گوید زمان تمام شده است."
 
-msgid "cat=Sleepy cat | moon=Moon and stars | tea=Cup of tea | worm=Bookworm | sun=Sunny day | plain=Plain"
-msgstr "cat=گربه خوابیده"
-
 msgid "The big words on the banner."
 msgstr "کلمات بزرگ روی پرچم."
 
@@ -2392,7 +2434,7 @@ msgid "Cup of tea"
 msgstr "یک فنجان چای"
 
 msgid "Bookworm"
-msgstr "حشره کتاب"
+msgstr "کرم کتاب"
 
 msgid "Sunny day"
 msgstr "روز آفتابی"
@@ -2421,28 +2463,28 @@ msgid " pages"
 msgstr " صفحه"
 
 msgid "5 more minutes"
-msgstr "پنج دقیقه دیگر"
+msgstr "۵ دقیقهٔ دیگر"
 
 msgid "Reading timer: %s"
-msgstr "زمان‌سنج خواندن: %s"
+msgstr "زمان‌سنج مطالعه: %s"
 
 msgid "Reading timer stopped"
-msgstr "زمان‌سنج خواندن متوقف شد"
+msgstr "زمان‌سنج مطالعه متوقف شد"
 
 msgid "Reading timer"
-msgstr "زمان‌سنج خواندن"
+msgstr "زمان‌سنج مطالعه"
 
 msgid "Running"
-msgstr "دویدن"
+msgstr "در حال کار"
 
 msgid "Read for"
-msgstr "بخوانید"
+msgstr "خواندن به مدت"
 
 msgid "When the time is up a banner covers the page until you close it. The timer stops when you close the book or the Kobo goes to sleep."
 msgstr "وقتی زمان به پایان رسید، یک بنر صفحه را تا زمانی که آن را ببندید پوشش می‌دهد. وقتی کتاب را ببندید یا کوبو به حالت خواب برود، شمارنده متوقف می‌شود."
 
 msgid "Banner"
-msgstr "پرچم"
+msgstr "بنر"
 
 msgid "Message"
 msgstr "پیام"
@@ -2463,7 +2505,7 @@ msgid "Empty: how long you read"
 msgstr "خالی: چقدر وقت می‌گذرد تا بخوانی"
 
 msgid "Stop timer"
-msgstr "توقف ساعت"
+msgstr "توقف زمان‌سنج"
 
 msgid "Preview banner"
 msgstr "پیش‌نمایش بنر"
@@ -2492,8 +2534,8 @@ msgstr "طولانی‌ترین زمان بین شارژها"
 msgid "Welcome to GlyphexOS"
 msgstr "به GlyphexOS خوش آمدید"
 
-msgid "First, the front light. It is on so you can see what you are doing; switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
-msgstr ""
+msgid "How bright and how warm should the front light be? Switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
+msgstr "نور چقدر روشن و چقدر گرم باشد؟ اگر اتاق روشن است خاموشش کنید. هر وقت خواستید با نماد خورشید بالای صفحه تغییرش دهید."
 
 msgid "Colour"
 msgstr "رنگ"
@@ -2505,7 +2547,7 @@ msgid "Warm (amber)"
 msgstr "گرم (کهربایی)"
 
 msgid "What is your name?"
-msgstr "اسمت چيه؟"
+msgstr "نام شما چیست؟"
 
 msgid "It is shown on the lock screen and in your settings. Your books, notes and apps are kept in a folder named after you, which you see when you copy books from a computer."
 msgstr "این گزینه در صفحه قفل و تنظیمات شما نمایش داده می‌شود. کتاب‌ها، یادداشت‌ها و برنامه‌های شما در پوشه‌ای به نام شما نگهداری می‌شوند که هنگام کپی کردن کتاب از یک کامپیوتر خواهید دید."
@@ -2523,7 +2565,7 @@ msgid "Folder name"
 msgstr "نام پوشه"
 
 msgid "reader"
-msgstr "خواننده"
+msgstr "reader"
 
 msgid "Small letters and digits; '.', '-' and '_' too. No spaces."
 msgstr "حروف و اعداد کوچک؛ '.'، '-' و '_' نیز. بدون فضا."
@@ -2565,7 +2607,7 @@ msgid "Your books, notes and app data are encrypted (AES-256, in the open gocryp
 msgstr "کتاب‌ها، یادداشت‌ها و داده‌های برنامه شما رمزگذاری می‌شوند (AES-256، در قالب باز gocryptfs). بدون %s شما هیچ‌کس نمی‌تواند آنها را بخواند، حتی با کارت در کامپیوتر. در کامپیوتر خودتان می‌توانید آن‌ها را با gocryptfs و همان %s."
 
 msgid "Encrypt it"
-msgstr "رمزش کن"
+msgstr "رمزگذاری"
 
 msgid "Recommended with a lock. If you forget the %s, the files are lost: Settings shows a recovery key to write down."
 msgstr "با قفل توصیه می شود. اگر %s را فراموش کنید، پرونده ها از بین می روند: تنظیمات نشان دهنده یک کلید بازیابی برای نوشتن است."
@@ -2580,7 +2622,7 @@ msgid "A short PIN can be guessed by a computer that has the card. Use 6 or more
 msgstr "یک PIN کوتاه می‌تواند توسط کامپیوتری که کارت را در اختیار دارد حدس زده شود. برای محافظت قوی از 6 یا بیشتر رقم، یا یک کلمه عبور استفاده کنید."
 
 msgid "Where are you?"
-msgstr "کجايي؟"
+msgstr "کجا هستید؟"
 
 msgid "The clock, reading statistics and alarms follow your time zone."
 msgstr "ساعت، آمار خواندن و هشدارها از منطقه زمانی شما پیروی می‌کنند."
@@ -2622,7 +2664,7 @@ msgid "Wi-Fi lets you get apps from the App Store and GlyphexOS updates, and som
 msgstr "وای-فای به شما اجازه می‌دهد تا برنامه‌های کاربردی از اپ استور و به‌روزرسانی‌های گلیفکس‌اواس را دریافت کنید، و برخی از برنامه‌ها به آن نیاز دارند (مرورگر، چت ماتریس، دانلود). همچنین به شما اجازه می‌دهد تا کتاب‌ها را از یک کامپیوتر از طریق FTP رونوشت کنید. می‌توانید این کار را کنار بگذارید و بعداً در تنظیمات > وای-فای و FTP اتصال برقرار کنید؛ خاموش کردن وای-فای، باتری را ذخیره می‌کند."
 
 msgid "Open network"
-msgstr "شبکه باز"
+msgstr "شبکهٔ باز"
 
 msgid "The password of “%s”. It is saved on this Kobo."
 msgstr "گذرواژه “%s”. در این کتابخوان ذخیره شده است."
@@ -2652,7 +2694,7 @@ msgid "connected"
 msgstr "اتصال"
 
 msgid "not connected yet"
-msgstr "هنوز متصل نشده‌اید"
+msgstr "هنوز متصل نیست"
 
 msgid "Ready"
 msgstr "آماده"
@@ -2676,16 +2718,30 @@ msgid "Offline: showing the apps from last time"
 msgstr "آفلاین: نمایش برنامه‌های کاربردی از آخرین بار"
 
 msgid "not reachable"
-msgstr "قابل دسترس نیست"
+msgstr "در دسترس نیست"
 
 msgid "Could not load the apps: %s"
 msgstr "نمی‌توان برنامه‌ها را بار کرد: %s"
 
+msgid "Waiting"
+msgstr "در انتظار"
+
+msgid "The apps could not be installed"
+msgstr "برنامه‌ها نصب نشدند"
+
 msgid "%s is installed"
 msgstr "%s نصب شده است"
 
-msgid "Could not install %s"
-msgstr "نتوانست %s را نصب کند"
+msgid "%s app installed"
+msgid_plural "%s apps installed"
+msgstr[0] "%s برنامه نصب شد"
+msgstr[1] "%s برنامه نصب شد"
+
+msgid "Not installed: %s"
+msgstr "نصب نشد: %s"
+
+msgid "the download failed"
+msgstr "بارگیری ناموفق بود"
 
 msgid "Install from “%s”?"
 msgstr "نصب از “%s”؟"
@@ -2705,28 +2761,79 @@ msgstr "این نسخه از %s به GlyphexOS %s یا جدیدتر نیاز د�
 msgid "with API level %s"
 msgstr "با سطح API %s"
 
-msgid "%s needs %s: installing it too"
-msgstr "%s به %s نیاز دارد: نصب آن هم در حال انجام است"
+msgid "needs a newer GlyphexOS"
+msgstr "نیاز به یک GlyphexOS جدیدتر دارد"
 
-msgid "%s was updated to %s"
-msgstr "%s به روزرسانی شد تا %s"
+msgid "Waiting  ·  needed by %s"
+msgstr "در انتظار  ·  لازم برای %s"
 
-msgid "From version %s."
-msgstr "از نسخه %s."
+msgid "Downloading  ·  %s of %s"
+msgstr "در حال بارگیری  ·  %s از %s"
 
-msgid "%s app installed"
-msgid_plural "%s apps installed"
-msgstr[0] "%s برنامه نصب شد"
-msgstr[1] "%s برنامه نصب شد"
+msgid "Updated from %s to %s"
+msgstr "از %s به %s به‌روز شد"
 
-msgid "Waiting"
-msgstr "صبر کن"
+msgid "Installed  ·  version %s"
+msgstr "نصب شد  ·  نسخهٔ %s"
+
+msgid "Stopped"
+msgstr "متوقف شد"
+
+msgid "What's new in %s"
+msgstr "اخبار جدید در %s"
+
+msgid "Could not install %s"
+msgstr "نتوانست %s را نصب کند"
+
+msgid "Installing %s"
+msgstr "در حال نصب %s"
+
+msgid "Installing %s of %s"
+msgstr "در حال نصب %s از %s"
+
+msgid "%s app was not installed"
+msgid_plural "%s apps were not installed"
+msgstr[0] "%s برنامه نصب نشد"
+msgstr[1] "%s برنامه نصب نشد"
+
+msgid "All done"
+msgstr "انجام شد"
+
+msgid "Stop all"
+msgstr "توقف همه"
+
+msgid "Stop"
+msgstr "توقف"
+
+msgid "Apps are being installed"
+msgstr "برنامه‌ها در حال نصب‌اند"
+
+msgid "Too many apps run in the background for the App Store to go on there. Closing it now stops the installation."
+msgstr "برنامه‌های زیادی در پس‌زمینه اجرا می‌شوند و فروشگاه نمی‌تواند آنجا ادامه دهد. بستن آن نصب را متوقف می‌کند."
+
+msgid "Stop and close"
+msgstr "توقف و بستن"
 
 msgid "The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you install it again, or delete it too."
 msgstr "برنامه از این Kobo حذف شده است. شما می‌توانید داده‌های آن را (دانلودها، تنظیمات، چت‌ها) در صورتی که دوباره نصبش کنید نگه دارید یا حذفش کنید."
 
 msgid "Remove app"
 msgstr "حذف برنامه"
+
+msgid "Loading…"
+msgstr "در حال بارگیری…"
+
+msgid "Could not load it: %s"
+msgstr "بار نشد: %s"
+
+msgid "installed"
+msgstr "نصب شده است"
+
+msgid "Nothing is written here yet."
+msgstr "هنوز چیزی اینجا نوشته نشده."
+
+msgid "What changed"
+msgstr "چه چیزی تغییر کرده"
 
 msgid "From %s"
 msgstr "از %s"
@@ -2735,10 +2842,7 @@ msgid "“%s” (not from GlyphexOS)"
 msgstr "“%s” (از GlyphexOS نیست)"
 
 msgid "Uses"
-msgstr "کاربردها"
-
-msgid "What's new in %s"
-msgstr "اخبار جدید در %s"
+msgstr "استفاده می‌کند از"
 
 msgid "Part of GlyphexOS: it is updated with the system and cannot be removed."
 msgstr "بخشی از GlyphexOS: با سیستم به روز می‌شود و نمی‌توان آن را حذف کرد."
@@ -2749,20 +2853,23 @@ msgstr "دریافت  ·  %s"
 msgid "Update"
 msgstr "به‌روزرسانی"
 
-msgid "Installing…"
-msgstr "در حال نصب…"
+msgid "Waiting…"
+msgstr "در انتظار…"
+
+msgid "Installing… %s%%"
+msgstr "در حال نصب… %s%%"
+
+msgid "All versions"
+msgstr "همهٔ نسخه‌ها"
 
 msgid "Get"
 msgstr "دریافت"
 
 msgid "Built in"
-msgstr "درونی"
+msgstr "پیش‌ساخته"
 
 msgid "  ·  %s available"
 msgstr "  ·  %s موجود است"
-
-msgid "needs a newer GlyphexOS"
-msgstr "نیاز به یک GlyphexOS جدیدتر دارد"
 
 msgid "Not reachable: %s"
 msgstr "قابل دسترس نیست: %s"
@@ -2783,7 +2890,7 @@ msgid "Refresh"
 msgstr "تازه‌سازی"
 
 msgid "Refreshing…"
-msgstr "تازه کننده…"
+msgstr "در حال تازه‌سازی…"
 
 msgid "About this source"
 msgstr "در مورد این منبع"
@@ -2813,13 +2920,13 @@ msgid "This source is already in the list"
 msgstr "این منبع از قبل در لیست است"
 
 msgid "Reading %sindex.ini…"
-msgstr "خواندن %sindex"
+msgstr "در حال خواندن %sindex.ini…"
 
 msgid "Not an app repository"
 msgstr "یک مخزن برنامه نیست"
 
 msgid "Could not read %sindex.ini: %s"
-msgstr "نتوانست فایل %sindex %s"
+msgstr "‏%sindex.ini خوانده نشد: %s"
 
 msgid "No apps found"
 msgstr "هیچ برنامه‌ای پیدا نشد"
@@ -2914,6 +3021,12 @@ msgid "Install %s app"
 msgid_plural "Install %s apps"
 msgstr[0] "نصب %s برنامه"
 msgstr[1] "نصب %s برنامه"
+
+msgid "Installing %s  ·  %s of %s"
+msgstr "در حال نصب %s  ·  %s از %s"
+
+msgid "These updates need a newer GlyphexOS (Settings > Updates)."
+msgstr "این به‌روزرسانی‌ها به GlyphexOS تازه‌تری نیاز دارند (تنظیمات > به‌روزرسانی‌ها)."
 
 msgid "Already installed"
 msgstr "از قبل نصب شده است"
@@ -3189,7 +3302,7 @@ msgid "Weather"
 msgstr "آب و هوا"
 
 msgid "Food"
-msgstr "غذا"
+msgstr "خوراکی"
 
 msgid "Activities"
 msgstr "فعالیت ها"
@@ -3239,7 +3352,7 @@ msgid "no memory"
 msgstr "حافظه ای ندارم"
 
 msgid "no connection"
-msgstr "هیچ اتصالی وجود ندارد"
+msgstr "بدون اتصال"
 
 msgid "the request was lost"
 msgstr "درخواست از دست رفت"
@@ -3309,10 +3422,10 @@ msgid "Minutes every day"
 msgstr "هر روز چند دقیقه"
 
 msgid "Read %s in %d"
-msgstr ""
+msgstr "‏%s کتاب در سال %d بخوانید"
 
 msgid "Read %s pages in %d"
-msgstr ""
+msgstr "‏%s صفحه در سال %d بخوانید"
 
 msgid "Read %s every month"
 msgstr "هر ماه %s را بخوانید"
@@ -3321,7 +3434,7 @@ msgid "Read %d minutes every day"
 msgstr "هر روز %d دقیقه بخوانید"
 
 msgid "%.1f hours"
-msgstr ""
+msgstr "%.1f ساعت"
 
 msgid " book"
 msgstr " کتاب"
@@ -3333,10 +3446,10 @@ msgid "Done for today: %s minutes."
 msgstr "انجام شده برای امروز: %s دقیقه."
 
 msgid "%d of %d minutes today: %d to go."
-msgstr ""
+msgstr "امروز %d از %d دقیقه: %d دقیقه مانده."
 
 msgid "Met on %d of %d days this year (%d this week)."
-msgstr ""
+msgstr "امسال در %d روز از %d روز به هدف رسیدید (این هفته %d روز)."
 
 msgid "%d days in a row."
 msgstr "%d روز متوالی."
@@ -3345,7 +3458,7 @@ msgid "Starts in %s."
 msgstr "در %s آغاز می‌شود."
 
 msgid "That is one book every %.1f days (%.1f a month)."
-msgstr ""
+msgstr "یعنی هر %.1f روز یک کتاب (%.1f کتاب در ماه)."
 
 msgid "Your books take you about %s each, so plan on %s a day."
 msgstr "هر کتاب شما حدود %s وقت می گیرد، پس برنامه ریزی کنید که در روز %s مطالعه کنید."
@@ -3375,13 +3488,13 @@ msgid "Behind by %s: by today you would have read %s."
 msgstr "با %s عقب هستید: تا امروز باید %s را خوانده باشید."
 
 msgid "%s to go in %s: one book every %.1f days."
-msgstr ""
+msgstr "‏%s مانده در %s: هر %.1f روز یک کتاب."
 
 msgid "A book takes you about %s, so that is %s a day. Over the last 30 days you read %s a day%s"
 msgstr "یک کتاب شما را حدود %s وقت می برد، پس این در روز %s است. در ۳۰ روز گذشته شما روزانه %s بار%s مطلب خوانده اید"
 
 msgid " - enough."
-msgstr " -بسه."
+msgstr " – کافی است."
 
 msgid " - a little more is needed."
 msgstr " -يه کم بيشتر لازمه."
@@ -3390,31 +3503,31 @@ msgid "%s pages to go: %d a day (%d a week)."
 msgstr "%s صفحه باقی مانده: %d در روز (%d هفته)."
 
 msgid "%.1f hours to go: %s a day."
-msgstr ""
+msgstr "%.1f ساعت مانده: %s در روز."
 
 msgid "At your pace so far you would end at %s (%d%% of the goal)."
-msgstr ""
+msgstr "با سرعت کنونی در پایان به %s می‌رسید (%d%% از هدف)."
 
 msgid "%d d %d h %02d min"
-msgstr ""
+msgstr "%d روز و %d س و %02d د"
 
 msgid "%d h %02d min %02d s"
-msgstr ""
+msgstr "%d س %02d د %02d ث"
 
 msgid "%d h %02d min"
 msgstr "%d س %02d د"
 
 msgid "%d min %02d s"
-msgstr ""
+msgstr "%d د %02d ث"
 
 msgid "%d min"
 msgstr "%d دقیقه"
 
 msgid "%.1f MB"
-msgstr ""
+msgstr "%.1f MB"
 
 msgid "%.0f KB"
-msgstr ""
+msgstr "%.0f KB"
 
 msgid "AM"
 msgstr "ام"
@@ -3449,7 +3562,7 @@ msgid "Today"
 msgstr "امروز"
 
 msgid "Open the calendar"
-msgstr "تقویم را باز کن"
+msgstr "باز کردن تقویم"
 
 msgid "Get the Calendar app"
 msgstr "برنامه تقویم را دانلود کنید"
@@ -3458,10 +3571,10 @@ msgid "This picture cannot be shown."
 msgstr "این تصویر را نمی‌توان نشان داد."
 
 msgid "No picture"
-msgstr "عکسی نیست"
+msgstr "بدون تصویر"
 
 msgid "Fit"
-msgstr "خوبه"
+msgstr "اندازهٔ صفحه"
 
 msgid "Saved"
 msgstr "ذخیره شد"
@@ -3470,7 +3583,7 @@ msgid "Save"
 msgstr "ذخیره"
 
 msgid "%d × %d pixels"
-msgstr ""
+msgstr "%d × %d پیکسل"
 
 msgid "About this picture"
 msgstr "درباره اين عکس"
@@ -3500,13 +3613,13 @@ msgid "First picture"
 msgstr "عکس اول"
 
 msgid "Save to Pictures"
-msgstr "ذخیره در تصاویر"
+msgstr "ذخیره در تصویرها"
 
 msgid "Turn right"
-msgstr "به راست بپیچید"
+msgstr "چرخش به راست"
 
 msgid "Turn left"
-msgstr "به چپ بپیچید"
+msgstr "چرخش به چپ"
 
 msgid "Fit to screen"
 msgstr "با صفحه نمایش سازگار است"
@@ -3524,16 +3637,19 @@ msgid "Cannot open %s"
 msgstr "نمی‌توان %s را باز کرد"
 
 msgid "%s keeps stopping"
-msgstr "%s متوقف می شود"
+msgstr "%s پیوسته از کار می‌افتد"
 
 msgid ""
 "%s stopped working the last %s times it was used%s\n"
 "\n"
 "Resetting it starts it like new. Its data (downloads, settings) is moved aside, not deleted."
 msgstr ""
+"‏%s در %s بار آخری که استفاده شد از کار افتاد%s\n"
+"\n"
+"با بازنشانی، مثل روز اول شروع می‌کند. داده‌های آن (دانلودها، تنظیمات) کنار گذاشته می‌شود و پاک نمی‌شود."
 
 msgid "Open anyway"
-msgstr "باز کن به هر حال"
+msgstr "به هر حال باز کن"
 
 msgid "Reset"
 msgstr "بازنشانی"
@@ -3578,7 +3694,7 @@ msgid "Confirm"
 msgstr "تأیید"
 
 msgid "PIN"
-msgstr "کد"
+msgstr "پین"
 
 msgid "A PIN has at least 4 digits"
 msgstr "یک کد PIN حداقل ۴ رقم دارد"
@@ -3647,7 +3763,7 @@ msgid "the network"
 msgstr "شبکه"
 
 msgid "Signal %s %%"
-msgstr ""
+msgstr "سیگنال %s %%"
 
 msgid "%s · address %s"
 msgstr "%s · آدرس %s"
@@ -3676,8 +3792,8 @@ msgstr "متصل نیست"
 msgid "Choose a network below."
 msgstr "در زیر یک شبکه را انتخاب کنید."
 
-msgid "None of your saved networks is in range.%s"
-msgstr ""
+msgid "None of your saved networks is in range."
+msgstr "هیچ‌یک از شبکه‌های ذخیره‌شده در دسترس نیست."
 
 msgid "Wi-Fi could not start: %s"
 msgstr "وای-فای نمی‌تواند شروع شود: %s"
@@ -3737,7 +3853,7 @@ msgid "The battery cannot be read."
 msgstr "باتری قابل خواندن نیست."
 
 msgid "Charging. It reaches %d %% in about %s."
-msgstr ""
+msgstr "در حال شارژ. به %d %% می‌رسد، حدود %s دیگر."
 
 msgid "Charging."
 msgstr "شارژ میشه."
@@ -3758,31 +3874,31 @@ msgid "If it only sleeps"
 msgstr "اگر فقط بخوابه"
 
 msgid "about %s"
-msgstr "در مورد %s"
+msgstr "حدود %s"
 
 msgid "Reading uses"
-msgstr "استفاده از خواندن"
+msgstr "مصرف هنگام خواندن"
 
 msgid "%.1f %% an hour"
-msgstr ""
+msgstr "%.1f %% در ساعت"
 
 msgid "Battery condition"
 msgstr "وضعیت باتری"
 
 msgid "good"
-msgstr "خوبه"
+msgstr "خوب"
 
 msgid "a little worn"
 msgstr "کمی استفاده شده"
 
 msgid "worn"
-msgstr "پوشیده"
+msgstr "فرسوده"
 
 msgid "It still holds"
-msgstr "هنوز هم هست"
+msgstr "ظرفیت کنونی"
 
 msgid "%d %% of what it did when new"
-msgstr ""
+msgstr "%d %% ظرفیت روز اول"
 
 msgid "known after a few charges"
 msgstr "بعد از چند بار اتهامات شناخته شد"
@@ -3797,7 +3913,7 @@ msgid "80 %, lasts longer"
 msgstr "۸۰ درصد، بیشتر دوام می‌آورد"
 
 msgid "100 %"
-msgstr ""
+msgstr "100 %"
 
 msgid "Front light"
 msgstr "نور صفحه"
@@ -3830,13 +3946,13 @@ msgid "Reader"
 msgstr "خواننده"
 
 msgid "Switch user"
-msgstr "تغییر کاربر"
+msgstr "تعویض کاربر"
 
 msgid "Lock now"
 msgstr "اکنون قفل کن"
 
 msgid "Change picture"
-msgstr "عکس عوض کنيد"
+msgstr "تغییر تصویر"
 
 msgid "Add a picture"
 msgstr "عکس اضافه کنيد"
@@ -3845,13 +3961,13 @@ msgid "Your picture"
 msgstr "عکس تو"
 
 msgid "Picture changed"
-msgstr "تصویر عوض شده است"
+msgstr "تصویر عوض شد"
 
 msgid "Remove picture"
 msgstr "عکس را حذف کنید"
 
 msgid "Picture removed"
-msgstr "عکس حذف شده است"
+msgstr "تصویر برداشته شد"
 
 msgid "  ·  encrypted"
 msgstr "  ·  رمزگذاری شده"
@@ -3944,7 +4060,7 @@ msgid "Hide"
 msgstr "پنهان کردن"
 
 msgid "Please type something first"
-msgstr "لطفا ابتدا چیزی را تایپ کنید"
+msgstr "اول چیزی بنویسید"
 
 msgid "GlyphexOS %s."
 msgstr "GlyphexOS %s."
@@ -4001,7 +4117,7 @@ msgid "Could not write the file."
 msgstr "نتوانست پرونده را بنویسد."
 
 msgid "The clock is not set yet; the VPN needs the right time."
-msgstr "ساعت هنوز تنظیم نشده است؛ VPN به زمان درست نیاز دارد."
+msgstr "ساعت هنوز تنظیم نشده؛ VPN به ساعت درست نیاز دارد."
 
 msgid "The VPN server %s was not found."
 msgstr "کارگزار VPN %s پیدا نشد."
@@ -4091,7 +4207,7 @@ msgid "Plugged in, not charging"
 msgstr "درگاه برق وصل است، شارژ نمی‌شود"
 
 msgid "About %d h %02d min left if you keep using it like now"
-msgstr ""
+msgstr "اگر همین‌طور استفاده کنید حدود %d ساعت و %02d دقیقه مانده"
 
 msgid "Not plugged in"
 msgstr "به برق وصل نیست"
@@ -4103,13 +4219,13 @@ msgid "Good"
 msgstr "خوب"
 
 msgid "A little worn"
-msgstr "کمی استفاده شده"
+msgstr "کمی فرسوده"
 
 msgid "Worn: it holds much less than when new"
 msgstr "استفاده شده: نسبت به حالت جدید، وزن کمتری دارد"
 
 msgid "%s. Holds %d %% of what it did when new"
-msgstr ""
+msgstr "%s. ‏%d %% ظرفیت روز اول را نگه می‌دارد"
 
 msgid "Not known yet: GlyphexOS watches how you use it (%d %% done)"
 msgstr "هنوز ناشناخته است: GlyphexOS نحوه استفاده شما را نظارت می‌کند (%d %% انجام شده)"
@@ -4181,7 +4297,7 @@ msgid "Connected (%s)"
 msgstr "(%s) اتصال برقرار شد"
 
 msgid "Connects with Wi-Fi"
-msgstr "با وای-فای متصل می‌شود"
+msgstr "با Wi-Fi متصل می‌شود"
 
 msgid "Connects when a chosen app opens"
 msgstr "هنگامی که یک برنامه انتخاب شده باز می‌شود، متصل می‌شود"
@@ -4208,7 +4324,7 @@ msgid "No size limit"
 msgstr "محدودیت اندازه وجود ندارد"
 
 msgid "Only this start"
-msgstr "فقط اين شروعه"
+msgstr "فقط همین روشن شدن"
 
 msgid "The last 2 starts"
 msgstr "دو تا از آخرین شروع‌ها"
@@ -4232,7 +4348,7 @@ msgid "Any number (size limit only)"
 msgstr "هر عددی (تنها محدودیت اندازه)"
 
 msgid "Forever (recommended)"
-msgstr "تا ابد (مورد توصیه)"
+msgstr "همیشه (پیشنهادی)"
 
 msgid "2 years"
 msgstr "دو سال"
@@ -4286,7 +4402,7 @@ msgid "Wide"
 msgstr "پهن"
 
 msgid "Tap left/right edge"
-msgstr "لبه چپ/راست را فشار دهید"
+msgstr "لمس لبهٔ چپ/راست"
 
 msgid "Tap anywhere, left half goes back"
 msgstr "هرجا را فشار دهید، نیمه چپ به عقب می‌رود"
@@ -4379,7 +4495,7 @@ msgid "Kinder to the battery: it stays good for more years"
 msgstr "برای باتری هم مناسب تر است: برای سال های بیشتری خوب باقی می ماند"
 
 msgid "Start immediately"
-msgstr "فورا شروع کنيد"
+msgstr "شروع فوری"
 
 msgid "2 seconds"
 msgstr "دو ثانیه"
@@ -4484,7 +4600,7 @@ msgid "0 % is cool white, 100 % is warm amber light (easier on the eyes at night
 msgstr "۰ درصد سفید سرد، ۱۰۰ درصد کهربایی گرم است (در شب برای چشم‌ها راحت‌تر است)."
 
 msgid "Full page refresh"
-msgstr "بازآرایی کامل صفحه"
+msgstr "تازه‌سازی کامل صفحه"
 
 msgid "How often the screen flashes to remove ghosting (Kobo's default is every 6 pages)."
 msgstr "چقدر صفحه برای حذف انعکاس چشمک می‌زند (به صورت پیش‌فرض، کوبو هر ۶ صفحه را به این ترتیب تنظیم می‌کند)."
@@ -4520,7 +4636,7 @@ msgid "Size of book text in points."
 msgstr "اندازه متن کتاب به نقطه."
 
 msgid "Font darkness"
-msgstr "تاریکی قلم"
+msgstr "ضخامت قلم"
 
 msgid "Makes thin letters heavier and blacker on E Ink."
 msgstr "حروف نازک را در E Ink سنگین‌تر و سیاه‌تر می‌کند."
@@ -4532,7 +4648,7 @@ msgid "Space around the text."
 msgstr "فضای اطراف متن."
 
 msgid "Justify text"
-msgstr "نظم متن"
+msgstr "تراز دوطرفهٔ متن"
 
 msgid "Align both edges of paragraphs."
 msgstr "هر دو لبه پاراگراف را هم راستا کنید."
@@ -4544,7 +4660,7 @@ msgid "Use the book's own alignment, indents and spacing. Turn off for plain, un
 msgstr "از هم‌تراز کردن، فشرده سازی و فاصله‌گذاری کتاب خود استفاده کنید. برای متن ساده و یکنواخت غیرفعال کنید."
 
 msgid "Page turning"
-msgstr "صفحه می چرخد"
+msgstr "ورق زدن"
 
 msgid "How to turn pages. The middle of the screen always opens the menu."
 msgstr "چگونه صفحات را بچرخانیم. در وسط صفحه همیشه منو باز می‌شود."
@@ -4628,7 +4744,7 @@ msgid "MAC address"
 msgstr "آدرس MAC"
 
 msgid "Traffic"
-msgstr "ترافیک"
+msgstr "ترافیک داده"
 
 msgid "Address for your computer"
 msgstr "آدرس کامپیوتر شما"
@@ -4664,7 +4780,7 @@ msgid "USB"
 msgstr "USB"
 
 msgid "Ask before connecting"
-msgstr "قبل از اتصال بپرسید"
+msgstr "پرسش پیش از اتصال"
 
 msgid "When the cable is plugged into a computer, ask whether to share the SD card. Off: share it automatically every time."
 msgstr "هنگامی که کابل به یک کامپیوتر متصل می‌شود، از آن بپرسید که آیا می‌خواهید کارت SD را به اشتراک بگذارید. غیرفعال: هر بار به صورت خودکار آن را به اشتراک بگذارید."
@@ -4691,7 +4807,7 @@ msgid "A battery that is not charged to the top wears out more slowly. Charge to
 msgstr "باتری ای که تا انتهای شارژ نشده باشد، به آهستگی از بین می رود. قبل از سفر تا ۱۰۰ درصد شارژ کنید."
 
 msgid "Go to sleep"
-msgstr "برو بخواب"
+msgstr "رفتن به خواب"
 
 msgid "Sleep after this long without use. Press the power button to wake."
 msgstr "بعد از این مدت طولانی که بی‌کار بودی بخواب. برای بیدار شدن دکمه برق را فشار دهید."
@@ -4703,7 +4819,7 @@ msgid "Switch off completely after sleeping this long. Sleeping uses very little
 msgstr "بعد از خوابیدن اینقدر طولانی، کاملاً خاموش شوید. حالت خواب از باتری بسیار کمی استفاده می‌کند و با باتری تقریباً خالی خواننده خود به خود خاموش می‌شود."
 
 msgid "Sleep cover"
-msgstr "پوشک خواب"
+msgstr "قاب خواب"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "هنگامی که یک پوشش مغناطیسی بسته می‌شود به خواب می‌رود و وقتی باز می‌شود بیدار می‌شود."
@@ -4721,13 +4837,13 @@ msgid "While sleeping, stop the processor and keep only the memory alive (weeks 
 msgstr "در هنگام خواب، پردازنده را خاموش کنید و فقط حافظه را زنده نگه دارید (هفته‌های ایستا). فقط در صورتی که بیدار شدن ناموفق باشد، خاموش کنید."
 
 msgid "Deep sleep depth"
-msgstr "عمق خواب عمیق"
+msgstr "سطح خواب عمیق"
 
 msgid "If the reader ever fails to wake, GlyphexOS restarts it by itself and uses a lighter sleep until the next update."
 msgstr "اگر خواننده هرگز قادر به بیدار شدن نباشد، گلایفکس‌اس آن را خودکار از نو شروع می‌کند و تا به‌روزرسانی بعدی از حالت خواب سبک‌تری استفاده می‌کند."
 
 msgid "Status LED heartbeat"
-msgstr "وضعیت ولتاژ ال ای دی"
+msgstr "چشمک چراغ وضعیت"
 
 msgid "Blink the white LED every 3 s while running (diagnostics, costs a little battery)."
 msgstr "در حال اجرا، هر ۳ ثانیه LED سفید را چشمک بزنید (تشخیص بیماری، مصرف کمی باتری)."
@@ -4742,7 +4858,7 @@ msgid "Current time"
 msgstr "ساعت فعلی"
 
 msgid "Show 13:00 instead of 1:00 PM."
-msgstr "1:00 PM → 13:00"
+msgstr "نمایش 13:00 به جای 1:00 PM."
 
 msgid "First day of the week"
 msgstr "اولین روز هفته"
@@ -4774,8 +4890,8 @@ msgstr "رابط کاربری در هنگام راه‌اندازی شروع م�
 msgid "Boot menu countdown"
 msgstr "شمارش معکوس منو بوت"
 
-msgid "How long the boot menu waits before starting the home manager."
-msgstr "مدت زمانی که منوی بوت قبل از شروع مدیر خانه منتظر می‌ماند."
+msgid "How long the boot menu waits before starting the home manager. Touch the screen while GlyphexOS starts to open it at any time."
+msgstr "منوی راه‌اندازی پیش از باز کردن صفحهٔ اصلی چقدر صبر کند. هنگام راه‌اندازی GlyphexOS صفحه را لمس کنید تا هر وقت خواستید باز شود."
 
 msgid "Calibrate touch screen"
 msgstr "صفحه نمایش لمسی را درجه‌بندی کنید"
@@ -4814,7 +4930,7 @@ msgid "Send a test notification"
 msgstr "ارسال یک اطلاعیه آزمایشی"
 
 msgid "Shows how notifications look."
-msgstr "نشان می‌دهد که اطلاعیه‌ها چگونه به نظر می‌رسند."
+msgstr "نشان می‌دهد اعلان‌ها چه شکلی هستند."
 
 msgid "Clipboard history"
 msgstr "تاریخچه تخته یادداشت"
@@ -4826,7 +4942,7 @@ msgid "Clipboard"
 msgstr "کلیپ‌بورد"
 
 msgid "Entries to keep"
-msgstr "ثبت نام برای نگه داشتن"
+msgstr "تعداد موارد نگه‌داری‌شده"
 
 msgid "Pinned entries are kept in addition."
 msgstr "همچنین ورودی‌های چسبیده نیز حفظ می‌شوند."
@@ -4889,7 +5005,7 @@ msgid "Wallpaper picture"
 msgstr "تصویر دیواری"
 
 msgid "Wallpaper brightness"
-msgstr "روشنایی دیوارپوش"
+msgstr "روشنایی کاغذدیواری"
 
 msgid "Sleep screen text"
 msgstr "متن صفحه خواب"
@@ -4898,7 +5014,7 @@ msgid "Power-off screen text"
 msgstr "متن صفحه خاموش"
 
 msgid "Restart screen text"
-msgstr "متن صفحه را دوباره شروع کنید"
+msgstr "متن صفحهٔ راه‌اندازی دوباره"
 
 msgid "Lock screen text"
 msgstr "متن قفل صفحه"
@@ -4922,7 +5038,7 @@ msgid "Lock"
 msgstr "قفل"
 
 msgid "Ask after sleep"
-msgstr "بعد از خواب بپرس"
+msgstr "پرسش پس از خواب"
 
 msgid "A short nap does not need the PIN again."
 msgstr "برای یک خواب کوتاه دیگر نیازی به وارد کردن کد PIN نیست."
@@ -4934,10 +5050,10 @@ msgid "With several users, the reader starts on a screen to choose (users withou
 msgstr "با چند کاربر، خواننده در یک صفحه برای انتخاب شروع می‌شود (کاربران بدون قفل نام خود را تایپ می‌کنند)."
 
 msgid "Logs now"
-msgstr "الان ثبت ميشه"
+msgstr "گزارش‌های اکنون"
 
 msgid "Logs"
-msgstr "درختان"
+msgstr "گزارش‌ها"
 
 msgid "Keep logs up to"
 msgstr "پرونده ها را تا تاریخ"
@@ -4961,13 +5077,13 @@ msgid "Everything except the log of this start (which is needed if something goe
 msgstr "همه چیز به جز ثبت این شروع (که اگر الان چیزی درست پیش نرود نیاز است)."
 
 msgid "Keep reading statistics"
-msgstr "به خواندن آمار ادامه بدهيد"
+msgstr "نگه‌داری آمار مطالعه"
 
 msgid "Reading sessions older than this are removed from the statistics (calendar, streaks, time read). Your books' progress and finished marks are kept either way."
 msgstr "جلسات خواندن که از این قدیمی تر هستند از آمار (تاریخچه، ردیف‌ها، زمان خواندن) حذف می‌شوند. در هر دو حالت پیشرفت کتاب‌ها و نمرات تمام شده شما حفظ می‌شود."
 
 msgid "Reading statistics"
-msgstr "خواندن آمارها"
+msgstr "آمار مطالعه"
 
 msgid "Software"
 msgstr "نرم افزار"
@@ -5030,13 +5146,13 @@ msgid "No automatic checks below this level, unless the reader is charging."
 msgstr "هیچ چک خودکار زیر این سطح وجود ندارد، مگر اینکه خواننده شارژ شود."
 
 msgid "Check apps too"
-msgstr "برنامه ها را هم چک کنيد"
+msgstr "بررسی برنامه‌ها هم"
 
 msgid "Apps, home managers and reading managers from the App Store's sources."
 msgstr "برنامه‌ها، مدیران خانه و مدیران خواندن از منابع اپ استور."
 
 msgid "What happens"
-msgstr "چه اتفاقی می افته"
+msgstr "چه رخ می‌دهد"
 
 msgid "App updates"
 msgstr "به روزرسانی برنامه"
@@ -5066,7 +5182,7 @@ msgid "Once, when the home screen appears after GlyphexOS was updated."
 msgstr "یک بار، هنگامی که صفحه اصلی پس از به روزرسانی گلایفکس‌اواس ظاهر می‌شود."
 
 msgid "Notices"
-msgstr "اطلاعیه ها"
+msgstr "اطلاعیه‌ها"
 
 msgid "Notices from GlyphexOS"
 msgstr "اطلاعیه از GlyphexOS"
@@ -5081,13 +5197,13 @@ msgid "Device"
 msgstr "دستگاه"
 
 msgid "Display"
-msgstr "نمایشگر"
+msgstr "صفحه‌نمایش"
 
 msgid "Memory"
 msgstr "حافظه"
 
 msgid "Running for"
-msgstr "داره مياد"
+msgstr "روشن از"
 
 msgid "Unique ID"
 msgstr "شناسه منحصر به فرد"
@@ -5180,7 +5296,7 @@ msgid "No update has been downloaded."
 msgstr "هیچ به‌روزرسانی‌ای دانلود نشده است."
 
 msgid "The battery is at %d%%. Charge it to at least 20%% or connect the cable first."
-msgstr ""
+msgstr "باتری %d%% است. اول آن را دست‌کم تا 20%% شارژ کنید یا کابل را وصل کنید."
 
 msgid "Do not switch the reader off."
 msgstr "خواننده را خاموش نکنید."
@@ -5197,6 +5313,9 @@ msgstr "پرونده به روزرسانی آسیب دیده است. دوبار�
 msgid "Copying the new system…"
 msgstr "در حال رونوشت از سیستم جدید…"
 
+msgid "Installing…"
+msgstr "در حال نصب…"
+
 msgid "Update not finished"
 msgstr "به روزرسانی تکمیل نشده است"
 
@@ -5204,7 +5323,7 @@ msgid "Restarting, then %d more to go…"
 msgstr "در حال بازیابی، سپس %d باقی مانده است…"
 
 msgid "GlyphexOS updated"
-msgstr "GlyphexOS به روز شده است"
+msgstr "GlyphexOS به‌روز شد"
 
 msgid "Restarting…"
 msgstr "در حال راه‌اندازی دوباره…"
@@ -5282,7 +5401,7 @@ msgid "PIN or password · encrypted"
 msgstr "PIN یا رمز عبور · رمزگذاری شده"
 
 msgid "locked"
-msgstr "قفل شده"
+msgstr "قفل"
 
 msgid "PIN · encrypted"
 msgstr "PIN · رمزگذاری شده"
@@ -5294,13 +5413,13 @@ msgid "Sleep"
 msgstr "خواب"
 
 msgid "Too many wrong tries. Try again in %lu %s."
-msgstr ""
+msgstr "تلاش نادرست زیاد بود. پس از %lu %s دوباره امتحان کنید."
 
 msgid "min"
-msgstr "حداقل"
+msgstr "دقیقه"
 
 msgid "Opening your home…"
-msgstr "باز کردن خانه خودتان…"
+msgstr "پوشهٔ شما باز می‌شود…"
 
 msgid "Checking…"
 msgstr "در حال بررسی…"
@@ -5309,10 +5428,10 @@ msgid "%s %d %s before a pause."
 msgstr "%s %d %s قبل از یک توقف."
 
 msgid "try"
-msgstr "سعی کن"
+msgstr "تلاش"
 
 msgid "tries"
-msgstr "سعی می کند"
+msgstr "تلاش"
 
 msgid "A PIN has at least %d digits"
 msgstr "یک PIN حداقل %d رقم دارد"
@@ -5345,7 +5464,7 @@ msgid "Tap Check now to look for a new GlyphexOS"
 msgstr "برای جستجو در مورد یک GlyphexOS جدید، روی گزینه Check Now ضربه بزنید"
 
 msgid "%d%%  (%lld of %lld MB)"
-msgstr ""
+msgstr "%d%%  (%lld از %lld MB)"
 
 msgid "The newest is GlyphexOS %s. It takes %d updates from here; each one is installed by itself, with a restart in between."
 msgstr "جدیدترین آن GlyphexOS %s است. از اینجا %d به روزرسانی لازم است؛ هر کدام به تنهایی نصب می‌شود، با یک راه‌اندازی مجدد در میان."

@@ -98,7 +98,7 @@ function ui.wifi_describe(st)
   if st.scanning then return tr("Looking for networks…"), "", true end
   if st.error then return tr("Not connected"), st.error .. "." .. retry, false end
   if #gx.wifi.saved() == 0 then return tr("Not connected"), tr("Choose a network below."), false end
-  return tr("Not connected"), trf("None of your saved networks is in range.%s", retry), false
+  return tr("Not connected"), tr("None of your saved networks is in range.") .. retry, false
 end
 
 --- Call from a package's on_wifi handler: short messages when the state

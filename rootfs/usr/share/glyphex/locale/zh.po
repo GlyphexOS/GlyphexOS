@@ -12,14 +12,14 @@ msgid "%s app"
 msgid_plural "%s apps"
 msgstr[0] "%s个应用程序"
 
-msgid ""
-"%sVersion %s%s\n"
-"ID: %s\n"
-"Size: %s%s"
-msgstr ""
+msgid "Version %s"
+msgstr "版本 %s"
 
 msgid " by %s"
 msgstr " 由 %s 发表"
+
+msgid "Size: %s"
+msgstr "尺寸: %s"
 
 msgid ""
 "\n"
@@ -127,14 +127,8 @@ msgstr "移动"
 msgid "Folder"
 msgstr "文件夹"
 
-msgid "Version %s"
-msgstr "版本 %s"
-
 msgid "built in"
 msgstr "内置"
-
-msgid "Folder · %d app%s"
-msgstr "文件夹 · %d app%s"
 
 msgid "Add apps"
 msgstr "添加应用程序"
@@ -146,10 +140,10 @@ msgid "The apps go back to the main page"
 msgstr "应用程序返回主页"
 
 msgid "Several: on"
-msgstr "几个：开"
+msgstr "多选：开"
 
 msgid "Several: off"
-msgstr "若干：关闭"
+msgstr "多选：关"
 
 msgid "Tap an app to move it"
 msgstr "点击某个应用程序以移动它"
@@ -170,14 +164,11 @@ msgstr "中"
 msgid "Small"
 msgstr "小"
 
-msgid "Size: %s"
-msgstr "尺寸: %s"
-
 msgid "Names: on"
-msgstr "名称:上"
+msgstr "名称：开"
 
 msgid "Names: off"
-msgstr "名称: 离开"
+msgstr "名称：关"
 
 msgid "Now tap where they should go"
 msgstr "现在点击它们应该去的地方"
@@ -207,7 +198,7 @@ msgid "Left to right, as in the top bar above. Switch an item off to hide it; �
 msgstr "从左到右,如上面顶部栏。 关闭某个项目以隐藏它; ‹ 和 › 移动它。 \"您\"是您的图片:点击顶部栏中的它可以切换用户、锁定阅读器或更改您的图片。"
 
 msgid "Shown"
-msgstr "如图所示"
+msgstr "已显示"
 
 msgid "The time. Tap: the calendar"
 msgstr "时间。 点击:日历"
@@ -234,7 +225,7 @@ msgid "Back to the usual top bar"
 msgstr "回到通常的顶部栏"
 
 msgid "Top bar"
-msgstr "顶部吧台"
+msgstr "顶栏"
 
 msgid "Library"
 msgstr "书库"
@@ -282,7 +273,7 @@ msgid "Darker"
 msgstr "更暗"
 
 msgid "Lighter"
-msgstr "打火机"
+msgstr "更亮"
 
 msgid "Choose another picture"
 msgstr "选择另一张图片"
@@ -300,22 +291,22 @@ msgid "Wallpaper set: see it under Apps"
 msgstr "壁纸集:请参见应用程序下"
 
 msgid "No wallpaper"
-msgstr "没有壁纸"
+msgstr "无壁纸"
 
 msgid "Sleep screen"
-msgstr "睡眠屏幕"
+msgstr "休眠画面"
 
 msgid "While the reader sleeps (unless Settings > Power keeps the current page)."
 msgstr "读者处于休眠状态时(除非设置>电源保留当前页面 )。"
 
 msgid "Power-off screen"
-msgstr "关机屏幕"
+msgstr "关机画面"
 
 msgid "Stays on the screen after powering off: E Ink needs no power to keep it."
 msgstr "关机后仍保持在屏幕上:E Ink不需要电源即可保持。"
 
 msgid "Restart screen"
-msgstr "重新启动屏幕"
+msgstr "重启画面"
 
 msgid "While GlyphexOS restarts."
 msgstr "GlyphexOS重新启动时。"
@@ -342,7 +333,7 @@ msgid "Choose"
 msgstr "选择"
 
 msgid "Picture set"
-msgstr "图片集"
+msgstr "图片已设置"
 
 msgid "None"
 msgstr "无"
@@ -378,7 +369,7 @@ msgid "Reading now"
 msgstr "正在阅读"
 
 msgid "Not started"
-msgstr "未启动"
+msgstr "未开始"
 
 msgid "Finished"
 msgstr "已读完"
@@ -402,7 +393,7 @@ msgid "Progress"
 msgstr "进展情况"
 
 msgid "My order"
-msgstr "我的订单"
+msgstr "我的顺序"
 
 msgid "%s chapter"
 msgid_plural "%s chapters"
@@ -486,7 +477,7 @@ msgid "%s added to Favourites"
 msgstr "%s 已被添加到收藏夹"
 
 msgid "New collection"
-msgstr "新系列"
+msgstr "新建合集"
 
 msgid "Name, e.g. To read, Summer, Classics"
 msgstr "姓名,例如. 阅读,夏天,经典"
@@ -510,7 +501,7 @@ msgid "already in it"
 msgstr "已经在里面了"
 
 msgid "New collection…"
-msgstr "新系列…"
+msgstr "新建合集…"
 
 msgid "Add to collection"
 msgstr "添加到收藏夹"
@@ -521,14 +512,14 @@ msgstr "%s 文件"
 msgid "Delete %s?"
 msgstr "删除 %s 吗？"
 
-msgid "The file%s deleted from the card and cannot be brought back. Your highlights and notes stay in the Notes folder.%s"
-msgstr ""
+msgid "The file is deleted from the card and cannot be brought back."
+msgstr "该文件将从存储卡中删除，无法恢复。"
 
-msgid " is"
-msgstr " 是的"
+msgid "The files are deleted from the card and cannot be brought back."
+msgstr "这些文件将从存储卡中删除，无法恢复。"
 
-msgid "s are"
-msgstr "他们是"
+msgid "Your highlights and notes stay in the Notes folder."
+msgstr "你的高亮和笔记会保留在 Notes 文件夹中。"
 
 msgid "Delete"
 msgstr "删除"
@@ -552,22 +543,22 @@ msgid "Move in “%s”"
 msgstr "移动到“%s ”"
 
 msgid "To the top"
-msgstr "到顶部"
+msgstr "到最顶部"
 
 msgid "Up one"
-msgstr "上一张"
+msgstr "上移一位"
 
 msgid "Down one"
-msgstr "下一枚"
+msgstr "下移一位"
 
 msgid "To the bottom"
-msgstr "往底部去"
+msgstr "到最底部"
 
 msgid "%s read"
 msgstr "%s 已读"
 
 msgid "not started"
-msgstr "未启动"
+msgstr "未开始"
 
 msgid "Open with…"
 msgstr "打开方式…"
@@ -605,8 +596,8 @@ msgstr "将所有标记为未读"
 msgid "Delete the whole series…"
 msgstr "删除整个系列…"
 
-msgid "Series · %d book%s · %d finished"
-msgstr "系列 · %d book%s · %d 完成"
+msgid "%d finished"
+msgstr "已读完 %d 本"
 
 msgid "All of them"
 msgstr "所有的孩子"
@@ -636,10 +627,10 @@ msgid "Add"
 msgstr "添加"
 
 msgid "Move up"
-msgstr "上去"
+msgstr "上移"
 
 msgid "Move down"
-msgstr "下去"
+msgstr "下移"
 
 msgid "Take it out of the library page"
 msgstr "把它从库页面中移除"
@@ -663,7 +654,7 @@ msgid "Grid"
 msgstr "网格"
 
 msgid "Shelves"
-msgstr "货架"
+msgstr "书架"
 
 msgid "Layout"
 msgstr "布局"
@@ -696,7 +687,7 @@ msgid "Smaller covers fit more books on a page"
 msgstr "封面较小的书可以在一页上装更多的书"
 
 msgid "Very large"
-msgstr "非常大"
+msgstr "特大"
 
 msgid "3 side by side"
 msgstr "3并排"
@@ -724,7 +715,7 @@ msgid_plural "%s lines"
 msgstr[0] "%s行"
 
 msgid "Under the covers"
-msgstr "躺在毯子下"
+msgstr "封面下方"
 
 msgid "Under the title"
 msgstr "标题下面"
@@ -759,11 +750,23 @@ msgstr "系列作为一个条目"
 msgid "Off: every book of a series on its own"
 msgstr "关闭:系列中的每本书都独立"
 
+msgid "Bar and percentage"
+msgstr "进度条和百分比"
+
+msgid "Percentage in the corner"
+msgstr "角落显示百分比"
+
+msgid "Percentage under the cover"
+msgstr "封面下方显示百分比"
+
+msgid "Bar only"
+msgstr "仅进度条"
+
 msgid "Reading progress"
 msgstr "阅读进度"
 
-msgid "Progress bars on covers and rows"
-msgstr "封面和行上的进度条"
+msgid "How far each book is read, on covers and rows"
+msgstr "在封面和列表中显示每本书的阅读进度"
 
 msgid "Collections"
 msgstr "收藏"
@@ -775,7 +778,7 @@ msgid "Screen orientation"
 msgstr "屏幕方向"
 
 msgid "Upside down"
-msgstr "倒过来"
+msgstr "上下颠倒"
 
 msgid "Normal"
 msgstr "普通"
@@ -784,7 +787,7 @@ msgid "For every screen (Settings > Display & light)"
 msgstr "对于每个屏幕(设置>显示与光线 )"
 
 msgid "Portrait"
-msgstr "肖像"
+msgstr "竖屏"
 
 msgid "Portrait, upside down"
 msgstr "人像，倒置"
@@ -800,7 +803,7 @@ msgid_plural "%s entries"
 msgstr[0] "%s个条目"
 
 msgid "Show it"
-msgstr "拿出来"
+msgstr "显示"
 
 msgid "Rename…"
 msgstr "重命名…"
@@ -824,13 +827,13 @@ msgid "My books"
 msgstr "我的图书"
 
 msgid "Shown now"
-msgstr "现在展示"
+msgstr "正在显示"
 
 msgid "All categories on one page"
 msgstr "所有类别在一个页面上"
 
-msgid "Collection · %s%s"
-msgstr ""
+msgid "Collection · %s"
+msgstr "合集 · %s"
 
 msgid " · shown now"
 msgstr " · 现在显示"
@@ -887,7 +890,7 @@ msgid "%s · %s read"
 msgstr "%s · 读取了 %s"
 
 msgid "Up next"
-msgstr "下一位"
+msgstr "下一本"
 
 msgid "Start reading"
 msgstr "开始阅读"
@@ -927,28 +930,28 @@ msgid "Comics and manga"
 msgstr "漫画"
 
 msgid "Ahead"
-msgstr "快点"
+msgstr "超前"
 
 msgid "On track"
-msgstr "我们正在前进"
+msgstr "按计划"
 
 msgid "Behind"
-msgstr "后面"
+msgstr "落后"
 
 msgid "Upcoming"
-msgstr "即将上映"
+msgstr "即将开始"
 
 msgid "Ended"
 msgstr "已结束"
 
 msgid "In progress"
-msgstr "正在进行中"
+msgstr "进行中"
 
 msgid "Reading time"
 msgstr "阅读时间"
 
 msgid "Sessions"
-msgstr "会议"
+msgstr "次数"
 
 msgid "  ·  %s on average"
 msgstr "  ·  平均值为 %s"
@@ -957,13 +960,13 @@ msgid "Days with this book"
 msgstr "读这本书的日子"
 
 msgid "Pages turned"
-msgstr "翻了几页"
+msgstr "翻过的页数"
 
 msgid " of %s"
 msgstr " 的 %s"
 
 msgid "Reading speed"
-msgstr "读取速度"
+msgstr "阅读速度"
 
 msgid "%d words a minute"
 msgstr "每分钟 %d 字"
@@ -978,13 +981,13 @@ msgid "Longest session"
 msgstr "会期最长"
 
 msgid "Started"
-msgstr "开始了"
+msgstr "开始"
 
 msgid "Last read"
 msgstr "最后一次阅读"
 
 msgid "Took"
-msgstr "是的"
+msgstr "用时"
 
 msgid "Time left to finish"
 msgstr "剩下的时间还要完成"
@@ -999,7 +1002,7 @@ msgid "Open the book"
 msgstr "打开书"
 
 msgid "Finished this day"
-msgstr "今天完成了"
+msgstr "这一天读完"
 
 msgid "  ·  %d%% to %d%%"
 msgstr "  ·  %d%%对%d%%"
@@ -1008,10 +1011,10 @@ msgid "You did not read on this day."
 msgstr "你今天没有读经。"
 
 msgid "Days read"
-msgstr "日子过去了"
+msgstr "阅读天数"
 
 msgid "%d of %d"
-msgstr ""
+msgstr "%d / %d"
 
 msgid "Average per reading day"
 msgstr "每天平均阅读量"
@@ -1023,7 +1026,7 @@ msgid "Best day"
 msgstr "最好的一天"
 
 msgid "Books finished"
-msgstr "书写完了"
+msgstr "读完的书"
 
 msgid "e.g. read 25 books in %s"
 msgstr "例如,在 %s 中读了25本书"
@@ -1038,7 +1041,7 @@ msgid "Target"
 msgstr "目标"
 
 msgid "Save goal"
-msgstr "保送"
+msgstr "保存目标"
 
 msgid "TODAY"
 msgstr "今天"
@@ -1089,7 +1092,7 @@ msgid "%d days  ·  %s  ·  %s"
 msgstr "%d 天  ·  %s  ·  %s"
 
 msgid "Less"
-msgstr "减去"
+msgstr "少"
 
 msgid "More"
 msgstr "更多"
@@ -1122,13 +1125,13 @@ msgid "When you read"
 msgstr "当你读书的时候"
 
 msgid "Weekdays"
-msgstr "平日"
+msgstr "工作日"
 
 msgid "Favourite time"
 msgstr "最喜欢的时间"
 
 msgid "Favourite day"
-msgstr "最喜欢的一天"
+msgstr "最常阅读的日子"
 
 msgid "Reading speed, books"
 msgstr "阅读速度，书籍"
@@ -1140,7 +1143,7 @@ msgid "%d pages an hour  ·  %d s a page"
 msgstr "每小时 %d 页  ·  %d 是一个页面"
 
 msgid "Average book"
-msgstr "平均的书"
+msgstr "平均每本"
 
 msgid "Average a day this year"
 msgstr "今年平均每天"
@@ -1152,7 +1155,7 @@ msgid "%d of %d (%d%%)"
 msgstr "%2$d人中有%1$d人(%3$d %% ) 是这样的"
 
 msgid "Your library"
-msgstr "你的图书馆"
+msgstr "你的书库"
 
 msgid "Unread"
 msgstr "未读"
@@ -1161,7 +1164,7 @@ msgid "Books in the library"
 msgstr "图书馆里的书籍"
 
 msgid "By kind"
-msgstr "按照性别"
+msgstr "按类型"
 
 msgid "Manga"
 msgstr "漫画"
@@ -1176,10 +1179,10 @@ msgid "Authors you read most"
 msgstr "您最喜欢的作者"
 
 msgid "%s  ·  %d of %d read"
-msgstr ""
+msgstr "%s  ·  已读 %d / %d"
 
 msgid "Records"
-msgstr "记录"
+msgstr "纪录"
 
 msgid "Most reading in a day"
 msgstr "一天读书量最多"
@@ -1197,16 +1200,16 @@ msgid "  ·  until %s"
 msgstr "  ·  直到 %s"
 
 msgid "Current streak"
-msgstr "目前连胜"
+msgstr "当前连续天数"
 
 msgid "Fastest book"
-msgstr "最快的书"
+msgstr "读得最快的书"
 
 msgid "Reading days"
 msgstr "阅读日"
 
 msgid "Since"
-msgstr "从那以后"
+msgstr "起始日期"
 
 msgid "%d%%  ·  %s read%s"
 msgstr "%d%%  ·  %s 读取了%s"
@@ -1218,7 +1221,7 @@ msgid "reading"
 msgstr "阅读"
 
 msgid "finished"
-msgstr "完成"
+msgstr "已读完"
 
 msgid "Overview"
 msgstr "概览"
@@ -1245,7 +1248,7 @@ msgid "Looking for new files…"
 msgstr "正在查找新文件…"
 
 msgid "Library refreshed: %s"
-msgstr "图书馆更新: %s"
+msgstr "书库已刷新：%s"
 
 msgid "%s file"
 msgid_plural "%s files"
@@ -1264,10 +1267,10 @@ msgid "Leave empty for no password"
 msgstr "无密码请留空"
 
 msgid " cleared"
-msgstr " 清理完毕"
+msgstr " 已清除"
 
 msgid " saved"
-msgstr " 保存"
+msgstr " 已保存"
 
 msgid "Looking for updates…"
 msgstr "正在寻找更新…"
@@ -1276,7 +1279,7 @@ msgid "is downloaded and ready to install"
 msgstr "下载完成并准备好安装"
 
 msgid "is available"
-msgstr "是可用的"
+msgstr "可用"
 
 msgid "GlyphexOS %s %s"
 msgstr "GlyphexOS %s %s"
@@ -1305,8 +1308,8 @@ msgstr ""
 msgid "GlyphexOS is up to date"
 msgstr "GlyphexOS是最新的"
 
-msgid "You have the newest version, %s.%s"
-msgstr ""
+msgid "You have the newest version, %s."
+msgstr "你使用的是最新版本 %s。"
 
 msgid "Could not look for updates"
 msgstr "无法检查更新"
@@ -1328,7 +1331,7 @@ msgid_plural "%s choices"
 msgstr[0] "%s个选项"
 
 msgid "Current: %s"
-msgstr "Current: %s"
+msgstr "当前：%s"
 
 msgid "Your books (EPUB, MOBI, FB2, text). Delete what you have read, or keep them on a computer."
 msgstr "您的书籍(EPUB, MOBI, FB2, 文本 )。 删除你读过的东西,或将它们保存在电脑上。"
@@ -1388,7 +1391,7 @@ msgid "%s free of %s"
 msgstr "%s 没有 %s"
 
 msgid "%s · %s %% of the card"
-msgstr ""
+msgstr "%s · 占存储卡 %s %%"
 
 msgid "1 file"
 msgstr "1个文件"
@@ -1403,7 +1406,7 @@ msgid "cache %s"
 msgstr "缓存 %s"
 
 msgid " · %s freed"
-msgstr " · %s 被释放"
+msgstr " · 已释放 %s"
 
 msgid "Could not clean up: %s"
 msgstr "无法清理: %s"
@@ -1427,7 +1430,7 @@ msgid "%s starts like new: its settings, history and sign-ins are deleted (%s). 
 msgstr "%s 启动为新设备:其设置、历史记录和登录信息将被删除 ( %s )。 您在其他地方的书籍和文件不会被触及。"
 
 msgid "Clear data"
-msgstr "清晰的数据"
+msgstr "清除数据"
 
 msgid "Remove app…"
 msgstr "删除应用程序…"
@@ -1466,10 +1469,10 @@ msgid "The log of this start is kept. Logs help find problems if something goes 
 msgstr "启动日志会保存下来。 日志有助于在出现问题时找到问题。"
 
 msgid "Apply limits now"
-msgstr "现在就应用限制"
+msgstr "立即应用限制"
 
 msgid "Limits applied"
-msgstr "适用限制"
+msgstr "已应用限制"
 
 msgid "Delete reading statistics…"
 msgstr "删除阅读统计数据…"
@@ -1505,7 +1508,7 @@ msgid "Free up space"
 msgstr "释放空间"
 
 msgid "Clear caches (%s)"
-msgstr ""
+msgstr "清除缓存（%s）"
 
 msgid "Old logs (%s)"
 msgstr "旧日志 ( %s )"
@@ -1520,7 +1523,7 @@ msgid "Measure again"
 msgstr "再次测量"
 
 msgid "No lock"
-msgstr "没有锁"
+msgstr "无锁"
 
 msgid "%s · home folder encrypted"
 msgstr "%s · 主文件夹已加密"
@@ -1550,10 +1553,10 @@ msgid "anyone can open the reader"
 msgstr "任何人都可以打开阅读器"
 
 msgid "New lock"
-msgstr "新锁"
+msgstr "新的锁"
 
 msgid "Lock removed"
-msgstr "锁被拆除"
+msgstr "锁定已取消"
 
 msgid "New %s"
 msgstr "新的 %s"
@@ -1578,6 +1581,9 @@ msgid ""
 "\n"
 "If you forget it, your files are lost: write down the recovery key afterwards. %sIt takes a few minutes for a big library; keep the reader charged."
 msgstr ""
+"你的个人文件夹中的所有文件（书籍、笔记、应用数据）将以 gocryptfs 格式用 AES-256 加密。没有你的%s，任何人都无法读取，即使把存储卡插入电脑也不行。在电脑上可以用 gocryptfs 和你的%s打开。\n"
+"\n"
+"如果忘记，文件将丢失：请随后抄下恢复密钥。%s书库较大时需要几分钟；请保持充电。"
 
 msgid "A short PIN can be guessed by a computer: use 6 or more digits, or a password. "
 msgstr "短PIN码可以被计算机猜到：使用6位或更多数字，或者密码。 "
@@ -1625,7 +1631,7 @@ msgid "%s has their own home folder (books, apps, notes) in /home/%s. Encryption
 msgstr "%s 在 /home/%s 中有自己的主文件夹(书籍、应用程序、笔记 )。 加密可以在其设置中打开。"
 
 msgid "Stay"
-msgstr "别动"
+msgstr "留下"
 
 msgid "Switch to %s"
 msgstr "切换到 %s"
@@ -1688,7 +1694,7 @@ msgid "Other people"
 msgstr "其他人"
 
 msgid "Change their picture"
-msgstr "改变他们的形象"
+msgstr "更换此用户的图片"
 
 msgid "%s's picture"
 msgstr "%s 的图片"
@@ -1706,7 +1712,7 @@ msgid "%s · /home/%s"
 msgstr "%s · /home/%s"
 
 msgid "Switch"
-msgstr "开关"
+msgstr "切换"
 
 msgid "Only you use this reader. Add people so everyone has their own books, apps, notes and lock."
 msgstr "只有您才能使用这个阅读器。 添加人员,以便每个人都有自己的图书、应用程序、笔记和锁。"
@@ -1724,7 +1730,7 @@ msgid "Delete the original file?"
 msgstr "删除原始文件？"
 
 msgid "Keep"
-msgstr "保持"
+msgstr "保留"
 
 msgid "It contains the secret key of your VPN. GlyphexOS has its own copy now."
 msgstr "它包含了你的VPN的秘密密钥。 GlyphexOS现在有自己的副本,它可以用来创建一个新的VPN服务器。"
@@ -1745,7 +1751,7 @@ msgid "Add a VPN"
 msgstr "添加VPN"
 
 msgid "WireGuard files (.conf)"
-msgstr "WireGuard 文件 ("
+msgstr "WireGuard 文件（.conf）"
 
 msgid "Connected"
 msgstr "已连接"
@@ -1775,7 +1781,7 @@ msgid "What goes through the VPN"
 msgstr "通过VPN传输的内容"
 
 msgid "Nothing"
-msgstr "什么都没有"
+msgstr "无"
 
 msgid "The VPN is off"
 msgstr "VPN已关闭"
@@ -1817,10 +1823,10 @@ msgid "Apps that use it"
 msgstr "使用它的应用"
 
 msgid "How"
-msgstr "怎么会这样"
+msgstr "方式"
 
 msgid "Connect by itself"
-msgstr "连接自动进行"
+msgstr "自动连接"
 
 msgid "When a chosen app opens; off again a few minutes after it closes"
 msgstr "当选择的应用程序打开时;关闭后几分钟再次关闭"
@@ -1856,13 +1862,13 @@ msgid "The saved password is deleted and this Kobo stops connecting to it by its
 msgstr "保存的密码将被删除,Kobo 将自动停止连接到它。"
 
 msgid "Forget"
-msgstr "别管了"
+msgstr "忘记"
 
 msgid "“%s” forgotten"
 msgstr "“%s” 被遗忘"
 
 msgid "Address: %s"
-msgstr "地址: %s"
+msgstr "地址：%s"
 
 msgid "Router: %s"
 msgstr "路由器: %s"
@@ -1890,12 +1896,6 @@ msgstr "重试"
 
 msgid "The connection failed."
 msgstr "连接失败。"
-
-msgid "Connected%s"
-msgstr "已连接%s"
-
-msgid "Connecting…%s"
-msgstr ""
 
 msgid "Could not connect: %s"
 msgstr "无法连接: %s"
@@ -1940,10 +1940,10 @@ msgid "Move closer to your router, then tap “Scan again”. Networks on 5 GHz 
 msgstr "移动到路由器附近,然后点击“再次扫描 ”。 对于这款Kobo而言,仅在5 GHz频段的网络不可见。"
 
 msgid "Scanning…"
-msgstr "正在扫描…"
+msgstr "正在搜索网络…"
 
 msgid "Scan again"
-msgstr "再扫描一次"
+msgstr "重新搜索"
 
 msgid "Hidden network…"
 msgstr "隐藏网络…"
@@ -2004,10 +2004,10 @@ msgid "the series"
 msgstr "系列"
 
 msgid "Read next"
-msgstr "下一步"
+msgstr "读下一本"
 
 msgid "Stay here"
-msgstr "待在这里"
+msgstr "留在这里"
 
 msgid "The end"
 msgstr "结束"
@@ -2025,19 +2025,19 @@ msgid "Remove bookmark"
 msgstr "删除书签"
 
 msgid "Tight"
-msgstr "紧，紧，紧"
+msgstr "紧凑"
 
 msgid "Compact"
 msgstr "紧凑"
 
 msgid "Relaxed"
-msgstr "放松"
+msgstr "舒适"
 
 msgid "Loose"
-msgstr "松开"
+msgstr "宽松"
 
 msgid "Double"
-msgstr "双人房"
+msgstr "双倍"
 
 msgid "Light"
 msgstr "浅色"
@@ -2046,13 +2046,13 @@ msgid "Dark"
 msgstr "深色"
 
 msgid "Darkest"
-msgstr "最黑暗的"
+msgstr "最深"
 
 msgid "Size"
 msgstr "大小"
 
 msgid "%s pt"
-msgstr "%s 代表"
+msgstr "%s pt"
 
 msgid "Darkness"
 msgstr "黑暗"
@@ -2061,13 +2061,13 @@ msgid "Line spacing"
 msgstr "行距"
 
 msgid "Justify"
-msgstr "说明理由"
+msgstr "两端对齐"
 
 msgid "Hyphenation"
 msgstr "连字符"
 
 msgid "Publisher styles"
-msgstr "发布者样式"
+msgstr "出版方样式"
 
 msgid "Dark mode"
 msgstr "深色模式"
@@ -2088,7 +2088,7 @@ msgid "Flash every page (no ghosting)"
 msgstr "每个页面都会闪烁(无影 )"
 
 msgid "Trim white margins"
-msgstr "修剪白边"
+msgstr "裁掉白边"
 
 msgid "Page %d of %d  ·  %d%%"
 msgstr "第 %d 页，共 %d 页  ·  %d%%"
@@ -2100,7 +2100,7 @@ msgid "Contents"
 msgstr "目录"
 
 msgid "View"
-msgstr "景观"
+msgstr "视图"
 
 msgid "Look up"
 msgstr "查词"
@@ -2148,7 +2148,7 @@ msgid "Lectern is a reading manager: open a book from your library."
 msgstr "Lectern是一个阅读管理器:从您的图书馆打开一本书。"
 
 msgid "Opening…"
-msgstr "开场…"
+msgstr "正在打开…"
 
 msgid "Bookmark removed"
 msgstr "已删除书签"
@@ -2171,11 +2171,11 @@ msgstr "下一步 ( %s/%s )"
 msgid "Not found"
 msgstr "未找到"
 
-msgid "“%s” is not in %s.%s"
-msgstr ""
+msgid "“%s” is not in %s."
+msgstr "“%s”不在%s中。"
 
 msgid "your dictionaries"
-msgstr "您的字典"
+msgstr "你的词典"
 
 msgid ""
 "\n"
@@ -2246,19 +2246,19 @@ msgid "Saved to favourites"
 msgstr "已保存至收藏夹"
 
 msgid "Favourite highlight"
-msgstr "最喜欢的亮点"
+msgstr "最喜欢的高亮"
 
 msgid "Edit note"
 msgstr "编辑注释"
 
 msgid "Unfavourite"
-msgstr "不受欢迎"
+msgstr "取消收藏"
 
 msgid "Starred"
-msgstr "明星"
+msgstr "已加星"
 
 msgid "Unstarred"
-msgstr "无星级"
+msgstr "已取消星标"
 
 msgid "Highlight removed"
 msgstr "已删除高亮显示"
@@ -2275,8 +2275,8 @@ msgstr "此书中尚未保存任何内容。 按住一个单词以突出显示�
 msgid "Favourite chapter: %s"
 msgstr "最喜欢的章节: %s"
 
-msgid "%s note%s"
-msgstr "%s 注释%s"
+msgid "%s note"
+msgstr "%s"
 
 msgid "Favourite · "
 msgstr "收藏 · "
@@ -2300,28 +2300,64 @@ msgid "A thin line under the text of every page. The menu covers it while it is 
 msgstr "每页文本下方有一条细线。 当它打开时,菜单会覆盖它。"
 
 msgid "Left"
-msgstr "左边"
+msgstr "左"
 
-msgid "none=Nothing | clock=Time | battery=Battery icon | battery_pct=Battery icon and % | clock_battery=Time and battery | book_pct=Percent read | book_pages=Page 12 of 340 | book_pages_pct=Page 12 of 340 · 4% | chapter_left=Pages left in chapter | time_chapter=Time left in chapter | time_book=Time left in book | chapter_pages=Page 3 of 18 in chapter | chapter_title=Chapter title | book_title=Book title | wifi=Wi-Fi icon | light=Front light level"
-msgstr "none=无"
+msgid "Time"
+msgstr "时间"
+
+msgid "Battery icon"
+msgstr "电池图标"
+
+msgid "Battery icon and %"
+msgstr "电池图标和 %"
+
+msgid "Time and battery"
+msgstr "时间和电池"
+
+msgid "Percent read"
+msgstr "已读百分比"
+
+msgid "Page 12 of 340"
+msgstr "第 12 页，共 340 页"
+
+msgid "Page 12 of 340 · 4%"
+msgstr "第 12 页，共 340 页 · 4%"
+
+msgid "Pages left in chapter"
+msgstr "本章剩余页数"
+
+msgid "Time left in chapter"
+msgstr "本章剩余时间"
+
+msgid "Time left in book"
+msgstr "本书剩余时间"
+
+msgid "Page 3 of 18 in chapter"
+msgstr "本章第 3 页，共 18 页"
+
+msgid "Chapter title"
+msgstr "章节标题"
+
+msgid "Book title"
+msgstr "书名"
+
+msgid "Wi-Fi icon"
+msgstr "Wi-Fi 图标"
+
+msgid "Front light level"
+msgstr "前光亮度"
 
 msgid "Middle"
-msgstr "中间"
+msgstr "中"
 
 msgid "Right"
-msgstr ""
+msgstr "右"
 
 msgid "Top of the page"
 msgstr "页面顶部"
 
-msgid "none=Nothing | chapter_title=Chapter title | book_title=Book title | time_book=Time left in book | clock=Time | book_pct=Percent read | clock_battery=Time and battery"
-msgstr "none=没有"
-
 msgid "Text size"
 msgstr "文字大小"
-
-msgid "small=Small | normal=Normal | large=Large"
-msgstr "small=小"
 
 msgid "Turning pages"
 msgstr "翻页"
@@ -2330,10 +2366,16 @@ msgid "Highlights & notes"
 msgstr "重点和注释"
 
 msgid "Highlight style"
-msgstr "突出风格"
+msgstr "高亮样式"
 
-msgid "gray=Gray background | underline=Underline | box=Box around the text"
-msgstr "gray=灰色背景"
+msgid "Gray background"
+msgstr "灰色背景"
+
+msgid "Underline"
+msgstr "下划线"
+
+msgid "Box around the text"
+msgstr "文字加框"
 
 msgid "Mark notes in the text"
 msgstr "马可在经文中做了注释"
@@ -2362,9 +2404,6 @@ msgstr "阅读计时器首先提供什么(阅读时菜单中的计时器)。"
 msgid "The picture on the banner that tells you the time is up."
 msgstr "横幅上的图片告诉你时间已经过去。"
 
-msgid "cat=Sleepy cat | moon=Moon and stars | tea=Cup of tea | worm=Bookworm | sun=Sunny day | plain=Plain"
-msgstr "cat=睡猫"
-
 msgid "The big words on the banner."
 msgstr "横幅上的大字。"
 
@@ -2390,7 +2429,7 @@ msgid "Sunny day"
 msgstr "晴朗的一天"
 
 msgid "Plain"
-msgstr "简单"
+msgstr "简洁"
 
 msgid "%s minute"
 msgid_plural "%s minutes"
@@ -2412,22 +2451,22 @@ msgid " pages"
 msgstr " 页数"
 
 msgid "5 more minutes"
-msgstr "再加5分钟"
+msgstr "再读 5 分钟"
 
 msgid "Reading timer: %s"
-msgstr "阅读时间: %s"
+msgstr "阅读计时器：%s"
 
 msgid "Reading timer stopped"
-msgstr "读取计时器停止"
+msgstr "阅读计时器已停止"
 
 msgid "Reading timer"
 msgstr "阅读计时器"
 
 msgid "Running"
-msgstr ""
+msgstr "运行中"
 
 msgid "Read for"
-msgstr "阅读"
+msgstr "阅读时长"
 
 msgid "When the time is up a banner covers the page until you close it. The timer stops when you close the book or the Kobo goes to sleep."
 msgstr "当时间到期时,一个横幅会覆盖页面,直到你关闭它。 当您关闭电子书或Kobo进入睡眠模式时,计时器会停止。"
@@ -2454,7 +2493,7 @@ msgid "Empty: how long you read"
 msgstr "空:你读了多久"
 
 msgid "Stop timer"
-msgstr "停止计时器"
+msgstr "停止计时"
 
 msgid "Preview banner"
 msgstr "预览横幅"
@@ -2483,20 +2522,20 @@ msgstr "充电间隔时间最长"
 msgid "Welcome to GlyphexOS"
 msgstr "欢迎使用 GlyphexOS"
 
-msgid "First, the front light. It is on so you can see what you are doing; switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
-msgstr "首先,前灯。 开启后,您可以看到自己在做什么;如果房间明亮,则关闭它。 您可以随时更改它,太阳在屏幕顶部。"
+msgid "How bright and how warm should the front light be? Switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
+msgstr "灯光要多亮、多暖？房间明亮时可以关掉。你随时可以点按屏幕顶部的太阳来调整。"
 
 msgid "Colour"
 msgstr "颜色"
 
 msgid "Cool (white)"
-msgstr "冷(白色 )"
+msgstr "冷色（白）"
 
 msgid "Warm (amber)"
 msgstr "温暖(琥珀色 )"
 
 msgid "What is your name?"
-msgstr "您的名字是什么？"
+msgstr "你叫什么名字？"
 
 msgid "It is shown on the lock screen and in your settings. Your books, notes and apps are kept in a folder named after you, which you see when you copy books from a computer."
 msgstr "它会显示在锁定屏幕和您的设置中。 您的图书、笔记和应用程序都保存在以您的名字命名的文件夹中,当您从电脑复制图书时会看到该文件夹。"
@@ -2514,7 +2553,7 @@ msgid "Folder name"
 msgstr "文件夹名称"
 
 msgid "reader"
-msgstr "阅读器"
+msgstr "reader"
 
 msgid "Small letters and digits; '.', '-' and '_' too. No spaces."
 msgstr "小写字母和数字; ' . 没有空格。"
@@ -2556,7 +2595,7 @@ msgid "Your books, notes and app data are encrypted (AES-256, in the open gocryp
 msgstr "您的图书、笔记和应用程序数据都会被加密(AES-256,以开放的gocryptfs格式)。 没有你的 %s,就算把卡放在电脑里,也无法读取。 在您自己的计算机上,可以使用gocryptfs和相同的 %s 打开它们。"
 
 msgid "Encrypt it"
-msgstr "加密它"
+msgstr "加密"
 
 msgid "Recommended with a lock. If you forget the %s, the files are lost: Settings shows a recovery key to write down."
 msgstr "推荐配有锁。 如果忘记了 %s,文件将丢失:设置显示一个恢复密钥。"
@@ -2625,7 +2664,7 @@ msgid "Name: %s  (folder /home/%s)"
 msgstr "名称: %s  (文件夹 /home/%s )"
 
 msgid "Lock: %s"
-msgstr "锁定: %s"
+msgstr "锁：%s"
 
 msgid "none"
 msgstr "无"
@@ -2646,7 +2685,7 @@ msgid "not connected yet"
 msgstr "尚未连接"
 
 msgid "Ready"
-msgstr "准备好了"
+msgstr "就绪"
 
 msgid ""
 "Copy books into the Books folder from a computer (USB cable or FTP), or open the App Store for apps like the Browser, a dictionary, games or Hardcover.\n"
@@ -2667,16 +2706,29 @@ msgid "Offline: showing the apps from last time"
 msgstr "离线:显示上次使用的应用程序"
 
 msgid "not reachable"
-msgstr "无法联系"
+msgstr "无法访问"
 
 msgid "Could not load the apps: %s"
 msgstr "无法加载应用程序: %s"
 
+msgid "Waiting"
+msgstr "等待中"
+
+msgid "The apps could not be installed"
+msgstr "无法安装这些应用"
+
 msgid "%s is installed"
 msgstr "%s 已安装"
 
-msgid "Could not install %s"
-msgstr "无法安装 %s"
+msgid "%s app installed"
+msgid_plural "%s apps installed"
+msgstr[0] "安装了%s个应用程序"
+
+msgid "Not installed: %s"
+msgstr "未安装：%s"
+
+msgid "the download failed"
+msgstr "下载失败"
 
 msgid "Install from “%s”?"
 msgstr "从 “ %s” 安装？"
@@ -2696,27 +2748,78 @@ msgstr "此版本的 %s 需要 GlyphexOS %s 或更高版本。 首先更新Glyph
 msgid "with API level %s"
 msgstr "使用API级别 %s"
 
-msgid "%s needs %s: installing it too"
-msgstr "%s需要 %s:也在安装中"
+msgid "needs a newer GlyphexOS"
+msgstr "需要一个更新的GlyphexOS"
 
-msgid "%s was updated to %s"
-msgstr "%s 已更新为 %s"
+msgid "Waiting  ·  needed by %s"
+msgstr "等待中  ·  %s 需要"
 
-msgid "From version %s."
-msgstr "来自 %s 版本。"
+msgid "Downloading  ·  %s of %s"
+msgstr "正在下载  ·  %s / %s"
 
-msgid "%s app installed"
-msgid_plural "%s apps installed"
-msgstr[0] "安装了%s个应用程序"
+msgid "Updated from %s to %s"
+msgstr "已从 %s 更新到 %s"
 
-msgid "Waiting"
-msgstr "等待"
+msgid "Installed  ·  version %s"
+msgstr "已安装  ·  版本 %s"
+
+msgid "Stopped"
+msgstr "已停止"
+
+msgid "What's new in %s"
+msgstr "%s 中的新功能"
+
+msgid "Could not install %s"
+msgstr "无法安装 %s"
+
+msgid "Installing %s"
+msgstr "正在安装 %s"
+
+msgid "Installing %s of %s"
+msgstr "正在安装 %s / %s"
+
+msgid "%s app was not installed"
+msgid_plural "%s apps were not installed"
+msgstr[0] "%s 个应用未能安装"
+
+msgid "All done"
+msgstr "都做好了"
+
+msgid "Stop all"
+msgstr "全部停止"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Apps are being installed"
+msgstr "正在安装应用"
+
+msgid "Too many apps run in the background for the App Store to go on there. Closing it now stops the installation."
+msgstr "后台运行的应用太多，App Store 无法在后台继续。现在关闭会停止安装。"
+
+msgid "Stop and close"
+msgstr "停止并关闭"
 
 msgid "The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you install it again, or delete it too."
 msgstr "该应用程序已从Kobo中移除。 您可以保留其数据(下载、设置、聊天)以防再次安装它,或者也可以删除它。"
 
 msgid "Remove app"
 msgstr "删除应用程序"
+
+msgid "Loading…"
+msgstr "正在加载…"
+
+msgid "Could not load it: %s"
+msgstr "无法载入：%s"
+
+msgid "installed"
+msgstr "安装"
+
+msgid "Nothing is written here yet."
+msgstr "这里还没有内容。"
+
+msgid "What changed"
+msgstr "更新内容"
 
 msgid "From %s"
 msgstr "来自 %s"
@@ -2725,10 +2828,7 @@ msgid "“%s” (not from GlyphexOS)"
 msgstr "“%s ” ( 不是来自GlyphexOS )"
 
 msgid "Uses"
-msgstr "用途"
-
-msgid "What's new in %s"
-msgstr "%s 中的新功能"
+msgstr "使用"
 
 msgid "Part of GlyphexOS: it is updated with the system and cannot be removed."
 msgstr "GlyphexOS的一部分:它随系统更新,不能被移除。"
@@ -2739,8 +2839,14 @@ msgstr "获取  ·  %s"
 msgid "Update"
 msgstr "更新"
 
-msgid "Installing…"
-msgstr "安装中…"
+msgid "Waiting…"
+msgstr "等待中…"
+
+msgid "Installing… %s%%"
+msgstr "正在安装… %s%%"
+
+msgid "All versions"
+msgstr "所有版本"
 
 msgid "Get"
 msgstr "获取"
@@ -2750,9 +2856,6 @@ msgstr "内置"
 
 msgid "  ·  %s available"
 msgstr "  ·  %s 可用"
-
-msgid "needs a newer GlyphexOS"
-msgstr "需要一个更新的GlyphexOS"
 
 msgid "Not reachable: %s"
 msgstr "无法联系: %s"
@@ -2773,7 +2876,7 @@ msgid "Refresh"
 msgstr "刷新"
 
 msgid "Refreshing…"
-msgstr "清新…"
+msgstr "正在刷新…"
 
 msgid "About this source"
 msgstr "关于此资源"
@@ -2803,13 +2906,13 @@ msgid "This source is already in the list"
 msgstr "此源已在列表中"
 
 msgid "Reading %sindex.ini…"
-msgstr "读取 %sindex"
+msgstr "正在读取 %sindex.ini…"
 
 msgid "Not an app repository"
 msgstr "不是应用程序储存库"
 
 msgid "Could not read %sindex.ini: %s"
-msgstr "无法读取 %sindex %s"
+msgstr "无法读取 %sindex.ini：%s"
 
 msgid "No apps found"
 msgstr "没有找到应用程序"
@@ -2902,6 +3005,12 @@ msgstr "点按您想要的应用程序"
 msgid "Install %s app"
 msgid_plural "Install %s apps"
 msgstr[0] "安装%s个应用程序"
+
+msgid "Installing %s  ·  %s of %s"
+msgstr "正在安装 %s  ·  %s / %s"
+
+msgid "These updates need a newer GlyphexOS (Settings > Updates)."
+msgstr "这些更新需要更新的 GlyphexOS（设置 > 更新）。"
 
 msgid "Already installed"
 msgstr "已经安装"
@@ -3214,7 +3323,7 @@ msgid "%d won  ·  %d lost"
 msgstr "%d 韩元  ·  输掉了 %d"
 
 msgid "%d drawn"
-msgstr ""
+msgstr "%d 和"
 
 msgid "Look at the board"
 msgstr "看看这个板子"
@@ -3300,7 +3409,7 @@ msgid "Read %d minutes every day"
 msgstr "每天阅读 %d 分钟"
 
 msgid "%.1f hours"
-msgstr ""
+msgstr "%.1f 小时"
 
 msgid " book"
 msgstr " 书"
@@ -3312,7 +3421,7 @@ msgid "Done for today: %s minutes."
 msgstr "今天完成的工作: %s 分钟。"
 
 msgid "%d of %d minutes today: %d to go."
-msgstr ""
+msgstr "今天已读 %d / %d 分钟：还差 %d 分钟。"
 
 msgid "Met on %d of %d days this year (%d this week)."
 msgstr "今年%2$d天中有%1$d天开会(本周%3$d天)。"
@@ -3360,7 +3469,7 @@ msgid "A book takes you about %s, so that is %s a day. Over the last 30 days you
 msgstr "一本书大约需要你花费%s,所以一天要花费%s。 在过去30天里,你每天阅读的内容为%s %s"
 
 msgid " - enough."
-msgstr " - 够了。"
+msgstr " - 足够了。"
 
 msgid " - a little more is needed."
 msgstr " - 需要更多一点。"
@@ -3369,7 +3478,7 @@ msgid "%s pages to go: %d a day (%d a week)."
 msgstr "%s 页面待读: 每天%d次(每周%d次)。"
 
 msgid "%.1f hours to go: %s a day."
-msgstr ""
+msgstr "还需 %.1f 小时：每天 %s。"
 
 msgid "At your pace so far you would end at %s (%d%% of the goal)."
 msgstr "按照你目前的速度,你最终将达到 %s (目标的%d %% )。"
@@ -3390,10 +3499,10 @@ msgid "%d min"
 msgstr "%d 分钟"
 
 msgid "%.1f MB"
-msgstr ""
+msgstr "%.1f MB"
 
 msgid "%.0f KB"
-msgstr ""
+msgstr "%.0f KB"
 
 msgid "AM"
 msgstr "AM"
@@ -3415,7 +3524,7 @@ msgid "%s  ·  day %d of the year"
 msgstr "%s  ·  年的 %d 天"
 
 msgid "Nothing planned"
-msgstr "暂无安排"
+msgstr "没有安排"
 
 msgid "All day"
 msgstr "全天"
@@ -3439,7 +3548,7 @@ msgid "No picture"
 msgstr "没有图片"
 
 msgid "Fit"
-msgstr "合身"
+msgstr "适合屏幕"
 
 msgid "Saved"
 msgstr "已保存"
@@ -3481,10 +3590,10 @@ msgid "Save to Pictures"
 msgstr "保存到图片"
 
 msgid "Turn right"
-msgstr "右转"
+msgstr "向右旋转"
 
 msgid "Turn left"
-msgstr "左转"
+msgstr "向左旋转"
 
 msgid "Fit to screen"
 msgstr "适合屏幕尺寸"
@@ -3502,16 +3611,19 @@ msgid "Cannot open %s"
 msgstr "无法打开 %s"
 
 msgid "%s keeps stopping"
-msgstr "%s 一直停止"
+msgstr "%s 屡次停止运行"
 
 msgid ""
 "%s stopped working the last %s times it was used%s\n"
 "\n"
 "Resetting it starts it like new. Its data (downloads, settings) is moved aside, not deleted."
 msgstr ""
+"%s最近 %s 次使用时都停止了运行%s\n"
+"\n"
+"重置后它会像新装的一样启动。它的数据（下载、设置）会被移到一旁，而不是删除。"
 
 msgid "Open anyway"
-msgstr "打开吧"
+msgstr "仍然打开"
 
 msgid "Reset"
 msgstr "重置"
@@ -3556,7 +3668,7 @@ msgid "Confirm"
 msgstr "确认"
 
 msgid "PIN"
-msgstr "密码"
+msgstr "PIN 码"
 
 msgid "A PIN has at least 4 digits"
 msgstr "密码至少有4位数字"
@@ -3654,8 +3766,8 @@ msgstr "未连接"
 msgid "Choose a network below."
 msgstr "选择下面的网络。"
 
-msgid "None of your saved networks is in range.%s"
-msgstr ""
+msgid "None of your saved networks is in range."
+msgstr "已保存的网络都不在范围内。"
 
 msgid "Wi-Fi could not start: %s"
 msgstr "无法启动Wi-Fi: %s"
@@ -3736,31 +3848,31 @@ msgid "If it only sleeps"
 msgstr "如果它只是睡觉的话"
 
 msgid "about %s"
-msgstr "关于 %s"
+msgstr "约 %s"
 
 msgid "Reading uses"
-msgstr "阅读用途"
+msgstr "阅读耗电"
 
 msgid "%.1f %% an hour"
-msgstr ""
+msgstr "每小时 %.1f %%"
 
 msgid "Battery condition"
 msgstr "电池状况"
 
 msgid "good"
-msgstr "好"
+msgstr "良好"
 
 msgid "a little worn"
 msgstr "有点磨损"
 
 msgid "worn"
-msgstr "磨损"
+msgstr "已老化"
 
 msgid "It still holds"
-msgstr "现在仍然如此"
+msgstr "当前容量"
 
 msgid "%d %% of what it did when new"
-msgstr ""
+msgstr "相当于全新时的 %d %%"
 
 msgid "known after a few charges"
 msgstr "几个电池后就知道了"
@@ -3769,13 +3881,13 @@ msgid "%d %%"
 msgstr "%d %%"
 
 msgid "Charge up to"
-msgstr "充电时间可达"
+msgstr "充电上限"
 
 msgid "80 %, lasts longer"
 msgstr "80 % , 持续时间更长"
 
 msgid "100 %"
-msgstr ""
+msgstr "100 %"
 
 msgid "Front light"
 msgstr "前光"
@@ -3814,7 +3926,7 @@ msgid "Lock now"
 msgstr "立即锁定"
 
 msgid "Change picture"
-msgstr "更改图片"
+msgstr "更换图片"
 
 msgid "Add a picture"
 msgstr "添加图片"
@@ -3823,13 +3935,13 @@ msgid "Your picture"
 msgstr "你的照片"
 
 msgid "Picture changed"
-msgstr "情况发生了变化"
+msgstr "图片已更换"
 
 msgid "Remove picture"
 msgstr "删除图片"
 
 msgid "Picture removed"
-msgstr "图片已删除"
+msgstr "图片已移除"
 
 msgid "  ·  encrypted"
 msgstr "  ·  加密"
@@ -3922,7 +4034,7 @@ msgid "Hide"
 msgstr "隐藏"
 
 msgid "Please type something first"
-msgstr "请先输入内容"
+msgstr "请先输入一些内容"
 
 msgid "GlyphexOS %s."
 msgstr "GlyphexOS %s。"
@@ -3979,7 +4091,7 @@ msgid "Could not write the file."
 msgstr "无法写入文件。"
 
 msgid "The clock is not set yet; the VPN needs the right time."
-msgstr "时钟尚未设置;VPN需要正确的时间。"
+msgstr "时钟尚未设置；VPN 需要正确的时间。"
 
 msgid "The VPN server %s was not found."
 msgstr "未找到 VPN 服务器 %s。"
@@ -4060,7 +4172,7 @@ msgid "Software and hardware information"
 msgstr "软件和硬件信息"
 
 msgid "Full"
-msgstr "完整"
+msgstr "已充满"
 
 msgid "Charging"
 msgstr "正在充电"
@@ -4072,7 +4184,7 @@ msgid "About %d h %02d min left if you keep using it like now"
 msgstr "如果你像现在这样继续使用,剩下大约%d小时%02d分钟"
 
 msgid "Not plugged in"
-msgstr "未接电源"
+msgstr "未接通电源"
 
 msgid "Not known yet: it shows after a few charges (%d %% done)"
 msgstr "尚不清楚:在几次充电后显示(%d %%完成 )"
@@ -4081,7 +4193,7 @@ msgid "Good"
 msgstr "良好"
 
 msgid "A little worn"
-msgstr "有点磨损"
+msgstr "略有损耗"
 
 msgid "Worn: it holds much less than when new"
 msgstr "磨损:它的容量远低于新的"
@@ -4159,7 +4271,7 @@ msgid "Connected (%s)"
 msgstr "已连接 ( %s )"
 
 msgid "Connects with Wi-Fi"
-msgstr "与Wi-Fi连接"
+msgstr "随 Wi-Fi 一起连接"
 
 msgid "Connects when a chosen app opens"
 msgstr "当选择的应用程序打开时连接"
@@ -4186,7 +4298,7 @@ msgid "No size limit"
 msgstr "无尺寸限制"
 
 msgid "Only this start"
-msgstr "只有这个开始"
+msgstr "仅本次启动"
 
 msgid "The last 2 starts"
 msgstr "最后2个起跑"
@@ -4210,7 +4322,7 @@ msgid "Any number (size limit only)"
 msgstr "任意数目(仅限大小)"
 
 msgid "Forever (recommended)"
-msgstr "永久(推荐 )"
+msgstr "永久（推荐）"
 
 msgid "2 years"
 msgstr "2年"
@@ -4264,7 +4376,7 @@ msgid "Wide"
 msgstr "宽"
 
 msgid "Tap left/right edge"
-msgstr "点击左/右边缘"
+msgstr "点按左/右边缘"
 
 msgid "Tap anywhere, left half goes back"
 msgstr "点击任何地方,左半部回到前面"
@@ -4345,7 +4457,7 @@ msgid "Turning Wi-Fi on again does not start it"
 msgstr "再次打开Wi-Fi并不会启动它"
 
 msgid "Always off"
-msgstr "总是关闭"
+msgstr "始终关闭"
 
 msgid "No file access over Wi-Fi"
 msgstr "无法通过Wi-Fi访问文件"
@@ -4357,7 +4469,7 @@ msgid "Kinder to the battery: it stays good for more years"
 msgstr "对电池更加友好:它可以保持多年的使用寿命"
 
 msgid "Start immediately"
-msgstr "立即开始"
+msgstr "立即启动"
 
 msgid "2 seconds"
 msgstr "2秒钟"
@@ -4372,7 +4484,7 @@ msgid "10 seconds"
 msgstr "10秒钟"
 
 msgid "Always wait"
-msgstr "总是等待"
+msgstr "始终等待"
 
 msgid "Every hour"
 msgstr "每小时一次"
@@ -4447,7 +4559,7 @@ msgid "Important and urgent only"
 msgstr "仅限重要和紧急信息"
 
 msgid "Urgent only"
-msgstr "只有紧急情况"
+msgstr "仅紧急"
 
 msgid "Emergencies, such as a release to avoid"
 msgstr "紧急情况,如释放避免"
@@ -4462,7 +4574,7 @@ msgid "0 % is cool white, 100 % is warm amber light (easier on the eyes at night
 msgstr "0%为冷白色,100%为温暖琥珀色光(夜间眼睛更舒适 )。"
 
 msgid "Full page refresh"
-msgstr "刷新全页"
+msgstr "整页刷新"
 
 msgid "How often the screen flashes to remove ghosting (Kobo's default is every 6 pages)."
 msgstr "屏幕闪烁的频率以消除影像(Kobo的默认值是每6页)。"
@@ -4498,7 +4610,7 @@ msgid "Size of book text in points."
 msgstr "图书文本的大小(点)。"
 
 msgid "Font darkness"
-msgstr "字体黑暗"
+msgstr "字体粗细"
 
 msgid "Makes thin letters heavier and blacker on E Ink."
 msgstr "使E墨水上的薄字体更重、更黑。"
@@ -4510,7 +4622,7 @@ msgid "Space around the text."
 msgstr "文本周围的空格。"
 
 msgid "Justify text"
-msgstr "对齐文本"
+msgstr "文字两端对齐"
 
 msgid "Align both edges of paragraphs."
 msgstr "对齐段落的两边。"
@@ -4606,7 +4718,7 @@ msgid "MAC address"
 msgstr "MAC地址"
 
 msgid "Traffic"
-msgstr "交通"
+msgstr "数据流量"
 
 msgid "Address for your computer"
 msgstr "您的电脑地址"
@@ -4669,7 +4781,7 @@ msgid "A battery that is not charged to the top wears out more slowly. Charge to
 msgstr "没有充满电量的电池会更慢地耗损. 行程前充电至100 %。"
 
 msgid "Go to sleep"
-msgstr "睡觉吧"
+msgstr "进入休眠"
 
 msgid "Sleep after this long without use. Press the power button to wake."
 msgstr "睡觉后这么长时间没有使用。 按下电源按钮唤醒。"
@@ -4681,7 +4793,7 @@ msgid "Switch off completely after sleeping this long. Sleeping uses very little
 msgstr "睡了这么久后,完全关掉电源。 睡眠时使用的电池非常少，当电池几乎用完时，读卡器会自动关机。"
 
 msgid "Sleep cover"
-msgstr "睡觉的盖子"
+msgstr "休眠保护套"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "磁性盖子关闭时睡眠,打开时唤醒。"
@@ -4690,22 +4802,22 @@ msgid "What the screen shows while sleeping."
 msgstr "睡觉时屏幕显示的内容。"
 
 msgid "Measurements"
-msgstr "测量"
+msgstr "测量值"
 
 msgid "Deep sleep"
-msgstr "深度睡眠"
+msgstr "深度休眠"
 
 msgid "While sleeping, stop the processor and keep only the memory alive (weeks of standby). Turn off only if waking up fails."
 msgstr "睡觉时,关闭处理器并只保持内存活着(几周的待机时间 )。 只有在唤醒失败时才关闭。"
 
 msgid "Deep sleep depth"
-msgstr "深度睡眠深度"
+msgstr "深度休眠级别"
 
 msgid "If the reader ever fails to wake, GlyphexOS restarts it by itself and uses a lighter sleep until the next update."
 msgstr "如果读卡器未能唤醒,GlyphexOS会自动重新启动并使用较轻的睡眠状态直到下一次更新。"
 
 msgid "Status LED heartbeat"
-msgstr "状态LED心跳"
+msgstr "状态灯闪烁"
 
 msgid "Blink the white LED every 3 s while running (diagnostics, costs a little battery)."
 msgstr "运行时每3秒闪烁白色LED(诊断,耗电量小)。"
@@ -4720,7 +4832,7 @@ msgid "Current time"
 msgstr "当前时间"
 
 msgid "Show 13:00 instead of 1:00 PM."
-msgstr "1:00 PM → 13:00"
+msgstr "显示 13:00 而不是 1:00 PM。"
 
 msgid "First day of the week"
 msgstr "一周的第一天"
@@ -4752,8 +4864,8 @@ msgstr "用户界面在引导时启动(安装在 /home/reader/Homes 中 )。"
 msgid "Boot menu countdown"
 msgstr "引导菜单倒计时"
 
-msgid "How long the boot menu waits before starting the home manager."
-msgstr "引导菜单在启动主管理器之前等待的时间。"
+msgid "How long the boot menu waits before starting the home manager. Touch the screen while GlyphexOS starts to open it at any time."
+msgstr "启动菜单在打开主屏幕前等待多久。GlyphexOS 启动时触摸屏幕可随时打开它。"
 
 msgid "Calibrate touch screen"
 msgstr "校准触摸屏"
@@ -4792,7 +4904,7 @@ msgid "Send a test notification"
 msgstr "发送测试通知"
 
 msgid "Shows how notifications look."
-msgstr "显示通知的外观。"
+msgstr "展示通知的样子。"
 
 msgid "Clipboard history"
 msgstr "剪贴板历史记录"
@@ -4804,7 +4916,7 @@ msgid "Clipboard"
 msgstr "剪贴板"
 
 msgid "Entries to keep"
-msgstr "要保留的条目"
+msgstr "保留的条目数"
 
 msgid "Pinned entries are kept in addition."
 msgstr "此外,还保留了被固定的条目。"
@@ -4876,7 +4988,7 @@ msgid "Power-off screen text"
 msgstr "关机屏幕文本"
 
 msgid "Restart screen text"
-msgstr "重新启动屏幕文本"
+msgstr "重启画面文字"
 
 msgid "Lock screen text"
 msgstr "锁屏文本"
@@ -4900,7 +5012,7 @@ msgid "Lock"
 msgstr "锁定"
 
 msgid "Ask after sleep"
-msgstr "睡觉后问"
+msgstr "休眠后询问"
 
 msgid "A short nap does not need the PIN again."
 msgstr "一个短暂的午睡不需要再次输入密码。"
@@ -4912,7 +5024,7 @@ msgid "With several users, the reader starts on a screen to choose (users withou
 msgstr "若有多个用户,读者将在一个屏幕上开始选择(没有锁定的用户点击自己的名字 )。"
 
 msgid "Logs now"
-msgstr "现在登录"
+msgstr "当前日志"
 
 msgid "Logs"
 msgstr "日志"
@@ -4939,13 +5051,13 @@ msgid "Everything except the log of this start (which is needed if something goe
 msgstr "除了这个启动的日志(如果现在出问题,那么需要这一点)之外的一切。"
 
 msgid "Keep reading statistics"
-msgstr "继续阅读统计数据"
+msgstr "记录阅读统计"
 
 msgid "Reading sessions older than this are removed from the statistics (calendar, streaks, time read). Your books' progress and finished marks are kept either way."
 msgstr "比这个时间更早的阅读会话将从统计数据(日历、连续阅读、阅读时间)中删除。 无论如何,你书本的进度和完成分数都会保留。"
 
 msgid "Reading statistics"
-msgstr "阅读统计数据"
+msgstr "阅读统计"
 
 msgid "Software"
 msgstr "软件"
@@ -5008,13 +5120,13 @@ msgid "No automatic checks below this level, unless the reader is charging."
 msgstr "除非读卡器正在充电,否则不会自动检查低于此值。"
 
 msgid "Check apps too"
-msgstr "还可以查看应用程序"
+msgstr "同时检查应用"
 
 msgid "Apps, home managers and reading managers from the App Store's sources."
 msgstr "应用程序、家庭管理器和阅读管理器从App Store的来源。"
 
 msgid "What happens"
-msgstr "会发生什么"
+msgstr "如何处理"
 
 msgid "App updates"
 msgstr "应用程序更新"
@@ -5044,7 +5156,7 @@ msgid "Once, when the home screen appears after GlyphexOS was updated."
 msgstr "一次,在GlyphexOS更新后出现主屏幕时。"
 
 msgid "Notices"
-msgstr "通知"
+msgstr "公告"
 
 msgid "Notices from GlyphexOS"
 msgstr "GlyphexOS的通知"
@@ -5059,13 +5171,13 @@ msgid "Device"
 msgstr "设备"
 
 msgid "Display"
-msgstr "显示"
+msgstr "屏幕"
 
 msgid "Memory"
-msgstr "记忆力"
+msgstr "内存"
 
 msgid "Running for"
-msgstr "跑去"
+msgstr "已运行"
 
 msgid "Unique ID"
 msgstr "唯一ID"
@@ -5175,6 +5287,9 @@ msgstr "更新文件损坏。 再次下载."
 msgid "Copying the new system…"
 msgstr "复制新系统…"
 
+msgid "Installing…"
+msgstr "正在安装…"
+
 msgid "Update not finished"
 msgstr "更新未完成"
 
@@ -5182,7 +5297,7 @@ msgid "Restarting, then %d more to go…"
 msgstr "重新启动,然后还有 %d 个路程要走…"
 
 msgid "GlyphexOS updated"
-msgstr "GlyphexOS更新"
+msgstr "GlyphexOS 已更新"
 
 msgid "Restarting…"
 msgstr "正在重启…"
@@ -5197,7 +5312,7 @@ msgid "Your books, apps and settings were kept. Tap to see what is new."
 msgstr "您的图书、应用程序和设置都将保留。 点击查看新增功能。"
 
 msgid "never"
-msgstr "从来没有"
+msgstr "从不"
 
 msgid "%lu min ago"
 msgstr "%lu 分钟前"
@@ -5260,7 +5375,7 @@ msgid "PIN or password · encrypted"
 msgstr "PIN或密码 · 加密"
 
 msgid "locked"
-msgstr "锁定"
+msgstr "已锁定"
 
 msgid "PIN · encrypted"
 msgstr "PIN · 加密"
@@ -5272,13 +5387,13 @@ msgid "Sleep"
 msgstr "休眠"
 
 msgid "Too many wrong tries. Try again in %lu %s."
-msgstr ""
+msgstr "错误次数过多。请在 %lu %s后重试。"
 
 msgid "min"
-msgstr "最小值"
+msgstr "分"
 
 msgid "Opening your home…"
-msgstr "打开你的家…"
+msgstr "正在打开你的文件夹…"
 
 msgid "Checking…"
 msgstr "检查中…"
@@ -5287,10 +5402,10 @@ msgid "%s %d %s before a pause."
 msgstr "%s %d %s 在暂停前。"
 
 msgid "try"
-msgstr "试试"
+msgstr "次"
 
 msgid "tries"
-msgstr "试着"
+msgstr "次"
 
 msgid "A PIN has at least %d digits"
 msgstr "PIN至少有 %d 位数字"
@@ -5323,7 +5438,7 @@ msgid "Tap Check now to look for a new GlyphexOS"
 msgstr "点击\"立即检查 \" , 搜索新的GlyphexOS"
 
 msgid "%d%%  (%lld of %lld MB)"
-msgstr ""
+msgstr "%d%%  (%lld / %lld MB)"
 
 msgid "The newest is GlyphexOS %s. It takes %d updates from here; each one is installed by itself, with a restart in between."
 msgstr "最新的版本是GlyphexOS %s。 从这里开始需要 %d 次更新;每一次更新都会自动安装,并在之间重启。"

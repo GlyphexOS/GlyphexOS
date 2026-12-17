@@ -261,7 +261,8 @@ end
 -- ---------------------------------------------------------------- actions
 
 local function details(p)
-  local text = trf("%sVersion %s%s\nID: %s\nSize: %s%s", (p.description ~= "" and (p.description .. "\n\n") or ""), p.version, (p.author ~= "" and (trf(" by %s", p.author)) or ""), p.id, ui.size_text(p.size), (p.system and tr("\nBuilt into GlyphexOS") or ""))
+  local text = (p.description ~= "" and (p.description .. "\n\n") or "") .. trf("Version %s", p.version) .. (p.author ~= "" and (trf(" by %s", p.author)) or "") .. "\nID: " .. p.id .. "\n" ..
+    trf("Size: %s", ui.size_text(p.size)) .. (p.system and tr("\nBuilt into GlyphexOS") or "")
   if not p.valid then text = trf("%s\n\nCannot start: %s", text, (p.error or tr("unknown problem"))) end
   local buttons = { { label = tr("Close") } }
   if p.valid then buttons[2] = { label = tr("Open"), on_tap = function() ui.launch(p.id) end } end
@@ -487,7 +488,7 @@ end
 
 local function folder_actions(it)
   local n = #(conf.folders[it.name] or {})
-  ui.action_sheet{ title = it.name, subtitle = trf("Folder · %d app%s", n, n == 1 and "" or "s"),
+  ui.action_sheet{ title = it.name, subtitle = tr("Folder") .. " · " .. trn("%s app", "%s apps", n),
     quick = {
       { label = tr("Open"), icon = "folder", fn = function() M.open_folder(it.name) end },
       { label = tr("Add apps"), icon = "plus", fn = function() choose_members(it.name) end },

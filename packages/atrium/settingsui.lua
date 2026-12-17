@@ -335,7 +335,7 @@ function M.watch_update_check()
         buttons = { { label = tr("Later") }, { label = u.state == "ready" and tr("Install…") or tr("Update…"), on_tap = ui.software_update } } }
     elseif u.state == "up_to_date" then
       local apps = (u.app_updates or 0) > 0 and (trf("\n\nApp updates: %s (App Store > Updates).", u.app_names)) or ""
-      ui.dialog{ title = tr("GlyphexOS is up to date"), text = trf("You have the newest version, %s.%s", (u.current or gx.version), apps),
+      ui.dialog{ title = tr("GlyphexOS is up to date"), text = trf("You have the newest version, %s.", (u.current or gx.version)) .. apps,
         buttons = { { label = tr("OK") } } }
     else
       ui.dialog{ title = tr("Could not look for updates"), text = (u.error ~= "" and u.error) or tr("Check Wi-Fi and try again."),

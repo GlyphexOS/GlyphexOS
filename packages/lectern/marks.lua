@@ -217,7 +217,7 @@ function M.define(word, top, after)
     if not r then
       local similar = gx.dict.prefix(word:sub(1, math.max(3, #word - 2)), 8)
       M.card{ title = word, top = top, subtitle = tr("Not found"),
-        text = trf("“%s” is not in %s.%s", word, (#dicts == 1 and dicts[1].name or tr("your dictionaries")), (#similar > 0 and (trf("\n\nSimilar words:\n%s", table.concat(similar, ", "))) or "")),
+        text = trf("“%s” is not in %s.", word, (#dicts == 1 and dicts[1].name or tr("your dictionaries"))) .. (#similar > 0 and (trf("\n\nSimilar words:\n%s", table.concat(similar, ", "))) or ""),
         buttons = { { label = tr("Search…"), on_tap = function() M.search() end }, { label = tr("Close"), on_tap = after } } }
       return
     end
@@ -512,7 +512,7 @@ function M.notes_screen(filter)
       if it.kind == "highlight" then main = "“" .. (it.text or "") .. "”"
       elseif it.kind == "bookmark" then main = it.label or ann.describe(it)
       elseif it.kind == "favorite" then main = trf("Favourite chapter: %s", (it.chapter or ""))
-      else main = trf("%s note%s", ann.SCOPE_LABEL[it.scope or "page"], (it.scope == "chapter" and it.chapter and (": " .. it.chapter) or "")) end
+      else main = trf("%s note", ann.SCOPE_LABEL[it.scope or "page"]) .. (it.scope == "chapter" and it.chapter and (": " .. it.chapter) or "") end
       local lines = S.text_wrap(tx, y + 20, main, f, w - tx - 40, 2, 2)
       local ny = y + 20 + lines * (f:height() + 2) + 4
       if it.note and it.note ~= "" then
