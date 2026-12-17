@@ -97,6 +97,17 @@ static int drbg_locked(void *ctx, unsigned char *out, size_t n)
     return r;
 }
 
+static void tls_init(void);
+/* Random bytes for keys (vpn.c). */
+void system_random(void *out, size_t n)
+{
+    locks();
+    kmutex_lock(&tls_lock);
+    tls_init();
+    if (mbedtls_ctr_drbg_random(&drbg, out, n) != 0) memset(out, 0, n);
+    kmutex_unlock(&tls_lock);
+}
+
 static void tls_init(void)      /* tls_lock held */
 {
     if (tls_tried) return;

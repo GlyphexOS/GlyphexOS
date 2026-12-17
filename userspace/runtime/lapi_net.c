@@ -6,6 +6,7 @@
 #include <glyphex/https.h>
 #include <glyphex/update.h>
 #include "runtime_internal.h"
+#include <glyphex/vpn.h>
 #include <glyphex/wifi.h>
 #include <glyphex/ftp.h>
 #include <glyphex/usbms.h>
@@ -503,8 +504,69 @@ static int up_compare(lua_State *L)
     return 1;
 }
 
+/* ------------------------------------------------------------ gx.vpn (0.13) */
+
+static int vp_status(lua_State *L)
+{
+    struct vpn_status v;
+    vpn_get(&v);
+    lua_createtable(L, 0, 6);
+    SETF_S("state", vpn_state_name(v.state));
+    SETF_S("config", v.config);
+    SETF_S("endpoint", v.endpoint);
+    if (v.error[0]) SETF_S("error", v.error);
+    if (v.state == VPN_UP) {
+        char ip[20];
+        ksnprintf(ip, sizeof(ip), "%u.%u.%u.%u", (unsigned)(v.ip >> 24), (unsigned)(v.ip >> 16 & 255), (unsigned)(v.ip >> 8 & 255), (unsigned)(v.ip & 255));
+        SETF_S("ip", ip);
+        SETF_I("connected_s", (uptime_ms() - v.since_ms) / 1000);
+    }
+    SETF_B("here", vpn_wanted_for(proc_of(L)->pkg.id));        /* does this app go through it? */
+    return 1;
+}
+static bool vpn_allowed(lua_State *L) { return proc_of(L)->pkg.system; }
+static int vp_list(lua_State *L)
+{
+    char (*names)[48] = malloc(VPN_MAX_CONFIGS * 48);
+    int n = names ? vpn_list(names, VPN_MAX_CONFIGS) : 0;
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) { lua_pushstring(L, names[i]); lua_rawseti(L, -2, i + 1); }
+    free(names);
+    return 1;
+}
+static int vp_import(lua_State *L)
+{
+    size_t n;
+    const char *name = luaL_checkstring(L, 1), *text = luaL_checklstring(L, 2, &n);
+    char err[160] = "";
+    if (!vpn_allowed(L)) return fail(L, "only for built-in packages");
+    if (vpn_import(name, text, n, err, sizeof(err)) < 0) return fail(L, err);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+static int vp_remove(lua_State *L)
+{
+    if (!vpn_allowed(L)) return fail(L, "only for built-in packages");
+    lua_pushboolean(L, vpn_remove(luaL_checkstring(L, 1)) == 0);
+    return 1;
+}
+static int vp_connect(lua_State *L)
+{
+    char err[160] = "";
+    if (!vpn_allowed(L)) return fail(L, "only for built-in packages");
+    if (vpn_connect(err, sizeof(err)) < 0) return fail(L, err);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+static int vp_disconnect(lua_State *L) { if (vpn_allowed(L)) vpn_disconnect(); return 0; }
+
 void lapi_net_open(lua_State *L)
 {
+    static const luaL_Reg vpn[] = {
+        { "status", vp_status }, { "list", vp_list }, { "import", vp_import }, { "remove", vp_remove },
+        { "connect", vp_connect }, { "disconnect", vp_disconnect }, { NULL, NULL } };
+    luaL_newlib(L, vpn);
+    lua_setfield(L, -2, "vpn");
     static const luaL_Reg net[] = {
         { "get", nt_get }, { "request", nt_request }, { "status", nt_status }, { "cancel", nt_cancel }, { "forget", nt_forget },
         { "online", nt_online }, { "sha256", nt_sha256 }, { NULL, NULL } };

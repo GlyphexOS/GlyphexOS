@@ -37,6 +37,7 @@
 #include <glyphex/storage.h>
 #include <glyphex/users.h>
 #include <glyphex/lockscreen.h>
+#include <glyphex/vpn.h>
 #include <glyphex/i18n.h>
 #include <glyphex/screens.h>
 #include "mbedtls/platform_util.h"
@@ -1750,7 +1751,7 @@ void init_main(void *arg)
         lockscreen_set_power_hook(lock_power_hook);
         lockscreen_set_tick_hook(lock_tick);
         usbms_init();
-        if (!safe_mode) wifi_init();
+        if (!safe_mode) { wifi_init(); vpn_init(); }
         else LOGW("safe mode: Wi-Fi is not started");
         update_boot_notice();
         const char *prev = panic_previous_reason();

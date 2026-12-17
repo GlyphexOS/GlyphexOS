@@ -10,6 +10,7 @@
 #include <glyphex/storage.h>
 #include <glyphex/users.h>
 #include <glyphex/i18n.h>
+#include <glyphex/vpn.h>
 #include <glyphex/update.h>
 #include <glyphex/config.h>
 #include <glyphex/frontlight.h>
@@ -654,6 +655,19 @@ static void apply_language(const char *v) { (void)v; i18n_load_system(); }
 
 static const struct setting_option o_first_day[] = {
     { "auto", "As usual for the language" }, { "1", "Monday" }, { "0", "Sunday" }, { "6", "Saturday" }, { 0, 0 } };
+static const struct setting_option o_vpn_mode[] = {
+    { "off", "Nothing (VPN off)" }, { "apps", "Only the apps I choose" }, { "all", "Everything" }, { 0, 0 } };
+static int info_vpn(char *b, size_t n)
+{
+    struct vpn_status s;
+    vpn_get(&s);
+    const char *mode = config_get("vpn.mode", "off");
+    if (!strcmp(mode, "off")) return ksnprintf(b, n, "%s", T("Off"));
+    if (s.state == VPN_UP) return ksnprintf(b, n, T("Connected (%s)"), s.config);
+    if (s.state == VPN_CONNECTING) return ksnprintf(b, n, "%s", T("Connecting…"));
+    if (s.state == VPN_FAILED) return ksnprintf(b, n, "%s", s.error);
+    return ksnprintf(b, n, "%s", !strcmp(mode, "all") ? T("Connects with Wi-Fi") : T("Connects when a chosen app opens"));
+}
 static const struct setting_option o_logs_mb[] = {
     { "5", "5 MB" }, { "10", "10 MB" }, { "20", "20 MB (recommended)" }, { "50", "50 MB" }, { "100", "100 MB" },
     { "250", "250 MB" }, { "0", "No size limit" }, { 0, 0 } };
@@ -821,6 +835,9 @@ static const struct setting table[] = {
     S(.key = "wifi.details", .category = "network", .label = "Connection details",
       .help = "IP address, router, signal, MAC address.", .type = SETTING_PAGE, .page = "wifi_details",
       .info = info_ip, .section = "Wi-Fi"),
+    S(.key = "vpn.page", .category = "network", .label = "VPN",
+      .help = "Send everything, or only the apps you choose, through a WireGuard VPN.", .type = SETTING_PAGE, .page = "@vpn",
+      .info = info_vpn, .section = "Wi-Fi"),
     S(.key = "wifi.ip", .category = "wifi_details", .label = "IP address", .type = SETTING_INFO, .info = info_ip),
     S(.key = "wifi.gateway", .category = "wifi_details", .label = "Router", .type = SETTING_INFO, .info = info_gateway),
     S(.key = "wifi.signal", .category = "wifi_details", .label = "Signal", .type = SETTING_INFO, .info = info_signal),
@@ -852,6 +869,16 @@ static const struct setting table[] = {
       .help = "When the cable is plugged into a computer, ask whether to share the SD card. Off: share it "
               "automatically every time.", .type = SETTING_BOOL, .def = "1"),
     S(.key = "usb.help", .category = "usb", .label = "About", .type = SETTING_INFO, .info = info_usb_help),
+    S(.key = "vpn.mode", .category = "network", .label = "What goes through the VPN", .type = SETTING_ENUM, .options = o_vpn_mode,
+      .def = "off", .visible = never_visible),
+    S(.key = "vpn.config", .category = "network", .label = "VPN file", .type = SETTING_TEXT, .max = 47, .def = "", .visible = never_visible),
+    S(.key = "vpn.apps", .category = "network", .label = "Apps that use the VPN", .type = SETTING_TEXT, .max = 630, .def = "",
+      .visible = never_visible),
+    S(.key = "vpn.auto", .category = "network", .label = "Connect the VPN automatically", .type = SETTING_BOOL, .def = "1",
+      .visible = never_visible),
+    S(.key = "vpn.block", .category = "network", .label = "No connection without the VPN", .type = SETTING_BOOL, .def = "1",
+      .visible = never_visible),
+
     /* Power & battery */
     S(.key = "battery.level", .category = "power", .label = "Battery", .type = SETTING_INFO,
       .info = info_battery_level),
@@ -1320,7 +1347,7 @@ int settings_set(const char *key, const char *value, char *err, size_t errlen)
 {
     const struct setting *s = settings_find(key);
     if (!s) ERR("unknown setting '%s'", key);
-    char norm[160];
+    char norm[640];
     switch (s->type) {
     case SETTING_BOOL:
         if (!strcasecmp(value, "1") || !strcasecmp(value, "true") || !strcasecmp(value, "on") ||

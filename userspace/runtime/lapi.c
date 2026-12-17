@@ -364,7 +364,7 @@ static const char *const types[] = { "bool", "int", "enum", "action", "info", "t
 
 static void push_value(lua_State *L, const struct setting *s)
 {
-    char v[160];
+    char v[700];
     settings_get(s->key, v, sizeof(v));
     switch (s->type) {
     case SETTING_BOOL: lua_pushboolean(L, atoi(v) != 0); break;
@@ -469,7 +469,7 @@ static int st_get(lua_State *L)
 static int st_set(lua_State *L)
 {
     const char *key = luaL_checkstring(L, 1);
-    char v[160], err[128];
+    char v[700], err[128];
     if (lua_isboolean(L, 2)) ksnprintf(v, sizeof(v), "%d", lua_toboolean(L, 2));
     else ksnprintf(v, sizeof(v), "%s", luaL_tolstring(L, 2, NULL));
     if (settings_set(key, v, err, sizeof(err)) < 0) {

@@ -16,10 +16,10 @@
 #include <stdio.h>
 #include <strings.h>
 
-#define MAX_KEYS 64
-#define MAX_FILE 16384
+#define MAX_KEYS 256
+#define MAX_FILE 131072
 
-struct kv { char key[48]; char val[96]; bool dirty; };
+struct kv { char key[48]; char val[640]; bool dirty; };
 
 static struct kv kvs[MAX_KEYS];
 static int n_kv;
@@ -114,7 +114,7 @@ int config_save(const char *path)
     bool written[MAX_KEYS] = { false };
     char *save = NULL;
     for (char *line = strtok_r(old, "\n", &save); line; line = strtok_r(NULL, "\n", &save)) {
-        char tmp[256];
+        char tmp[720];
         strncpy(tmp, line, sizeof(tmp) - 1);
         tmp[sizeof(tmp) - 1] = '\0';
         char *l = trim(tmp);

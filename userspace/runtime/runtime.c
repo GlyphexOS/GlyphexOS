@@ -5,6 +5,7 @@
  */
 #define LOG_TAG "runtime"
 #include "runtime_internal.h"
+#include <glyphex/vpn.h>
 #include <glyphex/i18n.h>
 #include <glyphex/native.h>
 #include <glyphex/reading.h>
@@ -295,6 +296,8 @@ static void proc_main(void *arg)
     p->state = PS_RUNNING;
     p->busy_since = uptime_ms();
     char err[96];
+    vpn_set_task_owner(p->pkg.id);
+    vpn_app_started(p->pkg.id);
     p->zip = zip_open(p->pkg.path, err, sizeof(err));
     p->L = p->zip ? lua_newstate(l_alloc, p) : NULL;
     if (!p->zip) {

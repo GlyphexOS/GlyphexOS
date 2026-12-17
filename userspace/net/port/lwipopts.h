@@ -18,7 +18,7 @@
 #define MEMP_NUM_TCP_SEG            128
 #define MEMP_NUM_NETBUF             32
 #define MEMP_NUM_NETCONN            24
-#define MEMP_NUM_UDP_PCB            8           /* DHCP, DNS, the Downloads DHT, KDE Connect discovery */
+#define MEMP_NUM_UDP_PCB            12          /* DHCP, DNS, the Downloads DHT, KDE Connect discovery */
 #define MEMP_NUM_SYS_TIMEOUT        (LWIP_NUM_SYS_TIMEOUT_INTERNAL + 8)
 #define PBUF_POOL_SIZE              96
 #define PBUF_POOL_BUFSIZE           1600
@@ -41,6 +41,7 @@
 #define LWIP_NETIF_STATUS_CALLBACK  1
 #define LWIP_NETIF_LINK_CALLBACK    1
 #define LWIP_NETIF_API              1
+#define LWIP_SO_BINDTODEVICE        1
 
 #define TCP_MSS                     1460
 #define TCP_WND                     (16 * TCP_MSS)

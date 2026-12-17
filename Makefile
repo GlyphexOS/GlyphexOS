@@ -29,14 +29,15 @@ TARGET  := $(BUILD)/glyphex
 CPUFLAGS := -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -mthumb -mno-unaligned-access
 INCLUDES := -Iinclude -Ikernel/freertos/include -Ikernel/freertos/portable/GCC/ARM_CA9 -I$(BUILD)/gen \
             -Ithird_party/lua -Ithird_party/stb -Iuserspace/net/port -Ithird_party/lwip/include -Ithird_party/libwebp \
-            -Ithird_party/mbedtls/include -Ithird_party/harfbuzz -Ithird_party/sheenbidi/Headers
+            -Ithird_party/mbedtls/include -Ithird_party/harfbuzz -Ithird_party/sheenbidi/Headers -Ithird_party/wireguard-lwip
 CFLAGS   := $(CPUFLAGS) -std=gnu11 -O2 -g3 -ffunction-sections -fdata-sections \
             -fno-common -fno-strict-aliasing -Wall -Wextra -Wno-unused-parameter \
             -Wno-missing-field-initializers -Wshadow=local $(INCLUDES) $(EXTRA_CFLAGS) -MMD -MP \
             -DMBEDTLS_CONFIG_FILE='"glyphex/mbedtls_config.h"'
 ASFLAGS  := $(CPUFLAGS) -g $(INCLUDES) -MMD -MP
 LDFLAGS  := $(CPUFLAGS) -T boot/linker.ld -nostartfiles -Wl,--gc-sections \
-            -Wl,-Map=$(TARGET).map -Wl,--no-warn-rwx-segments
+            -Wl,-Map=$(TARGET).map -Wl,--no-warn-rwx-segments \
+            -Wl,--wrap=lwip_socket,--wrap=lwip_getaddrinfo
 LIBS     := -Wl,--start-group -lc -lm -lgcc -Wl,--end-group
 
 FREERTOS_SRC := $(addprefix kernel/freertos/, tasks.c queue.c list.c timers.c \
@@ -54,6 +55,7 @@ C_SRC   := $(FREERTOS_SRC) \
            $(wildcard userspace/*.c userspace/*/*.c userspace/doc/pdf/*.c) \
            $(wildcard third_party/lua/*.c) \
            $(LWIP_SRC) \
+           $(wildcard third_party/wireguard-lwip/*.c third_party/wireguard-lwip/crypto/refc/*.c) \
            $(wildcard third_party/libwebp/src/dec/*.c third_party/libwebp/src/dsp/*.c third_party/libwebp/src/utils/*.c) \
            $(wildcard third_party/mbedtls/library/*.c) \
            third_party/sheenbidi/Source/SheenBidi.c \
