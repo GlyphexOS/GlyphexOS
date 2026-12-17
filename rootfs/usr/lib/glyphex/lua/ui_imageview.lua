@@ -44,7 +44,7 @@ function Viewer:load(path, image)
   self.zoom, self.rot = 1, 0
   local img, err = image, nil
   if not img and path then img, err = gx.image.load(path) end
-  if not img then self.err = err or "This picture cannot be shown." return end
+  if not img then self.err = err or tr("This picture cannot be shown.") return end
   local w, h = img:width(), img:height()
   if w * h > MAX_PIXELS then                      -- keep memory in check: still sharp at 8x on screen
     local k = math.sqrt(MAX_PIXELS / (w * h))
@@ -91,7 +91,7 @@ function Viewer:draw_picture()
   local im = self:rotated()
   if not im then
     local f = ui.font(32, true)
-    local t = self.err or "No picture"
+    local t = self.err or tr("No picture")
     S.text_wrap(self.x + 60, self.y + self.h // 2 - 40, t, f, self.w - 120, 3, 4, ui.BLACK)
     return
   end
@@ -154,9 +154,9 @@ function Viewer:draw_bars()
   center("−", b.minus, big, self.zoom > 1 and ui.BLACK or ui.LIGHT)
   center(math.floor(self.zoom * 100 + 0.5) .. "%", { x = 150, y = by, w = 150, h = BAR }, f, ui.DARK)
   center("+", b.plus, big, self.zoom < ZOOMS[#ZOOMS] and ui.BLACK or ui.LIGHT)
-  center("Fit", b.fit, fb, self.zoom > 1 and ui.BLACK or ui.LIGHT)
+  center(tr("Fit"), b.fit, fb, self.zoom > 1 and ui.BLACK or ui.LIGHT)
   if b.action then center(self.actions[1].label, b.action, fb) end
-  center(self.saved and "Saved" or "Save", b.save, fb, self.saved and ui.DARK or ui.BLACK)
+  center(self.saved and tr("Saved") or tr("Save"), b.save, fb, self.saved and ui.DARK or ui.BLACK)
 end
 
 function Viewer:draw_self()
@@ -196,21 +196,21 @@ function Viewer:show_info()
   local im = self:rotated()
   local lines = {}
   if self.path then lines[#lines + 1] = basename(self.path) end
-  if self.nat_w then lines[#lines + 1] = string.format("%d × %d pixels", self.nat_w, self.nat_h) end
+  if self.nat_w then lines[#lines + 1] = trf("%d × %d pixels", self.nat_w, self.nat_h) end
   if self.size then lines[#lines + 1] = ui.size_text(self.size) end
   if self.path then lines[#lines + 1] = self.path:match("^(.*)/[^/]*$") or "" end
   if not im then lines[#lines + 1] = self.err or "" end
-  ui.dialog{ title = "About this picture", text = table.concat(lines, "\n"), buttons = { { label = "Close" } } }
+  ui.dialog{ title = tr("About this picture"), text = table.concat(lines, "\n"), buttons = { { label = tr("Close") } } }
 end
 
 function Viewer:save()
-  if not self.path then ui.toast("This picture has no file to save.") return end
+  if not self.path then ui.toast(tr("This picture has no file to save.")) return end
   local home = gx.paths and gx.paths.home or "/home/reader"
   local dir = home .. "/Pictures"
   gx.fs.mkdir(dir)
   local name = basename(self.path)
   local dest = dir .. "/" .. name
-  if self.path == dest then self.saved = true; ui.toast("Already in Pictures"); self:redraw("text") return end
+  if self.path == dest then self.saved = true; ui.toast(tr("Already in Pictures")); self:redraw("text") return end
   local base, ext = name:match("^(.*)(%.[^.]+)$")
   base, ext = base or name, ext or ""
   local n = 1
@@ -219,17 +219,17 @@ function Viewer:save()
   local ok = data and gx.fs.write(dest, data)
   if ok then
     self.saved = true
-    ui.toast("Saved to Pictures")
+    ui.toast(tr("Saved to Pictures"))
     self:redraw("text")
   else
-    ui.toast("Could not save: " .. tostring(err or "the card is full?"), 3000)
+    ui.toast(trf("Could not save: %s", tostring(err or tr("the card is full?"))), 3000)
   end
 end
 
 function Viewer:go(d)
   if not self.paths or #self.paths < 2 then return false end
   local i = self.index + d
-  if i < 1 or i > #self.paths then ui.toast(d > 0 and "Last picture" or "First picture", 1200) return true end
+  if i < 1 or i > #self.paths then ui.toast(d > 0 and tr("Last picture") or tr("First picture"), 1200) return true end
   self.index = i
   self.saved = false
   self.cache_key = nil
@@ -283,11 +283,11 @@ end
 
 function Viewer:on_long_press()
   local items = {
-    { label = "Save to Pictures", fn = function() self:save() end },
-    { label = "Turn right", fn = function() self.rot = (self.rot + 90) % 360; self.rimg = nil; self.zoom = 1; self:redraw("full") end },
-    { label = "Turn left", fn = function() self.rot = (self.rot + 270) % 360; self.rimg = nil; self.zoom = 1; self:redraw("full") end },
-    { label = "Fit to screen", fn = function() self:set_zoom(1) end },
-    { label = "About this picture", fn = function() self:show_info() end },
+    { label = tr("Save to Pictures"), fn = function() self:save() end },
+    { label = tr("Turn right"), fn = function() self.rot = (self.rot + 90) % 360; self.rimg = nil; self.zoom = 1; self:redraw("full") end },
+    { label = tr("Turn left"), fn = function() self.rot = (self.rot + 270) % 360; self.rimg = nil; self.zoom = 1; self:redraw("full") end },
+    { label = tr("Fit to screen"), fn = function() self:set_zoom(1) end },
+    { label = tr("About this picture"), fn = function() self:show_info() end },
   }
   for i, a in ipairs(self.actions or {}) do table.insert(items, i, { label = a.label, fn = function() a.fn(self.path) end }) end
   if ui.menu then ui.menu{ title = self.title or basename(self.path), items = items } end

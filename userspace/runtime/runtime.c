@@ -5,6 +5,7 @@
  */
 #define LOG_TAG "runtime"
 #include "runtime_internal.h"
+#include <glyphex/i18n.h>
 #include <glyphex/native.h>
 #include <glyphex/reading.h>
 #include <glyphex/paths.h>
@@ -322,6 +323,8 @@ static void proc_main(void *arg)
     }
     if (p->L) lua_close(p->L);
     p->L = NULL;
+    i18n_free(p->catalog);
+    p->catalog = NULL;
     fb_set_viewport(0, 0, 0, 0);                      /* free this task's viewport slot */
     zip_close(p->zip);
     p->zip = NULL;

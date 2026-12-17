@@ -24,7 +24,7 @@ local function ago(t)
   if not t or t == 0 then return "" end
   local d = gx.time.now() - t
   if d < 60 then return "now" end
-  if d < 3600 then return (d // 60) .. " min" end
+  if d < 3600 then return trf("%s min", (d // 60)) end
   if d < 86400 then return (d // 3600) .. " h" end
   return (d // 86400) .. " d"
 end
@@ -34,7 +34,7 @@ ui.time_ago = ago
 --- GlyphexOS itself; check, download, install).
 function ui.software_update()
   local ok, err = gx.settings.action("update.open")
-  if not ok then ui.toast(err or "The update screen is not available", 3000) end
+  if not ok then ui.toast(err or tr("The update screen is not available"), 3000) end
 end
 
 local function run_action(n)
@@ -71,9 +71,9 @@ function ui.notifications_panel(anchor)
   local rects = {}
   local function draw(r)
     S.rrect(r.x, r.y, r.w, r.h, 20, ui.WHITE)          -- inside the rounded frame (a square fill cut its corners)
-    S.text(r.x + 30, r.y + (head - fb:height()) // 2, "Notifications", ui.font(32, true))
+    S.text(r.x + 30, r.y + (head - fb:height()) // 2, tr("Notifications"), ui.font(32, true))
     if #list > 0 then
-      local t = "Clear all"
+      local t = tr("Clear all")
       local tw = fs:width(t) + 40
       rects.clear = { x = r.x + r.w - 30 - tw, y = r.y + 18, w = tw, h = head - 36 }
       S.rrect_outline(rects.clear.x, rects.clear.y, tw, rects.clear.h, 28, 2, ui.BLACK)
@@ -81,8 +81,8 @@ function ui.notifications_panel(anchor)
     end
     S.fill(r.x + 20, r.y + head - 2, r.w - 40, 2, ui.BLACK)
     if #list == 0 then
-      local t = gx.notify.enabled() and "Nothing here. Apps you use can send notifications." or
-                "Notifications are turned off (Settings > Files & apps)."
+      local t = gx.notify.enabled() and tr("Nothing here. Apps you use can send notifications.") or
+                tr("Notifications are turned off (Settings > Files & apps).")
       S.text_wrap(r.x + 30, r.y + head + 20, t, f, r.w - 60, 2, 2, ui.DARK)
       return
     end
@@ -103,7 +103,7 @@ function ui.notifications_panel(anchor)
       if i < shown then S.fill(r.x + 30, y + row - 1, r.w - 60, 1, ui.LIGHT) end
     end
     if foot > 0 then
-      local t = (#list - shown) .. " more  ·  Show all"
+      local t = trf("%s more  ·  Show all", (#list - shown))
       S.text(r.x + (r.w - fs:width(t)) // 2, r.y + r.h - foot + (foot - fs:height()) // 2, t, ui.font(22, true))
       rects.more = r.y + r.h - foot
     end
@@ -113,7 +113,7 @@ function ui.notifications_panel(anchor)
     if rects.clear and x >= rects.clear.x and y >= rects.clear.y and y < rects.clear.y + rects.clear.h then
       gx.notify.clear()
       ui.close_overlay(ov)
-      ui.toast("Notifications cleared")
+      ui.toast(tr("Notifications cleared"))
       return true
     end
     if rects.more and y >= rects.more then
@@ -153,8 +153,8 @@ function ui.notifications_screen()
     end
     return t
   end
-  local scr = ui.list_screen{ title = "Notifications", items = items(), empty = "No notifications.",
-    actions = { { label = "Clear all", fn = function() gx.notify.clear(); ui.pop_screen(); ui.toast("Notifications cleared") end } } }
+  local scr = ui.list_screen{ title = tr("Notifications"), items = items(), empty = tr("No notifications."),
+    actions = { { label = tr("Clear all"), fn = function() gx.notify.clear(); ui.pop_screen(); ui.toast(tr("Notifications cleared")) end } } }
   gx.notify.read()
   return scr
 end
@@ -187,7 +187,7 @@ function ui.notify_banner(id)
     S.rrect(x, y, w, h, 21, ui.WHITE)
     ui.draw_icon("bell", x + 22, y + 22, 52, 52, 40, ui.BLACK)
     local tx = x + 96
-    S.text_ellipsis(tx, y + 18, (n.app_name or n.app) .. "  ·  now", fs, w - 120, ui.DARK)
+    S.text_ellipsis(tx, y + 18, trf("%s  ·  now", (n.app_name or n.app)), fs, w - 120, ui.DARK)
     S.text_ellipsis(tx, y + 22 + fs:height(), n.title ~= "" and n.title or n.body, fb, w - 120)
     if n.title ~= "" and n.body ~= "" then
       S.text_ellipsis(tx, y + 28 + fs:height() + fb:height(), n.body, f, w - 120)

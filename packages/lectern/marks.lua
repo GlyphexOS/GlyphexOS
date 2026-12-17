@@ -78,13 +78,13 @@ function M.toggle_bookmark()
   local b = M.bookmark_here()
   if b then
     R.store:remove(b.id)
-    ui.toast("Bookmark removed")
+    ui.toast(tr("Bookmark removed"))
   else
     local h = here()
     h.kind, h.scope = "bookmark", "page"
-    h.label = (h.chapter ~= "" and (h.chapter .. " · ") or "") .. (h.page and ("page " .. h.page) or (h.percent .. "%"))
+    h.label = (h.chapter ~= "" and (h.chapter .. " · ") or "") .. (h.page and (trf("page %s", h.page)) or (h.percent .. "%"))
     R.store:add(h)
-    ui.toast("Page bookmarked")
+    ui.toast(tr("Page bookmarked"))
   end
   R.draw_page()
   ui.request_refresh("text")
@@ -190,10 +190,8 @@ end
 function M.define(word, top, after)
   local dicts = gx.dict and gx.dict.list() or {}
   if #dicts == 0 then
-    M.card{ title = word, top = top, text = "No dictionary is installed.\n\nCopy a StarDict dictionary " ..
-      "(.ifo, .idx and .dict or .dict.dz files) into the Dictionaries folder on the SD card " ..
-      "(/home/reader/Dictionaries) over USB or FTP. GlyphexOS images include the WordNet English dictionary.",
-      buttons = { { label = "Close" } } }
+    M.card{ title = word, top = top, text = tr("No dictionary is installed.\n\nCopy a StarDict dictionary (.ifo, .idx and .dict or .dict.dz files) into the Dictionaries folder on the SD card (/home/reader/Dictionaries) over USB or FTP. GlyphexOS images include the WordNet English dictionary."),
+      buttons = { { label = tr("Close") } } }
     return
   end
   local results = gx.dict.lookup(word) or {}
@@ -208,45 +206,44 @@ function M.define(word, top, after)
   local dict_app = gx.packages.get and gx.packages.get("org.glyphex.dictionary")
   local function show()
     local r = results[idx]
-    local buttons = { { label = "Close", on_tap = after } }
+    local buttons = { { label = tr("Close"), on_tap = after } }
     if r and dict_app then
-      table.insert(buttons, 1, { label = "More", on_tap = function() gx.packages.launch("org.glyphex.dictionary", "word:" .. r.word) end })
+      table.insert(buttons, 1, { label = tr("More"), on_tap = function() gx.packages.launch("org.glyphex.dictionary", "word:" .. r.word) end })
     end
     if #results > 1 then
-      table.insert(buttons, 1, { label = "Next (" .. idx .. "/" .. #results .. ")", on_tap = function()
+      table.insert(buttons, 1, { label = trf("Next (%s/%s)", idx, #results), on_tap = function()
         idx = idx % #results + 1; show() end })
     end
     if not r then
       local similar = gx.dict.prefix(word:sub(1, math.max(3, #word - 2)), 8)
-      M.card{ title = word, top = top, subtitle = "Not found",
-        text = "“" .. word .. "” is not in " .. (#dicts == 1 and dicts[1].name or "your dictionaries") .. "." ..
-               (#similar > 0 and ("\n\nSimilar words:\n" .. table.concat(similar, ", ")) or ""),
-        buttons = { { label = "Search…", on_tap = function() M.search() end }, { label = "Close", on_tap = after } } }
+      M.card{ title = word, top = top, subtitle = tr("Not found"),
+        text = trf("“%s” is not in %s.%s", word, (#dicts == 1 and dicts[1].name or tr("your dictionaries")), (#similar > 0 and (trf("\n\nSimilar words:\n%s", table.concat(similar, ", "))) or "")),
+        buttons = { { label = tr("Search…"), on_tap = function() M.search() end }, { label = tr("Close"), on_tap = after } } }
       return
     end
     M.card{ title = r.word, top = top,
-            subtitle = r.dict .. (r.form_of and ("  ·  for “" .. r.form_of .. "”") or ""),
+            subtitle = r.dict .. (r.form_of and (trf("  ·  for “%s”", r.form_of)) or ""),
             text = r.text, buttons = buttons }
   end
   show()
 end
 
 function M.search()
-  ui.ask_text{ title = "Look up a word", placeholder = "Word", done_label = "Look up", allow_empty = false,
+  ui.ask_text{ title = tr("Look up a word"), placeholder = tr("Word"), done_label = tr("Look up"), allow_empty = false,
     max_len = 60, on_done = function(t) M.define(t) end }
 end
 
 -- ---------------------------------------------------------------- notes
 
 local function edit_note(it, title, on_saved)
-  ui.edit_text{ title = title or "Note", text = it.note or "", placeholder = "Write your note…",
+  ui.edit_text{ title = title or tr("Note"), text = it.note or "", placeholder = tr("Write your note…"),
     hint = it.text and it.text ~= "" and ("“" .. (#it.text > 160 and (it.text:sub(1, 157) .. "…") or it.text) .. "”") or
            (ann.describe(it) ~= "" and ann.describe(it) or nil),
-    done_label = "Save",
+    done_label = tr("Save"),
     on_done = function(t)
       it.note = t ~= "" and t or nil
       if it.id and R.store:get(it.id) then R.store:update(it) else R.store:add(it) end
-      ui.toast(t ~= "" and "Note saved" or "Note removed")
+      ui.toast(t ~= "" and tr("Note saved") or tr("Note removed"))
       if on_saved then on_saved(it) end
     end }
 end
@@ -263,16 +260,16 @@ function M.add_note(scope)
     if t and t.spine then h.pos = string.format("r1:%d:%d", t.spine, t.anchor and (R.view:chapter(t.spine).flow.anchors[t.anchor] or 0) or 0) end
     h.page = nil
   end
-  local titles = { page = "Note on this page", chapter = "Note on " .. (h.chapter ~= "" and h.chapter or "this chapter"),
-                   book = "Note on " .. (R.book.title or "this book") }
+  local titles = { page = tr("Note on this page"), chapter = trf("Note on %s", (h.chapter ~= "" and h.chapter or tr("this chapter"))),
+                   book = trf("Note on %s", (R.book.title or tr("this book"))) }
   edit_note(h, titles[scope], function() R.draw_page(); ui.request_refresh("text") end)
 end
 
 function M.add_note_menu()
-  ui.dialog{ title = "Add a note", text = "What is the note about?",
-    buttons = { { label = "This page", on_tap = function() M.add_note("page") end },
-                { label = "Chapter", on_tap = function() M.add_note("chapter") end },
-                { label = "Whole book", on_tap = function() M.add_note("book") end } } }
+  ui.dialog{ title = tr("Add a note"), text = tr("What is the note about?"),
+    buttons = { { label = tr("This page"), on_tap = function() M.add_note("page") end },
+                { label = tr("Chapter"), on_tap = function() M.add_note("chapter") end },
+                { label = tr("Whole book"), on_tap = function() M.add_note("book") end } } }
 end
 
 function M.favorite_chapter(entry)
@@ -283,10 +280,10 @@ function M.favorite_chapter(entry)
     pos = string.format("p1:%d:0", entry.page)
   end
   for _, it in ipairs(R.store.items) do
-    if it.kind == "favorite" and it.pos == pos then R.store:remove(it.id); ui.toast("Removed from favourites"); return end
+    if it.kind == "favorite" and it.pos == pos then R.store:remove(it.id); ui.toast(tr("Removed from favourites")); return end
   end
   R.store:add{ kind = "favorite", scope = "chapter", pos = pos, chapter = entry and entry.title or R.chapter_label() }
-  ui.toast("Chapter added to favourites")
+  ui.toast(tr("Chapter added to favourites"))
 end
 
 -- ---------------------------------------------------------------- selection
@@ -338,8 +335,8 @@ function M.start_selection(x, y)
     local t = R.view:words_text(a, b)
     local f = ui.font(24)
     S.text_ellipsis(44, by + 20, "“" .. t .. "”", ui.font(26, true), W - 88)
-    S.text_ellipsis(44, by + 20 + 40, a == b and "Drag, or tap another word, to select more" or
-                    string.format("%d words · drag or tap a word to change the end", b - a + 1), f, W - 88, ui.DARK)
+    S.text_ellipsis(44, by + 20 + 40, a == b and tr("Drag, or tap another word, to select more") or
+                    trf("%d words · drag or tap a word to change the end", b - a + 1), f, W - 88, ui.DARK)
     -- the dictionary looks up single words: greyed out for a passage
     if ov.lookup then ov.lookup.disabled = a ~= b end
     for _, v in ipairs(ov.views) do v:draw() end
@@ -347,18 +344,18 @@ function M.start_selection(x, y)
   ov.draw = draw_bar
   local function redraw() show_selection(function() ov.draw() end) end
   local labels = {
-    { "Highlight", function()
+    { tr("Highlight"), function()
         local it = R.store:add(save_highlight())
         M.cancel_selection(ov)
-        ui.toast("Highlighted")
+        ui.toast(tr("Highlighted"))
         return it
       end },
-    { "Note", function()
+    { tr("Note"), function()
         local it = save_highlight()
         M.cancel_selection(ov)
-        edit_note(it, "Note on this passage", function() R.draw_page(); ui.request_refresh("text") end)
+        edit_note(it, tr("Note on this passage"), function() R.draw_page(); ui.request_refresh("text") end)
       end },
-    { "Look up", function()
+    { tr("Look up"), function()
         local a, b = sel_range()
         if a ~= b then return end
         local word = R.view:words_text(a, a)
@@ -369,12 +366,12 @@ function M.start_selection(x, y)
         local a, b = sel_range()
         local t = R.view:words_text(a, b)
         M.cancel_selection(ov)
-        if t and t ~= "" then gx.clipboard.set(t); ui.toast("Copied", 1500) end
+        if t and t ~= "" then gx.clipboard.set(t); ui.toast(tr("Copied"), 1500) end
       end },
     { "", function()
         R.store:add(save_highlight({ favorite = true }))
         M.cancel_selection(ov)
-        ui.toast("Saved to favourites")
+        ui.toast(tr("Saved to favourites"))
       end },
     { "", function() M.cancel_selection(ov) end },
   }
@@ -420,23 +417,23 @@ function M.open_highlight(it)
   local text = "“" .. (it.text or "") .. "”"
   if it.note and it.note ~= "" then text = text .. "\n\nNote:\n" .. it.note end
   local where = ann.describe(it)
-  M.card{ title = it.favorite and "Favourite highlight" or "Highlight", subtitle = where ~= "" and where or nil,
+  M.card{ title = it.favorite and tr("Favourite highlight") or tr("Highlight"), subtitle = where ~= "" and where or nil,
     text = text,
     buttons = {
-      { label = it.note and "Edit note" or "Add note", on_tap = function()
-          edit_note(it, "Note on this passage", function() R.draw_page(); ui.request_refresh("text") end) end },
-      { label = "Look up", on_tap = function() M.define((it.text or ""):match("[%w’'%-]+") or "") end },
-      { label = it.favorite and "Unfavourite" or "Favourite", on_tap = function()
-          it.favorite = not it.favorite or nil; R.store:update(it); ui.toast(it.favorite and "Starred" or "Unstarred") end },
-      { label = "Remove", on_tap = function()
-          R.store:remove(it.id); R.draw_page(); ui.request_refresh("text"); ui.toast("Highlight removed") end },
+      { label = it.note and tr("Edit note") or tr("Add note"), on_tap = function()
+          edit_note(it, tr("Note on this passage"), function() R.draw_page(); ui.request_refresh("text") end) end },
+      { label = tr("Look up"), on_tap = function() M.define((it.text or ""):match("[%w’'%-]+") or "") end },
+      { label = it.favorite and tr("Unfavourite") or tr("Favourite"), on_tap = function()
+          it.favorite = not it.favorite or nil; R.store:update(it); ui.toast(it.favorite and tr("Starred") or tr("Unstarred")) end },
+      { label = tr("Remove"), on_tap = function()
+          R.store:remove(it.id); R.draw_page(); ui.request_refresh("text"); ui.toast(tr("Highlight removed")) end },
     } }
 end
 
 -- ---------------------------------------------------------------- notes screen
 
-local FILTERS = { { "all", "All" }, { "highlight", "Highlights" }, { "note", "Notes" }, { "bookmark", "Bookmarks" },
-                  { "favorite", "Favourites" } }
+local FILTERS = { { "all", tr("All") }, { "highlight", tr("Highlights") }, { "note", tr("Notes") }, { "bookmark", tr("Bookmarks") },
+                  { "favorite", tr("Favourites") } }
 
 local ICON = { highlight = "highlight", note = "note", bookmark = "bookmark", favorite = "star" }
 
@@ -462,13 +459,13 @@ function M.notes_screen(filter)
   function Header:draw_self()
     S.fill(0, 0, W, TOP, ui.WHITE)
     ui.draw_icon("back", 16, 0, 80, TOP, 44)
-    S.text_ellipsis(100, 18, "Notes", ui.font(34, true), W - 400)
+    S.text_ellipsis(100, 18, tr("Notes"), ui.font(34, true), W - 400)
     S.text_ellipsis(100, 18 + 44, R.book.title or "", ui.font(22), W - 400, ui.DARK)
     S.fill(0, TOP - 3, W, 3, ui.BLACK)
   end
   function Header:on_tap(x) if x < 100 then ui.pop_screen() end end
   screen:add(Header{ x = 0, y = 0, w = W, h = TOP })
-  local add = screen:add(ui.Button{ x = W - 24 - 260, y = 22, w = 260, h = TOP - 44, label = "+ Add note", style = "filled" })
+  local add = screen:add(ui.Button{ x = W - 24 - 260, y = 22, w = 260, h = TOP - 44, label = tr("+ Add note"), style = "filled" })
   add.on_tap = function() M.add_note_menu() end
   -- filter chips
   local Chips = ui.class(ui.View)
@@ -505,8 +502,7 @@ function M.notes_screen(filter)
     draw_item = function(_, it, x, y, w, h)
       S.fill(x, y, w, h, ui.WHITE)
       if it.empty then
-        S.text_wrap(40, y + 40, filter == "all" and "Nothing saved in this book yet. Hold a word to highlight it, " ..
-          "or tap “+ Add note”." or "Nothing here yet.", ui.font(26), w - 80, 4, 4, ui.DARK)
+        S.text_wrap(40, y + 40, filter == "all" and tr("Nothing saved in this book yet. Hold a word to highlight it, or tap “+ Add note”.") or tr("Nothing here yet."), ui.font(26), w - 80, 4, 4, ui.DARK)
         return
       end
       ui.draw_icon(it.favorite and "star" or ICON[it.kind] or "note", 32, y + 24, 48, 48, 40, ui.BLACK, false)
@@ -515,29 +511,29 @@ function M.notes_screen(filter)
       local main
       if it.kind == "highlight" then main = "“" .. (it.text or "") .. "”"
       elseif it.kind == "bookmark" then main = it.label or ann.describe(it)
-      elseif it.kind == "favorite" then main = "Favourite chapter: " .. (it.chapter or "")
-      else main = ann.SCOPE_LABEL[it.scope or "page"] .. " note" .. (it.scope == "chapter" and it.chapter and (": " .. it.chapter) or "") end
+      elseif it.kind == "favorite" then main = trf("Favourite chapter: %s", (it.chapter or ""))
+      else main = trf("%s note%s", ann.SCOPE_LABEL[it.scope or "page"], (it.scope == "chapter" and it.chapter and (": " .. it.chapter) or "")) end
       local lines = S.text_wrap(tx, y + 20, main, f, w - tx - 40, 2, 2)
       local ny = y + 20 + lines * (f:height() + 2) + 4
       if it.note and it.note ~= "" then
         S.text_wrap(tx, ny, it.note, fs, w - tx - 40, 2, 2, ui.BLACK)
       end
       local where = ann.describe(it)
-      S.text_ellipsis(tx, y + h - 20 - fs:height(), (it.favorite and "Favourite · " or "") .. where, fs, w - tx - 40, ui.DARK)
+      S.text_ellipsis(tx, y + h - 20 - fs:height(), (it.favorite and tr("Favourite · ") or "") .. where, fs, w - tx - 40, ui.DARK)
       S.fill(40, y + h - 1, w - 80, 1, ui.LIGHT)
     end,
     on_item = function(_, it)
       if it.empty then return end
       local buttons = {}
-      if it.pos then buttons[#buttons + 1] = { label = "Go to", on_tap = function() M.goto_item(it); ui.pop_screen(); R.redraw_reader() end } end
-      buttons[#buttons + 1] = { label = it.note and it.note ~= "" and "Edit note" or "Add note", on_tap = function()
+      if it.pos then buttons[#buttons + 1] = { label = tr("Go to"), on_tap = function() M.goto_item(it); ui.pop_screen(); R.redraw_reader() end } end
+      buttons[#buttons + 1] = { label = it.note and it.note ~= "" and tr("Edit note") or tr("Add note"), on_tap = function()
         edit_note(it, nil, function() pager:set_items(items()); ui.redraw_all("text") end) end }
-      buttons[#buttons + 1] = { label = "Delete", on_tap = function()
+      buttons[#buttons + 1] = { label = tr("Delete"), on_tap = function()
         R.store:remove(it.id); pager:set_items(items()); ui.redraw_all("text") end }
-      buttons[#buttons + 1] = { label = "Close" }
+      buttons[#buttons + 1] = { label = tr("Close") }
       local body = it.text and ("“" .. it.text .. "”") or ""
       if it.note and it.note ~= "" then body = body .. (body ~= "" and "\n\n" or "") .. it.note end
-      ui.dialog{ title = (ann.KIND_LABEL[it.kind] or "Note") .. (ann.describe(it) ~= "" and (" · " .. ann.describe(it)) or ""),
+      ui.dialog{ title = (ann.KIND_LABEL[it.kind] or tr("Note")) .. (ann.describe(it) ~= "" and (" · " .. ann.describe(it)) or ""),
                  text = body ~= "" and body or nil, buttons = buttons }
     end,
   })

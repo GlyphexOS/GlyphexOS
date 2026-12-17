@@ -77,7 +77,7 @@ end
 function T.label()
   if not st.running then return nil end
   local s = T.left_ms() // 1000
-  if s >= 60 then return (s // 60 + (s % 60 >= 30 and 1 or 0)) .. " min" end
+  if s >= 60 then return trf("%s min", (s // 60 + (s % 60 >= 30 and 1 or 0))) end
   return s .. " s"
 end
 
@@ -192,8 +192,8 @@ function ART.plain(cx, cy)
   S.circle(cx, cy, 12, ui.BLACK)
 end
 
-T.STYLES = { { id = "cat", label = "Sleepy cat" }, { id = "moon", label = "Moon and stars" }, { id = "tea", label = "Cup of tea" },
-             { id = "worm", label = "Bookworm" }, { id = "sun", label = "Sunny day" }, { id = "plain", label = "Plain" } }
+T.STYLES = { { id = "cat", label = tr("Sleepy cat") }, { id = "moon", label = tr("Moon and stars") }, { id = "tea", label = tr("Cup of tea") },
+             { id = "worm", label = tr("Bookworm") }, { id = "sun", label = tr("Sunny day") }, { id = "plain", label = tr("Plain") } }
 
 -- ---------------------------------------------------------------- the banner
 
@@ -213,21 +213,21 @@ local function center_wrap(x, y, w, text, f, gray, max_lines, gap)
 end
 
 local function duration_text(min)
-  if min < 60 then return min .. (min == 1 and " minute" or " minutes") end
+  if min < 60 then return trn("%s minute", "%s minutes", min) end
   local h, m = min // 60, min % 60
-  return h .. (h == 1 and " hour" or " hours") .. (m > 0 and (" " .. m .. " min") or "")
+  return trn("%s hour", "%s hours", h) .. (m > 0 and (trf(" %s min", m)) or "")
 end
 
 local function show_banner(preview)
   local style = P("timer_style", "cat")
-  local msg = P("timer_message", "Time for a break!")
-  if msg == "" then msg = "Time for a break!" end
+  local msg = P("timer_message", tr("Time for a break!"))
+  if msg == "" then msg = tr("Time for a break!") end
   local note = P("timer_note", "")
   local read_min = preview and (P("timer_minutes", 30)) or math.floor((gx.uptime() - (st.started_ms or gx.uptime())) / 60000 + 0.5)
   if note == "" then
-    note = "You read for " .. duration_text(math.max(1, read_min))
+    note = trf("You read for %s", duration_text(math.max(1, read_min)))
     local p0, p1 = st.pages0, pages_now()
-    if not preview and p0 and p1 and p1 > p0 then note = note .. " · " .. (p1 - p0) .. (p1 - p0 == 1 and " page" or " pages") end
+    if not preview and p0 and p1 and p1 > p0 then note = note .. " · " .. (p1 - p0) .. (p1 - p0 == 1 and tr(" page") or tr(" pages")) end
     note = note .. "."
   end
   local ov = { x = 0, y = 0, w = W, h = H, kind = "modal", modal = true, views = {} }
@@ -247,8 +247,8 @@ local function show_banner(preview)
   end
   local bw = (cw - 180) // 2
   local by = y0 + ch - 160
-  local more = ui.Button{ x = x0 + 60, y = by, w = bw, h = 100, label = preview and "Close" or "5 more minutes" }
-  local done = ui.Button{ x = x0 + 120 + bw, y = by, w = bw, h = 100, label = preview and "OK" or "Close", style = "filled" }
+  local more = ui.Button{ x = x0 + 60, y = by, w = bw, h = 100, label = preview and tr("Close") or tr("5 more minutes") }
+  local done = ui.Button{ x = x0 + 120 + bw, y = by, w = bw, h = 100, label = preview and tr("OK") or tr("Close"), style = "filled" }
   more.on_tap = function()
     ui.close_overlay(ov)
     if not preview then T.start(5, true) end
@@ -299,14 +299,14 @@ function T.start(minutes, extra)
   st.running, st.due, st.minutes = true, false, minutes
   st.end_ms = now + minutes * 60000
   st.timer = ui.after(minutes * 60000, fire)
-  ui.toast(extra and ("5 more minutes") or ("Reading timer: " .. duration_text(minutes)), 1800)
+  ui.toast(extra and (tr("5 more minutes")) or (trf("Reading timer: %s", duration_text(minutes))), 1800)
 end
 
 function T.stop(quiet, outcome)
   if st.running then log_session(outcome or (quiet and "sleep" or "stopped")) end
   if st.timer then ui.cancel(st.timer) end
   st.timer, st.running, st.due, st.started_ms = nil, false, false, nil
-  if not quiet then ui.toast("Reading timer stopped", 1500) end
+  if not quiet then ui.toast(tr("Reading timer stopped"), 1500) end
 end
 
 --- the Kobo goes to sleep: the timer is for one sitting
@@ -320,7 +320,7 @@ end
 
 function T.open()
   local scr = ui.View{ x = 0, y = 0, w = W, h = H, bg = ui.WHITE }
-  scr:add(ui.Header{ title = "Reading timer" })
+  scr:add(ui.Header{ title = tr("Reading timer") })
   local minutes = P("timer_minutes", 30)
   local M = 40
   local Info = ui.class(ui.View)
@@ -329,13 +329,12 @@ function T.open()
     local f, fb, fs = ui.font(28), ui.font(28, true), ui.font(24)
     if st.running then
       S.rrect(M, self.y + 10, W - 2 * M, 150, 24, ui.LIGHT)
-      S.text(M + 30, self.y + 30, "Running", fs, ui.DARK)
-      S.text(M + 30, self.y + 70, T.label() .. " left", ui.font(48, true))
+      S.text(M + 30, self.y + 30, tr("Running"), fs, ui.DARK)
+      S.text(M + 30, self.y + 70, trf("%s left", T.label()), ui.font(48, true))
     end
     local y = self.y + (st.running and 190 or 20)
-    S.text(M, y, "Read for", fb)
-    S.text_wrap(M, y + 250, "When the time is up a banner covers the page until you close it. The timer stops " ..
-      "when you close the book or the Kobo goes to sleep.", fs, W - 2 * M, 4, 6, ui.DARK)
+    S.text(M, y, tr("Read for"), fb)
+    S.text_wrap(M, y + 250, tr("When the time is up a banner covers the page until you close it. The timer stops when you close the book or the Kobo goes to sleep."), fs, W - 2 * M, 4, 6, ui.DARK)
   end
   local info = scr:add(Info{ x = 0, y = 112, w = W, h = 520 })
   local y = 112 + (st.running and 190 or 20) + 56
@@ -345,7 +344,7 @@ function T.open()
   local stepper
   for i, m in ipairs(presets) do
     local b = scr:add(ui.Button{ x = M + ((i - 1) % 4) * (pw + 16), y = y + ((i - 1) // 4) * 86, w = pw, h = 72,
-      label = m < 60 and (m .. " min") or (m // 60 .. " h" .. (m % 60 > 0 and (" " .. m % 60) or "")),
+      label = m < 60 and (trf("%s min", m)) or (m // 60 .. " h" .. (m % 60 > 0 and (" " .. m % 60) or "")),
       font = ui.font(26, true) })
     b.on_tap = function()
       minutes = m
@@ -362,15 +361,15 @@ function T.open()
     S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
     S.fill(M, self.y, W - 2 * M, 1, ui.LIGHT)
     local f, fb, fs = ui.font(26), ui.font(28, true), ui.font(22)
-    S.text(M, self.y + 24, "Banner", fb)
+    S.text(M, self.y + 24, tr("Banner"), fb)
     local style = P("timer_style", "cat")
     local name = style
     for _, s in ipairs(T.STYLES) do if s.id == style then name = s.label end end
     local rows = {
-      { "Picture", name },
-      { "Message", P("timer_message", "Time for a break!") },
-      { "Second line", P("timer_note", "") ~= "" and P("timer_note", "") or "How long you read" },
-      { "Let me finish the page", P("timer_finish_page", false) and "On" or "Off" },
+      { tr("Picture"), name },
+      { tr("Message"), P("timer_message", tr("Time for a break!")) },
+      { tr("Second line"), P("timer_note", "") ~= "" and P("timer_note", "") or tr("How long you read") },
+      { tr("Let me finish the page"), P("timer_finish_page", false) and tr("On") or tr("Off") },
     }
     self.rows = {}
     local ry = self.y + 76
@@ -387,13 +386,13 @@ function T.open()
     for i, r in ipairs(self.rows or {}) do
       if y >= r.y and y < r.y + r.h then
         if i == 1 then
-          ui.choose{ title = "Banner picture", options = T.STYLES, selected = P("timer_style", "cat"),
+          ui.choose{ title = tr("Banner picture"), options = T.STYLES, selected = P("timer_style", "cat"),
             on_choose = function(id) set("timer_style", id) end }
         elseif i == 2 then
-          ui.ask_text{ title = "Message", text = P("timer_message", "Time for a break!"), max_len = 60,
-            on_done = function(t) set("timer_message", t ~= "" and t or "Time for a break!") end }
+          ui.ask_text{ title = tr("Message"), text = P("timer_message", tr("Time for a break!")), max_len = 60,
+            on_done = function(t) set("timer_message", t ~= "" and t or tr("Time for a break!")) end }
         elseif i == 3 then
-          ui.ask_text{ title = "Second line", text = P("timer_note", ""), placeholder = "Empty: how long you read",
+          ui.ask_text{ title = tr("Second line"), text = P("timer_note", ""), placeholder = tr("Empty: how long you read"),
             max_len = 80, on_done = function(t) set("timer_note", t) end }
         else
           set("timer_finish_page", not P("timer_finish_page", false))
@@ -405,11 +404,11 @@ function T.open()
   end
   -- buttons
   local bw = (W - 3 * M) // 2
-  scr:add(ui.Button{ x = M, y = H - 130, w = bw, h = 100, label = st.running and "Stop timer" or "Preview banner",
+  scr:add(ui.Button{ x = M, y = H - 130, w = bw, h = 100, label = st.running and tr("Stop timer") or tr("Preview banner"),
     on_tap = function()
       if st.running then T.stop(); ui.pop_screen() else T.preview() end
     end })
-  scr:add(ui.Button{ x = 2 * M + bw, y = H - 130, w = bw, h = 100, label = st.running and "Restart" or "Start",
+  scr:add(ui.Button{ x = 2 * M + bw, y = H - 130, w = bw, h = 100, label = st.running and tr("Restart") or tr("Start"),
     style = "filled", on_tap = function()
       set("timer_minutes", minutes)
       ui.pop_screen()

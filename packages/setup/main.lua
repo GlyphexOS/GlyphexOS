@@ -67,7 +67,7 @@ local function nav(v, next_label, on_next, back, extra)
   local bh = 110
   local y = H - bh - 48
   if back then
-    local b = v:add(ui.Button{ x = M, y = y, w = 260, h = bh, label = "Back" })
+    local b = v:add(ui.Button{ x = M, y = y, w = 260, h = bh, label = tr("Back") })
     b.on_tap = function() page = page - 1; show() end
   end
   if extra then
@@ -110,9 +110,8 @@ local function toggle_row(v, y, label, sub, get, set)
 end
 
 local function light_page()
-  local v = frame("Welcome to GlyphexOS",
-    "First, the front light. It is on so you can see what you are doing; switch it off if the room is bright. " ..
-    "You can change it any time with the sun at the top of the screen.")
+  local v = frame(tr("Welcome to GlyphexOS"),
+    tr("First, the front light. It is on so you can see what you are doing; switch it off if the room is bright. You can change it any time with the sun at the top of the screen."))
   local L = gx.light.get()
   local y = 560
   local Row = ui.class(ui.View)
@@ -120,18 +119,18 @@ local function light_page()
     S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
     S.text(M, self.y + 10, self.label, ui.font(32, true))
   end
-  v:add(Row{ x = 0, y = y, w = W, h = 72, label = "Front light" })
+  v:add(Row{ x = 0, y = y, w = W, h = 72, label = tr("Front light") })
   local toggle = v:add(ui.Toggle{ x = W - M - 96, y = y + 6, value = L.on })
-  v:add(Row{ x = 0, y = y + 120, w = W, h = 60, label = "Brightness" })
+  v:add(Row{ x = 0, y = y + 120, w = W, h = 60, label = tr("Brightness") })
   local b = v:add(ui.Slider{ x = M - 20, y = y + 180, w = W - 2 * M + 40, min = 1, max = 100, value = math.max(1, L.brightness or 30) })
-  v:add(Row{ x = 0, y = y + 300, w = W, h = 60, label = "Colour" })
+  v:add(Row{ x = 0, y = y + 300, w = W, h = 60, label = tr("Colour") })
   local wm = v:add(ui.Slider{ x = M - 20, y = y + 360, w = W - 2 * M + 40, min = 0, max = 100, step = 5, value = L.warmth or 0 })
   local Ends = ui.class(ui.View)
   function Ends:draw_self()
     local f = ui.font(24)
     S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
-    S.text(M, self.y, "Cool (white)", f, ui.DARK)
-    S.text(W - M - f:width("Warm (amber)"), self.y, "Warm (amber)", f, ui.DARK)
+    S.text(M, self.y, tr("Cool (white)"), f, ui.DARK)
+    S.text(W - M - f:width(tr("Warm (amber)")), self.y, tr("Warm (amber)"), f, ui.DARK)
   end
   v:add(Ends{ x = 0, y = y + 440, w = W, h = 40 })
   toggle.on_change = function(_, on) gx.light.set{ on = on } end
@@ -139,7 +138,7 @@ local function light_page()
   b.on_change = function(_, val) gx.light.set{ brightness = val, on = true }; toggle.value = true; toggle:redraw("fast") end
   wm.on_preview = function(_, val) gx.light.preview(gx.light.get().brightness, val) end
   wm.on_change = function(_, val) gx.light.set{ warmth = val, on = true }; toggle.value = true; toggle:redraw("fast") end
-  nav(v, "Next", function() page = 2; show() end, false)
+  nav(v, tr("Next"), function() page = 2; show() end, false)
   return v
 end
 
@@ -157,33 +156,32 @@ local function folder_from(d)
 end
 
 local function you_page()
-  local v = frame("What is your name?",
-    "It is shown on the lock screen and in your settings. Your books, notes and apps are kept in a folder named after you, " ..
-    "which you see when you copy books from a computer.")
+  local v = frame(tr("What is your name?"),
+    tr("It is shown on the lock screen and in your settings. Your books, notes and apps are kept in a folder named after you, which you see when you copy books from a computer."))
   local Field = ui.class(ui.View)
   function Field:draw_self()
     S.fill(self.x, self.y, self.w, self.h + 120, ui.WHITE)
     S.rrect_outline(self.x, self.y, self.w, self.h, 18, 3, ui.BLACK)
     local f = ui.font(40, true)
-    local t = display ~= "" and display or "Tap to type your name"
+    local t = display ~= "" and display or tr("Tap to type your name")
     S.text_ellipsis(self.x + 28, self.y + (self.h - f:height()) // 2, t, f, self.w - 56, display ~= "" and ui.BLACK or ui.GRAY)
     local fs = ui.font(24)
-    S.text(self.x, self.y + self.h + 24, "Folder: /home/" .. name, fs, ui.DARK)
-    S.text(self.x + self.w - fs:width("Change the folder name"), self.y + self.h + 24, "Change the folder name", fs, ui.BLACK)
+    S.text(self.x, self.y + self.h + 24, trf("Folder: /home/%s", name), fs, ui.DARK)
+    S.text(self.x + self.w - fs:width(tr("Change the folder name")), self.y + self.h + 24, tr("Change the folder name"), fs, ui.BLACK)
   end
   local field = v:add(Field{ x = M, y = 600, w = W - 2 * M, h = 110 })
   function field:on_tap(x, y)
     if y > self.y + self.h then
-      ui.ask_text{ title = "Folder name", text = name, placeholder = "reader", done_label = "OK", max_len = 32,
-        hint = "Small letters and digits; '.', '-' and '_' too. No spaces.",
-        validate = function(t) if not valid_name(t:lower()) then return "Use small letters and digits (no spaces)" end end,
+      ui.ask_text{ title = tr("Folder name"), text = name, placeholder = tr("reader"), done_label = tr("OK"), max_len = 32,
+        hint = tr("Small letters and digits; '.', '-' and '_' too. No spaces."),
+        validate = function(t) if not valid_name(t:lower()) then return tr("Use small letters and digits (no spaces)") end end,
         on_done = function(t) name = t:lower(); name_custom = true; show() end }
       return
     end
-    ui.ask_text{ title = "Your name", text = display, placeholder = "Your name", done_label = "OK", max_len = 40,
+    ui.ask_text{ title = tr("Your name"), text = display, placeholder = tr("Your name"), done_label = tr("OK"), max_len = 40,
       on_done = function(t) display = t; if not name_custom then name = folder_from(t) end; show() end }
   end
-  nav(v, "Next", function()
+  nav(v, tr("Next"), function()
     if display == "" then display = name:sub(1, 1):upper() .. name:sub(2) end
     page = 3; show()
   end, true)
@@ -193,22 +191,22 @@ end
 -- ---------------------------------------------------------------- 3: lock
 
 local function lock_page()
-  local v = frame("Lock your reader?",
-    "Asked when the reader starts and, if you want, when it wakes up. Each person who uses this reader can have their own.")
+  local v = frame(tr("Lock your reader?"),
+    tr("Asked when the reader starts and, if you want, when it wakes up. Each person who uses this reader can have their own."))
   local cw, ch = W - 2 * M, 150
   local y = 520
   local function pick(kind)
     if kind == "none" then lock_kind, secret, encrypt = "none", nil, false; show() return end
-    ui.ask_secret{ title = kind == "pin" and "Choose a PIN" or "Choose a password", kind = kind, confirm = true,
-      hint = kind == "pin" and "4 to 12 digits (6 or more is safer)" or "At least 4 characters",
+    ui.ask_secret{ title = kind == "pin" and tr("Choose a PIN") or tr("Choose a password"), kind = kind, confirm = true,
+      hint = kind == "pin" and tr("4 to 12 digits (6 or more is safer)") or tr("At least 4 characters"),
       on_done = function(s) lock_kind, secret = kind, s; show() end }
   end
-  card(v, M, y, cw, ch, "No lock", "Anyone can open the reader", function() return lock_kind == "none" end, function() pick("none") end)
-  card(v, M, y + ch + 24, cw, ch, "PIN" .. (lock_kind == "pin" and "  ·  set" or ""), "Digits on a round number pad, quick to type",
+  card(v, M, y, cw, ch, tr("No lock"), tr("Anyone can open the reader"), function() return lock_kind == "none" end, function() pick("none") end)
+  card(v, M, y + ch + 24, cw, ch, "PIN" .. (lock_kind == "pin" and tr("  ·  set") or ""), tr("Digits on a round number pad, quick to type"),
        function() return lock_kind == "pin" end, function() pick("pin") end)
-  card(v, M, y + 2 * (ch + 24), cw, ch, "Password" .. (lock_kind == "password" and "  ·  set" or ""), "Letters, digits and symbols: the strongest",
+  card(v, M, y + 2 * (ch + 24), cw, ch, trf("Password%s", (lock_kind == "password" and tr("  ·  set") or "")), tr("Letters, digits and symbols: the strongest"),
        function() return lock_kind == "password" end, function() pick("password") end)
-  nav(v, "Next", function() page = 4; show() end, true)
+  nav(v, tr("Next"), function() page = 4; show() end, true)
   return v
 end
 
@@ -216,31 +214,27 @@ end
 
 local function crypt_page()
   if lock_kind == "none" then
-    local v = frame("Encryption",
-      "Without a lock, encrypting your home folder would not protect anything: anyone could open it. " ..
-      "Go back and choose a PIN or a password if you want your books and notes encrypted. You can also do it later in Settings > Users & lock.")
-    nav(v, "Next", function() page = 5; show() end, true)
+    local v = frame(tr("Encryption"),
+      tr("Without a lock, encrypting your home folder would not protect anything: anyone could open it. Go back and choose a PIN or a password if you want your books and notes encrypted. You can also do it later in Settings > Users & lock."))
+    nav(v, tr("Next"), function() page = 5; show() end, true)
     return v
   end
-  local v = frame("Encrypt your home folder?",
-    "Your books, notes and app data are encrypted (AES-256, in the open gocryptfs format). Without your " ..
-    (lock_kind == "pin" and "PIN" or "password") .. " nobody can read them, not even with the card in a computer. " ..
-    "On your own computer you can open them with gocryptfs and the same " .. (lock_kind == "pin" and "PIN" or "password") .. ".")
+  local v = frame(tr("Encrypt your home folder?"),
+    trf("Your books, notes and app data are encrypted (AES-256, in the open gocryptfs format). Without your %s nobody can read them, not even with the card in a computer. On your own computer you can open them with gocryptfs and the same %s.", (lock_kind == "pin" and "PIN" or "password"), (lock_kind == "pin" and "PIN" or "password")))
   local cw, ch = W - 2 * M, 150
-  card(v, M, 620, cw, ch, "Encrypt it", "Recommended with a lock. If you forget the " .. (lock_kind == "pin" and "PIN" or "password") ..
-       ", the files are lost: Settings shows a recovery key to write down.", function() return encrypt end, function() encrypt = true; show() end)
-  card(v, M, 620 + ch + 24, cw, ch, "Do not encrypt", "The lock keeps people out of the reader, but the files on the card stay readable",
+  card(v, M, 620, cw, ch, tr("Encrypt it"), trf("Recommended with a lock. If you forget the %s, the files are lost: Settings shows a recovery key to write down.", (lock_kind == "pin" and "PIN" or "password")), function() return encrypt end, function() encrypt = true; show() end)
+  card(v, M, 620 + ch + 24, cw, ch, tr("Do not encrypt"), tr("The lock keeps people out of the reader, but the files on the card stay readable"),
        function() return not encrypt end, function() encrypt = false; show() end)
   if lock_kind == "pin" and secret and #secret < 6 and encrypt then
     local N = ui.class(ui.View)
     local n = v:add(N{ x = M, y = 620 + 2 * (ch + 24), w = W - 2 * M, h = 110 })
     function N:draw_self()
       S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
-      S.text_wrap(self.x, self.y, "A short PIN can be guessed by a computer that has the card. Use 6 or more digits, or a password, for strong protection.",
+      S.text_wrap(self.x, self.y, tr("A short PIN can be guessed by a computer that has the card. Use 6 or more digits, or a password, for strong protection."),
                   ui.font(24, true), self.w, 3, 4)
     end
   end
-  nav(v, "Next", function() page = 5; show() end, true)
+  nav(v, tr("Next"), function() page = 5; show() end, true)
   return v
 end
 
@@ -253,20 +247,20 @@ local function zone_page()
   for _, o in ipairs(d.options or {}) do if o.value == cur then label = (o.group and (o.group .. " · ") or "") .. o.label end end
   local t = gx.time.localtime()
   local now = t and gx.time.clock() or "--:--"
-  local v = frame("Where are you?", "The clock, reading statistics and alarms follow your time zone.")
+  local v = frame(tr("Where are you?"), tr("The clock, reading statistics and alarms follow your time zone."))
   local Z = ui.class(ui.View)
   local z = v:add(Z{ x = M, y = 520, w = W - 2 * M, h = 170 })
   function Z:draw_self(pressed)
     S.fill(self.x, self.y, self.w, self.h, pressed and ui.LIGHT or ui.WHITE)
     S.rrect_outline(self.x, self.y, self.w, self.h, 18, 3, ui.BLACK)
-    S.text_ellipsis(self.x + 28, self.y + 24, label ~= "" and label or "Choose your city", ui.font(34, true), self.w - 56)
-    S.text(self.x + 28, self.y + 90, "It is " .. now .. " there now · tap to change", ui.font(26), ui.DARK)
+    S.text_ellipsis(self.x + 28, self.y + 24, label ~= "" and label or tr("Choose your city"), ui.font(34, true), self.w - 56)
+    S.text(self.x + 28, self.y + 90, trf("It is %s there now · tap to change", now), ui.font(26), ui.DARK)
   end
   function Z:on_tap()
     self:draw_self(true); S.refresh_sync("fast")
     local groups, seen = {}, {}
     for _, o in ipairs(d.options or {}) do
-      local g = o.group or "Other"
+      local g = o.group or tr("Other")
       if not seen[g] then seen[g] = true; groups[#groups + 1] = g end
     end
     local items = {}
@@ -274,29 +268,29 @@ local function zone_page()
       items[#items + 1] = { title = g, fn = function()
         local cities = {}
         for _, o in ipairs(d.options or {}) do
-          if (o.group or "Other") == g then
+          if (o.group or tr("Other")) == g then
             cities[#cities + 1] = { title = o.label, sub = o.detail, check = o.value == cur, fn = function()
               local ok, err = gx.settings.set("time.zone", o.value)
-              if ok == false or ok == nil and err then ui.toast("Could not set the time zone: " .. tostring(err)) end
+              if ok == false or ok == nil and err then ui.toast(trf("Could not set the time zone: %s", tostring(err))) end
               ui.pop_screen(); ui.pop_screen(); show() end }
           end
         end
         ui.list_screen{ title = g, items = cities }
       end }
     end
-    ui.list_screen{ title = "Region", items = items }
+    ui.list_screen{ title = tr("Region"), items = items }
   end
-  toggle_row(v, 730, "24-hour clock", "13:00 instead of 1:00 PM", function() return gx.settings.get("time.24h") ~= false end,
+  toggle_row(v, 730, tr("24-hour clock"), tr("13:00 instead of 1:00 PM"), function() return gx.settings.get("time.24h") ~= false end,
              function(val) gx.settings.set("time.24h", val); show() end)
-  nav(v, "Next", function() page = 6; show() end, true)
+  nav(v, tr("Next"), function() page = 6; show() end, true)
   return v
 end
 
 local function updates_page_rows(v, y)
-  toggle_row(v, y, "Update GlyphexOS automatically", "Look for new versions and download them; you choose when to install",
+  toggle_row(v, y, tr("Update GlyphexOS automatically"), tr("Look for new versions and download them; you choose when to install"),
     function() return gx.settings.get("system.update_auto") ~= false end,
     function(val) gx.settings.set("system.update_auto", val) end)
-  toggle_row(v, y + 110, "Update apps automatically", "App Store apps update by themselves",
+  toggle_row(v, y + 110, tr("Update apps automatically"), tr("App Store apps update by themselves"),
     function() return gx.settings.get("update.apps_install") == "auto" end,
     function(val) gx.settings.set("update.apps_install", val and "auto" or "ask") end)
 end
@@ -306,10 +300,8 @@ local pending_ssid
 local wifi_list
 
 local function wifi_page_inner()
-  local v = frame("Connect to Wi-Fi",
-    "Wi-Fi lets you get apps from the App Store and GlyphexOS updates, and some apps need it (Browser, " ..
-    "Matrix chat, Downloads). It also lets you copy books from a computer over FTP. You can skip this and " ..
-    "connect later in Settings > Wi-Fi & FTP; Wi-Fi off saves battery.")
+  local v = frame(tr("Connect to Wi-Fi"),
+    tr("Wi-Fi lets you get apps from the App Store and GlyphexOS updates, and some apps need it (Browser, Matrix chat, Downloads). It also lets you copy books from a computer over FTP. You can skip this and connect later in Settings > Wi-Fi & FTP; Wi-Fi off saves battery."))
   local top = 610
   local Status = ui.class(ui.View)
   function Status:draw_self()
@@ -346,8 +338,8 @@ local function wifi_page_inner()
       local n = nw.signal and (nw.signal >= 75 and 4 or nw.signal >= 50 and 3 or nw.signal >= 25 and 2 or 1) or 0
       for i = 1, 4 do local bh = 8 + i * 9; S.fill(M + (i - 1) * 13, y + 70 - bh, 9, bh, i <= n and ui.BLACK or ui.LIGHT) end
       S.text_ellipsis(M + 76, y + 18, nw.ssid, ui.font(30, nw.connected), w - 2 * M - 200)
-      local sub = nw.connected and "Connected" or (pending_ssid == nw.ssid and "Connecting…") or
-                  (nw.saved and "Saved") or (nw.secure and "Needs a password" or "Open network")
+      local sub = nw.connected and tr("Connected") or (pending_ssid == nw.ssid and tr("Connecting…")) or
+                  (nw.saved and tr("Saved")) or (nw.secure and tr("Needs a password") or tr("Open network"))
       S.text(M + 76, y + 58, sub, ui.font(22), ui.DARK)
       if nw.secure then ui.draw_icon("lock", w - M - 44, y + 30, 40, 40, 32, ui.DARK, false) end
       S.fill(M, y + h - 1, w - 2 * M, 1, ui.LIGHT)
@@ -357,13 +349,13 @@ local function wifi_page_inner()
       local function join(pw)
         pending_ssid = nw.ssid
         local ok, err = gx.wifi.join(nw.ssid, pw, true)
-        if not ok then pending_ssid = nil; ui.toast(err or "Could not connect", 3000) end
+        if not ok then pending_ssid = nil; ui.toast(err or tr("Could not connect"), 3000) end
         wifi_list:redraw("text")
       end
       if nw.secure and not nw.saved then
-        ui.ask_text{ title = nw.ssid, mask = true, placeholder = "Password", done_label = "Connect", max_len = 63,
-          hint = "The password of “" .. nw.ssid .. "”. It is saved on this Kobo.",
-          validate = function(t) if #t < 8 then return "Wi-Fi passwords have at least 8 characters" end end,
+        ui.ask_text{ title = nw.ssid, mask = true, placeholder = tr("Password"), done_label = tr("Connect"), max_len = 63,
+          hint = trf("The password of “%s”. It is saved on this Kobo.", nw.ssid),
+          validate = function(t) if #t < 8 then return tr("Wi-Fi passwords have at least 8 characters") end end,
           on_done = join }
       else
         join(nil)
@@ -376,8 +368,8 @@ local function wifi_page_inner()
   end
   local connected = st.state == "connected"
   updates_page_rows(v, list_y + list_h + 10)
-  nav(v, connected and "Next" or "Skip", function() page = 7; show() end, true,
-      { label = "Scan again", fn = function() gx.wifi.scan(); ui.toast("Looking for networks…", 1500) end })
+  nav(v, connected and tr("Next") or tr("Skip"), function() page = 7; show() end, true,
+      { label = tr("Scan again"), fn = function() gx.wifi.scan(); ui.toast(tr("Looking for networks…"), 1500) end })
   if st.enabled then gx.wifi.scan() end
   return v
 end
@@ -394,25 +386,24 @@ end
 local function ready_page()
   local online = gx.wifi.status().state == "connected"
   local lines = {
-    "Name: " .. (display ~= "" and display or name) .. "  (folder /home/" .. name .. ")",
-    "Lock: " .. (lock_kind == "pin" and "PIN" or lock_kind == "password" and "Password" or "none"),
-    "Home folder: " .. (encrypt and "encrypted after you tap Start (a few seconds)" or "not encrypted"),
-    "Wi-Fi: " .. (online and "connected" or "not connected yet"),
+    trf("Name: %s  (folder /home/%s)", (display ~= "" and display or name), name),
+    trf("Lock: %s", (lock_kind == "pin" and "PIN" or lock_kind == "password" and tr("Password") or "none")),
+    trf("Home folder: %s", (encrypt and tr("encrypted after you tap Start (a few seconds)") or tr("not encrypted"))),
+    trf("Wi-Fi: %s", (online and "connected" or tr("not connected yet"))),
   }
-  local v = frame("Ready",
-    "Copy books into the Books folder from a computer (USB cable or FTP), or open the App Store for apps like the Browser, " ..
-    "a dictionary, games or Hardcover.\n\nPress the power button briefly to let the reader sleep; hold it to switch it off.")
+  local v = frame(tr("Ready"),
+    tr("Copy books into the Books folder from a computer (USB cable or FTP), or open the App Store for apps like the Browser, a dictionary, games or Hardcover.\n\nPress the power button briefly to let the reader sleep; hold it to switch it off."))
   local L = ui.class(ui.View)
   local l = v:add(L{ x = M, y = 640, w = W - 2 * M, h = 300 })
   function L:draw_self()
     S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
     for i, t in ipairs(lines) do S.text_ellipsis(self.x, self.y + (i - 1) * 60, t, ui.font(28, true), self.w) end
   end
-  nav(v, "Start", function()
+  nav(v, tr("Start"), function()
     local ok, err = gx.users.setup{ name = name, display = display ~= "" and display or name, lock = lock_kind,
                                     secret = secret or "", encrypt = encrypt }
     if not ok then
-      ui.dialog{ title = "Could not finish", text = tostring(err), buttons = { { label = "OK" } } }
+      ui.dialog{ title = tr("Could not finish"), text = tostring(err), buttons = { { label = tr("OK") } } }
       return
     end
     secret = nil
@@ -438,8 +429,8 @@ ui.run{
     if page == 6 and root and root.refresh_wifi then
       local st = gx.wifi.status()
       if pending_ssid and (st.state == "connected" or st.state == "failed") then
-        if st.state == "connected" then ui.toast("Connected to " .. (st.ssid or "Wi-Fi"), 2000); show(); pending_ssid = nil; return
-        else ui.toast("Could not connect: " .. (st.error or "?"), 3500) end
+        if st.state == "connected" then ui.toast(trf("Connected to %s", (st.ssid or "Wi-Fi")), 2000); show(); pending_ssid = nil; return
+        else ui.toast(trf("Could not connect: %s", (st.error or "?")), 3500) end
         pending_ssid = nil
       end
       root.refresh_wifi()

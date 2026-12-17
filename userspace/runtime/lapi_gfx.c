@@ -11,6 +11,7 @@
 #include <glyphex/users.h>
 #include <glyphex/screens.h>
 #include <glyphex/ttf.h>
+#include <glyphex/shape.h>
 #include <glyphex/zip.h>
 #include <glyphex/packages.h>
 #include <glyphex/books.h>
@@ -25,6 +26,8 @@
 
 #define FONT_MT  "gx.font"
 #define IMAGE_MT "gx.image"
+
+static int mx(lua_State *L, int x, int w);
 
 static bool may_draw(lua_State *L)
 {
@@ -235,6 +238,7 @@ int lapi_push_image(lua_State *L, struct gfx_image *img)
     return 1;
 }
 
+static struct gfx_image *clone(const struct gfx_image *src);
 static int i_gc(lua_State *L)
 {
     struct limage *li = luaL_checkudata(L, 1, IMAGE_MT);
@@ -306,6 +310,19 @@ static int i_rotate(lua_State *L)
     return lapi_push_image(L, img);
 }
 
+/* img:flip() -> new image, left and right swapped (arrows in right-to-left languages) */
+static int i_flip(lua_State *L)
+{
+    struct gfx_image *img = clone(check_image(L, 1));
+    if (!img) return luaL_error(L, "out of memory");
+    for (int y = 0; y < img->h; y++)
+        for (int a = y * img->w, b = a + img->w - 1; a < b; a++, b--) {
+            uint8_t t = img->gray[a]; img->gray[a] = img->gray[b]; img->gray[b] = t;
+            if (img->alpha) { t = img->alpha[a]; img->alpha[a] = img->alpha[b]; img->alpha[b] = t; }
+        }
+    return lapi_push_image(L, img);
+}
+
 /* img:bounds([threshold=230]) -> x, y, w, h of the content (pixels darker
  * than threshold), ignoring isolated specks; nil for a blank image. */
 static int i_bounds(lua_State *L)
@@ -364,7 +381,7 @@ static int i_save(lua_State *L)
 /* gx.screen.capture(x, y, w, h) -> image of what is on screen */
 static int s_capture(lua_State *L)
 {
-    int x = IARG(1), y = IARG(2), w = IARG(3), h = IARG(4);
+    int x = mx(L, IARG(1), IARG(3)), y = IARG(2), w = IARG(3), h = IARG(4);
     if (w <= 0 || h <= 0 || w > 2000 || h > 2000) return luaL_error(L, "bad size");
     struct gfx_image *img = calloc(1, sizeof(*img));
     if (img) img->gray = malloc((size_t)w * h);
@@ -379,7 +396,7 @@ static int s_capture(lua_State *L)
 static int s_save(lua_State *L)
 {
     const char *path = luaL_checkstring(L, 1);
-    int x = IARG(2), y = IARG(3), w = IARG(4), h = IARG(5);
+    int x = mx(L, IARG(2), IARG(4)), y = IARG(3), w = IARG(4), h = IARG(5);
     if (w <= 0 || h <= 0 || w > 2000 || h > 2000) return luaL_error(L, "bad size");
     uint8_t *g = malloc((size_t)w * h);
     if (!g) return luaL_error(L, "out of memory");
@@ -424,7 +441,7 @@ static int i_cover(lua_State *L)
 
 static const luaL_Reg image_methods[] = {
     { "width", i_width }, { "height", i_height }, { "scale", i_scale }, { "fit", i_fit }, { "crop", i_crop },
-    { "bounds", i_bounds }, { "invert", i_invert }, { "save", i_save }, { "rotate", i_rotate },
+    { "bounds", i_bounds }, { "invert", i_invert }, { "save", i_save }, { "rotate", i_rotate }, { "flip", i_flip },
     { "fade", i_fade }, { "cover", i_cover }, { NULL, NULL },
 };
 
@@ -484,6 +501,48 @@ static int img_cover(lua_State *L)
 
 /* ------------------------------------------------------------ screen */
 
+/* Right-to-left languages: the screen is mirrored. A package keeps its
+ * coordinates as for English (x = 0 is where a line begins); here every
+ * rectangle, text and picture goes to the mirrored place, while letters and
+ * pictures themselves stay as they are. Mode 2 only moves (a board or a
+ * keyboard inside a mirrored screen, gx.screen.set_mirror). */
+static int mx(lua_State *L, int x, int w)
+{
+    struct gx_proc *p = proc_of(L);
+    return !p || !p->mirror ? x : p->mirror == 1 ? fb_width() - x - w : x + p->mirror_dx;
+}
+static bool mirrored(lua_State *L) { struct gx_proc *p = proc_of(L); return p && p->mirror == 1; }
+
+/* Text of a mirrored screen that starts with a Latin word but has Arabic or
+ * Hebrew in it reads from the right; lone arrows point the other way. */
+static const char *rtl_text(lua_State *L, const char *s, size_t *n, char *buf, size_t bn)
+{
+    if (!mirrored(L)) return s;
+    if (*n == 3 && (!memcmp(s, "\xE2\x80\xB9", 3) || !memcmp(s, "\xE2\x80\xBA", 3))) return s[2] == '\xB9' ? "\xE2\x80\xBA" : "\xE2\x80\xB9";
+    if (*n + 4 > bn || !shape_has_rtl(s, *n) || shape_is_rtl(s, *n)) return s;
+    memcpy(buf, "\xE2\x80\x8F", 3);
+    memcpy(buf + 3, s, *n + 1);
+    *n += 3;
+    return buf;
+}
+
+/* gx.screen.set_mono(on) -> previous: text without gray edges (built-in UI
+ * font), so what is drawn can be shown with the fast two-level waveforms */
+static int s_set_mono(lua_State *L) { lua_pushboolean(L, gfx_set_mono(lua_toboolean(L, 1))); return 1; }
+
+/* gx.screen.set_mirror([mode], [dx]) -> previous mode, dx
+ * mode: true = mirrored (the language's default), false = left to right,
+ * a number = moved by that many pixels. Without arguments: only read it. */
+static int s_set_mirror(lua_State *L)
+{
+    struct gx_proc *p = proc_of(L);
+    int old = p->mirror, odx = p->mirror_dx;
+    if (lua_isboolean(L, 1)) { p->mirror = lua_toboolean(L, 1) ? 1 : 0; p->mirror_dx = 0; }
+    else if (lua_isnumber(L, 1)) { p->mirror = 2; p->mirror_dx = (int)lua_tointeger(L, 1); }
+    if (old == 2) lua_pushinteger(L, odx); else lua_pushboolean(L, old);
+    return 1;
+}
+
 #define DRAW_GUARD() do { if (!may_draw(L)) { lua_pushboolean(L, 0); return 1; } } while (0)
 
 static int s_width(lua_State *L) { lua_pushinteger(L, fb_width()); return 1; }
@@ -493,14 +552,14 @@ static int s_clear(lua_State *L) { DRAW_GUARD(); fb_clear((uint8_t)gray_arg(L, 1
 static int s_fill(lua_State *L)
 {
     DRAW_GUARD();
-    fb_fill_rect(IARG(1), IARG(2), IARG(3), IARG(4), (uint8_t)gray_arg(L, 5, 0));
+    fb_fill_rect(mx(L, IARG(1), IARG(3)), IARG(2), IARG(3), IARG(4), (uint8_t)gray_arg(L, 5, 0));
     lua_pushboolean(L, 1);
     return 1;
 }
 static int s_invert(lua_State *L)
 {
     DRAW_GUARD();
-    fb_invert_rect(IARG(1), IARG(2), IARG(3), IARG(4));
+    fb_invert_rect(mx(L, IARG(1), IARG(3)), IARG(2), IARG(3), IARG(4));
     lua_pushboolean(L, 1);
     return 1;
 }
@@ -515,21 +574,21 @@ static int s_set_invert(lua_State *L)
 static int s_rect(lua_State *L)
 {
     DRAW_GUARD();
-    fb_rect(IARG(1), IARG(2), IARG(3), IARG(4), (int)luaL_optinteger(L, 5, 1), (uint8_t)gray_arg(L, 6, 0));
+    fb_rect(mx(L, IARG(1), IARG(3)), IARG(2), IARG(3), IARG(4), (int)luaL_optinteger(L, 5, 1), (uint8_t)gray_arg(L, 6, 0));
     lua_pushboolean(L, 1);
     return 1;
 }
 static int s_rrect(lua_State *L)
 {
     DRAW_GUARD();
-    gfx_fill_rrect(IARG(1), IARG(2), IARG(3), IARG(4), IARG(5), (uint8_t)gray_arg(L, 6, 0));
+    gfx_fill_rrect(mx(L, IARG(1), IARG(3)), IARG(2), IARG(3), IARG(4), IARG(5), (uint8_t)gray_arg(L, 6, 0));
     lua_pushboolean(L, 1);
     return 1;
 }
 static int s_rrect_outline(lua_State *L)
 {
     DRAW_GUARD();
-    gfx_rrect(IARG(1), IARG(2), IARG(3), IARG(4), IARG(5), (int)luaL_optinteger(L, 6, 1),
+    gfx_rrect(mx(L, IARG(1), IARG(3)), IARG(2), IARG(3), IARG(4), IARG(5), (int)luaL_optinteger(L, 6, 1),
               (uint8_t)gray_arg(L, 7, 0));
     lua_pushboolean(L, 1);
     return 1;
@@ -537,7 +596,7 @@ static int s_rrect_outline(lua_State *L)
 static int s_line(lua_State *L)
 {
     DRAW_GUARD();
-    gfx_line(IARG(1), IARG(2), IARG(3), IARG(4), (int)luaL_optinteger(L, 5, 1), (uint8_t)gray_arg(L, 6, 0));
+    gfx_line(mx(L, IARG(1), 1), IARG(2), mx(L, IARG(3), 1), IARG(4), (int)luaL_optinteger(L, 5, 1), (uint8_t)gray_arg(L, 6, 0));
     lua_pushboolean(L, 1);
     return 1;
 }
@@ -545,56 +604,71 @@ static int s_circle(lua_State *L)
 {
     DRAW_GUARD();
     int t = (int)luaL_optinteger(L, 5, 0);
-    if (t > 0) fb_circle(IARG(1), IARG(2), IARG(3), t, (uint8_t)gray_arg(L, 4, 0));
-    else fb_fill_circle(IARG(1), IARG(2), IARG(3), (uint8_t)gray_arg(L, 4, 0));
+    if (t > 0) fb_circle(mx(L, IARG(1), 1), IARG(2), IARG(3), t, (uint8_t)gray_arg(L, 4, 0));
+    else fb_fill_circle(mx(L, IARG(1), 1), IARG(2), IARG(3), (uint8_t)gray_arg(L, 4, 0));
     lua_pushboolean(L, 1);
     return 1;
 }
 static int s_triangle(lua_State *L)
 {
     DRAW_GUARD();
-    gfx_fill_triangle(IARG(1), IARG(2), IARG(3), IARG(4), IARG(5), IARG(6), (uint8_t)gray_arg(L, 7, 0));
+    gfx_fill_triangle(mx(L, IARG(1), 1), IARG(2), mx(L, IARG(3), 1), IARG(4), mx(L, IARG(5), 1), IARG(6), (uint8_t)gray_arg(L, 7, 0));
     lua_pushboolean(L, 1);
     return 1;
 }
 static int s_text(lua_State *L)
 {
     size_t n;
+    char buf[600];
     const char *s = luaL_checklstring(L, 3, &n);
     const struct gxfont *f = check_font(L, 4);
     if (!may_draw(L)) { lua_pushinteger(L, gxf_width(f, s, n)); return 1; }
+    s = rtl_text(L, s, &n, buf, sizeof(buf));
+    float x = (float)luaL_checknumber(L, 1);
+    if (mirrored(L)) x = (float)fb_width() - x - (float)gxf_width(f, s, n);
+    else x += (float)mx(L, 0, 0);
     if (f->tf) {                       /* fractional x for justified text */
-        lua_pushinteger(L, (lua_Integer)ttf_draw(f->tf, (float)luaL_checknumber(L, 1), IARG(2), s, n,
-                                                 (uint8_t)gray_arg(L, 5, 0)));
+        lua_pushinteger(L, (lua_Integer)ttf_draw(f->tf, x, IARG(2), s, n, (uint8_t)gray_arg(L, 5, 0)));
         return 1;
     }
-    lua_pushinteger(L, gxf_text(f, IARG(1), IARG(2), s, n, (uint8_t)gray_arg(L, 5, 0)));
+    lua_pushinteger(L, gxf_text(f, (int)x, IARG(2), s, n, (uint8_t)gray_arg(L, 5, 0)));
     return 1;
 }
 static int s_text_ellipsis(lua_State *L)
 {
-    const char *s = luaL_checkstring(L, 3);
+    size_t n;
+    char buf[600];
+    const char *s = luaL_checklstring(L, 3, &n);
     const struct gxfont *f = check_font(L, 4);
     int maxw = IARG(5);
-    if (!may_draw(L)) { lua_pushinteger(L, MIN(gxf_width(f, s, strlen(s)), maxw)); return 1; }
-    lua_pushinteger(L, gxf_text_ellipsis(f, IARG(1), IARG(2), s, maxw, (uint8_t)gray_arg(L, 6, 0)));
+    if (!may_draw(L)) { lua_pushinteger(L, MIN(gxf_width(f, s, n), maxw)); return 1; }
+    s = rtl_text(L, s, &n, buf, sizeof(buf));
+    int x = mx(L, IARG(1), 0);
+    if (mirrored(L)) x = x - MIN(gxf_width(f, s, n), maxw);
+    lua_pushinteger(L, gxf_text_ellipsis(f, x, IARG(2), s, maxw, (uint8_t)gray_arg(L, 6, 0)));
     return 1;
 }
 static int s_text_wrap(lua_State *L)
 {
-    const char *s = luaL_checkstring(L, 3);
+    size_t n;
+    const char *s = luaL_checklstring(L, 3, &n);
     const struct gxfont *f = check_font(L, 4);
     bool draw = may_draw(L);
-    lua_pushinteger(L, gxf_text_wrap(f, IARG(1), IARG(2), s, IARG(5), (int)luaL_optinteger(L, 6, 1000),
-                                     (int)luaL_optinteger(L, 7, 0), (uint8_t)gray_arg(L, 8, 0), draw));
+    int w = IARG(5);
+    char *buf = NULL;
+    if (mirrored(L) && shape_has_rtl(s, n) && !shape_is_rtl(s, n) && (buf = malloc(n + 4)) != NULL) s = rtl_text(L, s, &n, buf, n + 4);
+    lua_pushinteger(L, gxf_text_wrap_align(f, mx(L, IARG(1), w), IARG(2), s, w, (int)luaL_optinteger(L, 6, 1000),
+                                           (int)luaL_optinteger(L, 7, 0), (uint8_t)gray_arg(L, 8, 0), draw, mirrored(L)));
+    free(buf);
     return 1;
 }
 static int s_image(lua_State *L)
 {
     struct gfx_image *img = check_image(L, 1);
     DRAW_GUARD();
-    if (lua_isnoneornil(L, 4)) gfx_image_draw(img, IARG(2), IARG(3));
-    else gfx_image_draw_tinted(img, IARG(2), IARG(3), (uint8_t)gray_arg(L, 4, 0));
+    int x = mx(L, IARG(2), img->w);
+    if (lua_isnoneornil(L, 4)) gfx_image_draw(img, x, IARG(3));
+    else gfx_image_draw_tinted(img, x, IARG(3), (uint8_t)gray_arg(L, 4, 0));
     lua_pushboolean(L, 1);
     return 1;
 }
@@ -606,7 +680,7 @@ static int s_image_round(lua_State *L)
 {
     struct gfx_image *img = check_image(L, 1);
     DRAW_GUARD();
-    int x = IARG(2), y = IARG(3), d = IARG(4), ring = (int)luaL_optinteger(L, 5, 0);
+    int d = IARG(4), x = mx(L, IARG(2), d), y = IARG(3), ring = (int)luaL_optinteger(L, 5, 0);
     users_avatar_draw(img, x + d / 2, y + d / 2, d / 2, ring);
     lua_pushboolean(L, 1);
     return 1;
@@ -662,7 +736,7 @@ static int s_viewport(lua_State *L)
     return 4;
 }
 static int s_foreground(lua_State *L) { lua_pushboolean(L, proc_is_foreground(proc_of(L))); return 1; }
-static int s_peek(lua_State *L) { lua_pushinteger(L, fb_peek(IARG(1), IARG(2))); return 1; }
+static int s_peek(lua_State *L) { lua_pushinteger(L, fb_peek(mx(L, IARG(1), 1), IARG(2))); return 1; }
 
 static const luaL_Reg screen_funcs[] = {
     { "width", s_width }, { "height", s_height }, { "clear", s_clear }, { "fill", s_fill },
@@ -670,7 +744,7 @@ static const luaL_Reg screen_funcs[] = {
     { "circle", s_circle }, { "triangle", s_triangle }, { "text", s_text },
     { "text_ellipsis", s_text_ellipsis }, { "text_wrap", s_text_wrap }, { "image", s_image },
     { "refresh", s_refresh }, { "refresh_sync", s_refresh_sync }, { "foreground", s_foreground }, { "image_round", s_image_round },
-    { "set_viewport", s_set_viewport }, { "viewport", s_viewport },
+    { "set_viewport", s_set_viewport }, { "set_mirror", s_set_mirror }, { "set_mono", s_set_mono }, { "viewport", s_viewport },
     { "peek", s_peek }, { "capture", s_capture }, { "save", s_save }, { NULL, NULL },
 };
 

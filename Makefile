@@ -29,7 +29,7 @@ TARGET  := $(BUILD)/glyphex
 CPUFLAGS := -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -mthumb -mno-unaligned-access
 INCLUDES := -Iinclude -Ikernel/freertos/include -Ikernel/freertos/portable/GCC/ARM_CA9 -I$(BUILD)/gen \
             -Ithird_party/lua -Ithird_party/stb -Iuserspace/net/port -Ithird_party/lwip/include -Ithird_party/libwebp \
-            -Ithird_party/mbedtls/include
+            -Ithird_party/mbedtls/include -Ithird_party/harfbuzz -Ithird_party/sheenbidi/Headers
 CFLAGS   := $(CPUFLAGS) -std=gnu11 -O2 -g3 -ffunction-sections -fdata-sections \
             -fno-common -fno-strict-aliasing -Wall -Wextra -Wno-unused-parameter \
             -Wno-missing-field-initializers -Wshadow=local $(INCLUDES) $(EXTRA_CFLAGS) -MMD -MP \
@@ -56,11 +56,12 @@ C_SRC   := $(FREERTOS_SRC) \
            $(LWIP_SRC) \
            $(wildcard third_party/libwebp/src/dec/*.c third_party/libwebp/src/dsp/*.c third_party/libwebp/src/utils/*.c) \
            $(wildcard third_party/mbedtls/library/*.c) \
+           third_party/sheenbidi/Source/SheenBidi.c \
            $(BUILD)/gen/buildinfo.c $(BUILD)/gen/font_data.c
 ASM_SRC := boot/start.S boot/vectors.S kernel/arch/suspend_low.S $(FREERTOS_ASM)
 
 KOBJS := $(patsubst %.c,$(BUILD)/obj/%.o,$(C_SRC:$(BUILD)/%=%)) \
-         $(patsubst %.S,$(BUILD)/obj/%.o,$(ASM_SRC:$(BUILD)/%=%))
+         $(patsubst %.S,$(BUILD)/obj/%.o,$(ASM_SRC:$(BUILD)/%=%)) $(BUILD)/obj/third_party/harfbuzz/harfbuzz.o
 OBJS := $(KOBJS) $(BUILD)/obj/gen/ksyms.o
 
 # ---- native libraries
@@ -104,6 +105,16 @@ $(BUILD)/obj/gen/%.o: $(BUILD)/gen/%.c
 $(BUILD)/obj/third_party/%.o: third_party/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -w -DLUA_COMPAT_MATHLIB=0 -c $< -o $@
+
+# HarfBuzz (text shaping) is one C++ file without exceptions, RTTI or the
+# C++ library; its small configuration shapes every script we have fonts for.
+$(BUILD)/obj/third_party/harfbuzz/harfbuzz.o: third_party/harfbuzz/harfbuzz.cc
+	@mkdir -p $(dir $@)
+	$(CROSS)g++ $(CPUFLAGS) -std=c++17 -Os -g -w -DHB_TINY -fno-exceptions -fno-rtti -fno-threadsafe-statics \
+	    -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -fno-common -MMD -MP -c $< -o $@
+
+$(BUILD)/obj/third_party/sheenbidi/Source/SheenBidi.o: CFLAGS += -DSB_CONFIG_UNITY -DSB_CONFIG_DISABLE_SCRATCH_MEMORY \
+    -DNDEBUG -Ithird_party/sheenbidi/Source
 
 $(BUILD)/obj/%.o: %.c
 	@mkdir -p $(dir $@)

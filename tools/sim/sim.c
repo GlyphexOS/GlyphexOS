@@ -587,6 +587,7 @@ int main(int argc, char **argv)
     hwstatus_set(hwstatus_add("Display"), HW_OK, "EPDC v3.0, 8 waveform modes OK");
     hwstatus_set(hwstatus_add("Wi-Fi"), HW_OK, "SDIO 024c:f179 Realtek, powered off");
     { void users_init(void); users_init(); }
+    { extern void i18n_load_system(void); i18n_load_system(); }
     packages_scan();
     settings_listen(sim_setting_changed);
     wifi_init();

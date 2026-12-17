@@ -229,8 +229,8 @@ local function load_catalog(quiet)
   end
   merge()
   if not gx.net.online() then
-    load_error = #catalog == 0 and "Connect to Wi-Fi to see the apps (Settings > Wi-Fi & FTP)." or nil
-    if not quiet and #catalog > 0 then ui.toast("Offline: showing the apps from last time", 2500) end
+    load_error = #catalog == 0 and tr("Connect to Wi-Fi to see the apps (Settings > Wi-Fi & FTP).") or nil
+    if not quiet and #catalog > 0 then ui.toast(tr("Offline: showing the apps from last time"), 2500) end
     refresh_list()
     return
   end
@@ -248,12 +248,12 @@ local function load_catalog(quiet)
           r.error = (r.apps == 0) and "No apps in its index.ini" or nil
           if r.apps > 0 then gx.fs.write(DATA .. "/index-" .. key_of(r.url) .. ".ini", st.body) end
         else
-          r.error = st.error or "not reachable"
+          r.error = st.error or tr("not reachable")
         end
         if pending == 0 then
           loading = false
           merge()
-          if #catalog == 0 then load_error = "Could not load the apps: " .. (repos[1].error or "?")
+          if #catalog == 0 then load_error = trf("Could not load the apps: %s", (repos[1].error or "?"))
           elseif not quiet then
             for _, x in ipairs(repos) do if x.enabled and x.error then ui.toast(x.name .. ": " .. x.error, 3000) break end end
           end
@@ -301,9 +301,9 @@ local function finish_install(a, ok, err)
   if ok then
     gx.packages.rescan()
     for key in pairs(icon_cache) do if key:find(a.id, 1, true) == 1 then icon_cache[key] = nil end end
-    ui.toast(a.name .. " is installed", 2500)
+    ui.toast(trf("%s is installed", a.name), 2500)
   else
-    ui.dialog{ title = "Could not install " .. a.name, text = tostring(err), buttons = { { label = "OK" } } }
+    ui.dialog{ title = trf("Could not install %s", a.name), text = tostring(err), buttons = { { label = tr("OK") } } }
   end
   if root and ui.screen_depth() == 0 then show_tab(tab, "keep") end
 end
@@ -311,10 +311,9 @@ end
 local install
 local function confirm_source(a, go)
   if a.repo.official or a.repo.trusted_once then return go() end
-  ui.dialog{ title = "Install from “" .. a.repo.name .. "”?",
-    text = a.name .. " comes from a source you added (" .. a.repo.url .. "), not from GlyphexOS. Apps run with the " ..
-           "same rights as the built-in ones: only install apps from people you trust.",
-    buttons = { { label = "Cancel" }, { label = "Install", on_tap = function() a.repo.trusted_once = true; go() end } } }
+  ui.dialog{ title = trf("Install from “%s”?", a.repo.name),
+    text = trf("%s comes from a source you added (%s), not from GlyphexOS. Apps run with the same rights as the built-in ones: only install apps from people you trust.", a.name, a.repo.url),
+    buttons = { { label = tr("Cancel") }, { label = tr("Install"), on_tap = function() a.repo.trusted_once = true; go() end } } }
 end
 
 install = function(a, on_done)
@@ -322,11 +321,9 @@ install = function(a, on_done)
     return confirm_source(a, function() install(a, on_done) end)
   end
   if installing[a.id] then return end
-  if not gx.net.online() then ui.toast("Connect to Wi-Fi first", 2500) return end
+  if not gx.net.online() then ui.toast(tr("Connect to Wi-Fi first"), 2500) return end
   if a.api > API or (a.min_system and a.min_system ~= "" and gx.update.compare(gx.version, a.min_system) < 0) then
-    ui.dialog{ title = a.name, text = "This version of " .. a.name .. " needs GlyphexOS " ..
-               ((a.min_system and a.min_system ~= "") and a.min_system or ("with API level " .. a.api)) ..
-               " or newer. Update GlyphexOS first (Updates tab).", buttons = { { label = "OK" } } }
+    ui.dialog{ title = a.name, text = trf("This version of %s needs GlyphexOS %s or newer. Update GlyphexOS first (Updates tab).", a.name, ((a.min_system and a.min_system ~= "") and a.min_system or (trf("with API level %s", a.api)))), buttons = { { label = tr("OK") } } }
     return
   end
   -- apps it needs (requires = id, id): installed first
@@ -334,7 +331,7 @@ install = function(a, on_done)
   for id in (a.requires or ""):gmatch("[^,%s]+") do
     local dep = by_id[id]
     if not inst[id] and dep and not installing[id] then
-      ui.toast(a.name .. " needs " .. dep.name .. ": installing it too", 2500)
+      ui.toast(trf("%s needs %s: installing it too", a.name, dep.name), 2500)
       install(dep)
     end
   end
@@ -345,8 +342,8 @@ install = function(a, on_done)
       save_origin(a.id, a.repo.url)
       -- an update: say what is new (the notification stays in the list)
       if was and not was.system and gx.notify and gx.notify.send then
-        gx.notify.send{ title = a.name .. " was updated to " .. a.version,
-                        body = (a.changes and a.changes ~= "") and a.changes or ("From version " .. was.version .. "."),
+        gx.notify.send{ title = trf("%s was updated to %s", a.name, a.version),
+                        body = (a.changes and a.changes ~= "") and a.changes or (trf("From version %s.", was.version)),
                         action = "app:" .. a.id }
       end
     end
@@ -374,19 +371,18 @@ local function progress_text(a)
 end
 
 local function remove(p)
-  ui.dialog{ title = "Remove " .. p.name .. "?",
-    text = "The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you " ..
-           "install it again, or delete it too.",
+  ui.dialog{ title = trf("Remove %s?", p.name),
+    text = tr("The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you install it again, or delete it too."),
     buttons = {
-      { label = "Cancel" },
-      { label = "Delete all", on_tap = function()
+      { label = tr("Cancel") },
+      { label = tr("Delete all"), on_tap = function()
           local ok, err = gx.packages.uninstall(p.id, true)
-          if ok then ui.toast(p.name .. " and its data were removed", 2500) else ui.toast(tostring(err), 3000) end
+          if ok then ui.toast(trf("%s and its data were removed", p.name), 2500) else ui.toast(tostring(err), 3000) end
           ui.pop_screen(); show_tab(tab)
         end },
-      { label = "Remove app", on_tap = function()
+      { label = tr("Remove app"), on_tap = function()
           local ok, err = gx.packages.uninstall(p.id, false)
-          if ok then ui.toast(p.name .. " was removed", 2500) else ui.toast(tostring(err), 3000) end
+          if ok then ui.toast(trf("%s was removed", p.name), 2500) else ui.toast(tostring(err), 3000) end
           ui.pop_screen(); show_tab(tab)
         end },
     } }
@@ -407,16 +403,16 @@ local function app_page(a, p)
     local x = M + 200
     S.text_ellipsis(x, self.y + 40, name, ui.font(40, true), W - x - M)
     local by = (a and a.author) or (p and p.author) or ""
-    if by ~= "" then S.text_ellipsis(x, self.y + 100, "by " .. by, ui.font(26), W - x - M, ui.DARK) end
+    if by ~= "" then S.text_ellipsis(x, self.y + 100, trf("by %s", by), ui.font(26), W - x - M, ui.DARK) end
     local facts = {}
     if a then facts[#facts + 1] = a.category end
     local v = (p and p.version) or (a and a.version)
     if p and a and newer(a.version, p.version) then v = p.version .. " → " .. a.version end
-    if v then facts[#facts + 1] = "Version " .. v end
+    if v then facts[#facts + 1] = trf("Version %s", v) end
     local size = (a and a.size) or (p and p.size)
     if size and size > 0 then facts[#facts + 1] = ui.size_text(size) end
     if a then
-      S.text_ellipsis(x, self.y + 186, "From " .. (a.repo.official and "GlyphexOS" or ("“" .. a.repo.name .. "” (not from GlyphexOS)")),
+      S.text_ellipsis(x, self.y + 186, trf("From %s", (a.repo.official and "GlyphexOS" or (trf("“%s” (not from GlyphexOS)", a.repo.name)))),
                       ui.font(22), W - x - M, ui.DARK)
     end
     S.text_ellipsis(x, self.y + 146, table.concat(facts, "  ·  "), ui.font(24), W - x - M, ui.DARK)
@@ -427,18 +423,18 @@ local function app_page(a, p)
     if perms ~= "" then
       local lines = ui.font(28):lines(desc, W - 2 * M, 14)
       local py = fy + lines * (ui.font(28):height() + 6) + 30
-      S.text(M, py, "Uses", ui.font(24, true), ui.DARK)
+      S.text(M, py, tr("Uses"), ui.font(24, true), ui.DARK)
       S.text_wrap(M, py + 36, perms, ui.font(24), W - 2 * M, 2, 4, ui.DARK)
     end
     if a and a.changes and a.changes ~= "" then
       local lines = ui.font(28):lines(desc, W - 2 * M, 14)
       local py = fy + lines * (ui.font(28):height() + 6) + 30
       if perms ~= "" then py = py + 36 + 2 * (ui.font(24):height() + 4) + 24 end
-      S.text(M, py, "What's new in " .. a.version, ui.font(24, true), ui.DARK)
+      S.text(M, py, trf("What's new in %s", a.version), ui.font(24, true), ui.DARK)
       S.text_wrap(M, py + 36, a.changes, ui.font(24), W - 2 * M, 8, 4, ui.BLACK)
     end
     if p and p.system then
-      S.text_wrap(M, self.y + self.h - 300, "Part of GlyphexOS: it is updated with the system and cannot be removed.",
+      S.text_wrap(M, self.y + self.h - 300, tr("Part of GlyphexOS: it is updated with the system and cannot be removed."),
                   ui.font(24), W - 2 * M, 2, 4, ui.DARK)
     end
   end
@@ -449,17 +445,17 @@ local function app_page(a, p)
   p = p or (a and inst[a.id])
   local state = a and app_state(a, inst) or "open"
   local main = scr:add(ui.Button{ x = W - M - bw, y = by, w = bw, h = 110, style = "filled",
-    label = state == "get" and ("Get  ·  " .. ui.size_text(a.size)) or state == "update" and "Update" or
-            state == "installing" and "Installing…" or "Open" })
+    label = state == "get" and (trf("Get  ·  %s", ui.size_text(a.size))) or state == "update" and tr("Update") or
+            state == "installing" and tr("Installing…") or tr("Open") })
   main.on_tap = function()
     if state == "open" and p then ui.launch(p.id)
     elseif state == "get" or state == "update" then
       install(a, function(ok) if ok then ui.pop_screen(); app_page(a, installed()[a.id]) end end)
-      if installing[a.id] then main.label = "Installing…"; main:redraw("text") end
+      if installing[a.id] then main.label = tr("Installing…"); main:redraw("text") end
     end
   end
   if p and not p.system then
-    local rm = scr:add(ui.Button{ x = M, y = by, w = bw, h = 110, label = "Remove" })
+    local rm = scr:add(ui.Button{ x = M, y = by, w = bw, h = 110, label = tr("Remove") })
     rm.on_tap = function() remove(p) end
   end
   ui.push_screen(scr)
@@ -495,7 +491,7 @@ local function apps_items()
     if category == "All" or a.category == category then
       local st = app_state(a, inst)
       items[#items + 1] = { app = a, title = a.name, sub = a.category .. "  ·  " .. (a.description or ""),
-        right = st == "get" and "Get" or st == "update" and "Update" or st == "installing" and progress_text(a) or "Open",
+        right = st == "get" and tr("Get") or st == "update" and tr("Update") or st == "installing" and progress_text(a) or tr("Open"),
         filled = st == "update", state = st }
     end
   end
@@ -509,8 +505,8 @@ local function installed_items()
       local a = by_id[p.id]
       local upd = a and app_state(a) == "update"
       items[#items + 1] = { pkg = p, app = a, title = p.name,
-        sub = (p.system and "Built in" or ("Version " .. p.version)) .. (upd and ("  ·  " .. a.version .. " available") or ""),
-        right = upd and "Update" or "Open", filled = upd }
+        sub = (p.system and tr("Built in") or (trf("Version %s", p.version))) .. (upd and (trf("  ·  %s available", a.version)) or ""),
+        right = upd and tr("Update") or tr("Open"), filled = upd }
     end
   end
   table.sort(items, function(x, y) return x.title:lower() < y.title:lower() end)
@@ -526,16 +522,16 @@ local function update_items()
     if p and app_state(a, inst) == "update" then
       local needs = a.api > API or (a.min_system and a.min_system ~= "" and gx.update.compare(gx.version, a.min_system) < 0)
       items[#items + 1] = { app = a, pkg = p, title = a.name,
-        sub = p.version .. " → " .. a.version .. "  ·  " .. (needs and "needs a newer GlyphexOS" or
+        sub = p.version .. " → " .. a.version .. "  ·  " .. (needs and tr("needs a newer GlyphexOS") or
               ((a.changes and a.changes ~= "") and a.changes or ui.size_text(a.size))),
-        right = installing[a.id] and progress_text(a) or "Update", filled = true }
+        right = installing[a.id] and progress_text(a) or tr("Update"), filled = true }
     end
   end
   local u = gx.update.status()
   local sys_new = u.state == "available" or u.state == "ready"
-  items[#items + 1] = { title = "GlyphexOS " .. (sys_new and (u.latest .. " is available") or gx.version),
-                        sub = "System updates are done by GlyphexOS itself: Settings > Updates",
-                        right = "Open", filled = sys_new, sysupdate = true }
+  items[#items + 1] = { title = trf("GlyphexOS %s", (sys_new and (trf("%s is available", u.latest)) or gx.version)),
+                        sub = tr("System updates are done by GlyphexOS itself: Settings > Updates"),
+                        right = tr("Open"), filled = sys_new, sysupdate = true }
   return items
 end
 
@@ -546,80 +542,78 @@ sources_screen = function()
   local function items()
     local t = {}
     for i, r in ipairs(repos) do
-      local status = not r.enabled and "Off" or r.error and ("Not reachable: " .. r.error) or
-                     r.apps and (r.apps .. (r.apps == 1 and " app" or " apps")) or "Not loaded yet"
-      t[#t + 1] = { title = (r.official and "GlyphexOS (official)" or r.name), sub = status .. "  ·  " .. r.url,
-        right = r.enabled and "On" or "Off", repo = r, index = i,
+      local status = not r.enabled and tr("Off") or r.error and (trf("Not reachable: %s", r.error)) or
+                     r.apps and (trn("%s app", "%s apps", r.apps)) or tr("Not loaded yet")
+      t[#t + 1] = { title = (r.official and tr("GlyphexOS (official)") or r.name), sub = status .. "  ·  " .. r.url,
+        right = r.enabled and tr("On") or tr("Off"), repo = r, index = i,
         fn = function()
           local menu = {
-            { label = r.enabled and "Turn off" or "Turn on", fn = function()
+            { label = r.enabled and tr("Turn off") or tr("Turn on"), fn = function()
                 r.enabled = not r.enabled; save_repos(); merge(); scr:set_items(items()); scr:redraw("text") end },
-            { label = "Refresh", fn = function() r.apps_list = nil; load_catalog(false); ui.toast("Refreshing…", 1200) end },
+            { label = tr("Refresh"), fn = function() r.apps_list = nil; load_catalog(false); ui.toast(tr("Refreshing…"), 1200) end },
           }
           if r.info and (r.info.description or r.info.maintainer or r.info.homepage) then
-            table.insert(menu, 1, { label = "About this source", fn = function()
+            table.insert(menu, 1, { label = tr("About this source"), fn = function()
               ui.dialog{ title = r.info.name or r.name, text = (r.info.description or "") ..
-                (r.info.maintainer and ("\n\nMaintained by " .. r.info.maintainer) or "") ..
-                (r.info.homepage and ("\n" .. r.info.homepage) or ""), buttons = { { label = "Close" } } } end })
+                (r.info.maintainer and (trf("\n\nMaintained by %s", r.info.maintainer)) or "") ..
+                (r.info.homepage and ("\n" .. r.info.homepage) or ""), buttons = { { label = tr("Close") } } } end })
           end
           if not r.official then
-            menu[#menu + 1] = { label = "Remove", danger = true, fn = function()
+            menu[#menu + 1] = { label = tr("Remove"), danger = true, fn = function()
               table.remove(repos, i); save_repos(); merge(); scr:set_items(items()); scr:redraw("text")
-              ui.toast("“" .. r.name .. "” removed. Apps you installed from it stay.", 3000)
+              ui.toast(trf("“%s” removed. Apps you installed from it stay.", r.name), 3000)
             end }
           end
-          ui.menu{ title = r.official and "GlyphexOS (official)" or r.name, items = menu }
+          ui.menu{ title = r.official and tr("GlyphexOS (official)") or r.name, items = menu }
         end }
     end
     return t
   end
   local function add()
-    if not gx.net.online() then ui.toast("Connect to Wi-Fi first", 2500) return end
-    ui.ask_text{ title = "Add a source", placeholder = "https://… or owner/repository", done_label = "Add", max_len = 300,
-      hint = "The address of an app repository (the folder with its index.ini), or a GitHub repository as owner/name.",
+    if not gx.net.online() then ui.toast(tr("Connect to Wi-Fi first"), 2500) return end
+    ui.ask_text{ title = tr("Add a source"), placeholder = "https://… or owner/repository", done_label = tr("Add"), max_len = 300,
+      hint = tr("The address of an app repository (the folder with its index.ini), or a GitHub repository as owner/name."),
       on_done = function(text)
         local url = norm_url(text)
-        if not url:find("^https://") and not url:find("^file://") then ui.toast("Sources must use https://", 3000) return end
-        for _, r in ipairs(repos) do if r.url == url then ui.toast("This source is already in the list", 2500) return end end
-        ui.toast("Reading " .. url .. "index.ini…", 2000)
+        if not url:find("^https://") and not url:find("^file://") then ui.toast(tr("Sources must use https://"), 3000) return end
+        for _, r in ipairs(repos) do if r.url == url then ui.toast(tr("This source is already in the list"), 2500) return end end
+        ui.toast(trf("Reading %sindex.ini…", url), 2000)
         fetch(url .. "index.ini", { max = 2097152 }, function(st)
           if st.state ~= "done" or not st.body then
-            ui.dialog{ title = "Not an app repository", text = "Could not read " .. url .. "index.ini: " .. (st.error or "?"),
-                       buttons = { { label = "OK" } } }
+            ui.dialog{ title = tr("Not an app repository"), text = trf("Could not read %sindex.ini: %s", url, (st.error or "?")),
+                       buttons = { { label = tr("OK") } } }
             return
           end
           local r = { url = url, enabled = true }
           set_repo_index(r, st.body)
           if r.apps == 0 then
-            ui.dialog{ title = "No apps found", text = url .. "index.ini has no apps in the GlyphexOS format " ..
-                       "(docs/sdk/app-repositories.md).", buttons = { { label = "OK" } } }
+            ui.dialog{ title = tr("No apps found"), text = trf("%sindex.ini has no apps in the GlyphexOS format (docs/sdk/app-repositories.md).", url), buttons = { { label = tr("OK") } } }
             return
           end
           r.name = (r.info and r.info.name) or url:match("^%a+://([^/]+)") or url
-          ui.dialog{ title = "Add “" .. r.name .. "”?",
-            text = r.apps .. (r.apps == 1 and " app" or " apps") .. ". " .. (r.info and r.info.description or "") ..
-                   "\n\nApps from added sources are not checked by GlyphexOS. Add only sources you trust.",
-            buttons = { { label = "Cancel" }, { label = "Add", on_tap = function()
+          ui.dialog{ title = trf("Add “%s”?", r.name),
+            text = trf("%s. %s\n\nApps from added sources are not checked by GlyphexOS. Add only sources you trust.", trn("%s app", "%s apps", r.apps), (r.info and r.info.description or "")),
+            buttons = { { label = tr("Cancel") }, { label = tr("Add"), on_tap = function()
               repos[#repos + 1] = r
               gx.fs.write(DATA .. "/index-" .. key_of(url) .. ".ini", st.body)
               save_repos(); merge()
               scr:set_items(items()); scr:redraw("text")
-              ui.toast("“" .. r.name .. "” added", 2500)
+              ui.toast(trf("“%s” added", r.name), 2500)
             end } } }
         end)
       end }
   end
-  scr = ui.list_screen{ title = "Sources", subtitle = "Where apps come from", items = items(), item_h = 130,
-    actions = { { label = "Add", filled = true, fn = add } },
+  scr = ui.list_screen{ title = tr("Sources"), subtitle = tr("Where apps come from"), items = items(), item_h = 130,
+    actions = { { label = tr("Add"), filled = true, fn = add } },
     on_back = function() ui.pop_screen(); show_tab(tab, "keep") end }
 end
 
 -- ---------------------------------------------------------------- the screen
 
-local CATS = { "All", "Reading", "Internet", "Writing", "Drawing", "Pictures", "Games", "Tools" }
+local CATS = { tr("All"), tr("Reading"), tr("Internet"), tr("Writing"), tr("Drawing"), tr("Pictures"), tr("Games"), tr("Tools") }
 
 local Tabs = ui.class(ui.View)
-local NAMES = { "Apps", "Installed", "Updates" }
+local NAMES = { tr("Apps"), tr("Installed"), tr("Updates") }
 function Tabs:draw_self()
   S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
   local tw = self.w // 3
@@ -656,12 +650,12 @@ function refresh_list()
   list:set_items(current_items())
   if list.empty then
     local msg
-    if tab == 1 and #catalog == 0 then msg = loading and "Loading the apps…" or load_error or "No apps found."
-    elseif tab == 1 then msg = "No apps in “" .. category .. "”." end
+    if tab == 1 and #catalog == 0 then msg = loading and tr("Loading the apps…") or load_error or tr("No apps found.")
+    elseif tab == 1 then msg = trf("No apps in “%s”.", category) end
     list.empty.text = msg
     list.empty.hidden = not msg or #list.items > 0
   end
-  header.subtitle = loading and "Loading…" or (#catalog > 0 and (#catalog .. " apps") or nil)
+  header.subtitle = loading and tr("Loading…") or (#catalog > 0 and (trf("%s apps", #catalog)) or nil)
   if root and ui.app.root == root then root:draw(); ui.request_refresh("text") end
 end
 
@@ -669,8 +663,8 @@ function show_tab(i, kind)
   tab = i
   local CAT_H = tab == 1 and 84 or 0
   root = ui.View{ x = 0, y = 0, w = W, h = H, bg = ui.WHITE }
-  header = root:add(ui.Header{ title = "App Store", back = false,
-    actions = { { label = "Sources", fn = function() sources_screen() end },
+  header = root:add(ui.Header{ title = tr("App Store"), back = false,
+    actions = { { label = tr("Sources"), fn = function() sources_screen() end },
                 { icon = "refresh", fn = function() load_catalog() end } } })
   tabs = root:add(Tabs{ x = 0, y = 112, w = W, h = 76 })
   local top = 112 + 76

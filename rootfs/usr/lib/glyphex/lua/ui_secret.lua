@@ -13,73 +13,110 @@ lock screen; a password gets the on-screen keyboard with the text hidden
 local ui = package.loaded.ui
 local S = gx.screen
 
+--[[ The PIN pad works like the lock screen's: it answers when the finger goes
+down, and everything that changes while typing (the dots, the OK button) is
+pure black and white, so each digit needs only the fastest waveform (~120 ms)
+on a small area. ]]
+local LABELS = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "del", "0", "ok" }
+local R, GX, GY = 78, 230, 178
+
 local function pin_screen(o, step, first)
   local W, H = ui.W, ui.H
   local scr = ui.View{ x = 0, y = 0, w = W, h = H, bg = ui.WHITE }
-  local text, msg, bad = "", o.hint or "4 to 12 digits", false
-  if step == 2 then msg = "Enter it once more" end
-  scr:add(ui.Header{ title = step == 2 and "Confirm" or (o.title or "PIN"), back = function()
+  local usual = step == 2 and tr("Enter it once more") or (o.hint or tr("4 to 12 digits"))
+  local text, msg, bad = "", usual, false
+  scr:add(ui.Header{ title = step == 2 and tr("Confirm") or (o.title or tr("PIN")), back = function()
     ui.pop_screen(); if o.on_cancel then o.on_cancel() end end })
   local Pad = ui.class(ui.View)
-  local pad = Pad{ x = 0, y = 112, w = W, h = H - 112 }
-  local LABELS = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "del", "0", "ok" }
-  function Pad:draw_self(pressed)
-    S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
-    local y = self.y + 40
-    local f = ui.font(32, bad)
-    S.text((W - f:width(msg)) // 2, y, msg, f, bad and ui.BLACK or ui.DARK)
-    local n = math.max(4, #text)
-    local gap = 52
+  local pad = Pad{ x = 0, y = 112, w = W, h = H - 112, no_mirror = true }
+  local top = pad.y + (pad.h - (4 * GY + 260)) // 2
+  local y_msg, y_dots, y_pad = top, top + 90, top + 260
+
+  local function center(i) return W // 2 + ((i - 1) % 3 - 1) * GX, y_pad + R + ((i - 1) // 3) * GY end
+  local function draw_msg()
+    S.fill(40, y_msg - 6, W - 80, 60, ui.WHITE)
+    local f = ui.font(28, bad)
+    S.text_ellipsis(40 + math.max(0, (W - 80 - f:width(msg)) // 2), y_msg, msg, f, W - 80, bad and ui.BLACK or ui.DARK)
+  end
+  local function draw_dots()
+    S.fill(40, y_dots, W - 80, 60, ui.WHITE)
+    local n, gap = math.max(4, #text), 68
     local x0 = W // 2 - (n - 1) * gap // 2
     for i = 1, n do
-      if i <= #text then S.circle(x0 + (i - 1) * gap, y + 110, 16, ui.BLACK) else S.circle(x0 + (i - 1) * gap, y + 110, 16, ui.BLACK, 3) end
-    end
-    self.keys = {}
-    local r, gx_, gy, y0 = 80, 230, 186, y + 300
-    for i, l in ipairs(LABELS) do
-      local cx, cy = W // 2 + ((i - 1) % 3 - 1) * gx_, y0 + ((i - 1) // 3) * gy
-      local ok = l == "ok"
-      local on = pressed == i or (ok and #text >= 4)
-      S.circle(cx, cy, r, on and ui.BLACK or ui.WHITE)
-      S.circle(cx, cy, r, (ok and #text < 4) and ui.LIGHT or ui.BLACK, 4)
-      local g = on and ui.WHITE or ((ok and #text < 4) and ui.LIGHT or ui.BLACK)
-      local lab = l == "del" and "⌫" or l == "ok" and "OK" or l
-      local lf = ui.font(l == "ok" and 40 or 56, true)
-      if l == "del" then
-        S.line(cx - 34, cy, cx - 14, cy - 26, 5, g); S.line(cx - 34, cy, cx - 14, cy + 26, 5, g)
-        S.line(cx - 14, cy - 26, cx + 36, cy - 26, 5, g); S.line(cx - 14, cy + 26, cx + 36, cy + 26, 5, g)
-        S.line(cx + 36, cy - 26, cx + 36, cy + 26, 5, g)
-        S.line(cx - 2, cy - 12, cx + 22, cy + 12, 5, g); S.line(cx + 22, cy - 12, cx - 2, cy + 12, 5, g)
-      else
-        S.text(cx - lf:width(lab) // 2, cy - lf:height() // 2, lab, lf, g)
-      end
-      self.keys[i] = { x = cx - r, y = cy - r, w = 2 * r, h = 2 * r }
+      if i <= #text then S.circle(x0 + (i - 1) * gap, y_dots + 30, 20, ui.BLACK)
+      else S.circle(x0 + (i - 1) * gap, y_dots + 30, 20, ui.BLACK, 3) end
     end
   end
-  function Pad:on_tap(x, y)
-    for i, k in ipairs(self.keys or {}) do
-      if x >= k.x and x < k.x + k.w and y >= k.y and y < k.y + k.h then
-        local l = LABELS[i]
-        self:draw_self(i); S.refresh_sync("fast")
-        if l == "del" then text = text:sub(1, -2)
-        elseif l == "ok" then
-          if #text < 4 then return end
-          if step == 2 and text ~= first then
-            text, msg, bad = "", "They do not match. Try again.", true
-            self:redraw("text")
-            return
-          end
-          local t = text
-          text = ""
-          ui.pop_screen()
-          if o.confirm and step == 1 then pin_screen(o, 2, t) else o.on_done(t) end
-          return
-        elseif #text < 12 then text = text .. l end
-        bad = false
-        msg = step == 2 and "Enter it once more" or (o.hint or "4 to 12 digits")
-        self:redraw("typing")
+  local function draw_key(i)
+    local l = LABELS[i]
+    local cx, cy = center(i)
+    local ready = #text >= 4
+    local on = l == "ok" and ready
+    local was = S.set_mono(true)
+    S.fill(cx - R - 2, cy - R - 2, 2 * R + 5, 2 * R + 5, ui.WHITE)
+    if on then S.circle(cx, cy, R, ui.BLACK) else S.circle(cx, cy, R, ui.BLACK, (l == "ok") and 2 or 4) end
+    local g = on and ui.WHITE or ui.BLACK
+    if l == "del" then
+      S.line(cx - 34, cy, cx - 14, cy - 26, 5, g); S.line(cx - 34, cy, cx - 14, cy + 26, 5, g)
+      S.line(cx - 14, cy - 26, cx + 36, cy - 26, 5, g); S.line(cx - 14, cy + 26, cx + 36, cy + 26, 5, g)
+      S.line(cx + 36, cy - 26, cx + 36, cy + 26, 5, g)
+      S.line(cx - 2, cy - 12, cx + 22, cy + 12, 5, g); S.line(cx + 22, cy - 12, cx - 2, cy + 12, 5, g)
+    else
+      local lab = l == "ok" and "OK" or l
+      local f = ui.font(l == "ok" and 40 or 64, true)
+      S.text(cx - f:width(lab) // 2, cy - f:height() // 2, lab, f, g)
+    end
+    S.set_mono(was)
+  end
+
+  function pad:draw_self()
+    S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
+    draw_msg()
+    draw_dots()
+    for i = 1, 12 do draw_key(i) end
+  end
+
+  local msg_timer
+  local function say(t, is_bad)
+    msg, bad = t, is_bad
+    ui.unmirrored(pad, draw_msg)
+    ui.request_refresh("text")
+  end
+  function pad:on_tap() end
+  function pad:on_drag(phase, x, y)
+    if phase ~= "down" then return end
+    local key
+    for i = 1, 12 do
+      local cx, cy = center(i)
+      if math.abs(x - cx) <= R + 12 and math.abs(y - cy) <= R + 10 then key = i end
+    end
+    if not key then return end
+    local l, was_ready = LABELS[key], #text >= 4
+    if l == "ok" then
+      if #text < 4 then say(tr("A PIN has at least 4 digits"), true) return end
+      if step == 2 and text ~= first then
+        text = ""
+        say(tr("They do not match. Try again."), true)
+        ui.unmirrored(pad, function() draw_dots(); draw_key(12) end)
         return
       end
+      local t = text
+      text = ""
+      ui.app.drag = nil
+      ui.pop_screen()
+      if o.confirm and step == 1 then pin_screen(o, 2, t) else o.on_done(t) end
+      return
+    end
+    if l == "del" then text = text:sub(1, -2)
+    elseif #text < 12 then text = text .. l end
+    ui.unmirrored(pad, function()
+      draw_dots()
+      if (#text >= 4) ~= was_ready then draw_key(12) end
+    end)
+    S.refresh("fast")                          -- now, not after the rest of the event
+    if bad then                                -- the gray message goes when typing pauses
+      if msg_timer then ui.cancel(msg_timer) end
+      msg_timer = ui.after(700, function() msg_timer = nil; if ui.app.root == scr then say(usual, false) end end)
     end
   end
   scr:add(pad)
@@ -87,13 +124,13 @@ local function pin_screen(o, step, first)
 end
 
 local function password_screen(o, step, first)
-  ui.edit_text{ title = step == 2 and "Confirm the password" or (o.title or "Password"), multiline = false, mask = true,
-    placeholder = step == 2 and "The same password again" or "Password", hint = step == 1 and (o.hint or "At least 4 characters") or nil,
-    allow_empty = false, max_len = 128, done_label = step == 2 and "OK" or (o.confirm and "Next" or "OK"),
+  ui.edit_text{ title = step == 2 and tr("Confirm the password") or (o.title or tr("Password")), multiline = false, mask = true,
+    placeholder = step == 2 and tr("The same password again") or tr("Password"), hint = step == 1 and (o.hint or tr("At least 4 characters")) or nil,
+    allow_empty = false, max_len = 128, done_label = step == 2 and tr("OK") or (o.confirm and tr("Next") or tr("OK")),
     on_cancel = o.on_cancel,
     on_done = function(t)
-      if step == 1 and #t < 4 then ui.toast("Use at least 4 characters", 2000); ui.after(10, function() password_screen(o, 1) end) return end
-      if step == 2 and t ~= first then ui.toast("The passwords do not match", 2500); ui.after(10, function() password_screen(o, 1) end) return end
+      if step == 1 and #t < 4 then ui.toast(tr("Use at least 4 characters"), 2000); ui.after(10, function() password_screen(o, 1) end) return end
+      if step == 2 and t ~= first then ui.toast(tr("The passwords do not match"), 2500); ui.after(10, function() password_screen(o, 1) end) return end
       if o.confirm and step == 1 then ui.after(10, function() password_screen(o, 2, t) end) else o.on_done(t) end
     end }
 end

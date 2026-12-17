@@ -37,6 +37,7 @@
 #include <glyphex/storage.h>
 #include <glyphex/users.h>
 #include <glyphex/lockscreen.h>
+#include <glyphex/i18n.h>
 #include <glyphex/screens.h>
 #include "mbedtls/platform_util.h"
 #include <glyphex/alarms.h>
@@ -700,6 +701,7 @@ void system_restart(void)
 #define PENDING_RESTART 0x4
 #define PENDING_UPDATE  0x8
 static volatile unsigned pending;
+static volatile bool language_changed;
 static void hook_boot_menu(void) { session_request_boot_menu(); }
 static void hook_touch(void) { pending |= PENDING_TOUCH; }
 static void hook_off(void) { pending |= PENDING_OFF; }
@@ -1484,6 +1486,16 @@ static void session_loop(void)
         }
         usb_check();
         if (handle_user_requests()) { restart_home_directly = true; break; }
+        if (language_changed) {
+            language_changed = false;
+            if (settings_get_int("system.setup_done", 0)) {    /* the setup app changes it itself */
+                LOGI("language changed: restarting the home manager");
+                runtime_stop_all(5000);
+                packages_scan();
+                restart_home_directly = true;
+                break;
+            }
+        }
         alarm_check();
         if (session_sleeping()) deep_sleep();
         if (usbms_share_requested()) {
@@ -1604,6 +1616,9 @@ static void qemu_runtime_selftest(void)
 static void on_setting_changed(const char *key, const char *value)
 {
     (void)value;
+    /* Every package made its texts in the old language: the home manager and
+     * the background apps start again (session_loop). */
+    if (!strcmp(key, "system.language")) language_changed = true;
     struct gx_event ev = { .type = GXE_SETTING, .time = uptime_ms() };
     ksnprintf(ev.key, sizeof(ev.key), "%s", key);
     session_broadcast(&ev);

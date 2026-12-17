@@ -126,7 +126,7 @@ function ui.list_screen(o)
   local Empty = ui.class(ui.View)
   function Empty:draw_self()
     S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
-    S.text_wrap(M + 20, self.y + 200, o.empty or "Nothing here yet.", ui.font(30), W - 2 * M - 40, 6, 4, ui.DARK)
+    S.text_wrap(M + 20, self.y + 200, o.empty or tr("Nothing here yet."), ui.font(30), W - 2 * M - 40, 6, 4, ui.DARK)
   end
   v.empty = v:add(Empty{ x = 0, y = 112, w = W, h = H - 112, hidden = #(o.items or {}) > 0 })
   v.pager = v:add(ui.Pager{ x = 0, y = 112, w = W, h = H - 112, item_h = o.item_h or 120, items = o.items or {}, footer = true,
@@ -216,8 +216,8 @@ function ui.choose(o)
 end
 
 function ui.confirm(o)
-  ui.dialog{ title = o.title, text = o.text, buttons = { { label = o.cancel or "Cancel" },
-    { label = o.ok or "OK", on_tap = function() if o.on_ok then o.on_ok() end end } } }
+  ui.dialog{ title = o.title, text = o.text, buttons = { { label = o.cancel or tr("Cancel") },
+    { label = o.ok or tr("OK"), on_tap = function() if o.on_ok then o.on_ok() end end } } }
 end
 
 --[[ ui.launch(id, [arg]) -> true | false: start a package like gx.packages.launch,
@@ -228,24 +228,22 @@ end
 function ui.launch(id, arg)
   local function go()
     local ok, err = gx.packages.launch(id, arg or "")
-    if not ok then ui.toast(tostring(err or ("Cannot open " .. id)), 3500) end
+    if not ok then ui.toast(tostring(err or (trf("Cannot open %s", id))), 3500) end
     return ok
   end
   local h = gx.packages.health and gx.packages.health(id)
   if not h or h.failures < 2 then return go() end
   local p = gx.packages.get(id)
   local name = p and p.name or id
-  ui.dialog{ title = name .. " keeps stopping",
-    text = name .. " stopped working the last " .. h.failures .. " times it was used" ..
-      (h.error ~= "" and (":\n" .. h.error) or ".") ..
-      "\n\nResetting it starts it like new. Its data (downloads, settings) is moved aside, not deleted.",
+  ui.dialog{ title = trf("%s keeps stopping", name),
+    text = trf("%s stopped working the last %s times it was used%s\n\nResetting it starts it like new. Its data (downloads, settings) is moved aside, not deleted.", name, h.failures, (h.error ~= "" and (":\n" .. h.error) or ".")),
     buttons = {
-      { label = "Cancel" },
-      { label = "Open anyway", on_tap = go },
-      { label = "Reset", on_tap = function()
+      { label = tr("Cancel") },
+      { label = tr("Open anyway"), on_tap = go },
+      { label = tr("Reset"), on_tap = function()
           local ok, moved = gx.packages.reset(id)
           if not ok then ui.toast(tostring(moved), 3500) return end
-          ui.toast(name .. " was reset", 2500)
+          ui.toast(trf("%s was reset", name), 2500)
           go()
         end },
     } }

@@ -36,22 +36,21 @@ end
 
 local function start_join(ssid, pw, nw, M)
   pending = { ssid = ssid, nw = nw }
-  ui.toast("Connecting to " .. ssid .. "…", 1200)
+  ui.toast(trf("Connecting to %s…", ssid), 1200)
   S.refresh("text")                      -- show it now: preparing the key takes a moment
   local ok, err = gx.wifi.join(ssid, pw, true)
   if not ok then
     pending = nil
-    ui.dialog{ title = "Could not connect", text = err or "The connection could not be started.",
-               buttons = { { label = "Close" } } }
+    ui.dialog{ title = tr("Could not connect"), text = err or tr("The connection could not be started."),
+               buttons = { { label = tr("Close") } } }
   end
   M.rerender("text")
 end
 
 local function connect(nw, M)
   if UNSUPPORTED[nw.security] then
-    ui.dialog{ title = nw.ssid, text = nw.security .. " networks are not supported yet. GlyphexOS connects to WPA2 "
-      .. "networks (the most common kind) and open networks. Many routers can be set to “WPA2/WPA3 mixed” mode.",
-      buttons = { { label = "Close" } } }
+    ui.dialog{ title = nw.ssid, text = trf("%s networks are not supported yet. GlyphexOS connects to WPA2 networks (the most common kind) and open networks. Many routers can be set to “WPA2/WPA3 mixed” mode.", nw.security),
+      buttons = { { label = tr("Close") } } }
     return
   end
   if nw.secure and not nw.saved then
@@ -62,43 +61,43 @@ local function connect(nw, M)
 end
 
 function W.ask_password(nw, cb)
-  ui.ask_text{ title = nw.ssid, mask = true, placeholder = "Password", done_label = "Connect", max_len = 63,
-    hint = "Enter the password of “" .. nw.ssid .. "”. It is saved on this Kobo, so you only type it once.",
+  ui.ask_text{ title = nw.ssid, mask = true, placeholder = tr("Password"), done_label = tr("Connect"), max_len = 63,
+    hint = trf("Enter the password of “%s”. It is saved on this Kobo, so you only type it once.", nw.ssid),
     validate = function(t)
-      if #t < 8 then return "Wi-Fi passwords have at least 8 characters" end
+      if #t < 8 then return tr("Wi-Fi passwords have at least 8 characters") end
     end,
     on_done = cb }
 end
 
 local function forget(ssid, M)
-  ui.dialog{ title = "Forget “" .. ssid .. "”?",
-    text = "The saved password is deleted and this Kobo stops connecting to it by itself.",
-    buttons = { { label = "Cancel" }, { label = "Forget", on_tap = function()
-      gx.wifi.forget(ssid); ui.toast("“" .. ssid .. "” forgotten"); M.rerender("text") end } } }
+  ui.dialog{ title = trf("Forget “%s”?", ssid),
+    text = tr("The saved password is deleted and this Kobo stops connecting to it by itself."),
+    buttons = { { label = tr("Cancel") }, { label = tr("Forget"), on_tap = function()
+      gx.wifi.forget(ssid); ui.toast(trf("“%s” forgotten", ssid)); M.rerender("text") end } } }
 end
 
 local function details(nw, M)
   local st = gx.wifi.status()
   local lines = {}
   if nw.connected then
-    lines[#lines + 1] = "Address: " .. (st.ip or "–")
-    lines[#lines + 1] = "Router: " .. (st.gateway or "–")
+    lines[#lines + 1] = trf("Address: %s", (st.ip or "–"))
+    lines[#lines + 1] = trf("Router: %s", (st.gateway or "–"))
   end
   if nw.signal then
-    lines[#lines + 1] = string.format("Signal: %d %% (%d dBm), channel %d", nw.signal or 0, nw.rssi or 0, nw.channel or 0)
+    lines[#lines + 1] = trf("Signal: %d %% (%d dBm), channel %d", nw.signal or 0, nw.rssi or 0, nw.channel or 0)
   else
-    lines[#lines + 1] = "Not in range right now."
+    lines[#lines + 1] = tr("Not in range right now.")
   end
-  if nw.security then lines[#lines + 1] = "Security: " .. (nw.secure and nw.security or "none (open network)") end
-  if nw.saved then lines[#lines + 1] = "Saved: connects automatically when in range." end
-  local buttons = { { label = "Close" } }
+  if nw.security then lines[#lines + 1] = trf("Security: %s", (nw.secure and nw.security or tr("none (open network)"))) end
+  if nw.saved then lines[#lines + 1] = tr("Saved: connects automatically when in range.") end
+  local buttons = { { label = tr("Close") } }
   if nw.saved then
-    table.insert(buttons, 1, { label = "Forget", on_tap = function() forget(nw.ssid, M) end })
+    table.insert(buttons, 1, { label = tr("Forget"), on_tap = function() forget(nw.ssid, M) end })
   end
   if nw.connected then
-    table.insert(buttons, 1, { label = "Disconnect", on_tap = function() gx.wifi.disconnect(); M.rerender("text") end })
+    table.insert(buttons, 1, { label = tr("Disconnect"), on_tap = function() gx.wifi.disconnect(); M.rerender("text") end })
   elseif nw.signal then
-    table.insert(buttons, 1, { label = "Connect", on_tap = function() connect(nw, M) end })
+    table.insert(buttons, 1, { label = tr("Connect"), on_tap = function() connect(nw, M) end })
   end
   ui.dialog{ title = nw.ssid, text = table.concat(lines, "\n"), buttons = buttons }
 end
@@ -115,16 +114,16 @@ function W.on_wifi(what, M)
     local p = pending
     pending = nil
     local wrong_pw = (st.error or ""):find("password")
-    local buttons = { { label = "Close" } }
+    local buttons = { { label = tr("Close") } }
     if p.nw and p.nw.secure then
-      buttons[#buttons + 1] = { label = wrong_pw and "Enter password again" or "Try again", on_tap = function()
+      buttons[#buttons + 1] = { label = wrong_pw and tr("Enter password again") or tr("Try again"), on_tap = function()
         if wrong_pw or not p.nw.saved then W.ask_password(p.nw, function(pw) start_join(p.ssid, pw, p.nw, M) end)
         else start_join(p.ssid, nil, p.nw, M) end
       end }
     else
-      buttons[#buttons + 1] = { label = "Try again", on_tap = function() start_join(p.ssid, nil, p.nw, M) end }
+      buttons[#buttons + 1] = { label = tr("Try again"), on_tap = function() start_join(p.ssid, nil, p.nw, M) end }
     end
-    ui.dialog{ title = "Could not connect to " .. p.ssid, text = st.error or "The connection failed.", buttons = buttons }
+    ui.dialog{ title = trf("Could not connect to %s", p.ssid), text = st.error or tr("The connection failed."), buttons = buttons }
   end
 end
 
@@ -172,14 +171,14 @@ local function network_row(nw, st, w, m, M)
       local f, fs = ui.font(30, nw.connected or (here and st.state == "connecting")), ui.font(22)
       S.text_ellipsis(x, y + 22, nw.ssid, f, w - x - m - 70)
       local sub, dark = nil, false
-      if nw.connected then sub = "Connected" .. (st.ip and (" · " .. st.ip) or ""); dark = true
+      if nw.connected then sub = trf("Connected%s", (st.ip and (" · " .. st.ip) or "")); dark = true
       elseif here and st.state == "connecting" then
-        sub = "Connecting…" .. (st.step and st.step ~= "Starting" and (" " .. st.step:lower() .. "…") or ""); dark = true
-      elseif here and st.state == "failed" then sub = "Could not connect: " .. (st.error or "unknown error"); dark = true
-      elseif not nw.signal then sub = "Saved · not in range"
-      elseif nw.saved then sub = "Saved · connects automatically · tap to connect now"
-      elseif UNSUPPORTED[nw.security] then sub = nw.security .. " · not supported yet"
-      else sub = nw.secure and "Needs a password" or "Open network (not encrypted)" end
+        sub = trf("Connecting…%s", (st.step and st.step ~= "Starting" and (" " .. st.step:lower() .. "…") or "")); dark = true
+      elseif here and st.state == "failed" then sub = trf("Could not connect: %s", (st.error or tr("unknown error"))); dark = true
+      elseif not nw.signal then sub = tr("Saved · not in range")
+      elseif nw.saved then sub = tr("Saved · connects automatically · tap to connect now")
+      elseif UNSUPPORTED[nw.security] then sub = trf("%s · not supported yet", nw.security)
+      else sub = nw.secure and tr("Needs a password") or tr("Open network (not encrypted)") end
       S.text_ellipsis(x, y + 22 + f:height() + 6, sub, fs, w - x - m - 70, dark and ui.BLACK or ui.DARK)
       if nw.secure then ui.draw_icon("lock", w - m - 40, y + (h - 40) // 2, 40, 40, 32, ui.DARK, false) end
       S.fill(m, y + h - 1, w - 2 * m, 1, ui.LIGHT)
@@ -187,7 +186,7 @@ local function network_row(nw, st, w, m, M)
     function row:on_tap()
       self:draw_self(true); S.refresh_sync("fast")
       if nw.connected or not nw.signal then details(nw, M)
-      elseif st.state == "connecting" and st.ssid == nw.ssid then ui.toast("Already connecting to " .. nw.ssid)
+      elseif st.state == "connecting" and st.ssid == nw.ssid then ui.toast(trf("Already connecting to %s", nw.ssid))
       else connect(nw, M) end
     end
     function row:on_long_press() details(nw, M) end
@@ -208,10 +207,10 @@ function W.page(M, A)
   if st.state == "unavailable" or not st.enabled or st.state == "off" then
     local saved = gx.wifi.saved()
     if st.state ~= "unavailable" and #saved > 0 then
-      rows[#rows + 1] = M.section_row("Your networks")
+      rows[#rows + 1] = M.section_row(tr("Your networks"))
       for _, ssid in ipairs(saved) do rows[#rows + 1] = network_row({ ssid = ssid, saved = true }, st, w, m, M) end
     end
-    return rows, M.HEADER_H, "Networks"
+    return rows, M.HEADER_H, tr("Networks")
   end
   -- look around when the page opens (at most every 20 s; a scan running now counts)
   if st.scanning or st.state == "scanning" then scanned_at = gx.uptime() end
@@ -243,16 +242,16 @@ function W.page(M, A)
   end
 
   if #yours > 0 then
-    rows[#rows + 1] = M.section_row("Your networks")
+    rows[#rows + 1] = M.section_row(tr("Your networks"))
     for _, nw in ipairs(yours) do rows[#rows + 1] = network_row(nw, st, w, m, M) end
   end
-  rows[#rows + 1] = M.section_row(#yours > 0 and "Other networks" or "Networks in range")
+  rows[#rows + 1] = M.section_row(#yours > 0 and tr("Other networks") or tr("Networks in range"))
   if #others == 0 then
     if looking then
-      rows[#rows + 1] = info_row(M, w, "Looking for networks…", "The list fills in after a few seconds.")
+      rows[#rows + 1] = info_row(M, w, tr("Looking for networks…"), tr("The list fills in after a few seconds."))
     else
-      rows[#rows + 1] = info_row(M, w, #yours > 0 and "No other networks found" or "No networks found",
-        "Move closer to your router, then tap “Scan again”. Networks on 5 GHz only are not visible to this Kobo.")
+      rows[#rows + 1] = info_row(M, w, #yours > 0 and tr("No other networks found") or tr("No networks found"),
+        tr("Move closer to your router, then tap “Scan again”. Networks on 5 GHz only are not visible to this Kobo."))
     end
   end
   for _, nw in ipairs(others) do rows[#rows + 1] = network_row(nw, st, w, m, M) end
@@ -261,27 +260,27 @@ function W.page(M, A)
   rows[#rows + 1] = { h = 132, build = function(parent, y)
     local bw = (w - 2 * m - 24) // 2
     local again = parent:add(ui.Button{ x = m, y = y + 24, w = bw, h = 88,
-                                        label = looking and "Scanning…" or "Scan again", disabled = looking })
+                                        label = looking and tr("Scanning…") or tr("Scan again"), disabled = looking })
     again.on_tap = function()
       if looking then return end
       scanned_at = gx.uptime()
       gx.wifi.scan()
       M.rerender("text")
     end
-    local other = parent:add(ui.Button{ x = m + bw + 24, y = y + 24, w = bw, h = 88, label = "Hidden network…" })
+    local other = parent:add(ui.Button{ x = m + bw + 24, y = y + 24, w = bw, h = 88, label = tr("Hidden network…") })
     other.on_tap = function()
-      ui.ask_text{ title = "Network name", placeholder = "Name (SSID)", done_label = "Next", max_len = 32,
-        allow_empty = false, hint = "The exact name of a network that does not show up in the list.",
+      ui.ask_text{ title = tr("Network name"), placeholder = tr("Name (SSID)"), done_label = tr("Next"), max_len = 32,
+        allow_empty = false, hint = tr("The exact name of a network that does not show up in the list."),
         on_done = function(ssid)
           local nw = { ssid = ssid, secure = true, security = "WPA2" }
-          ui.dialog{ title = ssid, text = "Does this network have a password?",
-            buttons = { { label = "No (open)", on_tap = function() start_join(ssid, nil, { ssid = ssid }, M) end },
-                        { label = "Yes", on_tap = function()
+          ui.dialog{ title = ssid, text = tr("Does this network have a password?"),
+            buttons = { { label = tr("No (open)"), on_tap = function() start_join(ssid, nil, { ssid = ssid }, M) end },
+                        { label = tr("Yes"), on_tap = function()
                             W.ask_password(nw, function(pw) start_join(ssid, pw, nw, M) end) end } } }
         end }
     end
   end }
-  return rows, M.HEADER_H, "Networks"
+  return rows, M.HEADER_H, tr("Networks")
 end
 
 return W

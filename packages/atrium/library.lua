@@ -135,19 +135,19 @@ local CH_ROW_H = 112
 -- ---------------------------------------------------------------- data
 
 local FILTERS = {
-  { id = "all", label = "All books" }, { id = "books", label = "Books" }, { id = "comics", label = "Comics" },
-  { id = "favourites", label = "Favourites" }, { id = "reading", label = "Reading now" },
-  { id = "unread", label = "Not started" }, { id = "finished", label = "Finished" },
+  { id = "all", label = tr("All books") }, { id = "books", label = tr("Books") }, { id = "comics", label = tr("Comics") },
+  { id = "favourites", label = tr("Favourites") }, { id = "reading", label = tr("Reading now") },
+  { id = "unread", label = tr("Not started") }, { id = "finished", label = tr("Finished") },
 }
 local SORTS = { "recent", "title", "author", "series", "added", "progress" }
-local SORT_LABEL = { recent = "Recent", title = "Title", author = "Author", series = "Series", added = "Added",
-                     progress = "Progress", manual = "My order" }
+local SORT_LABEL = { recent = tr("Recent"), title = tr("Title"), author = tr("Author"), series = tr("Series"), added = tr("Added"),
+                     progress = tr("Progress"), manual = tr("My order") }
 
 local function section_label(sec)
   sec = sec or cur_section()
   if sec:sub(1, 4) == "col:" then return sec:sub(5) end
   for _, f in ipairs(FILTERS) do if f.id == sec then return f.label end end
-  return "All books"
+  return tr("All books")
 end
 
 local function strip_article(s)
@@ -272,8 +272,8 @@ local function ago(t)
   local now = gx.time.now()
   if now == 0 or now < t then return nil end
   local d = (now - t) // 86400
-  if d == 0 then return "today" elseif d == 1 then return "yesterday" elseif d < 30 then return d .. " days ago" end
-  return (d // 30) .. (d // 30 == 1 and " month ago" or " months ago")
+  if d == 0 then return "today" elseif d == 1 then return "yesterday" elseif d < 30 then return trf("%s days ago", d) end
+  return (d // 30) .. (d // 30 == 1 and tr(" month ago") or tr(" months ago"))
 end
 
 local function initials(title)
@@ -331,29 +331,29 @@ local function progress_bar(x, y, w, frac)
 end
 
 local function status_text(b)
-  if b.status == "finished" then return "Finished" .. (ago(b.last_read) and (" · " .. ago(b.last_read)) or "") end
+  if b.status == "finished" then return trf("Finished%s", (ago(b.last_read) and (" · " .. ago(b.last_read)) or "")) end
   if b.status == "reading" then
     local p = math.floor((b.progress or 0) * 100 + 0.5)
-    local t = p .. "% read"
-    if b.pages and b.pages > 0 and b.kind == "comic" then t = "Page " .. b.page .. " of " .. b.pages end
+    local t = trf("%s%% read", p)
+    if b.pages and b.pages > 0 and b.kind == "comic" then t = trf("Page %s of %s", b.page, b.pages) end
     if ago(b.last_read) then t = t .. " · " .. ago(b.last_read) end
     return t
   end
-  return "New"
+  return tr("New")
 end
 
 local function series_status(s)
-  if s.finished == s.count then return "All read" end
-  if s.started == 0 then return "Not started" end
+  if s.finished == s.count then return tr("All read") end
+  if s.started == 0 then return tr("Not started") end
   local nxt
   for _, b in ipairs(s.books) do if b.path == s.continue then nxt = b end end
-  local st = s.finished .. " of " .. s.count .. " read"
-  if nxt and nxt.number then st = st .. " · next: " .. nxt.number end
+  local st = trf("%s of %s read", s.finished, s.count)
+  if nxt and nxt.number then st = trf("%s · next: %s", st, nxt.number) end
   return st
 end
 
 local FORMAT = { epub = "EPUB", kepub = "KEPUB", mobi = "MOBI", azw3 = "AZW3", fb2 = "FB2", pdf = "PDF", cbz = "CBZ",
-                 cbr = "CBR", txt = "TXT", html = "HTML", rtf = "RTF", image = "Picture" }
+                 cbr = "CBR", txt = "TXT", html = "HTML", rtf = "RTF", image = tr("Picture") }
 
 -- ---- list rows
 
@@ -488,7 +488,7 @@ local function draw_grid_cell(it, x, y, w, h, pressed, redraw)
   local ty = cy + cov_h + 10
   local n = S.text_wrap(cx, ty, it.title, ft, cov_w, prefs.show_meta and 1 or 2, 0, ui.BLACK)
   if prefs.show_meta then
-    local sub = it.kind == "series" and (it.s.count .. (it.s.kind == "comic" and " chapters" or " books")) or it.author
+    local sub = it.kind == "series" and (it.s.count .. (it.s.kind == "comic" and tr(" chapters") or tr(" books"))) or it.author
     S.text_ellipsis(cx, ty + n * ft:height() + 2, sub or "", ui.font(small and 18 or 20), cov_w, ui.DARK)
   end
 end
@@ -502,11 +502,11 @@ local function shelf_list()
   end
   local reading = {}
   for _, it in ipairs(items_of("all", "recent")) do if it.status == "reading" then reading[#reading + 1] = it end end
-  add("Continue reading", "reading", reading)
-  add("Favourites", "favourites", items_of("favourites", "recent"))
+  add(tr("Continue reading"), "reading", reading)
+  add(tr("Favourites"), "favourites", items_of("favourites", "recent"))
   for _, c in ipairs(collections) do add(c.name, "col:" .. c.name, items_of("col:" .. c.name, "manual")) end
-  add("Recently added", "all", items_of("all", "added"))
-  if #shelves == 0 then add("All books", "all", items_of("all")) end
+  add(tr("Recently added"), "all", items_of("all", "added"))
+  if #shelves == 0 then add(tr("All books"), "all", items_of("all")) end
   return shelves
 end
 
@@ -516,7 +516,7 @@ local function draw_shelf(sh, x, y, w, h, redraw)
   S.fill(x, y, w, h, ui.WHITE)
   local m = A.M
   local ft = ui.font(30, true)
-  local count = #sh.items .. (#sh.items == 1 and " book  ›" or " books  ›")
+  local count = trn("%s book  ›", "%s books  ›", #sh.items)
   local fc = ui.font(22)
   S.text_ellipsis(x + m, y + 14, sh.title, ft, w - 2 * m - fc:width(count) - 20)
   S.text(x + w - m - fc:width(count), y + 14 + (ft:height() - fc:height()) // 2, count, fc, ui.DARK)
@@ -575,35 +575,34 @@ end
 
 local function open_book(b, reader)
   local ok, err = gx.books.open(b.path, reader)
-  if not ok then ui.toast(err or "Cannot open this file", 4000) end
+  if not ok then ui.toast(err or tr("Cannot open this file"), 4000) end
 end
 
 local function details(b)
   local t = {}
-  if b.author ~= "" then t[#t + 1] = "by " .. b.author end
-  if b.series then t[#t + 1] = "Series: " .. b.series .. (b.number and (", " .. b.number) or "") end
-  t[#t + 1] = "Format: " .. (FORMAT[b.format] or b.format) .. ", " .. ui.size_text(b.size)
-  if b.year then t[#t + 1] = "Year: " .. b.year end
+  if b.author ~= "" then t[#t + 1] = trf("by %s", b.author) end
+  if b.series then t[#t + 1] = trf("Series: %s%s", b.series, (b.number and (", " .. b.number) or "")) end
+  t[#t + 1] = trf("Format: %s, %s", (FORMAT[b.format] or b.format), ui.size_text(b.size))
+  if b.year then t[#t + 1] = trf("Year: %s", b.year) end
   if b.reading_seconds and b.reading_seconds > 60 then
-    t[#t + 1] = string.format("Reading time: %d h %02d min", b.reading_seconds // 3600, b.reading_seconds % 3600 // 60)
+    t[#t + 1] = trf("Reading time: %d h %02d min", b.reading_seconds // 3600, b.reading_seconds % 3600 // 60)
   end
   local in_cols = {}
   for _, c in ipairs(collections) do if in_collection(c, b.path) then in_cols[#in_cols + 1] = c.name end end
-  if #in_cols > 0 then t[#t + 1] = "Collections: " .. table.concat(in_cols, ", ") end
+  if #in_cols > 0 then t[#t + 1] = trf("Collections: %s", table.concat(in_cols, ", ")) end
   local home = (gx.paths and gx.paths.books or "/home/reader/Books"):gsub("%p", "%%%0")
-  t[#t + 1] = "File: " .. b.path:gsub("^" .. home .. "/", "Books/")
-  ui.dialog{ title = b.title, text = table.concat(t, "\n"), buttons = { { label = "Close" } } }
+  t[#t + 1] = trf("File: %s", b.path:gsub("^" .. home .. "/", "Books/"))
+  ui.dialog{ title = b.title, text = table.concat(t, "\n"), buttons = { { label = tr("Close") } } }
 end
 
 local function open_with(b)
   local readers = gx.books.readers(b.path)
-  if #readers == 0 then ui.toast("No reading manager can open this file"); return end
+  if #readers == 0 then ui.toast(tr("No reading manager can open this file")); return end
   local buttons = {}
   for _, r in ipairs(readers) do
-    buttons[#buttons + 1] = { label = r.name .. (r.default and " (default)" or ""), on_tap = function() open_book(b, r.id) end }
+    buttons[#buttons + 1] = { label = r.name .. (r.default and tr(" (default)") or ""), on_tap = function() open_book(b, r.id) end }
   end
-  ui.dialog{ title = "Open with", text = "Reading managers that open " .. (FORMAT[b.format] or b.format) .. " files. "
-    .. "Choose per format in Settings > Reading managers.", buttons = buttons }
+  ui.dialog{ title = tr("Open with"), text = trf("Reading managers that open %s files. Choose per format in Settings > Reading managers.", (FORMAT[b.format] or b.format)), buttons = buttons }
 end
 
 local function title_of_key(k)
@@ -617,18 +616,18 @@ local function toggle_favourite(keys)
   for _, k in ipairs(keys) do if not favs[k] then all_on = false end end
   for _, k in ipairs(keys) do favs[k] = (not all_on) or nil end
   save()
-  ui.toast(all_on and "Removed from Favourites" or (#keys == 1 and "Added to Favourites" or (#keys .. " added to Favourites")), 2000)
+  ui.toast(all_on and tr("Removed from Favourites") or (#keys == 1 and tr("Added to Favourites") or (trf("%s added to Favourites", #keys))), 2000)
 end
 
 local function new_collection(then_fn)
-  ui.ask_text{ title = "New collection", text = "", placeholder = "Name, e.g. To read, Summer, Classics",
+  ui.ask_text{ title = tr("New collection"), text = "", placeholder = tr("Name, e.g. To read, Summer, Classics"),
     on_done = function(name)
       name = (name or ""):gsub("^%s+", ""):gsub("%s+$", "")
       if name == "" then return end
-      if find_collection(name) then ui.toast("There is already a collection called " .. name, 2500); return end
+      if find_collection(name) then ui.toast(trf("There is already a collection called %s", name), 2500); return end
       collections[#collections + 1] = { name = name, items = {} }
       save()
-      if then_fn then then_fn(collections[#collections]) else ui.toast("Collection “" .. name .. "” created", 2000) end
+      if then_fn then then_fn(collections[#collections]) else ui.toast(trf("Collection “%s” created", name), 2000) end
       M.render("text")
     end }
 end
@@ -637,8 +636,8 @@ local function add_to(c, keys)
   local n = 0
   for _, k in ipairs(keys) do if not in_collection(c, k) then c.items[#c.items + 1] = k; n = n + 1 end end
   save()
-  ui.toast(n == 0 and ("Already in “" .. c.name .. "”") or
-           (#keys == 1 and ("Added to “" .. c.name .. "”") or (n .. " added to “" .. c.name .. "”")), 2000)
+  ui.toast(n == 0 and (trf("Already in “%s”", c.name)) or
+           (#keys == 1 and (trf("Added to “%s”", c.name)) or (trf("%s added to “%s”", n, c.name))), 2000)
 end
 
 local function choose_collection(keys, anchor)
@@ -646,15 +645,15 @@ local function choose_collection(keys, anchor)
   for _, c in ipairs(collections) do
     local all_in = true
     for _, k in ipairs(keys) do if not in_collection(c, k) then all_in = false end end
-    items[#items + 1] = { label = c.name, sub = #c.items .. " · " .. (all_in and "already in it" or "add"),
+    items[#items + 1] = { label = c.name, sub = #c.items .. " · " .. (all_in and tr("already in it") or "add"),
                           fn = function() add_to(c, keys); M.render("text") end }
   end
-  items[#items + 1] = { label = "New collection…", bold = true, fn = function() new_collection(function(c) add_to(c, keys) end) end }
-  if #items <= 10 then ui.menu{ title = "Add to collection", items = items, anchor = anchor }
+  items[#items + 1] = { label = tr("New collection…"), bold = true, fn = function() new_collection(function(c) add_to(c, keys) end) end }
+  if #items <= 10 then ui.menu{ title = tr("Add to collection"), items = items, anchor = anchor }
   else
     local li = {}
     for _, it in ipairs(items) do li[#li + 1] = { title = it.label, sub = it.sub, fn = function() ui.pop_screen(); it.fn() end } end
-    ui.list_screen{ title = "Add to collection", items = li, on_back = function() ui.pop_screen() end }
+    ui.list_screen{ title = tr("Add to collection"), items = li, on_back = function() ui.pop_screen() end }
   end
 end
 
@@ -685,12 +684,11 @@ local function delete_keys(keys, on_done)
     end
   end
   if #paths == 0 then return end
-  local what = #paths == 1 and ("“" .. names[1] .. "”") or (#paths .. " files")
+  local what = #paths == 1 and ("“" .. names[1] .. "”") or (trf("%s files", #paths))
   local list = #names > 1 and ("\n\n" .. table.concat(names, ", ", 1, math.min(#names, 6)) .. (#names > 6 and ", …" or "")) or ""
-  ui.dialog{ title = "Delete " .. what .. "?",
-    text = "The file" .. (#paths == 1 and " is" or "s are") .. " deleted from the card and cannot be brought back. "
-        .. "Your highlights and notes stay in the Notes folder." .. list,
-    buttons = { { label = "Cancel" }, { label = "Delete", on_tap = function()
+  ui.dialog{ title = trf("Delete %s?", what),
+    text = trf("The file%s deleted from the card and cannot be brought back. Your highlights and notes stay in the Notes folder.%s", (#paths == 1 and tr(" is") or tr("s are")), list),
+    buttons = { { label = tr("Cancel") }, { label = tr("Delete"), on_tap = function()
       local failed = 0
       for _, p in ipairs(paths) do
         if gx.fs.remove(p) then gx.books.forget(p) else failed = failed + 1 end
@@ -705,8 +703,8 @@ local function delete_keys(keys, on_done)
       gx.books.scan()
       covers = {}
       load_state()
-      ui.toast(failed == 0 and (#paths == 1 and "Deleted" or (#paths .. " files deleted")) or
-               (failed .. " could not be deleted"), 2500)
+      ui.toast(failed == 0 and (#paths == 1 and tr("Deleted") or (trf("%s files deleted", #paths))) or
+               (trf("%s could not be deleted", failed)), 2500)
       if on_done then on_done() end
       M.render("text")
     end } } }
@@ -741,16 +739,16 @@ end
 local function collection_entries(key, acts)
   local c = current_collection()
   if not c then return end
-  acts[#acts + 1] = { label = "Remove from “" .. c.name .. "”", icon = "close", fn = function()
+  acts[#acts + 1] = { label = trf("Remove from “%s”", c.name), icon = "close", fn = function()
     local i = in_collection(c, key)
     if i then table.remove(c.items, i); save(); M.render("text") end
   end }
-  acts[#acts + 1] = { label = "Move in this collection…", icon = "sort", fn = function()
-    sheet("Move in “" .. c.name .. "”", {
-      { label = "To the top", fn = function() move_in_collection(c, key, "top") end },
-      { label = "Up one", fn = function() move_in_collection(c, key, -1) end },
-      { label = "Down one", fn = function() move_in_collection(c, key, 1) end },
-      { label = "To the bottom", fn = function() move_in_collection(c, key, "bottom") end },
+  acts[#acts + 1] = { label = tr("Move in this collection…"), icon = "sort", fn = function()
+    sheet(trf("Move in “%s”", c.name), {
+      { label = tr("To the top"), fn = function() move_in_collection(c, key, "top") end },
+      { label = tr("Up one"), fn = function() move_in_collection(c, key, -1) end },
+      { label = tr("Down one"), fn = function() move_in_collection(c, key, 1) end },
+      { label = tr("To the bottom"), fn = function() move_in_collection(c, key, "bottom") end },
     })
   end }
 end
@@ -766,29 +764,29 @@ local function book_actions(b, anchor)
   local sub = {}
   if b.author and b.author ~= "" then sub[#sub + 1] = b.author end
   if b.status == "finished" then sub[#sub + 1] = "finished"
-  elseif b.status == "reading" then sub[#sub + 1] = pct_text(b.progress) .. " read"
-  else sub[#sub + 1] = "not started" end
+  elseif b.status == "reading" then sub[#sub + 1] = trf("%s read", pct_text(b.progress))
+  else sub[#sub + 1] = tr("not started") end
   sub[#sub + 1] = (FORMAT[b.format] or (b.format or ""):upper()) .. ", " .. ui.size_text(b.size or 0)
   local fav = favs[b.path]
   local items = {
-    { label = "Open with…", icon = "file", fn = function() open_with(b) end },
+    { label = tr("Open with…"), icon = "file", fn = function() open_with(b) end },
   }
   collection_entries(b.path, items)
-  items[#items + 1] = { label = b.status == "finished" and "Mark as unread" or "Mark as finished",
+  items[#items + 1] = { label = b.status == "finished" and tr("Mark as unread") or tr("Mark as finished"),
     icon = b.status == "finished" and "undo" or "check",
     fn = function() gx.books.mark(b.path, b.status == "finished" and "new" or "finished"); M.refresh() end }
   if b.status == "reading" then
-    items[#items + 1] = { label = "Start over", icon = "refresh", fn = function() gx.books.mark(b.path, "new"); M.refresh() end }
+    items[#items + 1] = { label = tr("Start over"), icon = "refresh", fn = function() gx.books.mark(b.path, "new"); M.refresh() end }
   end
-  items[#items + 1] = { label = "Select several…", icon = "select", fn = function() start_select(b.path) end }
-  items[#items + 1] = { label = "Delete…", icon = "trash", danger = true, fn = function() delete_keys({ b.path }) end }
+  items[#items + 1] = { label = tr("Select several…"), icon = "select", fn = function() start_select(b.path) end }
+  items[#items + 1] = { label = tr("Delete…"), icon = "trash", danger = true, fn = function() delete_keys({ b.path }) end }
   ui.action_sheet{ title = b.title, subtitle = table.concat(sub, " · "), image = cover_for(b.path),
     quick = {
-      { label = b.status == "reading" and "Continue" or "Read", icon = "book", fn = function() open_book(b) end },
-      { label = "Favourite", icon = fav and "star" or "star_outline",
+      { label = b.status == "reading" and tr("Continue") or tr("Read"), icon = "book", fn = function() open_book(b) end },
+      { label = tr("Favourite"), icon = fav and "star" or "star_outline",
         fn = function() toggle_favourite({ b.path }); M.render("text") end },
-      { label = "Collection", icon = "plus", fn = function() choose_collection({ b.path }) end },
-      { label = "Details", icon = "info", fn = function() details(b) end },
+      { label = tr("Collection"), icon = "plus", fn = function() choose_collection({ b.path }) end },
+      { label = tr("Details"), icon = "info", fn = function() details(b) end },
     },
     items = items }
 end
@@ -798,18 +796,18 @@ local function series_actions(s, anchor)
   local fav = favs[key]
   local items = {}
   collection_entries(key, items)
-  items[#items + 1] = { label = "Mark all as finished", icon = "check", fn = function() for _, b in ipairs(s.books) do gx.books.mark(b.path, "finished") end; M.refresh() end }
-  items[#items + 1] = { label = "Mark all as unread", icon = "undo", fn = function() for _, b in ipairs(s.books) do gx.books.mark(b.path, "new") end; M.refresh() end }
-  items[#items + 1] = { label = "Select several…", icon = "select", fn = function() start_select(key) end }
-  items[#items + 1] = { label = "Delete the whole series…", icon = "trash", danger = true, fn = function() delete_keys({ key }, function() M.back() end) end }
+  items[#items + 1] = { label = tr("Mark all as finished"), icon = "check", fn = function() for _, b in ipairs(s.books) do gx.books.mark(b.path, "finished") end; M.refresh() end }
+  items[#items + 1] = { label = tr("Mark all as unread"), icon = "undo", fn = function() for _, b in ipairs(s.books) do gx.books.mark(b.path, "new") end; M.refresh() end }
+  items[#items + 1] = { label = tr("Select several…"), icon = "select", fn = function() start_select(key) end }
+  items[#items + 1] = { label = tr("Delete the whole series…"), icon = "trash", danger = true, fn = function() delete_keys({ key }, function() M.back() end) end }
   local first = s.books and s.books[1]
   ui.action_sheet{ title = s.name,
-    subtitle = string.format("Series · %d book%s · %d finished", s.count or #s.books, (s.count or #s.books) == 1 and "" or "s", s.finished or 0),
+    subtitle = trf("Series · %d book%s · %d finished", s.count or #s.books, (s.count or #s.books) == 1 and "" or "s", s.finished or 0),
     image = first and cover_for(first.path),
     quick = {
-      { label = "Open", icon = "folder", fn = function() stack[#stack + 1] = { kind = "series", name = s.name, page = 1 }; M.render("full") end },
-      { label = "Favourite", icon = fav and "star" or "star_outline", fn = function() toggle_favourite({ key }); M.render("text") end },
-      { label = "Collection", icon = "plus", fn = function() choose_collection({ key }) end },
+      { label = tr("Open"), icon = "folder", fn = function() stack[#stack + 1] = { kind = "series", name = s.name, page = 1 }; M.render("full") end },
+      { label = tr("Favourite"), icon = fav and "star" or "star_outline", fn = function() toggle_favourite({ key }); M.render("text") end },
+      { label = tr("Collection"), icon = "plus", fn = function() choose_collection({ key }) end },
     },
     items = items }
 end
@@ -856,44 +854,44 @@ end
 local function view_options()
   local scr
   local function items()
-    local function yes(b) return b and "On" or "Off" end
-    local layout = { list = "List", grid = "Grid", shelves = "Shelves" }
-    local csize = { small = "Small", medium = "Medium", large = "Large" }
+    local function yes(b) return b and tr("On") or tr("Off") end
+    local layout = { list = tr("List"), grid = tr("Grid"), shelves = tr("Shelves") }
+    local csize = { small = tr("Small"), medium = tr("Medium"), large = tr("Large") }
     local rot = gx.settings.get("display.rotation")
     return {
-      { title = "Layout", right = layout[prefs.view], sub = "List with details, a grid of covers, or shelves per section",
-        fn = function() choose("Layout", { { "list", "List", "Covers with title, author, progress and format" },
-          { "grid", "Grid", "Covers only, more on a page" },
-          { "shelves", "Shelves", "A row of covers for each section and collection" } }, prefs.view,
+      { title = tr("Layout"), right = layout[prefs.view], sub = tr("List with details, a grid of covers, or shelves per section"),
+        fn = function() choose(tr("Layout"), { { "list", tr("List"), tr("Covers with title, author, progress and format") },
+          { "grid", tr("Grid"), tr("Covers only, more on a page") },
+          { "shelves", tr("Shelves"), tr("A row of covers for each section and collection") } }, prefs.view,
           function(v)
             prefs.view = v
             if v ~= "shelves" then prefs.last_flat = v end
             shelf_sec = nil
             save(); scr:set_items(items()); scr:redraw()
           end) end },
-      { title = "Cover size", right = csize[prefs.cover], sub = "Smaller covers fit more books on a page",
-        fn = function() choose("Cover size", { { "small", "Small" }, { "medium", "Medium" }, { "large", "Large" } }, prefs.cover,
+      { title = tr("Cover size"), right = csize[prefs.cover], sub = tr("Smaller covers fit more books on a page"),
+        fn = function() choose(tr("Cover size"), { { "small", tr("Small") }, { "medium", tr("Medium") }, { "large", tr("Large") } }, prefs.cover,
           function(v) prefs.cover = v; covers = {}; save(); scr:set_items(items()); scr:redraw() end) end },
-      { title = "Series as one entry", right = yes(prefs.group_series), sub = "Off: every book of a series on its own",
+      { title = tr("Series as one entry"), right = yes(prefs.group_series), sub = tr("Off: every book of a series on its own"),
         fn = function(it) prefs.group_series = not prefs.group_series; save(); scr:set_items(items()); scr:redraw() end },
-      { title = "Reading progress", right = yes(prefs.show_progress), sub = "Progress bars on covers and rows",
+      { title = tr("Reading progress"), right = yes(prefs.show_progress), sub = tr("Progress bars on covers and rows"),
         fn = function() prefs.show_progress = not prefs.show_progress; save(); scr:set_items(items()); scr:redraw() end },
-      { title = "Author and format", right = yes(prefs.show_meta), sub = "The second line under titles",
+      { title = tr("Author and format"), right = yes(prefs.show_meta), sub = tr("The second line under titles"),
         fn = function() prefs.show_meta = not prefs.show_meta; save(); scr:set_items(items()); scr:redraw() end },
-      { title = "Screen orientation", right = rot == "ccw" and "Upside down" or "Normal",
-        sub = "For every screen (Settings > Display & light)",
-        fn = function() choose("Screen orientation", { { "cw", "Portrait" }, { "ccw", "Portrait, upside down" } }, rot,
+      { title = tr("Screen orientation"), right = rot == "ccw" and tr("Upside down") or tr("Normal"),
+        sub = tr("For every screen (Settings > Display & light)"),
+        fn = function() choose(tr("Screen orientation"), { { "cw", tr("Portrait") }, { "ccw", tr("Portrait, upside down") } }, rot,
           function(v)
             if v ~= rot then
               local ok, err = gx.settings.set("display.rotation", v)
-              if not ok then ui.toast(err or "Cannot change the orientation", 3000) end
+              if not ok then ui.toast(err or tr("Cannot change the orientation"), 3000) end
             end
           end) end },
-      { title = "Collections", right = tostring(#collections), sub = "Create, rename, order and delete your sections",
+      { title = tr("Collections"), right = tostring(#collections), sub = tr("Create, rename, order and delete your sections"),
         fn = function() M.manage_collections() end },
     }
   end
-  scr = ui.list_screen{ title = "Library view", items = items(), item_h = 128,
+  scr = ui.list_screen{ title = tr("Library view"), items = items(), item_h = 128,
     on_back = function() ui.pop_screen(); M.render("full") end }
 end
 
@@ -902,33 +900,33 @@ function M.manage_collections()
   local function items()
     local t = {}
     for i, c in ipairs(collections) do
-      t[#t + 1] = { title = c.name, sub = #c.items .. (#c.items == 1 and " entry" or " entries"), right = "›",
+      t[#t + 1] = { title = c.name, sub = trn("%s entry", "%s entries", #c.items), right = "›",
         fn = function()
           sheet(c.name, {
-            { label = "Show it", fn = function()
+            { label = tr("Show it"), fn = function()
                 prefs.section = "col:" .. c.name; prefs.sort = "manual"
                 if prefs.view == "shelves" then prefs.view = prefs.last_flat end
                 shelf_sec = nil; save(); ui.pop_screen(); M.top()
               end },
-            { label = "Rename…", fn = function()
-                ui.ask_text{ title = "Rename collection", text = c.name, on_done = function(name)
+            { label = tr("Rename…"), fn = function()
+                ui.ask_text{ title = tr("Rename collection"), text = c.name, on_done = function(name)
                   name = (name or ""):gsub("^%s+", ""):gsub("%s+$", "")
                   if name == "" or name == c.name then return end
-                  if find_collection(name) then ui.toast("That name is taken", 2000) return end
+                  if find_collection(name) then ui.toast(tr("That name is taken"), 2000) return end
                   if prefs.section == "col:" .. c.name then prefs.section = "col:" .. name end
                   if shelf_sec == "col:" .. c.name then shelf_sec = "col:" .. name end
                   c.name = name; save(); scr:set_items(items()); scr:redraw()
                 end }
               end },
-            { label = "Move up", fn = function()
+            { label = tr("Move up"), fn = function()
                 if i > 1 then collections[i], collections[i - 1] = collections[i - 1], collections[i]; save(); scr:set_items(items()); scr:redraw() end
               end },
-            { label = "Move down", fn = function()
+            { label = tr("Move down"), fn = function()
                 if i < #collections then collections[i], collections[i + 1] = collections[i + 1], collections[i]; save(); scr:set_items(items()); scr:redraw() end
               end },
-            { label = "Delete collection…", fn = function()
-                ui.confirm{ title = "Delete “" .. c.name .. "”?", ok = "Delete",
-                  text = "Only the collection goes; the books stay in your library.",
+            { label = tr("Delete collection…"), fn = function()
+                ui.confirm{ title = trf("Delete “%s”?", c.name), ok = tr("Delete"),
+                  text = tr("Only the collection goes; the books stay in your library."),
                   on_ok = function()
                     table.remove(collections, i)
                     if prefs.section == "col:" .. c.name then prefs.section = "all" end
@@ -941,10 +939,9 @@ function M.manage_collections()
     end
     return t
   end
-  scr = ui.list_screen{ title = "Collections", items = items(), item_h = 120,
-    empty = "No collections yet. Collections are sections you name yourself: tap New, or hold a book and choose "
-         .. "“Add to collection”.",
-    actions = { { label = "New", fn = function() new_collection(function() scr:set_items(items()); scr:redraw() end) end } },
+  scr = ui.list_screen{ title = tr("Collections"), items = items(), item_h = 120,
+    empty = tr("No collections yet. Collections are sections you name yourself: tap New, or hold a book and choose “Add to collection”."),
+    actions = { { label = tr("New"), fn = function() new_collection(function() scr:set_items(items()); scr:redraw() end) end } },
     on_back = function() ui.pop_screen(); M.render("full") end }
 end
 
@@ -962,21 +959,21 @@ local function choose_section(anchor)
   end
   for _, f in ipairs(FILTERS) do
     local on = cur_section() == f.id
-    items[#items + 1] = { label = f.label, bold = on, sub = on and "Shown now" or nil, fn = pick(f.id) }
+    items[#items + 1] = { label = f.label, bold = on, sub = on and tr("Shown now") or nil, fn = pick(f.id) }
   end
   for _, c in ipairs(collections) do
     local on = cur_section() == "col:" .. c.name
-    items[#items + 1] = { label = c.name, bold = on, sub = "Collection · " .. #c.items .. (on and " · shown now" or ""),
+    items[#items + 1] = { label = c.name, bold = on, sub = trf("Collection · %s%s", #c.items, (on and tr(" · shown now") or "")),
                           fn = pick("col:" .. c.name) }
   end
-  items[#items + 1] = { label = "New collection…", bold = true, fn = function() new_collection() end }
-  items[#items + 1] = { label = "Manage collections…", bold = true, fn = function() M.manage_collections() end }
+  items[#items + 1] = { label = tr("New collection…"), bold = true, fn = function() new_collection() end }
+  items[#items + 1] = { label = tr("Manage collections…"), bold = true, fn = function() M.manage_collections() end }
   if #items <= 12 then
-    ui.menu{ title = "Show", items = items, anchor = anchor, w = 620 }
+    ui.menu{ title = tr("Show"), items = items, anchor = anchor, w = 620 }
   else
     local li = {}
     for _, it in ipairs(items) do li[#li + 1] = { title = it.label, sub = it.sub, fn = function() ui.pop_screen(); it.fn() end } end
-    ui.list_screen{ title = "Show", items = li, on_back = function() ui.pop_screen() end }
+    ui.list_screen{ title = tr("Show"), items = li, on_back = function() ui.pop_screen() end }
   end
 end
 
@@ -993,9 +990,9 @@ function Header:draw_self()
   self.zones = {}
   if select_mode then
     local n = #selected_keys()
-    S.text(A.M, self.y + (self.h - fb:height()) // 2, n .. " selected", ui.font(28, true))
+    S.text(A.M, self.y + (self.h - fb:height()) // 2, trf("%s selected", n), ui.font(28, true))
     local x = self.w - A.M
-    local acts = { { "Done", "done", true }, { "Delete", "delete" }, { "", "fav" }, { "Collection", "col" } }
+    local acts = { { tr("Done"), "done", true }, { tr("Delete"), "delete" }, { "", "fav" }, { tr("Collection"), "col" } }
     for _, a in ipairs(acts) do
       local f = fb
       local w = a[2] == "fav" and bh + 20 or f:width(a[1]) + 40
@@ -1009,7 +1006,7 @@ function Header:draw_self()
     return
   end
   -- section chip
-  local label = (prefs.view == "shelves" and not shelf_sec) and "Shelves" or section_label()
+  local label = (prefs.view == "shelves" and not shelf_sec) and tr("Shelves") or section_label()
   local cw = math.min(fb:width(label) + 80, self.w // 2)
   S.rrect(A.M, by, cw, bh, bh // 2, ui.BLACK)
   S.text_ellipsis(A.M + 22, self.y + (self.h - fb:height()) // 2, label, fb, cw - 80, ui.WHITE)
@@ -1023,7 +1020,7 @@ function Header:draw_self()
   ui.draw_icon("settings", x + 6, by + 6, bh - 12, bh - 12, bh - 20, ui.BLACK, false)
   self.zones[#self.zones + 1] = { x = x, w = bh, id = "options" }
   if cur_view() ~= "shelves" then
-    local s = SORT_LABEL[prefs.sort] or "Recent"
+    local s = SORT_LABEL[prefs.sort] or tr("Recent")
     local sw = fb:width(s) + 40
     x = x - 14 - sw
     S.rrect_outline(x, by, sw, bh, bh // 2, 2, ui.BLACK)
@@ -1045,13 +1042,13 @@ function Header:on_tap(x)
   if hit == "done" then end_select()
   elseif hit == "delete" then
     local keys = selected_keys()
-    if #keys == 0 then ui.toast("Tap books to select them") else delete_keys(keys, end_select) end
+    if #keys == 0 then ui.toast(tr("Tap books to select them")) else delete_keys(keys, end_select) end
   elseif hit == "fav" then
     local keys = selected_keys()
     if #keys > 0 then toggle_favourite(keys); M.render("text") end
   elseif hit == "col" then
     local keys = selected_keys()
-    if #keys == 0 then ui.toast("Tap books to select them") else choose_collection(keys, anchor) end
+    if #keys == 0 then ui.toast(tr("Tap books to select them")) else choose_collection(keys, anchor) end
   elseif hit == "section" then choose_section(anchor)
   elseif hit == "options" then view_options()
   elseif hit == "sort" then
@@ -1060,10 +1057,10 @@ function Header:on_tap(x)
     for _, s in ipairs(SORTS) do list[#list + 1] = s end
     local items = {}
     for _, s in ipairs(list) do
-      items[#items + 1] = { label = SORT_LABEL[s], bold = prefs.sort == s, sub = prefs.sort == s and "Current" or nil,
+      items[#items + 1] = { label = SORT_LABEL[s], bold = prefs.sort == s, sub = prefs.sort == s and tr("Current") or nil,
                             fn = function() prefs.sort = s; save(); M.render("text") end }
     end
-    ui.menu{ title = "Sort by", items = items, anchor = anchor, w = 460 }
+    ui.menu{ title = tr("Sort by"), items = items, anchor = anchor, w = 460 }
   elseif hit == "refresh" then
     self.busy = true
     self:draw(); S.refresh_sync("fast")
@@ -1081,20 +1078,17 @@ function Empty:draw_self()
   local sec = cur_section()
   local t, text
   if sec:sub(1, 4) == "col:" then
-    t = "“" .. section_label() .. "” is empty"
-    text = "Hold a book or a series in the library and choose “Add to collection”, or select several and tap Collection."
+    t = trf("“%s” is empty", section_label())
+    text = tr("Hold a book or a series in the library and choose “Add to collection”, or select several and tap Collection.")
   elseif sec == "favourites" then
-    t = "No favourites yet"
-    text = "Hold a book or a series and choose “Add to Favourites”."
+    t = tr("No favourites yet")
+    text = tr("Hold a book or a series and choose “Add to Favourites”.")
   elseif sec ~= "all" and #(M.books or {}) > 0 then
-    t = "Nothing here"
-    text = "No entries in " .. section_label() .. ". Tap the section button to show another one."
+    t = tr("Nothing here")
+    text = trf("No entries in %s. Tap the section button to show another one.", section_label())
   else
-    t = "Your library is empty"
-    text = "Copy books, comics and documents into the Books folder (" .. ((gx.paths and gx.paths.books) or "Books") .. "). "
-      .. "EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML and RTF are supported.\n\n"
-      .. "Put each series in its own folder and number the files: \"Dune/01 - Dune.epub\", "
-      .. "\"Snow White/Chapter 04.5.cbz\"."
+    t = tr("Your library is empty")
+    text = trf("Copy books, comics and documents into the Books folder (%s). EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML and RTF are supported.\n\nPut each series in its own folder and number the files: \"Dune/01 - Dune.epub\", \"Snow White/Chapter 04.5.cbz\".", ((gx.paths and gx.paths.books) or tr("Books")))
   end
   S.text((self.w - fb:width(t)) // 2, cy + 200, t, fb)
   S.text_wrap(A.M + 40, cy + 270, text, f, self.w - 2 * A.M - 80, 10, 4, ui.DARK)
@@ -1277,7 +1271,7 @@ function SeriesHead:draw_self()
   -- favourite star at the right of the title
   star(self.w - A.M - 30, self.y + 18 + ft:height() // 2, 26, fav)
   local unit = s.kind == "comic" and "chapters" or "books"
-  local sub = s.count .. " " .. unit .. " · " .. s.finished .. " read"
+  local sub = trf("%s %s · %s read", s.count, unit, s.finished)
   if s.author and s.author ~= "" and s.kind ~= "comic" then sub = s.author .. " · " .. sub end
   S.text_ellipsis(A.M + 44, self.y + 18 + ft:height() + 4, sub, ui.font(24), self.w - 2 * A.M - 60, ui.DARK)
   -- continue card
@@ -1289,7 +1283,7 @@ function SeriesHead:draw_self()
     S.rrect(A.M, cy, self.w - 2 * A.M, 150, 16, 0xEE)
     draw_cover(nxt.path, nxt.title, A.M + 20, cy + 15, 84, 120, nxt.has_cover, function() self:draw() end)
     local fx = A.M + 130
-    local verb = nxt.status == "reading" and "Continue" or (s.started > 0 and "Up next" or "Start reading")
+    local verb = nxt.status == "reading" and tr("Continue") or (s.started > 0 and tr("Up next") or tr("Start reading"))
     S.text(fx, cy + 20, verb, ui.font(24, true), ui.DARK)
     S.text_ellipsis(fx, cy + 54, (nxt.number and (nxt.number .. " · ") or "") .. nxt.title, ui.font(30, true), self.w - fx - A.M - 40)
     S.text_ellipsis(fx, cy + 98, status_text(nxt), ui.font(22), self.w - fx - A.M - 40, ui.DARK)
@@ -1399,7 +1393,7 @@ function M.render(kind)
   else
     M.view = top_page()
   end
-  A.set_content(M.view, top.kind == "series" and "Series" or "Library", kind or "full")
+  A.set_content(M.view, top.kind == "series" and tr("Series") or tr("Library"), kind or "full")
   ui.after(10, load_covers)
 end
 
@@ -1456,10 +1450,10 @@ function M.rescan(announce, no_render)
   local removed = math.max(0, before + added - count_files())
   if not no_render and A and A.current_module and A.current_module() == M then M.render("text") end
   local msg
-  if added > 0 and removed > 0 then msg = string.format("%d new, %d removed", added, removed)
-  elseif added > 0 then msg = added == 1 and "1 new file in your library" or (added .. " new files in your library")
-  elseif removed > 0 then msg = removed == 1 and "1 file removed" or (removed .. " files removed")
-  elseif announce then msg = "Library is up to date (" .. count_files() .. (count_files() == 1 and " file)" or " files)") end
+  if added > 0 and removed > 0 then msg = trf("%d new, %d removed", added, removed)
+  elseif added > 0 then msg = added == 1 and tr("1 new file in your library") or (trf("%s new files in your library", added))
+  elseif removed > 0 then msg = removed == 1 and tr("1 file removed") or (trf("%s files removed", removed))
+  elseif announce then msg = trf("Library is up to date (%s", trn("%s file)", "%s files)", count_files())) end
   if msg then ui.toast(msg, 2500) end
 end
 

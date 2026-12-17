@@ -42,8 +42,8 @@ end
 
 local function note(s)
   local t = {}
-  if s.future then t[#t + 1] = "Used by the reader (coming soon)." end
-  if s.restart then t[#t + 1] = "Takes effect after a restart." end
+  if s.future then t[#t + 1] = tr("Used by the reader (coming soon).") end
+  if s.restart then t[#t + 1] = tr("Takes effect after a restart.") end
   return table.concat(t, " ")
 end
 
@@ -160,20 +160,20 @@ local function row_for(s, w)
       local b = row:add(ui.Button{ x = m, y = y + 30, w = w - 2 * m, h = 92, label = s.label })
       b.on_tap = function()
         local run = function()
-          if s.key == "storage.refresh_library" then ui.toast("Looking for new files…", 800); S.refresh_sync("fast") end
+          if s.key == "storage.refresh_library" then ui.toast(tr("Looking for new files…"), 800); S.refresh_sync("fast") end
           local ok, err = gx.settings.action(s.key)
           if not ok then ui.toast(err)
           elseif s.key == "update.check_now" then M.watch_update_check()
           elseif s.key == "storage.refresh_library" then
             local n = #gx.books.list()
             render("text")
-            ui.toast("Library refreshed: " .. n .. (n == 1 and " file" or " files"), 2500)
+            ui.toast(trf("Library refreshed: %s", trn("%s file", "%s files", n)), 2500)
           end
         end
         if s.key == "system.power_off" or s.key == "system.restart" or s.key == "system.boot_menu" then
           ui.dialog{ title = s.label, text = s.key == "system.boot_menu"
-              and "Atrium will close and the GlyphexOS boot menu opens." or "Are you sure?",
-            buttons = { { label = "Cancel" }, { label = s.label, on_tap = run } } }
+              and tr("Atrium will close and the GlyphexOS boot menu opens.") or tr("Are you sure?"),
+            buttons = { { label = tr("Cancel") }, { label = s.label, on_tap = run } } }
         else
           run()
         end
@@ -182,8 +182,8 @@ local function row_for(s, w)
   elseif s.type == "page" or s.type == "text" then
     local vtext
     if s.type == "text" then
-      if s.secret then vtext = (s.value or "") ~= "" and string.rep("•", 8) or "Not set"
-      else vtext = (s.value or "") ~= "" and s.value or "Not set" end
+      if s.secret then vtext = (s.value or "") ~= "" and string.rep("•", 8) or tr("Not set")
+      else vtext = (s.value or "") ~= "" and s.value or tr("Not set") end
     else
       vtext = s.value ~= "" and s.value or nil
     end
@@ -205,11 +205,11 @@ local function row_for(s, w)
           M.open_page(s.page, s.label)
         else
           ui.ask_text{ title = s.label, text = s.secret and "" or (s.value or ""), mask = s.secret, max_len = s.max,
-            placeholder = s.secret and "Leave empty for no password" or "",
-            hint = s.help, done_label = "Save",
+            placeholder = s.secret and tr("Leave empty for no password") or "",
+            hint = s.help, done_label = tr("Save"),
             on_done = function(t)
               local ok, err = gx.settings.set(s.key, t)
-              if not ok then ui.toast(err) else ui.toast(s.label .. (t == "" and " cleared" or " saved")) end
+              if not ok then ui.toast(err) else ui.toast(s.label .. (t == "" and tr(" cleared") or tr(" saved"))) end
               render("full")
             end }
         end
@@ -258,7 +258,7 @@ local function paged(rows, top, title, page)
     function foot:draw_self()
       S.fill(self.x, self.y, self.w, self.h, ui.WHITE)
       local f, a = ui.font(26), ui.font(44, true)
-      local t = string.format("Page %d of %d", page, #pages)
+      local t = trf("Page %d of %d", page, #pages)
       S.text((self.w - f:width(t)) // 2, self.y + (self.h - f:height()) // 2, t, f, ui.DARK)
       if page > 1 then S.text(A.M, self.y + (self.h - a:height()) // 2, "‹", a) end
       if page < #pages then S.text(self.w - A.M - a:width("›"), self.y + (self.h - a:height()) // 2, "›", a) end
@@ -321,7 +321,7 @@ local check_watch
 function M.watch_update_check()
   if check_watch then ui.cancel(check_watch) end
   local t0 = gx.uptime()
-  local toast = ui.toast("Looking for updates…", 60000)
+  local toast = ui.toast(tr("Looking for updates…"), 60000)
   check_watch = ui.every(1000, function()
     local u = gx.update and gx.update.status() or {}
     if u.state == "checking" and gx.uptime() - t0 < 120000 then return end
@@ -329,17 +329,17 @@ function M.watch_update_check()
     if toast then ui.close_overlay(toast) end
     render("text")
     if u.state == "available" or u.state == "ready" or u.state == "downloading" then
-      local what = u.state == "ready" and "is downloaded and ready to install" or "is available"
-      ui.dialog{ title = "GlyphexOS " .. (u.latest or "") .. " " .. what,
-        text = ((u.notes or "") ~= "" and (u.notes .. "\n\n") or "") .. "You have GlyphexOS " .. (u.current or gx.version) .. ".",
-        buttons = { { label = "Later" }, { label = u.state == "ready" and "Install…" or "Update…", on_tap = ui.software_update } } }
+      local what = u.state == "ready" and tr("is downloaded and ready to install") or tr("is available")
+      ui.dialog{ title = trf("GlyphexOS %s %s", (u.latest or ""), what),
+        text = trf("%sYou have GlyphexOS %s.", ((u.notes or "") ~= "" and (u.notes .. "\n\n") or ""), (u.current or gx.version)),
+        buttons = { { label = tr("Later") }, { label = u.state == "ready" and tr("Install…") or tr("Update…"), on_tap = ui.software_update } } }
     elseif u.state == "up_to_date" then
-      local apps = (u.app_updates or 0) > 0 and ("\n\nApp updates: " .. u.app_names .. " (App Store > Updates).") or ""
-      ui.dialog{ title = "GlyphexOS is up to date", text = "You have the newest version, " .. (u.current or gx.version) .. "." .. apps,
-        buttons = { { label = "OK" } } }
+      local apps = (u.app_updates or 0) > 0 and (trf("\n\nApp updates: %s (App Store > Updates).", u.app_names)) or ""
+      ui.dialog{ title = tr("GlyphexOS is up to date"), text = trf("You have the newest version, %s.%s", (u.current or gx.version), apps),
+        buttons = { { label = tr("OK") } } }
     else
-      ui.dialog{ title = "Could not look for updates", text = (u.error ~= "" and u.error) or "Check Wi-Fi and try again.",
-        buttons = { { label = "OK" } } }
+      ui.dialog{ title = tr("Could not look for updates"), text = (u.error ~= "" and u.error) or tr("Check Wi-Fi and try again."),
+        buttons = { { label = tr("OK") } } }
     end
   end)
 end
@@ -357,8 +357,8 @@ function M.owner_row(id)
       local x = A.M + 24
       if ic then S.image(ic, x, y + 24 + (h - 36 - 72) // 2); x = x + 72 + 24 end
       local f, fs = ui.font(30, true), ui.font(22)
-      S.text_ellipsis(x, y + 46, p.name .. " settings", f, w - x - A.M - 20)
-      S.text_ellipsis(x, y + 46 + f:height() + 4, "From the reading manager chosen above " .. (p.version or ""),
+      S.text_ellipsis(x, y + 46, trf("%s settings", p.name), f, w - x - A.M - 20)
+      S.text_ellipsis(x, y + 46 + f:height() + 4, trf("From the reading manager chosen above %s", (p.version or "")),
                       fs, w - x - A.M - 20, ui.DARK)
     end
   end }
@@ -408,7 +408,7 @@ function M.options_page(s, group)
   if s.grouped and not group then
     local groups, count = {}, {}
     for _, o in ipairs(s.options or {}) do
-      local g = o.group or "Other"
+      local g = o.group or tr("Other")
       if not count[g] then groups[#groups + 1] = g; count[g] = 0 end
       count[g] = count[g] + 1
     end
@@ -421,8 +421,8 @@ function M.options_page(s, group)
           S.fill(self.x, self.y, self.w, self.h, pressed and ui.LIGHT or ui.WHITE)
           local f, fd = ui.font(30, cur), ui.font(22)
           S.text_ellipsis(A.M, y + 22, g, f, w - 2 * A.M - 60)
-          local sub = count[g] .. (count[g] == 1 and " choice" or " choices")
-          if cur then sub = "Current: " .. (s.value_label or "") end
+          local sub = trn("%s choice", "%s choices", count[g])
+          if cur then sub = trf("Current: %s", (s.value_label or "")) end
           S.text_ellipsis(A.M, y + 22 + f:height() + 6, sub, fd, w - 2 * A.M - 60, ui.DARK)
           chevron(w - A.M, y, h)
           S.fill(A.M, y + h - 1, w - 2 * A.M, 1, ui.LIGHT)
@@ -437,7 +437,7 @@ function M.options_page(s, group)
   end
 
   for _, o in ipairs(s.options or {}) do
-    if not group or (o.group or "Other") == group then
+    if not group or (o.group or tr("Other")) == group then
       local h = o.detail and 124 or 104
       rows[#rows + 1] = { h = h, build = function(parent, y)
         local row = parent:add(ui.View{ x = 0, y = y, w = w, h = h })
@@ -485,7 +485,7 @@ render = function(kind)
   ui.wifi_quiet = false                 -- the Networks page sets it again while it is shown
   local rows, header_h, title = top.build()
   cur_view, cur_pages, top.page = paged(rows, header_h, title, top.page)
-  A.set_content(cur_view, "Settings", kind)
+  A.set_content(cur_view, tr("Settings"), kind)
 end
 
 function M.push(build, title, wifi_aware)
@@ -516,7 +516,7 @@ function M.show(a)
   M.custom["@users"] = M.custom["@users"] or require("usersui")
   local cz = require("customizeui")
   M.custom["@topbar"], M.custom["@dock"], M.custom["@wallpaper"], M.custom["@screens"] = cz.topbar, cz.dock, cz.wallpaper, cz.screens
-  stack = { { build = categories_page, title = "Settings", page = 1 } }
+  stack = { { build = categories_page, title = tr("Settings"), page = 1 } }
   render("full")
 end
 

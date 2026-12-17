@@ -58,11 +58,11 @@ function RS.days_in_month(y, m)
   return (m == 2 and RS.is_leap(y)) and 29 or t[m]
 end
 
-RS.MONTHS = { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
-              "November", "December" }
-RS.MON = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" }
-RS.WEEKDAYS = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" }
-RS.WD = { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" }
+RS.MONTHS = { tr("January"), tr("February"), tr("March"), tr("April"), tr("May"), tr("June"), tr("July"), tr("August"), tr("September"), tr("October"),
+              tr("November"), tr("December") }
+RS.MON = { tr("Jan"), tr("Feb"), tr("Mar"), tr("Apr"), tr("May"), tr("Jun"), tr("Jul"), tr("Aug"), tr("Sep"), tr("Oct"), tr("Nov"), tr("Dec") }
+RS.WEEKDAYS = { tr("Sunday"), tr("Monday"), tr("Tuesday"), tr("Wednesday"), tr("Thursday"), tr("Friday"), tr("Saturday") }
+RS.WD = { tr("Sun"), tr("Mon"), tr("Tue"), tr("Wed"), tr("Thu"), tr("Fri"), tr("Sat") }
 
 local day_cache = {}
 --- local day number of a UTC time (and the local hour)
@@ -95,9 +95,9 @@ end
 
 function RS.hm(sec)
   sec = math.floor(sec or 0)
-  if sec < 60 then return sec > 0 and "<1 min" or "0 min" end
+  if sec < 60 then return sec > 0 and tr("<1 min") or tr("0 min") end
   local m = sec // 60
-  if m < 60 then return m .. " min" end
+  if m < 60 then return trf("%s min", m) end
   local h, mm = m // 60, m % 60
   return mm == 0 and (h .. " h") or string.format("%d h %02d", h, mm)
 end
@@ -114,7 +114,18 @@ function RS.num(n)
   return (out:gsub("^,", ""))
 end
 
-function RS.plural(n, one, many) return n == 1 and (n .. " " .. one) or (RS.num(n) .. " " .. (many or one .. "s")) end
+local COUNT = {
+  page = function(n) return trn("%s page", "%s pages", n) end,
+  session = function(n) return trn("%s session", "%s sessions", n) end,
+  day = function(n) return trn("%s day", "%s days", n) end,
+  book = function(n) return trn("%s book", "%s books", n) end,
+  hour = function(n) return trn("%s hour", "%s hours", n) end,
+}
+--- RS.plural(3, "page") -> "3 pages", in the user's language
+function RS.plural(n, what)
+  n = math.tointeger(n) or math.floor(n + 0.5)
+  return COUNT[what](n)
+end
 
 -- ---------------------------------------------------------------- loading
 
@@ -373,11 +384,11 @@ end
 -- ---------------------------------------------------------------- goals
 
 RS.GOAL_KINDS = {
-  books_year = { label = "Books in a year", unit = "books", yearly = true },
-  pages_year = { label = "Pages in a year", unit = "pages", yearly = true },
-  hours_year = { label = "Hours in a year", unit = "hours", yearly = true },
-  books_month = { label = "Books every month", unit = "books", monthly = true },
-  minutes_day = { label = "Minutes every day", unit = "minutes", daily = true },
+  books_year = { label = tr("Books in a year"), unit = "books", yearly = true },
+  pages_year = { label = tr("Pages in a year"), unit = "pages", yearly = true },
+  hours_year = { label = tr("Hours in a year"), unit = "hours", yearly = true },
+  books_month = { label = tr("Books every month"), unit = "books", monthly = true },
+  minutes_day = { label = tr("Minutes every day"), unit = "minutes", daily = true },
 }
 
 function RS.goals()
@@ -419,11 +430,11 @@ end
 
 function RS.goal_label(g)
   local k = RS.GOAL_KINDS[g.kind]
-  if g.kind == "books_year" then return string.format("Read %s in %d", RS.plural(g.target, "book"), g.year) end
-  if g.kind == "pages_year" then return string.format("Read %s pages in %d", RS.num(g.target), g.year) end
-  if g.kind == "hours_year" then return string.format("Read %s in %d", RS.plural(g.target, "hour"), g.year) end
-  if g.kind == "books_month" then return string.format("Read %s every month", RS.plural(g.target, "book")) end
-  if g.kind == "minutes_day" then return string.format("Read %d minutes every day", g.target) end
+  if g.kind == "books_year" then return trf("Read %s in %d", RS.plural(g.target, "book"), g.year) end
+  if g.kind == "pages_year" then return trf("Read %s pages in %d", RS.num(g.target), g.year) end
+  if g.kind == "hours_year" then return trf("Read %s in %d", RS.plural(g.target, "hour"), g.year) end
+  if g.kind == "books_month" then return trf("Read %s every month", RS.plural(g.target, "book")) end
+  if g.kind == "minutes_day" then return trf("Read %d minutes every day", g.target) end
   return k and k.label or g.kind
 end
 
@@ -445,10 +456,10 @@ function Stats:goal_status(g)
   end
   local unit = RS.GOAL_KINDS[g.kind].unit
   local function amount(n)
-    if unit == "hours" then return string.format("%.1f hours", n) end
+    if unit == "hours" then return trf("%.1f hours", n) end
     if unit == "books" then
       local v = math.floor(n * 10 + 0.5) / 10
-      return (v == math.floor(v) and tostring(math.floor(v)) or string.format("%.1f", v)) .. (v == 1 and " book" or " books")
+      return (v == math.floor(v) and tostring(math.floor(v)) or string.format("%.1f", v)) .. (v == 1 and tr(" book") or tr(" books"))
     end
     return RS.num(n) .. " " .. unit
   end
@@ -473,10 +484,10 @@ function Stats:goal_status(g)
       if x and x.seconds >= g.target * 60 then streak = streak + 1; d = d - 1 else break end
     end
     r.met_year, r.met_week, r.streak = met, met_week, streak
-    if min >= g.target then r.lines[#r.lines + 1] = "Done for today: " .. math.floor(min) .. " minutes."
-    else r.lines[#r.lines + 1] = string.format("%d of %d minutes today: %d to go.", math.floor(min), g.target, math.ceil(g.target - min)) end
-    r.lines[#r.lines + 1] = string.format("Met on %d of %d days this year (%d this week).", met, today - y0 + 1, met_week)
-    if streak > 1 then r.lines[#r.lines + 1] = string.format("%d days in a row.", streak) end
+    if min >= g.target then r.lines[#r.lines + 1] = trf("Done for today: %s minutes.", math.floor(min))
+    else r.lines[#r.lines + 1] = trf("%d of %d minutes today: %d to go.", math.floor(min), g.target, math.ceil(g.target - min)) end
+    r.lines[#r.lines + 1] = trf("Met on %d of %d days this year (%d this week).", met, today - y0 + 1, met_week)
+    if streak > 1 then r.lines[#r.lines + 1] = trf("%d days in a row.", streak) end
     return r
   end
   -- yearly or monthly
@@ -494,18 +505,18 @@ function Stats:goal_status(g)
     r.status = "not_started"
     r.expected = 0
     local per_day = g.target / n
-    r.lines[#r.lines + 1] = string.format("Starts in %s.", RS.plural(d0 - today, "day"))
+    r.lines[#r.lines + 1] = trf("Starts in %s.", RS.plural(d0 - today, "day"))
     if unit == "books" then
-      r.lines[#r.lines + 1] = string.format("That is one book every %.1f days (%.1f a month).", n / g.target, g.target / 12)
+      r.lines[#r.lines + 1] = trf("That is one book every %.1f days (%.1f a month).", n / g.target, g.target / 12)
       local avg = self:avg_book_seconds()
       if avg then
-        r.lines[#r.lines + 1] = string.format("Your books take you about %s each, so plan on %s a day.",
+        r.lines[#r.lines + 1] = trf("Your books take you about %s each, so plan on %s a day.",
           RS.hours(avg), RS.hm(avg * g.target / n))
       end
     elseif unit == "pages" then
-      r.lines[#r.lines + 1] = string.format("That is %d pages a day.", math.ceil(per_day))
+      r.lines[#r.lines + 1] = trf("That is %d pages a day.", math.ceil(per_day))
     else
-      r.lines[#r.lines + 1] = string.format("That is %s a day.", RS.hm(per_day * 3600))
+      r.lines[#r.lines + 1] = trf("That is %s a day.", RS.hm(per_day * 3600))
     end
     return r
   end
@@ -516,49 +527,49 @@ function Stats:goal_status(g)
   r.ahead = r.done - r.expected
   if today > d1 then
     r.status = r.done >= g.target and "done" or "over"
-    r.lines[#r.lines + 1] = r.done >= g.target and ("Goal reached: " .. amount(r.done) .. ".")
-      or string.format("Ended at %s of %s (%d%%).", amount(r.done), amount(g.target), math.floor(100 * r.done / g.target))
+    r.lines[#r.lines + 1] = r.done >= g.target and (trf("Goal reached: %s.", amount(r.done)))
+      or trf("Ended at %s of %s (%d%%).", amount(r.done), amount(g.target), math.floor(100 * r.done / g.target))
     return r
   end
   if r.done >= g.target then
     r.status = "done"
-    r.lines[#r.lines + 1] = "Goal reached with " .. RS.plural(left, "day") .. " to spare."
+    r.lines[#r.lines + 1] = trf("Goal reached with %s to spare.", RS.plural(left, "day"))
   else
     local tol = unit == "books" and 0.5 or g.target * 0.02
     r.status = r.ahead >= tol and "ahead" or (r.ahead > -tol and "on_track" or "behind")
     local remaining = g.target - r.done
     if r.status == "ahead" then
-      r.lines[#r.lines + 1] = string.format("Ahead of schedule by %s.", amount(r.ahead))
+      r.lines[#r.lines + 1] = trf("Ahead of schedule by %s.", amount(r.ahead))
     elseif r.status == "on_track" then
-      r.lines[#r.lines + 1] = string.format("On track: %s by today keeps the pace.", amount(r.expected))
+      r.lines[#r.lines + 1] = trf("On track: %s by today keeps the pace.", amount(r.expected))
     else
-      r.lines[#r.lines + 1] = string.format("Behind by %s: by today you would have read %s.", amount(-r.ahead), amount(r.expected))
+      r.lines[#r.lines + 1] = trf("Behind by %s: by today you would have read %s.", amount(-r.ahead), amount(r.expected))
     end
     -- what it takes from here
     local days_for = math.max(1, left + 1)            -- today counts
     r.per_day = remaining / days_for
     r.per_week = r.per_day * 7
     if unit == "books" then
-      r.lines[#r.lines + 1] = string.format("%s to go in %s: one book every %.1f days.", amount(remaining),
+      r.lines[#r.lines + 1] = trf("%s to go in %s: one book every %.1f days.", amount(remaining),
         RS.plural(days_for, "day"), days_for / remaining)
       local avg, nb = self:avg_book_seconds()
       if avg and nb >= 1 then
         local need = remaining * avg / days_for
         local last30 = self:range(today - 29, today).seconds / 30
-        r.lines[#r.lines + 1] = string.format("A book takes you about %s, so that is %s a day. Over the last 30 days you read %s a day%s",
-          RS.hours(avg), RS.hm(need), RS.hm(last30), last30 >= need and " - enough." or " - a little more is needed.")
+        r.lines[#r.lines + 1] = trf("A book takes you about %s, so that is %s a day. Over the last 30 days you read %s a day%s",
+          RS.hours(avg), RS.hm(need), RS.hm(last30), last30 >= need and tr(" - enough.") or tr(" - a little more is needed."))
         r.feasible = last30 >= need
       end
     elseif unit == "pages" then
-      r.lines[#r.lines + 1] = string.format("%s pages to go: %d a day (%d a week).", RS.num(remaining),
+      r.lines[#r.lines + 1] = trf("%s pages to go: %d a day (%d a week).", RS.num(remaining),
         math.ceil(r.per_day), math.ceil(r.per_week))
     else
-      r.lines[#r.lines + 1] = string.format("%.1f hours to go: %s a day.", remaining, RS.hm(r.per_day * 3600))
+      r.lines[#r.lines + 1] = trf("%.1f hours to go: %s a day.", remaining, RS.hm(r.per_day * 3600))
     end
     -- projection at the current pace
     if r.done > 0 and elapsed >= 7 then
       r.projected = r.done * n / elapsed
-      r.lines[#r.lines + 1] = string.format("At your pace so far you would end at %s (%d%% of the goal).",
+      r.lines[#r.lines + 1] = trf("At your pace so far you would end at %s (%d%% of the goal).",
         amount(r.projected), math.floor(100 * r.projected / g.target + 0.5))
     end
   end
