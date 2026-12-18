@@ -193,6 +193,243 @@ msgstr "Den här mappen är tom. Håll ned en app på sidan Appar och välj ”L
 msgid "App list updated"
 msgstr "Applistan uppdaterad"
 
+msgid "Screen"
+msgstr "Skärm"
+
+msgid "Every page turn and drawing on the screen"
+msgstr "Varje sidvändning och allt som ritas på skärmen"
+
+msgid "The light, by how bright and how long"
+msgstr "Ljuset: hur starkt och hur länge"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "The Wi-Fi chip while it is on"
+msgstr "Wi-Fi-chippet medan det är på"
+
+msgid "Processor"
+msgstr "Processor"
+
+msgid "Apps and the system working"
+msgstr "Appar och systemet i arbete"
+
+msgid "Touch screen"
+msgstr "Pekskärm"
+
+msgid "Status light"
+msgstr "Statuslampa"
+
+msgid "Sleep"
+msgstr "Viloläge"
+
+msgid "While the reader sleeps"
+msgstr "Medan läsaren vilar"
+
+msgid "Standby base"
+msgstr "Grundförbrukning"
+
+msgid "Memory and chips that are always on"
+msgstr "Minne och kretsar som alltid är på"
+
+msgid "%.1f Wh"
+msgstr "%.1f Wh"
+
+msgid "%d mWh"
+msgstr "%d mWh"
+
+msgid "%s used, about %d%% of the battery"
+msgstr "%s förbrukat, ungefär %d%% av batteriet"
+
+msgid "Counted since %s"
+msgstr "Räknat sedan %s"
+
+msgid "%s in use · %s asleep"
+msgstr "%s i bruk · %s i viloläge"
+
+msgid "since it was charged to %d%%"
+msgstr "sedan den laddades till %d%%"
+
+msgid "24 hours ago"
+msgstr "för 24 timmar sedan"
+
+msgid "now"
+msgstr "nu"
+
+msgid "gray: front light"
+msgstr "grått: belysning"
+
+msgid "screen %d%%"
+msgstr "skärm %d%%"
+
+msgid "processor %d%%"
+msgstr "processor %d%%"
+
+msgid "network %d%%"
+msgstr "nätverk %d%%"
+
+msgid "%s on screen"
+msgstr "%s på skärmen"
+
+msgid "%s of processor time"
+msgstr "%s processortid"
+
+msgid "The system itself: drivers, the log, the power monitor"
+msgstr "Systemet självt: drivrutiner, loggen, energimätaren"
+
+msgid "Drawing on the screen when no app was in front"
+msgstr "Ritande på skärmen när ingen app låg framme"
+
+msgid "Update checks, time, KDE Connect and other connections of the system"
+msgstr "Uppdateringskontroller, tid, KDE Connect och andra anslutningar från systemet"
+
+msgid "Wi-Fi was on but nothing was sent. Switch it off when you do not need it."
+msgstr "Wi-Fi var på men inget skickades. Stäng av det när du inte behöver det."
+
+msgid "Lower the light or use it less to save the most"
+msgstr "Sänk ljuset eller använd det mindre för att spara mest"
+
+msgid "Memory and chips that are always on while the reader is awake"
+msgstr "Minne och kretsar som alltid är på medan läsaren är vaken"
+
+msgid "The touch screen waiting for your finger"
+msgstr "Pekskärmen som väntar på ditt finger"
+
+msgid "Nothing measured yet. Battery usage is counted while the reader runs on its battery, from the moment it was last charged."
+msgstr "Inget uppmätt än. Förbrukningen räknas medan läsaren går på batteri, från senaste laddningen."
+
+msgid "Battery usage"
+msgstr "Batteriförbrukning"
+
+msgid "By part of the reader"
+msgstr "Per del av läsaren"
+
+msgid "By app and service"
+msgstr "Per app och tjänst"
+
+msgid "Running in the background"
+msgstr "Körs i bakgrunden"
+
+msgid "Open now"
+msgstr "Öppen nu"
+
+msgid "Stop %s?"
+msgstr "Stoppa %s?"
+
+msgid "Stop"
+msgstr "Stopp"
+
+msgid "It closes now. Anything it was doing in the background stops until you open it again."
+msgstr "Den stängs nu. Det den gjorde i bakgrunden stoppas tills du öppnar den igen."
+
+msgid "Estimated: the measured battery drain is shared out by how long each part was on and how much each app made the processor, the screen and Wi-Fi work. It starts again when the reader is unplugged after charging."
+msgstr "Uppskattat: den uppmätta förbrukningen fördelas efter hur länge varje del var på och hur mycket arbete varje app gav processorn, skärmen och Wi-Fi. Räkningen börjar om när läsaren kopplas ur efter laddning."
+
+msgid "Start counting again"
+msgstr "Börja räkna om"
+
+msgid "Start counting again?"
+msgstr "Börja räkna om?"
+
+msgid "Start again"
+msgstr "Börja om"
+
+msgid "Battery usage is cleared and counted from now."
+msgstr "Batteriförbrukningen nollställs och räknas från och med nu."
+
+msgid "Needed for the store, updates, sync and FTP. Off saves the most after the light."
+msgstr "Behövs för butiken, uppdateringar, synkning och FTP. Av sparar mest efter ljuset."
+
+msgid "FTP server"
+msgstr "FTP-server"
+
+msgid "Lets a computer change your files over Wi-Fi. Only while Wi-Fi is on."
+msgstr "Låter en dator ändra dina filer via Wi-Fi. Bara medan Wi-Fi är på."
+
+msgid "Automatic update checks"
+msgstr "Automatisk uppdateringskontroll"
+
+msgid "Looks for new versions of GlyphexOS and your apps now and then."
+msgstr "Letar då och då efter nya versioner av GlyphexOS och dina appar."
+
+msgid "Check for updates on waking"
+msgstr "Leta efter uppdateringar när den vaknar"
+
+msgid "Also looks when the reader wakes up."
+msgstr "Letar också när läsaren vaknar."
+
+msgid "Apps may show messages. Off: no app can wake the screen with one."
+msgstr "Appar får visa meddelanden. Av: ingen app kan väcka skärmen med ett."
+
+msgid "Clipboard history"
+msgstr "Urklippshistorik"
+
+msgid "Status light heartbeat"
+msgstr "Blinkande statuslampa"
+
+msgid "Blinks the white light every 3 s (diagnostics)."
+msgstr "Den vita lampan blinkar var 3:e sekund (felsökning)."
+
+msgid "Apps running now"
+msgstr "Appar som körs nu"
+
+msgid "In front"
+msgstr "Framme"
+
+msgid "Open behind it"
+msgstr "Öppen bakom"
+
+msgid "In the background"
+msgstr "I bakgrunden"
+
+msgid "memory %s"
+msgstr "minne %s"
+
+msgid "running %s"
+msgstr "körs sedan %s"
+
+msgid "%d%% of the battery use"
+msgstr "%d%% av batteriförbrukningen"
+
+msgid "%s was stopped"
+msgstr "%s stoppades"
+
+msgid "No app is running."
+msgstr "Ingen app körs."
+
+msgid "Start by themselves"
+msgstr "Startar av sig själva"
+
+msgid "These apps work in the background from the moment the reader starts (messages, sync, transfers). Off: only while you have them open."
+msgstr "De här apparna arbetar i bakgrunden från att läsaren startar (meddelanden, synkning, överföringar). Av: bara medan du har dem öppna."
+
+msgid "Starts with the reader"
+msgstr "Startar med läsaren"
+
+msgid "Only when opened"
+msgstr "Bara när den öppnas"
+
+msgid "System services"
+msgstr "Systemtjänster"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Connected"
+msgstr "Ansluten"
+
+msgid "Connecting…"
+msgstr "Ansluter…"
+
+msgid "Disconnect"
+msgstr "Koppla från"
+
+msgid "Refresh"
+msgstr "Uppdatera"
+
+msgid "Running now"
+msgstr "Körs nu"
+
 msgid "Hidden"
 msgstr "Dold"
 
@@ -1763,12 +2000,6 @@ msgstr "Lägg till ett VPN"
 msgid "WireGuard files (.conf)"
 msgstr "WireGuard-filer (.conf)"
 
-msgid "Connected"
-msgstr "Ansluten"
-
-msgid "Connecting…"
-msgstr "Ansluter…"
-
 msgid "%s  ·  your address there: %s"
 msgstr "%s  ·  din adress där: %s"
 
@@ -1781,11 +2012,17 @@ msgstr "Den ansluts till Wi-Fi"
 msgid "Choose below what should go through it"
 msgstr "Välj nedan vad som ska gå igenom"
 
-msgid "Disconnect"
-msgstr "Koppla från"
-
 msgid "Connect"
 msgstr "Anslut"
+
+msgid "The system"
+msgstr "Systemet"
+
+msgid "Through the VPN now: %s"
+msgstr "Genom VPN nu: %s"
+
+msgid "Directly over Wi-Fi: %s"
+msgstr "Direkt via Wi-Fi: %s"
 
 msgid "What goes through the VPN"
 msgstr "Vad som går igenom VPN"
@@ -1838,8 +2075,8 @@ msgstr "Hur"
 msgid "Connect by itself"
 msgstr "Anslut automatiskt"
 
-msgid "When a chosen app opens; off again a few minutes after it closes"
-msgstr "När en vald app öppnas; av igen några minuter efter att den stängts"
+msgid "When a chosen app opens; off again when it closes"
+msgstr "När en vald app öppnas; av igen när den stängs"
 
 msgid "As soon as Wi-Fi is there"
 msgstr "Så fort det finns Wi-Fi"
@@ -2672,6 +2909,69 @@ msgstr "Lösenordet för ”%s. Den sparas på denna Kobo."
 msgid "Skip"
 msgstr "Hoppa över"
 
+msgid "When you put it down"
+msgstr "När du lägger ifrån dig den"
+
+msgid "The reader sleeps by itself when you stop using it, and wakes with the power button. Sleeping uses almost no battery."
+msgstr "Läsaren går i viloläge av sig själv när du slutar använda den och vaknar med strömknappen. Viloläget drar nästan inget batteri."
+
+msgid "5 minutes"
+msgstr "5 minuter"
+
+msgid "10 minutes"
+msgstr "10 minuter"
+
+msgid "30 minutes"
+msgstr "30 minuter"
+
+msgid "then sleep"
+msgstr "sedan viloläge"
+
+msgid "Sleep cover"
+msgstr "Vilofodral"
+
+msgid "Sleep when a magnetic cover is closed, wake when it opens"
+msgstr "Vila när ett magnetiskt fodral stängs, vakna när det öppnas"
+
+msgid "The sleep screen shows"
+msgstr "Viloskärmen visar"
+
+msgid "The logo"
+msgstr "Logotypen"
+
+msgid "The page"
+msgstr "Sidan"
+
+msgid "Files and updates"
+msgstr "Filer och uppdateringar"
+
+msgid "With Wi-Fi on, a computer in your network can copy books to the reader and back (FTP), and the GlyphexOS desktop program can set it up. You can change all of this later in Settings."
+msgstr "Med Wi-Fi på kan en dator i ditt nätverk kopiera böcker till läsaren och tillbaka (FTP), och GlyphexOS-programmet för datorn kan ställa in den. Allt detta kan ändras senare i Inställningar."
+
+msgid "Files over Wi-Fi (FTP)"
+msgstr "Filer via Wi-Fi (FTP)"
+
+msgid "On while Wi-Fi is on; the address is in Settings > Wi-Fi & FTP"
+msgstr "På medan Wi-Fi är på; adressen finns under Inställningar > Wi-Fi och FTP"
+
+msgid "FTP password"
+msgstr "FTP-lösenord"
+
+msgid "Set · tap to change it"
+msgstr "Inställt · tryck för att ändra"
+
+msgid "None: anyone in your network can connect · tap to set one"
+msgstr "Inget: vem som helst i ditt nätverk kan ansluta · tryck för att ställa in ett"
+
+msgid "Ask before sharing over USB"
+msgstr "Fråga innan delning via USB"
+
+msgid "When a computer is plugged in. Off: the card is shared at once"
+msgstr "När en dator ansluts. Av: kortet delas direkt"
+
+msgid "Also looks when the reader wakes up"
+msgstr "Letar också när läsaren vaknar"
+
 msgid "Name: %s  (folder /home/%s)"
 msgstr "Namn: %s  (mappen /home/%s)"
 
@@ -2695,6 +2995,18 @@ msgstr "ansluten"
 
 msgid "not connected yet"
 msgstr "inte ansluten än"
+
+msgid "Files over Wi-Fi: %s"
+msgstr "Filer via Wi-Fi: %s"
+
+msgid "on, with a password"
+msgstr "på, med lösenord"
+
+msgid "on, without a password"
+msgstr "på, utan lösenord"
+
+msgid "off"
+msgstr "av"
 
 msgid "Ready"
 msgstr "Klart"
@@ -2802,9 +3114,6 @@ msgstr "Allt är klart"
 msgid "Stop all"
 msgstr "Stoppa alla"
 
-msgid "Stop"
-msgstr "Stopp"
-
 msgid "Apps are being installed"
 msgstr "Appar installeras"
 
@@ -2885,9 +3194,6 @@ msgstr "Stäng av"
 
 msgid "Turn on"
 msgstr "Slå på den"
-
-msgid "Refresh"
-msgstr "Uppdatera"
 
 msgid "Refreshing…"
 msgstr "Uppdaterar…"
@@ -4131,6 +4437,21 @@ msgstr "VPN-servern svarar inte. Kontrollera filen, eller prova en annan server.
 msgid "Connect to Wi-Fi first."
 msgstr "Anslut till Wi-Fi först."
 
+msgid "GlyphexOS (system)"
+msgstr "GlyphexOS (system)"
+
+msgid "Screen (drawing)"
+msgstr "Skärm (ritande)"
+
+msgid "Network (system)"
+msgstr "Nätverk (system)"
+
+msgid "Wi-Fi (staying connected)"
+msgstr "Wi-Fi (förbli ansluten)"
+
+msgid "Standby base (memory, chips)"
+msgstr "Grundförbrukning (minne, kretsar)"
+
 msgid "Display & light"
 msgstr "Skärm och ljus"
 
@@ -4235,6 +4556,18 @@ msgstr "Cirka %d h kvar att läsa"
 
 msgid "(or %d days if it only sleeps)"
 msgstr "(eller %d dagar om den bara sover)"
+
+msgid "Nothing measured since the last charge yet"
+msgstr "Inget uppmätt sedan senaste laddningen"
+
+msgid "Most: %s (%d %%)"
+msgstr "Mest: %s (%d %%)"
+
+msgid "Apps open: %d, in the background: %d"
+msgstr "Öppna appar: %d, i bakgrunden: %d"
+
+msgid "Apps open: %d"
+msgstr "Öppna appar: %d"
 
 msgid "daylight saving time"
 msgstr "sommartid"
@@ -4707,9 +5040,6 @@ msgstr "Öppna vissa typer av filer med en annan läshanterare, t."
 msgid "Installed reading managers"
 msgstr "Installerade läshanterare"
 
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
-
 msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
 msgstr "Tryck på Wi-Fi-ikonen i det övre fältet för att växla den, håll ned den för att välja ett nätverk. Av sparar batteri."
 
@@ -4724,9 +5054,6 @@ msgstr "Anslutningsdetaljer"
 
 msgid "IP address, router, signal, MAC address."
 msgstr "IP-adress, router, signal, MAC-adress."
-
-msgid "VPN"
-msgstr "VPN"
 
 msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
 msgstr "Skicka allt, eller bara de appar du väljer, genom ett WireGuard VPN."
@@ -4751,9 +5078,6 @@ msgstr "Adress till din dator"
 
 msgid "FTP server (files over Wi-Fi)"
 msgstr "FTP-server (filer över Wi-Fi)"
-
-msgid "FTP server"
-msgstr "FTP-server"
 
 msgid "Lets a computer on the same network read and change the files on the SD card."
 msgstr "Låter en dator i samma nätverk läsa och ändra filerna på SD-kortet."
@@ -4803,6 +5127,12 @@ msgstr "Ingen anslutning utan VPN"
 msgid "How long it lasts"
 msgstr "Hur länge den varar"
 
+msgid "What used the battery since it was last charged: each app, the screen, the front light, Wi-Fi, sleep."
+msgstr "Vad som förbrukat batteriet sedan senaste laddningen: varje app, skärmen, belysningen, Wi-Fi, viloläge."
+
+msgid "Apps that are open or work in the background, and system services: see what they use and switch them off."
+msgstr "Appar som är öppna eller arbetar i bakgrunden, och systemtjänster: se vad de förbrukar och stäng av dem."
+
 msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
 msgstr "Ett batteri som inte är fulladdat slits ut långsammare och kan ta längre tid att ladda. Ladda till 100 % innan en resa."
 
@@ -4817,9 +5147,6 @@ msgstr "Stäng av"
 
 msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
 msgstr "Stäng av helt efter så här lång vila. Vilan drar mycket lite batteri, och när batteriet nästan är slut stänger läsaren av sig själv."
-
-msgid "Sleep cover"
-msgstr "Vilofodral"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "Sov när ett magnetiskt lock är stängt och vakna när det öppnas."
@@ -4931,9 +5258,6 @@ msgstr "Skicka en testnotifiering"
 
 msgid "Shows how notifications look."
 msgstr "Visar hur aviseringar ser ut."
-
-msgid "Clipboard history"
-msgstr "Urklippshistorik"
 
 msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
 msgstr "Behåll det du kopierade tidigare, för att klistra in det igen senare (bevaras i din hemmapp; krypterad om ditt hem är). Av: endast det du senast kopierade, och bara tills du startar om datorn."
@@ -5408,9 +5732,6 @@ msgstr "PIN · krypterad"
 
 msgid "Password · encrypted"
 msgstr "Lösenord · krypterat"
-
-msgid "Sleep"
-msgstr "Viloläge"
 
 msgid "Too many wrong tries. Try again in %lu %s."
 msgstr "För många felaktiga försök. Försök igen om %lu %s."

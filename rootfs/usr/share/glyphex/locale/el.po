@@ -193,6 +193,243 @@ msgstr "Αυτός ο φάκελος είναι κενός. Κρατήστε π�
 msgid "App list updated"
 msgstr "Η λίστα εφαρμογών ενημερώθηκε"
 
+msgid "Screen"
+msgstr "Οθόνη"
+
+msgid "Every page turn and drawing on the screen"
+msgstr "Κάθε αλλαγή σελίδας και ό,τι σχεδιάζεται στην οθόνη"
+
+msgid "The light, by how bright and how long"
+msgstr "Το φως: πόσο δυνατό και για πόσο"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "The Wi-Fi chip while it is on"
+msgstr "Το τσιπ Wi-Fi όσο είναι ανοιχτό"
+
+msgid "Processor"
+msgstr "Επεξεργαστής"
+
+msgid "Apps and the system working"
+msgstr "Οι εφαρμογές και το σύστημα σε λειτουργία"
+
+msgid "Touch screen"
+msgstr "Οθόνη αφής"
+
+msgid "Status light"
+msgstr "Λυχνία κατάστασης"
+
+msgid "Sleep"
+msgstr "Αναστολή"
+
+msgid "While the reader sleeps"
+msgstr "Όσο η συσκευή είναι σε αναστολή"
+
+msgid "Standby base"
+msgstr "Βασική κατανάλωση"
+
+msgid "Memory and chips that are always on"
+msgstr "Μνήμη και κυκλώματα που είναι πάντα αναμμένα"
+
+msgid "%.1f Wh"
+msgstr "%.1f Wh"
+
+msgid "%d mWh"
+msgstr "%d mWh"
+
+msgid "%s used, about %d%% of the battery"
+msgstr "Καταναλώθηκαν %s, περίπου %d%% της μπαταρίας"
+
+msgid "Counted since %s"
+msgstr "Μετριέται από %s"
+
+msgid "%s in use · %s asleep"
+msgstr "%s σε χρήση · %s σε αναστολή"
+
+msgid "since it was charged to %d%%"
+msgstr "από τη φόρτιση στο %d%%"
+
+msgid "24 hours ago"
+msgstr "πριν από 24 ώρες"
+
+msgid "now"
+msgstr "τώρα"
+
+msgid "gray: front light"
+msgstr "γκρι: φωτισμός"
+
+msgid "screen %d%%"
+msgstr "οθόνη %d%%"
+
+msgid "processor %d%%"
+msgstr "επεξεργαστής %d%%"
+
+msgid "network %d%%"
+msgstr "δίκτυο %d%%"
+
+msgid "%s on screen"
+msgstr "%s στην οθόνη"
+
+msgid "%s of processor time"
+msgstr "%s χρόνου επεξεργαστή"
+
+msgid "The system itself: drivers, the log, the power monitor"
+msgstr "Το ίδιο το σύστημα: οδηγοί, το αρχείο καταγραφής, η παρακολούθηση ενέργειας"
+
+msgid "Drawing on the screen when no app was in front"
+msgstr "Σχεδίαση στην οθόνη όταν καμία εφαρμογή δεν ήταν μπροστά"
+
+msgid "Update checks, time, KDE Connect and other connections of the system"
+msgstr "Έλεγχοι ενημερώσεων, ώρα, KDE Connect και άλλες συνδέσεις του συστήματος"
+
+msgid "Wi-Fi was on but nothing was sent. Switch it off when you do not need it."
+msgstr "Το Wi-Fi ήταν ανοιχτό αλλά δεν στάλθηκε τίποτα. Κλείστε το όταν δεν το χρειάζεστε."
+
+msgid "Lower the light or use it less to save the most"
+msgstr "Λιγότερο ή πιο σύντομο φως εξοικονομεί τα περισσότερα"
+
+msgid "Memory and chips that are always on while the reader is awake"
+msgstr "Μνήμη και κυκλώματα που είναι πάντα αναμμένα όσο η συσκευή είναι ξύπνια"
+
+msgid "The touch screen waiting for your finger"
+msgstr "Η οθόνη αφής που περιμένει το δάχτυλό σας"
+
+msgid "Nothing measured yet. Battery usage is counted while the reader runs on its battery, from the moment it was last charged."
+msgstr "Δεν έχει μετρηθεί τίποτα ακόμη. Η κατανάλωση μετριέται όσο η συσκευή λειτουργεί με μπαταρία, από την τελευταία φόρτιση."
+
+msgid "Battery usage"
+msgstr "Κατανάλωση μπαταρίας"
+
+msgid "By part of the reader"
+msgstr "Ανά μέρος της συσκευής"
+
+msgid "By app and service"
+msgstr "Ανά εφαρμογή και υπηρεσία"
+
+msgid "Running in the background"
+msgstr "Λειτουργεί στο παρασκήνιο"
+
+msgid "Open now"
+msgstr "Ανοιχτή τώρα"
+
+msgid "Stop %s?"
+msgstr "Διακοπή της εφαρμογής %s;"
+
+msgid "Stop"
+msgstr "Διακοπή"
+
+msgid "It closes now. Anything it was doing in the background stops until you open it again."
+msgstr "Κλείνει τώρα. Ό,τι έκανε στο παρασκήνιο σταματά μέχρι να την ανοίξετε ξανά."
+
+msgid "Estimated: the measured battery drain is shared out by how long each part was on and how much each app made the processor, the screen and Wi-Fi work. It starts again when the reader is unplugged after charging."
+msgstr "Εκτίμηση: η μετρημένη κατανάλωση μοιράζεται ανάλογα με το πόση ώρα ήταν ανοιχτό κάθε μέρος και πόση δουλειά έδωσε κάθε εφαρμογή στον επεξεργαστή, την οθόνη και το Wi-Fi. Η μέτρηση ξεκινά ξανά όταν η συσκευή αποσυνδέεται μετά τη φόρτιση."
+
+msgid "Start counting again"
+msgstr "Νέα μέτρηση"
+
+msgid "Start counting again?"
+msgstr "Νέα μέτρηση;"
+
+msgid "Start again"
+msgstr "Από την αρχή"
+
+msgid "Battery usage is cleared and counted from now."
+msgstr "Η κατανάλωση μπαταρίας διαγράφεται και μετριέται από τώρα."
+
+msgid "Needed for the store, updates, sync and FTP. Off saves the most after the light."
+msgstr "Χρειάζεται για το κατάστημα, τις ενημερώσεις, τον συγχρονισμό και το FTP. Κλειστό εξοικονομεί τα περισσότερα μετά το φως."
+
+msgid "FTP server"
+msgstr "Διακομιστής FTP"
+
+msgid "Lets a computer change your files over Wi-Fi. Only while Wi-Fi is on."
+msgstr "Επιτρέπει σε έναν υπολογιστή να αλλάζει τα αρχεία σας μέσω Wi-Fi. Μόνο όσο το Wi-Fi είναι ανοιχτό."
+
+msgid "Automatic update checks"
+msgstr "Αυτόματος έλεγχος ενημερώσεων"
+
+msgid "Looks for new versions of GlyphexOS and your apps now and then."
+msgstr "Ψάχνει κατά καιρούς για νέες εκδόσεις του GlyphexOS και των εφαρμογών σας."
+
+msgid "Check for updates on waking"
+msgstr "Έλεγχος ενημερώσεων κατά το ξύπνημα"
+
+msgid "Also looks when the reader wakes up."
+msgstr "Ψάχνει και όταν η συσκευή ξυπνά."
+
+msgid "Apps may show messages. Off: no app can wake the screen with one."
+msgstr "Οι εφαρμογές μπορούν να εμφανίζουν μηνύματα. Ανενεργό: καμία εφαρμογή δεν μπορεί να ξυπνήσει την οθόνη με μήνυμα."
+
+msgid "Clipboard history"
+msgstr "Ιστορικό Πρόχειρου"
+
+msgid "Status light heartbeat"
+msgstr "Αναβόσβημα λυχνίας κατάστασης"
+
+msgid "Blinks the white light every 3 s (diagnostics)."
+msgstr "Η λευκή λυχνία αναβοσβήνει κάθε 3 δευτ. (διάγνωση)."
+
+msgid "Apps running now"
+msgstr "Εφαρμογές σε λειτουργία"
+
+msgid "In front"
+msgstr "Μπροστά"
+
+msgid "Open behind it"
+msgstr "Ανοιχτή από πίσω"
+
+msgid "In the background"
+msgstr "Στο παρασκήνιο"
+
+msgid "memory %s"
+msgstr "μνήμη %s"
+
+msgid "running %s"
+msgstr "σε λειτουργία %s"
+
+msgid "%d%% of the battery use"
+msgstr "%d%% της κατανάλωσης"
+
+msgid "%s was stopped"
+msgstr "Η εφαρμογή %s σταμάτησε"
+
+msgid "No app is running."
+msgstr "Καμία εφαρμογή σε λειτουργία."
+
+msgid "Start by themselves"
+msgstr "Ξεκινούν μόνες τους"
+
+msgid "These apps work in the background from the moment the reader starts (messages, sync, transfers). Off: only while you have them open."
+msgstr "Αυτές οι εφαρμογές δουλεύουν στο παρασκήνιο από την εκκίνηση της συσκευής (μηνύματα, συγχρονισμός, μεταφορές). Ανενεργό: μόνο όσο τις έχετε ανοιχτές."
+
+msgid "Starts with the reader"
+msgstr "Ξεκινά με τη συσκευή"
+
+msgid "Only when opened"
+msgstr "Μόνο όταν ανοίγει"
+
+msgid "System services"
+msgstr "Υπηρεσίες συστήματος"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Connected"
+msgstr "Συνδεδεμένο"
+
+msgid "Connecting…"
+msgstr "Σύνδεση…"
+
+msgid "Disconnect"
+msgstr "Αποσύνδεση"
+
+msgid "Refresh"
+msgstr "Ανανέωση"
+
+msgid "Running now"
+msgstr "Σε λειτουργία"
+
 msgid "Hidden"
 msgstr "Κρυφά"
 
@@ -1763,12 +2000,6 @@ msgstr "Προσθήκη VPN"
 msgid "WireGuard files (.conf)"
 msgstr "Αρχεία WireGuard (.conf)"
 
-msgid "Connected"
-msgstr "Συνδεδεμένο"
-
-msgid "Connecting…"
-msgstr "Σύνδεση…"
-
 msgid "%s  ·  your address there: %s"
 msgstr "%s  ·  η διεύθυνσή σας εκεί: %s"
 
@@ -1781,11 +2012,17 @@ msgstr "Συνδέεται με ασύρματο δίκτυο"
 msgid "Choose below what should go through it"
 msgstr "Επιλέξτε παρακάτω τι θα πρέπει να περάσει από αυτό"
 
-msgid "Disconnect"
-msgstr "Αποσύνδεση"
-
 msgid "Connect"
 msgstr "Σύνδεση"
+
+msgid "The system"
+msgstr "Το σύστημα"
+
+msgid "Through the VPN now: %s"
+msgstr "Μέσω VPN τώρα: %s"
+
+msgid "Directly over Wi-Fi: %s"
+msgstr "Απευθείας μέσω Wi-Fi: %s"
 
 msgid "What goes through the VPN"
 msgstr "Τι περνά από το VPN"
@@ -1838,8 +2075,8 @@ msgstr "Πώς"
 msgid "Connect by itself"
 msgstr "Αυτόματη σύνδεση"
 
-msgid "When a chosen app opens; off again a few minutes after it closes"
-msgstr "Όταν ανοίγει μια επιλεγμένη εφαρμογή"
+msgid "When a chosen app opens; off again when it closes"
+msgstr "Όταν ανοίγει μια επιλεγμένη εφαρμογή· κλείνει ξανά όταν εκείνη κλείσει"
 
 msgid "As soon as Wi-Fi is there"
 msgstr "Μόλις υπάρξει σύνδεση στο Διαδίκτυο"
@@ -2672,6 +2909,69 @@ msgstr "Ο κωδικός πρόσβασης του “%s”. Αποθηκεύε
 msgid "Skip"
 msgstr "Παράλειψη"
 
+msgid "When you put it down"
+msgstr "Όταν την αφήνετε"
+
+msgid "The reader sleeps by itself when you stop using it, and wakes with the power button. Sleeping uses almost no battery."
+msgstr "Η συσκευή πέφτει μόνη της σε αναστολή όταν σταματάτε να τη χρησιμοποιείτε και ξυπνά με το κουμπί λειτουργίας. Σε αναστολή σχεδόν δεν καταναλώνει μπαταρία."
+
+msgid "5 minutes"
+msgstr "5 λεπτά"
+
+msgid "10 minutes"
+msgstr "10 λεπτά"
+
+msgid "30 minutes"
+msgstr "30 λεπτά"
+
+msgid "then sleep"
+msgstr "και μετά αναστολή"
+
+msgid "Sleep cover"
+msgstr "Θήκη ύπνου"
+
+msgid "Sleep when a magnetic cover is closed, wake when it opens"
+msgstr "Αναστολή όταν κλείνει μια μαγνητική θήκη, αφύπνιση όταν ανοίγει"
+
+msgid "The sleep screen shows"
+msgstr "Η οθόνη ύπνου δείχνει"
+
+msgid "The logo"
+msgstr "Το λογότυπο"
+
+msgid "The page"
+msgstr "Τη σελίδα"
+
+msgid "Files and updates"
+msgstr "Αρχεία και ενημερώσεις"
+
+msgid "With Wi-Fi on, a computer in your network can copy books to the reader and back (FTP), and the GlyphexOS desktop program can set it up. You can change all of this later in Settings."
+msgstr "Με ανοιχτό Wi-Fi, ένας υπολογιστής στο δίκτυό σας μπορεί να αντιγράφει βιβλία στη συσκευή και πίσω (FTP), και το πρόγραμμα GlyphexOS για υπολογιστή μπορεί να τη ρυθμίσει. Όλα αυτά αλλάζουν αργότερα στις Ρυθμίσεις."
+
+msgid "Files over Wi-Fi (FTP)"
+msgstr "Αρχεία μέσω Wi-Fi (FTP)"
+
+msgid "On while Wi-Fi is on; the address is in Settings > Wi-Fi & FTP"
+msgstr "Ανοιχτό μαζί με το Wi-Fi· η διεύθυνση είναι στις Ρυθμίσεις > Wi-Fi και FTP"
+
+msgid "FTP password"
+msgstr "Κωδικός FTP"
+
+msgid "Set · tap to change it"
+msgstr "Ορίστηκε · πατήστε για αλλαγή"
+
+msgid "None: anyone in your network can connect · tap to set one"
+msgstr "Κανένας: οποιοσδήποτε στο δίκτυό σας μπορεί να συνδεθεί · πατήστε για να ορίσετε"
+
+msgid "Ask before sharing over USB"
+msgstr "Ερώτηση πριν από την κοινή χρήση μέσω USB"
+
+msgid "When a computer is plugged in. Off: the card is shared at once"
+msgstr "Όταν συνδέεται υπολογιστής. Ανενεργό: η κάρτα μοιράζεται αμέσως"
+
+msgid "Also looks when the reader wakes up"
+msgstr "Ψάχνει και όταν η συσκευή ξυπνά"
+
 msgid "Name: %s  (folder /home/%s)"
 msgstr "Όνομα: %s  (φάκελος /αρχικός/%s)"
 
@@ -2695,6 +2995,18 @@ msgstr "συνδεδεμένος"
 
 msgid "not connected yet"
 msgstr "χωρίς σύνδεση ακόμη"
+
+msgid "Files over Wi-Fi: %s"
+msgstr "Αρχεία μέσω Wi-Fi: %s"
+
+msgid "on, with a password"
+msgstr "ενεργό, με κωδικό"
+
+msgid "on, without a password"
+msgstr "ενεργό, χωρίς κωδικό"
+
+msgid "off"
+msgstr "ανενεργό"
 
 msgid "Ready"
 msgstr "Έτοιμο"
@@ -2802,9 +3114,6 @@ msgstr "Έγινε"
 msgid "Stop all"
 msgstr "Διακοπή όλων"
 
-msgid "Stop"
-msgstr "Διακοπή"
-
 msgid "Apps are being installed"
 msgstr "Εγκαθίστανται εφαρμογές"
 
@@ -2885,9 +3194,6 @@ msgstr "Απενεργοποιήστε το"
 
 msgid "Turn on"
 msgstr "Ανάβει"
-
-msgid "Refresh"
-msgstr "Ανανέωση"
 
 msgid "Refreshing…"
 msgstr "Ανανέωση…"
@@ -4131,6 +4437,21 @@ msgstr "Ο διακομιστής δεν απαντά. Ελέγξτε το αρ�
 msgid "Connect to Wi-Fi first."
 msgstr "Συνδεθείτε πρώτα σε Wi-Fi."
 
+msgid "GlyphexOS (system)"
+msgstr "GlyphexOS (σύστημα)"
+
+msgid "Screen (drawing)"
+msgstr "Οθόνη (σχεδίαση)"
+
+msgid "Network (system)"
+msgstr "Δίκτυο (σύστημα)"
+
+msgid "Wi-Fi (staying connected)"
+msgstr "Wi-Fi (παραμονή σε σύνδεση)"
+
+msgid "Standby base (memory, chips)"
+msgstr "Βασική κατανάλωση (μνήμη, κυκλώματα)"
+
 msgid "Display & light"
 msgstr "Οθόνη και φωτισμός"
 
@@ -4235,6 +4556,18 @@ msgstr "Απομένουν περίπου %d ώρες ανάγνωσης"
 
 msgid "(or %d days if it only sleeps)"
 msgstr "(ή %d ημέρες αν είναι μόνο σε αναστολή)"
+
+msgid "Nothing measured since the last charge yet"
+msgstr "Δεν έχει μετρηθεί τίποτα από την τελευταία φόρτιση"
+
+msgid "Most: %s (%d %%)"
+msgstr "Περισσότερο: %s (%d %%)"
+
+msgid "Apps open: %d, in the background: %d"
+msgstr "Ανοιχτές εφαρμογές: %d, στο παρασκήνιο: %d"
+
+msgid "Apps open: %d"
+msgstr "Ανοιχτές εφαρμογές: %d"
 
 msgid "daylight saving time"
 msgstr "θερινή ώρα"
@@ -4707,9 +5040,6 @@ msgstr "Ανοίξτε ορισμένα είδη αρχείων με διαφο�
 msgid "Installed reading managers"
 msgstr "Εγκατεστημένοι διαχειριστές ανάγνωσης"
 
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
-
 msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
 msgstr "Πατήστε το εικονίδιο στην επάνω γραμμή για να κάνετε εναλλαγή, πατήστε παρατεταμένα για να επιλέξετε ένα δίκτυο. Απενεργοποίηση εξοικονομεί μπαταρία."
 
@@ -4724,9 +5054,6 @@ msgstr "Λεπτομέρειες σύνδεσης"
 
 msgid "IP address, router, signal, MAC address."
 msgstr "Διεύθυνση IP, δρομολογητής, σήμα, διεύθυνση MAC."
-
-msgid "VPN"
-msgstr "Α"
 
 msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
 msgstr "Στέλνει τα πάντα, ή μόνο τις εφαρμογές που επιλέγετε, μέσα από ένα WireGuard VPN."
@@ -4751,9 +5078,6 @@ msgstr "Διεύθυνση για τον υπολογιστή σας"
 
 msgid "FTP server (files over Wi-Fi)"
 msgstr "Διακομιστής FTP (αρχεία μέσω Wi-Fi)"
-
-msgid "FTP server"
-msgstr "Διακομιστής FTP"
 
 msgid "Lets a computer on the same network read and change the files on the SD card."
 msgstr "Επιτρέπει σε υπολογιστή στο ίδιο δίκτυο να διαβάζει και να αλλάζει τα αρχεία της κάρτας SD."
@@ -4803,6 +5127,12 @@ msgstr "Καμία σύνδεση χωρίς το VPN"
 msgid "How long it lasts"
 msgstr "Πόσο διαρκεί"
 
+msgid "What used the battery since it was last charged: each app, the screen, the front light, Wi-Fi, sleep."
+msgstr "Τι κατανάλωσε μπαταρία από την τελευταία φόρτιση: κάθε εφαρμογή, η οθόνη, ο φωτισμός, το Wi-Fi, η αναστολή."
+
+msgid "Apps that are open or work in the background, and system services: see what they use and switch them off."
+msgstr "Εφαρμογές ανοιχτές ή στο παρασκήνιο και υπηρεσίες συστήματος: δείτε τι καταναλώνουν και κλείστε τες."
+
 msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
 msgstr "Μια μπαταρία που δεν φορτίζεται μέχρι το τέλος φθείρεται πιο αργά και η διάρκεια ζωής της μειώνεται. Φορτίστε την μπαταρία στο 100% πριν από το ταξίδι."
 
@@ -4817,9 +5147,6 @@ msgstr "Απενεργοποίηση"
 
 msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
 msgstr "Απενεργοποιήστε εντελώς τον υπολογιστή σας μετά από τόσο ύπνο. Η κατάσταση ύπνου χρησιμοποιεί πολύ λίγη μπαταρία και με σχεδόν εξαντλημένη μπαταρία το σύστημα απενεργοποιείται από μόνο του."
-
-msgid "Sleep cover"
-msgstr "Θήκη ύπνου"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "Αποκοιμάται όταν ένα μαγνητικό κάλυμμα είναι κλειστό και ξυπνά όταν ανοίγει."
@@ -4931,9 +5258,6 @@ msgstr "Στείλτε μια δοκιμαστική ειδοποίηση"
 
 msgid "Shows how notifications look."
 msgstr "Δείχνει πώς φαίνονται οι ειδοποιήσεις."
-
-msgid "Clipboard history"
-msgstr "Ιστορικό Πρόχειρου"
 
 msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
 msgstr "Κρατήστε ό,τι αντιγράψατε πριν, για να το επικολλήσετε ξανά αργότερα (διατηρείται στον αρχικό σας φάκελο· κρυπτογραφημένο αν είναι ο αρχικός σας φάκελος). Απενεργοποίηση: μόνο το τελευταίο πράγμα που αντιγράψατε και μόνο μέχρι να κάνετε επανεκκίνηση."
@@ -5408,9 +5732,6 @@ msgstr "ΡΙΝ · κρυπτογραφημένο"
 
 msgid "Password · encrypted"
 msgstr "Κωδικός πρόσβασης · κρυπτογραφημένο"
-
-msgid "Sleep"
-msgstr "Αναστολή"
 
 msgid "Too many wrong tries. Try again in %lu %s."
 msgstr "Πάρα πολλές λάθος προσπάθειες. Δοκιμάστε ξανά σε %lu %s."

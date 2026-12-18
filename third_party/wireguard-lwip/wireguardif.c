@@ -78,6 +78,7 @@ static bool wireguardif_can_send_initiation(struct wireguard_peer *peer) {
 
 static err_t wireguardif_peer_output(struct netif *netif, struct pbuf *q, struct wireguard_peer *peer) {
 	struct wireguard_device *device = (struct wireguard_device *)netif->state;
+	if (!device || !device->udp_pcb) return ERR_IF;     /* GlyphexOS: the tunnel is being closed */
 	// Send to last know port, not the connect port
 	//TODO: Support DSCP and ECN - lwip requires this set on PCB globally, not per packet
 	return udp_sendto(device->udp_pcb, q, &peer->ip, peer->port);
@@ -189,6 +190,7 @@ static err_t wireguardif_output_to_peer(struct netif *netif, struct pbuf *q, con
 // The ipaddr here is the one inside the VPN which we use to lookup the correct peer/endpoint
 static err_t wireguardif_output(struct netif *netif, struct pbuf *q, const ip4_addr_t *ipaddr) {
 	struct wireguard_device *device = (struct wireguard_device *)netif->state;
+	if (!device) return ERR_IF;     /* GlyphexOS: closed tunnel (a TCP reset sent while aborting its connections) */
 	// Send to peer that matches dest IP
 	struct wireguard_peer *peer = peer_lookup_by_allowed_ip(device, ipaddr);
 	if (peer) {
@@ -649,7 +651,7 @@ static err_t wireguardif_lookup_peer(struct netif *netif, u8_t peer_index, struc
 	struct wireguard_peer *peer = NULL;
 	err_t result;
 
-	if (device->valid) {
+	if (device && device->valid) {
 		peer = peer_lookup_by_peer_index(device, peer_index);
 		if (peer) {
 			result = ERR_OK;

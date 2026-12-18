@@ -18,6 +18,8 @@
 #include <glyphex/epdc.h>
 #include <glyphex/power.h>
 #include <glyphex/powermon.h>
+#include <glyphex/energy.h>
+#include <glyphex/runtime.h>
 #include <glyphex/packages.h>
 #include <glyphex/books.h>
 #include <glyphex/paths.h>
@@ -315,7 +317,31 @@ static int info_battery_learned(char *b, size_t n)
     }
     return (int)strlen(b);
 }
-
+static int info_battery_usage(char *b, size_t n)
+{
+    struct energy_report *r = malloc(sizeof(*r));
+    if (!r) return 0;
+    int len;
+    if (energy_report(r) < 0 || r->total_uwh < 1000 || !r->nwho) {
+        len = ksnprintf(b, n, "%s", T("Nothing measured since the last charge yet"));
+    } else {
+        const struct energy_who *w = &r->who[0];
+        const struct package *pk = strncmp(w->id, "sys.", 4) ? packages_find(w->id) : NULL;
+        const char *name = pk ? pk->name : !strcmp(w->id, "sys.light") ? T("Front light") : !strcmp(w->id, "sys.sleep") ? T("Sleep")
+                         : !strcmp(w->id, "sys.wifi_idle") ? T("Wi-Fi") : !strcmp(w->id, "sys.base") ? T("Standby base") : T("GlyphexOS (system)");
+        len = ksnprintf(b, n, T("Most: %s (%d %%)"), name, (int)(w->uwh * 100 / r->total_uwh));
+    }
+    free(r);
+    return len;
+}
+static int info_running(char *b, size_t n)
+{
+    struct runtime_proc pr[16];
+    int k = runtime_list(pr, 16), bg = 0;
+    for (int i = 0; i < k; i++) if (pr[i].where == RP_BACKGROUND) bg++;
+    if (bg) return ksnprintf(b, n, T("Apps open: %d, in the background: %d"), k - bg, bg);
+    return ksnprintf(b, n, T("Apps open: %d"), k);
+}
 
 static int info_version(char *b, size_t n)
 {
@@ -904,6 +930,12 @@ static const struct setting table[] = {
       .info = info_battery_status),
     S(.key = "battery.learned", .category = "power", .label = "How long it lasts", .type = SETTING_INFO,
       .info = info_battery_learned),
+    S(.key = "battery.usage", .category = "power", .label = "Battery usage",
+      .help = "What used the battery since it was last charged: each app, the screen, the front light, Wi-Fi, sleep.",
+      .type = SETTING_PAGE, .page = "@battery_usage", .info = info_battery_usage),
+    S(.key = "system.running", .category = "power", .label = "Running now",
+      .help = "Apps that are open or work in the background, and system services: see what they use and switch them off.",
+      .type = SETTING_PAGE, .page = "@running", .info = info_running),
     S(.key = "battery.health", .category = "power", .label = "Battery condition", .type = SETTING_INFO,
       .info = info_battery_health),
     S(.key = "battery.charge_limit", .category = "power", .label = "Charge up to",

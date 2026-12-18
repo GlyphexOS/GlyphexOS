@@ -46,17 +46,15 @@ end
 function ui.draw_wifi(x, y, size, st)
   st = st or wifi_status()
   local name, gray = ui.wifi_icon(st)
+  local vpn = name == "wifi" and gx.vpn and gx.vpn.status().state
+  if vpn == "connected" or vpn == "connecting" then
+    -- one drawing with the shield worked in (0.14: no pasted white square);
+    -- gray while the tunnel is still being made
+    name, gray = "wifi_vpn", vpn == "connected" and ui.BLACK or ui.GRAY
+  end
   local ic = ui.icon(name, size)
   if ic then S.image(ic, x, y, gray) end
   if st.enabled and BUSY[st.state] then S.circle(x + size - 6, y + 6, 6, ui.BLACK) end
-  if gx.vpn and gx.vpn.status().state == "connected" then        -- a small shield: the VPN is up
-    local s = size * 5 // 9
-    local v = ui.icon("vpn", s)
-    if v then
-      S.rrect(x + size - s + 3, y + size - s + 1, s + 4, s + 4, 6, ui.WHITE)
-      S.image(v, x + size - s + 5, y + size - s + 3, ui.BLACK)
-    end
-  end
 end
 
 --[[ ui.wifi_describe([st]) -> headline, detail, busy

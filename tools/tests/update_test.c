@@ -110,6 +110,7 @@ bool settings_get(const char *k, char *buf, size_t n) { (void)k; if (n) buf[0] =
 int packages_scan(void) { return 0; }
 bool session_sleeping(void) { return false; }
 void session_note_activity(void) {}
+void vpn_set_task_owner(const char *id) { (void)id; }
 enum usb_conn usbms_state(void) { return USBC_NONE; }
 void wifi_status(struct wifi_status *st) { memset(st, 0, sizeof(*st)); }
 int wifi_saved_count(void) { return 0; }

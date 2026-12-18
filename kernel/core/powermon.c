@@ -11,6 +11,7 @@
  */
 #define LOG_TAG "power"
 #include <glyphex/powermon.h>
+#include <glyphex/energy.h>
 #include <glyphex/i18n.h>
 #include <glyphex/config.h>
 #include <glyphex/power.h>
@@ -45,15 +46,7 @@
 #define POLL_MS        5000u            /* charger / percentage change detection */
 #define POLL_PLUGGED_MS 2000u           /* while a cable is in: the UI follows the charger closely */
 #define IRQ_TICK       29               /* Cortex-A9 private timer (scheduler tick) */
-#define MAX_TASKS      32
-
-/* Model constants (mW). Rough, from datasheets/typical values; docs/power.md. */
-#define EST_CPU_ACTIVE_MW_792   200     /* Cortex-A9 executing at 792 MHz vs WFI */
-#define EST_EPD_RAILS_MW        120     /* TPS65185 + panel while the rails are on */
-#define EST_TOUCH_MW            4       /* cyttsp5 active scanning */
-#define EST_LED_MW              10      /* white LED while lit */
-#define EST_WIFI_ON_MW          60      /* RTL8189FS powered but idle */
-#define EST_FL_MW_PER_STEP_X10  5       /* front light: 0.5 mW per brightness step per bank */
+#define MAX_TASKS      64          /* uxTaskGetSystemState returns nothing when there are more */
 
 struct pm_snap {
     uint64_t t_us;
@@ -720,6 +713,8 @@ static float learned_awake_ma(void)
 void powermon_sleep_begin(void)
 {
     read_battery();
+    energy_tick(have_bat && !bat.usb_power && !bat.adapter_power, 0, bat.percent);
+    energy_save();
     session_close("sleep");
     learn_save(true);
 }
@@ -743,6 +738,9 @@ void powermon_sleep_end(uint32_t slept_ms)
         hist_line("asleep", wall_end - slept_ms / 1000, slept_ms / 1000, before.percent, bat.percent, (float)dmah);
         LOGI("asleep %lu min: %d mAh (%d%% -> %d%%), average %.2f mA", (unsigned long)(slept_ms / 60000), dmah,
              before.percent, bat.percent, (double)((float)dmah / h));
+        energy_sleep(slept_ms, (int)(dmah * 3800));          /* mAh at ~3.8 V -> uWh */
+    } else if (!ext) {
+        energy_sleep(slept_ms, 0);
     }
     session_open();
     learn_save(true);
@@ -808,7 +806,7 @@ void powermon_live(struct pm_live *l)
         cached.cpu_busy_pm = di >= dt ? 0 : (int)((dt - di) * 1000 / dt);
         cached.irq_per_s = (int)((uint64_t)(irqs - irq_prev) * 1000000 / dt);
     }
-    for (UBaseType_t i = 0; i < n && cached.ntasks < 16; i++) {
+    for (UBaseType_t i = 0; i < n && cached.ntasks < 40; i++) {
         if (!strcmp(ts[i].pcTaskName, "IDLE")) continue;
         uint64_t before = 0;
         for (int k = 0; k < nprev; k++) if (prev[k].num == ts[i].xTaskNumber) { before = prev[k].rt; break; }
@@ -817,6 +815,9 @@ void powermon_live(struct pm_live *l)
         cached.task[c].pm = dt ? (int)((ts[i].ulRunTimeCounter - before) * 1000 / dt) : 0;
         cached.task[c].stack_free = (int)ts[i].usStackHighWaterMark * 4;
         cached.task[c].state = (int)ts[i].eCurrentState;
+        cached.task[c].prio = (int)ts[i].uxCurrentPriority;
+        cached.task[c].owner = pvTaskGetThreadLocalStoragePointer(ts[i].xHandle, 3);    /* the package it works for */
+        cached.task[c].cpu_s = (uint32_t)(ts[i].ulRunTimeCounter / 1000000u);
     }
     nprev = (int)(n < MAX_TASKS ? n : MAX_TASKS);
     for (int k = 0; k < nprev; k++) { prev[k].num = ts[k].xTaskNumber; prev[k].rt = ts[k].ulRunTimeCounter; }
@@ -870,6 +871,7 @@ static bool read_battery(void)
             fmt_battery(s, sizeof(s), &bi);
             LOGI("charger: %s -> %s; %s", ext_old ? "power connected" : "on battery",
                  ext_new ? "power connected" : "on battery", s);
+            if (ext_old != ext_new) energy_charger(ext_new, bi.percent);
             post_battery_event();
         } else if (note_before != charge_note || paused_before != charge_paused || old.charging != bi.charging) {
             post_battery_event();
@@ -889,6 +891,8 @@ static void monitor_task(void *arg)
         vTaskDelay(pdMS_TO_TICKS(have_bat && (bat.usb_power || bat.adapter_power) ? POLL_PLUGGED_MS : POLL_MS));
         read_battery();
         if (!boot_done_flag) continue;
+        energy_tick(have_bat && !bat.usb_power && !bat.adapter_power, have_bat ? -battery_power_mw(&bat) : -1,
+                    have_bat ? bat.percent : -1);
         uint32_t now = uptime_ms();
         /* one CSV row per minute for the first half hour of a boot (bring-up),
          * then every 10 minutes: the battery history keeps the long view */
@@ -920,12 +924,15 @@ static void monitor_task(void *arg)
     }
 }
 
+uint64_t powermon_out_uwh(void) { return energy_out_mwh_x1000; }
+
 /* Re-read the battery now (cable plugged / unplugged): the UI updates at once. */
 void powermon_poke(void) { read_battery(); }
 
 void powermon_init(void)
 {
     kmutex_init(&pm_lock);
+    energy_init();
     learn_load();
     if (!read_battery())
         LOGW("fuel gauge not readable; battery monitoring limited");
@@ -952,6 +959,7 @@ void powermon_boot_done(unsigned boot_number)
 void powermon_shutdown(void)
 {
     read_battery();
+    energy_save();
     session_close("shutdown");
     learn_save(true);
     kmutex_lock(&pm_lock);

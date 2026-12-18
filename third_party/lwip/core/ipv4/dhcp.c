@@ -129,7 +129,11 @@
 #define DHCP_SET_TIMEOUT_FROM_OFFERED_T2_REBIND(res, dhcp) SET_TIMEOUT_FROM_OFFERED(res, (dhcp)->offered_t2_rebind, 0, 0xffff)
 
 #define DHCP_NEXT_TIMEOUT_THRESHOLD ((60 + DHCP_COARSE_TIMER_SECS / 2) / DHCP_COARSE_TIMER_SECS)
-#define DHCP_REQUEST_BACKOFF_SEQUENCE(tries)   (u16_t)(( (tries) < 6 ? 1 << (tries) : 60) * 1000)
+/* GlyphexOS: the first retries come quickly (0.6 s, 1 s, 2 s, then doubling).
+ * On the Kobo the first one or two DISCOVERs right after the 4-way handshake
+ * were lost every time and lwIP's 2 s + 4 s back-off made every connection
+ * wait ~7 s for its address (0.13.1 logs: key installed -> connected 7.5 s). */
+#define DHCP_REQUEST_BACKOFF_SEQUENCE(tries)   (u16_t)((tries) <= 1 ? 600 : (tries) == 2 ? 1000 : ((tries) < 6 ? 1 << ((tries) - 2) : 60) * 1000)
 
 #endif /* DHCP_DEFINE_CUSTOM_TIMEOUTS */
 
@@ -496,7 +500,7 @@ dhcp_select(struct netif *netif)
   if (dhcp->tries < 255) {
     dhcp->tries++;
   }
-  msecs = (u16_t)((dhcp->tries < 6 ? 1 << dhcp->tries : 60) * 1000);
+  msecs = DHCP_REQUEST_BACKOFF_SEQUENCE(dhcp->tries);     /* GlyphexOS: as for DISCOVER */
   dhcp->request_timeout = (u16_t)((msecs + DHCP_FINE_TIMER_MSECS - 1) / DHCP_FINE_TIMER_MSECS);
   LWIP_DEBUGF(DHCP_DEBUG | LWIP_DBG_STATE, ("dhcp_select(): set request timeout %"U16_F" msecs\n", msecs));
   return result;

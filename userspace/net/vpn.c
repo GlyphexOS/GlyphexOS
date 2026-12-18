@@ -17,6 +17,7 @@
  */
 #define LOG_TAG "vpn"
 #include <glyphex/vpn.h>
+#include <glyphex/energy.h>
 #include <glyphex/config.h>
 #include <glyphex/settings.h>
 #include <glyphex/https.h>
@@ -25,6 +26,7 @@
 #include <glyphex/paths.h>
 #include <glyphex/vfs.h>
 #include <glyphex/runtime.h>
+#include "../runtime/runtime_internal.h"
 #include <glyphex/time.h>
 #include <glyphex/klog.h>
 #include <glyphex/kprintf.h>
@@ -54,7 +56,8 @@
 
 #define TLS_OWNER   3             /* thread-local slot (FreeRTOSConfig.h: traceTASK_CREATE) */
 #define UP_WAIT_MS  15000u        /* a connection waits this long for the tunnel */
-#define IDLE_MS     180000u       /* mode apps, opened by itself: closed when no chosen app has run for this long */
+#define IDLE_MS     180000u       /* mode apps, opened by itself: closed when no chosen app has used it for this long */
+#define GONE_MS     8000u         /* ... and this long after the last chosen app closed (a restart keeps it) */
 
 struct wg_conf {
     char private_key[48], public_key[48], psk[48], host[96];
@@ -74,6 +77,14 @@ static volatile bool want, by_itself;
 static volatile uint32_t last_use_ms;
 static TaskHandle_t task;
 static volatile bool restart;            /* the mode changed: the routes are made again */
+static volatile uint32_t gone_ms;        /* uptime the last chosen app closed (0: one is running) */
+static bool chosen_running(void);
+
+/* Which apps went through the tunnel, and which went around it while it was
+ * up (mode "apps": that must be every app that is not chosen). Shown in
+ * Settings > VPN so the user can see that only the chosen apps use it. */
+#define USERS 12
+static struct vpn_user users[USERS];
 
 /* ------------------------------------------------------------ platform */
 
@@ -311,9 +322,14 @@ static void tunnel_down(void)
         if (wifi) netif_set_default(wifi);
         if (!ip_addr_isany(&wifi_dns)) dns_setserver(0, &wifi_dns);
     }
+    /* Remove the interface first: netif_remove() aborts the connections still
+     * bound to it, and aborting sends a reset through the interface. With the
+     * device already freed that reset read a NULL device (0.13.1: data abort
+     * in peer_lookup_by_allowed_ip, task vpn, right after "closing the
+     * tunnel"). The device goes after nothing can send through it any more. */
     netif_set_down(&wg);
-    wireguardif_shutdown(&wg);
     netif_remove(&wg);
+    wireguardif_shutdown(&wg);
     UNLOCK_TCPIP_CORE();
     wg_added = false;
     peer = WIREGUARDIF_INVALID_INDEX;
@@ -396,20 +412,30 @@ static void vpn_task(void *arg)
     (void)arg;
     uint32_t started = 0, retry = 0;
     for (;;) {
-        ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(want ? (st.state == VPN_CONNECTING ? 200 : 2000) : 30000));
+        ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(want ? (st.state == VPN_CONNECTING ? 200 : gone_ms ? 1000 : 2000) : 30000));
         bool online = https_online();
         uint32_t now = uptime_ms();
         /* "everything" and by itself: as soon as Wi-Fi is there */
         if (!want && online && mode_is("all") && settings_get_int("vpn.auto", 1) && st.state != VPN_FAILED && config_get("vpn.config", "")[0]) {
             want = by_itself = true;
         }
-        if (want && by_itself && mode_is("apps") && now - last_use_ms > IDLE_MS && st.state == VPN_UP) {
-            LOGI("no chosen app is running any more: closing the tunnel");
-            want = false;
+        /* mode "apps": the tunnel lives as long as a chosen app does. It was
+         * left up for three minutes after the app closed (0.13); now it goes
+         * a few seconds after the last one closed, and also when it was
+         * connected by hand. */
+        if (want && mode_is("apps") && wg_added) {
+            bool gone = gone_ms && now - gone_ms > GONE_MS && !chosen_running();
+            bool idle = by_itself && now - last_use_ms > IDLE_MS && !chosen_running();
+            if (gone || idle) {
+                LOGI("%s: closing the tunnel", gone ? "the last chosen app was closed" : "no chosen app used it for 3 minutes");
+                want = false;
+                gone_ms = 0;
+            }
         }
         if (mode_is("off")) want = false;
         if (!want || !online) {
             if (wg_added) tunnel_down();
+            if (!want) memset(users, 0, sizeof(users));
             if (st.state != VPN_OFF && !(st.state == VPN_FAILED && want)) set_state(VPN_OFF, NULL);
             continue;
         }
@@ -480,10 +506,28 @@ int vpn_connect(char *err, size_t errlen)
 
 void vpn_disconnect(void) { want = false; by_itself = false; kick(); }
 
+/* Is any chosen app still open (in front, behind or in the background)? */
+static bool chosen_running(void)
+{
+    char l[512], *save = NULL;
+    ksnprintf(l, sizeof(l), "%s", config_get("vpn.apps", ""));
+    for (char *id = strtok_r(l, ",", &save); id; id = strtok_r(NULL, ",", &save))
+        if (proc_is_running(id)) return true;
+    return false;
+}
+
+void vpn_app_stopped(const char *id)
+{
+    if (!mode_is("apps") || !in_list(id)) return;
+    gone_ms = uptime_ms() | 1;
+    kick();
+}
+
 void vpn_app_started(const char *id)
 {
     if (!mode_is("apps") || !in_list(id)) return;
     last_use_ms = uptime_ms();
+    gone_ms = 0;
     if (want || !settings_get_int("vpn.auto", 1) || !config_get("vpn.config", "")[0]) return;
     LOGI("%s is open: bringing the tunnel up", id);
     if (st.state == VPN_FAILED) st.state = VPN_OFF;
@@ -492,6 +536,31 @@ void vpn_app_started(const char *id)
 }
 
 /* ------------------------------------------------------------ sockets */
+
+static void count(const char *owner, bool tunnel)
+{
+    const char *id = owner ? owner : "system";
+    int slot = -1, oldest = 0;
+    for (int i = 0; i < USERS; i++) {
+        if (users[i].id[0] && !strcmp(users[i].id, id)) { slot = i; break; }
+        if (users[i].last_ms < users[oldest].last_ms) oldest = i;
+    }
+    if (slot < 0) {
+        slot = oldest;
+        memset(&users[slot], 0, sizeof(users[slot]));
+        ksnprintf(users[slot].id, sizeof(users[slot].id), "%s", id);
+        if (tunnel) LOGI("%s: its connections go through the tunnel", id);
+    }
+    if (tunnel) users[slot].tunnel++; else users[slot].direct++;
+    users[slot].last_ms = uptime_ms();
+}
+
+int vpn_users(struct vpn_user *out, int max)
+{
+    int n = 0;
+    for (int i = 0; i < USERS && n < max; i++) if (users[i].id[0]) out[n++] = users[i];
+    return n;
+}
 
 /* For a chosen app: wait until the tunnel is there. True: go through it. False
  * with *blocked: no connection; without: direct. */
@@ -520,6 +589,8 @@ int __wrap_lwip_socket(int domain, int type, int protocol)
     bool vpn = through(vpn_task_owner(), &blocked);
     if (blocked) { errno = ENETDOWN; return -1; }
     int fd = __real_lwip_socket(domain, type, protocol);
+    if (fd >= 0) energy_note_net(vpn_task_owner());         /* Settings > Battery: who used Wi-Fi */
+    if (fd >= 0 && st.state == VPN_UP && (vpn || mode_is("apps"))) count(vpn_task_owner(), vpn || mode_is("all"));
     if (fd >= 0 && vpn && !mode_is("all")) {
         struct ifreq ifr;
         memset(&ifr, 0, sizeof(ifr));

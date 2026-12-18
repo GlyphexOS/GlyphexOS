@@ -15,7 +15,10 @@ been set up (init.c). The pages:
              PIN or password, not even with the card in a computer
   zone       time zone: region and city, 24-hour clock
   battery    charge up to 80 % (the battery stays good for longer) or 100 %
-  wifi       connect now or later; automatic updates for GlyphexOS and apps
+  sleep      when it goes to sleep, the sleep cover, what the sleep screen shows
+  wifi       connect now or later
+  share      files over Wi-Fi (FTP server and its password), USB, updates for
+             GlyphexOS and apps
   ready      a summary; Start applies it (gx.users.setup) and the system
              encrypts the home folder if asked, on its own screen
 
@@ -30,7 +33,7 @@ local S = gx.screen
 local W, H = ui.W, ui.H
 local M = 56
 
-local ORDER = { "language", "light", "you", "lock", "crypt", "zone", "battery", "wifi", "ready" }
+local ORDER = { "language", "light", "you", "lock", "crypt", "zone", "battery", "sleep", "wifi", "share", "ready" }
 local page = 1
 local PAGES = #ORDER
 -- changing the language starts the setup again in it, on the page after
@@ -496,6 +499,61 @@ local function wifi_page()
   return v
 end
 
+-- ---------------------------------------------------------------- sleep (0.14)
+
+local function sleep_page()
+  local v = frame(tr("When you put it down"),
+    tr("The reader sleeps by itself when you stop using it, and wakes with the power button. Sleeping uses almost no battery."))
+  local cw = (W - 2 * M - 2 * 20) // 3
+  for i, o in ipairs({ { "5", tr("5 minutes") }, { "10", tr("10 minutes") }, { "30", tr("30 minutes") } }) do
+    card(v, M + (i - 1) * (cw + 20), 470, cw, 130, o[2], tr("then sleep"), function() return tostring(gx.settings.get("power.sleep_after")) == o[1] end,
+         function() gx.settings.set("power.sleep_after", o[1]) end)
+  end
+  toggle_row(v, 640, tr("Sleep cover"), tr("Sleep when a magnetic cover is closed, wake when it opens"),
+             function() return gx.settings.get("power.sleep_cover") ~= false end,
+             function(val) gx.settings.set("power.sleep_cover", val) end)
+  local sw = (W - 2 * M - 2 * 20) // 3
+  local R = ui.class(ui.View)
+  local r = v:add(R{ x = 0, y = 770, w = W, h = 60 })
+  function R:draw_self() S.fill(self.x, self.y, self.w, self.h, ui.WHITE); S.text(M, self.y + 10, tr("The sleep screen shows"), ui.font(30, true)) end
+  for i, o in ipairs({ { "logo", tr("The logo") }, { "current", tr("The page") }, { "blank", tr("Nothing") } }) do
+    card(v, M + (i - 1) * (sw + 20), 840, sw, 130, o[2], "", function() return gx.settings.get("power.sleep_screen") == o[1] end,
+         function() gx.settings.set("power.sleep_screen", o[1]) end)
+  end
+  nav(v, tr("Next"), function() go(1) end, true)
+  return v
+end
+
+-- ---------------------------------------------------------------- share (0.14)
+
+local function share_page()
+  local v = frame(tr("Files and updates"),
+    tr("With Wi-Fi on, a computer in your network can copy books to the reader and back (FTP), and the GlyphexOS desktop program can set it up. You can change all of this later in Settings."))
+  local y = 470
+  toggle_row(v, y, tr("Files over Wi-Fi (FTP)"), tr("On while Wi-Fi is on; the address is in Settings > Wi-Fi & FTP"),
+             function() return gx.settings.get("ftp.enabled") ~= false and gx.settings.get("ftp.mode") ~= "never" end,
+             function(val) gx.settings.set("ftp.mode", val and "follow" or "never"); gx.settings.set("ftp.enabled", val) end)
+  local P = ui.class(ui.View)
+  local pw = v:add(P{ x = 0, y = y + 110, w = W, h = 110 })
+  function P:draw_self(pressed)
+    S.fill(self.x, self.y, self.w, self.h, pressed and ui.LIGHT or ui.WHITE)
+    local has = (gx.settings.get("ftp.password") or "") ~= ""
+    S.text(M, self.y + 16, tr("FTP password"), ui.font(30, true))
+    S.text_wrap(M, self.y + 60, has and tr("Set · tap to change it") or tr("None: anyone in your network can connect · tap to set one"), ui.font(22), W - 2 * M, 2, 2, ui.DARK)
+    S.fill(M, self.y + 109, W - 2 * M, 1, ui.LIGHT)
+  end
+  function P:on_tap()
+    ui.ask_text{ title = tr("FTP password"), mask = true, max_len = 63, allow_empty = true, done_label = tr("Save"),
+      on_done = function(t) gx.settings.set("ftp.password", t); show("text") end }
+  end
+  toggle_row(v, y + 220, tr("Ask before sharing over USB"), tr("When a computer is plugged in. Off: the card is shared at once"),
+             function() return gx.settings.get("usb.ask") ~= false end, function(val) gx.settings.set("usb.ask", val) end)
+  toggle_row(v, y + 330, tr("Check for updates on waking"), tr("Also looks when the reader wakes up"),
+             function() return gx.settings.get("update.on_wake") ~= false end, function(val) gx.settings.set("update.on_wake", val) end)
+  nav(v, tr("Next"), function() go(1) end, true)
+  return v
+end
+
 -- ---------------------------------------------------------------- 7: ready
 
 local function ready_page()
@@ -505,6 +563,8 @@ local function ready_page()
     trf("Lock: %s", (lock_kind == "pin" and "PIN" or lock_kind == "password" and tr("Password") or tr("none"))),
     trf("Home folder: %s", (encrypt and tr("encrypted after you tap Start (a few seconds)") or tr("not encrypted"))),
     trf("Wi-Fi: %s", (online and tr("connected") or tr("not connected yet"))),
+    trf("Files over Wi-Fi: %s", ((gx.settings.get("ftp.enabled") ~= false and gx.settings.get("ftp.mode") ~= "never") and
+        ((gx.settings.get("ftp.password") or "") ~= "" and tr("on, with a password") or tr("on, without a password")) or tr("off"))),
   }
   local v = frame(tr("Ready"),
     tr("Copy books into the Books folder from a computer (USB cable or FTP), or open the App Store for apps like the Browser, a dictionary, games or Hardcover.\n\nPress the power button briefly to let the reader sleep; hold it to switch it off."))
@@ -531,7 +591,7 @@ end
 -- ---------------------------------------------------------------- run
 
 local PAGE_FN = { language = language_page, light = light_page, you = you_page, lock = lock_page, crypt = crypt_page, zone = zone_page,
-                  battery = battery_page, wifi = wifi_page, ready = ready_page }
+                  battery = battery_page, sleep = sleep_page, wifi = wifi_page, share = share_page, ready = ready_page }
 
 local shown = 0
 function show(kind)

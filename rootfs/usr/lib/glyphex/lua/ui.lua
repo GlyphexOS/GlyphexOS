@@ -172,6 +172,15 @@ function View:draw()
   if moved then S.set_mirror(true) end
   if old ~= nil then S.set_invert(old) end
   draw_depth = draw_depth - 1
+  -- A page drawn again under an open dialog or panel (a setting changed, a
+  -- list came in) painted over it while it still took every tap: the reader
+  -- looked frozen until something redrew it (0.13.1: "Delete the original
+  -- file?" after adding a VPN vanished for ~50 s). Open overlays stay on top.
+  if draw_depth == 0 and ui.app and ui.app.root and #ui.app.overlays > 0 and not self._ov then
+    local r = self
+    while r.parent do r = r.parent end
+    if r == ui.app.root then ui.repaint_overlays() end
+  end
 end
 
 --- Redraw now and ask the run loop for a refresh of the given kind.
@@ -188,8 +197,10 @@ function View:redraw(kind)
   self:draw()
   -- a partial redraw must not cover an open panel (a view inside the panel
   -- is on top already: drawing the whole panel again would only make the
-  -- refresh bigger and slower)
-  if not in_overlay(self) then ui.repaint_overlays() end
+  -- refresh bigger and slower); views of the main screen do it in draw()
+  local r = self
+  while r.parent do r = r.parent end
+  if r ~= ui.app.root and not in_overlay(self) then ui.repaint_overlays() end
   ui.request_refresh(kind or "text")
 end
 

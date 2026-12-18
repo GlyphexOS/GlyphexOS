@@ -193,6 +193,243 @@ msgstr "این پوشه خالی است. یک برنامه را در صفحه ب
 msgid "App list updated"
 msgstr "فهرست برنامه‌ها به‌روزرسانی شد"
 
+msgid "Screen"
+msgstr "صفحه‌نمایش"
+
+msgid "Every page turn and drawing on the screen"
+msgstr "هر ورق زدن و هر چیزی که روی صفحه کشیده می‌شود"
+
+msgid "The light, by how bright and how long"
+msgstr "نور: چقدر روشن و چه مدت"
+
+msgid "Wi-Fi"
+msgstr "وای-فای"
+
+msgid "The Wi-Fi chip while it is on"
+msgstr "تراشهٔ وای‌فای تا وقتی روشن است"
+
+msgid "Processor"
+msgstr "پردازنده"
+
+msgid "Apps and the system working"
+msgstr "کار برنامه‌ها و سیستم"
+
+msgid "Touch screen"
+msgstr "صفحهٔ لمسی"
+
+msgid "Status light"
+msgstr "چراغ وضعیت"
+
+msgid "Sleep"
+msgstr "خواب"
+
+msgid "While the reader sleeps"
+msgstr "وقتی خواننده در خواب است"
+
+msgid "Standby base"
+msgstr "مصرف پایه"
+
+msgid "Memory and chips that are always on"
+msgstr "حافظه و تراشه‌هایی که همیشه روشن‌اند"
+
+msgid "%.1f Wh"
+msgstr "%.1f وات‌ساعت"
+
+msgid "%d mWh"
+msgstr "%d میلی‌وات‌ساعت"
+
+msgid "%s used, about %d%% of the battery"
+msgstr "%s مصرف شد، حدود %d%% باتری"
+
+msgid "Counted since %s"
+msgstr "شمارش از %s"
+
+msgid "%s in use · %s asleep"
+msgstr "%s استفاده · %s خواب"
+
+msgid "since it was charged to %d%%"
+msgstr "از شارژ تا %d%%"
+
+msgid "24 hours ago"
+msgstr "۲۴ ساعت پیش"
+
+msgid "now"
+msgstr "اکنون"
+
+msgid "gray: front light"
+msgstr "خاکستری: نور صفحه"
+
+msgid "screen %d%%"
+msgstr "صفحه %d%%"
+
+msgid "processor %d%%"
+msgstr "پردازنده %d%%"
+
+msgid "network %d%%"
+msgstr "شبکه %d%%"
+
+msgid "%s on screen"
+msgstr "%s روی صفحه"
+
+msgid "%s of processor time"
+msgstr "%s زمان پردازنده"
+
+msgid "The system itself: drivers, the log, the power monitor"
+msgstr "خود سیستم: درایورها، گزارش، پایشگر نیرو"
+
+msgid "Drawing on the screen when no app was in front"
+msgstr "کشیدن روی صفحه وقتی هیچ برنامه‌ای جلو نبود"
+
+msgid "Update checks, time, KDE Connect and other connections of the system"
+msgstr "بررسی به‌روزرسانی‌ها، زمان، KDE Connect و اتصال‌های دیگر سیستم"
+
+msgid "Wi-Fi was on but nothing was sent. Switch it off when you do not need it."
+msgstr "وای‌فای روشن بود اما چیزی فرستاده نشد. وقتی لازمش ندارید خاموشش کنید."
+
+msgid "Lower the light or use it less to save the most"
+msgstr "کم کردن نور یا استفادهٔ کمتر از آن بیشترین صرفه‌جویی را دارد"
+
+msgid "Memory and chips that are always on while the reader is awake"
+msgstr "حافظه و تراشه‌هایی که تا خواننده بیدار است همیشه روشن‌اند"
+
+msgid "The touch screen waiting for your finger"
+msgstr "صفحهٔ لمسی که منتظر انگشت شماست"
+
+msgid "Nothing measured yet. Battery usage is counted while the reader runs on its battery, from the moment it was last charged."
+msgstr "هنوز چیزی اندازه گرفته نشده. مصرف باتری از آخرین شارژ، وقتی خواننده با باتری کار می‌کند، شمرده می‌شود."
+
+msgid "Battery usage"
+msgstr "مصرف باتری"
+
+msgid "By part of the reader"
+msgstr "بر اساس بخش‌های خواننده"
+
+msgid "By app and service"
+msgstr "بر اساس برنامه و سرویس"
+
+msgid "Running in the background"
+msgstr "در پس‌زمینه در حال اجرا"
+
+msgid "Open now"
+msgstr "اکنون باز است"
+
+msgid "Stop %s?"
+msgstr "%s متوقف شود؟"
+
+msgid "Stop"
+msgstr "توقف"
+
+msgid "It closes now. Anything it was doing in the background stops until you open it again."
+msgstr "اکنون بسته می‌شود. کاری که در پس‌زمینه می‌کرد تا وقتی دوباره بازش کنید متوقف می‌ماند."
+
+msgid "Estimated: the measured battery drain is shared out by how long each part was on and how much each app made the processor, the screen and Wi-Fi work. It starts again when the reader is unplugged after charging."
+msgstr "برآورد: مصرف اندازه‌گیری‌شده بر اساس مدت روشن بودن هر بخش و مقدار کاری که هر برنامه از پردازنده، صفحه و وای‌فای خواسته تقسیم می‌شود. وقتی خواننده پس از شارژ از برق جدا شود، شمارش از نو شروع می‌شود."
+
+msgid "Start counting again"
+msgstr "شمارش از نو"
+
+msgid "Start counting again?"
+msgstr "شمارش از نو شود؟"
+
+msgid "Start again"
+msgstr "شروع دوباره"
+
+msgid "Battery usage is cleared and counted from now."
+msgstr "مصرف باتری پاک می‌شود و از اکنون شمرده می‌شود."
+
+msgid "Needed for the store, updates, sync and FTP. Off saves the most after the light."
+msgstr "برای فروشگاه، به‌روزرسانی‌ها، همگام‌سازی و FTP لازم است. خاموش بودنش بعد از نور بیشترین صرفه‌جویی را دارد."
+
+msgid "FTP server"
+msgstr "کارگزار FTP"
+
+msgid "Lets a computer change your files over Wi-Fi. Only while Wi-Fi is on."
+msgstr "به رایانه اجازه می‌دهد پرونده‌هایتان را از راه وای‌فای تغییر دهد. فقط تا وقتی وای‌فای روشن است."
+
+msgid "Automatic update checks"
+msgstr "بررسی خودکار به‌روزرسانی‌ها"
+
+msgid "Looks for new versions of GlyphexOS and your apps now and then."
+msgstr "گاه‌به‌گاه نسخه‌های تازهٔ GlyphexOS و برنامه‌هایتان را جست‌وجو می‌کند."
+
+msgid "Check for updates on waking"
+msgstr "بررسی به‌روزرسانی هنگام بیداری"
+
+msgid "Also looks when the reader wakes up."
+msgstr "وقتی خواننده بیدار می‌شود هم جست‌وجو می‌کند."
+
+msgid "Apps may show messages. Off: no app can wake the screen with one."
+msgstr "برنامه‌ها می‌توانند پیام نشان دهند. خاموش: هیچ برنامه‌ای نمی‌تواند با پیام صفحه را بیدار کند."
+
+msgid "Clipboard history"
+msgstr "تاریخچه تخته یادداشت"
+
+msgid "Status light heartbeat"
+msgstr "چشمک چراغ وضعیت"
+
+msgid "Blinks the white light every 3 s (diagnostics)."
+msgstr "چراغ سفید هر ۳ ثانیه چشمک می‌زند (برای عیب‌یابی)."
+
+msgid "Apps running now"
+msgstr "برنامه‌های در حال اجرا"
+
+msgid "In front"
+msgstr "جلو"
+
+msgid "Open behind it"
+msgstr "باز در پشت"
+
+msgid "In the background"
+msgstr "در پس‌زمینه"
+
+msgid "memory %s"
+msgstr "حافظه %s"
+
+msgid "running %s"
+msgstr "در حال اجرا از %s"
+
+msgid "%d%% of the battery use"
+msgstr "%d%% از مصرف باتری"
+
+msgid "%s was stopped"
+msgstr "%s متوقف شد"
+
+msgid "No app is running."
+msgstr "هیچ برنامه‌ای در حال اجرا نیست."
+
+msgid "Start by themselves"
+msgstr "خودکار شروع می‌شوند"
+
+msgid "These apps work in the background from the moment the reader starts (messages, sync, transfers). Off: only while you have them open."
+msgstr "این برنامه‌ها از لحظهٔ روشن شدن خواننده در پس‌زمینه کار می‌کنند (پیام‌ها، همگام‌سازی، انتقال‌ها). خاموش: فقط وقتی بازشان کرده‌اید."
+
+msgid "Starts with the reader"
+msgstr "با خواننده شروع می‌شود"
+
+msgid "Only when opened"
+msgstr "فقط هنگام باز کردن"
+
+msgid "System services"
+msgstr "سرویس‌های سیستم"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Connected"
+msgstr "متصل"
+
+msgid "Connecting…"
+msgstr "در حال اتصال…"
+
+msgid "Disconnect"
+msgstr "قطع اتصال"
+
+msgid "Refresh"
+msgstr "تازه‌سازی"
+
+msgid "Running now"
+msgstr "در حال اجرا"
+
 msgid "Hidden"
 msgstr "پنهان"
 
@@ -1763,12 +2000,6 @@ msgstr "اضافه کردن VPN"
 msgid "WireGuard files (.conf)"
 msgstr "پرونده‌های WireGuard ‏(.conf)"
 
-msgid "Connected"
-msgstr "متصل"
-
-msgid "Connecting…"
-msgstr "در حال اتصال…"
-
 msgid "%s  ·  your address there: %s"
 msgstr "%s  ·  آدرس شما در آنجا: %s"
 
@@ -1781,11 +2012,17 @@ msgstr "با وای-فای وصل میشه"
 msgid "Choose below what should go through it"
 msgstr "در زیر انتخاب کنید که چه چیزی باید از آن عبور کند"
 
-msgid "Disconnect"
-msgstr "قطع اتصال"
-
 msgid "Connect"
 msgstr "اتصال"
+
+msgid "The system"
+msgstr "سیستم"
+
+msgid "Through the VPN now: %s"
+msgstr "اکنون از راه VPN: %s"
+
+msgid "Directly over Wi-Fi: %s"
+msgstr "مستقیم از راه وای‌فای: %s"
 
 msgid "What goes through the VPN"
 msgstr "آنچه از طریق VPN می گذرد"
@@ -1838,8 +2075,8 @@ msgstr "چگونه"
 msgid "Connect by itself"
 msgstr "اتصال خودکار"
 
-msgid "When a chosen app opens; off again a few minutes after it closes"
-msgstr "هنگامی که یک برنامه انتخاب شده باز می‌شود؛ چند دقیقه بعد از بستن آن دوباره خاموش می‌شود"
+msgid "When a chosen app opens; off again when it closes"
+msgstr "وقتی برنامهٔ انتخاب‌شده باز می‌شود؛ با بسته شدنش دوباره خاموش"
 
 msgid "As soon as Wi-Fi is there"
 msgstr "به محض اینکه وای-فای آنجا باشد"
@@ -2672,6 +2909,69 @@ msgstr "گذرواژه “%s”. در این کتابخوان ذخیره شده 
 msgid "Skip"
 msgstr "رد کردن"
 
+msgid "When you put it down"
+msgstr "وقتی آن را کنار می‌گذارید"
+
+msgid "The reader sleeps by itself when you stop using it, and wakes with the power button. Sleeping uses almost no battery."
+msgstr "خواننده وقتی دیگر از آن استفاده نکنید خودش به خواب می‌رود و با دکمهٔ روشن‌کردن بیدار می‌شود. خواب تقریباً باتری مصرف نمی‌کند."
+
+msgid "5 minutes"
+msgstr "۵ دقیقه"
+
+msgid "10 minutes"
+msgstr "۱۰ دقیقه"
+
+msgid "30 minutes"
+msgstr "۳۰ دقیقه"
+
+msgid "then sleep"
+msgstr "سپس خواب"
+
+msgid "Sleep cover"
+msgstr "قاب خواب"
+
+msgid "Sleep when a magnetic cover is closed, wake when it opens"
+msgstr "خواب با بستن قاب مغناطیسی، بیداری با باز کردنش"
+
+msgid "The sleep screen shows"
+msgstr "صفحهٔ خواب نشان می‌دهد"
+
+msgid "The logo"
+msgstr "نشان"
+
+msgid "The page"
+msgstr "صفحه"
+
+msgid "Files and updates"
+msgstr "پرونده‌ها و به‌روزرسانی‌ها"
+
+msgid "With Wi-Fi on, a computer in your network can copy books to the reader and back (FTP), and the GlyphexOS desktop program can set it up. You can change all of this later in Settings."
+msgstr "با وای‌فای روشن، رایانه‌ای در شبکهٔ شما می‌تواند کتاب‌ها را روی خواننده کپی کند و برگرداند (FTP) و برنامهٔ رایانهٔ GlyphexOS می‌تواند آن را تنظیم کند. همهٔ این‌ها را بعداً در تنظیمات می‌توانید تغییر دهید."
+
+msgid "Files over Wi-Fi (FTP)"
+msgstr "پرونده‌ها از راه وای‌فای (FTP)"
+
+msgid "On while Wi-Fi is on; the address is in Settings > Wi-Fi & FTP"
+msgstr "تا وقتی وای‌فای روشن است روشن؛ نشانی در تنظیمات > وای‌فای و FTP است"
+
+msgid "FTP password"
+msgstr "گذرواژهٔ FTP"
+
+msgid "Set · tap to change it"
+msgstr "تنظیم شده · برای تغییر بزنید"
+
+msgid "None: anyone in your network can connect · tap to set one"
+msgstr "ندارد: هر کسی در شبکهٔ شما می‌تواند وصل شود · برای تنظیم بزنید"
+
+msgid "Ask before sharing over USB"
+msgstr "پرسش پیش از اشتراک از راه USB"
+
+msgid "When a computer is plugged in. Off: the card is shared at once"
+msgstr "وقتی رایانه وصل می‌شود. خاموش: کارت بی‌درنگ به اشتراک گذاشته می‌شود"
+
+msgid "Also looks when the reader wakes up"
+msgstr "وقتی خواننده بیدار می‌شود هم جست‌وجو می‌کند"
+
 msgid "Name: %s  (folder /home/%s)"
 msgstr "نام: %s  (پوشش /home/%s)"
 
@@ -2695,6 +2995,18 @@ msgstr "اتصال"
 
 msgid "not connected yet"
 msgstr "هنوز متصل نیست"
+
+msgid "Files over Wi-Fi: %s"
+msgstr "پرونده‌ها از راه وای‌فای: %s"
+
+msgid "on, with a password"
+msgstr "روشن، با گذرواژه"
+
+msgid "on, without a password"
+msgstr "روشن، بدون گذرواژه"
+
+msgid "off"
+msgstr "خاموش"
 
 msgid "Ready"
 msgstr "آماده"
@@ -2802,9 +3114,6 @@ msgstr "انجام شد"
 msgid "Stop all"
 msgstr "توقف همه"
 
-msgid "Stop"
-msgstr "توقف"
-
 msgid "Apps are being installed"
 msgstr "برنامه‌ها در حال نصب‌اند"
 
@@ -2885,9 +3194,6 @@ msgstr "خاموشش کن"
 
 msgid "Turn on"
 msgstr "روشنش کن"
-
-msgid "Refresh"
-msgstr "تازه‌سازی"
 
 msgid "Refreshing…"
 msgstr "در حال تازه‌سازی…"
@@ -4131,6 +4437,21 @@ msgstr "سرور VPN پاسخ نمی دهد. فایل را بررسی کنید �
 msgid "Connect to Wi-Fi first."
 msgstr "ابتدا به وای-فای متصل شوید."
 
+msgid "GlyphexOS (system)"
+msgstr "GlyphexOS (سیستم)"
+
+msgid "Screen (drawing)"
+msgstr "صفحه (کشیدن)"
+
+msgid "Network (system)"
+msgstr "شبکه (سیستم)"
+
+msgid "Wi-Fi (staying connected)"
+msgstr "وای‌فای (وصل ماندن)"
+
+msgid "Standby base (memory, chips)"
+msgstr "مصرف پایه (حافظه، تراشه‌ها)"
+
 msgid "Display & light"
 msgstr "نمایشگر و نور"
 
@@ -4235,6 +4556,18 @@ msgstr "حدود %d h از خواندن باقی مانده است"
 
 msgid "(or %d days if it only sleeps)"
 msgstr "(یا %d روز اگر فقط در حالت خواب باشد)"
+
+msgid "Nothing measured since the last charge yet"
+msgstr "از آخرین شارژ هنوز چیزی اندازه گرفته نشده"
+
+msgid "Most: %s (%d %%)"
+msgstr "بیشترین: %s (%d %%)"
+
+msgid "Apps open: %d, in the background: %d"
+msgstr "برنامه‌های باز: %d، در پس‌زمینه: %d"
+
+msgid "Apps open: %d"
+msgstr "برنامه‌های باز: %d"
 
 msgid "daylight saving time"
 msgstr "ساعت تابستانی"
@@ -4707,9 +5040,6 @@ msgstr "باز کردن برخی از انواع فایل‌ها با یک مد�
 msgid "Installed reading managers"
 msgstr "مدیران خواندن نصب شده"
 
-msgid "Wi-Fi"
-msgstr "وای-فای"
-
 msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
 msgstr "برای تغییر آن، بر روی آیکون وای‌فای در نوار بالا ضربه بزنید و برای انتخاب یک شبکه نگه دارید. خاموش کردن باتری را حفظ می‌کند."
 
@@ -4724,9 +5054,6 @@ msgstr "جزئیات اتصال"
 
 msgid "IP address, router, signal, MAC address."
 msgstr "آدرس IP، روتر، سیگنال، آدرس MAC."
-
-msgid "VPN"
-msgstr "VPN"
 
 msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
 msgstr "همه چیز را یا فقط برنامه‌هایی که انتخاب می‌کنید، از طریق یک وایرگارد وی پی ان ارسال کنید."
@@ -4751,9 +5078,6 @@ msgstr "آدرس کامپیوتر شما"
 
 msgid "FTP server (files over Wi-Fi)"
 msgstr "سرور FTP (پرونده ها از طریق وای فای)"
-
-msgid "FTP server"
-msgstr "کارگزار FTP"
 
 msgid "Lets a computer on the same network read and change the files on the SD card."
 msgstr "به یک کامپیوتر در همان شبکه اجازه می‌دهد تا فایل‌های روی کارت SD را بخواند و تغییر دهد."
@@ -4803,6 +5127,12 @@ msgstr "بدون VPN هیچ اتصالی وجود ندارد"
 msgid "How long it lasts"
 msgstr "چقدر طول میکشه"
 
+msgid "What used the battery since it was last charged: each app, the screen, the front light, Wi-Fi, sleep."
+msgstr "آنچه از آخرین شارژ باتری مصرف کرده: هر برنامه، صفحه، نور صفحه، وای‌فای، خواب."
+
+msgid "Apps that are open or work in the background, and system services: see what they use and switch them off."
+msgstr "برنامه‌های باز یا در حال کار در پس‌زمینه و سرویس‌های سیستم: ببینید چه مصرف می‌کنند و خاموششان کنید."
+
 msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
 msgstr "باتری ای که تا انتهای شارژ نشده باشد، به آهستگی از بین می رود. قبل از سفر تا ۱۰۰ درصد شارژ کنید."
 
@@ -4817,9 +5147,6 @@ msgstr "خاموش کردن"
 
 msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
 msgstr "بعد از خوابیدن اینقدر طولانی، کاملاً خاموش شوید. حالت خواب از باتری بسیار کمی استفاده می‌کند و با باتری تقریباً خالی خواننده خود به خود خاموش می‌شود."
-
-msgid "Sleep cover"
-msgstr "قاب خواب"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "هنگامی که یک پوشش مغناطیسی بسته می‌شود به خواب می‌رود و وقتی باز می‌شود بیدار می‌شود."
@@ -4931,9 +5258,6 @@ msgstr "ارسال یک اطلاعیه آزمایشی"
 
 msgid "Shows how notifications look."
 msgstr "نشان می‌دهد اعلان‌ها چه شکلی هستند."
-
-msgid "Clipboard history"
-msgstr "تاریخچه تخته یادداشت"
 
 msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
 msgstr "آنچه را که قبلاً رونوشت کرده‌اید نگه دارید تا بعداً دوباره چسبانید (در پوشه اصلی خود نگه دارید؛ اگر پوشه اصلی شما باشد، رمزگذاری کنید). خاموش: فقط آخرین چیزی که کپی کردید و تنها تا زمانی که دوباره شروع کنید."
@@ -5408,9 +5732,6 @@ msgstr "PIN · رمزگذاری شده"
 
 msgid "Password · encrypted"
 msgstr "رمز عبور · رمزگذاری شده"
-
-msgid "Sleep"
-msgstr "خواب"
 
 msgid "Too many wrong tries. Try again in %lu %s."
 msgstr "تلاش نادرست زیاد بود. پس از %lu %s دوباره امتحان کنید."

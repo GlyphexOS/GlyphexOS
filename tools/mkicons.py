@@ -293,6 +293,40 @@ def sys_wifi_noconn(c):
     c.line([(91, 65), (67, 89)], 8)
 
 
+# 0.14: the Wi-Fi fan with the VPN shield worked in (not a pasted square):
+# a clear gap around the shield keeps both shapes readable at status-bar size
+@icon(SYS + "wifi_vpn.png")
+def sys_wifi_vpn(c):
+    for r in (58, 39, 20):                       # the fan, a little smaller and to the left
+        c.arc(42 - r, 74 - r, 42 + r, 74 + r, 225, 315, 10)
+    c.ellipse(34, 66, 50, 82)
+    shield = [(78, 50), (99, 57), (99, 74), (93, 88), (78, 99), (63, 88), (57, 74), (57, 57)]
+    gap = [(78, 43), (106, 52), (106, 76), (98, 94), (78, 107), (58, 94), (50, 76), (50, 52)]
+    c.poly(gap, 0)
+    c.poly(shield)
+    c.ellipse(73.5, 62, 82.5, 71, value=0)
+    c.poly([(78, 66), (81.5, 85), (74.5, 85)], 0)
+
+
+# 0.14: the browser's switch between turning pages and scrolling
+@icon(SYS + "pages.png", 96)
+def sys_pages(c):
+    c.rrect(14, 8, 62, 88, 6, fill=False, width=7)
+    c.line([(26, 30), (50, 30)], 6)
+    c.line([(26, 48), (50, 48)], 6)
+    c.line([(26, 66), (44, 66)], 6)
+    c.poly([(70, 34), (92, 48), (70, 62)])
+
+
+@icon(SYS + "scroll.png", 96)
+def sys_scroll(c):
+    c.rrect(22, 24, 74, 72, 6, fill=False, width=7)
+    c.line([(34, 42), (62, 42)], 6)
+    c.line([(34, 56), (56, 56)], 6)
+    c.poly([(48, 2), (62, 18), (34, 18)])
+    c.poly([(48, 94), (62, 78), (34, 78)])
+
+
 @icon("packages/atrium/icons/usb.png")
 def cat_usb(c):
     c.line([(50, 92), (50, 14)], 7)

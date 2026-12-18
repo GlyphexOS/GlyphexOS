@@ -191,6 +191,243 @@ msgstr "此文件夹为空。 在“应用程序”页面上按住某个应用�
 msgid "App list updated"
 msgstr "应用程序列表更新"
 
+msgid "Screen"
+msgstr "屏幕"
+
+msgid "Every page turn and drawing on the screen"
+msgstr "每次翻页和屏幕上画出的一切"
+
+msgid "The light, by how bright and how long"
+msgstr "灯光：多亮、开多久"
+
+msgid "Wi-Fi"
+msgstr "无线网络"
+
+msgid "The Wi-Fi chip while it is on"
+msgstr "开着时的 Wi-Fi 芯片"
+
+msgid "Processor"
+msgstr "处理器"
+
+msgid "Apps and the system working"
+msgstr "应用和系统在工作"
+
+msgid "Touch screen"
+msgstr "触摸屏"
+
+msgid "Status light"
+msgstr "状态灯"
+
+msgid "Sleep"
+msgstr "休眠"
+
+msgid "While the reader sleeps"
+msgstr "阅读器休眠时"
+
+msgid "Standby base"
+msgstr "基础耗电"
+
+msgid "Memory and chips that are always on"
+msgstr "始终开着的内存和芯片"
+
+msgid "%.1f Wh"
+msgstr "%.1f Wh"
+
+msgid "%d mWh"
+msgstr "%d mWh"
+
+msgid "%s used, about %d%% of the battery"
+msgstr "已用 %s，约占电池的 %d%%"
+
+msgid "Counted since %s"
+msgstr "自 %s 起统计"
+
+msgid "%s in use · %s asleep"
+msgstr "使用 %s · 休眠 %s"
+
+msgid "since it was charged to %d%%"
+msgstr "自充电到 %d%% 起"
+
+msgid "24 hours ago"
+msgstr "24 小时前"
+
+msgid "now"
+msgstr "现在"
+
+msgid "gray: front light"
+msgstr "灰色：前光"
+
+msgid "screen %d%%"
+msgstr "屏幕 %d%%"
+
+msgid "processor %d%%"
+msgstr "处理器 %d%%"
+
+msgid "network %d%%"
+msgstr "网络 %d%%"
+
+msgid "%s on screen"
+msgstr "屏幕显示 %s"
+
+msgid "%s of processor time"
+msgstr "处理器时间 %s"
+
+msgid "The system itself: drivers, the log, the power monitor"
+msgstr "系统本身：驱动、日志、电量监测"
+
+msgid "Drawing on the screen when no app was in front"
+msgstr "没有应用在前台时的屏幕绘制"
+
+msgid "Update checks, time, KDE Connect and other connections of the system"
+msgstr "检查更新、时间、KDE Connect 及系统的其他连接"
+
+msgid "Wi-Fi was on but nothing was sent. Switch it off when you do not need it."
+msgstr "Wi-Fi 开着但没有发送任何东西。不需要时请关掉。"
+
+msgid "Lower the light or use it less to save the most"
+msgstr "调暗前光或少开一会儿最省电"
+
+msgid "Memory and chips that are always on while the reader is awake"
+msgstr "阅读器醒着时始终开着的内存和芯片"
+
+msgid "The touch screen waiting for your finger"
+msgstr "等待你手指的触摸屏"
+
+msgid "Nothing measured yet. Battery usage is counted while the reader runs on its battery, from the moment it was last charged."
+msgstr "还没有测量到任何数据。自上次充电起，阅读器用电池运行时会统计耗电。"
+
+msgid "Battery usage"
+msgstr "电池用量"
+
+msgid "By part of the reader"
+msgstr "按阅读器部件"
+
+msgid "By app and service"
+msgstr "按应用和服务"
+
+msgid "Running in the background"
+msgstr "在后台运行"
+
+msgid "Open now"
+msgstr "正在打开"
+
+msgid "Stop %s?"
+msgstr "停止 %s？"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "It closes now. Anything it was doing in the background stops until you open it again."
+msgstr "它会立即关闭。它在后台做的事会暂停，直到你再次打开它。"
+
+msgid "Estimated: the measured battery drain is shared out by how long each part was on and how much each app made the processor, the screen and Wi-Fi work. It starts again when the reader is unplugged after charging."
+msgstr "估算：测得的耗电按各部件开着的时间，以及各应用让处理器、屏幕和 Wi-Fi 工作的多少来分配。充电后拔下线时重新统计。"
+
+msgid "Start counting again"
+msgstr "重新统计"
+
+msgid "Start counting again?"
+msgstr "重新统计？"
+
+msgid "Start again"
+msgstr "重新开始"
+
+msgid "Battery usage is cleared and counted from now."
+msgstr "电池用量将被清除，从现在起重新统计。"
+
+msgid "Needed for the store, updates, sync and FTP. Off saves the most after the light."
+msgstr "应用商店、更新、同步和 FTP 需要它。关掉它是仅次于前光的省电办法。"
+
+msgid "FTP server"
+msgstr "FTP服务器"
+
+msgid "Lets a computer change your files over Wi-Fi. Only while Wi-Fi is on."
+msgstr "让电脑通过 Wi-Fi 修改你的文件。仅在 Wi-Fi 开着时。"
+
+msgid "Automatic update checks"
+msgstr "自动检查更新"
+
+msgid "Looks for new versions of GlyphexOS and your apps now and then."
+msgstr "不时查找 GlyphexOS 和你的应用的新版本。"
+
+msgid "Check for updates on waking"
+msgstr "唤醒时检查更新"
+
+msgid "Also looks when the reader wakes up."
+msgstr "阅读器唤醒时也会查找。"
+
+msgid "Apps may show messages. Off: no app can wake the screen with one."
+msgstr "应用可以显示消息。关：任何应用都不能用消息唤醒屏幕。"
+
+msgid "Clipboard history"
+msgstr "剪贴板历史记录"
+
+msgid "Status light heartbeat"
+msgstr "状态灯闪烁"
+
+msgid "Blinks the white light every 3 s (diagnostics)."
+msgstr "白色指示灯每 3 秒闪一次（诊断用）。"
+
+msgid "Apps running now"
+msgstr "正在运行的应用"
+
+msgid "In front"
+msgstr "在前台"
+
+msgid "Open behind it"
+msgstr "在后面打开"
+
+msgid "In the background"
+msgstr "在后台"
+
+msgid "memory %s"
+msgstr "内存 %s"
+
+msgid "running %s"
+msgstr "已运行 %s"
+
+msgid "%d%% of the battery use"
+msgstr "占电池用量的 %d%%"
+
+msgid "%s was stopped"
+msgstr "已停止 %s"
+
+msgid "No app is running."
+msgstr "没有正在运行的应用。"
+
+msgid "Start by themselves"
+msgstr "自动启动"
+
+msgid "These apps work in the background from the moment the reader starts (messages, sync, transfers). Off: only while you have them open."
+msgstr "这些应用从阅读器启动起就在后台工作（消息、同步、传输）。关：仅在你打开它们时。"
+
+msgid "Starts with the reader"
+msgstr "随阅读器启动"
+
+msgid "Only when opened"
+msgstr "仅在打开时"
+
+msgid "System services"
+msgstr "系统服务"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Connected"
+msgstr "已连接"
+
+msgid "Connecting…"
+msgstr "正在连接…"
+
+msgid "Disconnect"
+msgstr "断开连接"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Running now"
+msgstr "正在运行"
+
 msgid "Hidden"
 msgstr "已隐藏"
 
@@ -1753,12 +1990,6 @@ msgstr "添加VPN"
 msgid "WireGuard files (.conf)"
 msgstr "WireGuard 文件（.conf）"
 
-msgid "Connected"
-msgstr "已连接"
-
-msgid "Connecting…"
-msgstr "正在连接…"
-
 msgid "%s  ·  your address there: %s"
 msgstr "%s  ·  你的地址在那里: %s"
 
@@ -1771,11 +2002,17 @@ msgstr "它可以连接到Wi-Fi"
 msgid "Choose below what should go through it"
 msgstr "请在下面选择应该通过的内容"
 
-msgid "Disconnect"
-msgstr "断开连接"
-
 msgid "Connect"
 msgstr "连接"
+
+msgid "The system"
+msgstr "系统"
+
+msgid "Through the VPN now: %s"
+msgstr "现在经过 VPN：%s"
+
+msgid "Directly over Wi-Fi: %s"
+msgstr "直接通过 Wi-Fi：%s"
 
 msgid "What goes through the VPN"
 msgstr "通过VPN传输的内容"
@@ -1828,8 +2065,8 @@ msgstr "方式"
 msgid "Connect by itself"
 msgstr "自动连接"
 
-msgid "When a chosen app opens; off again a few minutes after it closes"
-msgstr "当选择的应用程序打开时;关闭后几分钟再次关闭"
+msgid "When a chosen app opens; off again when it closes"
+msgstr "所选应用打开时；关闭后再关掉"
 
 msgid "As soon as Wi-Fi is there"
 msgstr "只要有Wi-Fi就可以了"
@@ -2660,6 +2897,69 @@ msgstr "“%s”的密码。 该书已保存在Kobo上。"
 msgid "Skip"
 msgstr "跳过"
 
+msgid "When you put it down"
+msgstr "放下时"
+
+msgid "The reader sleeps by itself when you stop using it, and wakes with the power button. Sleeping uses almost no battery."
+msgstr "停止使用后阅读器会自动休眠，按电源键唤醒。休眠几乎不耗电。"
+
+msgid "5 minutes"
+msgstr "5 分钟"
+
+msgid "10 minutes"
+msgstr "10 分钟"
+
+msgid "30 minutes"
+msgstr "30 分钟"
+
+msgid "then sleep"
+msgstr "后休眠"
+
+msgid "Sleep cover"
+msgstr "休眠保护套"
+
+msgid "Sleep when a magnetic cover is closed, wake when it opens"
+msgstr "合上磁吸保护套时休眠，打开时唤醒"
+
+msgid "The sleep screen shows"
+msgstr "休眠画面显示"
+
+msgid "The logo"
+msgstr "标志"
+
+msgid "The page"
+msgstr "页面"
+
+msgid "Files and updates"
+msgstr "文件和更新"
+
+msgid "With Wi-Fi on, a computer in your network can copy books to the reader and back (FTP), and the GlyphexOS desktop program can set it up. You can change all of this later in Settings."
+msgstr "Wi-Fi 开着时，你网络中的电脑可以把书复制到阅读器上，也可以复制回来（FTP），GlyphexOS 电脑程序还能设置它。以后都可以在设置中修改。"
+
+msgid "Files over Wi-Fi (FTP)"
+msgstr "通过 Wi-Fi 传文件（FTP）"
+
+msgid "On while Wi-Fi is on; the address is in Settings > Wi-Fi & FTP"
+msgstr "随 Wi-Fi 开启；地址在 设置 > Wi-Fi 与 FTP 中"
+
+msgid "FTP password"
+msgstr "FTP 密码"
+
+msgid "Set · tap to change it"
+msgstr "已设置 · 点按可更改"
+
+msgid "None: anyone in your network can connect · tap to set one"
+msgstr "无：你网络中的任何人都能连接 · 点按设置"
+
+msgid "Ask before sharing over USB"
+msgstr "通过 USB 共享前询问"
+
+msgid "When a computer is plugged in. Off: the card is shared at once"
+msgstr "连接电脑时。关：立即共享存储卡"
+
+msgid "Also looks when the reader wakes up"
+msgstr "阅读器唤醒时也会查找"
+
 msgid "Name: %s  (folder /home/%s)"
 msgstr "名称: %s  (文件夹 /home/%s )"
 
@@ -2683,6 +2983,18 @@ msgstr "连接"
 
 msgid "not connected yet"
 msgstr "尚未连接"
+
+msgid "Files over Wi-Fi: %s"
+msgstr "通过 Wi-Fi 传文件：%s"
+
+msgid "on, with a password"
+msgstr "开，有密码"
+
+msgid "on, without a password"
+msgstr "开，无密码"
+
+msgid "off"
+msgstr "关"
 
 msgid "Ready"
 msgstr "就绪"
@@ -2788,9 +3100,6 @@ msgstr "都做好了"
 msgid "Stop all"
 msgstr "全部停止"
 
-msgid "Stop"
-msgstr "停止"
-
 msgid "Apps are being installed"
 msgstr "正在安装应用"
 
@@ -2871,9 +3180,6 @@ msgstr "关掉"
 
 msgid "Turn on"
 msgstr "开机"
-
-msgid "Refresh"
-msgstr "刷新"
 
 msgid "Refreshing…"
 msgstr "正在刷新…"
@@ -4105,6 +4411,21 @@ msgstr "VPN服务器没有响应。 检查文件是否正确,或者尝试另一�
 msgid "Connect to Wi-Fi first."
 msgstr "首先连接到Wi-Fi。"
 
+msgid "GlyphexOS (system)"
+msgstr "GlyphexOS（系统）"
+
+msgid "Screen (drawing)"
+msgstr "屏幕（绘制）"
+
+msgid "Network (system)"
+msgstr "网络（系统）"
+
+msgid "Wi-Fi (staying connected)"
+msgstr "Wi-Fi（保持连接）"
+
+msgid "Standby base (memory, chips)"
+msgstr "基础耗电（内存、芯片）"
+
 msgid "Display & light"
 msgstr "显示与灯光"
 
@@ -4209,6 +4530,18 @@ msgstr "剩下大约 %d h 的读取时间"
 
 msgid "(or %d days if it only sleeps)"
 msgstr "(如果它只睡觉,则为 %d 天 )"
+
+msgid "Nothing measured since the last charge yet"
+msgstr "自上次充电以来还没有测量到数据"
+
+msgid "Most: %s (%d %%)"
+msgstr "最多：%s（%d %%）"
+
+msgid "Apps open: %d, in the background: %d"
+msgstr "打开的应用：%d，后台：%d"
+
+msgid "Apps open: %d"
+msgstr "打开的应用：%d"
 
 msgid "daylight saving time"
 msgstr "夏令时间"
@@ -4681,9 +5014,6 @@ msgstr "使用不同的读取管理器打开某些类型的文件。"
 msgid "Installed reading managers"
 msgstr "安装了读取管理器"
 
-msgid "Wi-Fi"
-msgstr "无线网络"
-
 msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
 msgstr "点击顶部栏中的Wi-Fi图标可切换网络,按住它即可选择网络。 关机节省电池。"
 
@@ -4698,9 +5028,6 @@ msgstr "连接详情"
 
 msgid "IP address, router, signal, MAC address."
 msgstr "IP地址、路由器、信号、MAC地址。"
-
-msgid "VPN"
-msgstr "VPN"
 
 msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
 msgstr "通过WireGuard VPN发送所有内容或仅您选择的应用程序。"
@@ -4725,9 +5052,6 @@ msgstr "您的电脑地址"
 
 msgid "FTP server (files over Wi-Fi)"
 msgstr "FTP服务器(通过Wi-Fi传输文件 )"
-
-msgid "FTP server"
-msgstr "FTP服务器"
 
 msgid "Lets a computer on the same network read and change the files on the SD card."
 msgstr "允许同一网络上的计算机读取和更改SD卡上的文件。"
@@ -4777,6 +5101,12 @@ msgstr "没有VPN就无法连接"
 msgid "How long it lasts"
 msgstr "多久才能恢复"
 
+msgid "What used the battery since it was last charged: each app, the screen, the front light, Wi-Fi, sleep."
+msgstr "自上次充电以来是什么用了电：每个应用、屏幕、前光、Wi-Fi、休眠。"
+
+msgid "Apps that are open or work in the background, and system services: see what they use and switch them off."
+msgstr "打开着或在后台工作的应用，以及系统服务：查看它们的用量并关掉它们。"
+
 msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
 msgstr "没有充满电量的电池会更慢地耗损. 行程前充电至100 %。"
 
@@ -4791,9 +5121,6 @@ msgstr "关机"
 
 msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
 msgstr "睡了这么久后,完全关掉电源。 睡眠时使用的电池非常少，当电池几乎用完时，读卡器会自动关机。"
-
-msgid "Sleep cover"
-msgstr "休眠保护套"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "磁性盖子关闭时睡眠,打开时唤醒。"
@@ -4905,9 +5232,6 @@ msgstr "发送测试通知"
 
 msgid "Shows how notifications look."
 msgstr "展示通知的样子。"
-
-msgid "Clipboard history"
-msgstr "剪贴板历史记录"
 
 msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
 msgstr "保留之前复制的内容,以便稍后再次粘贴(保存在您的主文件夹中;如果您的主文件夹是加密的,则进行加密 )。 关闭:仅复制最后一件事,直到重新启动。"
@@ -5382,9 +5706,6 @@ msgstr "PIN · 加密"
 
 msgid "Password · encrypted"
 msgstr "密码 · 加密"
-
-msgid "Sleep"
-msgstr "休眠"
 
 msgid "Too many wrong tries. Try again in %lu %s."
 msgstr "错误次数过多。请在 %lu %s后重试。"

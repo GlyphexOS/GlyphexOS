@@ -64,6 +64,29 @@ The model only splits the measured total. It does not replace it. When the
 battery is charging the current includes the charge current, so no breakdown
 is computed.
 
+## Battery usage (0.14)
+
+*Settings › Power & battery › Battery usage* and the System Monitor's Battery tab
+(`kernel/core/energy.c`, `gx.power.usage()`, `/proc/battery_usage`). Every 15 s on
+battery the model of the parts (processor, display rails, front light, Wi-Fi, touch,
+LED) is scaled to what the fuel gauge measured in that time; what the model cannot
+explain is the *standby base* (memory, regulators, SoC idle). Then it is shared out:
+
+| Part | Counted for |
+|---|---|
+| processor | each task by its run time: a task counts for the package it works for (the owner slot of `vpn.c`, inherited by an app's threads), else for a system part by its name (`display`, `touch`, `wifi`/`tcpip`/`https`... = network, the rest = GlyphexOS) |
+| screen | the package in front |
+| Wi-Fi | the packages that opened connections in those 15 s, by their number; without any, *Wi-Fi (staying connected)* |
+| front light, touch, LED, base | themselves |
+| sleep | measured over the whole sleep from the fuel gauge (`powermon_sleep_end`) |
+
+Kept in `/var/lib/glyphex/battery-usage.txt` (every 10 minutes, before sleep and at
+shutdown), 24 hourly totals for the chart. It starts again when the reader is unplugged
+after charging (at least 5 points more, or 95 %), or with *Start counting again*.
+*Running now* (next to it) lists the open and background apps with their memory and share,
+the apps that start by themselves (switch: `apps.background.<id>`) and the system
+services that cost battery.
+
 ## "Not optimised yet" list
 
 Each report checks the hardware state and lists what still wastes power,

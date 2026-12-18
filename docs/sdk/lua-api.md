@@ -22,7 +22,7 @@ Conventions:
 | Function | Description |
 |---|---|
 | `gx.version` | system version string, e.g. `"0.2.0"` |
-| `gx.api` | API level (number), `8` (1: first release; 2: reading managers, `gx.doc`, `gx.reader`, TrueType fonts, time zones; 3 (0.8): `ui.set_fullscreen`, update notices; 4 (0.9): `gx.alarm`, `gx.users`, `gx.net.request`, `gx.time.zones`, `background = auto`; 5 (0.10): `gx.clipboard`; 6 (0.11): users' pictures, `gx.users.choose`/`lock_now`, `gx.system.screen`, `img:cover`/`fade`, `gx.screen.image_round`, the emoji and picture pickers, the configurable top bar; every app also gets the `wake` event when the reader wakes, background apps included; 7 (0.12): `gx.gray`; 8 (0.13): translations (`tr`, `trf`, `trn`, `gx.i18n`), text shaping and right-to-left, `gx.vpn`, headers in `gx.net.get` and of answers, the modules `http`, `flow`, `dates`, `game`) |
+| `gx.api` | API level (number), `9` (1: first release; 2: reading managers, `gx.doc`, `gx.reader`, TrueType fonts, time zones; 3 (0.8): `ui.set_fullscreen`, update notices; 4 (0.9): `gx.alarm`, `gx.users`, `gx.net.request`, `gx.time.zones`, `background = auto`; 5 (0.10): `gx.clipboard`; 6 (0.11): users' pictures, `gx.users.choose`/`lock_now`, `gx.system.screen`, `img:cover`/`fade`, `gx.screen.image_round`, the emoji and picture pickers, the configurable top bar; every app also gets the `wake` event when the reader wakes, background apps included; 7 (0.12): `gx.gray`; 8 (0.13): translations (`tr`, `trf`, `trn`, `gx.i18n`), text shaping and right-to-left, `gx.vpn`, headers in `gx.net.get` and of answers, the modules `http`, `flow`, `dates`, `game`; 9 (0.14): `gx.power.usage`, `gx.system.processes`/`stop`/`set_background`, `gx.vpn.users`, tasks with their app in `gx.system.load`, header actions drawn by the app (`draw`)) |
 | `gx.log(msg)` / `gx.warn(msg)` | write to the system log (`/var/log/latest.log`) with your package id as tag. `print()` also logs |
 | `gx.exit([result])` | end this process normally. The process below gets a `resume` event with `result` (string, ≤ 47 bytes) |
 | `gx.delay(ms)` | sleep without handling events (≤ 10 s; prefer timers) |
@@ -196,6 +196,8 @@ Images are freed by the garbage collector.
 |---|---|
 | `gx.power.battery()` | `{ percent, voltage_mv, current_ma, power_mw, charging, usb, full, minutes_left, state }`, or `nil` if the fuel gauge is unreadable. `current_ma`/`power_mw` are negative while discharging. `minutes_left` is -1 when unknown or charging (smoothed estimate) |
 | `gx.power.battery_stats()` | what the system learned: `{ ready, minutes_left, learn_progress, health, health_progress, capacity_mah, design_mah, cycles, drain_pct_per_hour, standby_days, charge_minutes, awake_mw, asleep_mw }` (fields missing until known; `health` appears only when fully calculated) |
+| `gx.power.usage()` (API 9) | battery usage since the last charge (kernel/core/energy.c, docs/power.md "Battery usage"): `{ since, since_percent, on_battery_s, asleep_s, total_mwh, parts = { screen, light, wifi, cpu, touch, led, sleep, base } (mWh), who = { {id, name, system, mwh, cpu_mwh, screen_mwh, net_mwh, cpu_s, front_s, conns}, ... } (biggest first; ids of system parts start with "sys."), hours = { {hour, mwh, parts}, ... } (the last 24, oldest first) }` |
+| `gx.power.usage_reset()` (API 9) | built-in packages and apps with `system` in `permissions`: start counting again |
 | `gx.power.sleep()` | go to sleep now |
 | `gx.power.poweroff()` | shut down (asks nothing: confirm first) |
 | `gx.power.restart()` | restart |
@@ -332,7 +334,10 @@ Available to every package, meaningful in packages of type `reader`
 | `gx.system.hardware()` | the bring-up results: `{ {name, state = "OK"|"WARN"|"FAIL"|"SKIP", detail}, ... }` |
 | `gx.system.home()` / `set_home(id)` | the default home manager (setting `system.home`) |
 | `gx.system.boot_menu()` | stop all packages and show the boot menu |
-| `gx.system.load()` | `{ cpu (% since the previous call), irq_per_s, tasks = { {name, cpu, stack_free}, ... } }` |
+| `gx.system.load()` | `{ cpu (% since the previous call), irq_per_s, tasks = { {name, cpu, stack_free, priority, cpu_s, state, app}, ... } }`; `app`: the package a task works for (API 9), `state`: `running`, `ready`, `blocked`, `suspended` |
+| `gx.system.processes()` (API 9) | what runs: `{ {id, name, where = "front"|"behind"|"background", home, system, autostart, memory, memory_peak, running_s, cpu_ms, events}, ... }` |
+| `gx.system.stop(id)` (API 9) | built-in packages and apps with `system` in `permissions`: stop a running package (never the home manager) |
+| `gx.system.set_background(id, on)` (API 9) | the same: an app with `background = auto` starts with the reader (on) or only when opened; applied at once |
 | `gx.system.screen(which)` (API 6) | the user's own `"sleep"`, `"off"`, `"restart"` or `"lock"` screen: `{ picture = path or nil, text }` (Settings > Customize) |
 | `gx.system.set_screen_picture(which, path or nil)` (API 6) | built-in packages only: copy a picture (scaled to the screen, gray) to `/etc/glyphex/screens/<which>.png`, or remove it. Texts are the settings `screens.<which>.text` |
 
@@ -515,6 +520,7 @@ See [translations.md](translations.md). `gx.i18n`: `code` ("de"), `name`, `rtl`,
 | | |
 |---|---|
 | `gx.vpn.status()` | `{ state, config, endpoint, ip, error, connected_s, here }`; `here`: whether this app goes through the tunnel |
+| `gx.vpn.users()` (API 9) | who connected while the tunnel was up: `{ {id, tunnel, direct, ago_s}, ... }`; `id` is a package or `"system"`. With "only chosen apps" every other app shows up with `direct` only |
 
 Changes send a `wifi` event with key `vpn`.
 

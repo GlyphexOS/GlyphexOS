@@ -193,6 +193,243 @@ msgstr "Bu dizin boştur. Uygulama sayfasında bir uygulamayı tutarak “Dizine
 msgid "App list updated"
 msgstr "Uygulama listesi güncellendi"
 
+msgid "Screen"
+msgstr "Ekran"
+
+msgid "Every page turn and drawing on the screen"
+msgstr "Her sayfa çevirme ve ekrana çizilen her şey"
+
+msgid "The light, by how bright and how long"
+msgstr "Işık: ne kadar parlak ve ne kadar süre"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "The Wi-Fi chip while it is on"
+msgstr "Açık olduğu sürece Wi-Fi yongası"
+
+msgid "Processor"
+msgstr "İşlemci"
+
+msgid "Apps and the system working"
+msgstr "Çalışan uygulamalar ve sistem"
+
+msgid "Touch screen"
+msgstr "Dokunmatik ekran"
+
+msgid "Status light"
+msgstr "Durum ışığı"
+
+msgid "Sleep"
+msgstr "Uyku"
+
+msgid "While the reader sleeps"
+msgstr "Okuyucu uykudayken"
+
+msgid "Standby base"
+msgstr "Temel tüketim"
+
+msgid "Memory and chips that are always on"
+msgstr "Her zaman açık olan bellek ve yongalar"
+
+msgid "%.1f Wh"
+msgstr "%.1f Wh"
+
+msgid "%d mWh"
+msgstr "%d mWh"
+
+msgid "%s used, about %d%% of the battery"
+msgstr "%s harcandı, pilin yaklaşık %%%d kadarı"
+
+msgid "Counted since %s"
+msgstr "%s tarihinden beri sayılıyor"
+
+msgid "%s in use · %s asleep"
+msgstr "%s kullanım · %s uyku"
+
+msgid "since it was charged to %d%%"
+msgstr "%%%d düzeyine şarj edildiğinden beri"
+
+msgid "24 hours ago"
+msgstr "24 saat önce"
+
+msgid "now"
+msgstr "şimdi"
+
+msgid "gray: front light"
+msgstr "gri: ön ışık"
+
+msgid "screen %d%%"
+msgstr "ekran %%%d"
+
+msgid "processor %d%%"
+msgstr "işlemci %%%d"
+
+msgid "network %d%%"
+msgstr "ağ %%%d"
+
+msgid "%s on screen"
+msgstr "ekranda %s"
+
+msgid "%s of processor time"
+msgstr "%s işlemci süresi"
+
+msgid "The system itself: drivers, the log, the power monitor"
+msgstr "Sistemin kendisi: sürücüler, günlük, güç izleyici"
+
+msgid "Drawing on the screen when no app was in front"
+msgstr "Önde hiçbir uygulama yokken ekrana çizim"
+
+msgid "Update checks, time, KDE Connect and other connections of the system"
+msgstr "Güncelleme denetimleri, saat, KDE Connect ve sistemin diğer bağlantıları"
+
+msgid "Wi-Fi was on but nothing was sent. Switch it off when you do not need it."
+msgstr "Wi-Fi açıktı ama hiçbir şey gönderilmedi. Gerekmediğinde kapatın."
+
+msgid "Lower the light or use it less to save the most"
+msgstr "Işığı azaltmak ya da daha az kullanmak en çok tasarruf sağlar"
+
+msgid "Memory and chips that are always on while the reader is awake"
+msgstr "Okuyucu uyanıkken her zaman açık olan bellek ve yongalar"
+
+msgid "The touch screen waiting for your finger"
+msgstr "Parmağınızı bekleyen dokunmatik ekran"
+
+msgid "Nothing measured yet. Battery usage is counted while the reader runs on its battery, from the moment it was last charged."
+msgstr "Henüz bir şey ölçülmedi. Pil kullanımı, okuyucu pille çalışırken son şarjdan itibaren sayılır."
+
+msgid "Battery usage"
+msgstr "Pil kullanımı"
+
+msgid "By part of the reader"
+msgstr "Okuyucunun bölümlerine göre"
+
+msgid "By app and service"
+msgstr "Uygulama ve hizmete göre"
+
+msgid "Running in the background"
+msgstr "Arka planda çalışıyor"
+
+msgid "Open now"
+msgstr "Şu an açık"
+
+msgid "Stop %s?"
+msgstr "%s durdurulsun mu?"
+
+msgid "Stop"
+msgstr "Durdur"
+
+msgid "It closes now. Anything it was doing in the background stops until you open it again."
+msgstr "Şimdi kapanır. Arka planda yaptıkları, onu yeniden açana kadar durur."
+
+msgid "Estimated: the measured battery drain is shared out by how long each part was on and how much each app made the processor, the screen and Wi-Fi work. It starts again when the reader is unplugged after charging."
+msgstr "Tahmini: ölçülen pil tüketimi, her bölümün ne kadar açık kaldığına ve her uygulamanın işlemciye, ekrana ve Wi-Fi'ye ne kadar iş yaptırdığına göre paylaştırılır. Okuyucu şarjdan sonra çıkarıldığında sayım yeniden başlar."
+
+msgid "Start counting again"
+msgstr "Yeniden saymaya başla"
+
+msgid "Start counting again?"
+msgstr "Yeniden saymaya başlansın mı?"
+
+msgid "Start again"
+msgstr "Yeniden başla"
+
+msgid "Battery usage is cleared and counted from now."
+msgstr "Pil kullanımı silinir ve şimdiden itibaren sayılır."
+
+msgid "Needed for the store, updates, sync and FTP. Off saves the most after the light."
+msgstr "Mağaza, güncellemeler, eşitleme ve FTP için gerekli. Kapalıyken ışıktan sonra en çok tasarruf sağlar."
+
+msgid "FTP server"
+msgstr "FTP sunucusu"
+
+msgid "Lets a computer change your files over Wi-Fi. Only while Wi-Fi is on."
+msgstr "Bir bilgisayarın dosyalarınızı Wi-Fi üzerinden değiştirmesine izin verir. Yalnızca Wi-Fi açıkken."
+
+msgid "Automatic update checks"
+msgstr "Otomatik güncelleme denetimi"
+
+msgid "Looks for new versions of GlyphexOS and your apps now and then."
+msgstr "Ara sıra GlyphexOS'un ve uygulamalarınızın yeni sürümlerini arar."
+
+msgid "Check for updates on waking"
+msgstr "Uyanınca güncellemeleri denetle"
+
+msgid "Also looks when the reader wakes up."
+msgstr "Okuyucu uyandığında da arar."
+
+msgid "Apps may show messages. Off: no app can wake the screen with one."
+msgstr "Uygulamalar mesaj gösterebilir. Kapalı: hiçbir uygulama mesajla ekranı uyandıramaz."
+
+msgid "Clipboard history"
+msgstr "Klipboard geçmişi"
+
+msgid "Status light heartbeat"
+msgstr "Durum ışığı yanıp sönsün"
+
+msgid "Blinks the white light every 3 s (diagnostics)."
+msgstr "Beyaz ışık her 3 saniyede yanıp söner (tanılama)."
+
+msgid "Apps running now"
+msgstr "Şu an çalışan uygulamalar"
+
+msgid "In front"
+msgstr "Önde"
+
+msgid "Open behind it"
+msgstr "Arkada açık"
+
+msgid "In the background"
+msgstr "Arka planda"
+
+msgid "memory %s"
+msgstr "bellek %s"
+
+msgid "running %s"
+msgstr "%s süredir çalışıyor"
+
+msgid "%d%% of the battery use"
+msgstr "pil kullanımının %%%d kadarı"
+
+msgid "%s was stopped"
+msgstr "%s durduruldu"
+
+msgid "No app is running."
+msgstr "Çalışan uygulama yok."
+
+msgid "Start by themselves"
+msgstr "Kendiliğinden başlayanlar"
+
+msgid "These apps work in the background from the moment the reader starts (messages, sync, transfers). Off: only while you have them open."
+msgstr "Bu uygulamalar okuyucu açıldığı andan itibaren arka planda çalışır (mesajlar, eşitleme, aktarımlar). Kapalı: yalnızca siz açtığınızda."
+
+msgid "Starts with the reader"
+msgstr "Okuyucuyla birlikte başlar"
+
+msgid "Only when opened"
+msgstr "Yalnızca açıldığında"
+
+msgid "System services"
+msgstr "Sistem hizmetleri"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Connected"
+msgstr "Bağlı"
+
+msgid "Connecting…"
+msgstr "Bağlanıyor…"
+
+msgid "Disconnect"
+msgstr "Bağlantıyı kes"
+
+msgid "Refresh"
+msgstr "Yenile"
+
+msgid "Running now"
+msgstr "Şu an çalışanlar"
+
 msgid "Hidden"
 msgstr "Gizli"
 
@@ -1763,12 +2000,6 @@ msgstr "Bir VPN ekleyin"
 msgid "WireGuard files (.conf)"
 msgstr "WireGuard dosyaları (.conf)"
 
-msgid "Connected"
-msgstr "Bağlı"
-
-msgid "Connecting…"
-msgstr "Bağlanıyor…"
-
 msgid "%s  ·  your address there: %s"
 msgstr "%s  ·  adresiniz: %s"
 
@@ -1781,11 +2012,17 @@ msgstr "Wi-Fi ile bağlanıyor"
 msgid "Choose below what should go through it"
 msgstr "Aşağıdan neyin geçeceğini seçin"
 
-msgid "Disconnect"
-msgstr "Bağlantıyı kes"
-
 msgid "Connect"
 msgstr "Bağlan"
+
+msgid "The system"
+msgstr "Sistem"
+
+msgid "Through the VPN now: %s"
+msgstr "Şu an VPN üzerinden: %s"
+
+msgid "Directly over Wi-Fi: %s"
+msgstr "Doğrudan Wi-Fi üzerinden: %s"
 
 msgid "What goes through the VPN"
 msgstr "VPN üzerinden geçen nedir"
@@ -1838,8 +2075,8 @@ msgstr "Nasıl"
 msgid "Connect by itself"
 msgstr "Kendiliğinden bağlan"
 
-msgid "When a chosen app opens; off again a few minutes after it closes"
-msgstr "Seçilmiş bir uygulama açıldığında; kapatıldıktan birkaç dakika sonra tekrar kapatılabilir"
+msgid "When a chosen app opens; off again when it closes"
+msgstr "Seçilen bir uygulama açıldığında; o kapanınca yeniden kapanır"
 
 msgid "As soon as Wi-Fi is there"
 msgstr "Wi-Fi bağlantısı sağlandığında, hemen başlayabilirsiniz"
@@ -2672,6 +2909,69 @@ msgstr "“%s” için şifre. Bu Kobo'da kaydedildi."
 msgid "Skip"
 msgstr "Atla"
 
+msgid "When you put it down"
+msgstr "Bıraktığınızda"
+
+msgid "The reader sleeps by itself when you stop using it, and wakes with the power button. Sleeping uses almost no battery."
+msgstr "Okuyucu, kullanmayı bıraktığınızda kendiliğinden uykuya geçer ve güç düğmesiyle uyanır. Uyku neredeyse hiç pil harcamaz."
+
+msgid "5 minutes"
+msgstr "5 dakika"
+
+msgid "10 minutes"
+msgstr "10 dakika"
+
+msgid "30 minutes"
+msgstr "30 dakika"
+
+msgid "then sleep"
+msgstr "sonra uyku"
+
+msgid "Sleep cover"
+msgstr "Uyku kılıfı"
+
+msgid "Sleep when a magnetic cover is closed, wake when it opens"
+msgstr "Mıknatıslı kılıf kapanınca uyu, açılınca uyan"
+
+msgid "The sleep screen shows"
+msgstr "Uyku ekranında görünen"
+
+msgid "The logo"
+msgstr "Logo"
+
+msgid "The page"
+msgstr "Sayfa"
+
+msgid "Files and updates"
+msgstr "Dosyalar ve güncellemeler"
+
+msgid "With Wi-Fi on, a computer in your network can copy books to the reader and back (FTP), and the GlyphexOS desktop program can set it up. You can change all of this later in Settings."
+msgstr "Wi-Fi açıkken ağınızdaki bir bilgisayar okuyucuya kitap kopyalayabilir ve geri alabilir (FTP), GlyphexOS masaüstü programı da onu ayarlayabilir. Bunların hepsini daha sonra Ayarlar'dan değiştirebilirsiniz."
+
+msgid "Files over Wi-Fi (FTP)"
+msgstr "Wi-Fi üzerinden dosyalar (FTP)"
+
+msgid "On while Wi-Fi is on; the address is in Settings > Wi-Fi & FTP"
+msgstr "Wi-Fi açıkken açık; adres Ayarlar > Wi-Fi ve FTP bölümünde"
+
+msgid "FTP password"
+msgstr "FTP parolası"
+
+msgid "Set · tap to change it"
+msgstr "Ayarlandı · değiştirmek için dokunun"
+
+msgid "None: anyone in your network can connect · tap to set one"
+msgstr "Yok: ağınızdaki herkes bağlanabilir · ayarlamak için dokunun"
+
+msgid "Ask before sharing over USB"
+msgstr "USB ile paylaşmadan önce sor"
+
+msgid "When a computer is plugged in. Off: the card is shared at once"
+msgstr "Bir bilgisayar takıldığında. Kapalı: kart hemen paylaşılır"
+
+msgid "Also looks when the reader wakes up"
+msgstr "Okuyucu uyandığında da arar"
+
 msgid "Name: %s  (folder /home/%s)"
 msgstr "Adı: %s  (/home/%s dizini)"
 
@@ -2695,6 +2995,18 @@ msgstr "bağlandı"
 
 msgid "not connected yet"
 msgstr "henüz bağlı değil"
+
+msgid "Files over Wi-Fi: %s"
+msgstr "Wi-Fi üzerinden dosyalar: %s"
+
+msgid "on, with a password"
+msgstr "açık, parolalı"
+
+msgid "on, without a password"
+msgstr "açık, parolasız"
+
+msgid "off"
+msgstr "kapalı"
 
 msgid "Ready"
 msgstr "Hazır"
@@ -2802,9 +3114,6 @@ msgstr "Tamam"
 msgid "Stop all"
 msgstr "Tümünü durdur"
 
-msgid "Stop"
-msgstr "Durdur"
-
 msgid "Apps are being installed"
 msgstr "Uygulamalar yükleniyor"
 
@@ -2885,9 +3194,6 @@ msgstr "Kapat"
 
 msgid "Turn on"
 msgstr "Aç"
-
-msgid "Refresh"
-msgstr "Yenile"
 
 msgid "Refreshing…"
 msgstr "Yenileniyor…"
@@ -4131,6 +4437,21 @@ msgstr "VPN sunucusu cevap vermiyor. Dosyayı kontrol edin veya başka bir sunuc
 msgid "Connect to Wi-Fi first."
 msgstr "Önce Wi-Fi'ye bağlanın."
 
+msgid "GlyphexOS (system)"
+msgstr "GlyphexOS (sistem)"
+
+msgid "Screen (drawing)"
+msgstr "Ekran (çizim)"
+
+msgid "Network (system)"
+msgstr "Ağ (sistem)"
+
+msgid "Wi-Fi (staying connected)"
+msgstr "Wi-Fi (bağlı kalma)"
+
+msgid "Standby base (memory, chips)"
+msgstr "Temel tüketim (bellek, yongalar)"
+
 msgid "Display & light"
 msgstr "Ekran ve ışık"
 
@@ -4235,6 +4556,18 @@ msgstr "Okuma süresinin geri kalan %d saati"
 
 msgid "(or %d days if it only sleeps)"
 msgstr "(veya sadece uyku halinde %d gün)"
+
+msgid "Nothing measured since the last charge yet"
+msgstr "Son şarjdan beri henüz bir şey ölçülmedi"
+
+msgid "Most: %s (%d %%)"
+msgstr "En çok: %s (%%%d)"
+
+msgid "Apps open: %d, in the background: %d"
+msgstr "Açık uygulamalar: %d, arka planda: %d"
+
+msgid "Apps open: %d"
+msgstr "Açık uygulamalar: %d"
 
 msgid "daylight saving time"
 msgstr "yaz saati"
@@ -4707,9 +5040,6 @@ msgstr "Bazı dosya türlerini farklı bir okuma yöneticisi ile açın."
 msgid "Installed reading managers"
 msgstr "Okuma yöneticileri yüklendi"
 
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
-
 msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
 msgstr "Üst çubukta Wi-Fi simgesine dokunarak değiştirin, bir ağ seçmek için onu tutarak tutun. Kapalı durumda pil tasarrufu sağlar."
 
@@ -4724,9 +5054,6 @@ msgstr "Bağlantı ayrıntıları"
 
 msgid "IP address, router, signal, MAC address."
 msgstr "IP adresi, yönlendirici, sinyal, MAC adresi."
-
-msgid "VPN"
-msgstr "VPN"
 
 msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
 msgstr "Her şeyi veya sadece seçtiğiniz uygulamaları WireGuard VPN üzerinden gönderin."
@@ -4751,9 +5078,6 @@ msgstr "Bilgisayarınız için bir adres"
 
 msgid "FTP server (files over Wi-Fi)"
 msgstr "FTP sunucusu (Wi-Fi üzerinden dosyalar)"
-
-msgid "FTP server"
-msgstr "FTP sunucusu"
 
 msgid "Lets a computer on the same network read and change the files on the SD card."
 msgstr "Aynı ağdaki bir bilgisayarın SD kartındaki dosyaları okumasına ve değiştirmesine izin verir."
@@ -4803,6 +5127,12 @@ msgstr "VPN olmadan bağlantı kurulamaz"
 msgid "How long it lasts"
 msgstr "Ne kadar sürer"
 
+msgid "What used the battery since it was last charged: each app, the screen, the front light, Wi-Fi, sleep."
+msgstr "Son şarjdan beri pili ne harcadı: her uygulama, ekran, ön ışık, Wi-Fi, uyku."
+
+msgid "Apps that are open or work in the background, and system services: see what they use and switch them off."
+msgstr "Açık ya da arka planda çalışan uygulamalar ve sistem hizmetleri: ne harcadıklarını görün ve kapatın."
+
 msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
 msgstr "Tam olarak şarj edilmeyen bir pil daha yavaş tükenir. Bir yolculuktan önce %100'e kadar şarj edin."
 
@@ -4817,9 +5147,6 @@ msgstr "Kapat"
 
 msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
 msgstr "Bu kadar uzun uyuduktan sonra tamamen kapat. Uyku modunda çok az pil kullanılır ve neredeyse boş bir pille okuyucu kendiliğinden kapanır."
-
-msgid "Sleep cover"
-msgstr "Uyku kılıfı"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "Manyetik bir kapak kapatılınca uykuya girer ve açıldığında uyanır."
@@ -4931,9 +5258,6 @@ msgstr "Test bildirimi gönder"
 
 msgid "Shows how notifications look."
 msgstr "Bildirimlerin nasıl göründüğünü gösterir."
-
-msgid "Clipboard history"
-msgstr "Klipboard geçmişi"
 
 msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
 msgstr "Daha önce kopyaladığınızı daha sonra tekrar yapıştırmak için saklayın (ev dizininizde saklanır; eğer eviniz varsa şifrelenir). Kapalı: sadece kopyaladığınız son şeyi ve yalnızca yeniden başlatıncaya kadar."
@@ -5408,9 +5732,6 @@ msgstr "PIN · şifrelenmiştir"
 
 msgid "Password · encrypted"
 msgstr "Şifre · şifrelenmiştir"
-
-msgid "Sleep"
-msgstr "Uyku"
 
 msgid "Too many wrong tries. Try again in %lu %s."
 msgstr "Çok fazla yanlış deneme. %lu %s sonra yeniden deneyin."

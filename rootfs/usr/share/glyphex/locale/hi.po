@@ -193,6 +193,243 @@ msgstr "यह फ़ोल्डर खाली है। ऐप्स पृ�
 msgid "App list updated"
 msgstr "ऐप सूची अद्यतन"
 
+msgid "Screen"
+msgstr "स्क्रीन"
+
+msgid "Every page turn and drawing on the screen"
+msgstr "हर पन्ना पलटना और स्क्रीन पर बनने वाली हर चीज़"
+
+msgid "The light, by how bright and how long"
+msgstr "रोशनी: कितनी तेज़ और कितनी देर"
+
+msgid "Wi-Fi"
+msgstr "वाई-फाई"
+
+msgid "The Wi-Fi chip while it is on"
+msgstr "चालू रहते हुए वाई-फ़ाई चिप"
+
+msgid "Processor"
+msgstr "प्रोसेसर"
+
+msgid "Apps and the system working"
+msgstr "काम करते ऐप्स और सिस्टम"
+
+msgid "Touch screen"
+msgstr "टच स्क्रीन"
+
+msgid "Status light"
+msgstr "स्थिति लाइट"
+
+msgid "Sleep"
+msgstr "स्लीप"
+
+msgid "While the reader sleeps"
+msgstr "जब रीडर स्लीप में है"
+
+msgid "Standby base"
+msgstr "बुनियादी खपत"
+
+msgid "Memory and chips that are always on"
+msgstr "हमेशा चालू रहने वाली मेमोरी और चिप"
+
+msgid "%.1f Wh"
+msgstr "%.1f Wh"
+
+msgid "%d mWh"
+msgstr "%d mWh"
+
+msgid "%s used, about %d%% of the battery"
+msgstr "%s खर्च, बैटरी का लगभग %d%%"
+
+msgid "Counted since %s"
+msgstr "%s से गिना गया"
+
+msgid "%s in use · %s asleep"
+msgstr "%s उपयोग · %s स्लीप"
+
+msgid "since it was charged to %d%%"
+msgstr "%d%% तक चार्ज होने के बाद से"
+
+msgid "24 hours ago"
+msgstr "24 घंटे पहले"
+
+msgid "now"
+msgstr "अभी"
+
+msgid "gray: front light"
+msgstr "धूसर: फ्रंट लाइट"
+
+msgid "screen %d%%"
+msgstr "स्क्रीन %d%%"
+
+msgid "processor %d%%"
+msgstr "प्रोसेसर %d%%"
+
+msgid "network %d%%"
+msgstr "नेटवर्क %d%%"
+
+msgid "%s on screen"
+msgstr "स्क्रीन पर %s"
+
+msgid "%s of processor time"
+msgstr "प्रोसेसर समय %s"
+
+msgid "The system itself: drivers, the log, the power monitor"
+msgstr "सिस्टम खुद: ड्राइवर, लॉग, पावर मॉनिटर"
+
+msgid "Drawing on the screen when no app was in front"
+msgstr "जब कोई ऐप सामने नहीं था तब स्क्रीन पर बनाना"
+
+msgid "Update checks, time, KDE Connect and other connections of the system"
+msgstr "अपडेट जाँच, समय, KDE Connect और सिस्टम के दूसरे कनेक्शन"
+
+msgid "Wi-Fi was on but nothing was sent. Switch it off when you do not need it."
+msgstr "वाई-फ़ाई चालू था पर कुछ नहीं भेजा गया। ज़रूरत न हो तो इसे बंद करें।"
+
+msgid "Lower the light or use it less to save the most"
+msgstr "रोशनी कम करना या कम इस्तेमाल करना सबसे ज़्यादा बचाता है"
+
+msgid "Memory and chips that are always on while the reader is awake"
+msgstr "रीडर जागा रहे तब हमेशा चालू रहने वाली मेमोरी और चिप"
+
+msgid "The touch screen waiting for your finger"
+msgstr "आपकी उँगली का इंतज़ार करती टच स्क्रीन"
+
+msgid "Nothing measured yet. Battery usage is counted while the reader runs on its battery, from the moment it was last charged."
+msgstr "अभी कुछ नहीं मापा गया। पिछली बार चार्ज होने के बाद से, जब रीडर बैटरी पर चलता है तब बैटरी खपत गिनी जाती है।"
+
+msgid "Battery usage"
+msgstr "बैटरी खपत"
+
+msgid "By part of the reader"
+msgstr "रीडर के हिस्से के अनुसार"
+
+msgid "By app and service"
+msgstr "ऐप और सेवा के अनुसार"
+
+msgid "Running in the background"
+msgstr "बैकग्राउंड में चल रहा है"
+
+msgid "Open now"
+msgstr "अभी खुला है"
+
+msgid "Stop %s?"
+msgstr "%s बंद करें?"
+
+msgid "Stop"
+msgstr "बंद करें"
+
+msgid "It closes now. Anything it was doing in the background stops until you open it again."
+msgstr "यह अभी बंद हो जाएगा। बैकग्राउंड में जो कर रहा था, वह फिर से खोलने तक रुका रहेगा।"
+
+msgid "Estimated: the measured battery drain is shared out by how long each part was on and how much each app made the processor, the screen and Wi-Fi work. It starts again when the reader is unplugged after charging."
+msgstr "अनुमान: मापी गई खपत इस हिसाब से बाँटी जाती है कि हर हिस्सा कितनी देर चालू रहा और हर ऐप ने प्रोसेसर, स्क्रीन और वाई-फ़ाई से कितना काम करवाया। चार्ज करने के बाद केबल निकालने पर गिनती फिर से शुरू होती है।"
+
+msgid "Start counting again"
+msgstr "फिर से गिनना शुरू करें"
+
+msgid "Start counting again?"
+msgstr "फिर से गिनना शुरू करें?"
+
+msgid "Start again"
+msgstr "फिर से शुरू करें"
+
+msgid "Battery usage is cleared and counted from now."
+msgstr "बैटरी खपत मिटा दी जाएगी और अब से गिनी जाएगी।"
+
+msgid "Needed for the store, updates, sync and FTP. Off saves the most after the light."
+msgstr "स्टोर, अपडेट, सिंक और FTP के लिए ज़रूरी। बंद रखना रोशनी के बाद सबसे ज़्यादा बचाता है।"
+
+msgid "FTP server"
+msgstr "एफटीपी सर्वर"
+
+msgid "Lets a computer change your files over Wi-Fi. Only while Wi-Fi is on."
+msgstr "कंप्यूटर को वाई-फ़ाई से आपकी फ़ाइलें बदलने देता है। सिर्फ़ वाई-फ़ाई चालू रहने तक।"
+
+msgid "Automatic update checks"
+msgstr "अपडेट की अपने-आप जाँच"
+
+msgid "Looks for new versions of GlyphexOS and your apps now and then."
+msgstr "कभी-कभी GlyphexOS और आपके ऐप्स के नए संस्करण खोजता है।"
+
+msgid "Check for updates on waking"
+msgstr "जागने पर अपडेट जाँचें"
+
+msgid "Also looks when the reader wakes up."
+msgstr "रीडर के जागने पर भी खोजता है।"
+
+msgid "Apps may show messages. Off: no app can wake the screen with one."
+msgstr "ऐप्स संदेश दिखा सकते हैं। बंद: कोई भी ऐप संदेश से स्क्रीन नहीं जगा सकता।"
+
+msgid "Clipboard history"
+msgstr "क्लिपबोर्ड इतिहास"
+
+msgid "Status light heartbeat"
+msgstr "स्थिति लाइट का टिमटिमाना"
+
+msgid "Blinks the white light every 3 s (diagnostics)."
+msgstr "सफ़ेद लाइट हर 3 सेकंड में टिमटिमाती है (जाँच के लिए)।"
+
+msgid "Apps running now"
+msgstr "अभी चल रहे ऐप्स"
+
+msgid "In front"
+msgstr "सामने"
+
+msgid "Open behind it"
+msgstr "पीछे खुला"
+
+msgid "In the background"
+msgstr "बैकग्राउंड में"
+
+msgid "memory %s"
+msgstr "मेमोरी %s"
+
+msgid "running %s"
+msgstr "%s से चल रहा है"
+
+msgid "%d%% of the battery use"
+msgstr "बैटरी खपत का %d%%"
+
+msgid "%s was stopped"
+msgstr "%s बंद किया गया"
+
+msgid "No app is running."
+msgstr "कोई ऐप नहीं चल रहा।"
+
+msgid "Start by themselves"
+msgstr "अपने-आप शुरू होते हैं"
+
+msgid "These apps work in the background from the moment the reader starts (messages, sync, transfers). Off: only while you have them open."
+msgstr "ये ऐप्स रीडर शुरू होते ही बैकग्राउंड में काम करते हैं (संदेश, सिंक, ट्रांसफ़र)। बंद: सिर्फ़ जब आप इन्हें खोलें।"
+
+msgid "Starts with the reader"
+msgstr "रीडर के साथ शुरू होता है"
+
+msgid "Only when opened"
+msgstr "सिर्फ़ खोलने पर"
+
+msgid "System services"
+msgstr "सिस्टम सेवाएँ"
+
+msgid "VPN"
+msgstr "वीपीएन"
+
+msgid "Connected"
+msgstr "कनेक्टेड"
+
+msgid "Connecting…"
+msgstr "कनेक्ट हो रहा है…"
+
+msgid "Disconnect"
+msgstr "डिस्कनेक्ट करें"
+
+msgid "Refresh"
+msgstr "ताज़ा करें"
+
+msgid "Running now"
+msgstr "अभी चल रहे"
+
 msgid "Hidden"
 msgstr "छिपा हुआ"
 
@@ -1763,12 +2000,6 @@ msgstr "वीपीएन जोड़ें"
 msgid "WireGuard files (.conf)"
 msgstr "WireGuard फ़ाइलें (.conf)"
 
-msgid "Connected"
-msgstr "कनेक्टेड"
-
-msgid "Connecting…"
-msgstr "कनेक्ट हो रहा है…"
-
 msgid "%s  ·  your address there: %s"
 msgstr "%s  ·  आपका पता वहाँ है: %s"
 
@@ -1781,11 +2012,17 @@ msgstr "यह वाई-फाई से जुड़ता है"
 msgid "Choose below what should go through it"
 msgstr "नीचे चुनें कि इसका क्या होना चाहिए"
 
-msgid "Disconnect"
-msgstr "डिस्कनेक्ट करें"
-
 msgid "Connect"
 msgstr "कनेक्ट करें"
+
+msgid "The system"
+msgstr "सिस्टम"
+
+msgid "Through the VPN now: %s"
+msgstr "अभी VPN से: %s"
+
+msgid "Directly over Wi-Fi: %s"
+msgstr "सीधे वाई-फ़ाई से: %s"
 
 msgid "What goes through the VPN"
 msgstr "वीपीएन के माध्यम से क्या जाता है"
@@ -1838,8 +2075,8 @@ msgstr "कैसे"
 msgid "Connect by itself"
 msgstr "अपने आप कनेक्ट करें"
 
-msgid "When a chosen app opens; off again a few minutes after it closes"
-msgstr "जब एक चुना गया ऐप खुलता है; बंद होने के बाद कुछ मिनटों में फिर से बंद हो जाता है"
+msgid "When a chosen app opens; off again when it closes"
+msgstr "जब चुना हुआ ऐप खुले; उसके बंद होने पर फिर बंद"
 
 msgid "As soon as Wi-Fi is there"
 msgstr "जैसे ही वॉयस-इन वाई-फाई उपलब्ध हो जाएगी"
@@ -2672,6 +2909,69 @@ msgstr "“%s” का पासवर्ड। यह इस कोबो प�
 msgid "Skip"
 msgstr "छोड़ें"
 
+msgid "When you put it down"
+msgstr "जब आप इसे रख दें"
+
+msgid "The reader sleeps by itself when you stop using it, and wakes with the power button. Sleeping uses almost no battery."
+msgstr "इस्तेमाल बंद करने पर रीडर अपने-आप स्लीप में चला जाता है और पावर बटन से जागता है। स्लीप में लगभग बैटरी खर्च नहीं होती।"
+
+msgid "5 minutes"
+msgstr "5 मिनट"
+
+msgid "10 minutes"
+msgstr "10 मिनट"
+
+msgid "30 minutes"
+msgstr "30 मिनट"
+
+msgid "then sleep"
+msgstr "फिर स्लीप"
+
+msgid "Sleep cover"
+msgstr "स्लीप कवर"
+
+msgid "Sleep when a magnetic cover is closed, wake when it opens"
+msgstr "चुंबकीय कवर बंद होने पर स्लीप, खुलने पर जागना"
+
+msgid "The sleep screen shows"
+msgstr "स्लीप स्क्रीन पर दिखे"
+
+msgid "The logo"
+msgstr "लोगो"
+
+msgid "The page"
+msgstr "पन्ना"
+
+msgid "Files and updates"
+msgstr "फ़ाइलें और अपडेट"
+
+msgid "With Wi-Fi on, a computer in your network can copy books to the reader and back (FTP), and the GlyphexOS desktop program can set it up. You can change all of this later in Settings."
+msgstr "वाई-फ़ाई चालू हो तो आपके नेटवर्क का कंप्यूटर रीडर पर किताबें कॉपी कर सकता है और वापस ले सकता है (FTP), और GlyphexOS का डेस्कटॉप प्रोग्राम इसे सेट कर सकता है। यह सब बाद में सेटिंग में बदला जा सकता है।"
+
+msgid "Files over Wi-Fi (FTP)"
+msgstr "वाई-फ़ाई से फ़ाइलें (FTP)"
+
+msgid "On while Wi-Fi is on; the address is in Settings > Wi-Fi & FTP"
+msgstr "वाई-फ़ाई चालू रहने तक चालू; पता सेटिंग > वाई-फ़ाई और FTP में है"
+
+msgid "FTP password"
+msgstr "FTP पासवर्ड"
+
+msgid "Set · tap to change it"
+msgstr "सेट है · बदलने के लिए टैप करें"
+
+msgid "None: anyone in your network can connect · tap to set one"
+msgstr "कोई नहीं: आपके नेटवर्क में कोई भी जुड़ सकता है · सेट करने के लिए टैप करें"
+
+msgid "Ask before sharing over USB"
+msgstr "USB से साझा करने से पहले पूछें"
+
+msgid "When a computer is plugged in. Off: the card is shared at once"
+msgstr "कंप्यूटर लगाने पर। बंद: कार्ड तुरंत साझा होता है"
+
+msgid "Also looks when the reader wakes up"
+msgstr "रीडर के जागने पर भी खोजता है"
+
 msgid "Name: %s  (folder /home/%s)"
 msgstr "नाम: %s  (फ़ोल्डर /home/%s)"
 
@@ -2695,6 +2995,18 @@ msgstr "कनेक्टेड"
 
 msgid "not connected yet"
 msgstr "अभी कनेक्ट नहीं"
+
+msgid "Files over Wi-Fi: %s"
+msgstr "वाई-फ़ाई से फ़ाइलें: %s"
+
+msgid "on, with a password"
+msgstr "चालू, पासवर्ड के साथ"
+
+msgid "on, without a password"
+msgstr "चालू, बिना पासवर्ड"
+
+msgid "off"
+msgstr "बंद"
 
 msgid "Ready"
 msgstr "तैयार"
@@ -2802,9 +3114,6 @@ msgstr "सब हो गया"
 msgid "Stop all"
 msgstr "सब रोकें"
 
-msgid "Stop"
-msgstr "बंद करें"
-
 msgid "Apps are being installed"
 msgstr "ऐप इंस्टॉल हो रहे हैं"
 
@@ -2885,9 +3194,6 @@ msgstr "बंद कर दो"
 
 msgid "Turn on"
 msgstr "चालू कर दो"
-
-msgid "Refresh"
-msgstr "ताज़ा करें"
 
 msgid "Refreshing…"
 msgstr "ताज़ा हो रहा है…"
@@ -4131,6 +4437,21 @@ msgstr "वीपीएन सर्वर जवाब नहीं देत�
 msgid "Connect to Wi-Fi first."
 msgstr "पहले वाई-फाई से कनेक्ट करें।"
 
+msgid "GlyphexOS (system)"
+msgstr "GlyphexOS (सिस्टम)"
+
+msgid "Screen (drawing)"
+msgstr "स्क्रीन (बनाना)"
+
+msgid "Network (system)"
+msgstr "नेटवर्क (सिस्टम)"
+
+msgid "Wi-Fi (staying connected)"
+msgstr "वाई-फ़ाई (जुड़े रहना)"
+
+msgid "Standby base (memory, chips)"
+msgstr "बुनियादी खपत (मेमोरी, चिप)"
+
 msgid "Display & light"
 msgstr "स्क्रीन और रोशनी"
 
@@ -4235,6 +4556,18 @@ msgstr "लगभग %d h पढ़ने के लिए शेष है"
 
 msgid "(or %d days if it only sleeps)"
 msgstr "(या %d दिन अगर यह सिर्फ सोता है)"
+
+msgid "Nothing measured since the last charge yet"
+msgstr "पिछली बार चार्ज के बाद से अभी कुछ नहीं मापा गया"
+
+msgid "Most: %s (%d %%)"
+msgstr "सबसे ज़्यादा: %s (%d %%)"
+
+msgid "Apps open: %d, in the background: %d"
+msgstr "खुले ऐप्स: %d, बैकग्राउंड में: %d"
+
+msgid "Apps open: %d"
+msgstr "खुले ऐप्स: %d"
 
 msgid "daylight saving time"
 msgstr "दिन-दहाड़े का समय"
@@ -4707,9 +5040,6 @@ msgstr "कुछ प्रकार की फ़ाइलों को एक 
 msgid "Installed reading managers"
 msgstr "रीडिंग प्रबंधक स्थापित किया गया"
 
-msgid "Wi-Fi"
-msgstr "वाई-फाई"
-
 msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
 msgstr "इसे स्विच करने के लिए शीर्ष पट्टी में वाई-फाई प्रतीक को टैप करें, एक नेटवर्क चुनने के लिए इसे दबाए रखें। बंद बैटरी बचाता है।"
 
@@ -4724,9 +5054,6 @@ msgstr "कनेक्शन विवरण"
 
 msgid "IP address, router, signal, MAC address."
 msgstr "आईपी पता, राउटर, सिग्नल, मैक पता।"
-
-msgid "VPN"
-msgstr "वीपीएन"
 
 msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
 msgstr "वायरगार्ड वीपीएन के माध्यम से सब कुछ या केवल आपकी पसंद के ऐप्स भेजें।"
@@ -4751,9 +5078,6 @@ msgstr "आपके कंप्यूटर का पता"
 
 msgid "FTP server (files over Wi-Fi)"
 msgstr "एफटीपी सर्वर (वाई-फाई पर फ़ाइलें)"
-
-msgid "FTP server"
-msgstr "एफटीपी सर्वर"
 
 msgid "Lets a computer on the same network read and change the files on the SD card."
 msgstr "एक ही नेटवर्क पर एक कंप्यूटर को एसडी कार्ड पर फ़ाइलों को पढ़ने और बदलने देता है।"
@@ -4803,6 +5127,12 @@ msgstr "वीपीएन के बिना कोई कनेक्शन �
 msgid "How long it lasts"
 msgstr "कितना समय तक चलता है"
 
+msgid "What used the battery since it was last charged: each app, the screen, the front light, Wi-Fi, sleep."
+msgstr "पिछली बार चार्ज के बाद से बैटरी किसने खर्च की: हर ऐप, स्क्रीन, फ्रंट लाइट, वाई-फ़ाई, स्लीप।"
+
+msgid "Apps that are open or work in the background, and system services: see what they use and switch them off."
+msgstr "खुले या बैकग्राउंड में काम कर रहे ऐप्स और सिस्टम सेवाएँ: देखें वे क्या खर्च करते हैं और उन्हें बंद करें।"
+
 msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
 msgstr "एक बैटरी जो पूरी तरह से चार्ज नहीं की जाती है, वह धीरे-धीरे खराब हो जाती है। यात्रा से पहले 100% तक चार्ज करें।"
 
@@ -4817,9 +5147,6 @@ msgstr "बंद करें"
 
 msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
 msgstr "इतने लंबे समय तक सोने के बाद पूरी तरह से बंद कर दें। सोने के दौरान बहुत कम बैटरी का उपयोग होता है और जब बैटरी लगभग खाली हो जाती है तो रीडर स्वयं बंद हो जाता है।"
-
-msgid "Sleep cover"
-msgstr "स्लीप कवर"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "जब चुंबकीय कवर बंद होता है तो सो जाता है और जब यह खुलता है तो जाग जाता है।"
@@ -4931,9 +5258,6 @@ msgstr "एक परीक्षण अधिसूचना भेजें"
 
 msgid "Shows how notifications look."
 msgstr "दिखाता है कि सूचनाएँ कैसी दिखती हैं।"
-
-msgid "Clipboard history"
-msgstr "क्लिपबोर्ड इतिहास"
 
 msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
 msgstr "जो आपने पहले नक़ल किया है उसे रखें, इसे बाद में फिर से चिपकाने के लिए (अपने होम फ़ोल्डर में रखा गया; यदि आपका घर है तो एनक्रिप्टेड)। बंद: केवल आपकी अंतिम नक़ल की गई चीज और जब तक आप फिर से शुरू नहीं करते तब तक।"
@@ -5408,9 +5732,6 @@ msgstr "पिन · एनक्रिप्टेड"
 
 msgid "Password · encrypted"
 msgstr "पासवर्ड · एनक्रिप्टेड"
-
-msgid "Sleep"
-msgstr "स्लीप"
 
 msgid "Too many wrong tries. Try again in %lu %s."
 msgstr "बहुत सारी गलत कोशिशें। %lu %s बाद फिर कोशिश करें।"

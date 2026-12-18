@@ -6,6 +6,7 @@
 #define LOG_TAG "runtime"
 #include "runtime_internal.h"
 #include <glyphex/vpn.h>
+#include <glyphex/energy.h>
 #include <glyphex/i18n.h>
 #include <glyphex/native.h>
 #include <glyphex/reading.h>
@@ -354,6 +355,7 @@ static void proc_main(void *arg)
              (unsigned long)(p->mem_peak / 1024));
         p->state = PS_EXITED;
     }
+    vpn_app_stopped(p->pkg.id);
     struct input_event wake = { .type = EV_NONE };
     input_post(&wake);                                /* let the session reap us */
     vTaskDelete(NULL);
@@ -389,8 +391,19 @@ static struct gx_proc *spawn(const struct package *pkg, const char *arg, char *e
 
 /* ------------------------------------------------------------ stack */
 
+/* The package in front, for the battery usage (the screen counts for it). */
+static void front_id(char *id, size_t n)
+{
+    id[0] = 0;
+    if (!kmutex_trylock(&stack_lock)) return;
+    struct gx_proc *p = top();
+    if (p) ksnprintf(id, n, "%s", p->pkg.id);
+    kmutex_unlock(&stack_lock);
+}
+
 void runtime_init(void)
 {
+    energy_set_front_fn(front_id);
     kmutex_init(&stack_lock);
 }
 
@@ -534,6 +547,60 @@ int runtime_stop_background(const char *id, const char *why, uint32_t timeout_ms
     return -1;
 }
 
+/* What runs now (Settings > Battery > Running now, System Monitor). */
+int runtime_list(struct runtime_proc *out, int max)
+{
+    int n = 0;
+    kmutex_lock(&stack_lock);
+    for (int pass = 0; pass < 2; pass++) {
+        int cnt = pass ? nbg : nstack;
+        for (int i = 0; i < cnt && n < max; i++) {
+            struct gx_proc *p = pass ? bg[i] : stack[cnt - 1 - i];
+            struct runtime_proc *o = &out[n++];
+            memset(o, 0, sizeof(*o));
+            ksnprintf(o->id, sizeof(o->id), "%s", p->pkg.id);
+            ksnprintf(o->name, sizeof(o->name), "%s", p->pkg.name);
+            o->where = pass ? RP_BACKGROUND : i == 0 ? RP_FRONT : RP_BEHIND;
+            o->home = p->pkg.type == PKG_HOME;
+            o->system = p->pkg.system;
+            o->autostart = p->pkg.autostart;
+            o->mem = p->mem;
+            o->mem_peak = p->mem_peak;
+            o->started_ms = p->started_ms;
+            o->events = p->events;
+            if (p->task && p->state == PS_RUNNING) {
+                TaskStatus_t t;
+                vTaskGetInfo(p->task, &t, pdFALSE, eRunning);
+                o->cpu_us = t.ulRunTimeCounter;
+            }
+        }
+    }
+    kmutex_unlock(&stack_lock);
+    return n;
+}
+
+/* Stop a running package from Settings: background apps as for an update,
+ * others like closing them (the home manager is never stopped here). */
+int runtime_stop(const char *id, const char *why)
+{
+    int r = runtime_stop_background(id, why, 3000);
+    if (r != 0) return r < 0 ? -1 : 0;
+    bool found = false;
+    kmutex_lock(&stack_lock);
+    for (int i = 0; i < nstack; i++)
+        if (!strcmp(stack[i]->pkg.id, id) && stack[i]->pkg.type != PKG_HOME) { kill_proc(stack[i], why, false); found = true; }
+    kmutex_unlock(&stack_lock);
+    if (found) {
+        LOGI("stopping %s: %s", id, why);
+        struct input_event wake = { .type = EV_NONE };
+        input_post(&wake);
+    }
+    return found ? 0 : -1;
+}
+
+/* Start an app that has background = auto now (Settings: switched on again). */
+bool runtime_start_background(const char *id) { return !proc_is_running(id) && start_background(id); }
+
 /* Packages were installed or replaced: apps running in the background from an
  * older version start again with the new one. */
 void runtime_packages_changed(void)
@@ -554,6 +621,7 @@ void runtime_packages_changed(void)
 static void changed_task(void *arg)
 {
     (void)arg;
+    vpn_set_task_owner(NULL);
     runtime_packages_changed();
     vTaskDelete(NULL);
 }

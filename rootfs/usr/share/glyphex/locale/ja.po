@@ -191,6 +191,243 @@ msgstr "このフォルダは空です。 アプリケーションページで�
 msgid "App list updated"
 msgstr "アプリリストを更新しました"
 
+msgid "Screen"
+msgstr "画面"
+
+msgid "Every page turn and drawing on the screen"
+msgstr "ページをめくるたび、画面に描くすべて"
+
+msgid "The light, by how bright and how long"
+msgstr "ライト：明るさと点けている時間"
+
+msgid "Wi-Fi"
+msgstr "ワイヤレスLAN"
+
+msgid "The Wi-Fi chip while it is on"
+msgstr "オンの間のWi-Fiチップ"
+
+msgid "Processor"
+msgstr "プロセッサ"
+
+msgid "Apps and the system working"
+msgstr "アプリとシステムの処理"
+
+msgid "Touch screen"
+msgstr "タッチ画面"
+
+msgid "Status light"
+msgstr "状態ランプ"
+
+msgid "Sleep"
+msgstr "スリープ"
+
+msgid "While the reader sleeps"
+msgstr "スリープ中"
+
+msgid "Standby base"
+msgstr "基本の消費"
+
+msgid "Memory and chips that are always on"
+msgstr "常にオンのメモリとチップ"
+
+msgid "%.1f Wh"
+msgstr "%.1f Wh"
+
+msgid "%d mWh"
+msgstr "%d mWh"
+
+msgid "%s used, about %d%% of the battery"
+msgstr "%s を使用、バッテリーの約%d%%"
+
+msgid "Counted since %s"
+msgstr "%s から集計"
+
+msgid "%s in use · %s asleep"
+msgstr "使用 %s · スリープ %s"
+
+msgid "since it was charged to %d%%"
+msgstr "%d%%まで充電してから"
+
+msgid "24 hours ago"
+msgstr "24時間前"
+
+msgid "now"
+msgstr "今"
+
+msgid "gray: front light"
+msgstr "グレー：フロントライト"
+
+msgid "screen %d%%"
+msgstr "画面 %d%%"
+
+msgid "processor %d%%"
+msgstr "プロセッサ %d%%"
+
+msgid "network %d%%"
+msgstr "ネットワーク %d%%"
+
+msgid "%s on screen"
+msgstr "画面表示 %s"
+
+msgid "%s of processor time"
+msgstr "プロセッサ時間 %s"
+
+msgid "The system itself: drivers, the log, the power monitor"
+msgstr "システムそのもの：ドライバ、ログ、電力モニター"
+
+msgid "Drawing on the screen when no app was in front"
+msgstr "前面にアプリがないときの画面描画"
+
+msgid "Update checks, time, KDE Connect and other connections of the system"
+msgstr "アップデートの確認、時刻、KDE Connect などシステムの接続"
+
+msgid "Wi-Fi was on but nothing was sent. Switch it off when you do not need it."
+msgstr "Wi-Fiはオンでしたが何も送信していません。使わないときはオフにしましょう。"
+
+msgid "Lower the light or use it less to save the most"
+msgstr "ライトを暗くするか使う時間を減らすのが一番の節約です"
+
+msgid "Memory and chips that are always on while the reader is awake"
+msgstr "本体が起きている間、常にオンのメモリとチップ"
+
+msgid "The touch screen waiting for your finger"
+msgstr "指を待っているタッチ画面"
+
+msgid "Nothing measured yet. Battery usage is counted while the reader runs on its battery, from the moment it was last charged."
+msgstr "まだ何も測っていません。前回の充電以降、バッテリーで動いている間の消費を集計します。"
+
+msgid "Battery usage"
+msgstr "バッテリーの使用状況"
+
+msgid "By part of the reader"
+msgstr "本体の部分別"
+
+msgid "By app and service"
+msgstr "アプリとサービス別"
+
+msgid "Running in the background"
+msgstr "バックグラウンドで実行中"
+
+msgid "Open now"
+msgstr "開いています"
+
+msgid "Stop %s?"
+msgstr "%s を停止しますか？"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "It closes now. Anything it was doing in the background stops until you open it again."
+msgstr "今すぐ閉じます。バックグラウンドでしていたことは、もう一度開くまで止まります。"
+
+msgid "Estimated: the measured battery drain is shared out by how long each part was on and how much each app made the processor, the screen and Wi-Fi work. It starts again when the reader is unplugged after charging."
+msgstr "推定値：測定した消費を、各部分がオンだった時間と、各アプリがプロセッサ・画面・Wi-Fiにさせた仕事の量で分けています。充電後にケーブルを抜くと集計をやり直します。"
+
+msgid "Start counting again"
+msgstr "集計をやり直す"
+
+msgid "Start counting again?"
+msgstr "集計をやり直しますか？"
+
+msgid "Start again"
+msgstr "やり直す"
+
+msgid "Battery usage is cleared and counted from now."
+msgstr "バッテリーの使用状況を消去し、今から集計します。"
+
+msgid "Needed for the store, updates, sync and FTP. Off saves the most after the light."
+msgstr "ストア、アップデート、同期、FTPに必要です。オフにするとライトの次に節約できます。"
+
+msgid "FTP server"
+msgstr "FTPサーバ"
+
+msgid "Lets a computer change your files over Wi-Fi. Only while Wi-Fi is on."
+msgstr "コンピュータがWi-Fi経由でファイルを変更できます。Wi-Fiがオンの間だけ。"
+
+msgid "Automatic update checks"
+msgstr "アップデートの自動確認"
+
+msgid "Looks for new versions of GlyphexOS and your apps now and then."
+msgstr "ときどきGlyphexOSとアプリの新しいバージョンを探します。"
+
+msgid "Check for updates on waking"
+msgstr "スリープ解除時にアップデートを確認"
+
+msgid "Also looks when the reader wakes up."
+msgstr "本体がスリープから戻ったときにも探します。"
+
+msgid "Apps may show messages. Off: no app can wake the screen with one."
+msgstr "アプリがメッセージを表示できます。オフ：どのアプリもメッセージで画面を起こせません。"
+
+msgid "Clipboard history"
+msgstr "クリップボードの履歴"
+
+msgid "Status light heartbeat"
+msgstr "状態ランプの点滅"
+
+msgid "Blinks the white light every 3 s (diagnostics)."
+msgstr "白いランプが3秒ごとに点滅します（診断用）。"
+
+msgid "Apps running now"
+msgstr "実行中のアプリ"
+
+msgid "In front"
+msgstr "前面"
+
+msgid "Open behind it"
+msgstr "後ろで開いています"
+
+msgid "In the background"
+msgstr "バックグラウンド"
+
+msgid "memory %s"
+msgstr "メモリ %s"
+
+msgid "running %s"
+msgstr "実行時間 %s"
+
+msgid "%d%% of the battery use"
+msgstr "バッテリー使用量の%d%%"
+
+msgid "%s was stopped"
+msgstr "%s を停止しました"
+
+msgid "No app is running."
+msgstr "実行中のアプリはありません。"
+
+msgid "Start by themselves"
+msgstr "自動で起動"
+
+msgid "These apps work in the background from the moment the reader starts (messages, sync, transfers). Off: only while you have them open."
+msgstr "これらのアプリは本体の起動時からバックグラウンドで動きます（メッセージ、同期、転送）。オフ：開いている間だけ。"
+
+msgid "Starts with the reader"
+msgstr "本体と一緒に起動"
+
+msgid "Only when opened"
+msgstr "開いたときだけ"
+
+msgid "System services"
+msgstr "システムサービス"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Connected"
+msgstr "接続済み"
+
+msgid "Connecting…"
+msgstr "接続中…"
+
+msgid "Disconnect"
+msgstr "切断"
+
+msgid "Refresh"
+msgstr "更新"
+
+msgid "Running now"
+msgstr "実行中"
+
 msgid "Hidden"
 msgstr "非表示"
 
@@ -1753,12 +1990,6 @@ msgstr "VPNを追加する"
 msgid "WireGuard files (.conf)"
 msgstr "WireGuardファイル(.conf)"
 
-msgid "Connected"
-msgstr "接続済み"
-
-msgid "Connecting…"
-msgstr "接続中…"
-
 msgid "%s  ·  your address there: %s"
 msgstr "%s  ·  住所はこちら: %s"
 
@@ -1771,11 +2002,17 @@ msgstr "ワイヤレスで接続できるので"
 msgid "Choose below what should go through it"
 msgstr "下の項目を選択してください"
 
-msgid "Disconnect"
-msgstr "切断"
-
 msgid "Connect"
 msgstr "接続"
+
+msgid "The system"
+msgstr "システム"
+
+msgid "Through the VPN now: %s"
+msgstr "今VPN経由：%s"
+
+msgid "Directly over Wi-Fi: %s"
+msgstr "Wi-Fiで直接：%s"
 
 msgid "What goes through the VPN"
 msgstr "何がVPNを通過するのか"
@@ -1828,8 +2065,8 @@ msgstr "方法"
 msgid "Connect by itself"
 msgstr "自動で接続"
 
-msgid "When a chosen app opens; off again a few minutes after it closes"
-msgstr "選択したアプリが開くときにオフにし、閉じた後数分で再びオフにする"
+msgid "When a chosen app opens; off again when it closes"
+msgstr "選んだアプリが開いたとき。閉じると再びオフ"
 
 msgid "As soon as Wi-Fi is there"
 msgstr "ワイヤレスがついたらすぐに"
@@ -2660,6 +2897,69 @@ msgstr "“%s” のパスワードです。 このKoboに保存されていま�
 msgid "Skip"
 msgstr "スキップ"
 
+msgid "When you put it down"
+msgstr "置いたとき"
+
+msgid "The reader sleeps by itself when you stop using it, and wakes with the power button. Sleeping uses almost no battery."
+msgstr "使うのをやめると自動でスリープし、電源ボタンで起きます。スリープ中はバッテリーをほとんど使いません。"
+
+msgid "5 minutes"
+msgstr "5分"
+
+msgid "10 minutes"
+msgstr "10分"
+
+msgid "30 minutes"
+msgstr "30分"
+
+msgid "then sleep"
+msgstr "後にスリープ"
+
+msgid "Sleep cover"
+msgstr "スリープカバー"
+
+msgid "Sleep when a magnetic cover is closed, wake when it opens"
+msgstr "マグネットカバーを閉じるとスリープ、開くと起動"
+
+msgid "The sleep screen shows"
+msgstr "スリープ画面に表示するもの"
+
+msgid "The logo"
+msgstr "ロゴ"
+
+msgid "The page"
+msgstr "ページ"
+
+msgid "Files and updates"
+msgstr "ファイルとアップデート"
+
+msgid "With Wi-Fi on, a computer in your network can copy books to the reader and back (FTP), and the GlyphexOS desktop program can set it up. You can change all of this later in Settings."
+msgstr "Wi-Fiがオンなら、ネットワーク内のコンピュータから本体に本をコピーしたり戻したりでき（FTP）、GlyphexOSのパソコン用プログラムで設定もできます。あとで設定からすべて変更できます。"
+
+msgid "Files over Wi-Fi (FTP)"
+msgstr "Wi-Fiでファイル（FTP）"
+
+msgid "On while Wi-Fi is on; the address is in Settings > Wi-Fi & FTP"
+msgstr "Wi-Fiがオンの間オン。アドレスは 設定 > Wi-FiとFTP にあります"
+
+msgid "FTP password"
+msgstr "FTPパスワード"
+
+msgid "Set · tap to change it"
+msgstr "設定済み · タップで変更"
+
+msgid "None: anyone in your network can connect · tap to set one"
+msgstr "なし：ネットワーク内の誰でも接続できます · タップで設定"
+
+msgid "Ask before sharing over USB"
+msgstr "USBで共有する前に確認"
+
+msgid "When a computer is plugged in. Off: the card is shared at once"
+msgstr "コンピュータを接続したとき。オフ：すぐにカードを共有します"
+
+msgid "Also looks when the reader wakes up"
+msgstr "本体がスリープから戻ったときにも探します"
+
 msgid "Name: %s  (folder /home/%s)"
 msgstr "名前: %s  (フォルダ /home/%s)"
 
@@ -2683,6 +2983,18 @@ msgstr "つながってる"
 
 msgid "not connected yet"
 msgstr "まだ接続していません"
+
+msgid "Files over Wi-Fi: %s"
+msgstr "Wi-Fiでファイル：%s"
+
+msgid "on, with a password"
+msgstr "オン、パスワードあり"
+
+msgid "on, without a password"
+msgstr "オン、パスワードなし"
+
+msgid "off"
+msgstr "オフ"
 
 msgid "Ready"
 msgstr "準備完了"
@@ -2788,9 +3100,6 @@ msgstr "もういいわ"
 msgid "Stop all"
 msgstr "すべて停止"
 
-msgid "Stop"
-msgstr "停止"
-
 msgid "Apps are being installed"
 msgstr "アプリをインストールしています"
 
@@ -2871,9 +3180,6 @@ msgstr "切れ"
 
 msgid "Turn on"
 msgstr "電源を入れろ"
-
-msgid "Refresh"
-msgstr "更新"
 
 msgid "Refreshing…"
 msgstr "更新中…"
@@ -4105,6 +4411,21 @@ msgstr "VPNサーバが応答しません。 ファイルを確認したり、�
 msgid "Connect to Wi-Fi first."
 msgstr "まずWi-Fiに接続してください。"
 
+msgid "GlyphexOS (system)"
+msgstr "GlyphexOS（システム）"
+
+msgid "Screen (drawing)"
+msgstr "画面（描画）"
+
+msgid "Network (system)"
+msgstr "ネットワーク（システム）"
+
+msgid "Wi-Fi (staying connected)"
+msgstr "Wi-Fi（接続の維持）"
+
+msgid "Standby base (memory, chips)"
+msgstr "基本の消費（メモリ、チップ）"
+
 msgid "Display & light"
 msgstr "画面とライト"
 
@@ -4209,6 +4530,18 @@ msgstr "読み込み時間は約 %d h 残っています"
 
 msgid "(or %d days if it only sleeps)"
 msgstr "(睡眠のみの場合は %d 日)"
+
+msgid "Nothing measured since the last charge yet"
+msgstr "前回の充電以降、まだ何も測っていません"
+
+msgid "Most: %s (%d %%)"
+msgstr "最も多い：%s（%d %%）"
+
+msgid "Apps open: %d, in the background: %d"
+msgstr "開いているアプリ：%d、うちバックグラウンド：%d"
+
+msgid "Apps open: %d"
+msgstr "開いているアプリ：%d"
 
 msgid "daylight saving time"
 msgstr "夏時間です"
@@ -4681,9 +5014,6 @@ msgstr "別の読み取りマネージャであるいくつかのファイルを
 msgid "Installed reading managers"
 msgstr "読み込みマネージャをインストールしました"
 
-msgid "Wi-Fi"
-msgstr "ワイヤレスLAN"
-
 msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
 msgstr "上部バーのWi-Fiアイコンをタップして切り替え、タップし続けてネットワークを選択します。 バッテリーを節約するためオフにします。"
 
@@ -4698,9 +5028,6 @@ msgstr "接続の詳細"
 
 msgid "IP address, router, signal, MAC address."
 msgstr "IPアドレス、ルーター、信号、MACアドレス。"
-
-msgid "VPN"
-msgstr "VPN"
 
 msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
 msgstr "すべてのデータをWireGuard VPN経由で送信するか、選択したアプリケーションだけを送信します。"
@@ -4725,9 +5052,6 @@ msgstr "コンピュータのアドレスです"
 
 msgid "FTP server (files over Wi-Fi)"
 msgstr "FTPサーバ（Wi-Fi経由でファイルを送信） 無料"
-
-msgid "FTP server"
-msgstr "FTPサーバ"
 
 msgid "Lets a computer on the same network read and change the files on the SD card."
 msgstr "同じネットワーク上のコンピュータがSDカードにあるファイルを読み込み変更できるようにする。"
@@ -4777,6 +5101,12 @@ msgstr "VPNなしでは接続できません"
 msgid "How long it lasts"
 msgstr "どれだけ持続するか"
 
+msgid "What used the battery since it was last charged: each app, the screen, the front light, Wi-Fi, sleep."
+msgstr "前回の充電以降にバッテリーを使ったもの：各アプリ、画面、フロントライト、Wi-Fi、スリープ。"
+
+msgid "Apps that are open or work in the background, and system services: see what they use and switch them off."
+msgstr "開いているアプリやバックグラウンドで動くアプリ、システムサービス：何を使っているかを見て、オフにできます。"
+
 msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
 msgstr "充電が十分に行われていないバッテリーは、より遅く消耗する。 出発前に100%まで充電してください。"
 
@@ -4791,9 +5121,6 @@ msgstr "電源を切る"
 
 msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
 msgstr "こんなに長く眠った後は完全にスイッチを切ってください。 睡眠時は非常に少ない電池を使い、バッテリーがほとんど使えなくなったら自動的にスイッチを切る。"
-
-msgid "Sleep cover"
-msgstr "スリープカバー"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "磁気カバーが閉じるとスリープ、開けると起動する。"
@@ -4905,9 +5232,6 @@ msgstr "テスト通知を送信します"
 
 msgid "Shows how notifications look."
 msgstr "通知の見た目を確認します。"
-
-msgid "Clipboard history"
-msgstr "クリップボードの履歴"
 
 msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
 msgstr "先にコピーしたものを保持し、後で再度貼り付ける（ホームフォルダに保持されます）。 オフ: 最後にコピーしたもののみ、再起動するまでのみ。"
@@ -5382,9 +5706,6 @@ msgstr "PIN · 暗号化"
 
 msgid "Password · encrypted"
 msgstr "パスワード · 暗号化されています"
-
-msgid "Sleep"
-msgstr "スリープ"
 
 msgid "Too many wrong tries. Try again in %lu %s."
 msgstr "間違いが多すぎます。%lu%s後にもう一度お試しください。"

@@ -193,6 +193,243 @@ msgstr "התיקיה הזו ריקה. החזיקו את היישום בדף \"י
 msgid "App list updated"
 msgstr "רשימת התוכנות עדכנה"
 
+msgid "Screen"
+msgstr "מסך"
+
+msgid "Every page turn and drawing on the screen"
+msgstr "כל דפדוף וכל מה שמצויר על המסך"
+
+msgid "The light, by how bright and how long"
+msgstr "התאורה: כמה חזקה וכמה זמן"
+
+msgid "Wi-Fi"
+msgstr "חיבור אלחוטי לאינטרנט"
+
+msgid "The Wi-Fi chip while it is on"
+msgstr "שבב ה-Wi-Fi כל עוד הוא פועל"
+
+msgid "Processor"
+msgstr "מעבד"
+
+msgid "Apps and the system working"
+msgstr "אפליקציות והמערכת בעבודה"
+
+msgid "Touch screen"
+msgstr "מסך מגע"
+
+msgid "Status light"
+msgstr "נורית מצב"
+
+msgid "Sleep"
+msgstr "שינה"
+
+msgid "While the reader sleeps"
+msgstr "בזמן שהקורא במצב שינה"
+
+msgid "Standby base"
+msgstr "צריכה בסיסית"
+
+msgid "Memory and chips that are always on"
+msgstr "זיכרון ושבבים שפועלים תמיד"
+
+msgid "%.1f Wh"
+msgstr "%.1f וואט-שעה"
+
+msgid "%d mWh"
+msgstr "%d מיליוואט-שעה"
+
+msgid "%s used, about %d%% of the battery"
+msgstr "נוצלו %s, כ-%d%% מהסוללה"
+
+msgid "Counted since %s"
+msgstr "נספר מאז %s"
+
+msgid "%s in use · %s asleep"
+msgstr "%s בשימוש · %s בשינה"
+
+msgid "since it was charged to %d%%"
+msgstr "מאז הטעינה ל-%d%%"
+
+msgid "24 hours ago"
+msgstr "לפני 24 שעות"
+
+msgid "now"
+msgstr "עכשיו"
+
+msgid "gray: front light"
+msgstr "אפור: תאורה קדמית"
+
+msgid "screen %d%%"
+msgstr "מסך %d%%"
+
+msgid "processor %d%%"
+msgstr "מעבד %d%%"
+
+msgid "network %d%%"
+msgstr "רשת %d%%"
+
+msgid "%s on screen"
+msgstr "%s על המסך"
+
+msgid "%s of processor time"
+msgstr "%s זמן מעבד"
+
+msgid "The system itself: drivers, the log, the power monitor"
+msgstr "המערכת עצמה: מנהלי התקנים, היומן, מד האנרגיה"
+
+msgid "Drawing on the screen when no app was in front"
+msgstr "ציור על המסך כשאף אפליקציה לא הייתה בחזית"
+
+msgid "Update checks, time, KDE Connect and other connections of the system"
+msgstr "בדיקת עדכונים, שעה, KDE Connect וחיבורים אחרים של המערכת"
+
+msgid "Wi-Fi was on but nothing was sent. Switch it off when you do not need it."
+msgstr "ה-Wi-Fi היה פועל אך דבר לא נשלח. כבו אותו כשאין בו צורך."
+
+msgid "Lower the light or use it less to save the most"
+msgstr "הנמכת התאורה או שימוש מועט בה חוסכים הכי הרבה"
+
+msgid "Memory and chips that are always on while the reader is awake"
+msgstr "זיכרון ושבבים שפועלים תמיד כל עוד הקורא ער"
+
+msgid "The touch screen waiting for your finger"
+msgstr "מסך המגע שמחכה לאצבע שלכם"
+
+msgid "Nothing measured yet. Battery usage is counted while the reader runs on its battery, from the moment it was last charged."
+msgstr "עוד לא נמדד דבר. צריכת הסוללה נספרת כל עוד הקורא פועל על סוללה, מאז הטעינה האחרונה."
+
+msgid "Battery usage"
+msgstr "צריכת סוללה"
+
+msgid "By part of the reader"
+msgstr "לפי חלקי הקורא"
+
+msgid "By app and service"
+msgstr "לפי אפליקציה ושירות"
+
+msgid "Running in the background"
+msgstr "פועל ברקע"
+
+msgid "Open now"
+msgstr "פתוח עכשיו"
+
+msgid "Stop %s?"
+msgstr "לעצור את %s?"
+
+msgid "Stop"
+msgstr "עצירה"
+
+msgid "It closes now. Anything it was doing in the background stops until you open it again."
+msgstr "היא נסגרת עכשיו. מה שעשתה ברקע ייעצר עד שתפתחו אותה שוב."
+
+msgid "Estimated: the measured battery drain is shared out by how long each part was on and how much each app made the processor, the screen and Wi-Fi work. It starts again when the reader is unplugged after charging."
+msgstr "הערכה: הצריכה שנמדדה מחולקת לפי משך הזמן שכל חלק פעל וכמה עבודה כל אפליקציה נתנה למעבד, למסך ול-Wi-Fi. הספירה מתחילה מחדש כשמנתקים את הקורא מהחשמל אחרי טעינה."
+
+msgid "Start counting again"
+msgstr "להתחיל לספור מחדש"
+
+msgid "Start counting again?"
+msgstr "להתחיל לספור מחדש?"
+
+msgid "Start again"
+msgstr "להתחיל מחדש"
+
+msgid "Battery usage is cleared and counted from now."
+msgstr "צריכת הסוללה תימחק ותיספר מעכשיו."
+
+msgid "Needed for the store, updates, sync and FTP. Off saves the most after the light."
+msgstr "נדרש לחנות, לעדכונים, לסנכרון ול-FTP. כיבוי חוסך הכי הרבה אחרי התאורה."
+
+msgid "FTP server"
+msgstr "שרת FTP"
+
+msgid "Lets a computer change your files over Wi-Fi. Only while Wi-Fi is on."
+msgstr "מאפשר למחשב לשנות את הקבצים שלכם דרך Wi-Fi. רק כל עוד ה-Wi-Fi פועל."
+
+msgid "Automatic update checks"
+msgstr "בדיקה אוטומטית לעדכונים"
+
+msgid "Looks for new versions of GlyphexOS and your apps now and then."
+msgstr "מחפש מדי פעם גרסאות חדשות של GlyphexOS ושל האפליקציות שלכם."
+
+msgid "Check for updates on waking"
+msgstr "בדיקת עדכונים בהתעוררות"
+
+msgid "Also looks when the reader wakes up."
+msgstr "מחפש גם כשהקורא מתעורר."
+
+msgid "Apps may show messages. Off: no app can wake the screen with one."
+msgstr "אפליקציות יכולות להציג הודעות. כבוי: אף אפליקציה לא יכולה להעיר את המסך בהודעה."
+
+msgid "Clipboard history"
+msgstr "היסטוריית מקלדת"
+
+msgid "Status light heartbeat"
+msgstr "הבהוב נורית המצב"
+
+msgid "Blinks the white light every 3 s (diagnostics)."
+msgstr "הנורית הלבנה מהבהבת כל 3 שניות (לאבחון)."
+
+msgid "Apps running now"
+msgstr "אפליקציות שפועלות עכשיו"
+
+msgid "In front"
+msgstr "בחזית"
+
+msgid "Open behind it"
+msgstr "פתוחה מאחור"
+
+msgid "In the background"
+msgstr "ברקע"
+
+msgid "memory %s"
+msgstr "זיכרון %s"
+
+msgid "running %s"
+msgstr "פועלת כבר %s"
+
+msgid "%d%% of the battery use"
+msgstr "%d%% מצריכת הסוללה"
+
+msgid "%s was stopped"
+msgstr "%s נעצרה"
+
+msgid "No app is running."
+msgstr "אין אפליקציה שפועלת."
+
+msgid "Start by themselves"
+msgstr "מתחילות לבד"
+
+msgid "These apps work in the background from the moment the reader starts (messages, sync, transfers). Off: only while you have them open."
+msgstr "האפליקציות האלה עובדות ברקע מרגע שהקורא מופעל (הודעות, סנכרון, העברות). כבוי: רק כשהן פתוחות."
+
+msgid "Starts with the reader"
+msgstr "מתחילה יחד עם הקורא"
+
+msgid "Only when opened"
+msgstr "רק כשפותחים אותה"
+
+msgid "System services"
+msgstr "שירותי מערכת"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Connected"
+msgstr "מחובר"
+
+msgid "Connecting…"
+msgstr "מתחבר…"
+
+msgid "Disconnect"
+msgstr "התנתקות"
+
+msgid "Refresh"
+msgstr "רענון"
+
+msgid "Running now"
+msgstr "פועלים עכשיו"
+
 msgid "Hidden"
 msgstr "מוסתר"
 
@@ -1763,12 +2000,6 @@ msgstr "הוספת VPN"
 msgid "WireGuard files (.conf)"
 msgstr "קובצי WireGuard ‏(.conf)"
 
-msgid "Connected"
-msgstr "מחובר"
-
-msgid "Connecting…"
-msgstr "מתחבר…"
-
 msgid "%s  ·  your address there: %s"
 msgstr "%s  ·  הכתובת שלך שם: %s"
 
@@ -1781,11 +2012,17 @@ msgstr "הוא מחובר ל-Wi-Fi"
 msgid "Choose below what should go through it"
 msgstr "בחר מתחתיו מה צריך לעבור דרך זה"
 
-msgid "Disconnect"
-msgstr "התנתקות"
-
 msgid "Connect"
 msgstr "התחברות"
+
+msgid "The system"
+msgstr "המערכת"
+
+msgid "Through the VPN now: %s"
+msgstr "דרך ה-VPN עכשיו: %s"
+
+msgid "Directly over Wi-Fi: %s"
+msgstr "ישירות דרך Wi-Fi: %s"
 
 msgid "What goes through the VPN"
 msgstr "מה עובר דרך ה-VPN"
@@ -1838,8 +2075,8 @@ msgstr "איך"
 msgid "Connect by itself"
 msgstr "התחברות אוטומטית"
 
-msgid "When a chosen app opens; off again a few minutes after it closes"
-msgstr "כאשר יישום הנבחר נפתח; כבה שוב כמה דקות לאחר שהוא נסגרת"
+msgid "When a chosen app opens; off again when it closes"
+msgstr "כשנפתחת אפליקציה שנבחרה; נכבה שוב כשהיא נסגרת"
 
 msgid "As soon as Wi-Fi is there"
 msgstr "ברגע שיהיה שם אינטרנט אלחוטי"
@@ -2672,6 +2909,69 @@ msgstr "הסיסמה של “%s”. הוא נשמר על הקובו הזה, זה
 msgid "Skip"
 msgstr "דילוג"
 
+msgid "When you put it down"
+msgstr "כשמניחים אותו"
+
+msgid "The reader sleeps by itself when you stop using it, and wakes with the power button. Sleeping uses almost no battery."
+msgstr "הקורא נכנס לשינה מעצמו כשמפסיקים להשתמש בו, ומתעורר בלחצן ההפעלה. בשינה כמעט אין צריכת סוללה."
+
+msgid "5 minutes"
+msgstr "5 דקות"
+
+msgid "10 minutes"
+msgstr "10 דקות"
+
+msgid "30 minutes"
+msgstr "30 דקות"
+
+msgid "then sleep"
+msgstr "ואז שינה"
+
+msgid "Sleep cover"
+msgstr "כיסוי שינה"
+
+msgid "Sleep when a magnetic cover is closed, wake when it opens"
+msgstr "שינה כשסוגרים כיסוי מגנטי, התעוררות כשפותחים אותו"
+
+msgid "The sleep screen shows"
+msgstr "מסך השינה מציג"
+
+msgid "The logo"
+msgstr "הסמל"
+
+msgid "The page"
+msgstr "הדף"
+
+msgid "Files and updates"
+msgstr "קבצים ועדכונים"
+
+msgid "With Wi-Fi on, a computer in your network can copy books to the reader and back (FTP), and the GlyphexOS desktop program can set it up. You can change all of this later in Settings."
+msgstr "כשה-Wi-Fi פועל, מחשב ברשת שלכם יכול להעתיק ספרים לקורא ובחזרה (FTP), ותוכנת GlyphexOS למחשב יכולה להגדיר אותו. אפשר לשנות את כל זה אחר כך בהגדרות."
+
+msgid "Files over Wi-Fi (FTP)"
+msgstr "קבצים דרך Wi-Fi (FTP)"
+
+msgid "On while Wi-Fi is on; the address is in Settings > Wi-Fi & FTP"
+msgstr "פועל כל עוד ה-Wi-Fi פועל; הכתובת נמצאת בהגדרות > Wi-Fi ו-FTP"
+
+msgid "FTP password"
+msgstr "סיסמת FTP"
+
+msgid "Set · tap to change it"
+msgstr "הוגדרה · הקישו כדי לשנות"
+
+msgid "None: anyone in your network can connect · tap to set one"
+msgstr "אין: כל אחד ברשת שלכם יכול להתחבר · הקישו כדי להגדיר"
+
+msgid "Ask before sharing over USB"
+msgstr "לשאול לפני שיתוף ב-USB"
+
+msgid "When a computer is plugged in. Off: the card is shared at once"
+msgstr "כשמחברים מחשב. כבוי: הכרטיס משותף מיד"
+
+msgid "Also looks when the reader wakes up"
+msgstr "מחפש גם כשהקורא מתעורר"
+
 msgid "Name: %s  (folder /home/%s)"
 msgstr "שם: %s  (תיקיה /home/%s)"
 
@@ -2695,6 +2995,18 @@ msgstr "מחובר"
 
 msgid "not connected yet"
 msgstr "עדיין לא מחובר"
+
+msgid "Files over Wi-Fi: %s"
+msgstr "קבצים דרך Wi-Fi: %s"
+
+msgid "on, with a password"
+msgstr "פועל, עם סיסמה"
+
+msgid "on, without a password"
+msgstr "פועל, בלי סיסמה"
+
+msgid "off"
+msgstr "כבוי"
 
 msgid "Ready"
 msgstr "מוכן"
@@ -2802,9 +3114,6 @@ msgstr "הכל נגמר"
 msgid "Stop all"
 msgstr "עצירת הכול"
 
-msgid "Stop"
-msgstr "עצירה"
-
 msgid "Apps are being installed"
 msgstr "אפליקציות מותקנות כעת"
 
@@ -2885,9 +3194,6 @@ msgstr "כבלו"
 
 msgid "Turn on"
 msgstr "תדליק אותו"
-
-msgid "Refresh"
-msgstr "רענון"
 
 msgid "Refreshing…"
 msgstr "מרענן…"
@@ -4131,6 +4437,21 @@ msgstr "שרת ה-VPN לא עונה. בדוק את הקובץ, או נסה שר�
 msgid "Connect to Wi-Fi first."
 msgstr "תחילה."
 
+msgid "GlyphexOS (system)"
+msgstr "GlyphexOS (מערכת)"
+
+msgid "Screen (drawing)"
+msgstr "מסך (ציור)"
+
+msgid "Network (system)"
+msgstr "רשת (מערכת)"
+
+msgid "Wi-Fi (staying connected)"
+msgstr "Wi-Fi (להישאר מחובר)"
+
+msgid "Standby base (memory, chips)"
+msgstr "צריכה בסיסית (זיכרון, שבבים)"
+
 msgid "Display & light"
 msgstr "תצוגה ותאורה"
 
@@ -4235,6 +4556,18 @@ msgstr "נותרו כ-%d שעות קריאה"
 
 msgid "(or %d days if it only sleeps)"
 msgstr "(או %d ימים אם הוא רק ישן)"
+
+msgid "Nothing measured since the last charge yet"
+msgstr "מאז הטעינה האחרונה עוד לא נמדד דבר"
+
+msgid "Most: %s (%d %%)"
+msgstr "הכי הרבה: %s (%d %%)"
+
+msgid "Apps open: %d, in the background: %d"
+msgstr "אפליקציות פתוחות: %d, ברקע: %d"
+
+msgid "Apps open: %d"
+msgstr "אפליקציות פתוחות: %d"
 
 msgid "daylight saving time"
 msgstr "שעון קיץ"
@@ -4707,9 +5040,6 @@ msgstr "פתח כמה סוגי קבצים עם מנהל קריאה אחר."
 msgid "Installed reading managers"
 msgstr "מנהלי קריאה מותקנים"
 
-msgid "Wi-Fi"
-msgstr "חיבור אלחוטי לאינטרנט"
-
 msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
 msgstr "לחץ על אייקון ה-Wi-Fi בסרגל העליון כדי להמיר אותו, החזיקו אותו כדי לבחור רשת. כבה חוסך בסוללה."
 
@@ -4724,9 +5054,6 @@ msgstr "פרטים על החיבור"
 
 msgid "IP address, router, signal, MAC address."
 msgstr "כתובת IP, נתב, אות, כתובת MAC."
-
-msgid "VPN"
-msgstr "VPN"
 
 msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
 msgstr "שלח את כל הדברים, או רק את היישומים שבחרת, דרך VPN של WireGuard."
@@ -4751,9 +5078,6 @@ msgstr "כתובת המחשב שלך"
 
 msgid "FTP server (files over Wi-Fi)"
 msgstr "שרת FTP (קבצים דרך Wi-Fi)"
-
-msgid "FTP server"
-msgstr "שרת FTP"
 
 msgid "Lets a computer on the same network read and change the files on the SD card."
 msgstr "מאפשר למחשב באותו רשת לקרוא ולשנות את הקבצים על כרטיס SD."
@@ -4803,6 +5127,12 @@ msgstr "אין חיבור ללא VPN"
 msgid "How long it lasts"
 msgstr "כמה זמן זה נמשך"
 
+msgid "What used the battery since it was last charged: each app, the screen, the front light, Wi-Fi, sleep."
+msgstr "מה צרך סוללה מאז הטעינה האחרונה: כל אפליקציה, המסך, התאורה הקדמית, Wi-Fi, שינה."
+
+msgid "Apps that are open or work in the background, and system services: see what they use and switch them off."
+msgstr "אפליקציות פתוחות או שעובדות ברקע ושירותי מערכת: לראות מה הן צורכות ולכבות אותן."
+
 msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
 msgstr "סוללה שלא נטען עד הסוף מתקלפת לאט יותר. טעינו עד 100% לפני הנסיעה."
 
@@ -4817,9 +5147,6 @@ msgstr "כיבוי"
 
 msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
 msgstr "תתנתקו לגמרי אחרי שינה ארוכה כל כך. מצב שינה משתמש במעט מאוד סוללה, ובסוללה כמעט ריקה הקריאה נכשלת מעצמה."
-
-msgid "Sleep cover"
-msgstr "כיסוי שינה"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "ישן כשהמכסה המגנטי סגור והתעורר כשהוא נפתח."
@@ -4931,9 +5258,6 @@ msgstr "שלח הודעת בדיקה"
 
 msgid "Shows how notifications look."
 msgstr "מציג איך נראות התראות."
-
-msgid "Clipboard history"
-msgstr "היסטוריית מקלדת"
 
 msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
 msgstr "שמור את מה שהעתקת לפני, כדי להדביק אותו שוב מאוחר יותר (שומר בתיקיית הבית שלך; מוצפן אם הבית שלך הוא). כבה: רק הדבר האחרון שהעתקת, ורק עד שתתחיל מחדש."
@@ -5408,9 +5732,6 @@ msgstr "PIN · מוצפן"
 
 msgid "Password · encrypted"
 msgstr "סיסמה · מוצפן"
-
-msgid "Sleep"
-msgstr "שינה"
 
 msgid "Too many wrong tries. Try again in %lu %s."
 msgstr "יותר מדי ניסיונות שגויים. נסו שוב בעוד %lu %s."

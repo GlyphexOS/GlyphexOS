@@ -17,7 +17,16 @@
 
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdint.h>
 #include <glyphex/power.h>
+
+/* Model constants (mW). Rough, from datasheets/typical values; docs/power.md. */
+#define EST_CPU_ACTIVE_MW_792   200     /* Cortex-A9 executing at 792 MHz vs WFI */
+#define EST_EPD_RAILS_MW        120     /* TPS65185 + panel while the rails are on */
+#define EST_TOUCH_MW            4       /* cyttsp5 active scanning */
+#define EST_LED_MW              10      /* white LED while lit */
+#define EST_WIFI_ON_MW          60      /* RTL8189FS powered but idle */
+#define EST_FL_MW_PER_STEP_X10  5       /* front light: 0.5 mW per brightness step per bank */
 
 struct pm_status {
     bool valid;
@@ -68,7 +77,7 @@ struct pm_live {
     int  cpu_busy_pm;                /* per mille */
     int  irq_per_s;
     int  ntasks;
-    struct { char name[16]; int pm; int stack_free; int state; } task[16];
+    struct { char name[16]; int pm; int stack_free; int state; int prio; const char *owner; uint32_t cpu_s; } task[40];
 };
 void powermon_live(struct pm_live *l);
 /* The device sleeps / wakes (deep sleep accounting for the learning). */

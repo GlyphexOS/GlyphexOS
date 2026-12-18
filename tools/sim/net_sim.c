@@ -308,7 +308,8 @@ void powermon_live(struct pm_live *l)
     l->irq_per_s = 12;
     const char *names[] = { "lua:sysmon", "display", "touch", "wifi", "klogd", "powermon" };
     l->ntasks = 6;
-    for (int i = 0; i < 6; i++) { snprintf(l->task[i].name, 16, "%s", names[i]); l->task[i].pm = (6 - i) * 7 + k % 5; l->task[i].stack_free = 900; }
+    for (int i = 0; i < 6; i++) { snprintf(l->task[i].name, 16, "%s", names[i]); l->task[i].pm = (6 - i) * 7 + k % 5; l->task[i].stack_free = 900; l->task[i].prio = 3; l->task[i].cpu_s = (uint32_t)(60 - i * 9); }
+    l->task[0].owner = "org.glyphex.sysmon";
 }
 
 /* background Wi-Fi for update checks: not simulated */
@@ -336,3 +337,65 @@ int vpn_remove(const char *name) { for (int i = 0; i < ntunnels; i++) if (!strcm
 int vpn_connect(char *err, size_t n) { (void)err; (void)n; vs.state = VPN_UP; vs.ip = 0x0A420002; ksnprintf(vs.config, 48, "%s", config_get("vpn.config", "")); ksnprintf(vs.endpoint, 64, "vpn.example.org:51820"); return 0; }
 void vpn_disconnect(void) { vs.state = VPN_OFF; }
 bool vpn_wanted_for(const char *id) { return strstr(config_get("vpn.apps", ""), id) != NULL; }
+int vpn_users(struct vpn_user *o, int max)
+{
+    if (vs.state != VPN_UP || max < 2) return 0;
+    memset(o, 0, 2 * sizeof(*o));
+    ksnprintf(o[0].id, sizeof(o[0].id), "org.glyphex.browser"); o[0].tunnel = 14;
+    ksnprintf(o[1].id, sizeof(o[1].id), "system"); o[1].direct = 3;
+    return 2;
+}
+
+#include <time.h>
+/* ---- battery usage and processes (0.14): plausible numbers for screenshots */
+#include <glyphex/energy.h>
+#include <glyphex/runtime.h>
+const char *energy_part_name(enum energy_part p) { static const char *const n[] = { "screen", "light", "wifi", "cpu", "touch", "led", "sleep", "base" }; return (unsigned)p < EP_COUNT ? n[p] : "?"; }
+void energy_reset(void) {}
+int energy_report(struct energy_report *r)
+{
+    memset(r, 0, sizeof(*r));
+    r->since = (uint32_t)time(NULL) - 2 * 86400; r->since_percent = 100;
+    r->on_battery_s = 6 * 3600 + 1200; r->asleep_s = 41 * 3600;
+    static const struct { const char *id; uint32_t mwh, cpu, scr, net, cpus, front; } w[] = {
+        { "org.glyphex.lectern", 1480, 210, 1270, 0, 640, 14200 }, { "sys.light", 1210, 0, 0, 0, 0, 0 },
+        { "sys.base", 930, 0, 0, 0, 0, 0 }, { "org.glyphex.browser", 610, 260, 230, 120, 580, 1900 },
+        { "sys.wifi_idle", 520, 0, 0, 520, 0, 0 }, { "sys.sleep", 470, 0, 0, 0, 0, 0 },
+        { "org.glyphex.matrix", 310, 120, 60, 130, 300, 700 }, { "org.glyphex.atrium", 280, 90, 190, 0, 220, 2300 },
+        { "sys.kernel", 160, 160, 0, 0, 410, 0 }, { "sys.network", 90, 30, 0, 60, 70, 0 }, { "sys.touch", 70, 0, 0, 0, 0, 0 } };
+    uint64_t parts[EP_COUNT] = { 1750000, 1210000, 830000, 880000, 70000, 0, 470000, 930000 };
+    for (unsigned i = 0; i < sizeof(w) / sizeof(w[0]); i++) {
+        struct energy_who *o = &r->who[r->nwho++];
+        snprintf(o->id, sizeof(o->id), "%s", w[i].id);
+        o->uwh = w[i].mwh * 1000ull; o->cpu_uwh = w[i].cpu * 1000ull; o->screen_uwh = w[i].scr * 1000ull; o->net_uwh = w[i].net * 1000ull;
+        o->cpu_ms = w[i].cpus * 1000; o->front_s = w[i].front; o->conns = w[i].net ? 40 : 0;
+        r->total_uwh += o->uwh;
+    }
+    memcpy(r->part, parts, sizeof(parts));
+    uint32_t h0 = (uint32_t)(time(NULL) / 3600);
+    for (int i = 0; i < 24; i++) {
+        r->hours[i].hour = h0 - 23 + (uint32_t)i;
+        int k = (i * 7 + 3) % 11;
+        r->hours[i].uwh = (i > 14 && i < 22) ? (uint32_t)(250000 + k * 30000) : (uint32_t)(12000 + k * 900);
+        r->hours[i].part_mwh[EP_SCREEN] = (uint16_t)(r->hours[i].uwh / 3000);
+        r->hours[i].part_mwh[EP_LIGHT] = (uint16_t)(r->hours[i].uwh / 4000);
+    }
+    r->nhours = 24;
+    return 0;
+}
+int runtime_list(struct runtime_proc *out, int max)
+{
+    static const struct { const char *id, *name; int where; bool home, sys, bg; } p[] = {
+        { "org.glyphex.atrium", "Atrium", RP_FRONT, true, true, false }, { "org.glyphex.matrix", "Matrix", RP_BACKGROUND, false, false, true },
+        { "org.glyphex.kdeconnect", "KDE Connect", RP_BACKGROUND, false, false, true } };
+    int n = 0;
+    for (unsigned i = 0; i < 3 && n < max; i++, n++) {
+        memset(&out[n], 0, sizeof(out[n]));
+        snprintf(out[n].id, sizeof(out[n].id), "%s", p[i].id); snprintf(out[n].name, sizeof(out[n].name), "%s", p[i].name);
+        out[n].where = p[i].where; out[n].home = p[i].home; out[n].system = p[i].sys; out[n].autostart = p[i].bg;
+        out[n].mem = 900000 + i * 700000; out[n].mem_peak = out[n].mem * 3 / 2; out[n].cpu_us = 12000000ull * (i + 1); out[n].events = 300;
+    }
+    return n;
+}
+int runtime_stop(const char *id, const char *why) { (void)id; (void)why; return 0; }
+bool runtime_start_background(const char *id) { (void)id; return true; }

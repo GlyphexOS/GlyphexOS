@@ -515,6 +515,11 @@ function M.show(a)
   M.custom["@storage"] = M.custom["@storage"] or require("storageui")
   M.custom["@users"] = M.custom["@users"] or require("usersui")
   M.custom["@vpn"] = M.custom["@vpn"] or require("vpnui")
+  if not M.custom["@battery_usage"] then
+    local bu = require("batteryui")
+    M.custom["@battery_usage"] = { page = bu.usage }
+    M.custom["@running"] = { page = bu.running }
+  end
   local cz = require("customizeui")
   M.custom["@topbar"], M.custom["@dock"], M.custom["@wallpaper"], M.custom["@screens"] = cz.topbar, cz.dock, cz.wallpaper, cz.screens
   stack = { { build = categories_page, title = tr("Settings"), page = 1 } }

@@ -36,6 +36,7 @@
 #include "lwip/tcpip.h"
 #include "lwip/netif.h"
 #include "lwip/dhcp.h"
+#include "lwip/prot/dhcp.h"
 #include "lwip/dns.h"
 #include "lwip/etharp.h"
 #include "lwip/pbuf.h"
@@ -95,6 +96,16 @@ static struct {
     int rsn_ie_len;
     uint16_t aid;
 } bss;
+
+/* The network we were on when the reader went to sleep (0.14). On waking it
+ * is looked for on its own channel first (one probe, ~0.2 s, instead of a
+ * 2-4 s scan of all 13), and its DHCP lease is asked for again directly
+ * (INIT-REBOOT: one REQUEST) instead of DISCOVER/OFFER/REQUEST/ACK. */
+static struct {
+    bool valid;
+    struct wifi_network nw;
+    bool lease;                  /* lwIP still holds the bound lease for it */
+} last;
 
 static uint8_t mymac[6];
 static struct netif nif;
@@ -659,15 +670,22 @@ static void do_scan_ex(bool settle)
 
 static void do_scan(void) { do_scan_ex(true); }
 
-static void drop_link(void)
+static void drop_link_ex(bool keep_lease)
 {
     if (nif_added) {
         LOCK_TCPIP_CORE();
-        dhcp_release_and_stop(&nif);
-        netif_set_link_down(&nif);
-        netif_set_addr(&nif, IP4_ADDR_ANY4, IP4_ADDR_ANY4, IP4_ADDR_ANY4);
+        if (keep_lease) {
+            /* going to sleep: the router keeps our address for us; no RELEASE.
+             * With the link down nothing is routed over it meanwhile. */
+            netif_set_link_down(&nif);
+        } else {
+            dhcp_release_and_stop(&nif);
+            netif_set_link_down(&nif);
+            netif_set_addr(&nif, IP4_ADDR_ANY4, IP4_ADDR_ANY4, IP4_ADDR_ANY4);
+        }
         UNLOCK_TCPIP_CORE();
     }
+    if (!keep_lease) last.lease = false;
     wl_clear_keys();
     wl_set_bssid(NULL);
     wl_set_link(false);
@@ -678,6 +696,8 @@ static void drop_link(void)
     kmutex_unlock(&lock);
 }
 
+static void drop_link(void) { drop_link_ex(false); }
+
 static int join(const struct wifi_network *nw, const uint8_t *pmk, char *err, size_t errlen)
 {
     LOGI("joining \"%s\" (%02x:%02x:%02x:%02x:%02x:%02x, channel %d, %s, %d dBm)", nw->ssid, nw->bssid[0], nw->bssid[1],
@@ -686,7 +706,8 @@ static int join(const struct wifi_network *nw, const uint8_t *pmk, char *err, si
         ksnprintf(err, errlen, "%s networks are not supported yet (only WPA2 and open networks)", wifi_security_name(nw->security));
         return -1;
     }
-    drop_link();
+    bool reuse = last.lease && !strcmp(last.nw.ssid, nw->ssid);
+    drop_link_ex(reuse);
     memset(&bss, 0, sizeof(bss));
     memcpy(bss.bssid, nw->bssid, 6);
     bss.channel = nw->channel;
@@ -781,15 +802,34 @@ static int join(const struct wifi_network *nw, const uint8_t *pmk, char *err, si
     }
     memcpy(nif.hwaddr, mymac, 6);
     netif_set_up(&nif);
-    netif_set_link_up(&nif);
-    dhcp_start(&nif);
+    struct dhcp *dh = netif_dhcp_data(&nif);
+    reuse = reuse && dh && dh->state == DHCP_STATE_BOUND;
+    netif_set_link_up(&nif);                             /* with a bound lease: INIT-REBOOT (REQUEST of the old address) */
+    if (!reuse) dhcp_start(&nif);
     UNLOCK_TCPIP_CORE();
+    uint32_t t_dhcp = uptime_ms();
     for (int w = 0; w < 1500; w++) {                     /* up to 15 s */
         pump(10);
         if (dhcp_supplied_address(&nif)) break;
         if (join_step < 0) { ksnprintf(err, errlen, "The router ended the connection"); return -1; }
+        if (reuse && w == 300) {                         /* 3 s without an answer to the REQUEST: start over */
+            LOGW("dhcp: the router did not confirm the old address; asking for a new one");
+            LOCK_TCPIP_CORE();
+            dhcp_start(&nif);
+            UNLOCK_TCPIP_CORE();
+            reuse = false;
+        }
     }
-    if (!dhcp_supplied_address(&nif)) { ksnprintf(err, errlen, "The router did not give this Kobo an address (DHCP)"); return -1; }
+    dh = netif_dhcp_data(&nif);
+    if (!dhcp_supplied_address(&nif)) {
+        LOGW("dhcp: no address after %lu ms (%u tries)", (unsigned long)(uptime_ms() - t_dhcp), dh ? dh->tries : 0);
+        ksnprintf(err, errlen, "The router did not give this Kobo an address (DHCP)");
+        return -1;
+    }
+    LOGI("dhcp: address in %lu ms (%s, %u tries)", (unsigned long)(uptime_ms() - t_dhcp),
+         reuse ? "old lease confirmed" : "new lease", dh ? dh->tries : 0);
+    last.valid = last.lease = true;
+    last.nw = *nw;
     kmutex_lock(&lock);
     st.ip = lwip_ntohl(ip4_addr_get_u32(netif_ip4_addr(&nif)));
     st.netmask = lwip_ntohl(ip4_addr_get_u32(netif_ip4_netmask(&nif)));
@@ -813,6 +853,15 @@ static bool find_in_scan(const char *ssid, struct wifi_network *out)
         if (!strcmp(scan_res[i].ssid, ssid)) { *out = scan_res[i]; kmutex_unlock(&lock); return true; }
     kmutex_unlock(&lock);
     return false;
+}
+
+static bool scan_seen_ssid(const char *ssid)
+{
+    kmutex_lock(&lock);
+    bool r = false;
+    for (int i = 0; i < nscan && !r; i++) r = scan_seen[i] && !strcmp(scan_res[i].ssid, ssid);
+    kmutex_unlock(&lock);
+    return r;
 }
 
 static int connect_to(const char *ssid, const uint8_t *pmk, bool save, enum wifi_security sec_hint, char *err, size_t n)
@@ -915,7 +964,7 @@ static void radio_on(void)
     autoscan_gap = 30000;
 }
 
-static void radio_off(enum wifi_state final)
+static void radio_off_ex(enum wifi_state final, bool keep_lease)
 {
     if (wl_powered()) {
         if (st.state == WIFI_CONNECTED) {               /* tell the AP we leave */
@@ -925,13 +974,52 @@ static void radio_off(enum wifi_state final)
             wl_tx(f, n, WL_TX_MGMT, 0);
             pump(20);
         }
-        drop_link();
+        drop_link_ex(keep_lease && st.state == WIFI_CONNECTED && last.lease);
         wl_power_off();
     }
     kmutex_lock(&lock);
     st.ssid[0] = 0;
     kmutex_unlock(&lock);
     set_state(final, NULL);
+}
+static void radio_off(enum wifi_state final) { radio_off_ex(final, false); }
+
+/* Waking up: the network we were on, on its own channel, before a full scan. */
+static bool quick_rejoin(void)
+{
+    if (!last.valid || !nsaved) return false;
+    struct saved *sv = find_saved(last.nw.ssid);
+    if (!sv || (last.nw.security != WSEC_OPEN && !sv->has_pmk)) return false;
+    uint32_t t0 = uptime_ms();
+    set_state(WIFI_CONNECTING, NULL);
+    set_step("Looking for the network");
+    kmutex_lock(&lock);
+    memset(scan_seen, 0, sizeof(scan_seen));
+    scan_active = true;
+    kmutex_unlock(&lock);
+    wl_set_scan(true);
+    wl_set_channel(last.nw.channel);
+    struct wifi_network nw;
+    bool found = false;
+    for (int t = 0; t < 3 && !found; t++) {
+        send_probe(last.nw.channel, last.nw.ssid);
+        for (int w = 0; w < 8 && !found; w++) { pump(15); found = find_in_scan(last.nw.ssid, &nw) && scan_seen_ssid(last.nw.ssid); }
+    }
+    kmutex_lock(&lock);
+    scan_active = false;
+    kmutex_unlock(&lock);
+    wl_set_scan(false);
+    if (!found) {
+        LOGI("quick rejoin: \"%s\" not heard on channel %d in %lu ms; scanning all channels", last.nw.ssid, last.nw.channel,
+             (unsigned long)(uptime_ms() - t0));
+        return false;
+    }
+    LOGI("quick rejoin: \"%s\" answered on channel %d in %lu ms", nw.ssid, nw.channel, (unsigned long)(uptime_ms() - t0));
+    char err[96];
+    uint8_t pmk[32];
+    memcpy(pmk, sv->pmk, 32);
+    st.user_connect = false;
+    return connect_to(sv->ssid, sv->has_pmk ? pmk : NULL, true, sv->sec, err, sizeof(err)) == 0;
 }
 
 static void wifi_task(void *arg)
@@ -945,8 +1033,15 @@ static void wifi_task(void *arg)
             switch (c.type) {
             case C_ON: radio_on(); if (wl_powered()) auto_connect(); break;
             case C_OFF: radio_off(WIFI_OFF); break;
-            case C_SUSPEND: wl_cancel = false; radio_off(WIFI_OFF); break;
-            case C_RESUME: if (st.enabled) { radio_on(); if (wl_powered()) auto_connect(); } break;
+            case C_SUSPEND: wl_cancel = false; radio_off_ex(WIFI_OFF, true); break;
+            case C_RESUME:
+                if (st.enabled) {
+                    uint32_t t0 = uptime_ms();
+                    radio_on();
+                    if (wl_powered() && !quick_rejoin()) auto_connect();
+                    if (st.state == WIFI_CONNECTED) LOGI("connected again %lu ms after waking", (unsigned long)(uptime_ms() - t0));
+                }
+                break;
             case C_SCAN: if (wl_powered()) do_scan(); else set_scanning(false); break;
             case C_DISCONNECT: drop_link(); kmutex_lock(&lock); st.ssid[0] = 0; kmutex_unlock(&lock);
                 set_state(WIFI_DISCONNECTED, NULL); next_autoscan = uptime_ms() + 600000; break;

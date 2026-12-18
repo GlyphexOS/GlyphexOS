@@ -90,6 +90,77 @@ static bool word_start(const char *stem, const char *at)
     return at == stem || !isalnum((unsigned char)at[-1]);
 }
 
+/* File names from everywhere (0.14): full-width digits and brackets of
+ * Chinese and Japanese names become plain ones, a spaced en or em dash
+ * ("Title – Author") is read like " - ", 【】 like [], the ideographic space
+ * like a space. In place; the result is never longer. */
+static void normalize_name(char *s)
+{
+    char *o = s;
+    for (const char *p = s; *p; ) {
+        const unsigned char *u = (const unsigned char *)p;
+        if (u[0] == 0xEF && u[1] == 0xBC && u[2] >= 0x90 && u[2] <= 0x99) { *o++ = (char)('0' + u[2] - 0x90); p += 3; continue; }
+        if (u[0] == 0xEF && u[1] == 0xBC && (u[2] == 0x88 || u[2] == 0x89)) { *o++ = u[2] == 0x88 ? '(' : ')'; p += 3; continue; }
+        if (u[0] == 0xEF && u[1] == 0xBC && u[2] == 0x8D) { *o++ = '-'; p += 3; continue; }            /* full-width hyphen */
+        if (u[0] == 0xE3 && u[1] == 0x80 && u[2] == 0x80) { *o++ = ' '; p += 3; continue; }            /* ideographic space */
+        if (u[0] == 0xE3 && u[1] == 0x80 && (u[2] == 0x90 || u[2] == 0x91)) { *o++ = u[2] == 0x90 ? '[' : ']'; p += 3; continue; }
+        if (u[0] == 0xE2 && u[1] == 0x80 && (u[2] == 0x93 || u[2] == 0x94) && o > s && o[-1] == ' ' && u[3] == ' ') {
+            *o++ = '-'; p += 3; continue;                                                            /* " – " / " — " */
+        }
+        *o++ = *p++;
+    }
+    *o = 0;
+}
+
+/* Does the name on a book's own metadata belong to this person? "Tolstoy,
+ * Leo" and "Leo Tolstoy" do; case and punctuation do not matter (ASCII). */
+static bool same_person(const char *a, const char *b)
+{
+    char wa[8][40], wb[8][40];
+    int na = 0, nb = 0;
+    for (int pass = 0; pass < 2; pass++) {
+        const char *s = pass ? b : a;
+        char (*w)[40] = pass ? wb : wa;
+        int *n = pass ? &nb : &na;
+        while (*s && *n < 8) {
+            while (*s && (*s == ' ' || *s == ',' || *s == '.' || *s == '-' || *s == '&')) s++;
+            if (!*s) break;
+            size_t k = 0;
+            while (*s && *s != ' ' && *s != ',' && *s != '.' && *s != '&') {
+                if (k < 39) w[*n][k++] = (char)tolower((unsigned char)*s);
+                s++;
+            }
+            w[*n][k] = 0;
+            if (k > 1) (*n)++;                     /* initials do not count */
+        }
+    }
+    if (!na || !nb) return false;
+    int found = 0;
+    for (int i = 0; i < na; i++) for (int j = 0; j < nb; j++) if (!strcmp(wa[i], wb[j])) { found++; break; }
+    return found == (na < nb ? na : nb);
+}
+
+/* "Number N" in the words of other languages, and 第3巻 / 3권 forms. */
+static uint8_t number_cjk(const char *stem, int32_t *major, int32_t *minor)
+{
+    static const struct { const char *u; uint8_t unit; } after[] = {
+        { "\xE5\xB7\xBB", SU_VOLUME }, { "\xE5\x8D\xB7", SU_VOLUME }, { "\xE5\x86\x8A", SU_VOLUME }, { "\xE5\x86\x8C", SU_VOLUME },  /* 巻 卷 冊 册 */
+        { "\xE8\xA9\xB1", SU_CHAPTER }, { "\xE8\xAF\x9D", SU_CHAPTER }, { "\xE7\xAB\xA0", SU_CHAPTER }, { "\xE5\x9B\x9E", SU_CHAPTER },  /* 話 话 章 回 */
+        { "\xE9\x83\xA8", SU_PART }, { "\xE9\x9B\x86", SU_VOLUME },                                                                  /* 部 集 */
+        { "\xEA\xB6\x8C", SU_VOLUME }, { "\xED\x99\x94", SU_CHAPTER }, { "\xEB\xB6\x80", SU_PART },                                  /* 권 화 부 */
+    };
+    for (const char *p = stem; *p; p++) {
+        if (!isdigit((unsigned char)*p) || (p > stem && isdigit((unsigned char)p[-1]))) continue;
+        int32_t a, b;
+        int n = parse_number(p, &a, &b);
+        const char *q = p + n;
+        while (*q == ' ') q++;
+        for (unsigned k = 0; k < ARRAY_SIZE(after); k++)
+            if (!strncmp(q, after[k].u, strlen(after[k].u))) { *major = a; *minor = b; return after[k].unit; }
+    }
+    return SU_NONE;
+}
+
 /* Number of a book from its file name stem. */
 static uint8_t number_from_name(const char *stem, int32_t *major, int32_t *minor)
 {
@@ -97,7 +168,20 @@ static uint8_t number_from_name(const char *stem, int32_t *major, int32_t *minor
         { "chapter", SU_CHAPTER }, { "chap", SU_CHAPTER }, { "ch.", SU_CHAPTER }, { "ch", SU_CHAPTER },
         { "volume", SU_VOLUME }, { "vol.", SU_VOLUME }, { "vol", SU_VOLUME },
         { "book", SU_BOOK }, { "part", SU_PART }, { "issue", SU_ISSUE }, { "episode", SU_CHAPTER },
+        /* 0.14: the same words in other languages */
+        { "tome", SU_VOLUME }, { "tomo", SU_VOLUME }, { "tom", SU_VOLUME }, { "band", SU_VOLUME }, { "bd.", SU_VOLUME },
+        { "volumen", SU_VOLUME }, { "deel", SU_VOLUME }, { "libro", SU_BOOK }, { "livre", SU_BOOK }, { "buch", SU_BOOK },
+        { "teil", SU_PART }, { "parte", SU_PART }, { "partie", SU_PART }, { "kapitel", SU_CHAPTER }, { "chapitre", SU_CHAPTER },
+        { "capitulo", SU_CHAPTER }, { "cap\xC3\xADtulo", SU_CHAPTER }, { "hoofdstuk", SU_CHAPTER }, { "rozdzia\xC5\x82", SU_CHAPTER },
+        { "cilt", SU_VOLUME }, { "b\xC3\xB6l\xC3\xBCm", SU_CHAPTER }, { "t\xE1\xBA\xADp", SU_VOLUME }, { "jilid", SU_VOLUME },
+        { "\xD1\x82\xD0\xBE\xD0\xBC", SU_VOLUME }, { "\xD0\xA2\xD0\xBE\xD0\xBC", SU_VOLUME },                      /* том Том */
+        { "\xD0\xB3\xD0\xBB\xD0\xB0\xD0\xB2\xD0\xB0", SU_CHAPTER }, { "\xD0\x93\xD0\xBB\xD0\xB0\xD0\xB2\xD0\xB0", SU_CHAPTER },   /* глава Глава */
+        { "\xD1\x87\xD0\xB0\xD1\x81\xD1\x82\xD1\x8C", SU_PART }, { "\xD0\xA7\xD0\xB0\xD1\x81\xD1\x82\xD1\x8C", SU_PART },         /* часть Часть */
+        { "\xD0\xBA\xD0\xBD\xD0\xB8\xD0\xB3\xD0\xB0", SU_BOOK }, { "\xD0\x9A\xD0\xBD\xD0\xB8\xD0\xB3\xD0\xB0", SU_BOOK },           /* книга Книга */
+        { "\xE0\xB9\x80\xE0\xB8\xA5\xE0\xB9\x88\xE0\xB8\xA1", SU_VOLUME },                                       /* เล่ม */
     };
+    uint8_t cjk = number_cjk(stem, major, minor);
+    if (cjk != SU_NONE) return cjk;
     for (unsigned k = 0; k < ARRAY_SIZE(words); k++) {
         const char *s = stem;
         const char *at;
@@ -222,6 +306,13 @@ static void probe(struct book *b)
         if (m->author[0]) copy(b->author, sizeof(b->author), m->author);
     } else if (!b->author[0] && m->author[0]) {
         copy(b->author, sizeof(b->author), m->author);
+    } else if (m->author[0] && b->author[0] && same_person(m->author, b->title) && !same_person(m->author, b->author)) {
+        /* "Author - Title" (0.14): many names outside English put the
+         * author first; the book's own metadata tells which side is who */
+        char t[sizeof(b->title)];
+        copy(t, sizeof(t), b->author);
+        copy(b->author, sizeof(b->author), b->title);
+        copy(b->title, sizeof(b->title), t);
     }
     copy(b->language, sizeof(b->language), m->language);
     copy(b->meta_series, sizeof(b->meta_series), m->series);
@@ -377,6 +468,7 @@ static void scan(const char *dir, int depth)
         char *dot = strrchr(stem, '.');
         if (dot && dot != stem) *dot = 0;
         if (!strcasecmp(fmt, "kepub")) { dot = strrchr(stem, '.'); if (dot) *dot = 0; }
+        normalize_name(stem);
         b->curated = meta_from_name(stem, b->title, sizeof(b->title), b->author, sizeof(b->author), &b->year);
         const char *c = cache_lookup(path, b->size, b->mtime);
         if (c) {
@@ -385,8 +477,14 @@ static void scan(const char *dir, int depth)
                 char t[160], a[96];
                 int16_t y = 0;
                 meta_from_name(stem, t, sizeof(t), a, sizeof(a), &y);
-                copy(b->title, sizeof(b->title), t);
-                if (a[0]) copy(b->author, sizeof(b->author), a);
+                if (a[0] && same_person(b->author, t) && !same_person(b->author, a)) {
+                    /* "Author - Title": the order of many non-English names (seen before) */
+                    copy(b->title, sizeof(b->title), a);
+                    copy(b->author, sizeof(b->author), t);
+                } else {
+                    copy(b->title, sizeof(b->title), t);
+                    if (a[0]) copy(b->author, sizeof(b->author), a);
+                }
                 if (y) b->year = y;
             }
         } else {

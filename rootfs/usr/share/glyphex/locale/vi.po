@@ -191,6 +191,243 @@ msgstr "Thư mục này trống. Nhấn vào một ứng dụng trên trang Ứn
 msgid "App list updated"
 msgstr "Danh sách ứng dụng được cập nhật"
 
+msgid "Screen"
+msgstr "Màn hình"
+
+msgid "Every page turn and drawing on the screen"
+msgstr "Mỗi lần lật trang và mọi thứ được vẽ lên màn hình"
+
+msgid "The light, by how bright and how long"
+msgstr "Đèn: sáng đến mức nào và trong bao lâu"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "The Wi-Fi chip while it is on"
+msgstr "Chip Wi-Fi khi đang bật"
+
+msgid "Processor"
+msgstr "Bộ xử lý"
+
+msgid "Apps and the system working"
+msgstr "Ứng dụng và hệ thống đang làm việc"
+
+msgid "Touch screen"
+msgstr "Màn hình cảm ứng"
+
+msgid "Status light"
+msgstr "Đèn trạng thái"
+
+msgid "Sleep"
+msgstr "Ngủ"
+
+msgid "While the reader sleeps"
+msgstr "Trong lúc máy đọc ngủ"
+
+msgid "Standby base"
+msgstr "Mức tiêu thụ nền"
+
+msgid "Memory and chips that are always on"
+msgstr "Bộ nhớ và các chip luôn bật"
+
+msgid "%.1f Wh"
+msgstr "%.1f Wh"
+
+msgid "%d mWh"
+msgstr "%d mWh"
+
+msgid "%s used, about %d%% of the battery"
+msgstr "Đã dùng %s, khoảng %d%% pin"
+
+msgid "Counted since %s"
+msgstr "Tính từ %s"
+
+msgid "%s in use · %s asleep"
+msgstr "%s sử dụng · %s ngủ"
+
+msgid "since it was charged to %d%%"
+msgstr "từ khi sạc đến %d%%"
+
+msgid "24 hours ago"
+msgstr "24 giờ trước"
+
+msgid "now"
+msgstr "bây giờ"
+
+msgid "gray: front light"
+msgstr "màu xám: đèn nền"
+
+msgid "screen %d%%"
+msgstr "màn hình %d%%"
+
+msgid "processor %d%%"
+msgstr "bộ xử lý %d%%"
+
+msgid "network %d%%"
+msgstr "mạng %d%%"
+
+msgid "%s on screen"
+msgstr "%s trên màn hình"
+
+msgid "%s of processor time"
+msgstr "%s thời gian xử lý"
+
+msgid "The system itself: drivers, the log, the power monitor"
+msgstr "Chính hệ thống: trình điều khiển, nhật ký, bộ theo dõi năng lượng"
+
+msgid "Drawing on the screen when no app was in front"
+msgstr "Vẽ lên màn hình khi không có ứng dụng nào ở phía trước"
+
+msgid "Update checks, time, KDE Connect and other connections of the system"
+msgstr "Kiểm tra cập nhật, giờ, KDE Connect và các kết nối khác của hệ thống"
+
+msgid "Wi-Fi was on but nothing was sent. Switch it off when you do not need it."
+msgstr "Wi-Fi đã bật nhưng không gửi gì. Hãy tắt khi không cần đến."
+
+msgid "Lower the light or use it less to save the most"
+msgstr "Giảm đèn hoặc dùng ít hơn là tiết kiệm nhiều nhất"
+
+msgid "Memory and chips that are always on while the reader is awake"
+msgstr "Bộ nhớ và các chip luôn bật trong lúc máy đọc thức"
+
+msgid "The touch screen waiting for your finger"
+msgstr "Màn hình cảm ứng đang chờ ngón tay của bạn"
+
+msgid "Nothing measured yet. Battery usage is counted while the reader runs on its battery, from the moment it was last charged."
+msgstr "Chưa đo được gì. Mức dùng pin được tính khi máy đọc chạy bằng pin, kể từ lần sạc cuối."
+
+msgid "Battery usage"
+msgstr "Mức dùng pin"
+
+msgid "By part of the reader"
+msgstr "Theo bộ phận của máy đọc"
+
+msgid "By app and service"
+msgstr "Theo ứng dụng và dịch vụ"
+
+msgid "Running in the background"
+msgstr "Đang chạy nền"
+
+msgid "Open now"
+msgstr "Đang mở"
+
+msgid "Stop %s?"
+msgstr "Dừng %s?"
+
+msgid "Stop"
+msgstr "Dừng"
+
+msgid "It closes now. Anything it was doing in the background stops until you open it again."
+msgstr "Ứng dụng sẽ đóng ngay. Những gì nó đang làm ở chế độ nền sẽ dừng cho đến khi bạn mở lại."
+
+msgid "Estimated: the measured battery drain is shared out by how long each part was on and how much each app made the processor, the screen and Wi-Fi work. It starts again when the reader is unplugged after charging."
+msgstr "Ước tính: mức tiêu thụ đo được được chia theo thời gian mỗi bộ phận bật và lượng công việc mỗi ứng dụng giao cho bộ xử lý, màn hình và Wi-Fi. Việc đếm bắt đầu lại khi rút sạc khỏi máy đọc sau khi sạc."
+
+msgid "Start counting again"
+msgstr "Đếm lại từ đầu"
+
+msgid "Start counting again?"
+msgstr "Đếm lại từ đầu?"
+
+msgid "Start again"
+msgstr "Bắt đầu lại"
+
+msgid "Battery usage is cleared and counted from now."
+msgstr "Mức dùng pin được xóa và tính lại từ bây giờ."
+
+msgid "Needed for the store, updates, sync and FTP. Off saves the most after the light."
+msgstr "Cần cho cửa hàng, cập nhật, đồng bộ và FTP. Tắt đi là tiết kiệm nhiều nhất sau đèn."
+
+msgid "FTP server"
+msgstr "Máy chủ FTP"
+
+msgid "Lets a computer change your files over Wi-Fi. Only while Wi-Fi is on."
+msgstr "Cho phép máy tính thay đổi tệp của bạn qua Wi-Fi. Chỉ khi Wi-Fi đang bật."
+
+msgid "Automatic update checks"
+msgstr "Tự động kiểm tra cập nhật"
+
+msgid "Looks for new versions of GlyphexOS and your apps now and then."
+msgstr "Thỉnh thoảng tìm phiên bản mới của GlyphexOS và các ứng dụng của bạn."
+
+msgid "Check for updates on waking"
+msgstr "Kiểm tra cập nhật khi thức dậy"
+
+msgid "Also looks when the reader wakes up."
+msgstr "Cũng tìm khi máy đọc thức dậy."
+
+msgid "Apps may show messages. Off: no app can wake the screen with one."
+msgstr "Ứng dụng có thể hiển thị tin nhắn. Tắt: không ứng dụng nào có thể đánh thức màn hình bằng tin nhắn."
+
+msgid "Clipboard history"
+msgstr "Lịch sử bảng tạm"
+
+msgid "Status light heartbeat"
+msgstr "Đèn trạng thái nhấp nháy"
+
+msgid "Blinks the white light every 3 s (diagnostics)."
+msgstr "Đèn trắng nhấp nháy mỗi 3 giây (chẩn đoán)."
+
+msgid "Apps running now"
+msgstr "Ứng dụng đang chạy"
+
+msgid "In front"
+msgstr "Ở phía trước"
+
+msgid "Open behind it"
+msgstr "Đang mở phía sau"
+
+msgid "In the background"
+msgstr "Chạy nền"
+
+msgid "memory %s"
+msgstr "bộ nhớ %s"
+
+msgid "running %s"
+msgstr "đã chạy %s"
+
+msgid "%d%% of the battery use"
+msgstr "%d%% mức dùng pin"
+
+msgid "%s was stopped"
+msgstr "Đã dừng %s"
+
+msgid "No app is running."
+msgstr "Không có ứng dụng nào đang chạy."
+
+msgid "Start by themselves"
+msgstr "Tự khởi động"
+
+msgid "These apps work in the background from the moment the reader starts (messages, sync, transfers). Off: only while you have them open."
+msgstr "Các ứng dụng này làm việc ở chế độ nền từ lúc máy đọc khởi động (tin nhắn, đồng bộ, truyền tải). Tắt: chỉ khi bạn đang mở chúng."
+
+msgid "Starts with the reader"
+msgstr "Khởi động cùng máy đọc"
+
+msgid "Only when opened"
+msgstr "Chỉ khi được mở"
+
+msgid "System services"
+msgstr "Dịch vụ hệ thống"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Connected"
+msgstr "Đã kết nối"
+
+msgid "Connecting…"
+msgstr "Đang kết nối…"
+
+msgid "Disconnect"
+msgstr "Ngắt kết nối"
+
+msgid "Refresh"
+msgstr "Làm mới"
+
+msgid "Running now"
+msgstr "Đang chạy"
+
 msgid "Hidden"
 msgstr "Đã ẩn"
 
@@ -1753,12 +1990,6 @@ msgstr "Thêm VPN"
 msgid "WireGuard files (.conf)"
 msgstr "Tệp WireGuard (.conf)"
 
-msgid "Connected"
-msgstr "Đã kết nối"
-
-msgid "Connecting…"
-msgstr "Đang kết nối…"
-
 msgid "%s  ·  your address there: %s"
 msgstr "%s  ·  địa chỉ của bạn ở đó: %s"
 
@@ -1771,11 +2002,17 @@ msgstr "Nó kết nối với Wi-Fi"
 msgid "Choose below what should go through it"
 msgstr "Bạn có thể chọn ở dưới những gì nên đi qua nó"
 
-msgid "Disconnect"
-msgstr "Ngắt kết nối"
-
 msgid "Connect"
 msgstr "Kết nối"
+
+msgid "The system"
+msgstr "Hệ thống"
+
+msgid "Through the VPN now: %s"
+msgstr "Đang qua VPN: %s"
+
+msgid "Directly over Wi-Fi: %s"
+msgstr "Trực tiếp qua Wi-Fi: %s"
 
 msgid "What goes through the VPN"
 msgstr "Những gì đi qua VPN"
@@ -1828,8 +2065,8 @@ msgstr "Cách thức"
 msgid "Connect by itself"
 msgstr "Tự động kết nối"
 
-msgid "When a chosen app opens; off again a few minutes after it closes"
-msgstr "Khi một ứng dụng đã chọn được mở; tắt lại vài phút sau khi nó đóng"
+msgid "When a chosen app opens; off again when it closes"
+msgstr "Khi một ứng dụng đã chọn mở; tắt lại khi nó đóng"
 
 msgid "As soon as Wi-Fi is there"
 msgstr "Ngay khi có Wi-Fi, tôi sẽ đăng ký"
@@ -2660,6 +2897,69 @@ msgstr "Mật khẩu của “%s”. Nó được lưu trữ trên Kobo này."
 msgid "Skip"
 msgstr "Bỏ qua"
 
+msgid "When you put it down"
+msgstr "Khi bạn đặt máy xuống"
+
+msgid "The reader sleeps by itself when you stop using it, and wakes with the power button. Sleeping uses almost no battery."
+msgstr "Máy đọc tự ngủ khi bạn ngừng dùng và thức dậy bằng nút nguồn. Khi ngủ, máy hầu như không tốn pin."
+
+msgid "5 minutes"
+msgstr "5 phút"
+
+msgid "10 minutes"
+msgstr "10 phút"
+
+msgid "30 minutes"
+msgstr "30 phút"
+
+msgid "then sleep"
+msgstr "rồi ngủ"
+
+msgid "Sleep cover"
+msgstr "Bao tự ngủ"
+
+msgid "Sleep when a magnetic cover is closed, wake when it opens"
+msgstr "Ngủ khi đóng bao từ tính, thức dậy khi mở"
+
+msgid "The sleep screen shows"
+msgstr "Màn hình ngủ hiển thị"
+
+msgid "The logo"
+msgstr "Logo"
+
+msgid "The page"
+msgstr "Trang sách"
+
+msgid "Files and updates"
+msgstr "Tệp và cập nhật"
+
+msgid "With Wi-Fi on, a computer in your network can copy books to the reader and back (FTP), and the GlyphexOS desktop program can set it up. You can change all of this later in Settings."
+msgstr "Khi Wi-Fi bật, máy tính trong mạng của bạn có thể sao chép sách vào máy đọc và ngược lại (FTP), và chương trình GlyphexOS trên máy tính có thể cài đặt nó. Bạn có thể thay đổi tất cả sau trong Cài đặt."
+
+msgid "Files over Wi-Fi (FTP)"
+msgstr "Tệp qua Wi-Fi (FTP)"
+
+msgid "On while Wi-Fi is on; the address is in Settings > Wi-Fi & FTP"
+msgstr "Bật cùng với Wi-Fi; địa chỉ nằm trong Cài đặt > Wi-Fi và FTP"
+
+msgid "FTP password"
+msgstr "Mật khẩu FTP"
+
+msgid "Set · tap to change it"
+msgstr "Đã đặt · chạm để đổi"
+
+msgid "None: anyone in your network can connect · tap to set one"
+msgstr "Chưa có: bất kỳ ai trong mạng của bạn đều có thể kết nối · chạm để đặt"
+
+msgid "Ask before sharing over USB"
+msgstr "Hỏi trước khi chia sẻ qua USB"
+
+msgid "When a computer is plugged in. Off: the card is shared at once"
+msgstr "Khi cắm máy tính. Tắt: thẻ được chia sẻ ngay"
+
+msgid "Also looks when the reader wakes up"
+msgstr "Cũng tìm khi máy đọc thức dậy"
+
 msgid "Name: %s  (folder /home/%s)"
 msgstr "Tên: %s  (thư mục /home/%s)"
 
@@ -2683,6 +2983,18 @@ msgstr "kết nối"
 
 msgid "not connected yet"
 msgstr "chưa kết nối"
+
+msgid "Files over Wi-Fi: %s"
+msgstr "Tệp qua Wi-Fi: %s"
+
+msgid "on, with a password"
+msgstr "bật, có mật khẩu"
+
+msgid "on, without a password"
+msgstr "bật, không mật khẩu"
+
+msgid "off"
+msgstr "tắt"
 
 msgid "Ready"
 msgstr "Sẵn sàng"
@@ -2788,9 +3100,6 @@ msgstr "Đã xong rồi"
 msgid "Stop all"
 msgstr "Dừng tất cả"
 
-msgid "Stop"
-msgstr "Dừng"
-
 msgid "Apps are being installed"
 msgstr "Đang cài ứng dụng"
 
@@ -2871,9 +3180,6 @@ msgstr "Tắt đi"
 
 msgid "Turn on"
 msgstr "Bật lên"
-
-msgid "Refresh"
-msgstr "Làm mới"
 
 msgid "Refreshing…"
 msgstr "Đang làm mới…"
@@ -4105,6 +4411,21 @@ msgstr "Máy chủ VPN không trả lời. Kiểm tra tập tin, hoặc thử m�
 msgid "Connect to Wi-Fi first."
 msgstr "Đầu tiên."
 
+msgid "GlyphexOS (system)"
+msgstr "GlyphexOS (hệ thống)"
+
+msgid "Screen (drawing)"
+msgstr "Màn hình (vẽ)"
+
+msgid "Network (system)"
+msgstr "Mạng (hệ thống)"
+
+msgid "Wi-Fi (staying connected)"
+msgstr "Wi-Fi (giữ kết nối)"
+
+msgid "Standby base (memory, chips)"
+msgstr "Mức tiêu thụ nền (bộ nhớ, chip)"
+
 msgid "Display & light"
 msgstr "Màn hình và ánh sáng"
 
@@ -4209,6 +4530,18 @@ msgstr "Còn khoảng %d h đọc"
 
 msgid "(or %d days if it only sleeps)"
 msgstr "(hoặc %d ngày nếu nó chỉ ngủ)"
+
+msgid "Nothing measured since the last charge yet"
+msgstr "Chưa đo được gì từ lần sạc cuối"
+
+msgid "Most: %s (%d %%)"
+msgstr "Nhiều nhất: %s (%d %%)"
+
+msgid "Apps open: %d, in the background: %d"
+msgstr "Ứng dụng đang mở: %d, chạy nền: %d"
+
+msgid "Apps open: %d"
+msgstr "Ứng dụng đang mở: %d"
 
 msgid "daylight saving time"
 msgstr "giờ mùa hè"
@@ -4681,9 +5014,6 @@ msgstr "Mở một số loại tập tin với một trình quản lý đọc kh
 msgid "Installed reading managers"
 msgstr "Cài đặt các trình quản lý đọc"
 
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
-
 msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
 msgstr "Nhấn vào biểu tượng Wi-Fi ở thanh trên để bật/tắt nó, giữ nó để chọn một mạng. Bật tắt để tiết kiệm pin."
 
@@ -4698,9 +5028,6 @@ msgstr "Chi tiết kết nối"
 
 msgid "IP address, router, signal, MAC address."
 msgstr "Địa chỉ IP, router, tín hiệu."
-
-msgid "VPN"
-msgstr "VPN"
 
 msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
 msgstr "Gửi mọi thứ, hoặc chỉ những ứng dụng bạn chọn, thông qua một WireGuard VPN."
@@ -4725,9 +5052,6 @@ msgstr "Địa chỉ cho máy tính của bạn"
 
 msgid "FTP server (files over Wi-Fi)"
 msgstr "Máy chủ FTP (tập tin qua Wi-Fi)"
-
-msgid "FTP server"
-msgstr "Máy chủ FTP"
 
 msgid "Lets a computer on the same network read and change the files on the SD card."
 msgstr "Cho phép một máy tính trên cùng mạng đọc và thay đổi các tập tin trên thẻ SD."
@@ -4777,6 +5101,12 @@ msgstr "Không kết nối nếu không có VPN"
 msgid "How long it lasts"
 msgstr "Nó kéo dài bao lâu"
 
+msgid "What used the battery since it was last charged: each app, the screen, the front light, Wi-Fi, sleep."
+msgstr "Những gì đã dùng pin từ lần sạc cuối: từng ứng dụng, màn hình, đèn nền, Wi-Fi, khi ngủ."
+
+msgid "Apps that are open or work in the background, and system services: see what they use and switch them off."
+msgstr "Ứng dụng đang mở hoặc chạy nền, và dịch vụ hệ thống: xem chúng dùng gì và tắt chúng."
+
 msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
 msgstr "Một pin không được sạc đầy sẽ bị hao mòn chậm hơn. Sạc đến 100% trước khi đi."
 
@@ -4791,9 +5121,6 @@ msgstr "Tắt máy"
 
 msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
 msgstr "Tắt máy hoàn toàn sau khi ngủ lâu như vậy. Trong chế độ ngủ, pin sử dụng rất ít, và khi pin gần hết thì máy đọc sẽ tự động tắt."
-
-msgid "Sleep cover"
-msgstr "Bao tự ngủ"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "Ngủ khi một lớp phủ từ được đóng và thức dậy khi nó mở."
@@ -4905,9 +5232,6 @@ msgstr "Gửi một thông báo thử nghiệm"
 
 msgid "Shows how notifications look."
 msgstr "Cho xem thông báo trông ra sao."
-
-msgid "Clipboard history"
-msgstr "Lịch sử bảng tạm"
 
 msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
 msgstr "Giữ lại những gì bạn đã sao chép trước đó, để dán nó lại sau này (giữ trong thư mục home của bạn; mã hóa nếu home của bạn là). Tắt: chỉ những thứ bạn đã sao chép cuối cùng, và chỉ cho đến khi khởi động lại."
@@ -5382,9 +5706,6 @@ msgstr "PIN · mã hóa"
 
 msgid "Password · encrypted"
 msgstr "Mật khẩu · được mã hóa"
-
-msgid "Sleep"
-msgstr "Ngủ"
 
 msgid "Too many wrong tries. Try again in %lu %s."
 msgstr "Sai quá nhiều lần. Hãy thử lại sau %lu %s."
