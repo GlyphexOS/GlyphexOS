@@ -27,15 +27,31 @@ Script to list them: see "How to continue" below.
 ## Status: system catalogue, 180 long texts — DONE
 Done (all 22 languages): the 180 long system texts, msgid >= 60 chars, written 2026-12-18
 
-## Status: apps (GlyphexOS-apps, 144 unique long texts in 26 apps)
-Done and published: de fr es it pt nl pl ru uk cs sv tr
-Todo: ar el fa he hi id ja ko th vi zh
-Method used: the 144 unique long English texts are listed once (number = index), one
+## Status: apps (GlyphexOS-apps, 144 unique long texts in 26 apps) — DONE in all 22 languages
+Published to GlyphexOS/apps (patch versions bumped three times on 2026-12-18, last commit "Apps for GlyphexOS 0.14.0").
+Method: the 144 unique long English texts are listed once (number = index), one
 `N<TAB>translation` file per language, mapped to `english<TAB>translation` and filled into
 all 26 app dirs at once with `tools/i18n.py fill <lang> <file> ../GlyphexOS-apps/src/<app> ...`.
-After each batch of languages: bump `version` + CHANGELOG of every touched app, `check_apps.py`,
+Extra short labels that were wrong (e.g. "Bookmark this page", "New alarm", "Browse", "Study tools")
+were fixed in the same fill file for the languages where I had to quote them.
+After each batch: bump `version` + CHANGELOG of every touched app, `check_apps.py`,
 `tools/publish.sh`, push GlyphexOS-apps (do NOT create a system release for this).
 Quoted button names inside a long text must equal the app catalogue's own label for that button.
+
+## NOT shipped yet
+The system catalogue (`rootfs/usr/share/glyphex/locale/*.po`, 180 texts x 22 languages) is committed and
+pushed to GlyphexOS/GlyphexOS main, but devices only get it with the next system release
+(0.14.1: bump `GLYPHEX_VERSION` + os-release, docs/release-notes/0.14.1.md, `make test`,
+`tools/publish.sh`, `gh release create`).
+
+## Still to do (next chats)
+1. Second pass over SHORT (< 60 chars) and MEDIUM (30-59) texts of every app catalogue and of the
+   system catalogue, language by language, looking for wrong words (see findings below).
+2. Check long texts again where they sit below the 60 character cut but are sentences.
+3. Native-speaker review is still wanted for ar fa he hi th (right-to-left and non-Latin scripts) and for
+   the register choices listed at the top (it uses the impersonal infinitive, zh avoids pronouns).
+4. Release 0.14.1 with the system translations (see above).
+5. The tools could grow a `tools/i18n.py check-quotes` that compares quoted button names in long texts with the catalogue.
 
 ## Found while working: short texts that are still bad (second pass needed)
 The catalogues of the apps still hold many badly machine-translated SHORT texts. Examples
