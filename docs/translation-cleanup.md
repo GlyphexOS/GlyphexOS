@@ -38,11 +38,8 @@ After each batch: bump `version` + CHANGELOG of every touched app, `check_apps.p
 `tools/publish.sh`, push GlyphexOS-apps (do NOT create a system release for this).
 Quoted button names inside a long text must equal the app catalogue's own label for that button.
 
-## NOT shipped yet
-The system catalogue (`rootfs/usr/share/glyphex/locale/*.po`, 180 texts x 22 languages) is committed and
-pushed to GlyphexOS/GlyphexOS main, but devices only get it with the next system release
-(0.14.1: bump `GLYPHEX_VERSION` + os-release, docs/release-notes/0.14.1.md, `make test`,
-`tools/publish.sh`, `gh release create`).
+## Shipped
+The system texts went out with GlyphexOS 0.14.1 (released 2026-12-18). The next batch needs a new release (0.14.2 or later).
 
 ## Still to do (next chats)
 1. Second pass over SHORT (< 60 chars) and MEDIUM (30-59) texts of every app catalogue and of the
@@ -50,7 +47,7 @@ pushed to GlyphexOS/GlyphexOS main, but devices only get it with the next system
 2. Check long texts again where they sit below the 60 character cut but are sentences.
 3. Native-speaker review is still wanted for ar fa he hi th (right-to-left and non-Latin scripts) and for
    the register choices listed at the top (it uses the impersonal infinitive, zh avoids pronouns).
-4. Release 0.14.1 with the system translations (see above).
+4. (done) 0.14.1 released.
 5. The tools could grow a `tools/i18n.py check-quotes` that compares quoted button names in long texts with the catalogue.
 
 ## Found while working: short texts that are still bad (second pass needed)
