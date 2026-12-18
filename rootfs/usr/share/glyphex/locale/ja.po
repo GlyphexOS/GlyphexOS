@@ -50,7 +50,7 @@ msgid "Remove %s?"
 msgstr "%s を削除しますか？"
 
 msgid "The app is removed from this Kobo. Keep its data (downloads, settings, chats) in case you install it again from the App Store, or delete it too."
-msgstr "このKoboからアプリが削除されました。 App Storeから再インストールする場合はデータ（ダウンロード、設定、チャット）を保持し、削除した場合も同様に行う。"
+msgstr "アプリはこのKoboから削除されます。App Storeから再インストールするときのために、データ（ダウンロード、設定、チャット）を残しておくか、データも削除してください。"
 
 msgid "Delete all"
 msgstr "すべて削除"
@@ -177,7 +177,7 @@ msgid "No apps installed"
 msgstr "アプリはインストールされていません"
 
 msgid "Get apps in the App Store, or copy app packages (.gxa files) into %s on the SD card."
-msgstr "App Storeでアプリをダウンロードしたり、SDカードの %s にアプリパッケージ（.gxaファイル）をコピーすることができます。"
+msgstr "App Storeでアプリを入手するか、アプリパッケージ（.gxaファイル）をSDカードの%sにコピーしてください。"
 
 msgid "Apps"
 msgstr "アプリ"
@@ -186,7 +186,7 @@ msgid "This folder is empty. Tap + to add apps."
 msgstr "このフォルダは空です。 +をタップしてアプリケーションを追加します。"
 
 msgid "This folder is empty. Hold an app on the Apps page and choose “Add to folder”."
-msgstr "このフォルダは空です。 アプリケーションページでアプリを選択し、「フォルダに追加」を選択します。"
+msgstr "このフォルダは空です。アプリページでアプリを長押しして「フォルダに追加」を選んでください。"
 
 msgid "App list updated"
 msgstr "アプリリストを更新しました"
@@ -279,10 +279,10 @@ msgid "Drawing on the screen when no app was in front"
 msgstr "前面にアプリがないときの画面描画"
 
 msgid "Update checks, time, KDE Connect and other connections of the system"
-msgstr "アップデートの確認、時刻、KDE Connect などシステムの接続"
+msgstr "アップデートの確認、時刻、KDE Connect、その他システムの接続"
 
 msgid "Wi-Fi was on but nothing was sent. Switch it off when you do not need it."
-msgstr "Wi-Fiはオンでしたが何も送信していません。使わないときはオフにしましょう。"
+msgstr "Wi-Fiはオンでしたが、何も送信されていません。使わないときはオフにしてください。"
 
 msgid "Lower the light or use it less to save the most"
 msgstr "ライトを暗くするか使う時間を減らすのが一番の節約です"
@@ -294,7 +294,7 @@ msgid "The touch screen waiting for your finger"
 msgstr "指を待っているタッチ画面"
 
 msgid "Nothing measured yet. Battery usage is counted while the reader runs on its battery, from the moment it was last charged."
-msgstr "まだ何も測っていません。前回の充電以降、バッテリーで動いている間の消費を集計します。"
+msgstr "まだ計測されていません。バッテリー使用量は、最後に充電してから本体がバッテリーで動いている間に計測されます。"
 
 msgid "Battery usage"
 msgstr "バッテリーの使用状況"
@@ -318,10 +318,10 @@ msgid "Stop"
 msgstr "停止"
 
 msgid "It closes now. Anything it was doing in the background stops until you open it again."
-msgstr "今すぐ閉じます。バックグラウンドでしていたことは、もう一度開くまで止まります。"
+msgstr "今すぐ閉じます。バックグラウンドで行っていた処理は、もう一度開くまで止まります。"
 
 msgid "Estimated: the measured battery drain is shared out by how long each part was on and how much each app made the processor, the screen and Wi-Fi work. It starts again when the reader is unplugged after charging."
-msgstr "推定値：測定した消費を、各部分がオンだった時間と、各アプリがプロセッサ・画面・Wi-Fiにさせた仕事の量で分けています。充電後にケーブルを抜くと集計をやり直します。"
+msgstr "推定値：計測したバッテリー消費を、各部分がオンだった時間と、各アプリがプロセッサ、画面、Wi-Fiをどれだけ動かしたかに応じて配分しています。充電後に本体を外すと、再び計測が始まります。"
 
 msgid "Start counting again"
 msgstr "集計をやり直す"
@@ -336,19 +336,19 @@ msgid "Battery usage is cleared and counted from now."
 msgstr "バッテリーの使用状況を消去し、今から集計します。"
 
 msgid "Needed for the store, updates, sync and FTP. Off saves the most after the light."
-msgstr "ストア、アップデート、同期、FTPに必要です。オフにするとライトの次に節約できます。"
+msgstr "ストア、アップデート、同期、FTPに必要です。フロントライトの次に、オフにすると最も節電できます。"
 
 msgid "FTP server"
 msgstr "FTPサーバ"
 
 msgid "Lets a computer change your files over Wi-Fi. Only while Wi-Fi is on."
-msgstr "コンピュータがWi-Fi経由でファイルを変更できます。Wi-Fiがオンの間だけ。"
+msgstr "Wi-Fi経由でコンピュータがファイルを変更できるようにします。Wi-Fiがオンのときだけ有効です。"
 
 msgid "Automatic update checks"
 msgstr "アップデートの自動確認"
 
 msgid "Looks for new versions of GlyphexOS and your apps now and then."
-msgstr "ときどきGlyphexOSとアプリの新しいバージョンを探します。"
+msgstr "ときどき、GlyphexOSとアプリの新しいバージョンを探します。"
 
 msgid "Check for updates on waking"
 msgstr "スリープ解除時にアップデートを確認"
@@ -357,7 +357,7 @@ msgid "Also looks when the reader wakes up."
 msgstr "本体がスリープから戻ったときにも探します。"
 
 msgid "Apps may show messages. Off: no app can wake the screen with one."
-msgstr "アプリがメッセージを表示できます。オフ：どのアプリもメッセージで画面を起こせません。"
+msgstr "アプリがメッセージを表示できるようにします。オフ：アプリはメッセージで画面を起こせません。"
 
 msgid "Clipboard history"
 msgstr "クリップボードの履歴"
@@ -399,7 +399,7 @@ msgid "Start by themselves"
 msgstr "自動で起動"
 
 msgid "These apps work in the background from the moment the reader starts (messages, sync, transfers). Off: only while you have them open."
-msgstr "これらのアプリは本体の起動時からバックグラウンドで動きます（メッセージ、同期、転送）。オフ：開いている間だけ。"
+msgstr "これらのアプリは、本体の起動時からバックグラウンドで動作します（メッセージ、同期、転送）。オフ：開いている間だけ動作します。"
 
 msgid "Starts with the reader"
 msgstr "本体と一緒に起動"
@@ -432,7 +432,7 @@ msgid "Hidden"
 msgstr "非表示"
 
 msgid "Left to right, as in the top bar above. Switch an item off to hide it; ‹ and › move it. \"You\" is your picture: tap it in the top bar to switch user, lock the reader or change your picture."
-msgstr "左から右へ、上のトップバーと同じ。 アイテムをオフにすると隠し、『および』で移動できます。 「あなた」はあなたの写真です。"
+msgstr "上のバーと同じく、左から右の順です。項目をオフにすると非表示になり、‹ と › で移動できます。「あなた」はあなたの画像です。上のバーでタップすると、ユーザーの切り替え、本体のロック、画像の変更ができます。"
 
 msgid "Shown"
 msgstr "表示中"
@@ -474,7 +474,7 @@ msgid "Settings"
 msgstr "設定"
 
 msgid "Left to right, as at the bottom of the home screen. Settings always stays (so you can come back here). Add your favourite apps: a tap on them in the bar opens them. At most 6."
-msgstr "ホーム画面の下部と同じように左から右へ。 設定は常に残ります（ここに戻ってくることができます）。 お気に入りのアプリを追加: バーでタップすると開きます。 最高6人まで。"
+msgstr "ホーム画面の下部と同じく、左から右の順です。設定は常に残ります（ここに戻れるように）。お気に入りのアプリを追加すると、バーでタップして開けます。最大6個です。"
 
 msgid "App"
 msgstr "応用"
@@ -501,7 +501,7 @@ msgid "Home screen bar"
 msgstr "ホーム画面バー"
 
 msgid "A picture behind your apps on the home screen. It is lightened so the names stay readable; on E Ink a calm picture with few details works best."
-msgstr "ホーム画面のアプリの背後に表示される画像です。 名前が読みやすくなるように明るくしている。"
+msgstr "ホーム画面でアプリの背後に表示する画像です。名前が読みやすいよう明るくされます。E Inkでは、細部の少ない落ち着いた画像が最適です。"
 
 msgid "%s %% lighter"
 msgstr "%s%% 軽くなった"
@@ -534,13 +534,13 @@ msgid "Sleep screen"
 msgstr "スリープ画面"
 
 msgid "While the reader sleeps (unless Settings > Power keeps the current page)."
-msgstr "リーダーがスリープ状態のとき（設定 > パワーを選択して現在ページを保持しない限り）。"
+msgstr "本体がスリープ中に表示されます（設定 > 電源とバッテリーで現在のページを保持する場合を除く）。"
 
 msgid "Power-off screen"
 msgstr "電源オフの画面"
 
 msgid "Stays on the screen after powering off: E Ink needs no power to keep it."
-msgstr "電源を切った後もスクリーンに残る：Eインクは電源が必要ありません。"
+msgstr "電源を切った後も画面に残ります。E Inkは表示を保つのに電力が要りません。"
 
 msgid "Restart screen"
 msgstr "再起動の画面"
@@ -552,10 +552,10 @@ msgid "Lock screen"
 msgstr "ロック画面"
 
 msgid "The picture goes behind the PIN or password (lightened); the text shows under the date, e.g. who to call if it is found."
-msgstr "画像はPINまたはパスワードの後ろに表示される（明るくなっている）が、テキストは日付の下に表示される。例えば、発見された場合は誰に電話すべきかなど。"
+msgstr "画像はPIN／パスワード入力の背後に表示され（明るくされます）、テキストは日付の下に表示されます。たとえば、本体が見つかったときの連絡先などです。"
 
 msgid "Your own picture and text on each screen. A picture fills the screen; the text shows on a card over it, or alone in the middle. These pictures are not encrypted: they show before an encrypted home folder is open."
-msgstr "各スクリーンに自分の画像とテキストを表示できます。 画像がスクリーンを埋め尽くし、テキストはその上のカードに表示されるか、中央に単独で表示される。 これらの画像は暗号化されておらず、暗号化されたホームフォルダが開かれる前に表示されます。"
+msgstr "各画面に自分の画像とテキストを設定します。画像は画面いっぱいに表示され、テキストはその上のカードか、中央に単独で表示されます。これらの画像は暗号化されません。暗号化されたホームフォルダが開く前に表示されます。"
 
 msgid "Picture"
 msgstr "画像"
@@ -702,7 +702,7 @@ msgid "Open with"
 msgstr "開くには"
 
 msgid "Reading managers that open %s files. Choose per format in Settings > Reading managers."
-msgstr "%s ファイルを開くマネージャを読み込む。 設定 > 読み取りマネージャでフォーマットごとに選択します。"
+msgstr "%sファイルを開く読書アプリです。形式ごとに 設定 > 読書アプリ で選べます。"
 
 msgid "Removed from Favourites"
 msgstr "ファブリックから削除しました"
@@ -900,7 +900,7 @@ msgid "How the library looks"
 msgstr "図書館の様子"
 
 msgid "Covers side by side: what you are reading first, then your categories"
-msgstr "横並びでカバーする：読んでいるものを先に、次にカテゴリを"
+msgstr "表紙を並べて表示：まず読書中の本、次にカテゴリ"
 
 msgid "One book per line with its details"
 msgstr "1行に1冊、詳細つき"
@@ -1058,7 +1058,7 @@ msgid "Only the collection goes; the books stay in your library."
 msgstr "コレクションのみが移動するが、本は図書館に残る。"
 
 msgid "No collections yet. Collections are sections you name yourself: tap New, or hold a book and choose “Add to collection”."
-msgstr "まだコレクションはありません。 コレクションは自分で名前を付けるセクションです。"
+msgstr "コレクションはまだありません。コレクションは自分で名前を付けるセクションです。「新規」をタップするか、本を長押しして「コレクションに追加」を選んでください。"
 
 msgid "My books"
 msgstr "マイブック"
@@ -1094,7 +1094,7 @@ msgid "“%s” is empty"
 msgstr "“%s” は空です"
 
 msgid "Hold a book or a series in the library and choose “Add to collection”, or select several and tap Collection."
-msgstr "ライブラリにある本やシリーズを持ち、「コレクションに追加」を選択するか、複数選択してコレクションをタップします。"
+msgstr "ライブラリで本またはシリーズを長押しして「コレクションに追加」を選ぶか、複数を選択して「コレクション」をタップします。"
 
 msgid "No favourites yet"
 msgstr "まだお気に入りはありません"
@@ -1106,7 +1106,7 @@ msgid "Nothing here"
 msgstr "何もない"
 
 msgid "No entries in %s. Tap the section button to show another one."
-msgstr "%s にエントリがありません。 別のセクションを表示するには、セクションボタンをタップしてください。"
+msgstr "%sにはエントリがありません。セクションボタンをタップして別のセクションを表示してください。"
 
 msgid "Your library is empty"
 msgstr "あなたのライブラリは空です"
@@ -1116,9 +1116,9 @@ msgid ""
 "\n"
 "Put each series in its own folder and number the files: \"Dune/01 - Dune.epub\", \"Snow White/Chapter 04.5.cbz\"."
 msgstr ""
-"本、漫画、文書を Books フォルダ (%s) にコピーします。 EPUB、KEPUB、MOBI、AZW3、FB2、PDF、CBZ、CBR、TXT、HTML、RTFをサポートしており、HTML、RTF、EPUB、KEPUB、MOBI、AZW3、FB2、PDF、CBZ、CBR、TXT、HTMLをサポートしています\n"
+"本、マンガ、ドキュメントをBooksフォルダ（%s）にコピーしてください。EPUB、KEPUB、MOBI、AZW3、FB2、PDF、CBZ、CBR、TXT、HTML、RTFに対応しています。\n"
 "\n"
-"各シリーズを別のフォルダに入れ、ファイル番号を付けて保存する。"
+"シリーズごとに専用のフォルダを作り、ファイルに番号を付けてください：「Dune/01 - Dune.epub」、「Snow White/Chapter 04.5.cbz」。"
 
 msgid "All other books"
 msgstr "その他の本"
@@ -1338,7 +1338,7 @@ msgid "book finished     tap a day or a month"
 msgstr "本が完成 日または月をタップします"
 
 msgid "Set yourself a goal: a number of books, pages or hours in a year, books every month or minutes every day. GlyphexOS works out the pace you need and tells you whether you are on track."
-msgstr "目標を設定してみてください：本の本数、ページ数、年間の時間、毎月の本の本数、毎日の本の分数。 GlyphexOSは必要なペースを計算し、正しい軌道にあるかどうかを知らせる。"
+msgstr "目標を設定しましょう。年間の冊数・ページ数・時間、毎月の冊数、毎日の分数などです。GlyphexOSが必要なペースを計算し、順調かどうかをお知らせします。"
 
 msgid "%s of %s  (%d%%)"
 msgstr "%2$s の %1$s (%3$d%%)"
@@ -1473,7 +1473,7 @@ msgid "Stats"
 msgstr "統計"
 
 msgid "The books you read and finish appear here with their reading time."
-msgstr "読み終えた本は、読み終わった時間を示して表示されます。"
+msgstr "読んで読み終えた本が、読書時間とともにここに表示されます。"
 
 msgid "Used by the reader (coming soon)."
 msgstr "読者が使用する（まもなく）。"
@@ -1571,28 +1571,28 @@ msgid "Current: %s"
 msgstr "現在: %s"
 
 msgid "Your books (EPUB, MOBI, FB2, text). Delete what you have read, or keep them on a computer."
-msgstr "あなたの本（EPUB、MOBI、FB2、テキスト）。 読んだものを削除したり、コンピュータに保存しておく。"
+msgstr "あなたの本（EPUB、MOBI、FB2、テキスト）。読み終えたものは削除するか、コンピュータに保存してください。"
 
 msgid "Comics and manga (CBZ, CBR, folders of pictures). Pictures take a lot of space."
-msgstr "漫画・マンガ（CBZ、CBR、イラストフォルダ）、コミック・マンガ。 写真は大量のスペースを占めます。"
+msgstr "マンガとコミック（CBZ、CBR、画像フォルダ）。画像は容量を多く使います。"
 
 msgid "PDF and other page documents."
 msgstr "PDFや他のページ文書。"
 
 msgid "Your highlights, notes and their exports. Small, and worth keeping."
-msgstr "ハイライト、メモとそのエクスポート。 小さいけど、守る価値がある。"
+msgstr "ハイライト、メモ、およびそれらのエクスポート。小さく、残しておく価値があります。"
 
 msgid "Pictures, screenshots and drawings."
 msgstr "写真、スクリーンショット、図面。"
 
 msgid "Files apps downloaded (browser, chat, torrents) that are not in your library."
-msgstr "ライブラリにないダウンロードしたアプリケーション（ブラウザ、チャット、torrents）のファイル。"
+msgstr "アプリがダウンロードしたファイル（ブラウザ、チャット、トレント）のうち、ライブラリにないもの。"
 
 msgid "The apps themselves. Built-in parts of GlyphexOS cannot be removed."
-msgstr "アプリそのものです。 GlyphexOSの内蔵部品は削除できない。"
+msgstr "アプリ本体です。GlyphexOSの組み込み部分は削除できません。"
 
 msgid "What apps keep: chat history, offline pages, settings. Clearing it resets the app."
-msgstr "どのアプリが保持するか：チャット履歴、オフラインページ、設定。 クリアするとアプリがリセットされます。"
+msgstr "アプリが保存しているもの：チャット履歴、オフラインページ、設定。消去するとアプリがリセットされます。"
 
 msgid "Dictionaries you added, and the built-in English one."
 msgstr "あなたが追加した辞書と、内蔵の英語版です。"
@@ -1601,19 +1601,19 @@ msgid "Fonts you added for reading."
 msgstr "読み込み用に追加したフォントです。"
 
 msgid "Your reading sessions (calendar, streaks, time read). How long they are kept is a setting below."
-msgstr "読書セッション（カレンダー、ストリーク、時間読み）。 保存期間は下記の設定で変更できます。"
+msgstr "読書セッション（カレンダー、連続記録、読書時間）。保存期間は下の設定で決められます。"
 
 msgid "Book covers, web pages and other files apps can make again. Safe to clear at any time."
-msgstr "アプリは本のカバー、ウェブページなどを作成できる。 いつでも安全にクリアできます。"
+msgstr "表紙、ウェブページ、その他アプリが作り直せるファイル。いつでも安全に消去できます。"
 
 msgid "What the system writes about itself, to find problems. Limited by the log settings."
-msgstr "システムが自分のことを書いていること、問題を見つける。 ログ設定により制限されます。"
+msgstr "問題を見つけるためにシステムが自身について書き出す記録です。ログ設定で制限されます。"
 
 msgid "A downloaded GlyphexOS update. Deleted after it is installed; it is downloaded again if needed."
-msgstr "GlyphexOSのアップデートをダウンロードしました。 インストール後に削除され、必要な場合は再度ダウンロードされます。"
+msgstr "ダウンロード済みのGlyphexOSアップデート。インストール後に削除され、必要なら再ダウンロードされます。"
 
 msgid "GlyphexOS itself: programs, fonts, the built-in packages. Needed to start."
-msgstr "GlyphexOS自体：プログラム、フォント、内蔵パッケージ。 始めなければならない。"
+msgstr "GlyphexOS本体：プログラム、フォント、組み込みパッケージ。起動に必要です。"
 
 msgid "The home folders of the other people using this reader."
 msgstr "このリーダーを使っている他の人のホームフォルダ。"
@@ -1664,7 +1664,7 @@ msgid "Clear the data of %s?"
 msgstr "%s のデータをクリアしますか？"
 
 msgid "%s starts like new: its settings, history and sign-ins are deleted (%s). Your books and files elsewhere are not touched."
-msgstr "%sは新しく入れたときの状態で始まります。設定、履歴、サインイン情報は削除されます(%s)。ほかの場所にある本やファイルはそのままです。"
+msgstr "%sは新品の状態で始まります。設定、履歴、サインインが削除されます（%s）。ほかの場所にある本やファイルには影響しません。"
 
 msgid "Clear data"
 msgstr "データを消去"
@@ -1685,7 +1685,7 @@ msgid "Nothing to clean up"
 msgstr "掃除するものは何もない"
 
 msgid "It is deleted from the card (%s) and cannot be brought back."
-msgstr "カード (%s) から削除され、復元できません。"
+msgstr "カード（%s）から削除され、元に戻せません。"
 
 msgid "Could not delete it"
 msgstr "削除できませんでした"
@@ -1703,7 +1703,7 @@ msgid "Delete old logs?"
 msgstr "古いログを削除しますか？"
 
 msgid "The log of this start is kept. Logs help find problems if something goes wrong."
-msgstr "この開始のログが保存される。 ログは何かが間違った場合に問題を見つけるための助けとなる。"
+msgstr "今回の起動のログは保存されます。ログは、問題が起きたときに原因を探すのに役立ちます。"
 
 msgid "Apply limits now"
 msgstr "今すぐ上限を適用"
@@ -1718,7 +1718,7 @@ msgid "Delete all reading statistics?"
 msgstr "すべての読み込み統計を削除しますか？"
 
 msgid "The reading calendar, streaks and time read start from zero. Books keep their progress and finished marks. This cannot be undone."
-msgstr "読み取りカレンダー、ストリーク、タイムリーディングはゼロから始まる。 本は進捗状況や完成点を保持する。 これは元に戻せない。"
+msgstr "読書カレンダー、連続記録、読書時間がゼロから始まります。本の進捗と読了マークは残ります。この操作は元に戻せません。"
 
 msgid "Delete the downloaded update"
 msgstr "ダウンロードしたアップデートを削除してください"
@@ -1754,7 +1754,7 @@ msgid "The log of this start is kept."
 msgstr "この開始のログが保存される。"
 
 msgid "Measured %d files and folders in %.1f s. Limits for logs and reading statistics are on the Storage page."
-msgstr "%2$.1f秒で%1$dファイルとフォルダを測定。 ログと読み込み統計の制限はストレージページに記載されています。"
+msgstr "%d個のファイルとフォルダを%.1f秒で計測しました。ログと読書統計の上限は「ストレージ」ページにあります。"
 
 msgid "Measure again"
 msgstr "もう一度測定してみる"
@@ -1805,7 +1805,7 @@ msgid "Set a lock first"
 msgstr "まずロックを設定してください"
 
 msgid "An encrypted home folder opens with your PIN or password. Set one first, then turn encryption on."
-msgstr "暗号化したホームフォルダはPINまたはパスワードで開きます。先にどちらかを設定してから、暗号化をオンにしてください。"
+msgstr "暗号化されたホームフォルダは、PINまたはパスワードで開きます。先にどちらかを設定してから、暗号化をオンにしてください。"
 
 msgid "Not now"
 msgstr "今はしない"
@@ -1818,15 +1818,15 @@ msgid ""
 "\n"
 "If you forget it, your files are lost: write down the recovery key afterwards. %sIt takes a few minutes for a big library; keep the reader charged."
 msgstr ""
-"ホームフォルダー内のすべてのファイル(本、メモ、アプリのデータ)をgocryptfs形式のAES-256で暗号化します。%sがなければ、カードをパソコンに入れても誰にも読めません。パソコンではgocryptfsと%sで開けます。\n"
+"ホームフォルダ内のすべてのファイル（本、メモ、アプリのデータ）は、gocryptfs形式のAES-256で暗号化されます。ロック（%s）がなければ、カードをコンピュータに挿しても、誰も読めません。コンピュータでは、gocryptfsと同じロック（%s）で開けます。\n"
 "\n"
-"忘れるとファイルは失われます。あとで回復キーを書き留めてください。%sライブラリが大きいと数分かかります。充電したままにしてください。"
+"忘れるとファイルは失われます。後で復旧キーを書き留めておいてください。%s大きなライブラリでは数分かかります。本体は充電したままにしてください。"
 
 msgid "A short PIN can be guessed by a computer: use 6 or more digits, or a password. "
-msgstr "短いPINはコンピュータが推測できる：6桁以上の数字またはパスワードを使用する。 "
+msgstr "短いPINはコンピュータに推測されることがあります。6桁以上の数字か、パスワードを使ってください。"
 
 msgid "Your files are decrypted and stored as normal files again. It takes a few minutes for a big library."
-msgstr "ファイルは復号され、通常のファイルとして保存されます。 大型の図書館では数分かかります。"
+msgstr "ファイルは復号され、通常のファイルとして保存し直されます。大きなライブラリでは数分かかります。"
 
 msgid "Encrypt your home folder?"
 msgstr "ホームフォルダを暗号化しますか？"
@@ -1850,7 +1850,7 @@ msgid ""
 msgstr ""
 "%s\n"
 "\n"
-"これを書き留めて安全に保管しておくと、%sがない場合でもホームフォルダが開きます（コンピュータではgocryptfs -masterkey=%s-… home/%s.crypt）。 誰でもファイルを読める。"
+"これを書き留めて安全に保管してください。これがあれば、ロック（%s）がなくてもホームフォルダを開けます（コンピュータでは gocryptfs -masterkey=%s-… home/%s.crypt）。これを持っている人は誰でもファイルを読めます。"
 
 msgid "Name of the new person"
 msgstr "新しい人物の名前"
@@ -1865,7 +1865,7 @@ msgid "%s can use this reader now"
 msgstr "%s はこのリーダーを使用できます"
 
 msgid "%s has their own home folder (books, apps, notes) in /home/%s. Encryption can be turned on in their settings."
-msgstr "%sは/home/%sに自身のホームフォルダ（本、アプリケーション、メモ）を持っています。 暗号化は設定で有効にできます."
+msgstr "%sは/home/%sに専用のホームフォルダ（本、アプリ、メモ）を持っています。暗号化はそのユーザーの設定でオンにできます。"
 
 msgid "Stay"
 msgstr "とどまる"
@@ -1943,7 +1943,7 @@ msgid "Deletes their home folder and everything in it"
 msgstr "ホームフォルダとその中のすべてを削除します"
 
 msgid "Their books, notes and app data are deleted from this reader. This cannot be undone."
-msgstr "彼らの本、メモ、アプリデータはこのリーダーから削除されます。 これは元に戻せない。"
+msgstr "このユーザーの本、メモ、アプリのデータが本体から削除されます。この操作は元に戻せません。"
 
 msgid "%s · /home/%s"
 msgstr "%s · /home/%s"
@@ -1952,7 +1952,7 @@ msgid "Switch"
 msgstr "切り替え"
 
 msgid "Only you use this reader. Add people so everyone has their own books, apps, notes and lock."
-msgstr "あなただけがこのリーダーを使う。 人を追加して、誰もが自分の本、アプリ、メモ、ロックを持つようにする。"
+msgstr "この本体を使っているのはあなただけです。ユーザーを追加すると、それぞれが自分の本、アプリ、メモ、ロックを持てます。"
 
 msgid "+ Add a person"
 msgstr "+ 人を追加します"
@@ -1970,7 +1970,7 @@ msgid "Keep"
 msgstr "残す"
 
 msgid "It contains the secret key of your VPN. GlyphexOS has its own copy now."
-msgstr "それにはVPNの秘密鍵が含まれています。 GlyphexOSは現在独自のコピーを持っています。"
+msgstr "VPNの秘密鍵が含まれています。GlyphexOSには、すでに独自のコピーがあります。"
 
 msgid "Paste from the clipboard"
 msgstr "クリップボードから貼り付けます"
@@ -1982,7 +1982,7 @@ msgid "No VPN file found"
 msgstr "VPNファイルが見つかりません"
 
 msgid "Download a WireGuard file (.conf) from your VPN provider or server and copy it into the VPN folder of the reader, over USB or Wi-Fi. Or copy its text on your computer with KDE Connect, then come back here."
-msgstr "VPNプロバイダまたはサーバからWireGuardファイル（.conf）をダウンロードし、USBまたはWi-Fi経由でリーダーのVPNフォルダにコピーします。 または、KDE Connectでコンピュータにテキストをコピーして、ここに戻ってください。"
+msgstr "VPNプロバイダーまたはサーバーからWireGuardファイル（.conf）をダウンロードし、USBまたはWi-Fiで本体のVPNフォルダにコピーしてください。または、コンピュータでKDE Connectを使ってそのテキストをコピーし、ここに戻ってください。"
 
 msgid "Add a VPN"
 msgstr "VPNを追加する"
@@ -2051,7 +2051,7 @@ msgid "Its secret key is deleted from this reader."
 msgstr "その秘密鍵はこのリーダーから削除されます。"
 
 msgid "GlyphexOS uses WireGuard, which most VPN providers offer (look for “WireGuard” or “router” downloads in your account), or your own server at home."
-msgstr "GlyphexOSは、ほとんどのVPNプロバイダが提供するWireGuard（アカウントで「WireGuard」または「ルーター」を検索してダウンロード）または自宅のサーバを使用します。"
+msgstr "GlyphexOSはWireGuardを使います。ほとんどのVPNプロバイダーが対応しています（アカウント内で「WireGuard」や「ルーター」のダウンロードを探してください）。自宅の自前サーバーでも使えます。"
 
 msgid "+ Add a VPN file"
 msgstr "+ VPNファイルを追加"
@@ -2075,7 +2075,7 @@ msgid "Never without the VPN"
 msgstr "VPNなしではいけない"
 
 msgid "If the VPN is down, these apps get no internet instead of going around it"
-msgstr "VPNがダウンした場合、これらのアプリはVPNを回避する代わりにインターネット接続ができなくなる"
+msgstr "VPNが落ちたとき、これらのアプリはVPNを迂回せず、インターネットに接続できなくなります"
 
 msgid "Could not connect"
 msgstr "接続できませんでした"
@@ -2084,10 +2084,10 @@ msgid "The connection could not be started."
 msgstr "接続を開始できませんでした。"
 
 msgid "%s networks are not supported yet. GlyphexOS connects to WPA2 networks (the most common kind) and open networks. Many routers can be set to “WPA2/WPA3 mixed” mode."
-msgstr "%s ネットワークはまだサポートされていません。 GlyphexOSはWPA2ネットワーク（最も一般的なタイプ）とオープンネットワークに接続する。 多くのルーターは「WPA2/WPA3混合」モードに設定できる。"
+msgstr "%sネットワークにはまだ対応していません。GlyphexOSはWPA2ネットワーク（最も一般的）とオープンネットワークに接続できます。多くのルーターは「WPA2/WPA3混在」モードに設定できます。"
 
 msgid "Enter the password of “%s”. It is saved on this Kobo, so you only type it once."
-msgstr "“%s” のパスワードを入力してください。 これはこのKoboに保存されるので、一度だけ入力する必要があります。"
+msgstr "「%s」のパスワードを入力してください。このKoboに保存されるので、入力は一度だけです。"
 
 msgid "Wi-Fi passwords have at least 8 characters"
 msgstr "Wi-Fiパスワードは8文字以上でなければならない"
@@ -2096,7 +2096,7 @@ msgid "Forget “%s”?"
 msgstr "“%s”を忘れますか？"
 
 msgid "The saved password is deleted and this Kobo stops connecting to it by itself."
-msgstr "保存されたパスワードが削除され、Koboは自動的に接続を停止します。"
+msgstr "保存されたパスワードは削除され、このKoboはそのネットワークに自動接続しなくなります。"
 
 msgid "Forget"
 msgstr "削除"
@@ -2174,7 +2174,7 @@ msgid "No networks found"
 msgstr "ネットワークが見つかりません"
 
 msgid "Move closer to your router, then tap “Scan again”. Networks on 5 GHz only are not visible to this Kobo."
-msgstr "ルーターに近づいて「もう一度スキャン」をタップします。 5GHzのみのネットワークはこのKoboには見えません。"
+msgstr "ルーターに近づいてから「もう一度検索」をタップしてください。5 GHzのみのネットワークは、このKoboには表示されません。"
 
 msgid "Scanning…"
 msgstr "ネットワークを検索中…"
@@ -2192,7 +2192,7 @@ msgid "Name (SSID)"
 msgstr "名前（SSID）"
 
 msgid "The exact name of a network that does not show up in the list."
-msgstr "リストに表示されないネットワークの正確な名前です。"
+msgstr "リストに表示されないネットワークの正確な名前。"
 
 msgid "Does this network have a password?"
 msgstr "このネットワークにはパスワードがありますか？"
@@ -2370,7 +2370,7 @@ msgid "Chapters"
 msgstr "章、章、章"
 
 msgid "Favourite chapters and chapter notes appear in Notes (here and in the Notes app)."
-msgstr "ノートアプリにお気に入りの章と章ノートが表示されます。"
+msgstr "お気に入りの章と章のメモは、メモに表示されます（ここと、メモアプリで）。"
 
 msgid "Add note"
 msgstr "メモを追加"
@@ -2382,7 +2382,7 @@ msgid "Back to the library"
 msgstr "図書館に戻れ"
 
 msgid "Lectern is a reading manager: open a book from your library."
-msgstr "レクターンは読書マネージャーであり、ライブラリから本を開くことができます。"
+msgstr "Lecternは読書アプリです。ライブラリから本を開いてください。"
 
 msgid "Opening…"
 msgstr "開いています…"
@@ -2400,7 +2400,7 @@ msgid ""
 msgstr ""
 "辞書がインストールされていません。\n"
 "\n"
-"USBまたはFTPを使って、SDカードのDictionariesフォルダ（/home/reader/Dictionaries）にStarDict辞書（.ifo、.idx、.dictまたは.dict.dzファイル）をコピーします。GlyphexOSイメージにはWordNet English Dictionaryが含まれています。"
+"StarDict辞書（.ifo、.idx、.dictまたは.dict.dzファイル）を、USBまたはFTPでSDカードのDictionariesフォルダ（/home/reader/Dictionaries）にコピーしてください。GlyphexOSのイメージには英語のWordNet辞書が含まれています。"
 
 msgid "Next (%s/%s)"
 msgstr "次 (%s/%s)"
@@ -2507,7 +2507,7 @@ msgid "+ Add note"
 msgstr "+メモを追加"
 
 msgid "Nothing saved in this book yet. Hold a word to highlight it, or tap “+ Add note”."
-msgstr "この本にはまだ何も保存されていません。 単語を長押ししてハイライトするか、「+メモを追加」をタップします。"
+msgstr "この本にはまだ何も保存されていません。単語を長押ししてハイライトするか、「+ メモを追加」をタップしてください。"
 
 msgid "Favourite chapter: %s"
 msgstr "好きな章: %s"
@@ -2534,7 +2534,7 @@ msgid "Status bar at the bottom"
 msgstr "ステータスバーが下にある"
 
 msgid "A thin line under the text of every page. The menu covers it while it is open."
-msgstr "各ページのテキストの下に細い線。 開いている間はメニューがそれを覆っている。"
+msgstr "各ページの本文の下に細い線を表示します。メニューが開いている間は隠れます。"
 
 msgid "Left"
 msgstr "左"
@@ -2618,7 +2618,7 @@ msgid "Mark notes in the text"
 msgstr "テキストにノートをマークしてください"
 
 msgid "A small note sign in the margin next to lines that have a note."
-msgstr "注記がある行の横の小さな注記記号."
+msgstr "メモのある行の横の余白に、小さなメモ印を表示します。"
 
 msgid "Comics and PDF"
 msgstr "漫画とPDF"
@@ -2627,7 +2627,7 @@ msgid "Flash every comic page"
 msgstr "漫画のページが全てフラッシュする"
 
 msgid "A full refresh on every page turn: no ghosting in pictures, a little slower."
-msgstr "ページを回すごとにフルリフレッシュ: 画像のゴーストはありません、少し遅い。"
+msgstr "ページをめくるたびに全画面を更新します。画像に残像が出ませんが、少し遅くなります。"
 
 msgid "Trim white PDF margins"
 msgstr "白いPDFの余白をカットします"
@@ -2636,7 +2636,7 @@ msgid "Usual length"
 msgstr "通常の長さ"
 
 msgid "What the reading timer offers first (Timer in the menu while reading)."
-msgstr "読み込みタイマーが最初に提供するもの（読み込み中のメニューでタイマー）。"
+msgstr "読書タイマーが最初に提示する時間です（読書中のメニューのタイマー）。"
 
 msgid "The picture on the banner that tells you the time is up."
 msgstr "時間を示すバナーの絵は終了しました。"
@@ -2645,10 +2645,10 @@ msgid "The big words on the banner."
 msgstr "バナーの大きな文字。"
 
 msgid "Smaller words under the message. Leave empty for how long you read."
-msgstr "メッセージの下に小さな文字。 読みたい時間は空にしておく。"
+msgstr "メッセージの下に表示する小さな文字です。空にすると読書時間を表示します。"
 
 msgid "When the time is up, show the banner at the next page turn instead of in the middle of a page."
-msgstr "時間が過ぎたら、ページの中央ではなく次のページにバナーを表示する。"
+msgstr "時間になったら、ページの途中ではなく、次のページめくりのときにバナーを表示します。"
 
 msgid "Sleepy cat"
 msgstr "眠い猫"
@@ -2706,7 +2706,7 @@ msgid "Read for"
 msgstr "読む時間"
 
 msgid "When the time is up a banner covers the page until you close it. The timer stops when you close the book or the Kobo goes to sleep."
-msgstr "時間が切れたら、閉じるまでバナーがページを覆う。 タイマーは本を閉じたり、Koboがスリープ状態に入ったときに止まります。"
+msgstr "時間になると、閉じるまでバナーがページを覆います。本を閉じるか、Koboがスリープするとタイマーは止まります。"
 
 msgid "Banner"
 msgstr "バナー"
@@ -2742,7 +2742,7 @@ msgid "How should it charge?"
 msgstr "どうすれば充電できる？"
 
 msgid "A battery that is always charged to the top wears out sooner. If you can plug the reader in now and then, 80 % is the better choice. You can change it any time by tapping the battery at the top of the screen."
-msgstr "常に充電が最も高い状態のバッテリーは、より早く消耗する。 たまに読み取り装置を接続できる場合は、80%が良い選択である。 画面の上部にあるバッテリーをタップするといつでも変更できます。"
+msgstr "常に満充電にしているバッテリーは、劣化が早くなります。ときどき充電できるなら、80 %がおすすめです。画面上部のバッテリーをタップして、いつでも変更できます。"
 
 msgid "Up to 80 %"
 msgstr "最大80%"
@@ -2760,7 +2760,7 @@ msgid "Welcome to GlyphexOS"
 msgstr "GlyphexOSへようこそ"
 
 msgid "How bright and how warm should the front light be? Switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
-msgstr "ライトの明るさと色の暖かさを選んでください。部屋が明るければ消してください。画面上部の太陽からいつでも変えられます。"
+msgstr "フロントライトの明るさと暖かさはどのくらいにしますか？部屋が明るいときはオフにしてください。画面上部の太陽でいつでも変更できます。"
 
 msgid "Colour"
 msgstr "色彩"
@@ -2775,7 +2775,7 @@ msgid "What is your name?"
 msgstr "お名前は?"
 
 msgid "It is shown on the lock screen and in your settings. Your books, notes and apps are kept in a folder named after you, which you see when you copy books from a computer."
-msgstr "ロックスクリーンや設定に表示されます。 あなたの本、メモ、アプリは、コンピュータから本をコピーするときに見られるフォルダの名前にあなたの名前が付けられています。"
+msgstr "ロック画面と設定に表示されます。本、メモ、アプリは、あなたの名前のフォルダに保存されます。コンピュータから本をコピーするときに、このフォルダが見えます。"
 
 msgid "Tap to type your name"
 msgstr "タップして名前を入力します"
@@ -2802,7 +2802,7 @@ msgid "Lock your reader?"
 msgstr "読み物をロックしたの？"
 
 msgid "Asked when the reader starts and, if you want, when it wakes up. Each person who uses this reader can have their own."
-msgstr "読み込みが始まった時に問いかけ、望むならそれが起動したときにも。 このリーダーを使う人は誰でも自分のものができる。"
+msgstr "本体の起動時に、必要に応じてスリープ解除時にも入力を求めます。この本体を使う人ごとに設定できます。"
 
 msgid "Choose a PIN"
 msgstr "PINを選択してください"
@@ -2829,28 +2829,28 @@ msgid "Letters, digits and symbols: the strongest"
 msgstr "文字、数字、記号: いちばん強力"
 
 msgid "Your books, notes and app data are encrypted (AES-256, in the open gocryptfs format). Without your %s nobody can read them, not even with the card in a computer. On your own computer you can open them with gocryptfs and the same %s."
-msgstr "あなたの本、メモ、アプリデータは暗号化されます（AES-256、オープン gocryptfs フォーマット）。 あなたの %sがないと、誰もそれらを読めません。 あなたのコンピュータでは、gocryptfsと同じ %s。"
+msgstr "本、メモ、アプリのデータは暗号化されています（AES-256、オープンなgocryptfs形式）。ロック（%s）がなければ、カードをコンピュータに挿しても、誰も読めません。自分のコンピュータでは、gocryptfsと同じロック（%s）で開けます。"
 
 msgid "Encrypt it"
 msgstr "暗号化する"
 
 msgid "Recommended with a lock. If you forget the %s, the files are lost: Settings shows a recovery key to write down."
-msgstr "鍵付きを推奨します。 %s を忘れた場合、ファイルは失われます: 設定では書き込むための復旧鍵が表示されます。"
+msgstr "ロックとの併用をおすすめします。ロック（%s）を忘れるとファイルは失われます。設定に、書き留めておく復旧キーが表示されます。"
 
 msgid "Do not encrypt"
 msgstr "暗号化しない"
 
 msgid "The lock keeps people out of the reader, but the files on the card stay readable"
-msgstr "ロックは読み取り装置から人間を遠ざけるが、カード上のファイルは読み取り可能である"
+msgstr "ロックは他の人が本体を使うのを防ぎますが、カード上のファイルは読めるままです"
 
 msgid "A short PIN can be guessed by a computer that has the card. Use 6 or more digits, or a password, for strong protection."
-msgstr "短いPINはカードを持つコンピュータが推測できる。 強力な保護のために6桁以上の数字またはパスワードを使用してください。"
+msgstr "短いPINは、カードを持つコンピュータに推測されることがあります。強力に保護するには、6桁以上の数字か、パスワードを使ってください。"
 
 msgid "Where are you?"
 msgstr "今どちらにいますか?"
 
 msgid "The clock, reading statistics and alarms follow your time zone."
-msgstr "時計、読み取り統計値、アラームはあなたのタイムゾーンに従う。"
+msgstr "時計、読書統計、アラームは、タイムゾーンに従います。"
 
 msgid "Choose your city"
 msgstr "都市を選んでください"
@@ -2874,7 +2874,7 @@ msgid "Update GlyphexOS automatically"
 msgstr "GlyphexOSを自動的にアップデートします"
 
 msgid "Look for new versions and download them; you choose when to install"
-msgstr "新しいバージョンを探し、ダウンロードしてインストールする時期を選択します"
+msgstr "新しいバージョンを探してダウンロードします。インストールのタイミングは自分で選べます"
 
 msgid "Update apps automatically"
 msgstr "アプリを自動的に更新します"
@@ -2886,7 +2886,7 @@ msgid "Connect to Wi-Fi"
 msgstr "Wi-Fiに接続してください"
 
 msgid "Wi-Fi lets you get apps from the App Store and GlyphexOS updates, and some apps need it (Browser, Matrix chat, Downloads). It also lets you copy books from a computer over FTP. You can skip this and connect later in Settings > Wi-Fi & FTP; Wi-Fi off saves battery."
-msgstr "Wi-Fiを使えばApp StoreからアプリやGlyphexOSのアップデートをダウンロードできるし、一部のアプリはWi-Fiが必要なものもある（ブラウザ、Matrixチャット、ダウンロード）。 また、FTPを使ってコンピュータから本をコピーすることもできます。 この操作は省略して後で「設定」 > 「Wi-FiとFTP」で接続することができます。"
+msgstr "Wi-Fiを使うと、App Storeからアプリを、またGlyphexOSのアップデートを入手できます。一部のアプリにも必要です（ブラウザ、Matrixチャット、ダウンロード）。また、FTPでコンピュータから本をコピーできます。スキップして、あとで 設定 > Wi-FiとFTP で接続することもできます。Wi-Fiをオフにするとバッテリーを節約できます。"
 
 msgid "Open network"
 msgstr "オープンネットワーク"
@@ -2901,7 +2901,7 @@ msgid "When you put it down"
 msgstr "置いたとき"
 
 msgid "The reader sleeps by itself when you stop using it, and wakes with the power button. Sleeping uses almost no battery."
-msgstr "使うのをやめると自動でスリープし、電源ボタンで起きます。スリープ中はバッテリーをほとんど使いません。"
+msgstr "使わなくなると本体は自動的にスリープし、電源ボタンで復帰します。スリープ中の消費電力はほとんどありません。"
 
 msgid "5 minutes"
 msgstr "5分"
@@ -2934,13 +2934,13 @@ msgid "Files and updates"
 msgstr "ファイルとアップデート"
 
 msgid "With Wi-Fi on, a computer in your network can copy books to the reader and back (FTP), and the GlyphexOS desktop program can set it up. You can change all of this later in Settings."
-msgstr "Wi-Fiがオンなら、ネットワーク内のコンピュータから本体に本をコピーしたり戻したりでき（FTP）、GlyphexOSのパソコン用プログラムで設定もできます。あとで設定からすべて変更できます。"
+msgstr "Wi-Fiがオンのとき、ネットワーク内のコンピュータから本体へ、またその逆へ本をコピーでき（FTP）、GlyphexOSのデスクトッププログラムで設定もできます。これらはすべて、あとで設定から変更できます。"
 
 msgid "Files over Wi-Fi (FTP)"
 msgstr "Wi-Fiでファイル（FTP）"
 
 msgid "On while Wi-Fi is on; the address is in Settings > Wi-Fi & FTP"
-msgstr "Wi-Fiがオンの間オン。アドレスは 設定 > Wi-FiとFTP にあります"
+msgstr "Wi-Fiがオンの間はオンです。アドレスは 設定 > Wi-FiとFTP にあります"
 
 msgid "FTP password"
 msgstr "FTPパスワード"
@@ -2955,7 +2955,7 @@ msgid "Ask before sharing over USB"
 msgstr "USBで共有する前に確認"
 
 msgid "When a computer is plugged in. Off: the card is shared at once"
-msgstr "コンピュータを接続したとき。オフ：すぐにカードを共有します"
+msgstr "コンピュータが接続されたとき。オフ：カードをすぐに共有します"
 
 msgid "Also looks when the reader wakes up"
 msgstr "本体がスリープから戻ったときにも探します"
@@ -3004,9 +3004,9 @@ msgid ""
 "\n"
 "Press the power button briefly to let the reader sleep; hold it to switch it off."
 msgstr ""
-"コンピュータから本をBooksフォルダにコピー（USBケーブルまたはFTP）するか、App Storeでブラウザ、辞書、ゲーム、ハードカバーなどのアプリケーションを開く。\n"
+"コンピュータ（USBケーブルまたはFTP）から本をBooksフォルダにコピーするか、App Storeで、ブラウザ、辞書、ゲーム、Hardcoverなどのアプリを入手してください。\n"
 "\n"
-"読み取り装置をスリープ状態にするには、電源ボタンを短時間押し、消すには押しておく。"
+"電源ボタンを短く押すとスリープし、長押しすると電源が切れます。"
 
 msgid "Could not finish"
 msgstr "終了できませんでした"
@@ -3046,7 +3046,7 @@ msgid "Install from “%s”?"
 msgstr "“%s” からインストールしますか？"
 
 msgid "%s comes from a source you added (%s), not from GlyphexOS. Apps run with the same rights as the built-in ones: only install apps from people you trust."
-msgstr "%sは、GlyphexOSではなくあなたが追加したソースから来ています(%s)。 アプリケーションは内蔵アプリと同じ権限で実行されます: 信頼できる人からのアプリケーションのみをインストールします。"
+msgstr "%sは、GlyphexOSではなく、あなたが追加したソース（%s）のものです。アプリは組み込みのものと同じ権限で実行されます。信頼できる人のアプリだけをインストールしてください。"
 
 msgid "Install"
 msgstr "インストール"
@@ -3055,7 +3055,7 @@ msgid "Connect to Wi-Fi first"
 msgstr "まずWi-Fiに接続してください"
 
 msgid "This version of %s needs GlyphexOS %s or newer. Update GlyphexOS first (Settings > Updates)."
-msgstr "このバージョンの %s には GlyphexOS %s またはそれ以上が必要です。 まずGlyphexOSをアップデートしてください(設定 > 更新)。"
+msgstr "このバージョンの%sにはGlyphexOS %s以降が必要です。先にGlyphexOSをアップデートしてください（設定 > アップデート）。"
 
 msgid "with API level %s"
 msgstr "aPIレベル %s である"
@@ -3104,13 +3104,13 @@ msgid "Apps are being installed"
 msgstr "アプリをインストールしています"
 
 msgid "Too many apps run in the background for the App Store to go on there. Closing it now stops the installation."
-msgstr "バックグラウンドのアプリが多すぎて、App Storeはそこで続けられません。今閉じるとインストールが止まります。"
+msgstr "バックグラウンドで動いているアプリが多すぎて、App Storeを続行できません。今閉じると、インストールが中止されます。"
 
 msgid "Stop and close"
 msgstr "停止して閉じる"
 
 msgid "The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you install it again, or delete it too."
-msgstr "このKoboからアプリが削除されました。 再インストールの際にデータ（ダウンロード、設定、チャット）を保持するか、削除することもできます。"
+msgstr "アプリはこのKoboから削除されます。再インストールするときのために、データ（ダウンロード、設定、チャット）を残しておくことも、データも削除することもできます。"
 
 msgid "Remove app"
 msgstr "アプリを削除します"
@@ -3140,7 +3140,7 @@ msgid "Uses"
 msgstr "使用するもの"
 
 msgid "Part of GlyphexOS: it is updated with the system and cannot be removed."
-msgstr "GlyphexOSの一部: システムと共に更新され、削除できない。"
+msgstr "GlyphexOSの一部です。システムと一緒に更新され、削除できません。"
 
 msgid "Get  ·  %s"
 msgstr "入手  ·  %s"
@@ -3203,7 +3203,7 @@ msgid "Add a source"
 msgstr "ソースを追加します"
 
 msgid "The address of an app repository (the folder with its index.ini), or a GitHub repository as owner/name."
-msgstr "アプリケーションリポジトリのアドレス（index.ini を含むフォルダ）またはGitHubリポジトリのアドレス（オーナ/名前として）。"
+msgstr "アプリリポジトリのアドレス（index.iniのあるフォルダ）、またはowner/name形式のGitHubリポジトリ。"
 
 msgid "Sources must use https://"
 msgstr "ソースはhttps://を使用しなければなりません"
@@ -3224,7 +3224,7 @@ msgid "No apps found"
 msgstr "アプリケーションが見つかりません"
 
 msgid "%sindex.ini has no apps in the GlyphexOS format (docs/sdk/app-repositories.md)."
-msgstr "%sindex.iniにはGlyphexOSフォーマットのアプリケーション (docs/sdk/app-repositories.md) が含まれていません。"
+msgstr "%sindex.iniにGlyphexOS形式のアプリがありません（docs/sdk/app-repositories.md）。"
 
 msgid "Add “%s”?"
 msgstr "“%s” を追加しますか？"
@@ -3236,7 +3236,7 @@ msgid ""
 msgstr ""
 "%s. %s\n"
 "\n"
-"追加されたソースからのアプリケーションはGlyphexOSでチェックされません。信頼できるソースのみを追加してください。"
+"追加したソースのアプリは、GlyphexOSによる確認を受けていません。信頼できるソースだけを追加してください。"
 
 msgid "“%s” added"
 msgstr "“%s”が追加されました"
@@ -3772,7 +3772,7 @@ msgid "%s to go in %s: one book every %.1f days."
 msgstr "%s が %s に移動します: %.1f日ごとに本を1冊。"
 
 msgid "A book takes you about %s, so that is %s a day. Over the last 30 days you read %s a day%s"
-msgstr "1冊に約%sかかるので、1日%sです。この30日間は1日に%s読みました%s"
+msgstr "1冊に約%sかかるので、1日あたり%sです。過去30日間は1日平均%s読みました%s"
 
 msgid " - enough."
 msgstr " - 十分です。"
@@ -3924,9 +3924,9 @@ msgid ""
 "\n"
 "Resetting it starts it like new. Its data (downloads, settings) is moved aside, not deleted."
 msgstr ""
-"%sは直近%s回の使用で続けて停止しました%s\n"
+"%sは、直近%s回の使用で動作しなくなりました%s\n"
 "\n"
-"リセットすると新しく入れたときの状態で始まります。データ(ダウンロード、設定)は削除されず、別の場所に移されます。"
+"リセットすると新品の状態で起動します。データ（ダウンロード、設定）は削除されず、別の場所に退避されます。"
 
 msgid "Open anyway"
 msgstr "それでも開く"
@@ -4271,7 +4271,7 @@ msgid "%s pictures"
 msgstr "画像 %s"
 
 msgid "No pictures yet. Copy pictures (PNG or JPEG) into the Pictures folder over USB, FTP or KDE Connect, then come back here."
-msgstr "まだ写真はありません。 USB、FTPまたはKDE Connectを使って画像（PNGまたはJPEG）をPicturesフォルダにコピーし、ここに戻ってください。"
+msgstr "画像がまだありません。画像（PNGまたはJPEG）をUSB、FTP、KDE ConnectでPicturesフォルダにコピーしてから、ここに戻ってください。"
 
 msgid "space"
 msgstr "スペース"
@@ -4295,7 +4295,7 @@ msgid "Paste"
 msgstr "貼り付け"
 
 msgid "Nothing copied yet. Copy text in an app, or from a computer with the KDE Connect app."
-msgstr "まだ何もコピーされていません。 アプリケーション内のテキストをコピーするか、KDE Connectアプリケーションを使ってコンピュータからテキストをコピーします。"
+msgstr "まだ何もコピーされていません。アプリ内でテキストをコピーするか、コンピュータからKDE Connectアプリでコピーしてください。"
 
 msgid "This field is full"
 msgstr "このフィールドは空です"
@@ -4355,7 +4355,7 @@ msgid "GlyphexOS %s"
 msgstr "GlyphexOS %s"
 
 msgid "You are on the newest version, updated from %s. Your books, apps, notes and settings were kept."
-msgstr "最新バージョンです(%sから更新)。本、アプリ、メモ、設定はそのまま残っています。"
+msgstr "最新バージョンです（%sからアップデート済み）。本、アプリ、メモ、設定は保持されています。"
 
 msgid "The version on this reader and what changed in it."
 msgstr "このリーダーのバージョンとその中で何が変わったか。"
@@ -4406,7 +4406,7 @@ msgid "The VPN could not be started."
 msgstr "VPN を開始できませんでした。"
 
 msgid "The VPN server does not answer. Check the file, or try another server."
-msgstr "VPNサーバが応答しません。 ファイルを確認したり、別のサーバを試してみてください。"
+msgstr "VPNサーバーが応答しません。ファイルを確認するか、別のサーバーを試してください。"
 
 msgid "Connect to Wi-Fi first."
 msgstr "まずWi-Fiに接続してください。"
@@ -4433,7 +4433,7 @@ msgid "Front light, screen refresh and orientation"
 msgstr "フロントライト、スクリーンリフレッシュ、方位"
 
 msgid "Reading manager and how books look: fonts, layout, status bar"
-msgstr "読書マネージャと本の見た目：フォント、レイアウト、ステータスバー"
+msgstr "読書アプリと本の見た目：フォント、レイアウト、ステータスバー"
 
 msgid "Wi-Fi & FTP"
 msgstr "Wi-FiとFTP"
@@ -4466,19 +4466,19 @@ msgid "Users & lock"
 msgstr "ユーザーとロック"
 
 msgid "Who uses this reader, PIN or password, encrypted home folders"
-msgstr "誰がこのリーダーを使っているか、PINまたはパスワード、暗号化されたホームフォルダ"
+msgstr "この本体を使う人、PINまたはパスワード、暗号化されたホームフォルダ"
 
 msgid "Customize"
 msgstr "カスタマイズ"
 
 msgid "Top bar, home screen bar, wallpaper, sleep, power-off and lock screens"
-msgstr "トップバー、ホーム画面バー、壁紙、スリープ、パワーオフ、ロックスクリーン"
+msgstr "上のバー、ホーム画面のバー、壁紙、スリープ、電源オフ画面、ロック画面"
 
 msgid "Files & apps"
 msgstr "ファイルとアプリ"
 
 msgid "File manager, the apps that open each kind of file, notifications"
-msgstr "ファイルマネージャ、各種ファイルを開くアプリケーション、通知など"
+msgstr "ファイルマネージャ、ファイル種類ごとに開くアプリ、通知"
 
 msgid "Storage"
 msgstr "ストレージ"
@@ -4523,7 +4523,7 @@ msgid "%s. Holds %d %% of what it did when new"
 msgstr "%s. 新しい時の %d%% を保持します"
 
 msgid "Not known yet: GlyphexOS watches how you use it (%d %% done)"
-msgstr "まだ分かっていない: GlyphexOSは、あなたの使用方法を監視しています (%d %% done)"
+msgstr "まだ不明：GlyphexOSがあなたの使い方を観察しています（%d %% 完了）"
 
 msgid "About %d h of reading left"
 msgstr "読み込み時間は約 %d h 残っています"
@@ -4760,7 +4760,7 @@ msgid "Automatic"
 msgstr "自動"
 
 msgid "The deepest one that works on this reader, tested after every update"
-msgstr "このリーダーで動作する最も深いものは、毎回のアップデート後にテストされています"
+msgstr "この本体で動作する最も深いもので、アップデートのたびにテストされます"
 
 msgid "Lighter (STOP: a few days of standby)"
 msgstr "ライトアップ（STOP：数日間の待機）"
@@ -4901,22 +4901,22 @@ msgid "Turn the ComfortLight PRO front light on or off."
 msgstr "コンフォートライトプロの前面灯をオンオフします。"
 
 msgid "Front light level. Low values are very dim for reading in the dark."
-msgstr "前面照明レベル。 暗いところで読むには低値が非常に暗くなる。"
+msgstr "フロントライトの明るさ。低い値は暗い場所で読むためにとても控えめです。"
 
 msgid "0 % is cool white, 100 % is warm amber light (easier on the eyes at night)."
-msgstr "0%はクールホワイト、100%は暖かい琥珀色の光（夜間は目にやさしい）。"
+msgstr "0 %は涼しい白、100 %は暖かい琥珀色の光です（夜は目にやさしくなります）。"
 
 msgid "Full page refresh"
 msgstr "ページ全体を描き直す"
 
 msgid "How often the screen flashes to remove ghosting (Kobo's default is every 6 pages)."
-msgstr "ゴーストを除去するためにスクリーンが点滅する頻度（Koboのデフォルトは6ページごと）。"
+msgstr "残像を消すために画面が点滅する頻度（Koboの標準は6ページごと）。"
 
 msgid "Fast black-and-white updates"
 msgstr "白黒画像の速い更新"
 
 msgid "Use the fastest waveforms for pen strokes and button presses."
-msgstr "ペンストロークやボタン押しに最も速い波形を使う。"
+msgstr "ペンのストロークとボタン操作に、最も速い波形を使います。"
 
 msgid "Turn the picture upside down."
 msgstr "絵を逆さまにして."
@@ -4931,10 +4931,10 @@ msgid "Panel power-off delay"
 msgstr "パネルの停止遅延"
 
 msgid "How long the display's high-voltage supply stays on after an update."
-msgstr "更新後、ディスプレイの高電圧供給がどれだけ続くか。"
+msgstr "アップデート後、ディスプレイの高電圧電源をオンのままにする時間。"
 
 msgid "Typeface for book text. Add your own TTF/OTF fonts to the Fonts folder."
-msgstr "本のテキスト用のフォント。 フォントフォルダに自分のTTF/OTFフォントを追加できます。"
+msgstr "本の本文のフォント。独自のTTF/OTFフォントはFontsフォルダに追加してください。"
 
 msgid "Font size"
 msgstr "文字サイズ"
@@ -4964,13 +4964,13 @@ msgid "Break long words at line ends (English)."
 msgstr "行末に長い単語を分割する。"
 
 msgid "Use the book's own alignment, indents and spacing. Turn off for plain, uniform text."
-msgstr "本の自身のアラインメント、字下げ、間隔を使用します。 単純な一様なテキストの場合はオフにします。"
+msgstr "本自身の行揃え、字下げ、間隔を使います。シンプルで統一されたテキストにするにはオフにします。"
 
 msgid "Page turning"
 msgstr "ページめくり"
 
 msgid "How to turn pages. The middle of the screen always opens the menu."
-msgstr "ページをめくる方法。 画面の中央は常にメニューを開く。"
+msgstr "ページのめくり方。画面中央は常にメニューを開きます。"
 
 msgid "Show reading progress"
 msgstr "読み込みの進捗を表示します"
@@ -4985,7 +4985,7 @@ msgid "Comic and manga page order"
 msgstr "漫画・コミックのページ順"
 
 msgid "Which way pages turn. Automatic reads manga (marked in the file, or kept in a Manga folder) right to left."
-msgstr "ページをどの方向に回すか。 自動的にマンガを右から左へ読む（ファイルにマークされたり、マンガフォルダに保存されている）。"
+msgstr "ページをめくる向き。「自動」では、マンガ（ファイルで指定されたもの、またはMangaフォルダにあるもの）を右から左に読みます。"
 
 msgid "Comic page size"
 msgstr "漫画ページサイズ"
@@ -4997,13 +4997,13 @@ msgid "Continue the series"
 msgstr "続けてみよう"
 
 msgid "At the end of a chapter or book, offer the next one in the series (manga chapters open directly)."
-msgstr "章や本の終わりで、シリーズの次の巻をすすめます(マンガの章は直接開きます)。"
+msgstr "章または本の終わりで、シリーズの次を提示します（マンガの章はそのまま開きます）。"
 
 msgid "Reading manager"
 msgstr "読書アプリ"
 
 msgid "Opens your books. The settings below belong to it and change when you choose another one."
-msgstr "あなたの本を開く。 以下の設定はそれに属し、他のものを選択すると変更されます。"
+msgstr "本を開くアプリです。下の設定はこのアプリのもので、別のアプリを選ぶと変わります。"
 
 msgid "Reading manager per file type"
 msgstr "ファイルタイプごとの読み込みマネージャ"
@@ -5015,7 +5015,7 @@ msgid "Installed reading managers"
 msgstr "読み込みマネージャをインストールしました"
 
 msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
-msgstr "上部バーのWi-Fiアイコンをタップして切り替え、タップし続けてネットワークを選択します。 バッテリーを節約するためオフにします。"
+msgstr "上のバーのWi-Fiアイコンをタップすると切り替え、長押しするとネットワークを選べます。オフにするとバッテリーを節約できます。"
 
 msgid "Status"
 msgstr "状態"
@@ -5030,7 +5030,7 @@ msgid "IP address, router, signal, MAC address."
 msgstr "IPアドレス、ルーター、信号、MACアドレス。"
 
 msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
-msgstr "すべてのデータをWireGuard VPN経由で送信するか、選択したアプリケーションだけを送信します。"
+msgstr "すべての通信、または選んだアプリだけを、WireGuard VPN経由で送ります。"
 
 msgid "IP address"
 msgstr "IPアドレス"
@@ -5054,7 +5054,7 @@ msgid "FTP server (files over Wi-Fi)"
 msgstr "FTPサーバ（Wi-Fi経由でファイルを送信） 無料"
 
 msgid "Lets a computer on the same network read and change the files on the SD card."
-msgstr "同じネットワーク上のコンピュータがSDカードにあるファイルを読み込み変更できるようにする。"
+msgstr "同じネットワーク上のコンピュータが、SDカード上のファイルを読み書きできるようにします。"
 
 msgid "Server status"
 msgstr "サーバの状態"
@@ -5063,10 +5063,10 @@ msgid "When Wi-Fi turns on or off"
 msgstr "Wi-Fiがオン/オフになったとき"
 
 msgid "What happens to the FTP server when you switch Wi-Fi on or off."
-msgstr "Wi-Fiをオン/オフにすると、FTPサーバに何が起こるか。"
+msgstr "Wi-Fiをオン／オフにしたときのFTPサーバーの動作。"
 
 msgid "Empty: no password (anyone on your network can connect). Set one on shared networks."
-msgstr "空欄: パスワードなし(同じネットワークの誰でも接続できます)。共有ネットワークでは設定してください。"
+msgstr "空：パスワードなし（ネットワーク内の誰でも接続できます）。共有ネットワークでは設定してください。"
 
 msgid "Port"
 msgstr "港湾"
@@ -5081,7 +5081,7 @@ msgid "Ask before connecting"
 msgstr "接続する前に確認"
 
 msgid "When the cable is plugged into a computer, ask whether to share the SD card. Off: share it automatically every time."
-msgstr "ケーブルをコンピュータに接続するときは、SDカードを共有するかどうかを確認してください。 オフ: 毎回自動的に共有します。"
+msgstr "ケーブルをコンピュータに接続したとき、SDカードを共有するか確認します。オフ：毎回自動的に共有します。"
 
 msgid "About"
 msgstr "情報"
@@ -5102,28 +5102,28 @@ msgid "How long it lasts"
 msgstr "どれだけ持続するか"
 
 msgid "What used the battery since it was last charged: each app, the screen, the front light, Wi-Fi, sleep."
-msgstr "前回の充電以降にバッテリーを使ったもの：各アプリ、画面、フロントライト、Wi-Fi、スリープ。"
+msgstr "最後に充電してからバッテリーを使ったもの：各アプリ、画面、フロントライト、Wi-Fi、スリープ。"
 
 msgid "Apps that are open or work in the background, and system services: see what they use and switch them off."
-msgstr "開いているアプリやバックグラウンドで動くアプリ、システムサービス：何を使っているかを見て、オフにできます。"
+msgstr "開いている、またはバックグラウンドで動作しているアプリとシステムサービス：使用量を確認して、オフにできます。"
 
 msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
-msgstr "充電が十分に行われていないバッテリーは、より遅く消耗する。 出発前に100%まで充電してください。"
+msgstr "満充電にしないバッテリーは、劣化がゆるやかです。旅行の前には100 %まで充電してください。"
 
 msgid "Go to sleep"
 msgstr "スリープにする"
 
 msgid "Sleep after this long without use. Press the power button to wake."
-msgstr "こんなに長い間使わないのに寝てる。 電源ボタンを押して起動します。"
+msgstr "これだけ使わないとスリープします。復帰するには電源ボタンを押してください。"
 
 msgid "Power off"
 msgstr "電源を切る"
 
 msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
-msgstr "こんなに長く眠った後は完全にスイッチを切ってください。 睡眠時は非常に少ない電池を使い、バッテリーがほとんど使えなくなったら自動的にスイッチを切る。"
+msgstr "これだけスリープが続いたら完全に電源を切ります。スリープ中のバッテリー消費はごくわずかで、残量がほぼなくなると自動的に電源が切れます。"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
-msgstr "磁気カバーが閉じるとスリープ、開けると起動する。"
+msgstr "マグネット式カバーを閉じるとスリープし、開くと復帰します。"
 
 msgid "What the screen shows while sleeping."
 msgstr "睡眠中にスクリーンが表示するもの。"
@@ -5135,25 +5135,25 @@ msgid "Deep sleep"
 msgstr "ディープスリープ"
 
 msgid "While sleeping, stop the processor and keep only the memory alive (weeks of standby). Turn off only if waking up fails."
-msgstr "睡眠中はプロセッサを停止し、メモリのみを活性化しておく（数週間の待機）。 起動に失敗した場合のみオフにする。"
+msgstr "スリープ中はプロセッサを止め、メモリだけを保持します（何週間もスタンバイ可能）。復帰に失敗する場合のみオフにしてください。"
 
 msgid "Deep sleep depth"
 msgstr "ディープスリープの深さ"
 
 msgid "If the reader ever fails to wake, GlyphexOS restarts it by itself and uses a lighter sleep until the next update."
-msgstr "リーダーが起動できない場合、GlyphexOSは自動的に再起動し、次のアップデートまで軽いスリープを使用します。"
+msgstr "本体が復帰できなかったときは、GlyphexOSが自動的に再起動し、次のアップデートまで軽めのスリープを使います。"
 
 msgid "Status LED heartbeat"
 msgstr "状態LEDの点滅"
 
 msgid "Blink the white LED every 3 s while running (diagnostics, costs a little battery)."
-msgstr "走行中は3秒ごとに白色LEDが点滅する（診断、電池消費量少ない）。"
+msgstr "動作中、白色LEDを3秒ごとに点滅させます（診断用で、バッテリーを少し消費します）。"
 
 msgid "Language"
 msgstr "言語"
 
 msgid "The language of GlyphexOS and of the apps that are translated. The home screen starts again when you change it."
-msgstr "GlyphexOSと翻訳されたアプリケーションの言語。 変更するとホーム画面が再び表示されます。"
+msgstr "GlyphexOSと、翻訳されたアプリの言語。変更するとホーム画面が再起動します。"
 
 msgid "Current time"
 msgstr "現在の時間"
@@ -5171,7 +5171,7 @@ msgid "Time zone"
 msgstr "時区"
 
 msgid "Choose your region, then the nearest city. Daylight saving time changes automatically."
-msgstr "地域を選び、最寄りの都市を選択します。 夏時間は自動的に変更される。"
+msgstr "地域を選び、次に最寄りの都市を選びます。夏時間は自動的に切り替わります。"
 
 msgid "Day"
 msgstr "あの日は"
@@ -5186,13 +5186,13 @@ msgid "Home manager"
 msgstr "ホーム画面アプリ"
 
 msgid "The user interface started at boot (installed in /home/reader/Homes)."
-msgstr "ユーザインタフェースはブート時に開始される（/home/reader/Homesにインストールされている）。"
+msgstr "起動時に開始されるユーザーインターフェース（/home/reader/Homesにインストール）。"
 
 msgid "Boot menu countdown"
 msgstr "ブートメニューカウントダウン"
 
 msgid "How long the boot menu waits before starting the home manager. Touch the screen while GlyphexOS starts to open it at any time."
-msgstr "ホーム画面を開くまでブートメニューが待つ時間。GlyphexOSの起動中に画面に触れると、いつでも開けます。"
+msgstr "ブートメニューが、ホーム画面アプリを起動する前に待つ時間。GlyphexOSの起動中に画面にタッチすると、いつでも開けます。"
 
 msgid "Calibrate touch screen"
 msgstr "タッチスクリーンを調整します"
@@ -5204,19 +5204,19 @@ msgid "Open boot menu"
 msgstr "ブートメニューを開く"
 
 msgid "Leave the home manager: hardware status, choose a home manager."
-msgstr "ホームマネージャを離れる：ハードウェアの状態、ホームマネージャを選択。"
+msgstr "ホーム画面アプリを終了：ハードウェアの状態、ホーム画面アプリの選択。"
 
 msgid "File manager"
 msgstr "ファイルマネージャ"
 
 msgid "Browses, moves and opens your files, and picks files for other apps (attachments)."
-msgstr "ファイルをブラウズ、移動、開くこともでき、他のアプリケーション用のファイル（添付ファイル）を選択することもできます。"
+msgstr "ファイルの参照、移動、オープンを行い、ほかのアプリのためにファイルを選びます（添付ファイル）。"
 
 msgid "Open text files with"
 msgstr "テキストファイルを開くには"
 
 msgid "JSON, code, notes, logs and other text. In the file manager, \"Open with\" can remember another app per file type."
-msgstr "JSON、コード、ノート、ログなどのテキスト。 ファイルマネージャでは、「開く」はファイルタイプごとに別のアプリを記憶することができます。"
+msgstr "JSON、コード、メモ、ログ、その他のテキスト。ファイルマネージャでは、「アプリで開く」でファイル種類ごとに別のアプリを記憶できます。"
 
 msgid "Default apps"
 msgstr "デフォルトのアプリ"
@@ -5225,7 +5225,7 @@ msgid "Open pictures with"
 msgstr "画像を開くには"
 
 msgid "Messages from apps (downloads finished, chat messages). They appear briefly below the top bar and stay in the list behind the bell. Off: apps cannot send any."
-msgstr "アプリケーションからのメッセージ（ダウンロード完了、チャットメッセージ）。 上部のバーの下に短時間表示され、ベルの後ろのリストに残る。 オフ: アプリケーションは送信できません。"
+msgstr "アプリからのメッセージ（ダウンロード完了、チャットメッセージ）。上のバーの下に一瞬表示され、ベルの奥のリストに残ります。オフ：アプリは送信できません。"
 
 msgid "Send a test notification"
 msgstr "テスト通知を送信します"
@@ -5234,7 +5234,7 @@ msgid "Shows how notifications look."
 msgstr "通知の見た目を確認します。"
 
 msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
-msgstr "先にコピーしたものを保持し、後で再度貼り付ける（ホームフォルダに保持されます）。 オフ: 最後にコピーしたもののみ、再起動するまでのみ。"
+msgstr "コピーした内容を保持して、あとで貼り付けられるようにします（ホームフォルダに保存されます。ホームが暗号化されていれば暗号化されます）。オフ：最後にコピーした内容だけで、再起動までです。"
 
 msgid "Clipboard"
 msgstr "クリップボード"
@@ -5252,13 +5252,13 @@ msgid "Pinned entries stay."
 msgstr "ピンされたエントリは残る。"
 
 msgid "Books, apps, logs, statistics, caches: how much each takes, the biggest files, and cleaning up."
-msgstr "本、アプリケーション、ログ、統計、キャッシュ：それぞれの使用量、最大のファイル、クリーニング。"
+msgstr "本、アプリ、ログ、統計、キャッシュ：それぞれの使用量、大きなファイル、整理。"
 
 msgid "Refresh library"
 msgstr "ライブラリを更新"
 
 msgid "Look for books, comics and documents added or removed over FTP, USB or the web browser. This also happens by itself; use it if something is missing."
-msgstr "FTP、USBまたはウェブブラウザを使って追加された本や漫画、文書などを検索してください。 これも自動的に行われ、何かが欠けている場合は使ってください。"
+msgstr "FTP、USB、ウェブブラウザで追加または削除された本、マンガ、ドキュメントを探します。自動でも行われます。何かが見当たらないときに使ってください。"
 
 msgid "Warn me when the card is almost full"
 msgstr "カードが満タンになったら警告を出す"
@@ -5270,19 +5270,19 @@ msgid "Space"
 msgstr "容量"
 
 msgid "Book covers, web pages and other files apps can make again. Nothing of yours is deleted."
-msgstr "アプリは本のカバー、ウェブページなどを作成できる。 あなたのデータは何も削除されません。"
+msgstr "表紙、ウェブページ、その他アプリが作り直せるファイル。あなたのものは何も削除されません。"
 
 msgid "What the top bar shows, and in which order: clock, notifications, Wi-Fi, light, battery, you."
-msgstr "上部のバーに表示されるものとその順番：時計、通知、Wi-Fi、ライト、バッテリー、あなた。"
+msgstr "上のバーに表示する内容と順序：時計、通知、Wi-Fi、ライト、バッテリー、あなた。"
 
 msgid "The bar at the bottom of the home screen: which sections, in which order, and apps of your choice."
-msgstr "ホーム画面の下部にあるバー：どのセクション、どの順番で、お好きなアプリ。"
+msgstr "ホーム画面下部のバー：どのセクションをどの順序で表示するか、そしてお好みのアプリ。"
 
 msgid "App folders open as a pop-up"
 msgstr "アプリケーションフォルダはポップアップで開きます"
 
 msgid "A card over the Apps page, like on a phone. Off: a folder opens as a page of its own."
-msgstr "スマホのようにアプリケーションページ上にカードが表示されます。 オフ: フォルダは別のページとして開きます。"
+msgstr "スマートフォンのように、アプリページの上にカードを表示します。オフ：フォルダは独立したページで開きます。"
 
 msgid "A picture behind your apps on the home screen."
 msgstr "ホーム画面のアプリの背後に表示される画像です。"
@@ -5318,13 +5318,13 @@ msgid "Lock screen text"
 msgstr "ロックスクリーンテキスト"
 
 msgid "Add people, change your PIN or password, encrypt your home folder, switch user."
-msgstr "人を追加、PINやパスワードを変更、ホームフォルダを暗号化、ユーザを切り替えたりできます。"
+msgstr "ユーザーの追加、PINまたはパスワードの変更、ホームフォルダの暗号化、ユーザーの切り替え。"
 
 msgid "Number of notifications on the lock screen"
 msgstr "ロック画面に表示される通知の数"
 
 msgid "Only how many there are; what they say shows after unlocking."
-msgstr "ただいくつあるかだけで、ロック解除後に言われていることを見ることができます。"
+msgstr "件数だけを表示します。内容はロック解除後に表示されます。"
 
 msgid "Ask for the PIN or password after sleep"
 msgstr "睡眠状態が終了した後に、PINまたはパスワードを入力してください"
@@ -5345,7 +5345,7 @@ msgid "Ask who is reading at start"
 msgstr "読み始める前に誰が読んでいるか聞いてみましょう"
 
 msgid "With several users, the reader starts on a screen to choose (users without a lock tap their name)."
-msgstr "複数のユーザーがいる場合、リーダーは選択するスクリーンで起動します（ロックされていないユーザーは名前をタップしてください）。"
+msgstr "複数のユーザーがいる場合、本体は選択画面で起動します（ロックのないユーザーは自分の名前をタップします）。"
 
 msgid "Logs now"
 msgstr "現在のログ"
@@ -5357,28 +5357,28 @@ msgid "Keep logs up to"
 msgstr "ログを最新に保持してください"
 
 msgid "All logs together. When they grow past this, the oldest are deleted, a little at a time."
-msgstr "すべてのログを一緒に。 これを超えたとき、最も古いものは少しずつ削除される。"
+msgstr "すべてのログの合計。これを超えると、古いものから少しずつ削除されます。"
 
 msgid "Keep the logs of"
 msgstr "ログを保管しておけ"
 
 msgid "Each start of the reader writes a new log. Whichever limit is reached first applies."
-msgstr "リーダを起動する度に新しいログが書き込まれる。 先に到達した限界が適用される。"
+msgstr "本体を起動するたびに新しいログが書かれます。先に達した上限が適用されます。"
 
 msgid "Apply the limits now"
 msgstr "制限を適用してください"
 
 msgid "Otherwise they are applied at every start and every few minutes."
-msgstr "それ以外の場合は、始動のたびに数分ごとに適用される。"
+msgstr "それ以外は、起動のたび、および数分おきに適用されます。"
 
 msgid "Everything except the log of this start (which is needed if something goes wrong now)."
-msgstr "起動時のログを除くすべて（今何かが間違った場合に必要なもの）。"
+msgstr "今回の起動のログ以外のすべて（今何か問題が起きたときに必要です）。"
 
 msgid "Keep reading statistics"
 msgstr "読書の記録をつける"
 
 msgid "Reading sessions older than this are removed from the statistics (calendar, streaks, time read). Your books' progress and finished marks are kept either way."
-msgstr "これより古い読書セッションは統計（カレンダー、ストリーク、時間読み）から削除されます。 どちらの方法でも、本の進捗や完成点は保持されます。"
+msgstr "これより古い読書セッションは統計（カレンダー、連続記録、読書時間）から削除されます。本の進捗と読了マークは、どちらの場合も残ります。"
 
 msgid "Reading statistics"
 msgstr "読書の統計"
@@ -5390,7 +5390,7 @@ msgid "User name"
 msgstr "ユーザー名"
 
 msgid "Chosen in the first-start setup: the home folder is /home/<name>."
-msgstr "初期設定で選択: ホームフォルダは /home/<name>です。"
+msgstr "初回起動のセットアップで選びました：ホームフォルダは/home/<名前>です。"
 
 msgid "First-start setup done"
 msgstr "初期設定完了"
@@ -5399,13 +5399,13 @@ msgid "Software update"
 msgstr "システムの更新"
 
 msgid "Check for, download and install a new GlyphexOS (a screen of the system itself)."
-msgstr "新しいGlyphexOSを検索し、ダウンロードしてインストールします。"
+msgstr "新しいGlyphexOSを確認、ダウンロード、インストールします（システム自身の画面）。"
 
 msgid "Check now"
 msgstr "今すぐ確認"
 
 msgid "GlyphexOS, your apps and notices. Switches Wi-Fi on for it if needed."
-msgstr "GlyphexOS、あなたのアプリケーションと通知。 必要に応じてWi-Fiをオンにする。"
+msgstr "GlyphexOS、アプリ、お知らせ。必要ならWi-Fiをオンにして確認します。"
 
 msgid "What's new in this version"
 msgstr "このバージョンの新機能は何ですか"
@@ -5417,7 +5417,7 @@ msgid "Check for updates automatically"
 msgstr "更新が自動的にチェックされます"
 
 msgid "A notification tells you when something new is out. GlyphexOS itself is never installed without asking."
-msgstr "新しいものが出たときに通知が表示されます。 GlyphexOS自体は問い合わせなしにインストールされない。"
+msgstr "新しいものが出ると通知でお知らせします。GlyphexOS自体は、確認なしにインストールされることはありません。"
 
 msgid "Automatic checks"
 msgstr "自動チェック"
@@ -5426,28 +5426,28 @@ msgid "How often"
 msgstr "頻度"
 
 msgid "While the reader is in use. A sleeping reader does not check (it stays in deep sleep)."
-msgstr "リーダーが使用されている間。 睡眠状態のリーダーはチェックしない（深い睡眠状態に留まる）。"
+msgstr "本体を使っている間。スリープ中の本体は確認しません（深いスリープのままです）。"
 
 msgid "Check when the reader wakes up"
 msgstr "読み取り装置が起動したらチェックしてください"
 
 msgid "If the last check is at least 30 minutes old. Runs in the background while you read."
-msgstr "30分以上前に最後のチェックが行われた場合。 読むときにバックグラウンドで実行されます。"
+msgstr "最後の確認から30分以上たっている場合。読書中もバックグラウンドで実行されます。"
 
 msgid "When Wi-Fi is off"
 msgstr "Wi-Fiがオフの場合"
 
 msgid "Needs a saved network. File access (FTP) does not start for a check."
-msgstr "ネットワークを保存する必要がある。 ファイルアクセス（FTP）がチェックのために開始されません。"
+msgstr "保存済みのネットワークが必要です。確認のために、ファイルアクセス（FTP）は開始されません。"
 
 msgid "No automatic checks below this level, unless the reader is charging."
-msgstr "リーダーが充電中でない限り、このレベル以下の自動チェックは行われません。"
+msgstr "このレベルを下回るときは自動確認を行いません（充電中を除く）。"
 
 msgid "Check apps too"
 msgstr "アプリも確認する"
 
 msgid "Apps, home managers and reading managers from the App Store's sources."
-msgstr "App Storeのソースからアプリ、ホームマネージャ、読み取りマネージャ。"
+msgstr "App Storeのソースから、アプリ、ホーム画面アプリ、読書アプリ。"
 
 msgid "What happens"
 msgstr "動作"
@@ -5465,19 +5465,19 @@ msgid "When several versions behind"
 msgstr "数バージョン後ろにいる時"
 
 msgid "Every GlyphexOS release is complete, so the newest can be installed at once. Where a version in between is needed first, it is installed on the way by itself."
-msgstr "GlyphexOSのリリースはすべて完了しており、最新版を一度にインストールできる。 まず中間のバージョンが必要な場合は、途中で自動的にインストールされます。"
+msgstr "GlyphexOSの各リリースは完全なので、最新版をそのままインストールできます。途中のバージョンが先に必要な場合は、自動的にその順でインストールされます。"
 
 msgid "Download new GlyphexOS versions"
 msgstr "GlyphexOSの新バージョンをダウンロードしてください"
 
 msgid "In the background, verified. You choose when to install (App Store > Updates)."
-msgstr "バックグラウンドで、確認。 いつインストールするかはあなたが選択します（App Store > Updates）。"
+msgstr "バックグラウンドで、検証済み。インストールのタイミングは自分で選べます（App Store > アップデート）。"
 
 msgid "Show what's new after an update"
 msgstr "更新後の新機能を表示します"
 
 msgid "Once, when the home screen appears after GlyphexOS was updated."
-msgstr "GlyphexOSが更新された後にホーム画面が表示される時に一度。"
+msgstr "GlyphexOSのアップデート後、ホーム画面が表示されたときに一度だけ。"
 
 msgid "Notices"
 msgstr "お知らせ"
@@ -5486,7 +5486,7 @@ msgid "Notices from GlyphexOS"
 msgstr "GlyphexOSからの通知"
 
 msgid "News and warnings about GlyphexOS, for example when a release should be skipped or you should back up first. Important ones also appear on the home screen until you tap OK."
-msgstr "GlyphexOSに関するニュースと警告、例えばリリースをスキップしたりバックアップを行った場合の注意点。 重要なものはOKをタップするまでホームスクリーンに表示されます。"
+msgstr "GlyphexOSに関するニュースと警告。たとえば、リリースを見送るべきときや、先にバックアップを取るべきときなどです。重要なものは、OKをタップするまでホーム画面にも表示されます。"
 
 msgid "Build"
 msgstr "建設"
@@ -5543,7 +5543,7 @@ msgid "The update information is incomplete."
 msgstr "更新情報が不完全です。"
 
 msgid "GlyphexOS %s needs %s or newer first, and the list of versions in between could not be read. Try again later."
-msgstr "GlyphexOS %sは先に %s またはそれ以上のバージョンが必要で、その間のバージョンのリストを読み込めません。 後でやり直してください。"
+msgstr "GlyphexOS %sには先に%s以降が必要ですが、途中のバージョンの一覧を読み込めませんでした。あとでもう一度お試しください。"
 
 msgid "No release has been published yet."
 msgstr "まだリリースはない。"
@@ -5576,7 +5576,7 @@ msgid "GlyphexOS %s is ready to install"
 msgstr "GlyphexOS %s がインストールされました"
 
 msgid "Tap to install it. It takes a minute and the reader restarts."
-msgstr "タップしてインストールします。1分ほどかかり、リーダーが再起動します。"
+msgstr "タップしてインストールします。1分ほどかかり、本体が再起動します。"
 
 msgid "Download failed: %s"
 msgstr "ダウンロードに失敗しました: %s"
@@ -5594,7 +5594,7 @@ msgid "No update has been downloaded."
 msgstr "更新がダウンロードされていません。"
 
 msgid "The battery is at %d%%. Charge it to at least 20%% or connect the cable first."
-msgstr "バッテリーは %d%%です。少なくとも20%%まで充電したり、ケーブルを接続してください。"
+msgstr "バッテリー残量は%d%%です。20%%以上まで充電するか、先にケーブルを接続してください。"
 
 msgid "Do not switch the reader off."
 msgstr "リーダーをオフにしないでください。"
@@ -5633,7 +5633,7 @@ msgid "GlyphexOS was updated to %s"
 msgstr "GlyphexOSは %s にアップデートされました"
 
 msgid "Your books, apps and settings were kept. Tap to see what is new."
-msgstr "あなたの本、アプリケーション、設定は保持されます。 何が新しいのかを見るにはタップしてください。"
+msgstr "本、アプリ、設定は保持されています。タップして新機能を確認してください。"
 
 msgid "never"
 msgstr "なし"
@@ -5762,7 +5762,7 @@ msgid "%d%%  (%lld of %lld MB)"
 msgstr "%d%%  (%lld / %lld MB)"
 
 msgid "The newest is GlyphexOS %s. It takes %d updates from here; each one is installed by itself, with a restart in between."
-msgstr "最新のものはGlyphexOS %sである。 ここから %d の更新が必要で、それぞれは自動的にインストールされ、その間に再起動する。"
+msgstr "最新はGlyphexOS %sです。ここから%d回のアップデートが必要で、それぞれ自動でインストールされ、間に再起動が入ります。"
 
 msgid "IMPORTANT UPDATE"
 msgstr "重要な更新です"
@@ -5777,10 +5777,10 @@ msgid "What is new"
 msgstr "新しい機能は何か"
 
 msgid "Download: %lld MB. Your books, apps, notes and settings are kept."
-msgstr "ダウンロード: %lldMB。 あなたの本、アプリケーション、メモ、設定は保持されます。"
+msgstr "ダウンロード：%lld MB。本、アプリ、メモ、設定は保持されます。"
 
 msgid "Installing takes about a minute; every app closes and the reader restarts. A power cut cannot break it: the next start finishes or undoes it."
-msgstr "インストールには1分ほどかかります。アプリはすべて閉じ、リーダーが再起動します。途中で電源が切れても壊れません。次の起動時に続きを終えるか、元に戻します。"
+msgstr "インストールには約1分かかります。すべてのアプリが閉じ、本体が再起動します。停電しても壊れません。次の起動で完了するか、元に戻ります。"
 
 msgid "Automatic checks, Wi-Fi and app updates: Settings > Updates"
 msgstr "自動チェック、Wi-Fi、アプリの更新: 設定 > アップデート"

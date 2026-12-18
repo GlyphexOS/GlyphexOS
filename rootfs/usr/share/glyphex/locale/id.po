@@ -2507,7 +2507,7 @@ msgid "+ Add note"
 msgstr "+ Tambahkan catatan"
 
 msgid "Nothing saved in this book yet. Hold a word to highlight it, or tap “+ Add note”."
-msgstr "Belum ada yang tersimpan di buku ini. Tekan lama sebuah kata untuk menyorotinya, atau ketuk “+ Tambah catatan”."
+msgstr "Belum ada yang tersimpan di buku ini. Tekan lama sebuah kata untuk menyorotinya, atau ketuk “+ Tambahkan catatan”."
 
 msgid "Favourite chapter: %s"
 msgstr "Bab Kegemaran: %s"

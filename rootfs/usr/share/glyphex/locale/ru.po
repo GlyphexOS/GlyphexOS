@@ -2529,7 +2529,7 @@ msgid "+ Add note"
 msgstr "+ Добавить примечание"
 
 msgid "Nothing saved in this book yet. Hold a word to highlight it, or tap “+ Add note”."
-msgstr "В этой книге пока ничего не сохранено. Удерживайте слово, чтобы выделить его, или нажмите «+ Добавить заметку»."
+msgstr "В этой книге пока ничего не сохранено. Удерживайте слово, чтобы выделить его, или нажмите «+ Добавить примечание»."
 
 msgid "Favourite chapter: %s"
 msgstr "Любимая глава: %s"
