@@ -51,7 +51,7 @@ msgid "Remove %s?"
 msgstr "¿Quitar %s?"
 
 msgid "The app is removed from this Kobo. Keep its data (downloads, settings, chats) in case you install it again from the App Store, or delete it too."
-msgstr "La aplicación se ha eliminado de este Kobo. Guarda sus datos (descargas, ajustes, chats) en caso de que la vuelvas a instalar desde el App Store, o elimínala también."
+msgstr "La aplicación se elimina de este Kobo. Conserve sus datos (descargas, ajustes, chats) por si vuelve a instalarla desde la App Store, o elimínelos también."
 
 msgid "Delete all"
 msgstr "Borrar todo"
@@ -179,7 +179,7 @@ msgid "No apps installed"
 msgstr "No hay aplicaciones instaladas"
 
 msgid "Get apps in the App Store, or copy app packages (.gxa files) into %s on the SD card."
-msgstr "Obtenga aplicaciones en el App Store o copie paquetes de aplicaciones (archivos .gxa) a %s en la tarjeta SD."
+msgstr "Consiga aplicaciones en la App Store o copie paquetes de aplicaciones (archivos .gxa) en %s de la tarjeta SD."
 
 msgid "Apps"
 msgstr "Aplicaciones"
@@ -188,7 +188,7 @@ msgid "This folder is empty. Tap + to add apps."
 msgstr "Esta carpeta está vacía. Pulse + para agregar aplicaciones."
 
 msgid "This folder is empty. Hold an app on the Apps page and choose “Add to folder”."
-msgstr "Esta carpeta está vacía. Mantén pulsada una aplicación en la página Aplicaciones y selecciona “Añadir a carpeta”."
+msgstr "Esta carpeta está vacía. Mantenga pulsada una aplicación en la página Aplicaciones y elija «Añadir a la carpeta»."
 
 msgid "App list updated"
 msgstr "Lista de aplicaciones actualizada"
@@ -284,19 +284,19 @@ msgid "Update checks, time, KDE Connect and other connections of the system"
 msgstr "Búsqueda de actualizaciones, hora, KDE Connect y otras conexiones del sistema"
 
 msgid "Wi-Fi was on but nothing was sent. Switch it off when you do not need it."
-msgstr "El Wi-Fi estaba encendido sin enviar nada. Apágalo cuando no lo necesites."
+msgstr "El Wi-Fi estaba activado pero no se envió nada. Desactívelo cuando no lo necesite."
 
 msgid "Lower the light or use it less to save the most"
 msgstr "Bajar la luz o usarla menos es lo que más ahorra"
 
 msgid "Memory and chips that are always on while the reader is awake"
-msgstr "Memoria y chips que están siempre encendidos mientras el lector está activo"
+msgstr "Memoria y chips que están siempre activos mientras el lector está encendido"
 
 msgid "The touch screen waiting for your finger"
 msgstr "La pantalla táctil esperando tu dedo"
 
 msgid "Nothing measured yet. Battery usage is counted while the reader runs on its battery, from the moment it was last charged."
-msgstr "Aún no se ha medido nada. El consumo se cuenta mientras el lector funciona con batería, desde la última carga."
+msgstr "Todavía no hay mediciones. El consumo se cuenta mientras el lector funciona con batería, desde la última carga."
 
 msgid "Battery usage"
 msgstr "Consumo de batería"
@@ -320,10 +320,10 @@ msgid "Stop"
 msgstr "Parar"
 
 msgid "It closes now. Anything it was doing in the background stops until you open it again."
-msgstr "Se cierra ahora. Lo que hacía en segundo plano se detiene hasta que la vuelvas a abrir."
+msgstr "Se cierra ahora. Todo lo que hacía en segundo plano se detiene hasta que la vuelva a abrir."
 
 msgid "Estimated: the measured battery drain is shared out by how long each part was on and how much each app made the processor, the screen and Wi-Fi work. It starts again when the reader is unplugged after charging."
-msgstr "Estimado: el consumo medido se reparte según el tiempo que cada parte estuvo encendida y cuánto trabajo dio cada aplicación al procesador, a la pantalla y al Wi-Fi. La cuenta empieza de nuevo cuando el lector se desenchufa tras cargarlo."
+msgstr "Estimado: el consumo medido de la batería se reparte según el tiempo que estuvo activa cada parte y cuánto hizo trabajar cada aplicación al procesador, la pantalla y el Wi-Fi. Vuelve a empezar cuando se desconecta el lector tras cargarlo."
 
 msgid "Start counting again"
 msgstr "Volver a contar"
@@ -338,19 +338,19 @@ msgid "Battery usage is cleared and counted from now."
 msgstr "El consumo se borra y se cuenta desde ahora."
 
 msgid "Needed for the store, updates, sync and FTP. Off saves the most after the light."
-msgstr "Necesario para la tienda, las actualizaciones, la sincronización y el FTP. Apagado es lo que más ahorra después de la luz."
+msgstr "Necesario para la tienda, las actualizaciones, la sincronización y el FTP. Después de la luz, desactivarlo es lo que más ahorra."
 
 msgid "FTP server"
 msgstr "Servidor FTP"
 
 msgid "Lets a computer change your files over Wi-Fi. Only while Wi-Fi is on."
-msgstr "Permite que un ordenador cambie tus archivos por Wi-Fi. Solo mientras el Wi-Fi está encendido."
+msgstr "Permite que un ordenador modifique sus archivos por Wi-Fi. Solo con el Wi-Fi activado."
 
 msgid "Automatic update checks"
 msgstr "Buscar actualizaciones automáticamente"
 
 msgid "Looks for new versions of GlyphexOS and your apps now and then."
-msgstr "Busca de vez en cuando nuevas versiones de GlyphexOS y de tus aplicaciones."
+msgstr "Busca de vez en cuando nuevas versiones de GlyphexOS y de sus aplicaciones."
 
 msgid "Check for updates on waking"
 msgstr "Buscar actualizaciones al despertar"
@@ -401,7 +401,7 @@ msgid "Start by themselves"
 msgstr "Se inician solas"
 
 msgid "These apps work in the background from the moment the reader starts (messages, sync, transfers). Off: only while you have them open."
-msgstr "Estas aplicaciones trabajan en segundo plano desde que se inicia el lector (mensajes, sincronización, transferencias). Desactivado: solo mientras las tienes abiertas."
+msgstr "Estas aplicaciones trabajan en segundo plano desde que arranca el lector (mensajes, sincronización, transferencias). Desactivado: solo mientras las tiene abiertas."
 
 msgid "Starts with the reader"
 msgstr "Se inicia con el lector"
@@ -434,7 +434,7 @@ msgid "Hidden"
 msgstr "Oculto"
 
 msgid "Left to right, as in the top bar above. Switch an item off to hide it; ‹ and › move it. \"You\" is your picture: tap it in the top bar to switch user, lock the reader or change your picture."
-msgstr "De izquierda a derecha, como en la barra superior de arriba. Desactive un elemento para ocultarlo; muévalo con ‹ y ›. \"Tú\" es tu imagen: toca en la barra superior para cambiar de usuario, bloquear el lector o cambiar tu imagen."
+msgstr "De izquierda a derecha, como en la barra superior. Desactive un elemento para ocultarlo; ‹ y › lo mueven. «Usted» es su imagen: púlsela en la barra superior para cambiar de usuario, bloquear el lector o cambiar su imagen."
 
 msgid "Shown"
 msgstr "Visible"
@@ -476,7 +476,7 @@ msgid "Settings"
 msgstr "Ajustes"
 
 msgid "Left to right, as at the bottom of the home screen. Settings always stays (so you can come back here). Add your favourite apps: a tap on them in the bar opens them. At most 6."
-msgstr "De izquierda a derecha, como en la parte inferior de la pantalla de inicio. La configuración siempre se mantiene (para que puedas volver aquí). Añade tus aplicaciones favoritas: tocándolas en la barra se abren, y puedes añadirlas a tu lista de aplicaciones. Como mucho 6."
+msgstr "De izquierda a derecha, como en la parte inferior de la pantalla de inicio. Ajustes siempre permanece (para que pueda volver aquí). Añada sus aplicaciones favoritas: al pulsarlas en la barra, se abren. Un máximo de 6."
 
 msgid "App"
 msgstr "Ap"
@@ -503,7 +503,7 @@ msgid "Home screen bar"
 msgstr "Barra de la pantalla de inicio"
 
 msgid "A picture behind your apps on the home screen. It is lightened so the names stay readable; on E Ink a calm picture with few details works best."
-msgstr "Una imagen detrás de tus aplicaciones en la pantalla de inicio. Está iluminado para que los nombres sean legibles; en E Ink una imagen tranquila con pocos detalles funciona mejor."
+msgstr "Una imagen detrás de sus aplicaciones en la pantalla de inicio. Se aclara para que los nombres sigan siendo legibles; en E Ink funciona mejor una imagen tranquila con pocos detalles."
 
 msgid "%s %% lighter"
 msgstr "%s %% más ligero"
@@ -536,13 +536,13 @@ msgid "Sleep screen"
 msgstr "Pantalla de reposo"
 
 msgid "While the reader sleeps (unless Settings > Power keeps the current page)."
-msgstr "Mientras el lector está en reposo (a menos que Configuración > Energía mantenga la página actual)."
+msgstr "Mientras el lector está en reposo (salvo que Ajustes > Energía y batería conserve la página actual)."
 
 msgid "Power-off screen"
 msgstr "Pantalla de apagado"
 
 msgid "Stays on the screen after powering off: E Ink needs no power to keep it."
-msgstr "Permanece en la pantalla después de apagarse: E Ink no necesita energía para mantenerse en la pantalla, sino que se enciende automáticamente cuando se apaga"
+msgstr "Permanece en la pantalla tras apagar: la E Ink no necesita energía para mantener la imagen."
 
 msgid "Restart screen"
 msgstr "Pantalla de reinicio"
@@ -554,10 +554,10 @@ msgid "Lock screen"
 msgstr "Pantalla de bloqueo"
 
 msgid "The picture goes behind the PIN or password (lightened); the text shows under the date, e.g. who to call if it is found."
-msgstr "La imagen va detrás del PIN o contraseña (iluminada); el texto se muestra debajo de la fecha, por ejemplo, a quién llamar si se encuentra."
+msgstr "La imagen queda detrás del PIN o la contraseña (aclarada); el texto aparece bajo la fecha, por ejemplo a quién llamar si se encuentra el lector."
 
 msgid "Your own picture and text on each screen. A picture fills the screen; the text shows on a card over it, or alone in the middle. These pictures are not encrypted: they show before an encrypted home folder is open."
-msgstr "Tu propia imagen y texto en cada pantalla, tu propio diseño y color. Una imagen llena la pantalla; el texto aparece en una tarjeta sobre ella, o solo en el medio. Estas imágenes no están cifradas: se muestran antes de que se abra una carpeta personal cifrada."
+msgstr "Su propia imagen y su propio texto en cada pantalla. Una imagen llena la pantalla; el texto aparece en una tarjeta encima, o solo en el centro. Estas imágenes no están cifradas: se muestran antes de abrir una carpeta personal cifrada."
 
 msgid "Picture"
 msgstr "Imagen"
@@ -707,7 +707,7 @@ msgid "Open with"
 msgstr "Abrir con"
 
 msgid "Reading managers that open %s files. Choose per format in Settings > Reading managers."
-msgstr "Leyendo los gestores que abren archivos %s. Elija por formato en Configuración > Administradores de lectura."
+msgstr "Apps de lectura que abren archivos %s. Elija por formato en Ajustes > Apps de lectura."
 
 msgid "Removed from Favourites"
 msgstr "Eliminado de Favoritos"
@@ -755,10 +755,10 @@ msgid "Delete %s?"
 msgstr "¿Eliminar %s?"
 
 msgid "The file is deleted from the card and cannot be brought back."
-msgstr "El archivo se borra de la tarjeta y no se puede recuperar."
+msgstr "El archivo se elimina de la tarjeta y no se puede recuperar."
 
 msgid "The files are deleted from the card and cannot be brought back."
-msgstr "Los archivos se borran de la tarjeta y no se pueden recuperar."
+msgstr "Los archivos se eliminan de la tarjeta y no se pueden recuperar."
 
 msgid "Your highlights and notes stay in the Notes folder."
 msgstr "Tus subrayados y notas se quedan en la carpeta Notes."
@@ -905,7 +905,7 @@ msgid "How the library looks"
 msgstr "Cómo se ve la biblioteca"
 
 msgid "Covers side by side: what you are reading first, then your categories"
-msgstr "Cubiertas lado a lado: lo que estás leyendo primero, luego tus categorías"
+msgstr "Portadas una al lado de otra: primero lo que está leyendo, luego sus categorías"
 
 msgid "One book per line with its details"
 msgstr "Un libro por línea con sus detalles"
@@ -1065,7 +1065,7 @@ msgid "Only the collection goes; the books stay in your library."
 msgstr "Solo se va la colección; los libros permanecen en su biblioteca."
 
 msgid "No collections yet. Collections are sections you name yourself: tap New, or hold a book and choose “Add to collection”."
-msgstr "Todavía no hay colecciones. Las colecciones son secciones a las que usted mismo le da un nombre: toque Nuevo, o mantenga presionado un libro y elija “Agregar a la colección”."
+msgstr "Aún no hay colecciones. Las colecciones son secciones a las que usted pone nombre: pulse Nueva, o mantenga pulsado un libro y elija «Añadir a la colección»."
 
 msgid "My books"
 msgstr "Mis libros"
@@ -1101,7 +1101,7 @@ msgid "“%s” is empty"
 msgstr "“%s” está vacío"
 
 msgid "Hold a book or a series in the library and choose “Add to collection”, or select several and tap Collection."
-msgstr "Mantenga un libro o una serie en la biblioteca y elija “Añadir a colección”, o seleccione varios y toque Colección."
+msgstr "Mantenga pulsado un libro o una serie en la biblioteca y elija «Añadir a la colección», o seleccione varios y pulse Colección."
 
 msgid "No favourites yet"
 msgstr "Todavía no hay favoritos"
@@ -1113,7 +1113,7 @@ msgid "Nothing here"
 msgstr "Aquí no hay nada"
 
 msgid "No entries in %s. Tap the section button to show another one."
-msgstr "No hay entradas en %s. Toque el botón de la sección para mostrar otra."
+msgstr "No hay entradas en %s. Pulse el botón de sección para mostrar otra."
 
 msgid "Your library is empty"
 msgstr "Tu biblioteca está vacía"
@@ -1123,9 +1123,9 @@ msgid ""
 "\n"
 "Put each series in its own folder and number the files: \"Dune/01 - Dune.epub\", \"Snow White/Chapter 04.5.cbz\"."
 msgstr ""
-"Copiar libros, cómics y documentos en la carpeta Libros (%s). Los formatos soportados son EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML y RTF.\n"
+"Copie libros, cómics y documentos en la carpeta Books (%s). Se admiten EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML y RTF.\n"
 "\n"
-"Coloque cada serie en su propia carpeta y numere los archivos: \"Dune/01 - Dune.epub\", \"Snow White/Chapter 04.5.cbz\"."
+"Ponga cada serie en su propia carpeta y numere los archivos: «Dune/01 - Dune.epub», «Snow White/Chapter 04.5.cbz»."
 
 msgid "All other books"
 msgstr "Todos los demás libros"
@@ -1346,7 +1346,7 @@ msgid "book finished     tap a day or a month"
 msgstr "toque un día o un mes"
 
 msgid "Set yourself a goal: a number of books, pages or hours in a year, books every month or minutes every day. GlyphexOS works out the pace you need and tells you whether you are on track."
-msgstr "Establezca una meta: un número de libros, páginas u horas al año, libros cada mes o minutos todos los días. GlyphexOS calcula el ritmo que necesitas y te dice si estás en el buen camino."
+msgstr "Póngase un objetivo: un número de libros, páginas u horas al año, libros cada mes o minutos cada día. GlyphexOS calcula el ritmo que necesita y le dice si va por buen camino."
 
 msgid "%s of %s  (%d%%)"
 msgstr "%s de %s  (%d%%)"
@@ -1481,7 +1481,7 @@ msgid "Stats"
 msgstr "Estadísticas"
 
 msgid "The books you read and finish appear here with their reading time."
-msgstr "Los libros que lees y terminas aparecen aquí con su tiempo de lectura, así como el número de páginas que has leído."
+msgstr "Los libros que lee y termina aparecen aquí con su tiempo de lectura."
 
 msgid "Used by the reader (coming soon)."
 msgstr "Utilizado por el lector (próximamente)."
@@ -1581,28 +1581,28 @@ msgid "Current: %s"
 msgstr "Actual: %s"
 
 msgid "Your books (EPUB, MOBI, FB2, text). Delete what you have read, or keep them on a computer."
-msgstr "Sus libros (EPUB, MOBI, FB2, texto). Borra lo que hayas leído o guárdalos en un ordenador, y luego repítelos."
+msgstr "Sus libros (EPUB, MOBI, FB2, texto). Elimine los que ya leyó o consérvelos en un ordenador."
 
 msgid "Comics and manga (CBZ, CBR, folders of pictures). Pictures take a lot of space."
-msgstr "Cómics y manga (CBZ, CBR, carpetas de imágenes). Las fotografías ocupan mucho espacio, las fotos ocupan mucho espacio"
+msgstr "Cómics y manga (CBZ, CBR, carpetas de imágenes). Las imágenes ocupan mucho espacio."
 
 msgid "PDF and other page documents."
 msgstr "PDF y otros documentos de página."
 
 msgid "Your highlights, notes and their exports. Small, and worth keeping."
-msgstr "Sus resaltados, notas y sus exportaciones. Pequeño, y vale la pena mantenerlo."
+msgstr "Sus subrayados, notas y sus exportaciones. Ocupan poco y merece la pena conservarlos."
 
 msgid "Pictures, screenshots and drawings."
 msgstr "Imágenes, capturas de pantalla y dibujos."
 
 msgid "Files apps downloaded (browser, chat, torrents) that are not in your library."
-msgstr "Archivos de aplicaciones descargadas (navegador, chat, torrents) que no están en tu biblioteca."
+msgstr "Archivos que han descargado las aplicaciones (navegador, chat, torrents) y que no están en su biblioteca."
 
 msgid "The apps themselves. Built-in parts of GlyphexOS cannot be removed."
-msgstr "Las propias aplicaciones. Las partes integradas de GlyphexOS no se pueden quitar, por lo que no se pueden eliminar."
+msgstr "Las aplicaciones en sí. Las partes integradas de GlyphexOS no se pueden eliminar."
 
 msgid "What apps keep: chat history, offline pages, settings. Clearing it resets the app."
-msgstr "Qué guardan las aplicaciones: historial de chat, páginas sin conexión, ajustes. Al borrarlo."
+msgstr "Lo que guardan las aplicaciones: historial de chats, páginas sin conexión, ajustes. Borrarlo restablece la aplicación."
 
 msgid "Dictionaries you added, and the built-in English one."
 msgstr "Los diccionarios que hayas añadido, y el de inglés incorporado, y el de español."
@@ -1611,19 +1611,19 @@ msgid "Fonts you added for reading."
 msgstr "Fuentes que ha añadido para la lectura."
 
 msgid "Your reading sessions (calendar, streaks, time read). How long they are kept is a setting below."
-msgstr "Sus sesiones de lectura (calendario, rachas, tiempo leído). El tiempo que se mantienen es una configuración a continuación."
+msgstr "Sus sesiones de lectura (calendario, rachas, tiempo leído). Cuánto tiempo se conservan se ajusta más abajo."
 
 msgid "Book covers, web pages and other files apps can make again. Safe to clear at any time."
-msgstr "Las aplicaciones pueden crear de nuevo portadas de libros, páginas web y otros archivos. Puedes borrarlo en cualquier momento."
+msgstr "Portadas, páginas web y otros archivos que las aplicaciones pueden volver a crear. Se puede borrar sin riesgo en cualquier momento."
 
 msgid "What the system writes about itself, to find problems. Limited by the log settings."
-msgstr "Lo que el sistema escribe sobre sí mismo, para encontrar problemas. Limitado por la configuración del registro."
+msgstr "Lo que el sistema escribe sobre sí mismo para encontrar problemas. Limitado por los ajustes del registro."
 
 msgid "A downloaded GlyphexOS update. Deleted after it is installed; it is downloaded again if needed."
-msgstr "Una actualización de GlyphexOS descargada. Se elimina después de su instalación; se descarga nuevamente si es necesario."
+msgstr "Una actualización de GlyphexOS descargada. Se elimina tras instalarla; se vuelve a descargar si hace falta."
 
 msgid "GlyphexOS itself: programs, fonts, the built-in packages. Needed to start."
-msgstr "GlyphexOS en sí: programas, fuentes, los paquetes incorporados. Necesitaba empezar."
+msgstr "El propio GlyphexOS: programas, fuentes, los paquetes integrados. Necesario para arrancar."
 
 msgid "The home folders of the other people using this reader."
 msgstr "Las carpetas de inicio de las otras personas que usan este lector."
@@ -1674,7 +1674,7 @@ msgid "Clear the data of %s?"
 msgstr "¿Quieres borrar los datos de %s?"
 
 msgid "%s starts like new: its settings, history and sign-ins are deleted (%s). Your books and files elsewhere are not touched."
-msgstr "%s se inicia como nuevo: su configuración, historial y inicios de sesión se eliminan (%s). Sus libros y archivos en otros lugares no se tocan, sino que permanecen intactos."
+msgstr "%s empieza como nueva: se eliminan sus ajustes, historial e inicios de sesión (%s). Sus libros y archivos en otros lugares no se tocan."
 
 msgid "Clear data"
 msgstr "Borrar los datos"
@@ -1695,7 +1695,7 @@ msgid "Nothing to clean up"
 msgstr "Nada que limpiar"
 
 msgid "It is deleted from the card (%s) and cannot be brought back."
-msgstr "Se ha eliminado de la tarjeta (%s) y no se puede recuperar."
+msgstr "Se elimina de la tarjeta (%s) y no se puede recuperar."
 
 msgid "Could not delete it"
 msgstr "No se pudo eliminar"
@@ -1713,7 +1713,7 @@ msgid "Delete old logs?"
 msgstr "¿Borrar registros antiguos?"
 
 msgid "The log of this start is kept. Logs help find problems if something goes wrong."
-msgstr "El registro de este inicio se mantiene y se puede consultar en el sitio web de la empresa Los registros ayudan a encontrar problemas en caso de que algo salga mal."
+msgstr "Se conserva el registro de este arranque. Los registros ayudan a encontrar problemas si algo sale mal."
 
 msgid "Apply limits now"
 msgstr "Aplicar los límites ahora"
@@ -1728,7 +1728,7 @@ msgid "Delete all reading statistics?"
 msgstr "¿Quieres borrar todas las estadísticas de lectura?"
 
 msgid "The reading calendar, streaks and time read start from zero. Books keep their progress and finished marks. This cannot be undone."
-msgstr "El calendario de lectura, las rayas y el tiempo de lectura comienzan desde cero. Los libros mantienen su progreso y las notas de terminación. Esto no se puede deshacer."
+msgstr "El calendario de lectura, las rachas y el tiempo leído empiezan de cero. Los libros conservan su progreso y sus marcas de terminado. No se puede deshacer."
 
 msgid "Delete the downloaded update"
 msgstr "Elimine la actualización descargada"
@@ -1764,7 +1764,7 @@ msgid "The log of this start is kept."
 msgstr "El registro de este arranque se conserva."
 
 msgid "Measured %d files and folders in %.1f s. Limits for logs and reading statistics are on the Storage page."
-msgstr "Medido %d archivos y carpetas en %.1f s. Los límites para los registros y las estadísticas de lectura se encuentran en la página Almacenamiento."
+msgstr "Se midieron %d archivos y carpetas en %.1f s. Los límites de los registros y de las estadísticas de lectura están en la página Almacenamiento."
 
 msgid "Measure again"
 msgstr "Vuelve a medir"
@@ -1815,7 +1815,7 @@ msgid "Set a lock first"
 msgstr "Primero"
 
 msgid "An encrypted home folder opens with your PIN or password. Set one first, then turn encryption on."
-msgstr "Se abre una carpeta de inicio encriptada con su PIN o contraseña. Establezca uno primero y luego active el cifrado."
+msgstr "Una carpeta personal cifrada se abre con su PIN o su contraseña. Establezca uno primero y luego active el cifrado."
 
 msgid "Not now"
 msgstr "Ahora no"
@@ -1828,15 +1828,15 @@ msgid ""
 "\n"
 "If you forget it, your files are lost: write down the recovery key afterwards. %sIt takes a few minutes for a big library; keep the reader charged."
 msgstr ""
-"Todos los archivos de tu carpeta personal (libros, notas, datos de apps) se cifran con AES-256 en el formato de gocryptfs. Sin tu %s nadie puede leerlos, ni siquiera con la tarjeta en un ordenador. En un ordenador puedes abrirlos con gocryptfs y tu %s.\n"
+"Cada archivo de su carpeta personal (libros, notas, datos de aplicaciones) se cifra con AES-256, en el formato gocryptfs. Sin su bloqueo (%s) nadie puede leerlos, ni siquiera con la tarjeta en un ordenador. En un ordenador puede abrirlos con gocryptfs y ese mismo bloqueo (%s).\n"
 "\n"
-"Si se te olvida, pierdes tus archivos: anota después la clave de recuperación. %sTarda unos minutos si la biblioteca es grande; deja el lector enchufado."
+"Si lo olvida, sus archivos se pierden: anote después la clave de recuperación. %sLleva unos minutos en una biblioteca grande; mantenga el lector cargado."
 
 msgid "A short PIN can be guessed by a computer: use 6 or more digits, or a password. "
-msgstr "Un PIN corto puede ser adivinado por una computadora: use 6 o más dígitos, o una contraseña; un PIN largo puede ser adivinado por una computadora. "
+msgstr "Un PIN corto puede ser adivinado por un ordenador: use 6 o más dígitos, o una contraseña."
 
 msgid "Your files are decrypted and stored as normal files again. It takes a few minutes for a big library."
-msgstr "Sus archivos se descifran y se almacenan como archivos normales de nuevo. Se tarda unos minutos para una biblioteca grande, y unos minutos para una biblioteca pequeña"
+msgstr "Sus archivos se descifran y vuelven a guardarse como archivos normales. Lleva unos minutos en una biblioteca grande."
 
 msgid "Encrypt your home folder?"
 msgstr "¿Cómo cifrar tu carpeta personal?"
@@ -1860,7 +1860,7 @@ msgid ""
 msgstr ""
 "%s\n"
 "\n"
-"Anota y guárdala: con ella tu carpeta personal se abre incluso sin tu %s (en un ordenador: gocryptfs -masterkey=%s-… home/%s.crypt). Cualquier persona que lo tenga puede leer sus archivos, y cualquiera que lo tenga puede leer sus archivos"
+"Anótela y guárdela en un lugar seguro: con ella se abre su carpeta personal incluso sin su bloqueo (%s) (en un ordenador: gocryptfs -masterkey=%s-… home/%s.crypt). Cualquiera que la tenga puede leer sus archivos."
 
 msgid "Name of the new person"
 msgstr "Nombre de la nueva persona"
@@ -1875,7 +1875,7 @@ msgid "%s can use this reader now"
 msgstr "%s puede usar este lector ahora"
 
 msgid "%s has their own home folder (books, apps, notes) in /home/%s. Encryption can be turned on in their settings."
-msgstr "%s tiene su propia carpeta de inicio (libros, aplicaciones, notas) en /home/%s. El cifrado se puede activar en la configuración de los servicios."
+msgstr "%s tiene su propia carpeta personal (libros, aplicaciones, notas) en /home/%s. El cifrado se puede activar en sus ajustes."
 
 msgid "Stay"
 msgstr "Quedarme"
@@ -1953,7 +1953,7 @@ msgid "Deletes their home folder and everything in it"
 msgstr "Elimina su carpeta de inicio y todo lo que contiene, incluyendo el contenido del archivo"
 
 msgid "Their books, notes and app data are deleted from this reader. This cannot be undone."
-msgstr "Sus libros, notas y datos de aplicaciones se eliminan de este lector. Esto no se puede deshacer."
+msgstr "Sus libros, notas y datos de aplicaciones se eliminan de este lector. No se puede deshacer."
 
 msgid "%s · /home/%s"
 msgstr "%s · /home/%s"
@@ -1962,7 +1962,7 @@ msgid "Switch"
 msgstr "Cambiar"
 
 msgid "Only you use this reader. Add people so everyone has their own books, apps, notes and lock."
-msgstr "Solo tú usas este lector. Añade personas para que todos tengan sus propios libros, aplicaciones, notas y bloqueo."
+msgstr "Solo usted usa este lector. Añada personas para que cada una tenga sus propios libros, aplicaciones, notas y bloqueo."
 
 msgid "+ Add a person"
 msgstr "+ Añadir una persona"
@@ -1980,7 +1980,7 @@ msgid "Keep"
 msgstr "Conservar"
 
 msgid "It contains the secret key of your VPN. GlyphexOS has its own copy now."
-msgstr "Contiene la clave secreta de tu VPN. GlyphexOS tiene su propia copia ahora, pero no es necesario que lo descargues."
+msgstr "Contiene la clave secreta de su VPN. GlyphexOS ya tiene su propia copia."
 
 msgid "Paste from the clipboard"
 msgstr "Pegar desde el portapapeles"
@@ -1992,7 +1992,7 @@ msgid "No VPN file found"
 msgstr "No se encontró ningún archivo VPN"
 
 msgid "Download a WireGuard file (.conf) from your VPN provider or server and copy it into the VPN folder of the reader, over USB or Wi-Fi. Or copy its text on your computer with KDE Connect, then come back here."
-msgstr "Descargue un archivo WireGuard (.conf) de su proveedor o servidor VPN y cópielo en la carpeta VPN del lector, a través de USB o Wi-Fi. O copia su texto en tu ordenador con KDE Connect, y luego vuelve aquí."
+msgstr "Descargue un archivo WireGuard (.conf) de su proveedor de VPN o de su servidor y cópielo en la carpeta VPN del lector, por USB o Wi-Fi. O copie su texto en el ordenador con KDE Connect y vuelva aquí."
 
 msgid "Add a VPN"
 msgstr "Añadir una VPN"
@@ -2061,7 +2061,7 @@ msgid "Its secret key is deleted from this reader."
 msgstr "Su clave secreta se borra de este lector."
 
 msgid "GlyphexOS uses WireGuard, which most VPN providers offer (look for “WireGuard” or “router” downloads in your account), or your own server at home."
-msgstr "GlyphexOS utiliza WireGuard, que ofrecen la mayoría de los proveedores VPN (busque las descargas “WireGuard” o “enrutador” en su cuenta), o su propio servidor en casa."
+msgstr "GlyphexOS usa WireGuard, que ofrecen la mayoría de los proveedores de VPN (busque descargas de «WireGuard» o «router» en su cuenta), o su propio servidor en casa."
 
 msgid "+ Add a VPN file"
 msgstr "+ Añadir un archivo VPN"
@@ -2085,7 +2085,7 @@ msgid "Never without the VPN"
 msgstr "Nunca sin la VPN"
 
 msgid "If the VPN is down, these apps get no internet instead of going around it"
-msgstr "Si la VPN está caída, estas aplicaciones no obtienen Internet en lugar de evitarla y, por lo tanto, no pueden conectarse a Internet"
+msgstr "Si la VPN se cae, estas aplicaciones se quedan sin internet en lugar de saltársela"
 
 msgid "Could not connect"
 msgstr "No se pudo conectar"
@@ -2094,10 +2094,10 @@ msgid "The connection could not be started."
 msgstr "No se pudo iniciar la conexión."
 
 msgid "%s networks are not supported yet. GlyphexOS connects to WPA2 networks (the most common kind) and open networks. Many routers can be set to “WPA2/WPA3 mixed” mode."
-msgstr "Las redes %s no son compatibles todavía. GlyphexOS se conecta a redes WPA2 (el tipo más común) y redes abiertas. Muchos routers se pueden configurar en el modo “WPA2/WPA3 mixto”, que es el modo más seguro."
+msgstr "Las redes %s aún no son compatibles. GlyphexOS se conecta a redes WPA2 (el tipo más común) y a redes abiertas. Muchos routers se pueden configurar en modo «WPA2/WPA3 mixto»."
 
 msgid "Enter the password of “%s”. It is saved on this Kobo, so you only type it once."
-msgstr "Introduzca la contraseña de “%s”. Se guarda en este Kobo, así que solo tienes que escribirlo una vez."
+msgstr "Introduzca la contraseña de «%s». Se guarda en este Kobo, así que solo la escribe una vez."
 
 msgid "Wi-Fi passwords have at least 8 characters"
 msgstr "Las contraseñas de Wi-Fi tienen al menos 8 caracteres de longitud"
@@ -2106,7 +2106,7 @@ msgid "Forget “%s”?"
 msgstr "¿Olvidar “%s”?"
 
 msgid "The saved password is deleted and this Kobo stops connecting to it by itself."
-msgstr "La contraseña guardada se elimina y este Kobo deja de conectarse a ella por sí mismo."
+msgstr "Se elimina la contraseña guardada y este Kobo deja de conectarse a esa red por sí solo."
 
 msgid "Forget"
 msgstr "Olvidar"
@@ -2184,7 +2184,7 @@ msgid "No networks found"
 msgstr "No se han encontrado redes"
 
 msgid "Move closer to your router, then tap “Scan again”. Networks on 5 GHz only are not visible to this Kobo."
-msgstr "Acérquese más a su router y, a continuación, pulse “Escanear de nuevo”. Las redes de 5 GHz no son visibles para este Kobo, por lo que no podrás conectarte a ellas."
+msgstr "Acérquese al router y pulse «Buscar otra vez». Las redes solo de 5 GHz no son visibles para este Kobo."
 
 msgid "Scanning…"
 msgstr "Buscando redes…"
@@ -2393,7 +2393,7 @@ msgid "Back to the library"
 msgstr "Volvemos a la biblioteca"
 
 msgid "Lectern is a reading manager: open a book from your library."
-msgstr "Lectern es un gestor de lectura: abre un libro de tu biblioteca, y luego haz clic en el botón \"Abrir."
+msgstr "Lectern es una app de lectura: abra un libro de su biblioteca."
 
 msgid "Opening…"
 msgstr "Abriendo…"
@@ -2411,7 +2411,7 @@ msgid ""
 msgstr ""
 "No hay ningún diccionario instalado.\n"
 "\n"
-"Copie un diccionario StarDict (archivos .ifo, .idx y .dict o .dict.dz) en la carpeta Diccionarios de la tarjeta SD (/home/reader/Dictionaries) a través de USB o FTP. Las imágenes de GlyphexOS incluyen el diccionario inglés WordNet."
+"Copie un diccionario StarDict (archivos .ifo, .idx y .dict o .dict.dz) en la carpeta Dictionaries de la tarjeta SD (/home/reader/Dictionaries) por USB o FTP. Las imágenes de GlyphexOS incluyen el diccionario inglés WordNet."
 
 msgid "Next (%s/%s)"
 msgstr "Siguiente (%s/%s)"
@@ -2518,7 +2518,7 @@ msgid "+ Add note"
 msgstr "+ Añadir nota"
 
 msgid "Nothing saved in this book yet. Hold a word to highlight it, or tap “+ Add note”."
-msgstr "Aún no hay nada guardado en este libro. Mantenga pulsada una palabra para resaltarla, o toque “+ Añadir nota”."
+msgstr "Aún no hay nada guardado en este libro. Mantenga pulsada una palabra para subrayarla, o pulse «+ Añadir nota»."
 
 msgid "Favourite chapter: %s"
 msgstr "Capítulo favorito: %s"
@@ -2545,7 +2545,7 @@ msgid "Status bar at the bottom"
 msgstr "Barra de estado en la parte inferior"
 
 msgid "A thin line under the text of every page. The menu covers it while it is open."
-msgstr "Una línea delgada debajo del texto de cada página. El menú lo cubre mientras está abierto."
+msgstr "Una línea fina bajo el texto de cada página. El menú la tapa mientras está abierto."
 
 msgid "Left"
 msgstr "Izquierda"
@@ -2629,7 +2629,7 @@ msgid "Mark notes in the text"
 msgstr "Marca notas en el texto"
 
 msgid "A small note sign in the margin next to lines that have a note."
-msgstr "Un pequeño signo de nota en el margen junto a las líneas que tienen una nota."
+msgstr "Un pequeño símbolo de nota en el margen junto a las líneas que tienen una nota."
 
 msgid "Comics and PDF"
 msgstr "Cómics y PDF"
@@ -2638,7 +2638,7 @@ msgid "Flash every comic page"
 msgstr "Flash cada página de cómic"
 
 msgid "A full refresh on every page turn: no ghosting in pictures, a little slower."
-msgstr "Una actualización completa en cada página: sin fantasmas en las imágenes, un poco más lento."
+msgstr "Una actualización completa en cada cambio de página: sin imágenes fantasma, un poco más lento."
 
 msgid "Trim white PDF margins"
 msgstr "Recorta los márgenes blancos del PDF"
@@ -2656,10 +2656,10 @@ msgid "The big words on the banner."
 msgstr "Las grandes palabras en la pancarta."
 
 msgid "Smaller words under the message. Leave empty for how long you read."
-msgstr "Palabras más pequeñas debajo del mensaje. Deja en blanco el tiempo que leas."
+msgstr "Palabras más pequeñas bajo el mensaje. Déjelo vacío para mostrar cuánto tiempo ha leído."
 
 msgid "When the time is up, show the banner at the next page turn instead of in the middle of a page."
-msgstr "Cuando el tiempo se agote, muestre el banner en la siguiente vuelta de página en lugar de en el medio de una página."
+msgstr "Al terminar el tiempo, el aviso aparece en el siguiente cambio de página en lugar de a mitad de una página."
 
 msgid "Sleepy cat"
 msgstr "Gato dormido"
@@ -2718,7 +2718,7 @@ msgid "Read for"
 msgstr "Leer durante"
 
 msgid "When the time is up a banner covers the page until you close it. The timer stops when you close the book or the Kobo goes to sleep."
-msgstr "Cuando se agota el tiempo, un banner cubre la página hasta que la cierras. El temporizador se detiene cuando cierras el libro o cuando el Kobo entra en modo de suspensión."
+msgstr "Al terminar el tiempo, un aviso cubre la página hasta que lo cierre. El temporizador se detiene cuando cierra el libro o el Kobo entra en reposo."
 
 msgid "Banner"
 msgstr "Banner"
@@ -2754,7 +2754,7 @@ msgid "How should it charge?"
 msgstr "¿Cómo se debe cargar?"
 
 msgid "A battery that is always charged to the top wears out sooner. If you can plug the reader in now and then, 80 % is the better choice. You can change it any time by tapping the battery at the top of the screen."
-msgstr "Una batería que siempre está cargada hasta el tope se desgasta antes, y es más probable que sea dañada. Si puedes enchufar el lector de vez en cuando, el 80 % es la mejor opción, pero si lo haces de vez en cuando, el 80 % es mejor. Puede cambiarlo en cualquier momento tocando la batería en la parte superior de la pantalla."
+msgstr "Una batería cargada siempre al máximo se desgasta antes. Si puede conectar el lector de vez en cuando, el 80 % es la mejor opción. Puede cambiarlo en cualquier momento pulsando la batería en la parte superior de la pantalla."
 
 msgid "Up to 80 %"
 msgstr "Hasta un 80 %"
@@ -2772,7 +2772,7 @@ msgid "Welcome to GlyphexOS"
 msgstr "Bienvenido a GlyphexOS"
 
 msgid "How bright and how warm should the front light be? Switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
-msgstr "¿Cómo de brillante y cálida debe ser la luz? Apágala si la habitación está iluminada. Puedes cambiarla cuando quieras con el sol de la parte superior."
+msgstr "¿Cuánta luz y de qué calidez quiere en la luz frontal? Apáguela si la habitación está iluminada. Puede cambiarla en cualquier momento con el sol de la parte superior de la pantalla."
 
 msgid "Colour"
 msgstr "Color"
@@ -2787,7 +2787,7 @@ msgid "What is your name?"
 msgstr "¿Cómo te llamas?"
 
 msgid "It is shown on the lock screen and in your settings. Your books, notes and apps are kept in a folder named after you, which you see when you copy books from a computer."
-msgstr "Se muestra en la pantalla de bloqueo y en tu configuración, así como en el menú de inicio. Tus libros, notas y aplicaciones se guardan en una carpeta con tu nombre, que aparece cuando copias libros desde un ordenador."
+msgstr "Se muestra en la pantalla de bloqueo y en sus ajustes. Sus libros, notas y aplicaciones se guardan en una carpeta con su nombre, que ve al copiar libros desde un ordenador."
 
 msgid "Tap to type your name"
 msgstr "Pulsa para escribir tu nombre"
@@ -2814,7 +2814,7 @@ msgid "Lock your reader?"
 msgstr "¿Bloquea su lector?"
 
 msgid "Asked when the reader starts and, if you want, when it wakes up. Each person who uses this reader can have their own."
-msgstr "Pregunta cuando el lector se inicia y, si quieres, cuando se despierta. Cada persona que utiliza este lector puede tener el suyo propio, cada uno con su propia biblioteca."
+msgstr "Se pide al arrancar el lector y, si lo desea, al despertarlo. Cada persona que usa este lector puede tener el suyo."
 
 msgid "Choose a PIN"
 msgstr "Elige un PIN"
@@ -2841,28 +2841,28 @@ msgid "Letters, digits and symbols: the strongest"
 msgstr "Letras, dígitos y símbolos: los más fuertes"
 
 msgid "Your books, notes and app data are encrypted (AES-256, in the open gocryptfs format). Without your %s nobody can read them, not even with the card in a computer. On your own computer you can open them with gocryptfs and the same %s."
-msgstr "Sus libros, notas y datos de aplicaciones están encriptados (AES-256, en el formato abierto gocryptfs). Sin tu %s nadie puede leerlas, ni siquiera con la tarjeta en un ordenador. En su propio ordenador puede abrirlos con gocryptfs y el mismo %s."
+msgstr "Sus libros, notas y datos de aplicaciones están cifrados (AES-256, en el formato abierto gocryptfs). Sin su bloqueo (%s) nadie puede leerlos, ni siquiera con la tarjeta en un ordenador. En su propio ordenador puede abrirlos con gocryptfs y ese mismo bloqueo (%s)."
 
 msgid "Encrypt it"
 msgstr "Cifrarla"
 
 msgid "Recommended with a lock. If you forget the %s, the files are lost: Settings shows a recovery key to write down."
-msgstr "Recomendado con cerradura. Si olvida el %s, los archivos se pierden: Configuración muestra una clave de recuperación para escribir."
+msgstr "Recomendado con un bloqueo. Si olvida el bloqueo (%s), los archivos se pierden: Ajustes muestra una clave de recuperación para anotar."
 
 msgid "Do not encrypt"
 msgstr "No encriptar"
 
 msgid "The lock keeps people out of the reader, but the files on the card stay readable"
-msgstr "El bloqueo mantiene a las personas fuera del lector, pero los archivos de la tarjeta siguen siendo legibles"
+msgstr "El bloqueo impide el acceso al lector, pero los archivos de la tarjeta siguen siendo legibles"
 
 msgid "A short PIN can be guessed by a computer that has the card. Use 6 or more digits, or a password, for strong protection."
-msgstr "Un PIN corto puede ser adivinado por una computadora que tenga la tarjeta, pero no por un ordenador que tenga la tarjeta Utilice 6 o más dígitos, o una contraseña para una protección fuerte."
+msgstr "Un PIN corto puede ser adivinado por un ordenador que tenga la tarjeta. Para una protección sólida, use 6 o más dígitos, o una contraseña."
 
 msgid "Where are you?"
 msgstr "¿Dónde estás?"
 
 msgid "The clock, reading statistics and alarms follow your time zone."
-msgstr "El reloj, las estadísticas de lectura y las alarmas siguen tu zona horaria."
+msgstr "El reloj, las estadísticas de lectura y las alarmas siguen su zona horaria."
 
 msgid "Choose your city"
 msgstr "Elige tu ciudad"
@@ -2886,7 +2886,7 @@ msgid "Update GlyphexOS automatically"
 msgstr "Actualiza GlyphexOS automáticamente"
 
 msgid "Look for new versions and download them; you choose when to install"
-msgstr "Busca nuevas versiones y descárgalas; tú eliges cuándo instalarlas"
+msgstr "Busca nuevas versiones y las descarga; usted decide cuándo instalar"
 
 msgid "Update apps automatically"
 msgstr "Actualiza las aplicaciones automáticamente"
@@ -2898,7 +2898,7 @@ msgid "Connect to Wi-Fi"
 msgstr "Conéctate a una red Wi-Fi"
 
 msgid "Wi-Fi lets you get apps from the App Store and GlyphexOS updates, and some apps need it (Browser, Matrix chat, Downloads). It also lets you copy books from a computer over FTP. You can skip this and connect later in Settings > Wi-Fi & FTP; Wi-Fi off saves battery."
-msgstr "Wi-Fi le permite obtener aplicaciones de la App Store y actualizaciones de GlyphexOS, y algunas aplicaciones lo necesitan (Navegador, Matrix chat, Descargas). También permite copiar libros desde un ordenador a través de FTP. Puede omitir este paso y conectarse más tarde en Configuración > Wi-Fi y FTP; desactivar Wi-Fi ahorra batería."
+msgstr "El Wi-Fi permite obtener aplicaciones de la App Store y actualizaciones de GlyphexOS, y algunas aplicaciones lo necesitan (Navegador, chat Matrix, Descargas). También permite copiar libros desde un ordenador por FTP. Puede omitir este paso y conectarse más tarde en Ajustes > Wi-Fi y FTP; con el Wi-Fi desactivado se ahorra batería."
 
 msgid "Open network"
 msgstr "Red abierta"
@@ -2913,7 +2913,7 @@ msgid "When you put it down"
 msgstr "Cuando lo dejas"
 
 msgid "The reader sleeps by itself when you stop using it, and wakes with the power button. Sleeping uses almost no battery."
-msgstr "El lector entra en reposo solo cuando dejas de usarlo y se despierta con el botón de encendido. En reposo casi no gasta batería."
+msgstr "El lector entra en reposo solo cuando deja de usarlo y se despierta con el botón de encendido. En reposo casi no consume batería."
 
 msgid "5 minutes"
 msgstr "5 minutos"
@@ -2946,13 +2946,13 @@ msgid "Files and updates"
 msgstr "Archivos y actualizaciones"
 
 msgid "With Wi-Fi on, a computer in your network can copy books to the reader and back (FTP), and the GlyphexOS desktop program can set it up. You can change all of this later in Settings."
-msgstr "Con el Wi-Fi encendido, un ordenador de tu red puede copiar libros al lector y de vuelta (FTP), y el programa de escritorio de GlyphexOS puede configurarlo. Puedes cambiar todo esto más tarde en Ajustes."
+msgstr "Con el Wi-Fi activado, un ordenador de su red puede copiar libros al lector y viceversa (FTP), y el programa de escritorio de GlyphexOS puede configurarlo. Puede cambiar todo esto más tarde en Ajustes."
 
 msgid "Files over Wi-Fi (FTP)"
 msgstr "Archivos por Wi-Fi (FTP)"
 
 msgid "On while Wi-Fi is on; the address is in Settings > Wi-Fi & FTP"
-msgstr "Encendido mientras el Wi-Fi lo está; la dirección está en Ajustes > Wi-Fi y FTP"
+msgstr "Activado mientras el Wi-Fi lo esté; la dirección está en Ajustes > Wi-Fi y FTP"
 
 msgid "FTP password"
 msgstr "Contraseña FTP"
@@ -2967,7 +2967,7 @@ msgid "Ask before sharing over USB"
 msgstr "Preguntar antes de compartir por USB"
 
 msgid "When a computer is plugged in. Off: the card is shared at once"
-msgstr "Al conectar un ordenador. Desactivado: la tarjeta se comparte al momento"
+msgstr "Cuando se conecta un ordenador. Desactivado: la tarjeta se comparte enseguida"
 
 msgid "Also looks when the reader wakes up"
 msgstr "También busca cuando el lector se despierta"
@@ -3016,9 +3016,9 @@ msgid ""
 "\n"
 "Press the power button briefly to let the reader sleep; hold it to switch it off."
 msgstr ""
-"Copia libros en la carpeta Libros desde un ordenador (cable USB o FTP), o abre el App Store para buscar aplicaciones como el Navegador, un diccionario, juegos o Tapa dura.\n"
+"Copie libros en la carpeta Books desde un ordenador (cable USB o FTP), o abra la App Store para conseguir aplicaciones como el Navegador, un diccionario, juegos o Hardcover.\n"
 "\n"
-"Pulse brevemente el botón de encendido para que el lector se ponga en reposo; manténgalo pulsado para apagarlo."
+"Pulse brevemente el botón de encendido para que el lector entre en reposo; manténgalo pulsado para apagarlo."
 
 msgid "Could not finish"
 msgstr "No se pudo terminar"
@@ -3059,7 +3059,7 @@ msgid "Install from “%s”?"
 msgstr "¿Instalar desde “%s”?"
 
 msgid "%s comes from a source you added (%s), not from GlyphexOS. Apps run with the same rights as the built-in ones: only install apps from people you trust."
-msgstr "%s proviene de una fuente que añadiste (%s), no de GlyphexOS. Las aplicaciones se ejecutan con los mismos derechos que las integradas: solo instala aplicaciones de personas en las que confíes."
+msgstr "%s procede de una fuente que usted añadió (%s), no de GlyphexOS. Las aplicaciones se ejecutan con los mismos derechos que las integradas: instale solo aplicaciones de personas de confianza."
 
 msgid "Install"
 msgstr "Instalar"
@@ -3068,7 +3068,7 @@ msgid "Connect to Wi-Fi first"
 msgstr "Primero conéctate a Wi-Fi"
 
 msgid "This version of %s needs GlyphexOS %s or newer. Update GlyphexOS first (Settings > Updates)."
-msgstr "Esta versión de %s necesita GlyphexOS %s o posterior. Actualice GlyphexOS primero (Ajustes > Actualizaciones)."
+msgstr "Esta versión de %s necesita GlyphexOS %s o posterior. Actualice primero GlyphexOS (Ajustes > Actualizaciones)."
 
 msgid "with API level %s"
 msgstr "con nivel de API %s"
@@ -3118,13 +3118,13 @@ msgid "Apps are being installed"
 msgstr "Se están instalando apps"
 
 msgid "Too many apps run in the background for the App Store to go on there. Closing it now stops the installation."
-msgstr "Hay demasiadas apps en segundo plano para que la App Store siga ahí. Si la cierras ahora, la instalación se detiene."
+msgstr "Hay demasiadas aplicaciones en segundo plano para que la App Store pueda continuar. Si la cierra ahora, se detiene la instalación."
 
 msgid "Stop and close"
 msgstr "Detener y cerrar"
 
 msgid "The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you install it again, or delete it too."
-msgstr "La aplicación se ha eliminado de este Kobo. Puedes conservar sus datos (descargas, ajustes, chats) en caso de que la vuelvas a instalar, o eliminarla también."
+msgstr "La aplicación se elimina de este Kobo. Puede conservar sus datos (descargas, ajustes, chats) por si la vuelve a instalar, o eliminarlos también."
 
 msgid "Remove app"
 msgstr "Eliminar la aplicación"
@@ -3154,7 +3154,7 @@ msgid "Uses"
 msgstr "Usa"
 
 msgid "Part of GlyphexOS: it is updated with the system and cannot be removed."
-msgstr "Parte de GlyphexOS: se actualiza con el sistema y no puede eliminarse; forma parte del sistema operativo de la computadora."
+msgstr "Parte de GlyphexOS: se actualiza con el sistema y no se puede eliminar."
 
 msgid "Get  ·  %s"
 msgstr "Obtener  ·  %s"
@@ -3217,7 +3217,7 @@ msgid "Add a source"
 msgstr "Añadir una fuente"
 
 msgid "The address of an app repository (the folder with its index.ini), or a GitHub repository as owner/name."
-msgstr "La dirección de un repositorio de aplicaciones (la carpeta con su index.ini), o un repositorio de GitHub como propietario/nombre."
+msgstr "La dirección de un repositorio de aplicaciones (la carpeta con su index.ini), o de un repositorio de GitHub como propietario/nombre."
 
 msgid "Sources must use https://"
 msgstr "Las fuentes deben usar https://"
@@ -3238,7 +3238,7 @@ msgid "No apps found"
 msgstr "No se han encontrado aplicaciones"
 
 msgid "%sindex.ini has no apps in the GlyphexOS format (docs/sdk/app-repositories.md)."
-msgstr "%sindex.ini no tiene aplicaciones en el formato GlyphexOS (docs/sdk/app-repositories.md)."
+msgstr "%sindex.ini no contiene aplicaciones en el formato de GlyphexOS (docs/sdk/app-repositories.md)."
 
 msgid "Add “%s”?"
 msgstr "¿Agregar “%s”?"
@@ -3250,7 +3250,7 @@ msgid ""
 msgstr ""
 "%s. %s\n"
 "\n"
-"Las aplicaciones de las fuentes añadidas no son comprobadas por GlyphexOS.Añada solo las fuentes en las que confíe.Añada solo las fuentes en las que confíe."
+"GlyphexOS no comprueba las aplicaciones de las fuentes añadidas. Añada solo fuentes de confianza."
 
 msgid "“%s” added"
 msgstr "Se ha añadido “%s”"
@@ -3797,7 +3797,7 @@ msgid "%s to go in %s: one book every %.1f days."
 msgstr "%s para ir en %s: un libro cada %.1f días."
 
 msgid "A book takes you about %s, so that is %s a day. Over the last 30 days you read %s a day%s"
-msgstr "Un libro te lleva alrededor de %s, por lo que es %s al día. En los últimos 30 días has leído %s al día%s"
+msgstr "Un libro le lleva unos %s, es decir, %s al día. En los últimos 30 días leyó %s al día%s"
 
 msgid " - enough."
 msgstr ": suficiente."
@@ -3950,9 +3950,9 @@ msgid ""
 "\n"
 "Resetting it starts it like new. Its data (downloads, settings) is moved aside, not deleted."
 msgstr ""
-"%s dejó de funcionar las últimas %s veces que se utilizó%s\n"
+"%s dejó de funcionar las últimas %s veces que se usó%s\n"
 "\n"
-"Al restablecerlo, se inicia como nuevo. Sus datos (descargas, ajustes) se mueven a un lado, no se eliminan."
+"Restablecerla la deja como nueva. Sus datos (descargas, ajustes) se apartan, no se eliminan."
 
 msgid "Open anyway"
 msgstr "Abrir de todos modos"
@@ -4297,7 +4297,7 @@ msgid "%s pictures"
 msgstr "%s imágenes"
 
 msgid "No pictures yet. Copy pictures (PNG or JPEG) into the Pictures folder over USB, FTP or KDE Connect, then come back here."
-msgstr "Todavía no hay fotos. Copie las imágenes (PNG o JPEG) en la carpeta Imágenes a través de USB, FTP o KDE Connect y vuelva aquí."
+msgstr "Aún no hay imágenes. Copie imágenes (PNG o JPEG) en la carpeta Pictures por USB, FTP o KDE Connect y vuelva aquí."
 
 msgid "space"
 msgstr "espacio"
@@ -4321,7 +4321,7 @@ msgid "Paste"
 msgstr "Pegar"
 
 msgid "Nothing copied yet. Copy text in an app, or from a computer with the KDE Connect app."
-msgstr "Todavía no se ha copiado nada. Copiar texto en una aplicación, o desde un ordenador con la aplicación KDE Connect."
+msgstr "Aún no se ha copiado nada. Copie texto en una aplicación, o desde un ordenador con la aplicación KDE Connect."
 
 msgid "This field is full"
 msgstr "Este campo está llenado"
@@ -4381,7 +4381,7 @@ msgid "GlyphexOS %s"
 msgstr "GlyphexOS %s"
 
 msgid "You are on the newest version, updated from %s. Your books, apps, notes and settings were kept."
-msgstr "Está en la versión más reciente, actualizada desde %s. Se conservaron tus libros, apps, notas y ajustes."
+msgstr "Tiene la versión más reciente, actualizada desde %s. Se conservaron sus libros, aplicaciones, notas y ajustes."
 
 msgid "The version on this reader and what changed in it."
 msgstr "La versión en este lector y lo que cambió en ella."
@@ -4432,7 +4432,7 @@ msgid "The VPN could not be started."
 msgstr "La VPN no se pudo iniciar, por lo que no se puede conectar."
 
 msgid "The VPN server does not answer. Check the file, or try another server."
-msgstr "El servidor VPN no responde. Compruebe el archivo, o pruebe con otro servidor."
+msgstr "El servidor VPN no responde. Compruebe el archivo o pruebe con otro servidor."
 
 msgid "Connect to Wi-Fi first."
 msgstr "Primero conéctate a Wi-Fi."
@@ -4459,7 +4459,7 @@ msgid "Front light, screen refresh and orientation"
 msgstr "Luz frontal, actualización de pantalla y orientación"
 
 msgid "Reading manager and how books look: fonts, layout, status bar"
-msgstr "El gestor de lectura y cómo se ven los libros: fuentes, diseño, barra de estado"
+msgstr "App de lectura y aspecto de los libros: fuentes, diseño, barra de estado"
 
 msgid "Wi-Fi & FTP"
 msgstr "Wi-Fi y FTP"
@@ -4492,19 +4492,19 @@ msgid "Users & lock"
 msgstr "Usuarios y bloqueo"
 
 msgid "Who uses this reader, PIN or password, encrypted home folders"
-msgstr "Quién usa este lector, PIN o contraseña, carpetas de inicio cifradas"
+msgstr "Quién usa este lector, PIN o contraseña, carpetas personales cifradas"
 
 msgid "Customize"
 msgstr "Personalizar"
 
 msgid "Top bar, home screen bar, wallpaper, sleep, power-off and lock screens"
-msgstr "Barra superior, barra de la pantalla de inicio, fondo de pantalla, pantallas de reposo, apagado y bloqueo"
+msgstr "Barra superior, barra de inicio, fondo de pantalla, reposo, apagado y pantallas de bloqueo"
 
 msgid "Files & apps"
 msgstr "Archivos y apps"
 
 msgid "File manager, the apps that open each kind of file, notifications"
-msgstr "Administrador de archivos, las apps que abren cada tipo de archivo, notificaciones, etc"
+msgstr "Administrador de archivos, aplicaciones que abren cada tipo de archivo, notificaciones"
 
 msgid "Storage"
 msgstr "Almacenamiento"
@@ -4549,7 +4549,7 @@ msgid "%s. Holds %d %% of what it did when new"
 msgstr "%s. Conserva el %d%% de lo que hacía cuando era nuevo"
 
 msgid "Not known yet: GlyphexOS watches how you use it (%d %% done)"
-msgstr "Todavía no se sabe: GlyphexOS observa cómo lo usas (%d %% hecho)"
+msgstr "Aún se desconoce: GlyphexOS observa cómo lo usa (%d %% completado)"
 
 msgid "About %d h of reading left"
 msgstr "Quedan aproximadamente %d h de lectura"
@@ -4786,7 +4786,7 @@ msgid "Automatic"
 msgstr "Automático"
 
 msgid "The deepest one that works on this reader, tested after every update"
-msgstr "El más profundo que funciona en este lector, probado después de cada actualización"
+msgstr "El más profundo que funciona en este lector, probado tras cada actualización"
 
 msgid "Lighter (STOP: a few days of standby)"
 msgstr "Encendedor (STOP: unos días de espera)"
@@ -4927,22 +4927,22 @@ msgid "Turn the ComfortLight PRO front light on or off."
 msgstr "Enciende o apaga la luz delantera ComfortLight PRO y la luz trasera ComfortLight PRO."
 
 msgid "Front light level. Low values are very dim for reading in the dark."
-msgstr "Nivel de luz delantera. Los valores bajos son muy tenues para leer en la oscuridad, y los valores altos son muy brillantes"
+msgstr "Nivel de la luz frontal. Los valores bajos son muy tenues para leer a oscuras."
 
 msgid "0 % is cool white, 100 % is warm amber light (easier on the eyes at night)."
-msgstr "0 % es blanco frío, 100 % es luz ámbar cálida (más cómoda para los ojos por la noche)."
+msgstr "0 % es blanco frío y 100 % es luz ámbar cálida (más suave para la vista por la noche)."
 
 msgid "Full page refresh"
 msgstr "Refresco completo de la página"
 
 msgid "How often the screen flashes to remove ghosting (Kobo's default is every 6 pages)."
-msgstr "Con qué frecuencia parpadea la pantalla para eliminar el efecto fantasma (el valor predeterminado de Kobo es cada 6 páginas)."
+msgstr "Cada cuánto parpadea la pantalla para eliminar imágenes fantasma (el valor de Kobo es cada 6 páginas)."
 
 msgid "Fast black-and-white updates"
 msgstr "Actualizaciones rápidas en blanco y negro"
 
 msgid "Use the fastest waveforms for pen strokes and button presses."
-msgstr "Utiliza las formas de onda más rápidas para los trazos del lápiz y pulsaciones de botones."
+msgstr "Usa las formas de onda más rápidas para los trazos del lápiz y las pulsaciones de botones."
 
 msgid "Turn the picture upside down."
 msgstr "Gire la imagen al revés."
@@ -4957,10 +4957,10 @@ msgid "Panel power-off delay"
 msgstr "Retraso de apagado del panel"
 
 msgid "How long the display's high-voltage supply stays on after an update."
-msgstr "El tiempo que permanece encendida la fuente de alimentación de alto voltaje de la pantalla después de una actualización."
+msgstr "Cuánto tiempo sigue activa la alimentación de alto voltaje de la pantalla tras una actualización."
 
 msgid "Typeface for book text. Add your own TTF/OTF fonts to the Fonts folder."
-msgstr "Tipo de letra para texto de libro. Añada sus propias fuentes TTF/OTF a la carpeta Fuentes y luego haga clic en Agregar."
+msgstr "Tipo de letra del texto de los libros. Añada sus propias fuentes TTF/OTF a la carpeta Fonts."
 
 msgid "Font size"
 msgstr "Tamaño de letra"
@@ -4990,7 +4990,7 @@ msgid "Break long words at line ends (English)."
 msgstr "Divide las palabras largas al final de la línea (inglés)."
 
 msgid "Use the book's own alignment, indents and spacing. Turn off for plain, uniform text."
-msgstr "Utilice la alineación, sangrías y espaciado propios del libro. Desactiva para un texto uniforme y sin formato."
+msgstr "Usa la alineación, las sangrías y el espaciado del propio libro. Desactívelo para un texto simple y uniforme."
 
 msgid "Page turning"
 msgstr "Pasar página"
@@ -5011,7 +5011,7 @@ msgid "Comic and manga page order"
 msgstr "Orden de páginas de cómics y manga"
 
 msgid "Which way pages turn. Automatic reads manga (marked in the file, or kept in a Manga folder) right to left."
-msgstr "En qué dirección se giran las páginas. Lectura automática de manga (marcado en el archivo o guardado en una carpeta Manga) de derecha a izquierda."
+msgstr "En qué sentido se pasan las páginas. Automático lee el manga (marcado en el archivo, o guardado en una carpeta Manga) de derecha a izquierda."
 
 msgid "Comic page size"
 msgstr "Tamaño de la página del cómic"
@@ -5023,13 +5023,13 @@ msgid "Continue the series"
 msgstr "Continúa la serie"
 
 msgid "At the end of a chapter or book, offer the next one in the series (manga chapters open directly)."
-msgstr "Al final de un capítulo o libro, ofrézcale el siguiente de la serie (los capítulos del manga se abren directamente)."
+msgstr "Al final de un capítulo o libro, ofrece el siguiente de la serie (los capítulos de manga se abren directamente)."
 
 msgid "Reading manager"
 msgstr "App de lectura"
 
 msgid "Opens your books. The settings below belong to it and change when you choose another one."
-msgstr "Abre tus libros. Los ajustes que se muestran a continuación pertenecen a él y cambian cuando elige otro."
+msgstr "Abre sus libros. Los ajustes de abajo le pertenecen y cambian cuando elige otra."
 
 msgid "Reading manager per file type"
 msgstr "Lectura del gestor por tipo de archivo"
@@ -5041,7 +5041,7 @@ msgid "Installed reading managers"
 msgstr "Administradores de lectura instalados"
 
 msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
-msgstr "Toque el icono de Wi-Fi en la barra superior para cambiarlo, manténgalo pulsado para elegir una red. Desactivado ahorra batería."
+msgstr "Pulse el icono de Wi-Fi de la barra superior para activarlo o desactivarlo; manténgalo pulsado para elegir una red. Desactivado ahorra batería."
 
 msgid "Status"
 msgstr "Estado"
@@ -5056,7 +5056,7 @@ msgid "IP address, router, signal, MAC address."
 msgstr "Dirección IP, router, señal, dirección MAC."
 
 msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
-msgstr "Envía todo, o solo las aplicaciones que elijas, a través de una VPN WireGuard."
+msgstr "Envía todo, o solo las aplicaciones que elija, a través de una VPN WireGuard."
 
 msgid "IP address"
 msgstr "Dirección IP"
@@ -5080,7 +5080,7 @@ msgid "FTP server (files over Wi-Fi)"
 msgstr "Servidor FTP (archivos a través de Wi-Fi)"
 
 msgid "Lets a computer on the same network read and change the files on the SD card."
-msgstr "Permite a un ordenador en la misma red leer y cambiar los archivos de la tarjeta SD."
+msgstr "Permite que un ordenador de la misma red lea y modifique los archivos de la tarjeta SD."
 
 msgid "Server status"
 msgstr "Estado del servidor"
@@ -5089,10 +5089,10 @@ msgid "When Wi-Fi turns on or off"
 msgstr "Cuando se enciende o apaga la conexión Wi-Fi"
 
 msgid "What happens to the FTP server when you switch Wi-Fi on or off."
-msgstr "Qué sucede con el servidor FTP cuando se activa o desactiva la conexión Wi-Fi."
+msgstr "Qué ocurre con el servidor FTP al activar o desactivar el Wi-Fi."
 
 msgid "Empty: no password (anyone on your network can connect). Set one on shared networks."
-msgstr "Vacío: sin contraseña (cualquier usuario de la red puede conectarse). Establezca uno en redes compartidas."
+msgstr "Vacío: sin contraseña (cualquiera de su red puede conectarse). Establezca una en redes compartidas."
 
 msgid "Port"
 msgstr "Puerto"
@@ -5107,7 +5107,7 @@ msgid "Ask before connecting"
 msgstr "Preguntar antes de conectar"
 
 msgid "When the cable is plugged into a computer, ask whether to share the SD card. Off: share it automatically every time."
-msgstr "Cuando el cable esté conectado a un ordenador, pregunta si quieres compartir la tarjeta SD. Desactivado: compartir automáticamente cada vez."
+msgstr "Al conectar el cable a un ordenador, pregunta si se comparte la tarjeta SD. Desactivado: se comparte automáticamente cada vez."
 
 msgid "About"
 msgstr "Acerca de"
@@ -5128,28 +5128,28 @@ msgid "How long it lasts"
 msgstr "Cuánto dura"
 
 msgid "What used the battery since it was last charged: each app, the screen, the front light, Wi-Fi, sleep."
-msgstr "Qué ha gastado la batería desde la última carga: cada aplicación, la pantalla, la luz frontal, el Wi-Fi, el reposo."
+msgstr "Qué consumió batería desde la última carga: cada aplicación, la pantalla, la luz frontal, el Wi-Fi, el reposo."
 
 msgid "Apps that are open or work in the background, and system services: see what they use and switch them off."
-msgstr "Aplicaciones abiertas o que trabajan en segundo plano, y servicios del sistema: mira lo que consumen y desactívalos."
+msgstr "Aplicaciones abiertas o que trabajan en segundo plano, y servicios del sistema: vea qué consumen y desactívelos."
 
 msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
-msgstr "Una batería que no está cargada hasta el tope se desgasta más lentamente, y es posible que sea necesario reemplazarla. Cargue al 100 % antes de un viaje."
+msgstr "Una batería que no se carga al máximo se desgasta más despacio. Cargue al 100 % antes de un viaje."
 
 msgid "Go to sleep"
 msgstr "Poner en reposo"
 
 msgid "Sleep after this long without use. Press the power button to wake."
-msgstr "Dormir después de tanto tiempo sin usarlo. Pulse el botón de encendido para activarlo."
+msgstr "Reposo tras este tiempo sin uso. Pulse el botón de encendido para despertar."
 
 msgid "Power off"
 msgstr "Apagar"
 
 msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
-msgstr "Desconecta por completo después de dormir tanto tiempo. El modo de suspensión utiliza muy poca batería, y con una batería casi vacía el lector se apaga por sí solo."
+msgstr "Apagado completo tras dormir este tiempo. El reposo consume muy poca batería, y con la batería casi vacía el lector se apaga solo."
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
-msgstr "Dormir cuando una tapa magnética está cerrada y despertar cuando se abre."
+msgstr "Entra en reposo al cerrar una funda magnética y se despierta al abrirla."
 
 msgid "What the screen shows while sleeping."
 msgstr "Lo que la pantalla muestra mientras duermes."
@@ -5161,25 +5161,25 @@ msgid "Deep sleep"
 msgstr "Reposo profundo"
 
 msgid "While sleeping, stop the processor and keep only the memory alive (weeks of standby). Turn off only if waking up fails."
-msgstr "Mientras duerme, detenga el procesador y mantenga solo la memoria activa (semanas en espera). Apagar solo si no se despierta."
+msgstr "En reposo, detiene el procesador y mantiene solo la memoria activa (semanas en espera). Desactívelo solo si falla el despertar."
 
 msgid "Deep sleep depth"
 msgstr "Nivel del reposo profundo"
 
 msgid "If the reader ever fails to wake, GlyphexOS restarts it by itself and uses a lighter sleep until the next update."
-msgstr "Si el lector no se despierta, GlyphexOS lo reinicia por sí mismo y utiliza un estado de suspensión más ligero hasta la próxima actualización."
+msgstr "Si alguna vez el lector no despierta, GlyphexOS lo reinicia solo y usa un reposo más ligero hasta la siguiente actualización."
 
 msgid "Status LED heartbeat"
 msgstr "Parpadeo del LED de estado"
 
 msgid "Blink the white LED every 3 s while running (diagnostics, costs a little battery)."
-msgstr "Parpadea el led blanco cada 3 s mientras está en funcionamiento (diagnóstico, consume poca batería)."
+msgstr "Parpadea el LED blanco cada 3 s mientras funciona (diagnóstico, consume algo de batería)."
 
 msgid "Language"
 msgstr "Idioma"
 
 msgid "The language of GlyphexOS and of the apps that are translated. The home screen starts again when you change it."
-msgstr "El idioma de GlyphexOS y de las aplicaciones que se traducen, el lenguaje de los usuarios. La pantalla de inicio se vuelve a iniciar cuando la cambias."
+msgstr "El idioma de GlyphexOS y de las aplicaciones traducidas. La pantalla de inicio se reinicia al cambiarlo."
 
 msgid "Current time"
 msgstr "Hora actual"
@@ -5197,7 +5197,7 @@ msgid "Time zone"
 msgstr "Zona horaria"
 
 msgid "Choose your region, then the nearest city. Daylight saving time changes automatically."
-msgstr "Elige tu región, luego la ciudad más cercana y luego el número de teléfono. El horario de verano cambia automáticamente."
+msgstr "Elija su región y luego la ciudad más cercana. El horario de verano cambia automáticamente."
 
 msgid "Day"
 msgstr "Día"
@@ -5212,13 +5212,13 @@ msgid "Home manager"
 msgstr "App de inicio"
 
 msgid "The user interface started at boot (installed in /home/reader/Homes)."
-msgstr "La interfaz de usuario se iniciaba en el arranque (instalada en /home/reader/Homes)."
+msgstr "La interfaz de usuario que arranca al encender (instalada en /home/reader/Homes)."
 
 msgid "Boot menu countdown"
 msgstr "Cuenta atrás del menú de arranque"
 
 msgid "How long the boot menu waits before starting the home manager. Touch the screen while GlyphexOS starts to open it at any time."
-msgstr "Cuánto espera el menú de arranque antes de abrir la pantalla de inicio. Toca la pantalla mientras arranca GlyphexOS para abrirlo en cualquier momento."
+msgstr "Cuánto espera el menú de arranque antes de iniciar la app de inicio. Toque la pantalla mientras arranca GlyphexOS para abrirlo en cualquier momento."
 
 msgid "Calibrate touch screen"
 msgstr "Calibrar la pantalla táctil"
@@ -5230,19 +5230,19 @@ msgid "Open boot menu"
 msgstr "Abre el menú de arranque"
 
 msgid "Leave the home manager: hardware status, choose a home manager."
-msgstr "Sal del administrador de la casa: estado del hardware, elige un administrador de la casa."
+msgstr "Salir de la app de inicio: estado del hardware, elegir una app de inicio."
 
 msgid "File manager"
 msgstr "Administrador de archivos"
 
 msgid "Browses, moves and opens your files, and picks files for other apps (attachments)."
-msgstr "Explora, mueve y abre tus archivos, y elige archivos para otras aplicaciones (archivos adjuntos)."
+msgstr "Explora, mueve y abre sus archivos, y elige archivos para otras aplicaciones (adjuntos)."
 
 msgid "Open text files with"
 msgstr "Abrir archivos de texto con"
 
 msgid "JSON, code, notes, logs and other text. In the file manager, \"Open with\" can remember another app per file type."
-msgstr "JSON, código, notas, registros y otros textos. En el administrador de archivos, \"Abrir con\" puede recordar otra aplicación por tipo de archivo."
+msgstr "JSON, código, notas, registros y otros textos. En el administrador de archivos, «Abrir con» puede recordar otra aplicación por tipo de archivo."
 
 msgid "Default apps"
 msgstr "Aplicaciones predeterminadas"
@@ -5251,7 +5251,7 @@ msgid "Open pictures with"
 msgstr "Abrir imágenes con"
 
 msgid "Messages from apps (downloads finished, chat messages). They appear briefly below the top bar and stay in the list behind the bell. Off: apps cannot send any."
-msgstr "Mensajes de aplicaciones (descargas finalizadas, mensajes de chat). Aparecen brevemente debajo de la barra superior y permanecen en la lista detrás de la campana. Desactivado: las aplicaciones no pueden enviar ninguna."
+msgstr "Mensajes de las aplicaciones (descargas terminadas, mensajes de chat). Aparecen brevemente bajo la barra superior y quedan en la lista tras la campana. Desactivado: las aplicaciones no pueden enviar ninguno."
 
 msgid "Send a test notification"
 msgstr "Enviar una notificación de prueba"
@@ -5260,7 +5260,7 @@ msgid "Shows how notifications look."
 msgstr "Muestra cómo se ven las notificaciones."
 
 msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
-msgstr "Guarda lo que copiaste antes, para volver a pegarlo más tarde (guardado en tu carpeta personal; cifrado si tu carpeta personal está). Desactivado: solo la última cosa que copiaste, y solo hasta que reinicies."
+msgstr "Conserva lo que copió para volver a pegarlo más tarde (se guarda en su carpeta personal; cifrado si esta lo está). Desactivado: solo lo último que copió, y solo hasta reiniciar."
 
 msgid "Clipboard"
 msgstr "Portapapeles"
@@ -5284,7 +5284,7 @@ msgid "Refresh library"
 msgstr "Actualizar la biblioteca"
 
 msgid "Look for books, comics and documents added or removed over FTP, USB or the web browser. This also happens by itself; use it if something is missing."
-msgstr "Busque libros, cómics y documentos añadidos o eliminados a través de FTP, USB o el navegador web. Esto también sucede por sí solo; úselo si falta algo."
+msgstr "Busca libros, cómics y documentos añadidos o eliminados por FTP, USB o el navegador web. También ocurre solo; úselo si falta algo."
 
 msgid "Warn me when the card is almost full"
 msgstr "Avísame cuando la tarjeta esté casi llena"
@@ -5296,19 +5296,19 @@ msgid "Space"
 msgstr "Espacio"
 
 msgid "Book covers, web pages and other files apps can make again. Nothing of yours is deleted."
-msgstr "Las aplicaciones pueden crear de nuevo portadas de libros, páginas web y otros archivos. Nada de lo tuyo se elimina."
+msgstr "Portadas, páginas web y otros archivos que las aplicaciones pueden volver a crear. No se elimina nada suyo."
 
 msgid "What the top bar shows, and in which order: clock, notifications, Wi-Fi, light, battery, you."
-msgstr "Lo que muestra la barra superior, y en qué orden: reloj, notificaciones, Wi-Fi, luz, batería, tú."
+msgstr "Qué muestra la barra superior y en qué orden: reloj, notificaciones, Wi-Fi, luz, batería, usted."
 
 msgid "The bar at the bottom of the home screen: which sections, in which order, and apps of your choice."
-msgstr "La barra en la parte inferior de la pantalla de inicio: qué secciones, en qué orden y las aplicaciones que elijas."
+msgstr "La barra de la parte inferior de la pantalla de inicio: qué secciones, en qué orden y las aplicaciones que elija."
 
 msgid "App folders open as a pop-up"
 msgstr "Las carpetas de aplicaciones se abren como una ventana emergente"
 
 msgid "A card over the Apps page, like on a phone. Off: a folder opens as a page of its own."
-msgstr "Una tarjeta sobre la página de aplicaciones, como en un teléfono. Desactivado: una carpeta se abre como una página propia."
+msgstr "Una tarjeta sobre la página Aplicaciones, como en un teléfono. Desactivado: una carpeta se abre como página propia."
 
 msgid "A picture behind your apps on the home screen."
 msgstr "Una imagen detrás de tus aplicaciones en la pantalla de inicio."
@@ -5344,13 +5344,13 @@ msgid "Lock screen text"
 msgstr "Texto de la pantalla de bloqueo"
 
 msgid "Add people, change your PIN or password, encrypt your home folder, switch user."
-msgstr "Agregar personas, cambiar el PIN o la contraseña, cifrar la carpeta de inicio, cambiar de usuario."
+msgstr "Añadir personas, cambiar su PIN o contraseña, cifrar su carpeta personal, cambiar de usuario."
 
 msgid "Number of notifications on the lock screen"
 msgstr "Número de notificaciones en la pantalla de bloqueo"
 
 msgid "Only how many there are; what they say shows after unlocking."
-msgstr "Solo cuántos hay; lo que dicen se muestra después de desbloquear."
+msgstr "Solo cuántas hay; lo que dicen se muestra tras desbloquear."
 
 msgid "Ask for the PIN or password after sleep"
 msgstr "Pregunte por el PIN o la contraseña después de dormir"
@@ -5371,7 +5371,7 @@ msgid "Ask who is reading at start"
 msgstr "Pregunta al principio quién está leyendo"
 
 msgid "With several users, the reader starts on a screen to choose (users without a lock tap their name)."
-msgstr "Con varios usuarios, el lector comienza en una pantalla para elegir (los usuarios sin un bloqueo tocan su nombre)."
+msgstr "Con varios usuarios, el lector arranca en una pantalla de selección (los usuarios sin bloqueo pulsan su nombre)."
 
 msgid "Logs now"
 msgstr "Registros actuales"
@@ -5383,28 +5383,28 @@ msgid "Keep logs up to"
 msgstr "Mantenga los registros actualizados"
 
 msgid "All logs together. When they grow past this, the oldest are deleted, a little at a time."
-msgstr "Todos los troncos juntos. Cuando crecen más allá de esto, los más viejos se eliminan, un poco a la vez."
+msgstr "Todos los registros juntos. Cuando superan este tamaño, se eliminan los más antiguos, poco a poco."
 
 msgid "Keep the logs of"
 msgstr "Mantenga los registros de"
 
 msgid "Each start of the reader writes a new log. Whichever limit is reached first applies."
-msgstr "Cada inicio del lector escribe un nuevo registro, que se guarda en el disco duro. Se aplicará el límite que se alcance primero."
+msgstr "Cada arranque del lector escribe un registro nuevo. Se aplica el límite que se alcance primero."
 
 msgid "Apply the limits now"
 msgstr "Aplica los límites ahora"
 
 msgid "Otherwise they are applied at every start and every few minutes."
-msgstr "De lo contrario, se aplican en cada arranque y cada pocos minutos."
+msgstr "Si no, se aplican en cada arranque y cada pocos minutos."
 
 msgid "Everything except the log of this start (which is needed if something goes wrong now)."
-msgstr "Todo excepto el registro de este inicio (que es necesario si algo sale mal ahora)."
+msgstr "Todo excepto el registro de este arranque (que hace falta si algo sale mal ahora)."
 
 msgid "Keep reading statistics"
 msgstr "Guardar estadísticas de lectura"
 
 msgid "Reading sessions older than this are removed from the statistics (calendar, streaks, time read). Your books' progress and finished marks are kept either way."
-msgstr "Las sesiones de lectura más antiguas que esta fecha se eliminan de las estadísticas (calendario, series, tiempo leído). El progreso de tus libros y las notas terminadas se mantienen en cualquier caso."
+msgstr "Las sesiones de lectura anteriores a este plazo se quitan de las estadísticas (calendario, rachas, tiempo leído). El progreso y las marcas de terminado de sus libros se conservan en cualquier caso."
 
 msgid "Reading statistics"
 msgstr "Estadísticas de lectura"
@@ -5416,7 +5416,7 @@ msgid "User name"
 msgstr "Nombre de usuario"
 
 msgid "Chosen in the first-start setup: the home folder is /home/<name>."
-msgstr "Seleccionada en la configuración de primer inicio: la carpeta principal es /home/<nombre>."
+msgstr "Elegido en la configuración del primer arranque: la carpeta personal es /home/<nombre>."
 
 msgid "First-start setup done"
 msgstr "Configuración de primer inicio realizada"
@@ -5425,13 +5425,13 @@ msgid "Software update"
 msgstr "Actualización del sistema"
 
 msgid "Check for, download and install a new GlyphexOS (a screen of the system itself)."
-msgstr "Compruebe, descargue e instale un nuevo GlyphexOS (una pantalla del propio sistema) y compruebe si hay actualizaciones disponibles."
+msgstr "Buscar, descargar e instalar un nuevo GlyphexOS (una pantalla del propio sistema)."
 
 msgid "Check now"
 msgstr "Comprobar ahora"
 
 msgid "GlyphexOS, your apps and notices. Switches Wi-Fi on for it if needed."
-msgstr "GlyphexOS, tus aplicaciones y notificaciones. Activa el Wi-Fi para él si es necesario."
+msgstr "GlyphexOS, sus aplicaciones y avisos. Activa el Wi-Fi para ello si hace falta."
 
 msgid "What's new in this version"
 msgstr "Qué hay de nuevo en esta versión"
@@ -5443,7 +5443,7 @@ msgid "Check for updates automatically"
 msgstr "Busca actualizaciones automáticamente"
 
 msgid "A notification tells you when something new is out. GlyphexOS itself is never installed without asking."
-msgstr "Una notificación te informa cuando hay algo nuevo, como un nuevo juego o una nueva aplicación. GlyphexOS en sí nunca se instala sin preguntar, pero puede ser instalado de forma automática."
+msgstr "Una notificación avisa cuando hay algo nuevo. GlyphexOS nunca se instala sin preguntar."
 
 msgid "Automatic checks"
 msgstr "Comprobaciones automáticas"
@@ -5452,13 +5452,13 @@ msgid "How often"
 msgstr "Frecuencia"
 
 msgid "While the reader is in use. A sleeping reader does not check (it stays in deep sleep)."
-msgstr "Mientras el lector está en uso. Un lector dormido no comprueba (se queda en sueño profundo) y no se activa."
+msgstr "Mientras se usa el lector. Un lector en reposo no comprueba (permanece en reposo profundo)."
 
 msgid "Check when the reader wakes up"
 msgstr "Comprueba cuando el lector se despierte"
 
 msgid "If the last check is at least 30 minutes old. Runs in the background while you read."
-msgstr "Si la última comprobación tiene al menos 30 minutos de antigüedad. Se ejecuta en segundo plano mientras usted lee."
+msgstr "Si la última comprobación tiene al menos 30 minutos. Se ejecuta en segundo plano mientras lee."
 
 msgid "When Wi-Fi is off"
 msgstr "Cuando la conexión Wi-Fi está desactivada"
@@ -5467,13 +5467,13 @@ msgid "Needs a saved network. File access (FTP) does not start for a check."
 msgstr "Necesita una red guardada. El acceso a archivos (FTP) no se inicia para una comprobación."
 
 msgid "No automatic checks below this level, unless the reader is charging."
-msgstr "No se realizan comprobaciones automáticas por debajo de este nivel, a menos que el lector esté cargando."
+msgstr "Sin comprobaciones automáticas por debajo de este nivel, salvo que el lector esté cargando."
 
 msgid "Check apps too"
 msgstr "Buscar también apps"
 
 msgid "Apps, home managers and reading managers from the App Store's sources."
-msgstr "Aplicaciones, gestores de hogar y gestores de lectura de las fuentes de la App Store."
+msgstr "Aplicaciones, apps de inicio y apps de lectura de las fuentes de la App Store."
 
 msgid "What happens"
 msgstr "Qué ocurre"
@@ -5491,19 +5491,19 @@ msgid "When several versions behind"
 msgstr "Cuando varias versiones detrás"
 
 msgid "Every GlyphexOS release is complete, so the newest can be installed at once. Where a version in between is needed first, it is installed on the way by itself."
-msgstr "Cada versión de GlyphexOS está completa, por lo que la más reciente se puede instalar de inmediato. Cuando se necesita primero una versión intermedia, ésta se instala en el camino por sí misma."
+msgstr "Cada versión de GlyphexOS es completa, así que la más reciente se puede instalar directamente. Si antes hace falta una versión intermedia, se instala sola por el camino."
 
 msgid "Download new GlyphexOS versions"
 msgstr "Descarga las nuevas versiones de GlyphexOS"
 
 msgid "In the background, verified. You choose when to install (App Store > Updates)."
-msgstr "En el fondo, verificado. Usted elige cuándo instalar (App Store > Actualizaciones)."
+msgstr "En segundo plano, verificadas. Usted elige cuándo instalar (App Store > Actualizaciones)."
 
 msgid "Show what's new after an update"
 msgstr "Mostrar qué hay de nuevo después de una actualización"
 
 msgid "Once, when the home screen appears after GlyphexOS was updated."
-msgstr "Una vez, cuando aparece la pantalla de inicio después de que GlyphexOS se ha actualizado."
+msgstr "Una vez, cuando aparece la pantalla de inicio tras actualizar GlyphexOS."
 
 msgid "Notices"
 msgstr "Avisos"
@@ -5512,7 +5512,7 @@ msgid "Notices from GlyphexOS"
 msgstr "Avisos de GlyphexOS"
 
 msgid "News and warnings about GlyphexOS, for example when a release should be skipped or you should back up first. Important ones also appear on the home screen until you tap OK."
-msgstr "Noticias y advertencias sobre GlyphexOS, por ejemplo cuando una versión debe ser omitido o debe hacer una copia de seguridad primero. Las notificaciones importantes también aparecen en la pantalla de inicio hasta que toca Aceptar."
+msgstr "Noticias y avisos sobre GlyphexOS, por ejemplo cuando conviene omitir una versión o hacer antes una copia de seguridad. Los importantes también aparecen en la pantalla de inicio hasta que pulse Aceptar."
 
 msgid "Build"
 msgstr "Build"
@@ -5569,7 +5569,7 @@ msgid "The update information is incomplete."
 msgstr "La información de actualización está incompleta."
 
 msgid "GlyphexOS %s needs %s or newer first, and the list of versions in between could not be read. Try again later."
-msgstr "GlyphexOS %s necesita primero %s o una versión más reciente, y no se pudo leer la lista de versiones intermedias. Inténtelo de nuevo más tarde."
+msgstr "GlyphexOS %s necesita antes %s o posterior, y no se pudo leer la lista de versiones intermedias. Inténtelo de nuevo más tarde."
 
 msgid "No release has been published yet."
 msgstr "No se ha publicado ningún comunicado todavía."
@@ -5602,7 +5602,7 @@ msgid "GlyphexOS %s is ready to install"
 msgstr "GlyphexOS %s está listo para instalar"
 
 msgid "Tap to install it. It takes a minute and the reader restarts."
-msgstr "Toca para instalarlo. Tarda un minuto y el lector se reinicia, luego de lo cual se puede volver a iniciar."
+msgstr "Pulse para instalarla. Tarda un minuto y el lector se reinicia."
 
 msgid "Download failed: %s"
 msgstr "Error de descarga: %s"
@@ -5620,7 +5620,7 @@ msgid "No update has been downloaded."
 msgstr "No se ha descargado ninguna actualización."
 
 msgid "The battery is at %d%%. Charge it to at least 20%% or connect the cable first."
-msgstr "La batería está al %d%%. Cargue por lo menos hasta el 20%% o conecte primero el cable."
+msgstr "La batería está al %d%%. Cárguela al menos al 20%% o conecte primero el cable."
 
 msgid "Do not switch the reader off."
 msgstr "No apague el lector."
@@ -5659,7 +5659,7 @@ msgid "GlyphexOS was updated to %s"
 msgstr "GlyphexOS se actualizó a %s"
 
 msgid "Your books, apps and settings were kept. Tap to see what is new."
-msgstr "Se conservaron tus libros, apps y ajustes. Toca para ver las novedades."
+msgstr "Se conservaron sus libros, aplicaciones y ajustes. Pulse para ver las novedades."
 
 msgid "never"
 msgstr "nunca"
@@ -5788,7 +5788,7 @@ msgid "%d%%  (%lld of %lld MB)"
 msgstr "%d%%  (%lld de %lld MB)"
 
 msgid "The newest is GlyphexOS %s. It takes %d updates from here; each one is installed by itself, with a restart in between."
-msgstr "El más nuevo es GlyphexOS %s. Se necesitan %d actualizaciones desde aquí; cada una se instala por sí misma, con un reinicio en el medio."
+msgstr "La más reciente es GlyphexOS %s. Desde aquí hacen falta %d actualizaciones; cada una se instala sola, con un reinicio entre ellas."
 
 msgid "IMPORTANT UPDATE"
 msgstr "ACTUALIZACIÓN IMPORTANTE"
@@ -5803,10 +5803,10 @@ msgid "What is new"
 msgstr "Qué hay de nuevo"
 
 msgid "Download: %lld MB. Your books, apps, notes and settings are kept."
-msgstr "Descargar: %lld MB. Se conservan tus libros, apps, notas y ajustes."
+msgstr "Descarga: %lld MB. Se conservan sus libros, aplicaciones, notas y ajustes."
 
 msgid "Installing takes about a minute; every app closes and the reader restarts. A power cut cannot break it: the next start finishes or undoes it."
-msgstr "La instalación tarda aproximadamente un minuto; todas las aplicaciones se cierran y el lector se reinicia. Un corte de energía no puede romperlo: el siguiente inicio lo termina o lo deshace."
+msgstr "La instalación tarda aproximadamente un minuto; se cierran todas las aplicaciones y el lector se reinicia. Un corte de corriente no puede estropearla: el siguiente arranque la termina o la deshace."
 
 msgid "Automatic checks, Wi-Fi and app updates: Settings > Updates"
 msgstr "Comprobaciones automáticas, Wi-Fi y actualizaciones de aplicaciones: Configuración > Actualizaciones"
