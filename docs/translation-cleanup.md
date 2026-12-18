@@ -28,8 +28,8 @@ Script to list them: see "How to continue" below.
 Done (all 22 languages): the 180 long system texts, msgid >= 60 chars, written 2026-12-18
 
 ## Status: apps (GlyphexOS-apps, 144 unique long texts in 26 apps)
-Done and published (apps 1.x.y+1): de fr es it pt
-Todo: ar cs el fa he hi id ja ko nl pl ru sv th tr uk vi zh
+Done and published: de fr es it pt nl pl ru uk cs sv tr
+Todo: ar el fa he hi id ja ko th vi zh
 Method used: the 144 unique long English texts are listed once (number = index), one
 `N<TAB>translation` file per language, mapped to `english<TAB>translation` and filled into
 all 26 app dirs at once with `tools/i18n.py fill <lang> <file> ../GlyphexOS-apps/src/<app> ...`.
