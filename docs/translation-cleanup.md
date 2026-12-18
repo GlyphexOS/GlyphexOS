@@ -25,8 +25,8 @@ Script to list them: see "How to continue" below.
 - `%s` = "PIN" or "password" is a bare noun: write "your lock (%s)"-style so gender never breaks.
 
 ## Status: system catalogue, 180 long texts
-Done: de fr es it pt nl
-Todo: ar cs el fa he hi id ja ko pl ru sv th tr uk vi zh
+Done: de fr es it pt nl pl ru uk cs sv tr id vi
+Todo: ar el fa he hi ja ko th zh
 
 ## Status: apps (GlyphexOS-apps)
 Todo (not started): bible (19 long texts), browser (18), and about 140 more spread over the other apps.
