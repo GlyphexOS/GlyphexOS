@@ -89,7 +89,13 @@ static int dir_iv(struct cfs *c, const char *cdir, uint8_t iv[16])
     snprintf(p, CPATH, "%s/gocryptfs.diriv", cdir);
     int r = lower_read_all(c, p, iv, 16);
     free(p);
-    if (r != 16) { LOGW("no directory IV in %s (%d)", cdir, r); return r < 0 ? r : -EIO; }
+    if (r != 16) {
+        /* -ENOENT: the directory itself does not exist (an app asking whether
+         * a file is there). That is an answer, not a fault: 0.13.1 logged it
+         * 343 times in a row as the Quran started, ~17 ms each on the card. */
+        if (r != -ENOENT) LOGW("no directory IV in %s (%d)", cdir, r);
+        return r < 0 ? r : -EIO;
+    }
     int slot = 0;
     for (int i = 1; i < IVC; i++) if (c->ivc[i].used < c->ivc[slot].used) slot = i;
     free(c->ivc[slot].path);

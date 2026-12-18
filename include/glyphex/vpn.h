@@ -51,5 +51,17 @@ void vpn_set_task_owner(const char *pkg_id);
 const char *vpn_task_owner(void);
 /* A package was opened: with vpn.auto the tunnel is brought up for it. */
 void vpn_app_started(const char *pkg_id);
+/* A package ended: in mode "apps" the tunnel closes a few seconds after the
+ * last chosen app did. */
+void vpn_app_stopped(const char *pkg_id);
+
+/* Who made connections while the tunnel was up: through it, or around it
+ * (mode "apps": every app that is not chosen, and the system). */
+struct vpn_user {
+    char     id[48];            /* package id, or "system" */
+    uint32_t tunnel, direct;    /* connections */
+    uint32_t last_ms;
+};
+int  vpn_users(struct vpn_user *out, int max);
 
 #endif

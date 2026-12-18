@@ -2,6 +2,7 @@
  * GlyphexOS - system updates (include/glyphex/update.h, docs/updates.md).
  */
 #define LOG_TAG "update"
+#include <glyphex/vpn.h>
 #include <glyphex/update.h>
 #include <glyphex/i18n.h>
 #include <glyphex/https.h>
@@ -926,6 +927,7 @@ static int fetch_info(bool by_user)
 static void check_task(void *arg)
 {
     bool by_user = (bool)(uintptr_t)arg;
+    vpn_set_task_owner(NULL);           /* the system's, even when an app asked: never through an app's VPN */
     /* 0.11: "Check now" gets the notification too (automatic checks: once per
      * version, in apply_info). Here and not in apply_info: a download also looks
      * at the release again and must not announce it once more. */
@@ -1219,6 +1221,7 @@ void update_tick(void)
 static void download_task(void *arg)
 {
     (void)arg;
+    vpn_set_task_owner(NULL);
     bool fresh = info_fetched_ms && uptime_ms() - info_fetched_ms < 10u * 60u * 1000u;
     LOGI("download task: GlyphexOS %s, update information %s", info.latest,
          fresh ? "fetched in the last 10 minutes" : "old: fetching it again");

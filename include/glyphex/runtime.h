@@ -16,6 +16,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include <stddef.h>
 #include <glyphex/packages.h>
 #include <glyphex/power.h>
 
@@ -72,6 +73,20 @@ int  runtime_stop_background(const char *id, const char *why, uint32_t timeout_m
 void runtime_packages_changed(void);
 void runtime_packages_changed_later(void);   /* the same from a task of its own */
 void runtime_autostart(void);              /* apps with background = auto (0.9) */
+
+/* What runs (0.14): front first, then the apps behind it, then background apps. */
+enum { RP_FRONT, RP_BEHIND, RP_BACKGROUND };
+struct runtime_proc {
+    char     id[64], name[48];
+    int      where;
+    bool     home, system, autostart;
+    size_t   mem, mem_peak;
+    uint32_t started_ms, events;
+    uint64_t cpu_us;          /* processor time of its main task */
+};
+int  runtime_list(struct runtime_proc *out, int max);
+int  runtime_stop(const char *id, const char *why);
+bool runtime_start_background(const char *id);
 /* Start an app on top of the stack. */
 int  runtime_launch(const char *id, const char *arg, char *err, size_t errlen);
 bool runtime_active(void);                  /* a home manager is running */

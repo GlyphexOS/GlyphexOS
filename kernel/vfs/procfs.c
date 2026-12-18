@@ -17,6 +17,7 @@
 #include <glyphex/soc.h>
 #include <glyphex/imx6sll.h>
 #include <glyphex/powermon.h>
+#include <glyphex/energy.h>
 #include <glyphex/epdc.h>
 #include <glyphex/fb.h>
 
@@ -120,6 +121,8 @@ static int g_power(char *b, size_t n)
     return powermon_format(b, n);
 }
 
+static int g_battery_usage(char *b, size_t n) { return energy_format(b, n); }
+
 static int g_display(char *b, size_t n)
 {
     if (!epdc_ready()) return ksnprintf(b, n, "display not initialised\n");
@@ -142,7 +145,7 @@ static const struct { const char *name; gen_fn fn; } entries[] = {
     { "version", g_version }, { "uptime", g_uptime }, { "meminfo", g_meminfo },
     { "cpuinfo", g_cpuinfo }, { "mounts", g_mounts }, { "interrupts", g_interrupts },
     { "tasks", g_tasks }, { "hw", g_hw }, { "battery", g_battery }, { "cmdline", g_cmdline },
-    { "power", g_power }, { "display", g_display },
+    { "power", g_power }, { "display", g_display }, { "battery_usage", g_battery_usage },
 };
 
 struct pfile { char *data; size_t len; };

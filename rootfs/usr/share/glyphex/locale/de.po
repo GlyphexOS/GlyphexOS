@@ -193,6 +193,243 @@ msgstr "Dieser Ordner ist leer. Halten Sie eine App auf der Apps-Seite gedrückt
 msgid "App list updated"
 msgstr "App-Liste aktualisiert"
 
+msgid "Screen"
+msgstr "Bildschirm"
+
+msgid "Every page turn and drawing on the screen"
+msgstr "Jedes Umblättern und alles, was auf den Bildschirm gezeichnet wird"
+
+msgid "The light, by how bright and how long"
+msgstr "Das Licht: wie hell und wie lange"
+
+msgid "Wi-Fi"
+msgstr "WLAN"
+
+msgid "The Wi-Fi chip while it is on"
+msgstr "Der WLAN-Chip, solange er an ist"
+
+msgid "Processor"
+msgstr "Prozessor"
+
+msgid "Apps and the system working"
+msgstr "Apps und System bei der Arbeit"
+
+msgid "Touch screen"
+msgstr "Touchscreen"
+
+msgid "Status light"
+msgstr "Statuslicht"
+
+msgid "Sleep"
+msgstr "Ruhezustand"
+
+msgid "While the reader sleeps"
+msgstr "Während der Reader schläft"
+
+msgid "Standby base"
+msgstr "Grundverbrauch"
+
+msgid "Memory and chips that are always on"
+msgstr "Speicher und Chips, die immer an sind"
+
+msgid "%.1f Wh"
+msgstr "%.1f Wh"
+
+msgid "%d mWh"
+msgstr "%d mWh"
+
+msgid "%s used, about %d%% of the battery"
+msgstr "%s verbraucht, etwa %d%% des Akkus"
+
+msgid "Counted since %s"
+msgstr "Gezählt seit %s"
+
+msgid "%s in use · %s asleep"
+msgstr "%s in Benutzung · %s im Ruhezustand"
+
+msgid "since it was charged to %d%%"
+msgstr "seit dem Laden auf %d%%"
+
+msgid "24 hours ago"
+msgstr "vor 24 Stunden"
+
+msgid "now"
+msgstr "jetzt"
+
+msgid "gray: front light"
+msgstr "grau: Beleuchtung"
+
+msgid "screen %d%%"
+msgstr "Bildschirm %d%%"
+
+msgid "processor %d%%"
+msgstr "Prozessor %d%%"
+
+msgid "network %d%%"
+msgstr "Netzwerk %d%%"
+
+msgid "%s on screen"
+msgstr "%s auf dem Bildschirm"
+
+msgid "%s of processor time"
+msgstr "%s Prozessorzeit"
+
+msgid "The system itself: drivers, the log, the power monitor"
+msgstr "Das System selbst: Treiber, Protokoll, Energiemonitor"
+
+msgid "Drawing on the screen when no app was in front"
+msgstr "Zeichnen auf dem Bildschirm, als keine App vorne war"
+
+msgid "Update checks, time, KDE Connect and other connections of the system"
+msgstr "Update-Prüfungen, Uhrzeit, KDE Connect und andere Verbindungen des Systems"
+
+msgid "Wi-Fi was on but nothing was sent. Switch it off when you do not need it."
+msgstr "WLAN war an, aber es wurde nichts gesendet. Schalten Sie es aus, wenn Sie es nicht brauchen."
+
+msgid "Lower the light or use it less to save the most"
+msgstr "Weniger Licht oder kürzer: das spart am meisten"
+
+msgid "Memory and chips that are always on while the reader is awake"
+msgstr "Speicher und Chips, die immer an sind, solange der Reader wach ist"
+
+msgid "The touch screen waiting for your finger"
+msgstr "Der Touchscreen wartet auf Ihren Finger"
+
+msgid "Nothing measured yet. Battery usage is counted while the reader runs on its battery, from the moment it was last charged."
+msgstr "Noch nichts gemessen. Der Akkuverbrauch wird gezählt, solange der Reader mit Akku läuft, ab dem letzten Laden."
+
+msgid "Battery usage"
+msgstr "Akkuverbrauch"
+
+msgid "By part of the reader"
+msgstr "Nach Teil des Readers"
+
+msgid "By app and service"
+msgstr "Nach App und Dienst"
+
+msgid "Running in the background"
+msgstr "Läuft im Hintergrund"
+
+msgid "Open now"
+msgstr "Gerade geöffnet"
+
+msgid "Stop %s?"
+msgstr "%s beenden?"
+
+msgid "Stop"
+msgstr "Stopp"
+
+msgid "It closes now. Anything it was doing in the background stops until you open it again."
+msgstr "Die App schließt sich jetzt. Was sie im Hintergrund gemacht hat, ruht, bis Sie sie wieder öffnen."
+
+msgid "Estimated: the measured battery drain is shared out by how long each part was on and how much each app made the processor, the screen and Wi-Fi work. It starts again when the reader is unplugged after charging."
+msgstr "Geschätzt: Der gemessene Akkuverbrauch wird danach verteilt, wie lange jeder Teil an war und wie viel jede App Prozessor, Bildschirm und WLAN arbeiten ließ. Die Zählung beginnt neu, wenn der Reader nach dem Laden abgesteckt wird."
+
+msgid "Start counting again"
+msgstr "Neu zählen"
+
+msgid "Start counting again?"
+msgstr "Neu zählen?"
+
+msgid "Start again"
+msgstr "Neu beginnen"
+
+msgid "Battery usage is cleared and counted from now."
+msgstr "Der Akkuverbrauch wird gelöscht und ab jetzt gezählt."
+
+msgid "Needed for the store, updates, sync and FTP. Off saves the most after the light."
+msgstr "Nötig für Store, Updates, Synchronisierung und FTP. Aus spart nach dem Licht am meisten."
+
+msgid "FTP server"
+msgstr "FTP-Server"
+
+msgid "Lets a computer change your files over Wi-Fi. Only while Wi-Fi is on."
+msgstr "Ein Computer kann Ihre Dateien über WLAN ändern. Nur solange das WLAN an ist."
+
+msgid "Automatic update checks"
+msgstr "Automatische Update-Prüfung"
+
+msgid "Looks for new versions of GlyphexOS and your apps now and then."
+msgstr "Sucht ab und zu nach neuen Versionen von GlyphexOS und Ihren Apps."
+
+msgid "Check for updates on waking"
+msgstr "Beim Aufwachen nach Updates suchen"
+
+msgid "Also looks when the reader wakes up."
+msgstr "Sucht auch, wenn der Reader aufwacht."
+
+msgid "Apps may show messages. Off: no app can wake the screen with one."
+msgstr "Apps dürfen Nachrichten zeigen. Aus: Keine App kann damit den Bildschirm wecken."
+
+msgid "Clipboard history"
+msgstr "Zwischenablage-Verlauf"
+
+msgid "Status light heartbeat"
+msgstr "Blinkendes Statuslicht"
+
+msgid "Blinks the white light every 3 s (diagnostics)."
+msgstr "Das weiße Licht blinkt alle 3 s (Diagnose)."
+
+msgid "Apps running now"
+msgstr "Laufende Apps"
+
+msgid "In front"
+msgstr "Vorne"
+
+msgid "Open behind it"
+msgstr "Dahinter geöffnet"
+
+msgid "In the background"
+msgstr "Im Hintergrund"
+
+msgid "memory %s"
+msgstr "Speicher %s"
+
+msgid "running %s"
+msgstr "läuft seit %s"
+
+msgid "%d%% of the battery use"
+msgstr "%d%% des Akkuverbrauchs"
+
+msgid "%s was stopped"
+msgstr "%s wurde beendet"
+
+msgid "No app is running."
+msgstr "Keine App läuft."
+
+msgid "Start by themselves"
+msgstr "Starten von selbst"
+
+msgid "These apps work in the background from the moment the reader starts (messages, sync, transfers). Off: only while you have them open."
+msgstr "Diese Apps arbeiten ab dem Start des Readers im Hintergrund (Nachrichten, Synchronisierung, Übertragungen). Aus: nur solange Sie sie geöffnet haben."
+
+msgid "Starts with the reader"
+msgstr "Startet mit dem Reader"
+
+msgid "Only when opened"
+msgstr "Nur wenn geöffnet"
+
+msgid "System services"
+msgstr "Systemdienste"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Connected"
+msgstr "Verbunden"
+
+msgid "Connecting…"
+msgstr "Verbinden…"
+
+msgid "Disconnect"
+msgstr "Trennen"
+
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+msgid "Running now"
+msgstr "Läuft gerade"
+
 msgid "Hidden"
 msgstr "Ausgeblendet"
 
@@ -1763,12 +2000,6 @@ msgstr "Fügen Sie ein VPN hinzu"
 msgid "WireGuard files (.conf)"
 msgstr "WireGuard-Dateien (.conf)"
 
-msgid "Connected"
-msgstr "Verbunden"
-
-msgid "Connecting…"
-msgstr "Verbinden…"
-
 msgid "%s  ·  your address there: %s"
 msgstr "%s  ·  Ihre Adresse dort: %s"
 
@@ -1781,11 +2012,17 @@ msgstr "Es verbindet sich mit WLAN"
 msgid "Choose below what should go through it"
 msgstr "Wählen Sie unten aus, was durchgeführt werden soll"
 
-msgid "Disconnect"
-msgstr "Trennen"
-
 msgid "Connect"
 msgstr "Verbinden"
+
+msgid "The system"
+msgstr "Das System"
+
+msgid "Through the VPN now: %s"
+msgstr "Jetzt über das VPN: %s"
+
+msgid "Directly over Wi-Fi: %s"
+msgstr "Direkt über WLAN: %s"
 
 msgid "What goes through the VPN"
 msgstr "Was geht durch das VPN"
@@ -1838,8 +2075,8 @@ msgstr "Wie"
 msgid "Connect by itself"
 msgstr "Automatisch verbinden"
 
-msgid "When a chosen app opens; off again a few minutes after it closes"
-msgstr "Wenn eine ausgewählte App geöffnet wird; ein paar Minuten nach dem Schließen wieder aus"
+msgid "When a chosen app opens; off again when it closes"
+msgstr "Wenn eine gewählte App öffnet; wieder aus, wenn sie schließt"
 
 msgid "As soon as Wi-Fi is there"
 msgstr "Sobald WLAN da ist"
@@ -2672,6 +2909,69 @@ msgstr "Das Passwort von „%s“. Es ist auf diesem Kobo gespeichert."
 msgid "Skip"
 msgstr "Überspringen"
 
+msgid "When you put it down"
+msgstr "Wenn Sie ihn weglegen"
+
+msgid "The reader sleeps by itself when you stop using it, and wakes with the power button. Sleeping uses almost no battery."
+msgstr "Der Reader schläft von selbst ein, wenn Sie ihn nicht mehr benutzen, und wacht mit der Ein-/Aus-Taste auf. Im Ruhezustand braucht er fast keinen Strom."
+
+msgid "5 minutes"
+msgstr "5 Minuten"
+
+msgid "10 minutes"
+msgstr "10 Minuten"
+
+msgid "30 minutes"
+msgstr "30 Minuten"
+
+msgid "then sleep"
+msgstr "dann Ruhezustand"
+
+msgid "Sleep cover"
+msgstr "Schlafhülle"
+
+msgid "Sleep when a magnetic cover is closed, wake when it opens"
+msgstr "Ruhezustand, wenn eine Magnethülle geschlossen wird, aufwachen beim Öffnen"
+
+msgid "The sleep screen shows"
+msgstr "Im Ruhezustand zeigt der Bildschirm"
+
+msgid "The logo"
+msgstr "Das Logo"
+
+msgid "The page"
+msgstr "Die Seite"
+
+msgid "Files and updates"
+msgstr "Dateien und Updates"
+
+msgid "With Wi-Fi on, a computer in your network can copy books to the reader and back (FTP), and the GlyphexOS desktop program can set it up. You can change all of this later in Settings."
+msgstr "Mit WLAN kann ein Computer in Ihrem Netzwerk Bücher auf den Reader kopieren und zurück (FTP), und das GlyphexOS-Desktopprogramm kann ihn einrichten. Alles lässt sich später in den Einstellungen ändern."
+
+msgid "Files over Wi-Fi (FTP)"
+msgstr "Dateien über WLAN (FTP)"
+
+msgid "On while Wi-Fi is on; the address is in Settings > Wi-Fi & FTP"
+msgstr "An, solange das WLAN an ist; die Adresse steht unter Einstellungen > WLAN & FTP"
+
+msgid "FTP password"
+msgstr "FTP-Passwort"
+
+msgid "Set · tap to change it"
+msgstr "Gesetzt · tippen zum Ändern"
+
+msgid "None: anyone in your network can connect · tap to set one"
+msgstr "Keins: Jeder in Ihrem Netzwerk kann sich verbinden · tippen, um eins zu setzen"
+
+msgid "Ask before sharing over USB"
+msgstr "Vor dem Teilen über USB fragen"
+
+msgid "When a computer is plugged in. Off: the card is shared at once"
+msgstr "Wenn ein Computer angeschlossen wird. Aus: Die Karte wird sofort geteilt"
+
+msgid "Also looks when the reader wakes up"
+msgstr "Sucht auch, wenn der Reader aufwacht"
+
 msgid "Name: %s  (folder /home/%s)"
 msgstr "Name: %s  (Ordner /home/%s)"
 
@@ -2695,6 +2995,18 @@ msgstr "verbunden"
 
 msgid "not connected yet"
 msgstr "noch nicht verbunden"
+
+msgid "Files over Wi-Fi: %s"
+msgstr "Dateien über WLAN: %s"
+
+msgid "on, with a password"
+msgstr "an, mit Passwort"
+
+msgid "on, without a password"
+msgstr "an, ohne Passwort"
+
+msgid "off"
+msgstr "aus"
 
 msgid "Ready"
 msgstr "Fertig"
@@ -2802,9 +3114,6 @@ msgstr "Alles fertig"
 msgid "Stop all"
 msgstr "Alle abbrechen"
 
-msgid "Stop"
-msgstr "Stopp"
-
 msgid "Apps are being installed"
 msgstr "Apps werden installiert"
 
@@ -2885,9 +3194,6 @@ msgstr "Schalten Sie aus"
 
 msgid "Turn on"
 msgstr "Schalten Sie es ein"
-
-msgid "Refresh"
-msgstr "Aktualisieren"
 
 msgid "Refreshing…"
 msgstr "Wird aktualisiert…"
@@ -4131,6 +4437,21 @@ msgstr "Der VPN-Server antwortet nicht. Prüfen Sie die Datei oder versuchen Sie
 msgid "Connect to Wi-Fi first."
 msgstr "Stellen Sie zuerst eine Verbindung mit dem WLAN her."
 
+msgid "GlyphexOS (system)"
+msgstr "GlyphexOS (System)"
+
+msgid "Screen (drawing)"
+msgstr "Bildschirm (Zeichnen)"
+
+msgid "Network (system)"
+msgstr "Netzwerk (System)"
+
+msgid "Wi-Fi (staying connected)"
+msgstr "WLAN (verbunden bleiben)"
+
+msgid "Standby base (memory, chips)"
+msgstr "Grundverbrauch (Speicher, Chips)"
+
 msgid "Display & light"
 msgstr "Anzeige & Licht"
 
@@ -4235,6 +4556,18 @@ msgstr "Noch etwa %d h Lesezeit"
 
 msgid "(or %d days if it only sleeps)"
 msgstr "(oder %d Tage, wenn es nur schläft)"
+
+msgid "Nothing measured since the last charge yet"
+msgstr "Seit dem letzten Laden noch nichts gemessen"
+
+msgid "Most: %s (%d %%)"
+msgstr "Am meisten: %s (%d %%)"
+
+msgid "Apps open: %d, in the background: %d"
+msgstr "Offene Apps: %d, davon im Hintergrund: %d"
+
+msgid "Apps open: %d"
+msgstr "Offene Apps: %d"
 
 msgid "daylight saving time"
 msgstr "Sommerzeit"
@@ -4707,9 +5040,6 @@ msgstr "Öffnen Sie einige Dateitypen mit einem anderen Lese-Manager, z."
 msgid "Installed reading managers"
 msgstr "Installierte Lese-Manager"
 
-msgid "Wi-Fi"
-msgstr "WLAN"
-
 msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
 msgstr "Tippen Sie auf das WLAN-Symbol in der oberen Leiste, um es zu wechseln. Aus."
 
@@ -4724,9 +5054,6 @@ msgstr "Verbindungsdetails"
 
 msgid "IP address, router, signal, MAC address."
 msgstr "IP-Adresse, Router, Signal, MAC-Adresse."
-
-msgid "VPN"
-msgstr "VPN"
 
 msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
 msgstr "Senden Sie alles oder nur die Apps Ihrer Wahl über ein WireGuard VPN."
@@ -4751,9 +5078,6 @@ msgstr "Adresse für Ihren Computer"
 
 msgid "FTP server (files over Wi-Fi)"
 msgstr "FTP-Server (Dateien über WLAN)"
-
-msgid "FTP server"
-msgstr "FTP-Server"
 
 msgid "Lets a computer on the same network read and change the files on the SD card."
 msgstr "Ermöglicht einem Computer im selben Netzwerk, die Dateien auf der SD-Karte zu lesen und zu ändern."
@@ -4803,6 +5127,12 @@ msgstr "Ohne VPN keine Verbindung"
 msgid "How long it lasts"
 msgstr "Wie lange es dauert"
 
+msgid "What used the battery since it was last charged: each app, the screen, the front light, Wi-Fi, sleep."
+msgstr "Was seit dem letzten Laden Akku verbraucht hat: jede App, der Bildschirm, die Beleuchtung, WLAN, Ruhezustand."
+
+msgid "Apps that are open or work in the background, and system services: see what they use and switch them off."
+msgstr "Apps, die offen sind oder im Hintergrund arbeiten, und Systemdienste: sehen, was sie verbrauchen, und sie ausschalten."
+
 msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
 msgstr "Eine Batterie, die nicht vollständig aufgeladen ist, verschleißt langsamer, da sie nicht vollständig geladen ist Laden Sie den Akku vor einer Fahrt auf 100 %."
 
@@ -4817,9 +5147,6 @@ msgstr "Ausschalten"
 
 msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
 msgstr "Nach so langer Schlafzeit komplett abschalten. Der Schlafmodus verbraucht sehr wenig Batterie, und bei einer fast leeren Batterie schaltet sich das Lesegerät von selbst aus."
-
-msgid "Sleep cover"
-msgstr "Schlafhülle"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "Schlafmodus, wenn eine Magnetabdeckung geschlossen ist und Weckmodus, wenn sie sich öffnet."
@@ -4931,9 +5258,6 @@ msgstr "Senden Sie eine Testbenachrichtigung"
 
 msgid "Shows how notifications look."
 msgstr "Zeigt, wie Mitteilungen aussehen."
-
-msgid "Clipboard history"
-msgstr "Zwischenablage-Verlauf"
 
 msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
 msgstr "Behalten Sie das, was Sie zuvor kopiert haben, um es später wieder einzufügen (in Ihrem Home-Ordner aufbewahrt; verschlüsselt, wenn Ihr Home-Ordner ist). Aus: nur das letzte, was Sie kopiert haben und nur bis zum Neustart."
@@ -5408,9 +5732,6 @@ msgstr "PIN · verschlüsselt"
 
 msgid "Password · encrypted"
 msgstr "Passwort · verschlüsselt"
-
-msgid "Sleep"
-msgstr "Ruhezustand"
 
 msgid "Too many wrong tries. Try again in %lu %s."
 msgstr "Zu viele falsche Versuche. Versuche es in %lu %s wieder."

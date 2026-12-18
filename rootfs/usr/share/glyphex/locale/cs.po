@@ -195,6 +195,243 @@ msgstr "Tato složka je prázdná. Podržte aplikaci na stránce Aplikace a zvol
 msgid "App list updated"
 msgstr "Seznam aplikací byl aktualizován"
 
+msgid "Screen"
+msgstr "Obrazovka"
+
+msgid "Every page turn and drawing on the screen"
+msgstr "Každé otočení stránky a vše, co se kreslí na obrazovku"
+
+msgid "The light, by how bright and how long"
+msgstr "Světlo: jak silné a jak dlouho"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "The Wi-Fi chip while it is on"
+msgstr "Čip Wi-Fi, dokud je zapnutý"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "Apps and the system working"
+msgstr "Práce aplikací a systému"
+
+msgid "Touch screen"
+msgstr "Dotyková obrazovka"
+
+msgid "Status light"
+msgstr "Stavová kontrolka"
+
+msgid "Sleep"
+msgstr "Spánek"
+
+msgid "While the reader sleeps"
+msgstr "Zatímco čtečka spí"
+
+msgid "Standby base"
+msgstr "Základní spotřeba"
+
+msgid "Memory and chips that are always on"
+msgstr "Paměť a čipy, které jsou stále zapnuté"
+
+msgid "%.1f Wh"
+msgstr "%.1f Wh"
+
+msgid "%d mWh"
+msgstr "%d mWh"
+
+msgid "%s used, about %d%% of the battery"
+msgstr "Spotřebováno %s, asi %d%% baterie"
+
+msgid "Counted since %s"
+msgstr "Počítáno od %s"
+
+msgid "%s in use · %s asleep"
+msgstr "%s používání · %s spánku"
+
+msgid "since it was charged to %d%%"
+msgstr "od nabití na %d%%"
+
+msgid "24 hours ago"
+msgstr "před 24 hodinami"
+
+msgid "now"
+msgstr "teď"
+
+msgid "gray: front light"
+msgstr "šedě: podsvícení"
+
+msgid "screen %d%%"
+msgstr "obrazovka %d%%"
+
+msgid "processor %d%%"
+msgstr "procesor %d%%"
+
+msgid "network %d%%"
+msgstr "síť %d%%"
+
+msgid "%s on screen"
+msgstr "%s na obrazovce"
+
+msgid "%s of processor time"
+msgstr "%s času procesoru"
+
+msgid "The system itself: drivers, the log, the power monitor"
+msgstr "Systém sám: ovladače, záznam, sledování energie"
+
+msgid "Drawing on the screen when no app was in front"
+msgstr "Kreslení na obrazovku, když vpředu nebyla žádná aplikace"
+
+msgid "Update checks, time, KDE Connect and other connections of the system"
+msgstr "Hledání aktualizací, čas, KDE Connect a další připojení systému"
+
+msgid "Wi-Fi was on but nothing was sent. Switch it off when you do not need it."
+msgstr "Wi-Fi bylo zapnuté, ale nic se neposílalo. Vypněte ho, když ho nepotřebujete."
+
+msgid "Lower the light or use it less to save the most"
+msgstr "Nejvíc ušetříte slabším nebo kratším světlem"
+
+msgid "Memory and chips that are always on while the reader is awake"
+msgstr "Paměť a čipy, které jsou stále zapnuté, když je čtečka vzhůru"
+
+msgid "The touch screen waiting for your finger"
+msgstr "Dotyková obrazovka čekající na váš prst"
+
+msgid "Nothing measured yet. Battery usage is counted while the reader runs on its battery, from the moment it was last charged."
+msgstr "Zatím nic nezměřeno. Spotřeba se počítá, když čtečka běží na baterii, od posledního nabití."
+
+msgid "Battery usage"
+msgstr "Spotřeba baterie"
+
+msgid "By part of the reader"
+msgstr "Podle části čtečky"
+
+msgid "By app and service"
+msgstr "Podle aplikace a služby"
+
+msgid "Running in the background"
+msgstr "Běží na pozadí"
+
+msgid "Open now"
+msgstr "Teď otevřená"
+
+msgid "Stop %s?"
+msgstr "Zastavit %s?"
+
+msgid "Stop"
+msgstr "Zastavit"
+
+msgid "It closes now. Anything it was doing in the background stops until you open it again."
+msgstr "Teď se zavře. Co dělala na pozadí, se zastaví, dokud ji znovu neotevřete."
+
+msgid "Estimated: the measured battery drain is shared out by how long each part was on and how much each app made the processor, the screen and Wi-Fi work. It starts again when the reader is unplugged after charging."
+msgstr "Odhad: naměřená spotřeba se rozdělí podle toho, jak dlouho byla která část zapnutá a kolik práce dala která aplikace procesoru, obrazovce a Wi-Fi. Počítání začne znovu, když čtečku po nabití odpojíte."
+
+msgid "Start counting again"
+msgstr "Počítat znovu"
+
+msgid "Start counting again?"
+msgstr "Počítat znovu?"
+
+msgid "Start again"
+msgstr "Začít znovu"
+
+msgid "Battery usage is cleared and counted from now."
+msgstr "Spotřeba baterie se vymaže a počítá se od teď."
+
+msgid "Needed for the store, updates, sync and FTP. Off saves the most after the light."
+msgstr "Potřeba pro obchod, aktualizace, synchronizaci a FTP. Vypnuté ušetří nejvíc hned po světle."
+
+msgid "FTP server"
+msgstr "FTP server"
+
+msgid "Lets a computer change your files over Wi-Fi. Only while Wi-Fi is on."
+msgstr "Umožní počítači měnit vaše soubory přes Wi-Fi. Jen když je Wi-Fi zapnuté."
+
+msgid "Automatic update checks"
+msgstr "Automatické hledání aktualizací"
+
+msgid "Looks for new versions of GlyphexOS and your apps now and then."
+msgstr "Občas hledá nové verze GlyphexOS a vašich aplikací."
+
+msgid "Check for updates on waking"
+msgstr "Hledat aktualizace po probuzení"
+
+msgid "Also looks when the reader wakes up."
+msgstr "Hledá i tehdy, když se čtečka probudí."
+
+msgid "Apps may show messages. Off: no app can wake the screen with one."
+msgstr "Aplikace mohou zobrazovat zprávy. Vypnuto: žádná aplikace jimi nemůže probudit obrazovku."
+
+msgid "Clipboard history"
+msgstr "Historie schránky"
+
+msgid "Status light heartbeat"
+msgstr "Blikání stavové kontrolky"
+
+msgid "Blinks the white light every 3 s (diagnostics)."
+msgstr "Bílá kontrolka bliká každé 3 s (diagnostika)."
+
+msgid "Apps running now"
+msgstr "Spuštěné aplikace"
+
+msgid "In front"
+msgstr "Vpředu"
+
+msgid "Open behind it"
+msgstr "Otevřená za ní"
+
+msgid "In the background"
+msgstr "Na pozadí"
+
+msgid "memory %s"
+msgstr "paměť %s"
+
+msgid "running %s"
+msgstr "běží %s"
+
+msgid "%d%% of the battery use"
+msgstr "%d%% spotřeby baterie"
+
+msgid "%s was stopped"
+msgstr "%s byla zastavena"
+
+msgid "No app is running."
+msgstr "Neběží žádná aplikace."
+
+msgid "Start by themselves"
+msgstr "Spouštějí se samy"
+
+msgid "These apps work in the background from the moment the reader starts (messages, sync, transfers). Off: only while you have them open."
+msgstr "Tyto aplikace pracují na pozadí od spuštění čtečky (zprávy, synchronizace, přenosy). Vypnuto: jen když je máte otevřené."
+
+msgid "Starts with the reader"
+msgstr "Spouští se se čtečkou"
+
+msgid "Only when opened"
+msgstr "Jen při otevření"
+
+msgid "System services"
+msgstr "Systémové služby"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Connected"
+msgstr "Připojeno"
+
+msgid "Connecting…"
+msgstr "Připojování…"
+
+msgid "Disconnect"
+msgstr "Odpojit"
+
+msgid "Refresh"
+msgstr "Obnovit"
+
+msgid "Running now"
+msgstr "Spuštěno"
+
 msgid "Hidden"
 msgstr "Skryté"
 
@@ -1773,12 +2010,6 @@ msgstr "Přidejte VPN"
 msgid "WireGuard files (.conf)"
 msgstr "Soubory WireGuard (.conf)"
 
-msgid "Connected"
-msgstr "Připojeno"
-
-msgid "Connecting…"
-msgstr "Připojování…"
-
 msgid "%s  ·  your address there: %s"
 msgstr "%s  ·  vaše adresa tam: %s"
 
@@ -1791,11 +2022,17 @@ msgstr "Připojuje se k Wi-Fi"
 msgid "Choose below what should go through it"
 msgstr "Níže vyberte, co má jím projít"
 
-msgid "Disconnect"
-msgstr "Odpojit"
-
 msgid "Connect"
 msgstr "Připojit"
+
+msgid "The system"
+msgstr "Systém"
+
+msgid "Through the VPN now: %s"
+msgstr "Teď přes VPN: %s"
+
+msgid "Directly over Wi-Fi: %s"
+msgstr "Přímo přes Wi-Fi: %s"
 
 msgid "What goes through the VPN"
 msgstr "Co prochází VPN"
@@ -1848,8 +2085,8 @@ msgstr "Jak"
 msgid "Connect by itself"
 msgstr "Připojovat automaticky"
 
-msgid "When a chosen app opens; off again a few minutes after it closes"
-msgstr "Při spuštění vybrané aplikace; opět vypnuto několik minut po jejím zavření"
+msgid "When a chosen app opens; off again when it closes"
+msgstr "Když se otevře vybraná aplikace; vypne se, když se zavře"
 
 msgid "As soon as Wi-Fi is there"
 msgstr "Jakmile je k dispozici Wi-Fi"
@@ -2684,6 +2921,69 @@ msgstr "Heslo uživatele „%s“. Je uložena v tomto zařízení Kobo."
 msgid "Skip"
 msgstr "Přeskočit"
 
+msgid "When you put it down"
+msgstr "Když ji odložíte"
+
+msgid "The reader sleeps by itself when you stop using it, and wakes with the power button. Sleeping uses almost no battery."
+msgstr "Čtečka sama usne, když ji přestanete používat, a probudí se vypínačem. Ve spánku spotřebuje skoro nic."
+
+msgid "5 minutes"
+msgstr "5 minut"
+
+msgid "10 minutes"
+msgstr "10 minut"
+
+msgid "30 minutes"
+msgstr "30 minut"
+
+msgid "then sleep"
+msgstr "pak spánek"
+
+msgid "Sleep cover"
+msgstr "Uspávací pouzdro"
+
+msgid "Sleep when a magnetic cover is closed, wake when it opens"
+msgstr "Usnout po zavření magnetického pouzdra, probudit se po otevření"
+
+msgid "The sleep screen shows"
+msgstr "Obrazovka spánku ukazuje"
+
+msgid "The logo"
+msgstr "Logo"
+
+msgid "The page"
+msgstr "Stránku"
+
+msgid "Files and updates"
+msgstr "Soubory a aktualizace"
+
+msgid "With Wi-Fi on, a computer in your network can copy books to the reader and back (FTP), and the GlyphexOS desktop program can set it up. You can change all of this later in Settings."
+msgstr "Se zapnutým Wi-Fi může počítač ve vaší síti kopírovat knihy do čtečky a zpět (FTP) a program GlyphexOS pro počítač ji může nastavit. Vše lze později změnit v Nastavení."
+
+msgid "Files over Wi-Fi (FTP)"
+msgstr "Soubory přes Wi-Fi (FTP)"
+
+msgid "On while Wi-Fi is on; the address is in Settings > Wi-Fi & FTP"
+msgstr "Zapnuto spolu s Wi-Fi; adresa je v Nastavení > Wi-Fi a FTP"
+
+msgid "FTP password"
+msgstr "Heslo FTP"
+
+msgid "Set · tap to change it"
+msgstr "Nastaveno · klepnutím změníte"
+
+msgid "None: anyone in your network can connect · tap to set one"
+msgstr "Žádné: kdokoli ve vaší síti se může připojit · klepnutím nastavíte"
+
+msgid "Ask before sharing over USB"
+msgstr "Ptát se před sdílením přes USB"
+
+msgid "When a computer is plugged in. Off: the card is shared at once"
+msgstr "Po připojení počítače. Vypnuto: karta se sdílí hned"
+
+msgid "Also looks when the reader wakes up"
+msgstr "Hledá i tehdy, když se čtečka probudí"
+
 msgid "Name: %s  (folder /home/%s)"
 msgstr "Název: %s  (složka /home/%s)"
 
@@ -2707,6 +3007,18 @@ msgstr "připojen"
 
 msgid "not connected yet"
 msgstr "zatím nepřipojeno"
+
+msgid "Files over Wi-Fi: %s"
+msgstr "Soubory přes Wi-Fi: %s"
+
+msgid "on, with a password"
+msgstr "zapnuto, s heslem"
+
+msgid "on, without a password"
+msgstr "zapnuto, bez hesla"
+
+msgid "off"
+msgstr "vypnuto"
 
 msgid "Ready"
 msgstr "Hotovo"
@@ -2816,9 +3128,6 @@ msgstr "Hotovo"
 msgid "Stop all"
 msgstr "Zastavit vše"
 
-msgid "Stop"
-msgstr "Zastavit"
-
 msgid "Apps are being installed"
 msgstr "Instalují se aplikace"
 
@@ -2899,9 +3208,6 @@ msgstr "Vypněte"
 
 msgid "Turn on"
 msgstr "Zapněte"
-
-msgid "Refresh"
-msgstr "Obnovit"
 
 msgid "Refreshing…"
 msgstr "Obnovuje se…"
@@ -4157,6 +4463,21 @@ msgstr "Server VPN neodpovídá. Zkontrolujte soubor nebo zkuste jiný server."
 msgid "Connect to Wi-Fi first."
 msgstr "Nejprve se připojte k síti Wi-Fi."
 
+msgid "GlyphexOS (system)"
+msgstr "GlyphexOS (systém)"
+
+msgid "Screen (drawing)"
+msgstr "Obrazovka (kreslení)"
+
+msgid "Network (system)"
+msgstr "Síť (systém)"
+
+msgid "Wi-Fi (staying connected)"
+msgstr "Wi-Fi (zůstat připojeno)"
+
+msgid "Standby base (memory, chips)"
+msgstr "Základní spotřeba (paměť, čipy)"
+
 msgid "Display & light"
 msgstr "Displej a světlo"
 
@@ -4261,6 +4582,18 @@ msgstr "Zbývá zhruba %d h čtení"
 
 msgid "(or %d days if it only sleeps)"
 msgstr "(nebo %d dní, pokud jen spí)"
+
+msgid "Nothing measured since the last charge yet"
+msgstr "Od posledního nabití zatím nic nezměřeno"
+
+msgid "Most: %s (%d %%)"
+msgstr "Nejvíc: %s (%d %%)"
+
+msgid "Apps open: %d, in the background: %d"
+msgstr "Otevřené aplikace: %d, na pozadí: %d"
+
+msgid "Apps open: %d"
+msgstr "Otevřené aplikace: %d"
 
 msgid "daylight saving time"
 msgstr "letní čas"
@@ -4733,9 +5066,6 @@ msgstr "Otevření některých typů souborů s jiným správcem čtení."
 msgid "Installed reading managers"
 msgstr "Nainstalované čtení manažerů"
 
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
-
 msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
 msgstr "Klepnutím na ikonu Wi-Fi v horním panelu ji přepnete, podržením ji vyberete síť. Vypnuto šetří baterii."
 
@@ -4750,9 +5080,6 @@ msgstr "Podrobnosti o připojení"
 
 msgid "IP address, router, signal, MAC address."
 msgstr "IP adresa, router, signál, MAC adresa."
-
-msgid "VPN"
-msgstr "VPN"
 
 msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
 msgstr "Přes WireGuard VPN můžete posílat vše, nebo jen aplikace podle vašeho výběru."
@@ -4777,9 +5104,6 @@ msgstr "Adresa pro váš počítač"
 
 msgid "FTP server (files over Wi-Fi)"
 msgstr "FTP server (soubory přes Wi-Fi)"
-
-msgid "FTP server"
-msgstr "FTP server"
 
 msgid "Lets a computer on the same network read and change the files on the SD card."
 msgstr "Umožňuje počítači ve stejné síti číst a měnit soubory na SD kartě."
@@ -4829,6 +5153,12 @@ msgstr "Bez VPN se nemůžete připojit"
 msgid "How long it lasts"
 msgstr "Jak dlouho vydrží"
 
+msgid "What used the battery since it was last charged: each app, the screen, the front light, Wi-Fi, sleep."
+msgstr "Co od posledního nabití spotřebovalo baterii: každá aplikace, obrazovka, podsvícení, Wi-Fi, spánek."
+
+msgid "Apps that are open or work in the background, and system services: see what they use and switch them off."
+msgstr "Aplikace otevřené nebo pracující na pozadí a systémové služby: podívejte se, co spotřebují, a vypněte je."
+
 msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
 msgstr "Baterie, která není nabitá na maximum, se opotřebovává pomaleji a vybíjí se rychleji. Před cestou nabijte na 100 %."
 
@@ -4843,9 +5173,6 @@ msgstr "Vypnout"
 
 msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
 msgstr "Po tak dlouhém spánku se úplně vypněte. Režim spánku spotřebovává velmi málo baterie a při téměř vybité baterii se čtečka sama vypne."
-
-msgid "Sleep cover"
-msgstr "Uspávací pouzdro"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "Uspí se, když je magnetický kryt zavřený a probudí se, když se otevře."
@@ -4957,9 +5284,6 @@ msgstr "Odeslat zkušební upozornění"
 
 msgid "Shows how notifications look."
 msgstr "Ukáže, jak vypadají oznámení."
-
-msgid "Clipboard history"
-msgstr "Historie schránky"
 
 msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
 msgstr "Ponechte si to, co jste předtím zkopírovali, abyste je mohli později znovu vložit (uloženo ve vaší domovské složce; šifrováno, pokud je vaše domovská složka). Vypnuto: pouze poslední zkopírovaná položka a pouze do restartu počítače."
@@ -5434,9 +5758,6 @@ msgstr "PIN · šifrováno"
 
 msgid "Password · encrypted"
 msgstr "Heslo · šifrováno"
-
-msgid "Sleep"
-msgstr "Spánek"
 
 msgid "Too many wrong tries. Try again in %lu %s."
 msgstr "Příliš mnoho chybných pokusů. Zkuste to znovu za %lu %s."

@@ -195,6 +195,243 @@ msgstr "Эта папка пуста. Подержите приложение н
 msgid "App list updated"
 msgstr "Список приложений обновлен"
 
+msgid "Screen"
+msgstr "Экран"
+
+msgid "Every page turn and drawing on the screen"
+msgstr "Каждый перелистанный лист и всё, что рисуется на экране"
+
+msgid "The light, by how bright and how long"
+msgstr "Свет: насколько ярко и как долго"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "The Wi-Fi chip while it is on"
+msgstr "Чип Wi-Fi, пока он включён"
+
+msgid "Processor"
+msgstr "Процессор"
+
+msgid "Apps and the system working"
+msgstr "Работа приложений и системы"
+
+msgid "Touch screen"
+msgstr "Сенсорный экран"
+
+msgid "Status light"
+msgstr "Индикатор"
+
+msgid "Sleep"
+msgstr "Сон"
+
+msgid "While the reader sleeps"
+msgstr "Пока устройство спит"
+
+msgid "Standby base"
+msgstr "Базовый расход"
+
+msgid "Memory and chips that are always on"
+msgstr "Память и микросхемы, которые всегда включены"
+
+msgid "%.1f Wh"
+msgstr "%.1f Вт·ч"
+
+msgid "%d mWh"
+msgstr "%d мВт·ч"
+
+msgid "%s used, about %d%% of the battery"
+msgstr "Израсходовано %s, около %d%% батареи"
+
+msgid "Counted since %s"
+msgstr "Считается с %s"
+
+msgid "%s in use · %s asleep"
+msgstr "%s работы · %s сна"
+
+msgid "since it was charged to %d%%"
+msgstr "с зарядки до %d%%"
+
+msgid "24 hours ago"
+msgstr "24 часа назад"
+
+msgid "now"
+msgstr "сейчас"
+
+msgid "gray: front light"
+msgstr "серым: подсветка"
+
+msgid "screen %d%%"
+msgstr "экран %d%%"
+
+msgid "processor %d%%"
+msgstr "процессор %d%%"
+
+msgid "network %d%%"
+msgstr "сеть %d%%"
+
+msgid "%s on screen"
+msgstr "%s на экране"
+
+msgid "%s of processor time"
+msgstr "%s процессорного времени"
+
+msgid "The system itself: drivers, the log, the power monitor"
+msgstr "Сама система: драйверы, журнал, монитор питания"
+
+msgid "Drawing on the screen when no app was in front"
+msgstr "Рисование на экране, когда впереди не было приложения"
+
+msgid "Update checks, time, KDE Connect and other connections of the system"
+msgstr "Проверка обновлений, время, KDE Connect и другие подключения системы"
+
+msgid "Wi-Fi was on but nothing was sent. Switch it off when you do not need it."
+msgstr "Wi-Fi был включён, но ничего не передавалось. Выключайте его, когда он не нужен."
+
+msgid "Lower the light or use it less to save the most"
+msgstr "Меньше света или реже — больше всего экономии"
+
+msgid "Memory and chips that are always on while the reader is awake"
+msgstr "Память и микросхемы, которые всегда включены, пока устройство не спит"
+
+msgid "The touch screen waiting for your finger"
+msgstr "Сенсорный экран, который ждёт вашего пальца"
+
+msgid "Nothing measured yet. Battery usage is counted while the reader runs on its battery, from the moment it was last charged."
+msgstr "Пока ничего не измерено. Расход считается, пока устройство работает от батареи, с последней зарядки."
+
+msgid "Battery usage"
+msgstr "Расход батареи"
+
+msgid "By part of the reader"
+msgstr "По частям устройства"
+
+msgid "By app and service"
+msgstr "По приложениям и службам"
+
+msgid "Running in the background"
+msgstr "Работает в фоне"
+
+msgid "Open now"
+msgstr "Открыто сейчас"
+
+msgid "Stop %s?"
+msgstr "Остановить %s?"
+
+msgid "Stop"
+msgstr "Стоп"
+
+msgid "It closes now. Anything it was doing in the background stops until you open it again."
+msgstr "Приложение сейчас закроется. То, что оно делало в фоне, остановится, пока вы не откроете его снова."
+
+msgid "Estimated: the measured battery drain is shared out by how long each part was on and how much each app made the processor, the screen and Wi-Fi work. It starts again when the reader is unplugged after charging."
+msgstr "Оценка: измеренный расход делится по тому, сколько была включена каждая часть и сколько работы каждое приложение дало процессору, экрану и Wi-Fi. Счёт начинается заново, когда устройство отключают от зарядки."
+
+msgid "Start counting again"
+msgstr "Начать подсчёт заново"
+
+msgid "Start counting again?"
+msgstr "Начать подсчёт заново?"
+
+msgid "Start again"
+msgstr "Начать заново"
+
+msgid "Battery usage is cleared and counted from now."
+msgstr "Расход батареи будет обнулён и посчитан с этого момента."
+
+msgid "Needed for the store, updates, sync and FTP. Off saves the most after the light."
+msgstr "Нужен для магазина, обновлений, синхронизации и FTP. Выключенный экономит больше всего после подсветки."
+
+msgid "FTP server"
+msgstr "FTP-сервер"
+
+msgid "Lets a computer change your files over Wi-Fi. Only while Wi-Fi is on."
+msgstr "Позволяет компьютеру менять ваши файлы по Wi-Fi. Только пока Wi-Fi включён."
+
+msgid "Automatic update checks"
+msgstr "Автоматическая проверка обновлений"
+
+msgid "Looks for new versions of GlyphexOS and your apps now and then."
+msgstr "Время от времени ищет новые версии GlyphexOS и ваших приложений."
+
+msgid "Check for updates on waking"
+msgstr "Искать обновления после пробуждения"
+
+msgid "Also looks when the reader wakes up."
+msgstr "Ищет и тогда, когда устройство просыпается."
+
+msgid "Apps may show messages. Off: no app can wake the screen with one."
+msgstr "Приложения могут показывать сообщения. Выкл.: ни одно приложение не сможет ими разбудить экран."
+
+msgid "Clipboard history"
+msgstr "История буфера обмена"
+
+msgid "Status light heartbeat"
+msgstr "Мигание индикатора"
+
+msgid "Blinks the white light every 3 s (diagnostics)."
+msgstr "Белый индикатор мигает каждые 3 с (диагностика)."
+
+msgid "Apps running now"
+msgstr "Запущенные приложения"
+
+msgid "In front"
+msgstr "Впереди"
+
+msgid "Open behind it"
+msgstr "Открыто позади"
+
+msgid "In the background"
+msgstr "В фоне"
+
+msgid "memory %s"
+msgstr "память %s"
+
+msgid "running %s"
+msgstr "работает %s"
+
+msgid "%d%% of the battery use"
+msgstr "%d%% расхода батареи"
+
+msgid "%s was stopped"
+msgstr "%s остановлено"
+
+msgid "No app is running."
+msgstr "Нет запущенных приложений."
+
+msgid "Start by themselves"
+msgstr "Запускаются сами"
+
+msgid "These apps work in the background from the moment the reader starts (messages, sync, transfers). Off: only while you have them open."
+msgstr "Эти приложения работают в фоне с момента запуска устройства (сообщения, синхронизация, передачи). Выкл.: только пока они открыты."
+
+msgid "Starts with the reader"
+msgstr "Запускается с устройством"
+
+msgid "Only when opened"
+msgstr "Только при открытии"
+
+msgid "System services"
+msgstr "Системные службы"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Connected"
+msgstr "Подключено"
+
+msgid "Connecting…"
+msgstr "Подключение…"
+
+msgid "Disconnect"
+msgstr "Отключиться"
+
+msgid "Refresh"
+msgstr "Обновить"
+
+msgid "Running now"
+msgstr "Запущено сейчас"
+
 msgid "Hidden"
 msgstr "Скрыто"
 
@@ -1773,12 +2010,6 @@ msgstr "Добавить VPN"
 msgid "WireGuard files (.conf)"
 msgstr "Файлы WireGuard (.conf)"
 
-msgid "Connected"
-msgstr "Подключено"
-
-msgid "Connecting…"
-msgstr "Подключение…"
-
 msgid "%s  ·  your address there: %s"
 msgstr "%s  ·  ваш адрес там: %s"
 
@@ -1791,11 +2022,17 @@ msgstr "Он подключается к Wi-Fi"
 msgid "Choose below what should go through it"
 msgstr "Выберите ниже, что должно пройти через него"
 
-msgid "Disconnect"
-msgstr "Отключиться"
-
 msgid "Connect"
 msgstr "Подключиться"
+
+msgid "The system"
+msgstr "Система"
+
+msgid "Through the VPN now: %s"
+msgstr "Сейчас через VPN: %s"
+
+msgid "Directly over Wi-Fi: %s"
+msgstr "Напрямую через Wi-Fi: %s"
 
 msgid "What goes through the VPN"
 msgstr "Что проходит через VPN"
@@ -1848,8 +2085,8 @@ msgstr "Как"
 msgid "Connect by itself"
 msgstr "Подключаться автоматически"
 
-msgid "When a chosen app opens; off again a few minutes after it closes"
-msgstr "Когда открывается выбранное приложение; снова выключено через несколько минут после его закрытия"
+msgid "When a chosen app opens; off again when it closes"
+msgstr "Когда открывается выбранное приложение; выключается, когда оно закрывается"
 
 msgid "As soon as Wi-Fi is there"
 msgstr "Как только Wi-Fi будет там"
@@ -2684,6 +2921,69 @@ msgstr "Пароль для «%s». Он сохранен на этом Kobo."
 msgid "Skip"
 msgstr "Пропустить"
 
+msgid "When you put it down"
+msgstr "Когда вы его откладываете"
+
+msgid "The reader sleeps by itself when you stop using it, and wakes with the power button. Sleeping uses almost no battery."
+msgstr "Устройство само засыпает, когда вы перестаёте им пользоваться, и просыпается кнопкой питания. Во сне оно почти не тратит батарею."
+
+msgid "5 minutes"
+msgstr "5 минут"
+
+msgid "10 minutes"
+msgstr "10 минут"
+
+msgid "30 minutes"
+msgstr "30 минут"
+
+msgid "then sleep"
+msgstr "затем сон"
+
+msgid "Sleep cover"
+msgstr "Чехол-крышка"
+
+msgid "Sleep when a magnetic cover is closed, wake when it opens"
+msgstr "Засыпать при закрытии магнитной обложки, просыпаться при открытии"
+
+msgid "The sleep screen shows"
+msgstr "Экран сна показывает"
+
+msgid "The logo"
+msgstr "Логотип"
+
+msgid "The page"
+msgstr "Страницу"
+
+msgid "Files and updates"
+msgstr "Файлы и обновления"
+
+msgid "With Wi-Fi on, a computer in your network can copy books to the reader and back (FTP), and the GlyphexOS desktop program can set it up. You can change all of this later in Settings."
+msgstr "При включённом Wi-Fi компьютер в вашей сети может копировать книги на устройство и обратно (FTP), а программа GlyphexOS для компьютера может его настроить. Всё это можно позже изменить в Настройках."
+
+msgid "Files over Wi-Fi (FTP)"
+msgstr "Файлы по Wi-Fi (FTP)"
+
+msgid "On while Wi-Fi is on; the address is in Settings > Wi-Fi & FTP"
+msgstr "Включён вместе с Wi-Fi; адрес — в Настройки > Wi-Fi и FTP"
+
+msgid "FTP password"
+msgstr "Пароль FTP"
+
+msgid "Set · tap to change it"
+msgstr "Задан · нажмите, чтобы изменить"
+
+msgid "None: anyone in your network can connect · tap to set one"
+msgstr "Нет: подключиться может любой в вашей сети · нажмите, чтобы задать"
+
+msgid "Ask before sharing over USB"
+msgstr "Спрашивать перед доступом по USB"
+
+msgid "When a computer is plugged in. Off: the card is shared at once"
+msgstr "При подключении компьютера. Выкл.: карта сразу становится доступна"
+
+msgid "Also looks when the reader wakes up"
+msgstr "Ищет и тогда, когда устройство просыпается"
+
 msgid "Name: %s  (folder /home/%s)"
 msgstr "Название: %s  (папка /home/%s)"
 
@@ -2707,6 +3007,18 @@ msgstr "подключен"
 
 msgid "not connected yet"
 msgstr "пока нет подключения"
+
+msgid "Files over Wi-Fi: %s"
+msgstr "Файлы по Wi-Fi: %s"
+
+msgid "on, with a password"
+msgstr "вкл., с паролем"
+
+msgid "on, without a password"
+msgstr "вкл., без пароля"
+
+msgid "off"
+msgstr "выкл."
 
 msgid "Ready"
 msgstr "Готово"
@@ -2816,9 +3128,6 @@ msgstr "Все сделано"
 msgid "Stop all"
 msgstr "Остановить всё"
 
-msgid "Stop"
-msgstr "Стоп"
-
 msgid "Apps are being installed"
 msgstr "Идёт установка приложений"
 
@@ -2899,9 +3208,6 @@ msgstr "Выключить"
 
 msgid "Turn on"
 msgstr "Включите"
-
-msgid "Refresh"
-msgstr "Обновить"
 
 msgid "Refreshing…"
 msgstr "Обновление…"
@@ -4157,6 +4463,21 @@ msgstr "VPN-сервер не отвечает. Проверьте файл ил
 msgid "Connect to Wi-Fi first."
 msgstr "Сначала подключитесь к Wi-Fi."
 
+msgid "GlyphexOS (system)"
+msgstr "GlyphexOS (система)"
+
+msgid "Screen (drawing)"
+msgstr "Экран (рисование)"
+
+msgid "Network (system)"
+msgstr "Сеть (система)"
+
+msgid "Wi-Fi (staying connected)"
+msgstr "Wi-Fi (поддержание связи)"
+
+msgid "Standby base (memory, chips)"
+msgstr "Базовый расход (память, микросхемы)"
+
 msgid "Display & light"
 msgstr "Экран и подсветка"
 
@@ -4261,6 +4582,18 @@ msgstr "Осталось около %d ч"
 
 msgid "(or %d days if it only sleeps)"
 msgstr "(или %d дней, если он только спит)"
+
+msgid "Nothing measured since the last charge yet"
+msgstr "С последней зарядки пока ничего не измерено"
+
+msgid "Most: %s (%d %%)"
+msgstr "Больше всего: %s (%d %%)"
+
+msgid "Apps open: %d, in the background: %d"
+msgstr "Открыто приложений: %d, в фоне: %d"
+
+msgid "Apps open: %d"
+msgstr "Открыто приложений: %d"
 
 msgid "daylight saving time"
 msgstr "летнее время"
@@ -4733,9 +5066,6 @@ msgstr "Открывать некоторые виды файлов с друг�
 msgid "Installed reading managers"
 msgstr "Установленные менеджеры чтения"
 
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
-
 msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
 msgstr "Нажмите на значок Wi-Fi в верхней панели, чтобы переключить его, удерживайте его, чтобы выбрать сеть. Выкл."
 
@@ -4750,9 +5080,6 @@ msgstr "Подробности подключения"
 
 msgid "IP address, router, signal, MAC address."
 msgstr "IP-адрес, маршрутизатор, сигнал, MAC-адрес."
-
-msgid "VPN"
-msgstr "VPN"
 
 msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
 msgstr "Отправляйте все или только выбранные вами приложения через WireGuard VPN."
@@ -4777,9 +5104,6 @@ msgstr "Адрес для вашего компьютера"
 
 msgid "FTP server (files over Wi-Fi)"
 msgstr "FTP-сервер (файлы через Wi-Fi)"
-
-msgid "FTP server"
-msgstr "FTP-сервер"
 
 msgid "Lets a computer on the same network read and change the files on the SD card."
 msgstr "Позволяет компьютеру в той же сети читать и изменять файлы на SD-карте."
@@ -4829,6 +5153,12 @@ msgstr "Без VPN подключение невозможно"
 msgid "How long it lasts"
 msgstr "Как долго это длится"
 
+msgid "What used the battery since it was last charged: each app, the screen, the front light, Wi-Fi, sleep."
+msgstr "Что расходовало батарею с последней зарядки: каждое приложение, экран, подсветка, Wi-Fi, сон."
+
+msgid "Apps that are open or work in the background, and system services: see what they use and switch them off."
+msgstr "Открытые и фоновые приложения и системные службы: что они расходуют, и как их выключить."
+
 msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
 msgstr "Аккумулятор, который не заряжен до верхней точки, износится медленнее. Зарядка до 100% перед поездкой."
 
@@ -4843,9 +5173,6 @@ msgstr "Выключить"
 
 msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
 msgstr "Полностью отключитесь после такого длительного сна. В спящем режиме используется очень мало батареи, а при почти разряженном аккумуляторе считыватель выключается сам по себе."
-
-msgid "Sleep cover"
-msgstr "Чехол-крышка"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "Спить, когда магнитная крышка закрыта и просыпается, когда она открывается."
@@ -4957,9 +5284,6 @@ msgstr "Отправить тестовое уведомление"
 
 msgid "Shows how notifications look."
 msgstr "Показывает, как выглядят уведомления."
-
-msgid "Clipboard history"
-msgstr "История буфера обмена"
 
 msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
 msgstr "Сохранить то, что вы скопировали ранее, чтобы вставить его позже (сохраняется в вашей домашней папке; зашифрованное, если ваша домашняя папка). Выкл: только последнее, что вы скопировали, и только до перезапуска."
@@ -5434,9 +5758,6 @@ msgstr "ПИН · зашифрован"
 
 msgid "Password · encrypted"
 msgstr "Пароль · зашифрован"
-
-msgid "Sleep"
-msgstr "Сон"
 
 msgid "Too many wrong tries. Try again in %lu %s."
 msgstr "Слишком много неверных попыток. Повторите через %lu %s."

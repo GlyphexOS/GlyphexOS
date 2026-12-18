@@ -191,6 +191,243 @@ msgstr "โฟลเดอร์นี้ว่างเปล่า ไม่�
 msgid "App list updated"
 msgstr "รายชื่อแอปพลิเคชันปรับปรุงใหม่"
 
+msgid "Screen"
+msgstr "หน้าจอ"
+
+msgid "Every page turn and drawing on the screen"
+msgstr "ทุกการพลิกหน้าและทุกอย่างที่วาดบนหน้าจอ"
+
+msgid "The light, by how bright and how long"
+msgstr "ไฟ: สว่างแค่ไหนและนานเท่าไร"
+
+msgid "Wi-Fi"
+msgstr "ไวไฟ"
+
+msgid "The Wi-Fi chip while it is on"
+msgstr "ชิป Wi-Fi ขณะที่เปิดอยู่"
+
+msgid "Processor"
+msgstr "หน่วยประมวลผล"
+
+msgid "Apps and the system working"
+msgstr "แอปและระบบที่กำลังทำงาน"
+
+msgid "Touch screen"
+msgstr "หน้าจอสัมผัส"
+
+msgid "Status light"
+msgstr "ไฟสถานะ"
+
+msgid "Sleep"
+msgstr "พักเครื่อง"
+
+msgid "While the reader sleeps"
+msgstr "ขณะที่เครื่องอ่านพักเครื่อง"
+
+msgid "Standby base"
+msgstr "การใช้พลังงานพื้นฐาน"
+
+msgid "Memory and chips that are always on"
+msgstr "หน่วยความจำและชิปที่เปิดอยู่ตลอด"
+
+msgid "%.1f Wh"
+msgstr "%.1f Wh"
+
+msgid "%d mWh"
+msgstr "%d mWh"
+
+msgid "%s used, about %d%% of the battery"
+msgstr "ใช้ไป %s ประมาณ %d%% ของแบตเตอรี่"
+
+msgid "Counted since %s"
+msgstr "นับตั้งแต่ %s"
+
+msgid "%s in use · %s asleep"
+msgstr "ใช้งาน %s · พักเครื่อง %s"
+
+msgid "since it was charged to %d%%"
+msgstr "ตั้งแต่ชาร์จถึง %d%%"
+
+msgid "24 hours ago"
+msgstr "24 ชั่วโมงที่แล้ว"
+
+msgid "now"
+msgstr "ตอนนี้"
+
+msgid "gray: front light"
+msgstr "สีเทา: ไฟหน้าจอ"
+
+msgid "screen %d%%"
+msgstr "หน้าจอ %d%%"
+
+msgid "processor %d%%"
+msgstr "หน่วยประมวลผล %d%%"
+
+msgid "network %d%%"
+msgstr "เครือข่าย %d%%"
+
+msgid "%s on screen"
+msgstr "อยู่บนหน้าจอ %s"
+
+msgid "%s of processor time"
+msgstr "เวลาประมวลผล %s"
+
+msgid "The system itself: drivers, the log, the power monitor"
+msgstr "ตัวระบบเอง: ไดรเวอร์ บันทึก ตัวตรวจวัดพลังงาน"
+
+msgid "Drawing on the screen when no app was in front"
+msgstr "การวาดบนหน้าจอตอนที่ไม่มีแอปอยู่ด้านหน้า"
+
+msgid "Update checks, time, KDE Connect and other connections of the system"
+msgstr "การตรวจหาอัปเดต เวลา KDE Connect และการเชื่อมต่ออื่นของระบบ"
+
+msgid "Wi-Fi was on but nothing was sent. Switch it off when you do not need it."
+msgstr "Wi-Fi เปิดอยู่แต่ไม่ได้ส่งอะไรเลย ปิดไว้เมื่อไม่ต้องใช้"
+
+msgid "Lower the light or use it less to save the most"
+msgstr "ลดไฟหรือใช้น้อยลงประหยัดที่สุด"
+
+msgid "Memory and chips that are always on while the reader is awake"
+msgstr "หน่วยความจำและชิปที่เปิดอยู่ตลอดขณะที่เครื่องอ่านตื่นอยู่"
+
+msgid "The touch screen waiting for your finger"
+msgstr "หน้าจอสัมผัสที่รอนิ้วของคุณ"
+
+msgid "Nothing measured yet. Battery usage is counted while the reader runs on its battery, from the moment it was last charged."
+msgstr "ยังไม่ได้วัดอะไร การใช้แบตเตอรี่จะนับขณะที่เครื่องอ่านใช้แบตเตอรี่ นับจากการชาร์จครั้งล่าสุด"
+
+msgid "Battery usage"
+msgstr "การใช้แบตเตอรี่"
+
+msgid "By part of the reader"
+msgstr "ตามส่วนของเครื่องอ่าน"
+
+msgid "By app and service"
+msgstr "ตามแอปและบริการ"
+
+msgid "Running in the background"
+msgstr "ทำงานอยู่เบื้องหลัง"
+
+msgid "Open now"
+msgstr "เปิดอยู่ตอนนี้"
+
+msgid "Stop %s?"
+msgstr "หยุด %s ไหม"
+
+msgid "Stop"
+msgstr "หยุด"
+
+msgid "It closes now. Anything it was doing in the background stops until you open it again."
+msgstr "แอปจะปิดทันที สิ่งที่ทำอยู่เบื้องหลังจะหยุดจนกว่าคุณจะเปิดอีกครั้ง"
+
+msgid "Estimated: the measured battery drain is shared out by how long each part was on and how much each app made the processor, the screen and Wi-Fi work. It starts again when the reader is unplugged after charging."
+msgstr "ค่าประมาณ: การใช้แบตเตอรี่ที่วัดได้จะแบ่งตามเวลาที่แต่ละส่วนเปิดอยู่ และปริมาณงานที่แต่ละแอปให้หน่วยประมวลผล หน้าจอ และ Wi-Fi ทำ การนับจะเริ่มใหม่เมื่อถอดสายหลังชาร์จ"
+
+msgid "Start counting again"
+msgstr "เริ่มนับใหม่"
+
+msgid "Start counting again?"
+msgstr "เริ่มนับใหม่ไหม"
+
+msgid "Start again"
+msgstr "เริ่มใหม่"
+
+msgid "Battery usage is cleared and counted from now."
+msgstr "การใช้แบตเตอรี่จะถูกล้างและนับตั้งแต่ตอนนี้"
+
+msgid "Needed for the store, updates, sync and FTP. Off saves the most after the light."
+msgstr "จำเป็นสำหรับร้านค้า อัปเดต การซิงก์ และ FTP ปิดไว้ประหยัดที่สุดรองจากไฟ"
+
+msgid "FTP server"
+msgstr "เซิร์ฟเวอร์ FTP"
+
+msgid "Lets a computer change your files over Wi-Fi. Only while Wi-Fi is on."
+msgstr "ให้คอมพิวเตอร์แก้ไขไฟล์ของคุณผ่าน Wi-Fi ได้ เฉพาะตอนที่ Wi-Fi เปิดอยู่"
+
+msgid "Automatic update checks"
+msgstr "ตรวจหาอัปเดตอัตโนมัติ"
+
+msgid "Looks for new versions of GlyphexOS and your apps now and then."
+msgstr "ค้นหาเวอร์ชันใหม่ของ GlyphexOS และแอปของคุณเป็นครั้งคราว"
+
+msgid "Check for updates on waking"
+msgstr "ตรวจหาอัปเดตเมื่อตื่น"
+
+msgid "Also looks when the reader wakes up."
+msgstr "ค้นหาด้วยเมื่อเครื่องอ่านตื่น"
+
+msgid "Apps may show messages. Off: no app can wake the screen with one."
+msgstr "แอปแสดงข้อความได้ ปิด: ไม่มีแอปใดปลุกหน้าจอด้วยข้อความได้"
+
+msgid "Clipboard history"
+msgstr "ประวัติคลิปบอร์ด"
+
+msgid "Status light heartbeat"
+msgstr "ไฟสถานะกะพริบ"
+
+msgid "Blinks the white light every 3 s (diagnostics)."
+msgstr "ไฟสีขาวกะพริบทุก 3 วินาที (สำหรับวินิจฉัย)"
+
+msgid "Apps running now"
+msgstr "แอปที่กำลังทำงาน"
+
+msgid "In front"
+msgstr "อยู่ด้านหน้า"
+
+msgid "Open behind it"
+msgstr "เปิดอยู่ด้านหลัง"
+
+msgid "In the background"
+msgstr "เบื้องหลัง"
+
+msgid "memory %s"
+msgstr "หน่วยความจำ %s"
+
+msgid "running %s"
+msgstr "ทำงานมา %s"
+
+msgid "%d%% of the battery use"
+msgstr "%d%% ของการใช้แบตเตอรี่"
+
+msgid "%s was stopped"
+msgstr "หยุด %s แล้ว"
+
+msgid "No app is running."
+msgstr "ไม่มีแอปที่กำลังทำงาน"
+
+msgid "Start by themselves"
+msgstr "เริ่มเอง"
+
+msgid "These apps work in the background from the moment the reader starts (messages, sync, transfers). Off: only while you have them open."
+msgstr "แอปเหล่านี้ทำงานเบื้องหลังตั้งแต่เครื่องอ่านเริ่มทำงาน (ข้อความ การซิงก์ การโอนไฟล์) ปิด: เฉพาะตอนที่คุณเปิดใช้"
+
+msgid "Starts with the reader"
+msgstr "เริ่มพร้อมเครื่องอ่าน"
+
+msgid "Only when opened"
+msgstr "เฉพาะเมื่อเปิด"
+
+msgid "System services"
+msgstr "บริการของระบบ"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Connected"
+msgstr "เชื่อมต่อแล้ว"
+
+msgid "Connecting…"
+msgstr "กำลังเชื่อมต่อ…"
+
+msgid "Disconnect"
+msgstr "ตัดการเชื่อมต่อ"
+
+msgid "Refresh"
+msgstr "รีเฟรช"
+
+msgid "Running now"
+msgstr "ที่ทำงานอยู่ตอนนี้"
+
 msgid "Hidden"
 msgstr "ซ่อนอยู่"
 
@@ -1753,12 +1990,6 @@ msgstr "เพิ่ม VPN"
 msgid "WireGuard files (.conf)"
 msgstr "ไฟล์ WireGuard (.conf)"
 
-msgid "Connected"
-msgstr "เชื่อมต่อแล้ว"
-
-msgid "Connecting…"
-msgstr "กำลังเชื่อมต่อ…"
-
 msgid "%s  ·  your address there: %s"
 msgstr "%s  ·  ที่อยู่ของคุณอยู่ที่นั่น: %s"
 
@@ -1771,11 +2002,17 @@ msgstr "เชื่อมต่อกับ Wi-Fi ได้ ใช้ได้�
 msgid "Choose below what should go through it"
 msgstr "เลือกที่ด้านล่างว่าอะไรควรจะผ่านไปได้"
 
-msgid "Disconnect"
-msgstr "ตัดการเชื่อมต่อ"
-
 msgid "Connect"
 msgstr "เชื่อมต่อ"
+
+msgid "The system"
+msgstr "ระบบ"
+
+msgid "Through the VPN now: %s"
+msgstr "ผ่าน VPN ตอนนี้: %s"
+
+msgid "Directly over Wi-Fi: %s"
+msgstr "ผ่าน Wi-Fi โดยตรง: %s"
 
 msgid "What goes through the VPN"
 msgstr "สิ่งที่ผ่านไปทาง VPN อะไร"
@@ -1828,8 +2065,8 @@ msgstr "วิธี"
 msgid "Connect by itself"
 msgstr "เชื่อมต่อเอง"
 
-msgid "When a chosen app opens; off again a few minutes after it closes"
-msgstr "เมื่อแอปพลิเคชันที่เลือกเปิดขึ้น; ปิดอีกครั้งหลังจากปิดมันไม่กี่นาที"
+msgid "When a chosen app opens; off again when it closes"
+msgstr "เมื่อแอปที่เลือกเปิด ปิดอีกครั้งเมื่อแอปปิด"
 
 msgid "As soon as Wi-Fi is there"
 msgstr "ถ้ามี Wi-Fi อยู่แล้ว รีบไปเลย"
@@ -2660,6 +2897,69 @@ msgstr "รหัสผ่านของ “%s”. มันถูกบัน�
 msgid "Skip"
 msgstr "ข้าม"
 
+msgid "When you put it down"
+msgstr "เมื่อคุณวางเครื่อง"
+
+msgid "The reader sleeps by itself when you stop using it, and wakes with the power button. Sleeping uses almost no battery."
+msgstr "เครื่องอ่านจะพักเครื่องเองเมื่อคุณเลิกใช้ และตื่นด้วยปุ่มเปิดปิด การพักเครื่องแทบไม่ใช้แบตเตอรี่"
+
+msgid "5 minutes"
+msgstr "5 นาที"
+
+msgid "10 minutes"
+msgstr "10 นาที"
+
+msgid "30 minutes"
+msgstr "30 นาที"
+
+msgid "then sleep"
+msgstr "แล้วพักเครื่อง"
+
+msgid "Sleep cover"
+msgstr "ปกพักเครื่อง"
+
+msgid "Sleep when a magnetic cover is closed, wake when it opens"
+msgstr "พักเครื่องเมื่อปิดปกแม่เหล็ก ตื่นเมื่อเปิด"
+
+msgid "The sleep screen shows"
+msgstr "หน้าจอพักเครื่องแสดง"
+
+msgid "The logo"
+msgstr "โลโก้"
+
+msgid "The page"
+msgstr "หน้าหนังสือ"
+
+msgid "Files and updates"
+msgstr "ไฟล์และอัปเดต"
+
+msgid "With Wi-Fi on, a computer in your network can copy books to the reader and back (FTP), and the GlyphexOS desktop program can set it up. You can change all of this later in Settings."
+msgstr "เมื่อเปิด Wi-Fi คอมพิวเตอร์ในเครือข่ายของคุณสามารถคัดลอกหนังสือไปยังเครื่องอ่านและกลับมาได้ (FTP) และโปรแกรม GlyphexOS บนคอมพิวเตอร์ก็ตั้งค่าเครื่องได้ เปลี่ยนทั้งหมดนี้ภายหลังได้ในการตั้งค่า"
+
+msgid "Files over Wi-Fi (FTP)"
+msgstr "ไฟล์ผ่าน Wi-Fi (FTP)"
+
+msgid "On while Wi-Fi is on; the address is in Settings > Wi-Fi & FTP"
+msgstr "เปิดขณะที่ Wi-Fi เปิด ที่อยู่อยู่ใน การตั้งค่า > Wi-Fi และ FTP"
+
+msgid "FTP password"
+msgstr "รหัสผ่าน FTP"
+
+msgid "Set · tap to change it"
+msgstr "ตั้งแล้ว · แตะเพื่อเปลี่ยน"
+
+msgid "None: anyone in your network can connect · tap to set one"
+msgstr "ไม่มี: ใครก็ได้ในเครือข่ายของคุณเชื่อมต่อได้ · แตะเพื่อตั้ง"
+
+msgid "Ask before sharing over USB"
+msgstr "ถามก่อนแชร์ผ่าน USB"
+
+msgid "When a computer is plugged in. Off: the card is shared at once"
+msgstr "เมื่อเสียบคอมพิวเตอร์ ปิด: แชร์การ์ดทันที"
+
+msgid "Also looks when the reader wakes up"
+msgstr "ค้นหาด้วยเมื่อเครื่องอ่านตื่น"
+
 msgid "Name: %s  (folder /home/%s)"
 msgstr "ชื่อ: %s  (โฟลเดอร์ /home/%s)"
 
@@ -2683,6 +2983,18 @@ msgstr "เชื่อมต่อแล้ว"
 
 msgid "not connected yet"
 msgstr "ยังไม่ได้เชื่อมต่อ"
+
+msgid "Files over Wi-Fi: %s"
+msgstr "ไฟล์ผ่าน Wi-Fi: %s"
+
+msgid "on, with a password"
+msgstr "เปิด มีรหัสผ่าน"
+
+msgid "on, without a password"
+msgstr "เปิด ไม่มีรหัสผ่าน"
+
+msgid "off"
+msgstr "ปิด"
 
 msgid "Ready"
 msgstr "พร้อมแล้ว"
@@ -2788,9 +3100,6 @@ msgstr "เสร็จแล้ว เรียบร้อย"
 msgid "Stop all"
 msgstr "หยุดทั้งหมด"
 
-msgid "Stop"
-msgstr "หยุด"
-
 msgid "Apps are being installed"
 msgstr "กำลังติดตั้งแอป"
 
@@ -2871,9 +3180,6 @@ msgstr "ปิดมันซะ"
 
 msgid "Turn on"
 msgstr "เปิดไฟ เอาไว้เลย"
-
-msgid "Refresh"
-msgstr "รีเฟรช"
 
 msgid "Refreshing…"
 msgstr "กำลังรีเฟรช…"
@@ -4105,6 +4411,21 @@ msgstr "เซิร์ฟเวอร์ VPN ไม่ตอบสนอง ข
 msgid "Connect to Wi-Fi first."
 msgstr "เชื่อมต่อกับ Wi-Fi ก่อน."
 
+msgid "GlyphexOS (system)"
+msgstr "GlyphexOS (ระบบ)"
+
+msgid "Screen (drawing)"
+msgstr "หน้าจอ (การวาด)"
+
+msgid "Network (system)"
+msgstr "เครือข่าย (ระบบ)"
+
+msgid "Wi-Fi (staying connected)"
+msgstr "Wi-Fi (คงการเชื่อมต่อ)"
+
+msgid "Standby base (memory, chips)"
+msgstr "การใช้พลังงานพื้นฐาน (หน่วยความจำ ชิป)"
+
 msgid "Display & light"
 msgstr "หน้าจอและแสง"
 
@@ -4209,6 +4530,18 @@ msgstr "เหลือเวลาอ่านประมาณ %d ชม"
 
 msgid "(or %d days if it only sleeps)"
 msgstr "(หรือ %d วัน หากมันนอนเพียงอย่างเดียว)"
+
+msgid "Nothing measured since the last charge yet"
+msgstr "ยังไม่ได้วัดอะไรตั้งแต่ชาร์จครั้งล่าสุด"
+
+msgid "Most: %s (%d %%)"
+msgstr "มากที่สุด: %s (%d %%)"
+
+msgid "Apps open: %d, in the background: %d"
+msgstr "แอปที่เปิด: %d เบื้องหลัง: %d"
+
+msgid "Apps open: %d"
+msgstr "แอปที่เปิด: %d"
 
 msgid "daylight saving time"
 msgstr "เวลาฤดูร้อน"
@@ -4681,9 +5014,6 @@ msgstr "เปิดแฟ้มบางประเภทด้วยตัว
 msgid "Installed reading managers"
 msgstr "ติดตั้งผู้จัดการการอ่าน"
 
-msgid "Wi-Fi"
-msgstr "ไวไฟ"
-
 msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
 msgstr "คลิกไอคอน Wi-Fi ในแถบด้านบนเพื่อเปลี่ยนมัน, กดและยืนยันเพื่อเลือกเครือข่าย ปิดเพื่อประหยัดแบตเตอรี่"
 
@@ -4698,9 +5028,6 @@ msgstr "รายละเอียดการเชื่อมต่อ"
 
 msgid "IP address, router, signal, MAC address."
 msgstr "ที่อยู่ IP , ไร้ท์เตอร์, สัญญาณ, ที่อยู่ MAC"
-
-msgid "VPN"
-msgstr "VPN"
 
 msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
 msgstr "ส่งทุกอย่างหรือแค่แอพที่คุณเลือก ผ่าน WireGuard VPN"
@@ -4725,9 +5052,6 @@ msgstr "ที่อยู่ของคอมพิวเตอร์ของ
 
 msgid "FTP server (files over Wi-Fi)"
 msgstr "เซิร์ฟเวอร์ FTP (แฟ้มผ่าน Wi-Fi)"
-
-msgid "FTP server"
-msgstr "เซิร์ฟเวอร์ FTP"
 
 msgid "Lets a computer on the same network read and change the files on the SD card."
 msgstr "ทำให้คอมพิวเตอร์ในเครือข่ายเดียวกันสามารถอ่านและเปลี่ยนแฟ้มบนคาร์ด SD ได้"
@@ -4777,6 +5101,12 @@ msgstr "ไม่มีการเชื่อมต่อหากไม่ม
 msgid "How long it lasts"
 msgstr "มันจะอยู่นานแค่ไหน"
 
+msgid "What used the battery since it was last charged: each app, the screen, the front light, Wi-Fi, sleep."
+msgstr "สิ่งที่ใช้แบตเตอรี่ตั้งแต่ชาร์จครั้งล่าสุด: แต่ละแอป หน้าจอ ไฟหน้าจอ Wi-Fi การพักเครื่อง"
+
+msgid "Apps that are open or work in the background, and system services: see what they use and switch them off."
+msgstr "แอปที่เปิดอยู่หรือทำงานเบื้องหลัง และบริการของระบบ: ดูว่าใช้อะไรไปและปิดได้"
+
 msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
 msgstr "แบตเตอรี่ที่ไม่ถูกชาร์ตเต็มจะใช้เวลาช้ากว่า และจะหมดเร็วกว่า ชาร์ตให้เต็ม 100% ก่อนออกเดินทาง หากใช้รถยนต์ประจำทาง"
 
@@ -4791,9 +5121,6 @@ msgstr "ปิดเครื่อง"
 
 msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
 msgstr "ปิดเครื่องให้หมดเลยหลังจากนอนนานขนาดนี้ การใช้แบตเตอรี่ในช่วงนอนน้อยมาก และเมื่อแบตเตอรี่เกือบหมด เครื่องอ่านจะปิดด้วยตัวเอง"
-
-msgid "Sleep cover"
-msgstr "ปกพักเครื่อง"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "นอนเมื่อปิดฝาแมกนีตและตื่นเมื่อเปิดมัน"
@@ -4905,9 +5232,6 @@ msgstr "ส่งการแจ้งเตือนทดสอบ กำล�
 
 msgid "Shows how notifications look."
 msgstr "แสดงให้เห็นว่าการแจ้งเตือนเป็นอย่างไร"
-
-msgid "Clipboard history"
-msgstr "ประวัติคลิปบอร์ด"
 
 msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
 msgstr "เก็บสิ่งที่คุณคัดลอกไว้ก่อนหน้านี้ไว้เพื่อปะติดปะต่อในภายหลัง (เก็บไว้ในโฟลเดอร์ส่วนตัวของคุณ; เข้ารหัสหากเป็นเช่นนั้น) เก็บข้อมูลที่คุณคัดลอกไว้ก่อนหน้านี้ไว้เพื่อปะติดปะต่อในภายหลัง ปิด: แค่สิ่งที่คุณคัดลอกครั้งสุดท้ายเท่านั้น และแค่จนกว่าคุณจะเริ่มต้นใหม่"
@@ -5382,9 +5706,6 @@ msgstr "หมายเลข PIN · เข้ารหัส"
 
 msgid "Password · encrypted"
 msgstr "รหัสผ่าน · เข้ารหัสไว้แล้ว"
-
-msgid "Sleep"
-msgstr "พักเครื่อง"
 
 msgid "Too many wrong tries. Try again in %lu %s."
 msgstr "ใส่ผิดหลายครั้งเกินไป ลองใหม่ในอีก %lu %s"

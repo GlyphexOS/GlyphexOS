@@ -2,7 +2,8 @@
  * GlyphexOS - FTP server: the whole SD card over Wi-Fi (include/glyphex/ftp.h).
  *
  * RFC 959 with the extensions file managers use: PASV/EPSV and PORT, LIST,
- * NLST, MLSD/MLST, SIZE, MDTM, REST, APPE, RNFR/RNTO, MKD/RMD, DELE, UTF8.
+ * NLST, MLSD/MLST, SIZE, MDTM, REST, APPE, RNFR/RNTO, MKD/RMD, DELE, UTF8,
+ * and SITE GX for the GlyphexOS desktop program (settings, see site_gx).
  * Up to three computers at once, each in its own task. Any user name; the
  * password (setting ftp.password) is checked only if one is set. /dev and
  * /proc are hidden. Uploads into the library make the library rescan.
@@ -41,6 +42,8 @@ static int cfg_port = 2121;
 #include <glyphex/time.h>
 #include <glyphex/kernel.h>
 #include <glyphex/runtime.h>
+#include <glyphex/powermon.h>
+#include <glyphex/kernel.h>
 #include "lwip/sockets.h"
 #include "FreeRTOS.h"
 #include "task.h"
@@ -387,6 +390,55 @@ static void do_stor(struct client *c, const char *arg, bool append)
 
 /* ------------------------------------------------------------ the session */
 
+/* ------------------------------------------------------------ SITE GX (0.14)
+ *
+ * What the GlyphexOS desktop program asks over Wi-Fi besides files:
+ *   SITE GX INFO              version, user, home folder, battery (key=value lines)
+ *   SITE GX GET <key>         a setting's value
+ *   SITE GX SET <key> <value> change a setting, applied at once like in Settings
+ *                             (writing /etc/glyphex.conf over FTP is not: the
+ *                             running system writes its own copy over it)
+ *   SITE GX RESCAN            the library looks at its files again
+ * Changing settings needs a password on the FTP server: without one anybody
+ * in the network could switch the lock or the VPN. SET ftp.password works
+ * without one, so the desktop program can set the first password. */
+#ifdef GX_FTP_HOST
+static void site_gx(struct client *c, const char *a) { (void)a; reply(c, "502 SITE GX is not here"); }
+#else
+static void site_gx(struct client *c, const char *a)
+{
+    if (!strncasecmp(a, "INFO", 4)) {
+        char b[700];
+        struct pm_status ps;
+        int pct = powermon_status(&ps) ? ps.percent : -1;
+        ksnprintf(b, sizeof(b), "200-GlyphexOS\r\n version=%s\r\n user=%s\r\n home=%s\r\n battery=%d\r\n password=%d\r\n200 End\r\n",
+                  GLYPHEX_VERSION, config_get("system.user", "reader"), gx_home(), pct, password()[0] ? 1 : 0);
+        send_all(c->fd, b, strlen(b));
+    } else if (!strncasecmp(a, "GET ", 4)) {
+        char v[640];
+        if (settings_find(a + 4) && settings_get(a + 4, v, sizeof(v)) && !(settings_find(a + 4)->flags & SETTING_SECRET)) reply(c, "200 %s", v);
+        else reply(c, "550 No such setting");
+    } else if (!strncasecmp(a, "SET ", 4)) {
+        char key[96], err[160] = "";
+        const char *sp = strchr(a + 4, ' ');
+        const char *val = sp ? sp + 1 : "";
+        size_t kl = sp ? (size_t)(sp - (a + 4)) : strlen(a + 4);
+        if (kl >= sizeof(key)) { reply(c, "501 Key too long"); return; }
+        memcpy(key, a + 4, kl);
+        key[kl] = 0;
+        if (!password()[0] && strcmp(key, "ftp.password")) {
+            reply(c, "530 Set a password for the FTP server first: changing settings over Wi-Fi needs one");
+            return;
+        }
+        if (settings_set(key, val, err, sizeof(err)) < 0) reply(c, "550 %s", err);
+        else { LOGI("%s changed %s over Wi-Fi", c->user, key); reply(c, "200 %s changed", key); }
+    } else if (!strncasecmp(a, "RESCAN", 6)) {
+        books_notify("files");
+        reply(c, "200 The library looks again");
+    } else reply(c, "501 SITE GX: INFO, GET, SET, RESCAN");
+}
+#endif
+
 static void client_task(void *arg)
 {
     struct client *c = arg;
@@ -512,6 +564,7 @@ static void client_task(void *arg)
                 } else reply(c, "550 Cannot rename");
                 c->rnfr[0] = 0;
             } else if (!strcmp(v, "ABOR")) { close_data(c); reply(c, "226 Aborted"); }
+            else if (!strcmp(v, "SITE") && !strncasecmp(argp, "GX ", 3)) site_gx(c, argp + 3);
             else if (!strcmp(v, "SITE") || !strcmp(v, "ALLO")) reply(c, "202 Not needed");
             else reply(c, "502 %s is not supported", v);
             size_t used = (size_t)(nl + 1 - cmd);

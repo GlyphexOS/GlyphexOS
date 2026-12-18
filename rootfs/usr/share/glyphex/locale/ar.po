@@ -201,6 +201,243 @@ msgstr "هذا المجلد فارغ. ضع تطبيقا على صفحة التط
 msgid "App list updated"
 msgstr "تم تحديث قائمة التطبيقات"
 
+msgid "Screen"
+msgstr "الشاشة"
+
+msgid "Every page turn and drawing on the screen"
+msgstr "كل قلب للصفحة وكل ما يُرسم على الشاشة"
+
+msgid "The light, by how bright and how long"
+msgstr "الإضاءة: مدى قوتها ومدتها"
+
+msgid "Wi-Fi"
+msgstr "واي فاي"
+
+msgid "The Wi-Fi chip while it is on"
+msgstr "شريحة الواي فاي ما دامت تعمل"
+
+msgid "Processor"
+msgstr "المعالج"
+
+msgid "Apps and the system working"
+msgstr "عمل التطبيقات والنظام"
+
+msgid "Touch screen"
+msgstr "شاشة اللمس"
+
+msgid "Status light"
+msgstr "ضوء الحالة"
+
+msgid "Sleep"
+msgstr "سكون"
+
+msgid "While the reader sleeps"
+msgstr "أثناء سكون القارئ"
+
+msgid "Standby base"
+msgstr "الاستهلاك الأساسي"
+
+msgid "Memory and chips that are always on"
+msgstr "الذاكرة والشرائح التي تعمل دائمًا"
+
+msgid "%.1f Wh"
+msgstr "%.1f واط ساعة"
+
+msgid "%d mWh"
+msgstr "%d ملي واط ساعة"
+
+msgid "%s used, about %d%% of the battery"
+msgstr "استُهلك %s، نحو %d%% من البطارية"
+
+msgid "Counted since %s"
+msgstr "محسوب منذ %s"
+
+msgid "%s in use · %s asleep"
+msgstr "%s استخدام · %s سكون"
+
+msgid "since it was charged to %d%%"
+msgstr "منذ الشحن إلى %d%%"
+
+msgid "24 hours ago"
+msgstr "قبل 24 ساعة"
+
+msgid "now"
+msgstr "الآن"
+
+msgid "gray: front light"
+msgstr "الرمادي: الإضاءة الأمامية"
+
+msgid "screen %d%%"
+msgstr "الشاشة %d%%"
+
+msgid "processor %d%%"
+msgstr "المعالج %d%%"
+
+msgid "network %d%%"
+msgstr "الشبكة %d%%"
+
+msgid "%s on screen"
+msgstr "%s على الشاشة"
+
+msgid "%s of processor time"
+msgstr "%s من وقت المعالج"
+
+msgid "The system itself: drivers, the log, the power monitor"
+msgstr "النظام نفسه: برامج التشغيل والسجل ومراقب الطاقة"
+
+msgid "Drawing on the screen when no app was in front"
+msgstr "الرسم على الشاشة حين لم يكن أي تطبيق في المقدمة"
+
+msgid "Update checks, time, KDE Connect and other connections of the system"
+msgstr "البحث عن التحديثات والوقت وKDE Connect واتصالات النظام الأخرى"
+
+msgid "Wi-Fi was on but nothing was sent. Switch it off when you do not need it."
+msgstr "كان الواي فاي يعمل دون إرسال أي شيء. أوقفه حين لا تحتاج إليه."
+
+msgid "Lower the light or use it less to save the most"
+msgstr "خفض الإضاءة أو استعمالها أقل يوفّر أكثر شيء"
+
+msgid "Memory and chips that are always on while the reader is awake"
+msgstr "الذاكرة والشرائح التي تعمل دائمًا ما دام القارئ مستيقظًا"
+
+msgid "The touch screen waiting for your finger"
+msgstr "شاشة اللمس تنتظر إصبعك"
+
+msgid "Nothing measured yet. Battery usage is counted while the reader runs on its battery, from the moment it was last charged."
+msgstr "لم يُقس شيء بعد. يُحسب استهلاك البطارية ما دام القارئ يعمل على البطارية، منذ آخر شحن."
+
+msgid "Battery usage"
+msgstr "استهلاك البطارية"
+
+msgid "By part of the reader"
+msgstr "حسب أجزاء القارئ"
+
+msgid "By app and service"
+msgstr "حسب التطبيق والخدمة"
+
+msgid "Running in the background"
+msgstr "يعمل في الخلفية"
+
+msgid "Open now"
+msgstr "مفتوح الآن"
+
+msgid "Stop %s?"
+msgstr "إيقاف %s؟"
+
+msgid "Stop"
+msgstr "إيقاف"
+
+msgid "It closes now. Anything it was doing in the background stops until you open it again."
+msgstr "سيُغلق الآن. ما كان يفعله في الخلفية يتوقف حتى تفتحه مرة أخرى."
+
+msgid "Estimated: the measured battery drain is shared out by how long each part was on and how much each app made the processor, the screen and Wi-Fi work. It starts again when the reader is unplugged after charging."
+msgstr "تقدير: يُقسم الاستهلاك المقيس بحسب مدة تشغيل كل جزء ومقدار العمل الذي طلبه كل تطبيق من المعالج والشاشة والواي فاي. يبدأ العد من جديد عند فصل القارئ بعد الشحن."
+
+msgid "Start counting again"
+msgstr "ابدأ العد من جديد"
+
+msgid "Start counting again?"
+msgstr "أتبدأ العد من جديد؟"
+
+msgid "Start again"
+msgstr "ابدأ من جديد"
+
+msgid "Battery usage is cleared and counted from now."
+msgstr "يُمسح استهلاك البطارية ويُحسب من الآن."
+
+msgid "Needed for the store, updates, sync and FTP. Off saves the most after the light."
+msgstr "لازم للمتجر والتحديثات والمزامنة وFTP. إيقافه يوفّر أكثر شيء بعد الإضاءة."
+
+msgid "FTP server"
+msgstr "خادم FTP"
+
+msgid "Lets a computer change your files over Wi-Fi. Only while Wi-Fi is on."
+msgstr "يتيح لحاسوب تغيير ملفاتك عبر الواي فاي. فقط ما دام الواي فاي يعمل."
+
+msgid "Automatic update checks"
+msgstr "البحث التلقائي عن التحديثات"
+
+msgid "Looks for new versions of GlyphexOS and your apps now and then."
+msgstr "يبحث من حين لآخر عن إصدارات جديدة من GlyphexOS وتطبيقاتك."
+
+msgid "Check for updates on waking"
+msgstr "البحث عن التحديثات عند الاستيقاظ"
+
+msgid "Also looks when the reader wakes up."
+msgstr "يبحث أيضًا حين يستيقظ القارئ."
+
+msgid "Apps may show messages. Off: no app can wake the screen with one."
+msgstr "يمكن للتطبيقات عرض رسائل. متوقف: لا يستطيع أي تطبيق إيقاظ الشاشة برسالة."
+
+msgid "Clipboard history"
+msgstr "تاريخ لوح التجميع"
+
+msgid "Status light heartbeat"
+msgstr "وميض ضوء الحالة"
+
+msgid "Blinks the white light every 3 s (diagnostics)."
+msgstr "يومض الضوء الأبيض كل 3 ثوانٍ (للتشخيص)."
+
+msgid "Apps running now"
+msgstr "التطبيقات العاملة الآن"
+
+msgid "In front"
+msgstr "في المقدمة"
+
+msgid "Open behind it"
+msgstr "مفتوح خلفه"
+
+msgid "In the background"
+msgstr "في الخلفية"
+
+msgid "memory %s"
+msgstr "الذاكرة %s"
+
+msgid "running %s"
+msgstr "يعمل منذ %s"
+
+msgid "%d%% of the battery use"
+msgstr "%d%% من استهلاك البطارية"
+
+msgid "%s was stopped"
+msgstr "أُوقف %s"
+
+msgid "No app is running."
+msgstr "لا يعمل أي تطبيق."
+
+msgid "Start by themselves"
+msgstr "تبدأ وحدها"
+
+msgid "These apps work in the background from the moment the reader starts (messages, sync, transfers). Off: only while you have them open."
+msgstr "تعمل هذه التطبيقات في الخلفية منذ بدء القارئ (الرسائل والمزامنة والنقل). متوقف: فقط حين تكون مفتوحة."
+
+msgid "Starts with the reader"
+msgstr "يبدأ مع القارئ"
+
+msgid "Only when opened"
+msgstr "فقط عند فتحه"
+
+msgid "System services"
+msgstr "خدمات النظام"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Connected"
+msgstr "متصل"
+
+msgid "Connecting…"
+msgstr "جارٍ الاتصال…"
+
+msgid "Disconnect"
+msgstr "قطع الاتصال"
+
+msgid "Refresh"
+msgstr "تحديث"
+
+msgid "Running now"
+msgstr "ما يعمل الآن"
+
 msgid "Hidden"
 msgstr "مخفي"
 
@@ -1803,12 +2040,6 @@ msgstr "إضافة شبكة خاصة افتراضية"
 msgid "WireGuard files (.conf)"
 msgstr "ملفات WireGuard ‏(.conf)"
 
-msgid "Connected"
-msgstr "متصل"
-
-msgid "Connecting…"
-msgstr "جارٍ الاتصال…"
-
 msgid "%s  ·  your address there: %s"
 msgstr "%s  ·  عنوانك هناك: %s"
 
@@ -1821,11 +2052,17 @@ msgstr "وهو يتصل بشبكة الواي فاي ويعمل على تشغي�
 msgid "Choose below what should go through it"
 msgstr "اختار أدناه ما يجب أن يمر من خلاله"
 
-msgid "Disconnect"
-msgstr "قطع الاتصال"
-
 msgid "Connect"
 msgstr "اتصال"
+
+msgid "The system"
+msgstr "النظام"
+
+msgid "Through the VPN now: %s"
+msgstr "عبر VPN الآن: %s"
+
+msgid "Directly over Wi-Fi: %s"
+msgstr "مباشرة عبر الواي فاي: %s"
 
 msgid "What goes through the VPN"
 msgstr "ما يمر عبر VPN"
@@ -1878,8 +2115,8 @@ msgstr "الكيفية"
 msgid "Connect by itself"
 msgstr "الاتصال تلقائيًا"
 
-msgid "When a chosen app opens; off again a few minutes after it closes"
-msgstr "عندما يفتح تطبيق مختار؛ ويتم إطفاؤه مرة أخرى بعد دقائق قليلة من إغلاقه"
+msgid "When a chosen app opens; off again when it closes"
+msgstr "حين يُفتح تطبيق مختار، ويتوقف حين يُغلق"
 
 msgid "As soon as Wi-Fi is there"
 msgstr "بمجرد أن تتوفر خدمة الواي فاي، يمكنك استخدامها"
@@ -2720,6 +2957,69 @@ msgstr "كلمة المرور لـ “%s”. تم حفظه على هذا الك�
 msgid "Skip"
 msgstr "تخطٍّ"
 
+msgid "When you put it down"
+msgstr "حين تضعه جانبًا"
+
+msgid "The reader sleeps by itself when you stop using it, and wakes with the power button. Sleeping uses almost no battery."
+msgstr "يدخل القارئ في السكون وحده حين تتوقف عن استعماله، ويستيقظ بزر التشغيل. لا يكاد السكون يستهلك البطارية."
+
+msgid "5 minutes"
+msgstr "5 دقائق"
+
+msgid "10 minutes"
+msgstr "10 دقائق"
+
+msgid "30 minutes"
+msgstr "30 دقيقة"
+
+msgid "then sleep"
+msgstr "ثم السكون"
+
+msgid "Sleep cover"
+msgstr "غطاء السكون"
+
+msgid "Sleep when a magnetic cover is closed, wake when it opens"
+msgstr "السكون عند إغلاق غطاء مغناطيسي والاستيقاظ عند فتحه"
+
+msgid "The sleep screen shows"
+msgstr "تعرض شاشة السكون"
+
+msgid "The logo"
+msgstr "الشعار"
+
+msgid "The page"
+msgstr "الصفحة"
+
+msgid "Files and updates"
+msgstr "الملفات والتحديثات"
+
+msgid "With Wi-Fi on, a computer in your network can copy books to the reader and back (FTP), and the GlyphexOS desktop program can set it up. You can change all of this later in Settings."
+msgstr "حين يعمل الواي فاي يستطيع حاسوب في شبكتك نسخ الكتب إلى القارئ ومنه (FTP)، ويستطيع برنامج GlyphexOS للحاسوب ضبطه. يمكنك تغيير كل هذا لاحقًا في الإعدادات."
+
+msgid "Files over Wi-Fi (FTP)"
+msgstr "الملفات عبر الواي فاي (FTP)"
+
+msgid "On while Wi-Fi is on; the address is in Settings > Wi-Fi & FTP"
+msgstr "يعمل ما دام الواي فاي يعمل، والعنوان في الإعدادات > واي فاي وFTP"
+
+msgid "FTP password"
+msgstr "كلمة مرور FTP"
+
+msgid "Set · tap to change it"
+msgstr "مضبوطة · انقر لتغييرها"
+
+msgid "None: anyone in your network can connect · tap to set one"
+msgstr "لا توجد: يستطيع أي شخص في شبكتك الاتصال · انقر لضبط واحدة"
+
+msgid "Ask before sharing over USB"
+msgstr "السؤال قبل المشاركة عبر USB"
+
+msgid "When a computer is plugged in. Off: the card is shared at once"
+msgstr "عند توصيل حاسوب. متوقف: تُشارك البطاقة فورًا"
+
+msgid "Also looks when the reader wakes up"
+msgstr "يبحث أيضًا حين يستيقظ القارئ"
+
 msgid "Name: %s  (folder /home/%s)"
 msgstr "الاسم: %s  (المجلد /home/%s)"
 
@@ -2743,6 +3043,18 @@ msgstr "متصل"
 
 msgid "not connected yet"
 msgstr "غير متصل بعد"
+
+msgid "Files over Wi-Fi: %s"
+msgstr "الملفات عبر الواي فاي: %s"
+
+msgid "on, with a password"
+msgstr "مفعّل، بكلمة مرور"
+
+msgid "on, without a password"
+msgstr "مفعّل، دون كلمة مرور"
+
+msgid "off"
+msgstr "متوقف"
 
 msgid "Ready"
 msgstr "جاهز"
@@ -2858,9 +3170,6 @@ msgstr "كل شيء جاهز"
 msgid "Stop all"
 msgstr "إيقاف الكل"
 
-msgid "Stop"
-msgstr "إيقاف"
-
 msgid "Apps are being installed"
 msgstr "جارٍ تثبيت التطبيقات"
 
@@ -2941,9 +3250,6 @@ msgstr "أطفئها"
 
 msgid "Turn on"
 msgstr "شغله"
-
-msgid "Refresh"
-msgstr "تحديث"
 
 msgid "Refreshing…"
 msgstr "جارٍ التحديث…"
@@ -4235,6 +4541,21 @@ msgstr "لا يستجيب خادم VPN، ولا يرد. تحقق من الملف
 msgid "Connect to Wi-Fi first."
 msgstr "اتصال بشبكة الواي فاي أولا - الاتصال بالشبكة الواي فاي أولاً."
 
+msgid "GlyphexOS (system)"
+msgstr "GlyphexOS (النظام)"
+
+msgid "Screen (drawing)"
+msgstr "الشاشة (الرسم)"
+
+msgid "Network (system)"
+msgstr "الشبكة (النظام)"
+
+msgid "Wi-Fi (staying connected)"
+msgstr "الواي فاي (البقاء متصلًا)"
+
+msgid "Standby base (memory, chips)"
+msgstr "الاستهلاك الأساسي (الذاكرة والشرائح)"
+
 msgid "Display & light"
 msgstr "الشاشة والإضاءة"
 
@@ -4339,6 +4660,18 @@ msgstr "تبقى قرابة %d ساعة من القراءة"
 
 msgid "(or %d days if it only sleeps)"
 msgstr "(أو %d يوما إذا كان نائما فقط)"
+
+msgid "Nothing measured since the last charge yet"
+msgstr "لم يُقس شيء منذ آخر شحن بعد"
+
+msgid "Most: %s (%d %%)"
+msgstr "الأكثر: %s (%d %%)"
+
+msgid "Apps open: %d, in the background: %d"
+msgstr "التطبيقات المفتوحة: %d، في الخلفية: %d"
+
+msgid "Apps open: %d"
+msgstr "التطبيقات المفتوحة: %d"
 
 msgid "daylight saving time"
 msgstr "التوقيت الصيفي"
@@ -4811,9 +5144,6 @@ msgstr "افتح بعض أنواع الملفات بمدير قراءة مختل
 msgid "Installed reading managers"
 msgstr "تم تركيب مديري القراءة"
 
-msgid "Wi-Fi"
-msgstr "واي فاي"
-
 msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
 msgstr "لمس أيقونة Wi-Fi في الشريط العلوي لتغييرها، وإبقائها مفتوحة لاختيار شبكة. تشغيل البطارية."
 
@@ -4828,9 +5158,6 @@ msgstr "تفاصيل الاتصال"
 
 msgid "IP address, router, signal, MAC address."
 msgstr "عنوان بروتوكول الإنترنت، الموزع، الإشارة، عنوان الأجهزة المحمولة."
-
-msgid "VPN"
-msgstr "VPN"
 
 msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
 msgstr "يمكنك إرسال كل شيء، أو التطبيقات التي تختارها فقط، من خلال VPN وايرغورد."
@@ -4855,9 +5182,6 @@ msgstr "عنوان حاسوبك"
 
 msgid "FTP server (files over Wi-Fi)"
 msgstr "خادم FTP (الملفات عبر Wi-Fi)"
-
-msgid "FTP server"
-msgstr "خادم FTP"
 
 msgid "Lets a computer on the same network read and change the files on the SD card."
 msgstr "يسمح للحاسوب على نفس الشبكة بقراءة وتغيير الملفات الموجودة على بطاقة الذاكرة الثابتة."
@@ -4907,6 +5231,12 @@ msgstr "لا اتصال بدون VPN"
 msgid "How long it lasts"
 msgstr "مدة الاستمرار"
 
+msgid "What used the battery since it was last charged: each app, the screen, the front light, Wi-Fi, sleep."
+msgstr "ما استهلك البطارية منذ آخر شحن: كل تطبيق والشاشة والإضاءة الأمامية والواي فاي والسكون."
+
+msgid "Apps that are open or work in the background, and system services: see what they use and switch them off."
+msgstr "التطبيقات المفتوحة أو العاملة في الخلفية وخدمات النظام: اعرف ما تستهلكه وأوقفها."
+
 msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
 msgstr "إن البطارية التي لا تشحن إلى أقصى طاقتها تتلف ببطء أكبر. 100% قبل الرحلة."
 
@@ -4921,9 +5251,6 @@ msgstr "إيقاف التشغيل"
 
 msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
 msgstr "أخرج من النوم تماما بعد هذا الوقت الطويل. ويستهلك النوم قدرا قليلا جدا من البطارية، وعندما تكاد البطارية تنفد يطفئ القارئ نفسه."
-
-msgid "Sleep cover"
-msgstr "غطاء السكون"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "ينام عندما يكون الغطاء المغناطيسي مغلقاً ويستيقظ عندما يفتح."
@@ -5035,9 +5362,6 @@ msgstr "إرسال إخطار اختبار"
 
 msgid "Shows how notifications look."
 msgstr "يعرض شكل الإشعارات."
-
-msgid "Clipboard history"
-msgstr "تاريخ لوح التجميع"
 
 msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
 msgstr "احتفظ بما قمت بنسخه من قبل، للصقه مرة أخرى في وقت لاحق (يحتفظ به في مجلد منزلك؛ مشفر إذا كان منزلك). معطل: آخر شيء قمت بنسخه فقط، وإلى أن تعيد تشغيل الكمبيوتر فقط."
@@ -5512,9 +5836,6 @@ msgstr "رقم تعريف شخصي · مشفر"
 
 msgid "Password · encrypted"
 msgstr "كلمة المرور · مشفرة"
-
-msgid "Sleep"
-msgstr "سكون"
 
 msgid "Too many wrong tries. Try again in %lu %s."
 msgstr "محاولات خاطئة كثيرة. حاول مرة أخرى بعد %lu %s."

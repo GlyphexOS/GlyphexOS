@@ -91,6 +91,19 @@ function P.page(M, A)
       ui.after(400, function() M.rerender("text") end)
     end } } or nil })
 
+  -- who really uses it: the chosen apps go through, everything else around it
+  if st.state == "connected" and gx.vpn.users then
+    local through, around = {}, {}
+    for _, u in ipairs(gx.vpn.users()) do
+      local p = u.id ~= "system" and gx.packages.get(u.id)
+      local name = u.id == "system" and tr("The system") or (p and p.name) or u.id
+      if u.tunnel > 0 then through[#through + 1] = name end
+      if u.direct > 0 then around[#around + 1] = name end
+    end
+    if #through > 0 then rows[#rows + 1] = cz.note_row(A, trf("Through the VPN now: %s", table.concat(through, ", "))) end
+    if #around > 0 and mode == "apps" then rows[#rows + 1] = cz.note_row(A, trf("Directly over Wi-Fi: %s", table.concat(around, ", "))) end
+  end
+
   rows[#rows + 1] = M.section_row(tr("What goes through the VPN"))
   for _, m in ipairs({ { "off", tr("Nothing"), tr("The VPN is off") }, { "apps", tr("Only the apps I choose"), tr("Everything else uses Wi-Fi directly") },
                        { "all", tr("Everything"), tr("Except devices in your own network") } }) do
@@ -136,7 +149,7 @@ function P.page(M, A)
   if mode ~= "off" then
     rows[#rows + 1] = M.section_row(tr("How"))
     rows[#rows + 1] = cz.item_row(M, A, { label = tr("Connect by itself"), toggle = gx.settings.get("vpn.auto") ~= false,
-      sub = mode == "apps" and tr("When a chosen app opens; off again a few minutes after it closes") or tr("As soon as Wi-Fi is there"),
+      sub = mode == "apps" and tr("When a chosen app opens; off again when it closes") or tr("As soon as Wi-Fi is there"),
       on_toggle = function() set("vpn.auto", gx.settings.get("vpn.auto") == false); M.rerender("text") end })
     rows[#rows + 1] = cz.item_row(M, A, { label = tr("Never without the VPN"), toggle = gx.settings.get("vpn.block") ~= false,
       sub = tr("If the VPN is down, these apps get no internet instead of going around it"),

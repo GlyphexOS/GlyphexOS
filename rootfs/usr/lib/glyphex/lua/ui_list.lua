@@ -48,7 +48,7 @@ function Header:layout_actions()
   self.rects = {}
   for i = #(self.actions or {}), 1, -1 do
     local a = self.actions[i]
-    local aw = a.icon and 84 or (fa:width(a.label) + 44)
+    local aw = (a.icon or a.draw) and 84 or (fa:width(a.label) + 44)
     x = x - aw
     self.rects[i] = { x = x, y = 22, w = aw, h = 68 }
     x = x - 14
@@ -73,7 +73,8 @@ function Header:draw_self()
   local fa = ui.font(26, true)
   for i, a in ipairs(self.actions or {}) do
     local r = self.rects[i]
-    if a.icon then ui.draw_icon(a.icon, r.x, r.y, r.w, r.h, 48, a.disabled and ui.GRAY or ui.BLACK)
+    if a.draw then a.draw(r.x, r.y, r.w, r.h)          -- 0.14: drawn by the app (a user's picture)
+    elseif a.icon then ui.draw_icon(a.icon, r.x, r.y, r.w, r.h, 48, a.disabled and ui.GRAY or ui.BLACK)
     else
       if a.filled then S.rrect(r.x, r.y, r.w, r.h, 34, ui.BLACK) else S.rrect_outline(r.x, r.y, r.w, r.h, 34, 2, ui.BLACK) end
       S.text(r.x + 22, r.y + (r.h - fa:height()) // 2, a.label, fa, a.filled and ui.WHITE or (a.disabled and ui.GRAY or ui.BLACK))

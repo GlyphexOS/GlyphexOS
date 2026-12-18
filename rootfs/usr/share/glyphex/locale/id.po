@@ -191,6 +191,243 @@ msgstr "Folder ini kosong. Pegang aplikasi di halaman Aplikasi dan pilih “Tamb
 msgid "App list updated"
 msgstr "Daftar aplikasi diperbarui"
 
+msgid "Screen"
+msgstr "Layar"
+
+msgid "Every page turn and drawing on the screen"
+msgstr "Setiap balik halaman dan semua yang digambar di layar"
+
+msgid "The light, by how bright and how long"
+msgstr "Lampu: seberapa terang dan berapa lama"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "The Wi-Fi chip while it is on"
+msgstr "Cip Wi-Fi selama menyala"
+
+msgid "Processor"
+msgstr "Prosesor"
+
+msgid "Apps and the system working"
+msgstr "Aplikasi dan sistem yang bekerja"
+
+msgid "Touch screen"
+msgstr "Layar sentuh"
+
+msgid "Status light"
+msgstr "Lampu status"
+
+msgid "Sleep"
+msgstr "Tidur"
+
+msgid "While the reader sleeps"
+msgstr "Selama pembaca tidur"
+
+msgid "Standby base"
+msgstr "Pemakaian dasar"
+
+msgid "Memory and chips that are always on"
+msgstr "Memori dan cip yang selalu menyala"
+
+msgid "%.1f Wh"
+msgstr "%.1f Wh"
+
+msgid "%d mWh"
+msgstr "%d mWh"
+
+msgid "%s used, about %d%% of the battery"
+msgstr "%s terpakai, sekitar %d%% baterai"
+
+msgid "Counted since %s"
+msgstr "Dihitung sejak %s"
+
+msgid "%s in use · %s asleep"
+msgstr "%s dipakai · %s tidur"
+
+msgid "since it was charged to %d%%"
+msgstr "sejak diisi sampai %d%%"
+
+msgid "24 hours ago"
+msgstr "24 jam yang lalu"
+
+msgid "now"
+msgstr "sekarang"
+
+msgid "gray: front light"
+msgstr "abu-abu: lampu depan"
+
+msgid "screen %d%%"
+msgstr "layar %d%%"
+
+msgid "processor %d%%"
+msgstr "prosesor %d%%"
+
+msgid "network %d%%"
+msgstr "jaringan %d%%"
+
+msgid "%s on screen"
+msgstr "%s di layar"
+
+msgid "%s of processor time"
+msgstr "%s waktu prosesor"
+
+msgid "The system itself: drivers, the log, the power monitor"
+msgstr "Sistem itu sendiri: driver, log, pemantau daya"
+
+msgid "Drawing on the screen when no app was in front"
+msgstr "Menggambar di layar saat tidak ada aplikasi di depan"
+
+msgid "Update checks, time, KDE Connect and other connections of the system"
+msgstr "Pemeriksaan pembaruan, waktu, KDE Connect, dan koneksi sistem lainnya"
+
+msgid "Wi-Fi was on but nothing was sent. Switch it off when you do not need it."
+msgstr "Wi-Fi menyala tetapi tidak ada yang dikirim. Matikan saat tidak diperlukan."
+
+msgid "Lower the light or use it less to save the most"
+msgstr "Kurangi lampu atau pakai lebih jarang untuk hemat paling banyak"
+
+msgid "Memory and chips that are always on while the reader is awake"
+msgstr "Memori dan cip yang selalu menyala selama pembaca bangun"
+
+msgid "The touch screen waiting for your finger"
+msgstr "Layar sentuh yang menunggu jari Anda"
+
+msgid "Nothing measured yet. Battery usage is counted while the reader runs on its battery, from the moment it was last charged."
+msgstr "Belum ada yang diukur. Pemakaian baterai dihitung selama pembaca berjalan dengan baterai, sejak terakhir diisi."
+
+msgid "Battery usage"
+msgstr "Pemakaian baterai"
+
+msgid "By part of the reader"
+msgstr "Menurut bagian pembaca"
+
+msgid "By app and service"
+msgstr "Menurut aplikasi dan layanan"
+
+msgid "Running in the background"
+msgstr "Berjalan di latar belakang"
+
+msgid "Open now"
+msgstr "Terbuka sekarang"
+
+msgid "Stop %s?"
+msgstr "Hentikan %s?"
+
+msgid "Stop"
+msgstr "Berhenti"
+
+msgid "It closes now. Anything it was doing in the background stops until you open it again."
+msgstr "Aplikasi ditutup sekarang. Yang dikerjakannya di latar belakang berhenti sampai Anda membukanya lagi."
+
+msgid "Estimated: the measured battery drain is shared out by how long each part was on and how much each app made the processor, the screen and Wi-Fi work. It starts again when the reader is unplugged after charging."
+msgstr "Perkiraan: pemakaian baterai yang terukur dibagi menurut lamanya tiap bagian menyala dan seberapa banyak tiap aplikasi membuat prosesor, layar, dan Wi-Fi bekerja. Hitungan dimulai lagi saat pembaca dicabut setelah diisi."
+
+msgid "Start counting again"
+msgstr "Hitung ulang"
+
+msgid "Start counting again?"
+msgstr "Hitung ulang?"
+
+msgid "Start again"
+msgstr "Mulai lagi"
+
+msgid "Battery usage is cleared and counted from now."
+msgstr "Pemakaian baterai dihapus dan dihitung mulai sekarang."
+
+msgid "Needed for the store, updates, sync and FTP. Off saves the most after the light."
+msgstr "Diperlukan untuk toko, pembaruan, sinkronisasi, dan FTP. Dimatikan paling hemat setelah lampu."
+
+msgid "FTP server"
+msgstr "Server FTP"
+
+msgid "Lets a computer change your files over Wi-Fi. Only while Wi-Fi is on."
+msgstr "Memungkinkan komputer mengubah berkas Anda lewat Wi-Fi. Hanya selama Wi-Fi menyala."
+
+msgid "Automatic update checks"
+msgstr "Pemeriksaan pembaruan otomatis"
+
+msgid "Looks for new versions of GlyphexOS and your apps now and then."
+msgstr "Sesekali mencari versi baru GlyphexOS dan aplikasi Anda."
+
+msgid "Check for updates on waking"
+msgstr "Periksa pembaruan saat bangun"
+
+msgid "Also looks when the reader wakes up."
+msgstr "Juga mencari saat pembaca bangun."
+
+msgid "Apps may show messages. Off: no app can wake the screen with one."
+msgstr "Aplikasi boleh menampilkan pesan. Mati: tidak ada aplikasi yang bisa membangunkan layar dengan pesan."
+
+msgid "Clipboard history"
+msgstr "Sejarah papan klip"
+
+msgid "Status light heartbeat"
+msgstr "Kedipan lampu status"
+
+msgid "Blinks the white light every 3 s (diagnostics)."
+msgstr "Lampu putih berkedip setiap 3 detik (diagnostik)."
+
+msgid "Apps running now"
+msgstr "Aplikasi yang berjalan"
+
+msgid "In front"
+msgstr "Di depan"
+
+msgid "Open behind it"
+msgstr "Terbuka di belakang"
+
+msgid "In the background"
+msgstr "Di latar belakang"
+
+msgid "memory %s"
+msgstr "memori %s"
+
+msgid "running %s"
+msgstr "berjalan %s"
+
+msgid "%d%% of the battery use"
+msgstr "%d%% dari pemakaian baterai"
+
+msgid "%s was stopped"
+msgstr "%s dihentikan"
+
+msgid "No app is running."
+msgstr "Tidak ada aplikasi yang berjalan."
+
+msgid "Start by themselves"
+msgstr "Mulai sendiri"
+
+msgid "These apps work in the background from the moment the reader starts (messages, sync, transfers). Off: only while you have them open."
+msgstr "Aplikasi ini bekerja di latar belakang sejak pembaca menyala (pesan, sinkronisasi, transfer). Mati: hanya selama Anda membukanya."
+
+msgid "Starts with the reader"
+msgstr "Mulai bersama pembaca"
+
+msgid "Only when opened"
+msgstr "Hanya saat dibuka"
+
+msgid "System services"
+msgstr "Layanan sistem"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Connected"
+msgstr "Terhubung"
+
+msgid "Connecting…"
+msgstr "Menghubungkan…"
+
+msgid "Disconnect"
+msgstr "Putuskan"
+
+msgid "Refresh"
+msgstr "Segarkan"
+
+msgid "Running now"
+msgstr "Berjalan sekarang"
+
 msgid "Hidden"
 msgstr "Tersembunyi"
 
@@ -1753,12 +1990,6 @@ msgstr "Tambahkan VPN"
 msgid "WireGuard files (.conf)"
 msgstr "File WireGuard (.conf)"
 
-msgid "Connected"
-msgstr "Terhubung"
-
-msgid "Connecting…"
-msgstr "Menghubungkan…"
-
 msgid "%s  ·  your address there: %s"
 msgstr "%s  ·  alamat Anda di sana: %s"
 
@@ -1771,11 +2002,17 @@ msgstr "Ini terhubung dengan Wi-Fi"
 msgid "Choose below what should go through it"
 msgstr "Pilih di bawah apa yang harus melewatinya"
 
-msgid "Disconnect"
-msgstr "Putuskan"
-
 msgid "Connect"
 msgstr "Hubungkan"
+
+msgid "The system"
+msgstr "Sistem"
+
+msgid "Through the VPN now: %s"
+msgstr "Lewat VPN sekarang: %s"
+
+msgid "Directly over Wi-Fi: %s"
+msgstr "Langsung lewat Wi-Fi: %s"
 
 msgid "What goes through the VPN"
 msgstr "Apa yang melalui VPN"
@@ -1828,8 +2065,8 @@ msgstr "Caranya"
 msgid "Connect by itself"
 msgstr "Sambungkan otomatis"
 
-msgid "When a chosen app opens; off again a few minutes after it closes"
-msgstr "Ketika aplikasi yang dipilih dibuka; mati lagi beberapa menit setelah ditutup"
+msgid "When a chosen app opens; off again when it closes"
+msgstr "Saat aplikasi pilihan dibuka; mati lagi saat ditutup"
 
 msgid "As soon as Wi-Fi is there"
 msgstr "Segera setelah Wi-Fi disediakan, Anda dapat mengaksesnya"
@@ -2660,6 +2897,69 @@ msgstr "Sandi dari “%s”. Buku tersebut disimpan di Kobo ini."
 msgid "Skip"
 msgstr "Lewati"
 
+msgid "When you put it down"
+msgstr "Saat Anda meletakkannya"
+
+msgid "The reader sleeps by itself when you stop using it, and wakes with the power button. Sleeping uses almost no battery."
+msgstr "Pembaca tidur sendiri saat Anda berhenti memakainya dan bangun dengan tombol daya. Tidur hampir tidak memakai baterai."
+
+msgid "5 minutes"
+msgstr "5 menit"
+
+msgid "10 minutes"
+msgstr "10 menit"
+
+msgid "30 minutes"
+msgstr "30 menit"
+
+msgid "then sleep"
+msgstr "lalu tidur"
+
+msgid "Sleep cover"
+msgstr "Sampul tidur"
+
+msgid "Sleep when a magnetic cover is closed, wake when it opens"
+msgstr "Tidur saat sampul magnet ditutup, bangun saat dibuka"
+
+msgid "The sleep screen shows"
+msgstr "Layar tidur menampilkan"
+
+msgid "The logo"
+msgstr "Logo"
+
+msgid "The page"
+msgstr "Halaman"
+
+msgid "Files and updates"
+msgstr "Berkas dan pembaruan"
+
+msgid "With Wi-Fi on, a computer in your network can copy books to the reader and back (FTP), and the GlyphexOS desktop program can set it up. You can change all of this later in Settings."
+msgstr "Dengan Wi-Fi menyala, komputer di jaringan Anda bisa menyalin buku ke pembaca dan sebaliknya (FTP), dan program desktop GlyphexOS bisa mengaturnya. Semua ini bisa diubah nanti di Pengaturan."
+
+msgid "Files over Wi-Fi (FTP)"
+msgstr "Berkas lewat Wi-Fi (FTP)"
+
+msgid "On while Wi-Fi is on; the address is in Settings > Wi-Fi & FTP"
+msgstr "Menyala selama Wi-Fi menyala; alamatnya ada di Pengaturan > Wi-Fi & FTP"
+
+msgid "FTP password"
+msgstr "Kata sandi FTP"
+
+msgid "Set · tap to change it"
+msgstr "Sudah diatur · ketuk untuk mengubah"
+
+msgid "None: anyone in your network can connect · tap to set one"
+msgstr "Tidak ada: siapa pun di jaringan Anda bisa terhubung · ketuk untuk mengatur"
+
+msgid "Ask before sharing over USB"
+msgstr "Tanyakan sebelum berbagi lewat USB"
+
+msgid "When a computer is plugged in. Off: the card is shared at once"
+msgstr "Saat komputer dicolokkan. Mati: kartu langsung dibagikan"
+
+msgid "Also looks when the reader wakes up"
+msgstr "Juga mencari saat pembaca bangun"
+
 msgid "Name: %s  (folder /home/%s)"
 msgstr "Nama: %s  (folder /home/%s)"
 
@@ -2683,6 +2983,18 @@ msgstr "terhubung"
 
 msgid "not connected yet"
 msgstr "belum tersambung"
+
+msgid "Files over Wi-Fi: %s"
+msgstr "Berkas lewat Wi-Fi: %s"
+
+msgid "on, with a password"
+msgstr "nyala, dengan kata sandi"
+
+msgid "on, without a password"
+msgstr "nyala, tanpa kata sandi"
+
+msgid "off"
+msgstr "mati"
 
 msgid "Ready"
 msgstr "Siap"
@@ -2788,9 +3100,6 @@ msgstr "Semua sudah selesai"
 msgid "Stop all"
 msgstr "Hentikan semua"
 
-msgid "Stop"
-msgstr "Berhenti"
-
 msgid "Apps are being installed"
 msgstr "Aplikasi sedang dipasang"
 
@@ -2871,9 +3180,6 @@ msgstr "Matikan"
 
 msgid "Turn on"
 msgstr "Nyalakan"
-
-msgid "Refresh"
-msgstr "Segarkan"
 
 msgid "Refreshing…"
 msgstr "Memuat ulang…"
@@ -4105,6 +4411,21 @@ msgstr "Server VPN tidak menjawab. Periksa berkasnya, atau coba server lain."
 msgid "Connect to Wi-Fi first."
 msgstr "Pertama-tama."
 
+msgid "GlyphexOS (system)"
+msgstr "GlyphexOS (sistem)"
+
+msgid "Screen (drawing)"
+msgstr "Layar (menggambar)"
+
+msgid "Network (system)"
+msgstr "Jaringan (sistem)"
+
+msgid "Wi-Fi (staying connected)"
+msgstr "Wi-Fi (tetap terhubung)"
+
+msgid "Standby base (memory, chips)"
+msgstr "Pemakaian dasar (memori, cip)"
+
 msgid "Display & light"
 msgstr "Layar & cahaya"
 
@@ -4209,6 +4530,18 @@ msgstr "Sekitar %d jam bacaan tersisa"
 
 msgid "(or %d days if it only sleeps)"
 msgstr "(atau %d hari jika hanya tidur)"
+
+msgid "Nothing measured since the last charge yet"
+msgstr "Belum ada yang diukur sejak terakhir diisi"
+
+msgid "Most: %s (%d %%)"
+msgstr "Paling banyak: %s (%d %%)"
+
+msgid "Apps open: %d, in the background: %d"
+msgstr "Aplikasi terbuka: %d, di latar belakang: %d"
+
+msgid "Apps open: %d"
+msgstr "Aplikasi terbuka: %d"
 
 msgid "daylight saving time"
 msgstr "waktu musim panas"
@@ -4681,9 +5014,6 @@ msgstr "Buka beberapa jenis berkas dengan pembaca manajer yang berbeda."
 msgid "Installed reading managers"
 msgstr "Manajer bacaan terpasang"
 
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
-
 msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
 msgstr "Tombol Wi-Fi pada bar atas untuk menyalakan dan mematikannya, tahan untuk memilih jaringan. Matikan untuk menghemat baterai."
 
@@ -4698,9 +5028,6 @@ msgstr "Rincian koneksi"
 
 msgid "IP address, router, signal, MAC address."
 msgstr "Alamat IP, router, sinyal, alamat MAC."
-
-msgid "VPN"
-msgstr "VPN"
 
 msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
 msgstr "Kirim semua, atau hanya aplikasi yang Anda pilih, melalui WireGuard VPN."
@@ -4725,9 +5052,6 @@ msgstr "Alamat untuk komputer Anda"
 
 msgid "FTP server (files over Wi-Fi)"
 msgstr "Server FTP (berkas melalui Wi-Fi)"
-
-msgid "FTP server"
-msgstr "Server FTP"
 
 msgid "Lets a computer on the same network read and change the files on the SD card."
 msgstr "Memungkinkan komputer di jaringan yang sama untuk membaca dan mengubah berkas pada kartu SD."
@@ -4777,6 +5101,12 @@ msgstr "Tidak ada koneksi tanpa VPN"
 msgid "How long it lasts"
 msgstr "Berapa lamakah"
 
+msgid "What used the battery since it was last charged: each app, the screen, the front light, Wi-Fi, sleep."
+msgstr "Apa yang memakai baterai sejak terakhir diisi: tiap aplikasi, layar, lampu depan, Wi-Fi, tidur."
+
+msgid "Apps that are open or work in the background, and system services: see what they use and switch them off."
+msgstr "Aplikasi yang terbuka atau bekerja di latar belakang, dan layanan sistem: lihat pemakaiannya dan matikan."
+
 msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
 msgstr "Baterai yang tidak diisi sampai penuh lebih lambat aus. Isi sampai 100 % sebelum bepergian."
 
@@ -4791,9 +5121,6 @@ msgstr "Matikan"
 
 msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
 msgstr "Matikan sepenuhnya setelah tidur selama ini. Tidur menggunakan baterai yang sangat sedikit, dan dengan baterai hampir kosong pembaca akan mati sendiri."
-
-msgid "Sleep cover"
-msgstr "Sampul tidur"
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
 msgstr "Tidur ketika tutup magnetik tertutup dan bangun saat dibuka."
@@ -4905,9 +5232,6 @@ msgstr "Kirim notifikasi uji"
 
 msgid "Shows how notifications look."
 msgstr "Menunjukkan tampilan pemberitahuan."
-
-msgid "Clipboard history"
-msgstr "Sejarah papan klip"
 
 msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
 msgstr "Simpan apa yang Anda salin sebelumnya, untuk menempelkannya lagi nanti (di simpan di folder home Anda; terenkripsi jika folder home Anda). Mati: hanya hal terakhir yang Anda salin, dan hanya sampai Anda memulai ulang."
@@ -5382,9 +5706,6 @@ msgstr "PIN · enkripsi"
 
 msgid "Password · encrypted"
 msgstr "· enkripsi"
-
-msgid "Sleep"
-msgstr "Tidur"
 
 msgid "Too many wrong tries. Try again in %lu %s."
 msgstr "Terlalu banyak percobaan salah. Coba lagi dalam %lu %s."

@@ -7,6 +7,11 @@
 #include <glyphex/update.h>
 #include "runtime_internal.h"
 #include <glyphex/vpn.h>
+#include <glyphex/energy.h>
+#include <glyphex/config.h>
+#include <glyphex/i18n.h>
+#include <glyphex/runtime.h>
+#include <glyphex/packages.h>
 #include <glyphex/wifi.h>
 #include <glyphex/ftp.h>
 #include <glyphex/usbms.h>
@@ -218,9 +223,146 @@ static int sy_load(lua_State *L)
         SETF_S("name", l.task[i].name);
         lua_pushnumber(L, l.task[i].pm / 10.0); lua_setfield(L, -2, "cpu");
         SETF_I("stack_free", l.task[i].stack_free);
+        SETF_I("priority", l.task[i].prio);
+        SETF_I("cpu_s", l.task[i].cpu_s);
+        static const char *const states[] = { "running", "ready", "blocked", "suspended", "deleted", "invalid" };
+        SETF_S("state", states[l.task[i].state >= 0 && l.task[i].state < 6 ? l.task[i].state : 5]);
+        if (l.task[i].owner) SETF_S("app", l.task[i].owner);
         lua_rawseti(L, -2, i + 1);
     }
     lua_setfield(L, -2, "tasks");
+    return 1;
+}
+
+/* ------------------------------------------------------------ battery usage, processes (0.14, API 9) */
+
+static bool may_control(lua_State *L)
+{
+    const struct gx_proc *p = proc_of(L);
+    return p->pkg.system || strstr(p->pkg.permissions, "system") != NULL;
+}
+
+static const char *who_name(const char *id)
+{
+    static const struct { const char *id, *name; } sys[] = {
+        { "sys.kernel", N_("GlyphexOS (system)") }, { "sys.display", N_("Screen (drawing)") }, { "sys.network", N_("Network (system)") },
+        { "sys.wifi_idle", N_("Wi-Fi (staying connected)") }, { "sys.light", N_("Front light") }, { "sys.sleep", N_("Sleep") },
+        { "sys.base", N_("Standby base (memory, chips)") }, { "sys.touch", N_("Touch screen") }, { "sys.other", N_("Other") } };
+    for (unsigned i = 0; i < sizeof(sys) / sizeof(sys[0]); i++) if (!strcmp(sys[i].id, id)) return T(sys[i].name);
+    const struct package *pk = packages_find(id);
+    return pk ? pk->name : id;
+}
+
+/* gx.power.usage() -> { since=, since_percent=, on_battery_s=, asleep_s=, total_mwh=,
+ *   parts = { screen=mWh, light=, wifi=, cpu=, touch=, led=, sleep=, base= },
+ *   who = { {id=, name=, system=bool, mwh=, cpu_mwh=, screen_mwh=, net_mwh=, cpu_s=, front_s=, conns=}, ... },
+ *   hours = { {hour=unix hour, mwh=, parts={...}}, ... 24, oldest first } } */
+static int pw_usage(lua_State *L)
+{
+    struct energy_report *r = malloc(sizeof(*r));
+    if (!r) return 0;
+    energy_report(r);
+    lua_createtable(L, 0, 9);
+    if (r->since) SETF_I("since", r->since);
+    SETF_I("since_percent", r->since_percent);
+    SETF_I("on_battery_s", r->on_battery_s);
+    SETF_I("asleep_s", r->asleep_s);
+    lua_pushnumber(L, (double)r->total_uwh / 1000.0); lua_setfield(L, -2, "total_mwh");
+    lua_createtable(L, 0, EP_COUNT);
+    for (int p = 0; p < EP_COUNT; p++) { lua_pushnumber(L, (double)r->part[p] / 1000.0); lua_setfield(L, -2, energy_part_name(p)); }
+    lua_setfield(L, -2, "parts");
+    lua_createtable(L, r->nwho, 0);
+    for (int i = 0; i < r->nwho; i++) {
+        const struct energy_who *w = &r->who[i];
+        lua_createtable(L, 0, 10);
+        SETF_S("id", w->id);
+        SETF_S("name", who_name(w->id));
+        SETF_B("system", !strncmp(w->id, "sys.", 4));
+        lua_pushnumber(L, (double)w->uwh / 1000.0); lua_setfield(L, -2, "mwh");
+        lua_pushnumber(L, (double)w->cpu_uwh / 1000.0); lua_setfield(L, -2, "cpu_mwh");
+        lua_pushnumber(L, (double)w->screen_uwh / 1000.0); lua_setfield(L, -2, "screen_mwh");
+        lua_pushnumber(L, (double)w->net_uwh / 1000.0); lua_setfield(L, -2, "net_mwh");
+        SETF_I("cpu_s", w->cpu_ms / 1000);
+        SETF_I("front_s", w->front_s);
+        SETF_I("conns", w->conns);
+        lua_rawseti(L, -2, i + 1);
+    }
+    lua_setfield(L, -2, "who");
+    lua_createtable(L, r->nhours, 0);
+    for (int i = 0; i < r->nhours; i++) {
+        lua_createtable(L, 0, 3);
+        SETF_I("hour", r->hours[i].hour);
+        lua_pushnumber(L, (double)r->hours[i].uwh / 1000.0); lua_setfield(L, -2, "mwh");
+        lua_createtable(L, 0, EP_COUNT);
+        for (int p = 0; p < EP_COUNT; p++) { SETF_I(energy_part_name(p), r->hours[i].part_mwh[p]); }
+        lua_setfield(L, -2, "parts");
+        lua_rawseti(L, -2, i + 1);
+    }
+    lua_setfield(L, -2, "hours");
+    free(r);
+    return 1;
+}
+static int pw_usage_reset(lua_State *L)
+{
+    if (!may_control(L)) return fail(L, "not allowed");
+    energy_reset();
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+/* gx.system.processes() -> { {id=, name=, where="front"|"behind"|"background", home=, system=,
+ *   autostart=, memory=, memory_peak=, running_s=, cpu_ms=, events=}, ... } */
+static int sy_processes(lua_State *L)
+{
+    struct runtime_proc *pr = malloc(sizeof(*pr) * 24);
+    int n = pr ? runtime_list(pr, 24) : 0;
+    static const char *const where[] = { "front", "behind", "background" };
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) {
+        lua_createtable(L, 0, 11);
+        SETF_S("id", pr[i].id); SETF_S("name", pr[i].name); SETF_S("where", where[pr[i].where]);
+        SETF_B("home", pr[i].home); SETF_B("system", pr[i].system); SETF_B("autostart", pr[i].autostart);
+        SETF_I("memory", (lua_Integer)pr[i].mem); SETF_I("memory_peak", (lua_Integer)pr[i].mem_peak);
+        SETF_I("running_s", (uptime_ms() - pr[i].started_ms) / 1000);
+        SETF_I("cpu_ms", (lua_Integer)(pr[i].cpu_us / 1000));
+        SETF_I("events", pr[i].events);
+        lua_rawseti(L, -2, i + 1);
+    }
+    free(pr);
+    return 1;
+}
+static int sy_stop(lua_State *L)
+{
+    const char *id = luaL_checkstring(L, 1);
+    if (!may_control(L)) return fail(L, "not allowed");
+    if (!strcmp(id, proc_of(L)->pkg.id)) return fail(L, "use gx.exit");
+    if (runtime_stop(id, "stopped in Settings") < 0) return fail(L, "it is not running");
+    lua_pushboolean(L, 1);
+    return 1;
+}
+static int sy_start_background(lua_State *L)
+{
+    if (!may_control(L)) return fail(L, "not allowed");
+    lua_pushboolean(L, runtime_start_background(luaL_checkstring(L, 1)));
+    return 1;
+}
+
+/* gx.system.set_background(id, on): an app with background = auto starts with
+ * the reader (on) or only when opened (off); applied at once. */
+static int sy_set_background(lua_State *L)
+{
+    const char *id = luaL_checkstring(L, 1);
+    bool on = lua_toboolean(L, 2);
+    if (!may_control(L)) return fail(L, "not allowed");
+    const struct package *pk = packages_find(id);
+    if (!pk || !pk->autostart) return fail(L, "this app does not run in the background");
+    char key[96];
+    ksnprintf(key, sizeof(key), "apps.background.%s", id);
+    config_set(key, on ? "1" : "0");
+    config_save(CONFIG_PATH);
+    if (on) runtime_start_background(id);
+    else runtime_stop_background(id, "background start switched off", 3000);
+    lua_pushboolean(L, 1);
     return 1;
 }
 
@@ -571,12 +713,29 @@ static int vp_connect(lua_State *L)
     return 1;
 }
 static int vp_disconnect(lua_State *L) { if (vpn_allowed(L)) vpn_disconnect(); return 0; }
+/* gx.vpn.users() -> { {id=, tunnel=n, direct=n, ago_s=}, ... }: who connected
+ * while the tunnel was up, through it or around it (0.14). */
+static int vp_users(lua_State *L)
+{
+    struct vpn_user u[12];
+    int n = vpn_users(u, 12);
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) {
+        lua_createtable(L, 0, 4);
+        SETF_S("id", u[i].id);
+        SETF_I("tunnel", u[i].tunnel);
+        SETF_I("direct", u[i].direct);
+        SETF_I("ago_s", (uptime_ms() - u[i].last_ms) / 1000);
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 1;
+}
 
 void lapi_net_open(lua_State *L)
 {
     static const luaL_Reg vpn[] = {
         { "status", vp_status }, { "list", vp_list }, { "import", vp_import }, { "remove", vp_remove },
-        { "connect", vp_connect }, { "disconnect", vp_disconnect }, { NULL, NULL } };
+        { "connect", vp_connect }, { "disconnect", vp_disconnect }, { "users", vp_users }, { NULL, NULL } };
     luaL_newlib(L, vpn);
     lua_setfield(L, -2, "vpn");
     static const luaL_Reg net[] = {
@@ -608,9 +767,15 @@ void lapi_net_open(lua_State *L)
     lua_setfield(L, -2, "usb");
     lua_getfield(L, -1, "power");
     lua_pushcfunction(L, pw_stats); lua_setfield(L, -2, "battery_stats");
+    lua_pushcfunction(L, pw_usage); lua_setfield(L, -2, "usage");
+    lua_pushcfunction(L, pw_usage_reset); lua_setfield(L, -2, "usage_reset");
     lua_pop(L, 1);
     lua_getfield(L, -1, "system");
     lua_pushcfunction(L, sy_load); lua_setfield(L, -2, "load");
+    lua_pushcfunction(L, sy_processes); lua_setfield(L, -2, "processes");
+    lua_pushcfunction(L, sy_stop); lua_setfield(L, -2, "stop");
+    lua_pushcfunction(L, sy_start_background); lua_setfield(L, -2, "start_background");
+    lua_pushcfunction(L, sy_set_background); lua_setfield(L, -2, "set_background");
     lua_pop(L, 1);
     lua_getfield(L, -1, "package");
     lua_pushcfunction(L, pk_setting); lua_setfield(L, -2, "setting");
