@@ -27,9 +27,26 @@ Script to list them: see "How to continue" below.
 ## Status: system catalogue, 180 long texts — DONE
 Done (all 22 languages): the 180 long system texts, msgid >= 60 chars, written 2026-12-18
 
-## Status: apps (GlyphexOS-apps)
-Todo (not started): bible (19 long texts), browser (18), and about 140 more spread over the other apps.
-Bump `version` + CHANGELOG of every app that is touched (see CLAUDE.md), then tools/publish.sh.
+## Status: apps (GlyphexOS-apps, 144 unique long texts in 26 apps)
+Done and published (apps 1.x.y+1): de fr es it pt
+Todo: ar cs el fa he hi id ja ko nl pl ru sv th tr uk vi zh
+Method used: the 144 unique long English texts are listed once (number = index), one
+`N<TAB>translation` file per language, mapped to `english<TAB>translation` and filled into
+all 26 app dirs at once with `tools/i18n.py fill <lang> <file> ../GlyphexOS-apps/src/<app> ...`.
+After each batch of languages: bump `version` + CHANGELOG of every touched app, `check_apps.py`,
+`tools/publish.sh`, push GlyphexOS-apps (do NOT create a system release for this).
+Quoted button names inside a long text must equal the app catalogue's own label for that button.
+
+## Found while working: short texts that are still bad (second pass needed)
+The catalogues of the apps still hold many badly machine-translated SHORT texts. Examples
+seen in `browser`/`clock`/`hardcover` (check every app, every language):
+- "Bookmark this page": tr "Bu sayfayı bir not defteri oluşturun", fa "...چوب الف کنید", th (doubled), ru, he, vi
+- "New alarm": ru "Новая тревога", uk "Нова нагадування", vi "Sóng báo mới", ja "新しいアラームです", ko "새 알람이야", zh "新的报警"
+- system zh: "%d of %d (%d%%)" -> "%2$d人中有%1$d人(%3$d %% ) 是这样的" (wrong meaning)
+- hi uses "एप्पल स्टोर" for App Store in some places; ko "앱 스토어" vs "App Store"
+Suggested next step: dump all msgids with len < 60 of an app, read the language column by eye,
+fix the wrong ones (sort by app popularity: browser, clock, matrix, hardcover, bible, files).
+Medium texts (30-59 chars) were not looked at at all.
 
 ## How to continue
 1. List the long msgids: parse `de.po`, keep `len(msgid) >= 60`.
