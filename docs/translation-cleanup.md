@@ -24,9 +24,8 @@ Script to list them: see "How to continue" below.
   Fonts, Dictionaries, Manga, VPN). "App Store" stays "App Store" (ar/fa/he may use their store name as in the catalogue).
 - `%s` = "PIN" or "password" is a bare noun: write "your lock (%s)"-style so gender never breaks.
 
-## Status: system catalogue, 180 long texts
-Done: de fr es it pt nl pl ru uk cs sv tr id vi
-Todo: ar el fa he hi ja ko th zh
+## Status: system catalogue, 180 long texts — DONE
+Done (all 22 languages): the 180 long system texts, msgid >= 60 chars, written 2026-12-18
 
 ## Status: apps (GlyphexOS-apps)
 Todo (not started): bible (19 long texts), browser (18), and about 140 more spread over the other apps.
