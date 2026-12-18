@@ -51,7 +51,7 @@ msgid "Remove %s?"
 msgstr "Αφαίρεση %s;"
 
 msgid "The app is removed from this Kobo. Keep its data (downloads, settings, chats) in case you install it again from the App Store, or delete it too."
-msgstr "Η εφαρμογή έχει καταργηθεί από αυτό το. Διατηρήστε τα δεδομένα της (λήψεις, ρυθμίσεις, συνομιλίες) σε περίπτωση που την εγκαταστήσετε ξανά από το ή διαγράψτε και αυτήν."
+msgstr "Η εφαρμογή θα αφαιρεθεί από αυτό το Kobo. Κρατήστε τα δεδομένα της (λήψεις, ρυθμίσεις, συνομιλίες) σε περίπτωση που την εγκαταστήσετε ξανά από το App Store ή διαγράψτε τα κι αυτά."
 
 msgid "Delete all"
 msgstr "Διαγράψτε τα όλα"
@@ -179,7 +179,7 @@ msgid "No apps installed"
 msgstr "Δεν έχουν εγκατασταθεί εφαρμογές"
 
 msgid "Get apps in the App Store, or copy app packages (.gxa files) into %s on the SD card."
-msgstr "Βρείτε εφαρμογές στο App Store ή αντιγράψτε πακέτα εφαρμογών (αρχεία .gxa) στον φάκελο %s της κάρτας SD."
+msgstr "Αποκτήστε εφαρμογές από το App Store ή αντιγράψτε πακέτα εφαρμογών (αρχεία .gxa) στο %s της κάρτας SD."
 
 msgid "Apps"
 msgstr "Εφαρμογές"
@@ -188,7 +188,7 @@ msgid "This folder is empty. Tap + to add apps."
 msgstr "Αυτός ο φάκελος είναι κενός. Πατήστε + για να προσθέσετε εφαρμογές."
 
 msgid "This folder is empty. Hold an app on the Apps page and choose “Add to folder”."
-msgstr "Αυτός ο φάκελος είναι κενός. Κρατήστε πατημένο ένα εικονίδιο εφαρμογής στη σελίδα Εφαρμογές και επιλέξτε «Προσθήκη στο φάκελο»."
+msgstr "Αυτός ο φάκελος είναι άδειος. Πατήστε παρατεταμένα μια εφαρμογή στη σελίδα Εφαρμογές και επιλέξτε «Προσθήκη στον φάκελο»."
 
 msgid "App list updated"
 msgstr "Η λίστα εφαρμογών ενημερώθηκε"
@@ -284,19 +284,19 @@ msgid "Update checks, time, KDE Connect and other connections of the system"
 msgstr "Έλεγχοι ενημερώσεων, ώρα, KDE Connect και άλλες συνδέσεις του συστήματος"
 
 msgid "Wi-Fi was on but nothing was sent. Switch it off when you do not need it."
-msgstr "Το Wi-Fi ήταν ανοιχτό αλλά δεν στάλθηκε τίποτα. Κλείστε το όταν δεν το χρειάζεστε."
+msgstr "Το Wi-Fi ήταν ενεργό αλλά δεν στάλθηκε τίποτα. Απενεργοποιήστε το όταν δεν το χρειάζεστε."
 
 msgid "Lower the light or use it less to save the most"
 msgstr "Λιγότερο ή πιο σύντομο φως εξοικονομεί τα περισσότερα"
 
 msgid "Memory and chips that are always on while the reader is awake"
-msgstr "Μνήμη και κυκλώματα που είναι πάντα αναμμένα όσο η συσκευή είναι ξύπνια"
+msgstr "Μνήμη και τσιπ που είναι πάντα ενεργά όσο η συσκευή είναι ξύπνια"
 
 msgid "The touch screen waiting for your finger"
 msgstr "Η οθόνη αφής που περιμένει το δάχτυλό σας"
 
 msgid "Nothing measured yet. Battery usage is counted while the reader runs on its battery, from the moment it was last charged."
-msgstr "Δεν έχει μετρηθεί τίποτα ακόμη. Η κατανάλωση μετριέται όσο η συσκευή λειτουργεί με μπαταρία, από την τελευταία φόρτιση."
+msgstr "Δεν έχει μετρηθεί τίποτα ακόμη. Η χρήση μετριέται όσο η συσκευή λειτουργεί με μπαταρία, από την τελευταία φόρτιση."
 
 msgid "Battery usage"
 msgstr "Κατανάλωση μπαταρίας"
@@ -323,7 +323,7 @@ msgid "It closes now. Anything it was doing in the background stops until you op
 msgstr "Κλείνει τώρα. Ό,τι έκανε στο παρασκήνιο σταματά μέχρι να την ανοίξετε ξανά."
 
 msgid "Estimated: the measured battery drain is shared out by how long each part was on and how much each app made the processor, the screen and Wi-Fi work. It starts again when the reader is unplugged after charging."
-msgstr "Εκτίμηση: η μετρημένη κατανάλωση μοιράζεται ανάλογα με το πόση ώρα ήταν ανοιχτό κάθε μέρος και πόση δουλειά έδωσε κάθε εφαρμογή στον επεξεργαστή, την οθόνη και το Wi-Fi. Η μέτρηση ξεκινά ξανά όταν η συσκευή αποσυνδέεται μετά τη φόρτιση."
+msgstr "Εκτίμηση: η μετρημένη κατανάλωση μπαταρίας μοιράζεται ανάλογα με το πόση ώρα ήταν ενεργό κάθε μέρος και πόσο επιβάρυνε κάθε εφαρμογή τον επεξεργαστή, την οθόνη και το Wi-Fi. Ξεκινά ξανά όταν η συσκευή αποσυνδεθεί μετά τη φόρτιση."
 
 msgid "Start counting again"
 msgstr "Νέα μέτρηση"
@@ -338,19 +338,19 @@ msgid "Battery usage is cleared and counted from now."
 msgstr "Η κατανάλωση μπαταρίας διαγράφεται και μετριέται από τώρα."
 
 msgid "Needed for the store, updates, sync and FTP. Off saves the most after the light."
-msgstr "Χρειάζεται για το κατάστημα, τις ενημερώσεις, τον συγχρονισμό και το FTP. Κλειστό εξοικονομεί τα περισσότερα μετά το φως."
+msgstr "Απαραίτητο για το κατάστημα, τις ενημερώσεις, τον συγχρονισμό και το FTP. Μετά τον φωτισμό, η απενεργοποίησή του εξοικονομεί τα περισσότερα."
 
 msgid "FTP server"
 msgstr "Διακομιστής FTP"
 
 msgid "Lets a computer change your files over Wi-Fi. Only while Wi-Fi is on."
-msgstr "Επιτρέπει σε έναν υπολογιστή να αλλάζει τα αρχεία σας μέσω Wi-Fi. Μόνο όσο το Wi-Fi είναι ανοιχτό."
+msgstr "Επιτρέπει σε έναν υπολογιστή να αλλάζει τα αρχεία σας μέσω Wi-Fi. Μόνο όταν το Wi-Fi είναι ενεργό."
 
 msgid "Automatic update checks"
 msgstr "Αυτόματος έλεγχος ενημερώσεων"
 
 msgid "Looks for new versions of GlyphexOS and your apps now and then."
-msgstr "Ψάχνει κατά καιρούς για νέες εκδόσεις του GlyphexOS και των εφαρμογών σας."
+msgstr "Ελέγχει πού και πού για νέες εκδόσεις του GlyphexOS και των εφαρμογών σας."
 
 msgid "Check for updates on waking"
 msgstr "Έλεγχος ενημερώσεων κατά το ξύπνημα"
@@ -401,7 +401,7 @@ msgid "Start by themselves"
 msgstr "Ξεκινούν μόνες τους"
 
 msgid "These apps work in the background from the moment the reader starts (messages, sync, transfers). Off: only while you have them open."
-msgstr "Αυτές οι εφαρμογές δουλεύουν στο παρασκήνιο από την εκκίνηση της συσκευής (μηνύματα, συγχρονισμός, μεταφορές). Ανενεργό: μόνο όσο τις έχετε ανοιχτές."
+msgstr "Αυτές οι εφαρμογές λειτουργούν στο παρασκήνιο από την εκκίνηση της συσκευής (μηνύματα, συγχρονισμός, μεταφορές). Ανενεργό: μόνο όσο τις έχετε ανοιχτές."
 
 msgid "Starts with the reader"
 msgstr "Ξεκινά με τη συσκευή"
@@ -434,7 +434,7 @@ msgid "Hidden"
 msgstr "Κρυφά"
 
 msgid "Left to right, as in the top bar above. Switch an item off to hide it; ‹ and › move it. \"You\" is your picture: tap it in the top bar to switch user, lock the reader or change your picture."
-msgstr "Από αριστερά προς τα δεξιά, όπως στην επάνω γραμμή παραπάνω. Απενεργοποιήστε ένα στοιχείο για να το αποκρύψετε. \"Εσείς\" είναι η εικόνα σας: πατήστε το στην επάνω γραμμή για να αλλάξετε χρήστη, να κλειδώσετε τον αναγνώστη ή να αλλάξετε την εικόνα σας."
+msgstr "Από αριστερά προς τα δεξιά, όπως στην επάνω γραμμή. Απενεργοποιήστε ένα στοιχείο για να το κρύψετε· τα ‹ και › το μετακινούν. Το «Εσείς» είναι η εικόνα σας: πατήστε το στην επάνω γραμμή για να αλλάξετε χρήστη, να κλειδώσετε τη συσκευή ή να αλλάξετε την εικόνα σας."
 
 msgid "Shown"
 msgstr "Εμφανίζονται"
@@ -476,7 +476,7 @@ msgid "Settings"
 msgstr "Ρυθμίσεις"
 
 msgid "Left to right, as at the bottom of the home screen. Settings always stays (so you can come back here). Add your favourite apps: a tap on them in the bar opens them. At most 6."
-msgstr "Από αριστερά προς τα δεξιά, όπως στο κάτω μέρος της αρχικής οθόνης. Οι ρυθμίσεις παραμένουν πάντα (για να μπορείτε να επιστρέψετε εδώ). Προσθέστε τις αγαπημένες σας εφαρμογές: αγγίξτε τις στη γραμμή για να τις ανοίξετε. Το πολύ 6."
+msgstr "Από αριστερά προς τα δεξιά, όπως στο κάτω μέρος της αρχικής οθόνης. Οι Ρυθμίσεις μένουν πάντα (ώστε να μπορείτε να επιστρέψετε εδώ). Προσθέστε τις αγαπημένες σας εφαρμογές: πατώντας τες στη γραμμή, ανοίγουν. Το πολύ 6."
 
 msgid "App"
 msgstr "Παράρτημα"
@@ -503,7 +503,7 @@ msgid "Home screen bar"
 msgstr "Γραμμή αρχικής οθόνης"
 
 msgid "A picture behind your apps on the home screen. It is lightened so the names stay readable; on E Ink a calm picture with few details works best."
-msgstr "Μια εικόνα πίσω από τις εφαρμογές σας στην αρχική οθόνη. Είναι φωτεινή ώστε τα ονόματα να παραμένουν αναγνώσιμα."
+msgstr "Μια εικόνα πίσω από τις εφαρμογές σας στην αρχική οθόνη. Φωτίζεται ώστε τα ονόματα να διαβάζονται· σε E Ink ταιριάζει καλύτερα μια ήρεμη εικόνα με λίγες λεπτομέρειες."
 
 msgid "%s %% lighter"
 msgstr "%s %% πιο ανοιχτό"
@@ -536,13 +536,13 @@ msgid "Sleep screen"
 msgstr "Οθόνη ύπνου"
 
 msgid "While the reader sleeps (unless Settings > Power keeps the current page)."
-msgstr "Όταν ο αναγνώστης βρίσκεται σε κατάσταση αδράνειας (εκτός αν η επιλογή Ρυθμίσεις > Ενέργεια διατηρεί την τρέχουσα σελίδα)."
+msgstr "Όσο η συσκευή κοιμάται (εκτός αν οι Ρυθμίσεις > Ενέργεια και μπαταρία κρατούν την τρέχουσα σελίδα)."
 
 msgid "Power-off screen"
 msgstr "Οθόνη απενεργοποίησης"
 
 msgid "Stays on the screen after powering off: E Ink needs no power to keep it."
-msgstr "Παραμένει στην οθόνη μετά την απενεργοποίηση: Το μελάνι δεν χρειάζεται ενέργεια για να παραμείνει στην οθόνη."
+msgstr "Παραμένει στην οθόνη μετά τον τερματισμό: η E Ink δεν χρειάζεται ρεύμα για να κρατήσει την εικόνα."
 
 msgid "Restart screen"
 msgstr "Οθόνη επανεκκίνησης"
@@ -554,10 +554,10 @@ msgid "Lock screen"
 msgstr "Οθόνη κλειδώματος"
 
 msgid "The picture goes behind the PIN or password (lightened); the text shows under the date, e.g. who to call if it is found."
-msgstr "Η εικόνα πηγαίνει πίσω από τον κωδικό ή τον κωδικό πρόσβασης (ανάβει). Το κείμενο εμφανίζεται κάτω από την ημερομηνία, π.χ."
+msgstr "Η εικόνα μπαίνει πίσω από το PIN ή τον κωδικό (φωτισμένη)· το κείμενο εμφανίζεται κάτω από την ημερομηνία, π.χ. ποιον να καλέσει κάποιος αν βρεθεί η συσκευή."
 
 msgid "Your own picture and text on each screen. A picture fills the screen; the text shows on a card over it, or alone in the middle. These pictures are not encrypted: they show before an encrypted home folder is open."
-msgstr "Η δική σας εικόνα και το δικό σας κείμενο σε κάθε οθόνη. Μια εικόνα γεμίζει την οθόνη. Αυτές οι εικόνες δεν είναι κρυπτογραφημένες: εμφανίζονται πριν από το άνοιγμα ενός κρυπτογραφημένου αρχικού φακέλου."
+msgstr "Η δική σας εικόνα και το δικό σας κείμενο σε κάθε οθόνη. Μια εικόνα γεμίζει την οθόνη· το κείμενο εμφανίζεται σε κάρτα από πάνω ή μόνο του στη μέση. Οι εικόνες αυτές δεν είναι κρυπτογραφημένες: εμφανίζονται πριν ανοίξει ένας κρυπτογραφημένος αρχικός φάκελος."
 
 msgid "Picture"
 msgstr "Εικόνα"
@@ -707,7 +707,7 @@ msgid "Open with"
 msgstr "Άνοιγμα με"
 
 msgid "Reading managers that open %s files. Choose per format in Settings > Reading managers."
-msgstr "Διαχειριστές ανάγνωσης που ανοίγουν αρχεία %s. Επιλέξτε ανά μορφή στις Ρυθμίσεις > Διαχειριστές ανάγνωσης."
+msgstr "Εφαρμογές ανάγνωσης που ανοίγουν αρχεία %s. Επιλέξτε ανά μορφή στις Ρυθμίσεις > Εφαρμογές ανάγνωσης."
 
 msgid "Removed from Favourites"
 msgstr "Αφαιρέθηκε από τα αγαπημένα"
@@ -905,7 +905,7 @@ msgid "How the library looks"
 msgstr "Πώς φαίνεται η βιβλιοθήκη"
 
 msgid "Covers side by side: what you are reading first, then your categories"
-msgstr "Καλύμματα δίπλα-δίπλα: πρώτα αυτό που διαβάζετε, μετά οι κατηγορίες σας"
+msgstr "Εξώφυλλα δίπλα-δίπλα: πρώτα ό,τι διαβάζετε, μετά οι κατηγορίες σας"
 
 msgid "One book per line with its details"
 msgstr "Ένα βιβλίο ανά γραμμή με τις λεπτομέρειες του"
@@ -1065,7 +1065,7 @@ msgid "Only the collection goes; the books stay in your library."
 msgstr "Μόνο η συλλογή πηγαίνει, τα βιβλία παραμένουν στη βιβλιοθήκη σας."
 
 msgid "No collections yet. Collections are sections you name yourself: tap New, or hold a book and choose “Add to collection”."
-msgstr "Δεν υπάρχουν συλλογές ακόμα. Οι συλλογές είναι ενότητες που ονομάζετε εσείς: πατήστε Νέο ή κρατήστε πατημένο ένα βιβλίο και επιλέξτε «Προσθήκη στη συλλογή»."
+msgstr "Δεν υπάρχουν ακόμη συλλογές. Οι συλλογές είναι ενότητες που ονομάζετε εσείς: πατήστε Νέο ή πατήστε παρατεταμένα ένα βιβλίο και επιλέξτε «Προσθήκη στη συλλογή»."
 
 msgid "My books"
 msgstr "Τα βιβλία μου"
@@ -1101,7 +1101,7 @@ msgid "“%s” is empty"
 msgstr "Το “%s” είναι άδειο"
 
 msgid "Hold a book or a series in the library and choose “Add to collection”, or select several and tap Collection."
-msgstr "Κρατήστε ένα βιβλίο ή μια σειρά στη βιβλιοθήκη και επιλέξτε «Προσθήκη στη συλλογή» ή επιλέξτε πολλά και πατήστε Συλλογή."
+msgstr "Πατήστε παρατεταμένα ένα βιβλίο ή μια σειρά στη βιβλιοθήκη και επιλέξτε «Προσθήκη στη συλλογή», ή επιλέξτε πολλά και πατήστε Συλλογή."
 
 msgid "No favourites yet"
 msgstr "Δεν υπάρχουν αγαπημένα ακόμα"
@@ -1113,7 +1113,7 @@ msgid "Nothing here"
 msgstr "Δεν υπάρχει τίποτα εδώ"
 
 msgid "No entries in %s. Tap the section button to show another one."
-msgstr "Δεν υπάρχουν καταχωρήσεις στο %s. Πατήστε το κουμπί της ενότητας για να εμφανιστεί ένα άλλο."
+msgstr "Δεν υπάρχουν καταχωρίσεις στο «%s». Πατήστε το κουμπί ενότητας για να δείτε άλλη."
 
 msgid "Your library is empty"
 msgstr "Η βιβλιοθήκη σας είναι κενή"
@@ -1123,9 +1123,9 @@ msgid ""
 "\n"
 "Put each series in its own folder and number the files: \"Dune/01 - Dune.epub\", \"Snow White/Chapter 04.5.cbz\"."
 msgstr ""
-"Αντιγράψτε βιβλία, κόμικς και έγγραφα στον φάκελο Books (%s). Υποστηρίζονται EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML και RTF.\n"
+"Αντιγράψτε βιβλία, κόμικς και έγγραφα στον φάκελο Books (%s). Υποστηρίζονται τα EPUB, KEPUB, MOBI, AZW3, FB2, PDF, CBZ, CBR, TXT, HTML και RTF.\n"
 "\n"
-"Βάλτε κάθε σειρά στον δικό της φάκελο και αριθμήστε τα αρχεία: \"Dune/01 - Dune.epub\", \"Snow White/Chapter 04.5.cbz\"."
+"Βάλτε κάθε σειρά στον δικό της φάκελο και αριθμήστε τα αρχεία: «Dune/01 - Dune.epub», «Snow White/Chapter 04.5.cbz»."
 
 msgid "All other books"
 msgstr "Όλα τα άλλα βιβλία"
@@ -1346,7 +1346,7 @@ msgid "book finished     tap a day or a month"
 msgstr "πατήσετε μια ημέρα ή ένα μήνα"
 
 msgid "Set yourself a goal: a number of books, pages or hours in a year, books every month or minutes every day. GlyphexOS works out the pace you need and tells you whether you are on track."
-msgstr "Θέστε στον εαυτό σας έναν στόχο: ένα αριθμό βιβλίων, σελίδων ή ωρών σε ένα χρόνο, βιβλία κάθε μήνα ή λεπτά κάθε μέρα. Το υπολογίζει τον ρυθμό που χρειάζεστε και σας ενημερώνει αν βρίσκεστε στο σωστό δρόμο."
+msgstr "Θέστε έναν στόχο: έναν αριθμό βιβλίων, σελίδων ή ωρών τον χρόνο, βιβλία κάθε μήνα ή λεπτά κάθε μέρα. Το GlyphexOS υπολογίζει τον ρυθμό που χρειάζεστε και σας λέει αν τα πάτε καλά."
 
 msgid "%s of %s  (%d%%)"
 msgstr "%s από %s  (%d%%)"
@@ -1481,7 +1481,7 @@ msgid "Stats"
 msgstr "Στατιστικά"
 
 msgid "The books you read and finish appear here with their reading time."
-msgstr "Τα βιβλία που διαβάζετε και ολοκληρώνετε εμφανίζονται εδώ με τον χρόνο ανάγνωσης τους."
+msgstr "Τα βιβλία που διαβάζετε και τελειώνετε εμφανίζονται εδώ με τον χρόνο ανάγνωσής τους."
 
 msgid "Used by the reader (coming soon)."
 msgstr "Χρησιμοποιείται από τον αναγνώστη (σύντομα)."
@@ -1581,28 +1581,28 @@ msgid "Current: %s"
 msgstr "Τώρα: %s"
 
 msgid "Your books (EPUB, MOBI, FB2, text). Delete what you have read, or keep them on a computer."
-msgstr "Τα βιβλία σας (κείμενο). Διαγράψτε όσα έχετε διαβάσει ή κρατήστε τα σε έναν υπολογιστή, για να μην τα ξεχάσετε."
+msgstr "Τα βιβλία σας (EPUB, MOBI, FB2, κείμενο). Διαγράψτε όσα διαβάσατε ή κρατήστε τα σε υπολογιστή."
 
 msgid "Comics and manga (CBZ, CBR, folders of pictures). Pictures take a lot of space."
-msgstr "Κόμικς και μάνγκα (φάκελοι εικόνων). Οι φωτογραφίες καταλαμβάνουν πολύ χώρο."
+msgstr "Κόμικς και μάνγκα (CBZ, CBR, φάκελοι με εικόνες). Οι εικόνες πιάνουν πολύ χώρο."
 
 msgid "PDF and other page documents."
 msgstr "και άλλα έγγραφα σελίδων."
 
 msgid "Your highlights, notes and their exports. Small, and worth keeping."
-msgstr "Οι επισημάνσεις, οι σημειώσεις και η εξαγωγή τους. Μικρό, και αξίζει να το κρατήσετε."
+msgstr "Οι επισημάνσεις, οι σημειώσεις σας και οι εξαγωγές τους. Μικρά και αξίζει να τα κρατήσετε."
 
 msgid "Pictures, screenshots and drawings."
 msgstr "Εικόνες, στιγμιότυπα οθόνης και σχέδια."
 
 msgid "Files apps downloaded (browser, chat, torrents) that are not in your library."
-msgstr "Αρχεία που κατέβασαν εφαρμογές (περιηγητής, συνομιλίες, torrent) και δεν βρίσκονται στη βιβλιοθήκη σας."
+msgstr "Αρχεία που κατέβασαν εφαρμογές (πρόγραμμα περιήγησης, συνομιλία, torrents) και δεν είναι στη βιβλιοθήκη σας."
 
 msgid "The apps themselves. Built-in parts of GlyphexOS cannot be removed."
-msgstr "Οι ίδιες οι εφαρμογές. Τα ενσωματωμένα τμήματα του δεν μπορούν να αφαιρεθούν."
+msgstr "Οι ίδιες οι εφαρμογές. Τα ενσωματωμένα μέρη του GlyphexOS δεν μπορούν να αφαιρεθούν."
 
 msgid "What apps keep: chat history, offline pages, settings. Clearing it resets the app."
-msgstr "Τι κρατούν οι εφαρμογές: ιστορικό συνομιλιών, σελίδες εκτός σύνδεσης, ρυθμίσεις. Η εκκαθάριση του επαναφέρει την εφαρμογή."
+msgstr "Ό,τι κρατούν οι εφαρμογές: ιστορικό συνομιλιών, σελίδες εκτός σύνδεσης, ρυθμίσεις. Η εκκαθάριση επαναφέρει την εφαρμογή."
 
 msgid "Dictionaries you added, and the built-in English one."
 msgstr "Τα λεξικά που προσθέσατε και το ενσωματωμένο αγγλικό Λεξικά που προσθέσατε και το ενσωματωμένο αγγλικό."
@@ -1611,19 +1611,19 @@ msgid "Fonts you added for reading."
 msgstr "Γραμματοσειρές που προσθέσατε για ανάγνωση."
 
 msgid "Your reading sessions (calendar, streaks, time read). How long they are kept is a setting below."
-msgstr "Οι αναγνωστικές σας συνεδρίες (ημερολόγιο, σειρές, χρόνος ανάγνωσης). Για πόσο καιρό διατηρούνται είναι μια ρύθμιση που γίνεται παρακάτω."
+msgstr "Οι συνεδρίες ανάγνωσής σας (ημερολόγιο, σερί, χρόνος ανάγνωσης). Για πόσο διατηρούνται το ορίζετε παρακάτω."
 
 msgid "Book covers, web pages and other files apps can make again. Safe to clear at any time."
-msgstr "Εξώφυλλα βιβλίων, ιστοσελίδες και άλλα αρχεία μπορούν να δημιουργηθούν ξανά από εφαρμογές. Ασφαλής για να καθαρίσετε ανά πάσα στιγμή."
+msgstr "Εξώφυλλα, ιστοσελίδες και άλλα αρχεία που οι εφαρμογές μπορούν να δημιουργήσουν ξανά. Μπορείτε να τα καθαρίσετε ανά πάσα στιγμή με ασφάλεια."
 
 msgid "What the system writes about itself, to find problems. Limited by the log settings."
-msgstr "Τι γράφει το σύστημα για τον εαυτό του, για να βρει προβλήματα. Περιορίζεται από τις ρυθμίσεις καταγραφής."
+msgstr "Ό,τι γράφει το σύστημα για τον εαυτό του, για να βρίσκονται προβλήματα. Περιορίζεται από τις ρυθμίσεις καταγραφής."
 
 msgid "A downloaded GlyphexOS update. Deleted after it is installed; it is downloaded again if needed."
-msgstr "Μια ενημέρωση που έχετε κατεβάσει από το Διαδίκτυο. Διαγράφεται μετά την εγκατάσταση."
+msgstr "Μια ενημέρωση του GlyphexOS που έχει ληφθεί. Διαγράφεται μετά την εγκατάσταση· αν χρειαστεί, κατεβαίνει ξανά."
 
 msgid "GlyphexOS itself: programs, fonts, the built-in packages. Needed to start."
-msgstr "Το ίδιο το προγράμματα, γραμματοσειρές, τα ενσωματωμένα πακέτα. Έπρεπε να ξεκινήσουμε."
+msgstr "Το ίδιο το GlyphexOS: προγράμματα, γραμματοσειρές, τα ενσωματωμένα πακέτα. Απαραίτητο για την εκκίνηση."
 
 msgid "The home folders of the other people using this reader."
 msgstr "Οι αρχικοί φάκελοι των άλλων ατόμων που χρησιμοποιούν αυτό το πρόγραμμα ανάγνωσης."
@@ -1674,7 +1674,7 @@ msgid "Clear the data of %s?"
 msgstr "Εκκαθάριση δεδομένων του %s;"
 
 msgid "%s starts like new: its settings, history and sign-ins are deleted (%s). Your books and files elsewhere are not touched."
-msgstr "Η εφαρμογή %s ξεκινά σαν καινούργια: διαγράφονται οι ρυθμίσεις, το ιστορικό και οι συνδέσεις της (%s). Τα βιβλία και τα αρχεία σας αλλού δεν πειράζονται."
+msgstr "Το %s ξεκινά σαν καινούργιο: οι ρυθμίσεις, το ιστορικό και οι συνδέσεις του διαγράφονται (%s). Τα βιβλία και τα αρχεία σας αλλού δεν θίγονται."
 
 msgid "Clear data"
 msgstr "Διαγραφή δεδομένων"
@@ -1713,7 +1713,7 @@ msgid "Delete old logs?"
 msgstr "Διαγραφή παλαιών αρχείων καταγραφής;"
 
 msgid "The log of this start is kept. Logs help find problems if something goes wrong."
-msgstr "Το αρχείο καταγραφής αυτής της εκκίνησης τηρείται. Τα αρχεία καταγραφής βοηθούν στην εύρεση προβλημάτων αν κάτι πάει στραβά."
+msgstr "Η καταγραφή αυτής της εκκίνησης διατηρείται. Οι καταγραφές βοηθούν να βρεθούν προβλήματα όταν κάτι πάει στραβά."
 
 msgid "Apply limits now"
 msgstr "Εφαρμογή ορίων τώρα"
@@ -1728,7 +1728,7 @@ msgid "Delete all reading statistics?"
 msgstr "Διαγραφή όλων των στατιστικών ανάγνωσης;"
 
 msgid "The reading calendar, streaks and time read start from zero. Books keep their progress and finished marks. This cannot be undone."
-msgstr "Το ημερολόγιο ανάγνωσης, οι λωρίδες και ο χρόνος ανάγνωσης ξεκινούν από το μηδέν. Τα βιβλία διατηρούν την πρόοδό τους και τους ολοκληρωμένους βαθμούς τους. Αυτό δεν μπορεί να αναιρεθεί."
+msgstr "Το ημερολόγιο ανάγνωσης, τα σερί και ο χρόνος ανάγνωσης ξεκινούν από το μηδέν. Τα βιβλία κρατούν την πρόοδο και τις ενδείξεις ολοκλήρωσης. Δεν μπορεί να αναιρεθεί."
 
 msgid "Delete the downloaded update"
 msgstr "Διαγράψτε την ενημέρωση που έχετε κατεβάσει"
@@ -1764,7 +1764,7 @@ msgid "The log of this start is kept."
 msgstr "Το αρχείο καταγραφής αυτής της εκκίνησης τηρείται."
 
 msgid "Measured %d files and folders in %.1f s. Limits for logs and reading statistics are on the Storage page."
-msgstr "Μετρήθηκαν %d αρχεία και φάκελοι σε %.1f δευτ. Τα όρια για τα αρχεία καταγραφής και τα στατιστικά στοιχεία ανάγνωσης βρίσκονται στη σελίδα Αποθήκευση."
+msgstr "Μετρήθηκαν %d αρχεία και φάκελοι σε %.1f δευτ. Τα όρια για τις καταγραφές και τα στατιστικά ανάγνωσης βρίσκονται στη σελίδα Αποθηκευτικός χώρος."
 
 msgid "Measure again"
 msgstr "Μετρήστε ξανά"
@@ -1815,7 +1815,7 @@ msgid "Set a lock first"
 msgstr "Ορίστε πρώτα μια κλειδαριά"
 
 msgid "An encrypted home folder opens with your PIN or password. Set one first, then turn encryption on."
-msgstr "Ανοίγει ένας κρυπτογραφημένος αρχικός φάκελος με το ΡΙΝ ή τον κωδικό πρόσβασής σας. Ορίστε ένα πρώτο και στη συνέχεια ενεργοποιήστε την κρυπτογράφηση."
+msgstr "Ένας κρυπτογραφημένος αρχικός φάκελος ανοίγει με το PIN ή τον κωδικό σας. Ορίστε πρώτα ένα από τα δύο και μετά ενεργοποιήστε την κρυπτογράφηση."
 
 msgid "Not now"
 msgstr "Όχι τώρα"
@@ -1828,15 +1828,15 @@ msgid ""
 "\n"
 "If you forget it, your files are lost: write down the recovery key afterwards. %sIt takes a few minutes for a big library; keep the reader charged."
 msgstr ""
-"Όλα τα αρχεία στον προσωπικό σας φάκελο (βιβλία, σημειώσεις, δεδομένα εφαρμογών) κρυπτογραφούνται με AES-256 σε μορφή gocryptfs. Χωρίς %s κανείς δεν μπορεί να τα διαβάσει, ούτε με την κάρτα σε υπολογιστή. Στον υπολογιστή ανοίγουν με το gocryptfs και %s.\n"
+"Κάθε αρχείο στον αρχικό σας φάκελο (βιβλία, σημειώσεις, δεδομένα εφαρμογών) κρυπτογραφείται με AES-256, σε μορφή gocryptfs. Χωρίς το κλείδωμά σας (%s) κανείς δεν μπορεί να τα διαβάσει, ούτε με την κάρτα σε υπολογιστή. Σε υπολογιστή μπορείτε να τα ανοίξετε με gocryptfs και το ίδιο κλείδωμα (%s).\n"
 "\n"
-"Αν το ξεχάσετε, τα αρχεία σας χάνονται: σημειώστε μετά το κλειδί ανάκτησης. %sΓια μεγάλη βιβλιοθήκη χρειάζονται μερικά λεπτά· αφήστε τη συσκευή να φορτίζει."
+"Αν το ξεχάσετε, τα αρχεία σας χάνονται: σημειώστε στη συνέχεια το κλειδί ανάκτησης. %sΣε μεγάλη βιβλιοθήκη παίρνει μερικά λεπτά· κρατήστε τη συσκευή φορτισμένη."
 
 msgid "A short PIN can be guessed by a computer: use 6 or more digits, or a password. "
-msgstr "Ένας σύντομος κωδικός μπορεί να μαντευτεί από έναν υπολογιστή: χρησιμοποιήστε 6 ή περισσότερα ψηφία, ή έναν κωδικό πρόσβασης. "
+msgstr "Ένα κοντό PIN μπορεί να το μαντέψει ένας υπολογιστής: χρησιμοποιήστε 6 ή περισσότερα ψηφία ή έναν κωδικό."
 
 msgid "Your files are decrypted and stored as normal files again. It takes a few minutes for a big library."
-msgstr "Τα αρχεία σας αποκρυπτογραφούνται και αποθηκεύονται ξανά ως κανονικά αρχεία. Χρειάζονται λίγα λεπτά για μια μεγάλη βιβλιοθήκη, ενώ για μια μικρή βιβλιοθήκη χρειάζονται μερικά λεπτά"
+msgstr "Τα αρχεία σας αποκρυπτογραφούνται και αποθηκεύονται ξανά ως κανονικά αρχεία. Σε μεγάλη βιβλιοθήκη παίρνει μερικά λεπτά."
 
 msgid "Encrypt your home folder?"
 msgstr "Κρυπτογράφηση του αρχικού σας φακέλου;"
@@ -1860,7 +1860,7 @@ msgid ""
 msgstr ""
 "%s\n"
 "\n"
-"Γράψτε το και φυλάξτε το: με αυτό ανοίγει ο προσωπικός σας φάκελος ακόμη και χωρίς %s (σε υπολογιστή: gocryptfs -masterkey=%s-… home/%s.crypt). Όποιος το έχει μπορεί να διαβάσει τα αρχεία σας."
+"Σημειώστε το και φυλάξτε το καλά: με αυτό ο αρχικός σας φάκελος ανοίγει ακόμη και χωρίς το κλείδωμά σας (%s) (σε υπολογιστή: gocryptfs -masterkey=%s-… home/%s.crypt). Όποιος το έχει μπορεί να διαβάσει τα αρχεία σας."
 
 msgid "Name of the new person"
 msgstr "Όνομα του νέου ατόμου"
@@ -1875,7 +1875,7 @@ msgid "%s can use this reader now"
 msgstr "Το %s μπορεί να χρησιμοποιήσει αυτόν τον αναγνώστη τώρα"
 
 msgid "%s has their own home folder (books, apps, notes) in /home/%s. Encryption can be turned on in their settings."
-msgstr "Ο χρήστης %s έχει δικό του φάκελο (βιβλία, εφαρμογές, σημειώσεις) στο /home/%s. Η κρυπτογράφηση ενεργοποιείται στις ρυθμίσεις του."
+msgstr "Ο χρήστης %s έχει δικό του αρχικό φάκελο (βιβλία, εφαρμογές, σημειώσεις) στο /home/%s. Η κρυπτογράφηση μπορεί να ενεργοποιηθεί στις ρυθμίσεις του."
 
 msgid "Stay"
 msgstr "Παραμονή"
@@ -1953,7 +1953,7 @@ msgid "Deletes their home folder and everything in it"
 msgstr "Διαγράφει τον κεντρικό φάκελο του χρήστη και όλα όσα περιέχονται σε αυτόν"
 
 msgid "Their books, notes and app data are deleted from this reader. This cannot be undone."
-msgstr "Τα βιβλία, οι σημειώσεις και τα δεδομένα των εφαρμογών τους διαγράφονται από αυτό το πρόγραμμα ανάγνωσης. Αυτό δεν μπορεί να αναιρεθεί."
+msgstr "Τα βιβλία, οι σημειώσεις και τα δεδομένα εφαρμογών του διαγράφονται από αυτή τη συσκευή. Δεν μπορεί να αναιρεθεί."
 
 msgid "%s · /home/%s"
 msgstr "%s · /αρχική/%s"
@@ -1962,7 +1962,7 @@ msgid "Switch"
 msgstr "Αλλαγή"
 
 msgid "Only you use this reader. Add people so everyone has their own books, apps, notes and lock."
-msgstr "Μόνο εσείς χρησιμοποιείτε αυτό το πρόγραμμα ανάγνωσης. Προσθέστε άτομα, ώστε ο καθένας να έχει τα δικά του βιβλία, εφαρμογές, σημειώσεις και κλειδώματα."
+msgstr "Μόνο εσείς χρησιμοποιείτε αυτή τη συσκευή. Προσθέστε άτομα ώστε ο καθένας να έχει τα δικά του βιβλία, εφαρμογές, σημειώσεις και κλείδωμα."
 
 msgid "+ Add a person"
 msgstr "+ Προσθέστε ένα άτομο"
@@ -1980,7 +1980,7 @@ msgid "Keep"
 msgstr "Διατήρηση"
 
 msgid "It contains the secret key of your VPN. GlyphexOS has its own copy now."
-msgstr "Περιέχει το μυστικό κλειδί του σας.Τώρα έχει το δικό του αντίγραφο. Το έχει πλέον το δικό του αντίγραφο."
+msgstr "Περιέχει το μυστικό κλειδί του VPN σας. Το GlyphexOS έχει πλέον δικό του αντίγραφο."
 
 msgid "Paste from the clipboard"
 msgstr "Επικόλληση από το πρόχειρο"
@@ -1992,7 +1992,7 @@ msgid "No VPN file found"
 msgstr "Δεν βρέθηκε αρχείο VPN"
 
 msgid "Download a WireGuard file (.conf) from your VPN provider or server and copy it into the VPN folder of the reader, over USB or Wi-Fi. Or copy its text on your computer with KDE Connect, then come back here."
-msgstr "Κατεβάστε ένα αρχείο WireGuard (.conf) από τον πάροχο ή τον διακομιστή VPN σας και αντιγράψτε το στον φάκελο VPN της συσκευής, με USB ή Wi-Fi. Ή αντιγράψτε το κείμενό του στον υπολογιστή σας με το KDE Connect και επιστρέψτε εδώ."
+msgstr "Κατεβάστε ένα αρχείο WireGuard (.conf) από τον πάροχο VPN ή τον διακομιστή σας και αντιγράψτε το στον φάκελο VPN της συσκευής, μέσω USB ή Wi-Fi. Ή αντιγράψτε το κείμενό του στον υπολογιστή σας με το KDE Connect και επιστρέψτε εδώ."
 
 msgid "Add a VPN"
 msgstr "Προσθήκη VPN"
@@ -2061,7 +2061,7 @@ msgid "Its secret key is deleted from this reader."
 msgstr "Το μυστικό κλειδί του διαγράφεται από αυτό το πρόγραμμα ανάγνωσης."
 
 msgid "GlyphexOS uses WireGuard, which most VPN providers offer (look for “WireGuard” or “router” downloads in your account), or your own server at home."
-msgstr "Το χρησιμοποιεί το οποίο προσφέρουν οι περισσότεροι πάροχοι (αναζητήστε τις λήψεις ή δρομολογητή στο λογαριασμό σας) ή τον δικό σας διακομιστή στο σπίτι."
+msgstr "Το GlyphexOS χρησιμοποιεί WireGuard, που προσφέρουν οι περισσότεροι πάροχοι VPN (ψάξτε στον λογαριασμό σας για λήψεις «WireGuard» ή «router»), ή τον δικό σας διακομιστή στο σπίτι."
 
 msgid "+ Add a VPN file"
 msgstr "+ Προσθέστε ένα αρχείο"
@@ -2085,7 +2085,7 @@ msgid "Never without the VPN"
 msgstr "Ποτέ χωρίς το VPN"
 
 msgid "If the VPN is down, these apps get no internet instead of going around it"
-msgstr "Αν το είναι εκτός λειτουργίας, αυτές οι εφαρμογές δεν έχουν πρόσβαση στο διαδίκτυο αντί να το παρακάμπτουν"
+msgstr "Αν το VPN πέσει, αυτές οι εφαρμογές μένουν χωρίς διαδίκτυο αντί να το παρακάμπτουν"
 
 msgid "Could not connect"
 msgstr "Δεν ήταν δυνατή η σύνδεση"
@@ -2094,10 +2094,10 @@ msgid "The connection could not be started."
 msgstr "Η σύνδεση δεν μπόρεσε να ξεκινήσει."
 
 msgid "%s networks are not supported yet. GlyphexOS connects to WPA2 networks (the most common kind) and open networks. Many routers can be set to “WPA2/WPA3 mixed” mode."
-msgstr "Τα δίκτυα %s δεν υποστηρίζονται ακόμη. Το GlyphexOS συνδέεται σε δίκτυα WPA2 (τα πιο συνηθισμένα) και σε ανοιχτά δίκτυα. Πολλοί δρομολογητές ρυθμίζονται σε μικτή λειτουργία «WPA2/WPA3»."
+msgstr "Τα δίκτυα %s δεν υποστηρίζονται ακόμη. Το GlyphexOS συνδέεται σε δίκτυα WPA2 (το πιο συνηθισμένο είδος) και σε ανοιχτά δίκτυα. Πολλοί δρομολογητές μπορούν να ρυθμιστούν σε λειτουργία «WPA2/WPA3 μικτή»."
 
 msgid "Enter the password of “%s”. It is saved on this Kobo, so you only type it once."
-msgstr "Εισάγετε τον κωδικό πρόσβασης του “%s”. Αποθηκεύεται σε αυτό το έτσι ώστε να πληκτρολογείτε μόνο μία φορά."
+msgstr "Εισαγάγετε τον κωδικό του «%s». Αποθηκεύεται σε αυτό το Kobo, οπότε τον πληκτρολογείτε μία μόνο φορά."
 
 msgid "Wi-Fi passwords have at least 8 characters"
 msgstr "Οι κωδικοί πρόσβασης έχουν τουλάχιστον 8 χαρακτήρες και πρέπει να είναι ασφαλείς"
@@ -2106,7 +2106,7 @@ msgid "Forget “%s”?"
 msgstr "Ξεχάσατε το “%s”;"
 
 msgid "The saved password is deleted and this Kobo stops connecting to it by itself."
-msgstr "Ο αποθηκευμένος κωδικός πρόσβασης διαγράφεται και αυτό το παύει να συνδέεται σε αυτό από μόνο του."
+msgstr "Ο αποθηκευμένος κωδικός διαγράφεται και αυτό το Kobo δεν συνδέεται πια μόνο του σε αυτό το δίκτυο."
 
 msgid "Forget"
 msgstr "Να ξεχαστεί"
@@ -2184,7 +2184,7 @@ msgid "No networks found"
 msgstr "Δεν βρέθηκαν δίκτυα"
 
 msgid "Move closer to your router, then tap “Scan again”. Networks on 5 GHz only are not visible to this Kobo."
-msgstr "Πλησιάστε στον δρομολογητή και πατήστε «Νέα σάρωση». Τα δίκτυα μόνο στα 5 GHz δεν είναι ορατά σε αυτό το Kobo."
+msgstr "Πλησιάστε τον δρομολογητή και μετά πατήστε «Νέα αναζήτηση». Τα δίκτυα μόνο στα 5 GHz δεν είναι ορατά σε αυτό το Kobo."
 
 msgid "Scanning…"
 msgstr "Αναζήτηση δικτύων…"
@@ -2381,7 +2381,7 @@ msgid "Chapters"
 msgstr "Κεφάλαια"
 
 msgid "Favourite chapters and chapter notes appear in Notes (here and in the Notes app)."
-msgstr "Τα αγαπημένα κεφάλαια και οι σημειώσεις κεφαλαίων εμφανίζονται στις Σημειώσεις (εδώ και στην εφαρμογή Σημειώσεις)."
+msgstr "Τα αγαπημένα κεφάλαια και οι σημειώσεις κεφαλαίου εμφανίζονται στις Σημειώσεις (εδώ και στην εφαρμογή Σημειώσεις)."
 
 msgid "Add note"
 msgstr "Προσθήκη σημείωσης"
@@ -2393,7 +2393,7 @@ msgid "Back to the library"
 msgstr "Πίσω στη βιβλιοθήκη"
 
 msgid "Lectern is a reading manager: open a book from your library."
-msgstr "Το είναι ένας διαχειριστής ανάγνωσης: ανοίξτε ένα βιβλίο από τη βιβλιοθήκη σας."
+msgstr "Το Lectern είναι εφαρμογή ανάγνωσης: ανοίξτε ένα βιβλίο από τη βιβλιοθήκη σας."
 
 msgid "Opening…"
 msgstr "Ανοίγει…"
@@ -2411,7 +2411,7 @@ msgid ""
 msgstr ""
 "Δεν έχει εγκατασταθεί λεξικό.\n"
 "\n"
-"Αντιγράψτε ένα λεξικό αρχεία .και .ή .στο φάκελο Λεξικά της κάρτας μέσω ή Οι εικόνες του περιλαμβάνουν το αγγλικό λεξικό Τα αρχεία .περιλαμβάνουν το αγγλικό λεξικό Τα αρχεία .περιλαμβάνουν το αγγλικό λεξικό Τα αρχεία .περιλαμβάνουν το αγγλικό λεξικό Τα αρχεία .περιλαμβάνουν το αγγλικό λεξικό Τα αρχεία .περιλαμβάνουν το αγγλικό λεξικό Τα αρχεία .περιλαμβάνουν το αγγλικό λεξικό Τα αρχεία .περιλαμβάνουν το αγγλικό λε"
+"Αντιγράψτε ένα λεξικό StarDict (αρχεία .ifo, .idx και .dict ή .dict.dz) στον φάκελο Dictionaries της κάρτας SD (/home/reader/Dictionaries) μέσω USB ή FTP. Οι εικόνες του GlyphexOS περιλαμβάνουν το αγγλικό λεξικό WordNet."
 
 msgid "Next (%s/%s)"
 msgstr "Επόμενο (%s/%s)"
@@ -2518,7 +2518,7 @@ msgid "+ Add note"
 msgstr "+ Προσθήκη σημείωσης"
 
 msgid "Nothing saved in this book yet. Hold a word to highlight it, or tap “+ Add note”."
-msgstr "Δεν έχει αποθηκευτεί τίποτα σε αυτό το βιβλίο ακόμα. Κρατήστε πατημένο ένα στοιχείο για να το επισημάνετε ή πατήστε “+ Προσθήκη σημείωσης”."
+msgstr "Δεν έχει αποθηκευτεί ακόμη τίποτα σε αυτό το βιβλίο. Πατήστε παρατεταμένα μια λέξη για να την επισημάνετε ή πατήστε «+ Προσθήκη σημείωσης»."
 
 msgid "Favourite chapter: %s"
 msgstr "Αγαπημένο κεφάλαιο: %s"
@@ -2545,7 +2545,7 @@ msgid "Status bar at the bottom"
 msgstr "Γραμμή κατάστασης στο κάτω μέρος"
 
 msgid "A thin line under the text of every page. The menu covers it while it is open."
-msgstr "Μια λεπτή γραμμή κάτω από το κείμενο κάθε σελίδας. Το μενού το καλύπτει όσο είναι ανοιχτό και δεν μπορεί να ανοίξει."
+msgstr "Μια λεπτή γραμμή κάτω από το κείμενο κάθε σελίδας. Το μενού την καλύπτει όσο είναι ανοιχτό."
 
 msgid "Left"
 msgstr "Αριστερά"
@@ -2629,7 +2629,7 @@ msgid "Mark notes in the text"
 msgstr "Σημειώστε τις σημειώσεις στο κείμενο"
 
 msgid "A small note sign in the margin next to lines that have a note."
-msgstr "Ένα μικρό σημείωμα στο περιθώριο δίπλα στις γραμμές που έχουν μια σημείωση."
+msgstr "Ένα μικρό σύμβολο σημείωσης στο περιθώριο δίπλα στις γραμμές που έχουν σημείωση."
 
 msgid "Comics and PDF"
 msgstr "Κόμικς και PDF"
@@ -2638,7 +2638,7 @@ msgid "Flash every comic page"
 msgstr "Αναβοσβήνει κάθε σελίδα κόμικς"
 
 msgid "A full refresh on every page turn: no ghosting in pictures, a little slower."
-msgstr "Πλήρης ανανέωση σε κάθε στροφή της σελίδας: δεν υπάρχουν φαντάσματα στις εικόνες, λίγο πιο αργά."
+msgstr "Πλήρης ανανέωση σε κάθε αλλαγή σελίδας: χωρίς σκιές στις εικόνες, λίγο πιο αργά."
 
 msgid "Trim white PDF margins"
 msgstr "Περικοπή λευκών περιθωρίων PDF"
@@ -2647,7 +2647,7 @@ msgid "Usual length"
 msgstr "Συνηθισμένο μήκος"
 
 msgid "What the reading timer offers first (Timer in the menu while reading)."
-msgstr "Τι προσφέρει πρώτα ο χρονοδιακόπτης ανάγνωσης (Χρονοδιακόπτης στο μενού κατά την ανάγνωση)."
+msgstr "Τι προτείνει πρώτο το χρονόμετρο ανάγνωσης (Χρονόμετρο στο μενού κατά την ανάγνωση)."
 
 msgid "The picture on the banner that tells you the time is up."
 msgstr "Η εικόνα στο πανό που σας λέει ότι ο χρόνος έχει τελειώσει."
@@ -2656,10 +2656,10 @@ msgid "The big words on the banner."
 msgstr "Οι μεγάλες λέξεις στο πανό."
 
 msgid "Smaller words under the message. Leave empty for how long you read."
-msgstr "Μικρότερες λέξεις κάτω από το μήνυμα. Αφήστε το κενό για όσο διάστημα θα διαβάζετε."
+msgstr "Μικρότερες λέξεις κάτω από το μήνυμα. Αφήστε το κενό για να φαίνεται πόση ώρα διαβάζετε."
 
 msgid "When the time is up, show the banner at the next page turn instead of in the middle of a page."
-msgstr "Όταν τελειώσει ο χρόνος, εμφανίστε το στην επόμενη στροφή σελίδας αντί στη μέση μιας σελίδας."
+msgstr "Όταν περάσει ο χρόνος, το πανό εμφανίζεται στην επόμενη αλλαγή σελίδας και όχι στη μέση μιας σελίδας."
 
 msgid "Sleepy cat"
 msgstr "Νυσταγμένη γάτα"
@@ -2718,7 +2718,7 @@ msgid "Read for"
 msgstr "Διαβάστε για"
 
 msgid "When the time is up a banner covers the page until you close it. The timer stops when you close the book or the Kobo goes to sleep."
-msgstr "Όταν τελειώσει ο χρόνος, ένα μπάνερ καλύπτει τη σελίδα μέχρι να την κλείσετε. Το χρονόμετρο σταματά όταν κλείνετε το βιβλίο ή το μεταβαίνει σε κατάσταση ύπνου."
+msgstr "Όταν περάσει ο χρόνος, ένα πανό καλύπτει τη σελίδα μέχρι να το κλείσετε. Το χρονόμετρο σταματά όταν κλείσετε το βιβλίο ή το Kobo κοιμηθεί."
 
 msgid "Banner"
 msgstr "Πανό"
@@ -2754,7 +2754,7 @@ msgid "How should it charge?"
 msgstr "Πώς πρέπει να φορτίζεται;"
 
 msgid "A battery that is always charged to the top wears out sooner. If you can plug the reader in now and then, 80 % is the better choice. You can change it any time by tapping the battery at the top of the screen."
-msgstr "Μια μπαταρία που φορτίζεται πάντα μέχρι το τέλος φθείρεται πιο γρήγορα. Αν μπορείτε να συνδέσετε τον αναγνώστη κάθε τόσο, το 80% είναι η καλύτερη επιλογή. Μπορείτε να την αλλάξετε ανά πάσα στιγμή πατώντας την μπαταρία στο επάνω μέρος της οθόνης."
+msgstr "Μια μπαταρία που φορτίζεται πάντα στο μέγιστο φθείρεται πιο γρήγορα. Αν μπορείτε να συνδέετε τη συσκευή πού και πού, το 80 % είναι η καλύτερη επιλογή. Μπορείτε να το αλλάξετε ανά πάσα στιγμή πατώντας την μπαταρία στο πάνω μέρος της οθόνης."
 
 msgid "Up to 80 %"
 msgstr "Έως και 80%"
@@ -2772,7 +2772,7 @@ msgid "Welcome to GlyphexOS"
 msgstr "Καλώς ήρθατε στο GlyphexOS"
 
 msgid "How bright and how warm should the front light be? Switch it off if the room is bright. You can change it any time with the sun at the top of the screen."
-msgstr "Πόσο έντονο και πόσο θερμό να είναι το φως; Σβήστε το αν το δωμάτιο είναι φωτεινό. Μπορείτε να το αλλάξετε όποτε θέλετε με τον ήλιο στο πάνω μέρος της οθόνης."
+msgstr "Πόσο φωτεινός και πόσο ζεστός να είναι ο φωτισμός; Απενεργοποιήστε τον αν το δωμάτιο είναι φωτεινό. Μπορείτε να τον αλλάξετε ανά πάσα στιγμή με τον ήλιο στο πάνω μέρος της οθόνης."
 
 msgid "Colour"
 msgstr "Χρώμα"
@@ -2787,7 +2787,7 @@ msgid "What is your name?"
 msgstr "Πώς σας λένε;"
 
 msgid "It is shown on the lock screen and in your settings. Your books, notes and apps are kept in a folder named after you, which you see when you copy books from a computer."
-msgstr "Εμφανίζεται στην οθόνη κλειδώματος και στις ρυθμίσεις σας. Τα βιβλία, οι σημειώσεις και οι εφαρμογές σας διατηρούνται σε ένα φάκελο που φέρει το όνομά σας, τον οποίο βλέπετε όταν αντιγράφετε βιβλία από έναν υπολογιστή."
+msgstr "Εμφανίζεται στην οθόνη κλειδώματος και στις ρυθμίσεις σας. Τα βιβλία, οι σημειώσεις και οι εφαρμογές σας φυλάσσονται σε φάκελο με το όνομά σας, που βλέπετε όταν αντιγράφετε βιβλία από υπολογιστή."
 
 msgid "Tap to type your name"
 msgstr "Πατήστε για να πληκτρολογήσετε το όνομά σας"
@@ -2814,7 +2814,7 @@ msgid "Lock your reader?"
 msgstr "Κλειδώσατε το πρόγραμμα ανάγνωσης;"
 
 msgid "Asked when the reader starts and, if you want, when it wakes up. Each person who uses this reader can have their own."
-msgstr "Ερωτάται πότε ξεκινάει ο αναγνώστης και, αν θέλετε, πότε ξυπνά. Κάθε άτομο που χρησιμοποιεί αυτό το πρόγραμμα ανάγνωσης μπορεί να έχει το δικό του."
+msgstr "Ζητείται όταν ξεκινά η συσκευή και, αν θέλετε, όταν ξυπνά. Κάθε άτομο που χρησιμοποιεί αυτή τη συσκευή μπορεί να έχει το δικό του."
 
 msgid "Choose a PIN"
 msgstr "Επιλέξτε έναν κωδικό ΡΙΝ"
@@ -2841,28 +2841,28 @@ msgid "Letters, digits and symbols: the strongest"
 msgstr "Γράμματα, ψηφία και σύμβολα: τα πιο δυνατά"
 
 msgid "Your books, notes and app data are encrypted (AES-256, in the open gocryptfs format). Without your %s nobody can read them, not even with the card in a computer. On your own computer you can open them with gocryptfs and the same %s."
-msgstr "Τα βιβλία, οι σημειώσεις και τα δεδομένα των εφαρμογών σας είναι κρυπτογραφημένα (AES-256, στην ανοιχτή μορφή gocryptfs). Χωρίς %s δεν μπορεί να τα διαβάσει κανείς, ούτε με την κάρτα σε υπολογιστή. Στον δικό σας υπολογιστή τα ανοίγετε με το gocryptfs και με το ίδιο: %s."
+msgstr "Τα βιβλία, οι σημειώσεις και τα δεδομένα εφαρμογών σας είναι κρυπτογραφημένα (AES-256, σε ανοιχτή μορφή gocryptfs). Χωρίς το κλείδωμά σας (%s) κανείς δεν μπορεί να τα διαβάσει, ούτε με την κάρτα σε υπολογιστή. Στον δικό σας υπολογιστή μπορείτε να τα ανοίξετε με gocryptfs και το ίδιο κλείδωμα (%s)."
 
 msgid "Encrypt it"
 msgstr "Κρυπτογράφηση"
 
 msgid "Recommended with a lock. If you forget the %s, the files are lost: Settings shows a recovery key to write down."
-msgstr "Συνιστάται μαζί με κλείδωμα. Αν ξεχάσετε αυτό: %s, τα αρχεία χάνονται. Οι Ρυθμίσεις δείχνουν ένα κλειδί ανάκτησης για να το σημειώσετε."
+msgstr "Προτείνεται μαζί με κλείδωμα. Αν ξεχάσετε το κλείδωμα (%s), τα αρχεία χάνονται: οι Ρυθμίσεις δείχνουν ένα κλειδί ανάκτησης για να το σημειώσετε."
 
 msgid "Do not encrypt"
 msgstr "Μην κρυπτογραφείτε"
 
 msgid "The lock keeps people out of the reader, but the files on the card stay readable"
-msgstr "Η κλειδαριά κρατά τους ανθρώπους μακριά από το πρόγραμμα ανάγνωσης, αλλά τα αρχεία στην κάρτα παραμένουν αναγνώσιμα"
+msgstr "Το κλείδωμα κρατά τους άλλους μακριά από τη συσκευή, αλλά τα αρχεία στην κάρτα παραμένουν αναγνώσιμα"
 
 msgid "A short PIN can be guessed by a computer that has the card. Use 6 or more digits, or a password, for strong protection."
-msgstr "Ένας σύντομος κωδικός μπορεί να μαντέψει από έναν υπολογιστή που έχει την κάρτα. Χρησιμοποιήστε 6 ή περισσότερα ψηφία, ή έναν κωδικό πρόσβασης για ισχυρή προστασία."
+msgstr "Ένα κοντό PIN μπορεί να το μαντέψει ένας υπολογιστής που έχει την κάρτα. Για ισχυρή προστασία χρησιμοποιήστε 6 ή περισσότερα ψηφία ή έναν κωδικό."
 
 msgid "Where are you?"
 msgstr "Πού βρίσκεστε;"
 
 msgid "The clock, reading statistics and alarms follow your time zone."
-msgstr "Το ρολόι, η ανάγνωση στατιστικών και οι αφυπνίσεις ακολουθούν τη ζώνη ώρας σας."
+msgstr "Το ρολόι, τα στατιστικά ανάγνωσης και τα ξυπνητήρια ακολουθούν τη ζώνη ώρας σας."
 
 msgid "Choose your city"
 msgstr "Επιλέξτε την πόλη σας"
@@ -2886,7 +2886,7 @@ msgid "Update GlyphexOS automatically"
 msgstr "Ενημερώστε το αυτόματα"
 
 msgid "Look for new versions and download them; you choose when to install"
-msgstr "Αναζητήστε νέες εκδόσεις και κατεβάστε τις"
+msgstr "Ψάχνει για νέες εκδόσεις και τις κατεβάζει· εσείς επιλέγετε πότε θα εγκατασταθούν"
 
 msgid "Update apps automatically"
 msgstr "Ενημερώστε τις εφαρμογές αυτόματα"
@@ -2898,7 +2898,7 @@ msgid "Connect to Wi-Fi"
 msgstr "Σύνδεση σε Wi-Fi"
 
 msgid "Wi-Fi lets you get apps from the App Store and GlyphexOS updates, and some apps need it (Browser, Matrix chat, Downloads). It also lets you copy books from a computer over FTP. You can skip this and connect later in Settings > Wi-Fi & FTP; Wi-Fi off saves battery."
-msgstr "Το σάς επιτρέπει να λαμβάνετε εφαρμογές από το και ενημερώσεις του ενώ ορισμένες εφαρμογές το χρειάζονται (Πρόγραμμα περιήγησης, Λήψεις). Σας επιτρέπει επίσης να αντιγράψετε βιβλία από έναν υπολογιστή μέσω Μπορείτε να παραλείψετε αυτό και να συνδεθείτε αργότερα στις Ρυθμίσεις > & Η απενεργοποίηση του εξοικονομεί μπαταρία. Η απενεργοποίηση του εξοικονομεί μπαταρία."
+msgstr "Το Wi-Fi σας επιτρέπει να παίρνετε εφαρμογές από το App Store και ενημερώσεις του GlyphexOS, και ορισμένες εφαρμογές το χρειάζονται (Πρόγραμμα περιήγησης, συνομιλία Matrix, Λήψεις). Επιτρέπει επίσης την αντιγραφή βιβλίων από υπολογιστή μέσω FTP. Μπορείτε να το παραλείψετε και να συνδεθείτε αργότερα στις Ρυθμίσεις > Wi-Fi και FTP· με το Wi-Fi απενεργοποιημένο γλιτώνετε μπαταρία."
 
 msgid "Open network"
 msgstr "Ανοιχτό δίκτυο"
@@ -2913,7 +2913,7 @@ msgid "When you put it down"
 msgstr "Όταν την αφήνετε"
 
 msgid "The reader sleeps by itself when you stop using it, and wakes with the power button. Sleeping uses almost no battery."
-msgstr "Η συσκευή πέφτει μόνη της σε αναστολή όταν σταματάτε να τη χρησιμοποιείτε και ξυπνά με το κουμπί λειτουργίας. Σε αναστολή σχεδόν δεν καταναλώνει μπαταρία."
+msgstr "Η συσκευή κοιμάται μόνη της όταν σταματήσετε να τη χρησιμοποιείτε και ξυπνά με το κουμπί λειτουργίας. Όταν κοιμάται, σχεδόν δεν καταναλώνει μπαταρία."
 
 msgid "5 minutes"
 msgstr "5 λεπτά"
@@ -2946,13 +2946,13 @@ msgid "Files and updates"
 msgstr "Αρχεία και ενημερώσεις"
 
 msgid "With Wi-Fi on, a computer in your network can copy books to the reader and back (FTP), and the GlyphexOS desktop program can set it up. You can change all of this later in Settings."
-msgstr "Με ανοιχτό Wi-Fi, ένας υπολογιστής στο δίκτυό σας μπορεί να αντιγράφει βιβλία στη συσκευή και πίσω (FTP), και το πρόγραμμα GlyphexOS για υπολογιστή μπορεί να τη ρυθμίσει. Όλα αυτά αλλάζουν αργότερα στις Ρυθμίσεις."
+msgstr "Με το Wi-Fi ενεργό, ένας υπολογιστής στο δίκτυό σας μπορεί να αντιγράφει βιβλία στη συσκευή και πίσω (FTP), και το πρόγραμμα GlyphexOS για υπολογιστή μπορεί να τη ρυθμίσει. Όλα αυτά μπορείτε να τα αλλάξετε αργότερα στις Ρυθμίσεις."
 
 msgid "Files over Wi-Fi (FTP)"
 msgstr "Αρχεία μέσω Wi-Fi (FTP)"
 
 msgid "On while Wi-Fi is on; the address is in Settings > Wi-Fi & FTP"
-msgstr "Ανοιχτό μαζί με το Wi-Fi· η διεύθυνση είναι στις Ρυθμίσεις > Wi-Fi και FTP"
+msgstr "Ενεργό όσο είναι ενεργό το Wi-Fi· η διεύθυνση βρίσκεται στις Ρυθμίσεις > Wi-Fi και FTP"
 
 msgid "FTP password"
 msgstr "Κωδικός FTP"
@@ -2967,7 +2967,7 @@ msgid "Ask before sharing over USB"
 msgstr "Ερώτηση πριν από την κοινή χρήση μέσω USB"
 
 msgid "When a computer is plugged in. Off: the card is shared at once"
-msgstr "Όταν συνδέεται υπολογιστής. Ανενεργό: η κάρτα μοιράζεται αμέσως"
+msgstr "Όταν συνδέεται υπολογιστής. Ανενεργό: η κάρτα κοινοποιείται αμέσως"
 
 msgid "Also looks when the reader wakes up"
 msgstr "Ψάχνει και όταν η συσκευή ξυπνά"
@@ -3016,9 +3016,9 @@ msgid ""
 "\n"
 "Press the power button briefly to let the reader sleep; hold it to switch it off."
 msgstr ""
-"Αντιγράψτε βιβλία στον φάκελο Books από υπολογιστή (καλώδιο USB ή FTP) ή ανοίξτε το App Store για εφαρμογές όπως περιηγητής, λεξικό, παιχνίδια ή Hardcover.\n"
+"Αντιγράψτε βιβλία στον φάκελο Books από υπολογιστή (καλώδιο USB ή FTP) ή ανοίξτε το App Store για εφαρμογές όπως το Πρόγραμμα περιήγησης, ένα λεξικό, παιχνίδια ή το Hardcover.\n"
 "\n"
-"Πατήστε σύντομα το κουμπί λειτουργίας για αναστολή· κρατήστε το πατημένο για απενεργοποίηση."
+"Πατήστε σύντομα το κουμπί λειτουργίας για να κοιμηθεί η συσκευή· κρατήστε το πατημένο για να σβήσει."
 
 msgid "Could not finish"
 msgstr "Δεν ήταν δυνατή η ολοκλήρωση"
@@ -3059,7 +3059,7 @@ msgid "Install from “%s”?"
 msgstr "Εγκατάσταση από το “%s”;"
 
 msgid "%s comes from a source you added (%s), not from GlyphexOS. Apps run with the same rights as the built-in ones: only install apps from people you trust."
-msgstr "Η εφαρμογή %s προέρχεται από πηγή που προσθέσατε εσείς (%s), όχι από το GlyphexOS. Οι εφαρμογές έχουν τα ίδια δικαιώματα με τις ενσωματωμένες: εγκαθιστάτε μόνο από ανθρώπους που εμπιστεύεστε."
+msgstr "Το %s προέρχεται από πηγή που προσθέσατε (%s) και όχι από το GlyphexOS. Οι εφαρμογές εκτελούνται με τα ίδια δικαιώματα με τις ενσωματωμένες: εγκαθιστάτε μόνο εφαρμογές από άτομα που εμπιστεύεστε."
 
 msgid "Install"
 msgstr "Εγκατάσταση"
@@ -3068,7 +3068,7 @@ msgid "Connect to Wi-Fi first"
 msgstr "Συνδεθείτε πρώτα σε Wi-Fi"
 
 msgid "This version of %s needs GlyphexOS %s or newer. Update GlyphexOS first (Settings > Updates)."
-msgstr "Αυτή η έκδοση της εφαρμογής %s χρειάζεται GlyphexOS %s ή νεότερο. Ενημερώστε πρώτα το GlyphexOS (Ρυθμίσεις > Ενημερώσεις)."
+msgstr "Αυτή η έκδοση του %s απαιτεί GlyphexOS %s ή νεότερο. Ενημερώστε πρώτα το GlyphexOS (Ρυθμίσεις > Ενημερώσεις)."
 
 msgid "with API level %s"
 msgstr "με επίπεδο API %s"
@@ -3118,13 +3118,13 @@ msgid "Apps are being installed"
 msgstr "Εγκαθίστανται εφαρμογές"
 
 msgid "Too many apps run in the background for the App Store to go on there. Closing it now stops the installation."
-msgstr "Εκτελούνται πάρα πολλές εφαρμογές στο παρασκήνιο για να συνεχίσει εκεί το App Store. Αν το κλείσετε τώρα, η εγκατάσταση σταματά."
+msgstr "Εκτελούνται πολλές εφαρμογές στο παρασκήνιο και το App Store δεν μπορεί να συνεχίσει. Αν το κλείσετε τώρα, η εγκατάσταση σταματά."
 
 msgid "Stop and close"
 msgstr "Διακοπή και κλείσιμο"
 
 msgid "The app is removed from this Kobo. You can keep its data (downloads, settings, chats) in case you install it again, or delete it too."
-msgstr "Η εφαρμογή έχει καταργηθεί από αυτό το. Μπορείτε να διατηρήσετε τα δεδομένα του (λήψεις, ρυθμίσεις, συνομιλίες) σε περίπτωση που το εγκαταστήσετε ξανά ή να το διαγράψετε επίσης."
+msgstr "Η εφαρμογή θα αφαιρεθεί από αυτό το Kobo. Μπορείτε να κρατήσετε τα δεδομένα της (λήψεις, ρυθμίσεις, συνομιλίες) σε περίπτωση που την εγκαταστήσετε ξανά ή να τα διαγράψετε κι αυτά."
 
 msgid "Remove app"
 msgstr "Κατάργηση εφαρμογής"
@@ -3154,7 +3154,7 @@ msgid "Uses"
 msgstr "Χρησιμοποιεί"
 
 msgid "Part of GlyphexOS: it is updated with the system and cannot be removed."
-msgstr "Μέρος του ενημερώνεται με το σύστημα και δεν μπορεί να αφαιρεθεί."
+msgstr "Μέρος του GlyphexOS: ενημερώνεται μαζί με το σύστημα και δεν μπορεί να αφαιρεθεί."
 
 msgid "Get  ·  %s"
 msgstr "Λήψη  ·  %s"
@@ -3217,7 +3217,7 @@ msgid "Add a source"
 msgstr "Προσθέστε μια πηγή"
 
 msgid "The address of an app repository (the folder with its index.ini), or a GitHub repository as owner/name."
-msgstr "Η διεύθυνση ενός αποθετηρίου εφαρμογών (ο φάκελος με το αρχείο του) ή ένα αποθετήριο ως όνομα/ιδιοκτήτης."
+msgstr "Η διεύθυνση ενός αποθετηρίου εφαρμογών (ο φάκελος με το index.ini του) ή ενός αποθετηρίου GitHub ως ιδιοκτήτης/όνομα."
 
 msgid "Sources must use https://"
 msgstr "Οι πηγές πρέπει να χρησιμοποιούν https://"
@@ -3238,7 +3238,7 @@ msgid "No apps found"
 msgstr "Δεν βρέθηκαν εφαρμογές"
 
 msgid "%sindex.ini has no apps in the GlyphexOS format (docs/sdk/app-repositories.md)."
-msgstr "Το %sindex.ini δεν έχει εφαρμογές στη μορφή του GlyphexOS (docs/sdk/app-repositories.md)."
+msgstr "Το %sindex.ini δεν περιέχει εφαρμογές σε μορφή GlyphexOS (docs/sdk/app-repositories.md)."
 
 msgid "Add “%s”?"
 msgstr "Προσθήκη “%s”;"
@@ -3250,7 +3250,7 @@ msgid ""
 msgstr ""
 "%s. %s\n"
 "\n"
-"Οι εφαρμογές από προστιθέμενες πηγές δεν ελέγχονται από το Προσθέστε μόνο πηγές που εμπιστεύεστε. Προσθέστε μόνο πηγές που εμπιστεύεστε."
+"Οι εφαρμογές από πηγές που προσθέσατε δεν ελέγχονται από το GlyphexOS. Προσθέτετε μόνο πηγές που εμπιστεύεστε."
 
 msgid "“%s” added"
 msgstr "Προστέθηκε το “%s”"
@@ -3797,7 +3797,7 @@ msgid "%s to go in %s: one book every %.1f days."
 msgstr "Απομένουν %s σε %s: ένα βιβλίο κάθε %.1f ημέρες."
 
 msgid "A book takes you about %s, so that is %s a day. Over the last 30 days you read %s a day%s"
-msgstr "Ένα βιβλίο σας παίρνει περίπου %s, δηλαδή %s την ημέρα. Τις τελευταίες 30 ημέρες διαβάσατε %s την ημέρα%s"
+msgstr "Ένα βιβλίο σας παίρνει περίπου %s, δηλαδή %s τη μέρα. Τις τελευταίες 30 μέρες διαβάσατε %s τη μέρα%s"
 
 msgid " - enough."
 msgstr ": αρκεί."
@@ -3950,9 +3950,9 @@ msgid ""
 "\n"
 "Resetting it starts it like new. Its data (downloads, settings) is moved aside, not deleted."
 msgstr ""
-"Η εφαρμογή %s σταμάτησε να λειτουργεί τις τελευταίες %s φορές%s\n"
+"Το %s σταμάτησε να λειτουργεί τις τελευταίες %s φορές που χρησιμοποιήθηκε%s\n"
 "\n"
-"Με την επαναφορά ξεκινά σαν καινούργια. Τα δεδομένα της (λήψεις, ρυθμίσεις) μεταφέρονται στην άκρη, δεν διαγράφονται."
+"Η επαναφορά το ξεκινά σαν καινούργιο. Τα δεδομένα του (λήψεις, ρυθμίσεις) μετακινούνται, δεν διαγράφονται."
 
 msgid "Open anyway"
 msgstr "Άνοιγμα ούτως ή άλλως"
@@ -4297,7 +4297,7 @@ msgid "%s pictures"
 msgstr "%s εικόνες"
 
 msgid "No pictures yet. Copy pictures (PNG or JPEG) into the Pictures folder over USB, FTP or KDE Connect, then come back here."
-msgstr "Δεν υπάρχουν ακόμη εικόνες. Αντιγράψτε εικόνες (PNG ή JPEG) στον φάκελο Pictures με USB, FTP ή KDE Connect και επιστρέψτε εδώ."
+msgstr "Δεν υπάρχουν εικόνες ακόμη. Αντιγράψτε εικόνες (PNG ή JPEG) στον φάκελο Pictures μέσω USB, FTP ή KDE Connect και επιστρέψτε εδώ."
 
 msgid "space"
 msgstr "κενό"
@@ -4321,7 +4321,7 @@ msgid "Paste"
 msgstr "Επικόλληση"
 
 msgid "Nothing copied yet. Copy text in an app, or from a computer with the KDE Connect app."
-msgstr "Δεν έχει αντιγραφεί τίποτα ακόμη. Αντιγράψτε κείμενο σε μια εφαρμογή ή από έναν υπολογιστή με το KDE Connect."
+msgstr "Δεν έχει αντιγραφεί τίποτα ακόμη. Αντιγράψτε κείμενο σε μια εφαρμογή ή από υπολογιστή με την εφαρμογή KDE Connect."
 
 msgid "This field is full"
 msgstr "Αυτό το πεδίο είναι γεμάτο"
@@ -4381,7 +4381,7 @@ msgid "GlyphexOS %s"
 msgstr "%s"
 
 msgid "You are on the newest version, updated from %s. Your books, apps, notes and settings were kept."
-msgstr "Έχετε τη νεότερη έκδοση, ενημερωμένη από την %s. Τα βιβλία, οι εφαρμογές, οι σημειώσεις και οι ρυθμίσεις σας διατηρήθηκαν."
+msgstr "Έχετε την πιο πρόσφατη έκδοση, ενημερωμένη από την %s. Τα βιβλία, οι εφαρμογές, οι σημειώσεις και οι ρυθμίσεις σας διατηρήθηκαν."
 
 msgid "The version on this reader and what changed in it."
 msgstr "Η έκδοση σε αυτό το πρόγραμμα ανάγνωσης και τι άλλαξε σε αυτήν."
@@ -4432,7 +4432,7 @@ msgid "The VPN could not be started."
 msgstr "Δεν ήταν δυνατή η εκκίνηση του Το δεν μπόρεσε να ξεκινήσει."
 
 msgid "The VPN server does not answer. Check the file, or try another server."
-msgstr "Ο διακομιστής δεν απαντά. Ελέγξτε το αρχείο ή δοκιμάστε άλλο διακομιστή."
+msgstr "Ο διακομιστής VPN δεν απαντά. Ελέγξτε το αρχείο ή δοκιμάστε άλλον διακομιστή."
 
 msgid "Connect to Wi-Fi first."
 msgstr "Συνδεθείτε πρώτα σε Wi-Fi."
@@ -4459,7 +4459,7 @@ msgid "Front light, screen refresh and orientation"
 msgstr "Μπροστινός φωτισμός, ανανέωση οθόνης και προσανατολισμός"
 
 msgid "Reading manager and how books look: fonts, layout, status bar"
-msgstr "Διαχείριση ανάγνωσης και πώς φαίνονται τα βιβλία: γραμματοσειρές, διάταξη, γραμμή κατάστασης"
+msgstr "Εφαρμογή ανάγνωσης και εμφάνιση βιβλίων: γραμματοσειρές, διάταξη, γραμμή κατάστασης"
 
 msgid "Wi-Fi & FTP"
 msgstr "Wi-Fi και FTP"
@@ -4492,13 +4492,13 @@ msgid "Users & lock"
 msgstr "Χρήστες και κλείδωμα"
 
 msgid "Who uses this reader, PIN or password, encrypted home folders"
-msgstr "Ποιος χρησιμοποιεί αυτόν τον αναγνώστη, ή κωδικό πρόσβασης, κρυπτογραφημένους αρχικούς φακέλους"
+msgstr "Ποιος χρησιμοποιεί αυτή τη συσκευή, PIN ή κωδικός, κρυπτογραφημένοι αρχικοί φάκελοι"
 
 msgid "Customize"
 msgstr "Προσαρμογή"
 
 msgid "Top bar, home screen bar, wallpaper, sleep, power-off and lock screens"
-msgstr "Πάνω γραμμή, γραμμή αρχικής, ταπετσαρία, οθόνες αναστολής, απενεργοποίησης και κλειδώματος"
+msgstr "Επάνω γραμμή, γραμμή αρχικής οθόνης, ταπετσαρία, αναστολή, οθόνες τερματισμού και κλειδώματος"
 
 msgid "Files & apps"
 msgstr "Αρχεία και εφαρμογές"
@@ -4549,7 +4549,7 @@ msgid "%s. Holds %d %% of what it did when new"
 msgstr "%s. Κρατά το %d %% της αρχικής χωρητικότητας"
 
 msgid "Not known yet: GlyphexOS watches how you use it (%d %% done)"
-msgstr "Άγνωστο ακόμη: το GlyphexOS παρακολουθεί πώς το χρησιμοποιείτε (%d %% έγινε)"
+msgstr "Δεν είναι γνωστό ακόμη: το GlyphexOS παρατηρεί πώς το χρησιμοποιείτε (%d %% ολοκληρώθηκε)"
 
 msgid "About %d h of reading left"
 msgstr "Απομένουν περίπου %d ώρες ανάγνωσης"
@@ -4786,7 +4786,7 @@ msgid "Automatic"
 msgstr "Αυτόματα"
 
 msgid "The deepest one that works on this reader, tested after every update"
-msgstr "Το βαθύτερο που λειτουργεί σε αυτό το πρόγραμμα ανάγνωσης, δοκιμάζεται μετά από κάθε ενημέρωση"
+msgstr "Το βαθύτερο που λειτουργεί σε αυτή τη συσκευή, δοκιμάζεται μετά από κάθε ενημέρωση"
 
 msgid "Lighter (STOP: a few days of standby)"
 msgstr "Αναπτήρας (ΣΤΑΜΑΤΗΣΗ: λίγες μέρες αναμονής)"
@@ -4927,22 +4927,22 @@ msgid "Turn the ComfortLight PRO front light on or off."
 msgstr "Ενεργοποιήστε ή απενεργοποιήστε το μπροστινό φως Ενεργοποιήστε ή απενεργοποιήστε το μπροστινό φως"
 
 msgid "Front light level. Low values are very dim for reading in the dark."
-msgstr "Επίπεδο εμπρόσθιου φωτισμού. Οι χαμηλές τιμές είναι πολύ αμυδρές για ανάγνωση στο σκοτάδι."
+msgstr "Επίπεδο φωτισμού. Οι χαμηλές τιμές είναι πολύ αμυδρές, για ανάγνωση στο σκοτάδι."
 
 msgid "0 % is cool white, 100 % is warm amber light (easier on the eyes at night)."
-msgstr "0 % είναι ψυχρό λευκό, 100 % είναι θερμό κεχριμπαρένιο φως (πιο ευχάριστο για τα μάτια τη νύχτα)."
+msgstr "Το 0 % είναι ψυχρό λευκό, το 100 % ζεστό κεχριμπαρένιο φως (πιο ήπιο για τα μάτια το βράδυ)."
 
 msgid "Full page refresh"
 msgstr "Πλήρης ανανέωση σελίδας"
 
 msgid "How often the screen flashes to remove ghosting (Kobo's default is every 6 pages)."
-msgstr "Πόσο συχνά αναβοσβήνει η οθόνη για να αφαιρεθούν τα ειδώλια (η προεπιλογή του είναι κάθε 6 σελίδες)."
+msgstr "Κάθε πότε αναβοσβήνει η οθόνη για να φύγουν τα είδωλα (προεπιλογή του Kobo: κάθε 6 σελίδες)."
 
 msgid "Fast black-and-white updates"
 msgstr "Γρήγορες ασπρόμαυρες ενημερώσεις"
 
 msgid "Use the fastest waveforms for pen strokes and button presses."
-msgstr "Χρησιμοποιήστε τις ταχύτερες κυματομορφές για τις μολυβιές της πένας και το πάτημα κουμπιών."
+msgstr "Χρησιμοποιεί τις ταχύτερες κυματομορφές για τις γραμμές της γραφίδας και τα πατήματα κουμπιών."
 
 msgid "Turn the picture upside down."
 msgstr "Γυρίστε την εικόνα ανάποδα."
@@ -4957,10 +4957,10 @@ msgid "Panel power-off delay"
 msgstr "Καθυστέρηση απενεργοποίησης του πίνακα"
 
 msgid "How long the display's high-voltage supply stays on after an update."
-msgstr "Πόσο καιρό παραμένει ενεργοποιημένη η τροφοδοσία υψηλής τάσης της οθόνης μετά από μια ενημέρωση."
+msgstr "Για πόση ώρα μένει ενεργή η τροφοδοσία υψηλής τάσης της οθόνης μετά από μια ενημέρωση."
 
 msgid "Typeface for book text. Add your own TTF/OTF fonts to the Fonts folder."
-msgstr "Γραμματοσειρά για κείμενο βιβλίου. Προσθέστε τις δικές σας γραμματοσειρές στο φάκελο Γραμματοσειρές."
+msgstr "Γραμματοσειρά για το κείμενο των βιβλίων. Προσθέστε δικές σας γραμματοσειρές TTF/OTF στον φάκελο Fonts."
 
 msgid "Font size"
 msgstr "Μέγεθος γραμμάτων"
@@ -4990,13 +4990,13 @@ msgid "Break long words at line ends (English)."
 msgstr "Διάσπαση μεγάλων λέξεων στα άκρα των γραμμών (Αγγλικά)."
 
 msgid "Use the book's own alignment, indents and spacing. Turn off for plain, uniform text."
-msgstr "Χρησιμοποιήστε τη στοίχιση, τις εσοχές και τα διαστήματα του βιβλίου. Απενεργοποιήστε για απλό, ομοιόμορφο κείμενο."
+msgstr "Χρησιμοποιεί τη στοίχιση, τις εσοχές και τα διαστήματα του ίδιου του βιβλίου. Απενεργοποιήστε για απλό, ομοιόμορφο κείμενο."
 
 msgid "Page turning"
 msgstr "Γύρισμα σελίδας"
 
 msgid "How to turn pages. The middle of the screen always opens the menu."
-msgstr "Πώς να γυρίσετε σελίδες. Το μεσαίο τμήμα της οθόνης ανοίγει πάντα το μενού."
+msgstr "Πώς γυρίζουν οι σελίδες. Το κέντρο της οθόνης ανοίγει πάντα το μενού."
 
 msgid "Show reading progress"
 msgstr "Εμφάνιση προόδου ανάγνωσης"
@@ -5011,7 +5011,7 @@ msgid "Comic and manga page order"
 msgstr "Σειρά σελίδων κόμικς και μάνγκα"
 
 msgid "Which way pages turn. Automatic reads manga (marked in the file, or kept in a Manga folder) right to left."
-msgstr "Με ποιον τρόπο γυρίζουν οι σελίδες. Αυτόματη ανάγνωση μάνγκα (που έχει επισημανθεί στο αρχείο ή φυλάσσεται σε φάκελο μάνγκα) από δεξιά προς τα αριστερά."
+msgstr "Προς ποια κατεύθυνση γυρίζουν οι σελίδες. Η αυτόματη ρύθμιση διαβάζει το μάνγκα (σημειωμένο στο αρχείο ή σε φάκελο Manga) από δεξιά προς τα αριστερά."
 
 msgid "Comic page size"
 msgstr "Μέγεθος σελίδας κόμικς"
@@ -5023,13 +5023,13 @@ msgid "Continue the series"
 msgstr "Συνεχίστε τη σειρά"
 
 msgid "At the end of a chapter or book, offer the next one in the series (manga chapters open directly)."
-msgstr "Στο τέλος ενός κεφαλαίου ή βιβλίου, προσφέρετε το επόμενο της σειράς (τα κεφάλαια ανοίγει απευθείας)."
+msgstr "Στο τέλος ενός κεφαλαίου ή βιβλίου, προτείνει το επόμενο της σειράς (τα κεφάλαια μάνγκα ανοίγουν απευθείας)."
 
 msgid "Reading manager"
 msgstr "Εφαρμογή ανάγνωσης"
 
 msgid "Opens your books. The settings below belong to it and change when you choose another one."
-msgstr "Ανοίγει τα βιβλία σας. Οι παρακάτω ρυθμίσεις ανήκουν σε αυτήν και αλλάζουν όταν επιλέγετε άλλη."
+msgstr "Ανοίγει τα βιβλία σας. Οι ρυθμίσεις παρακάτω ανήκουν σε αυτήν και αλλάζουν όταν επιλέξετε άλλη."
 
 msgid "Reading manager per file type"
 msgstr "Διαχειριστής ανάγνωσης ανά τύπο αρχείου"
@@ -5041,7 +5041,7 @@ msgid "Installed reading managers"
 msgstr "Εγκατεστημένοι διαχειριστές ανάγνωσης"
 
 msgid "Tap the Wi-Fi icon in the top bar to switch it, hold it to choose a network. Off saves battery."
-msgstr "Πατήστε το εικονίδιο στην επάνω γραμμή για να κάνετε εναλλαγή, πατήστε παρατεταμένα για να επιλέξετε ένα δίκτυο. Απενεργοποίηση εξοικονομεί μπαταρία."
+msgstr "Πατήστε το εικονίδιο Wi-Fi στην επάνω γραμμή για να το ενεργοποιήσετε ή να το απενεργοποιήσετε, κρατήστε το πατημένο για να επιλέξετε δίκτυο. Ανενεργό εξοικονομεί μπαταρία."
 
 msgid "Status"
 msgstr "Κατάσταση"
@@ -5056,7 +5056,7 @@ msgid "IP address, router, signal, MAC address."
 msgstr "Διεύθυνση IP, δρομολογητής, σήμα, διεύθυνση MAC."
 
 msgid "Send everything, or only the apps you choose, through a WireGuard VPN."
-msgstr "Στέλνει τα πάντα, ή μόνο τις εφαρμογές που επιλέγετε, μέσα από ένα WireGuard VPN."
+msgstr "Στέλνει τα πάντα ή μόνο τις εφαρμογές που επιλέγετε μέσω VPN WireGuard."
 
 msgid "IP address"
 msgstr "Διεύθυνση ΙΡ"
@@ -5080,7 +5080,7 @@ msgid "FTP server (files over Wi-Fi)"
 msgstr "Διακομιστής FTP (αρχεία μέσω Wi-Fi)"
 
 msgid "Lets a computer on the same network read and change the files on the SD card."
-msgstr "Επιτρέπει σε υπολογιστή στο ίδιο δίκτυο να διαβάζει και να αλλάζει τα αρχεία της κάρτας SD."
+msgstr "Επιτρέπει σε έναν υπολογιστή στο ίδιο δίκτυο να διαβάζει και να αλλάζει τα αρχεία της κάρτας SD."
 
 msgid "Server status"
 msgstr "Κατάσταση διακομιστή"
@@ -5089,10 +5089,10 @@ msgid "When Wi-Fi turns on or off"
 msgstr "Όταν το ενεργοποιείται ή απενεργοποιείται"
 
 msgid "What happens to the FTP server when you switch Wi-Fi on or off."
-msgstr "Τι γίνεται με τον διακομιστή FTP όταν ανοίγετε ή κλείνετε το Wi-Fi."
+msgstr "Τι γίνεται με τον διακομιστή FTP όταν ενεργοποιείτε ή απενεργοποιείτε το Wi-Fi."
 
 msgid "Empty: no password (anyone on your network can connect). Set one on shared networks."
-msgstr "Κενό: δεν υπάρχει κωδικός πρόσβασης (οποιοσδήποτε στο δίκτυό σας μπορεί να συνδεθεί). Ορίστε ένα σε κοινόχρηστα δίκτυα."
+msgstr "Κενό: χωρίς κωδικό (οποιοσδήποτε στο δίκτυό σας μπορεί να συνδεθεί). Ορίστε έναν σε κοινόχρηστα δίκτυα."
 
 msgid "Port"
 msgstr "Λιμάνι"
@@ -5107,7 +5107,7 @@ msgid "Ask before connecting"
 msgstr "Ερώτηση πριν από τη σύνδεση"
 
 msgid "When the cable is plugged into a computer, ask whether to share the SD card. Off: share it automatically every time."
-msgstr "Όταν το καλώδιο συνδέεται σε υπολογιστή, ερώτηση αν θα γίνει κοινή χρήση της κάρτας SD. Ανενεργό: γίνεται αυτόματα κάθε φορά."
+msgstr "Όταν το καλώδιο συνδεθεί σε υπολογιστή, ρωτά αν θα κοινοποιηθεί η κάρτα SD. Ανενεργό: κοινοποιείται αυτόματα κάθε φορά."
 
 msgid "About"
 msgstr "Σχετικά"
@@ -5128,28 +5128,28 @@ msgid "How long it lasts"
 msgstr "Πόσο διαρκεί"
 
 msgid "What used the battery since it was last charged: each app, the screen, the front light, Wi-Fi, sleep."
-msgstr "Τι κατανάλωσε μπαταρία από την τελευταία φόρτιση: κάθε εφαρμογή, η οθόνη, ο φωτισμός, το Wi-Fi, η αναστολή."
+msgstr "Τι χρησιμοποίησε μπαταρία από την τελευταία φόρτιση: κάθε εφαρμογή, η οθόνη, ο φωτισμός, το Wi-Fi, η αναστολή."
 
 msgid "Apps that are open or work in the background, and system services: see what they use and switch them off."
-msgstr "Εφαρμογές ανοιχτές ή στο παρασκήνιο και υπηρεσίες συστήματος: δείτε τι καταναλώνουν και κλείστε τες."
+msgstr "Εφαρμογές που είναι ανοιχτές ή εργάζονται στο παρασκήνιο και υπηρεσίες συστήματος: δείτε τι χρησιμοποιούν και απενεργοποιήστε τις."
 
 msgid "A battery that is not charged to the top wears out more slowly. Charge to 100 % before a trip."
-msgstr "Μια μπαταρία που δεν φορτίζεται μέχρι το τέλος φθείρεται πιο αργά και η διάρκεια ζωής της μειώνεται. Φορτίστε την μπαταρία στο 100% πριν από το ταξίδι."
+msgstr "Μια μπαταρία που δεν φορτίζεται στο μέγιστο φθείρεται πιο αργά. Φορτίστε στο 100 % πριν από ένα ταξίδι."
 
 msgid "Go to sleep"
 msgstr "Αναστολή τώρα"
 
 msgid "Sleep after this long without use. Press the power button to wake."
-msgstr "Ύπνος μετά από αυτό το μεγάλο χρονικό διάστημα χωρίς χρήση. Πατήστε το κουμπί λειτουργίας για να αφυπνιστεί."
+msgstr "Αναστολή μετά από τόση ώρα χωρίς χρήση. Πατήστε το κουμπί λειτουργίας για να ξυπνήσει."
 
 msgid "Power off"
 msgstr "Απενεργοποίηση"
 
 msgid "Switch off completely after sleeping this long. Sleeping uses very little battery, and with a nearly empty battery the reader switches off by itself."
-msgstr "Απενεργοποιήστε εντελώς τον υπολογιστή σας μετά από τόσο ύπνο. Η κατάσταση ύπνου χρησιμοποιεί πολύ λίγη μπαταρία και με σχεδόν εξαντλημένη μπαταρία το σύστημα απενεργοποιείται από μόνο του."
+msgstr "Πλήρης απενεργοποίηση μετά από τόση ώρα σε αναστολή. Η αναστολή καταναλώνει πολύ λίγη μπαταρία και, με σχεδόν άδεια μπαταρία, η συσκευή σβήνει μόνη της."
 
 msgid "Sleep when a magnetic cover is closed and wake when it opens."
-msgstr "Αποκοιμάται όταν ένα μαγνητικό κάλυμμα είναι κλειστό και ξυπνά όταν ανοίγει."
+msgstr "Κοιμάται όταν κλείνει ένα μαγνητικό κάλυμμα και ξυπνά όταν ανοίγει."
 
 msgid "What the screen shows while sleeping."
 msgstr "Τι δείχνει η οθόνη ενώ κοιμάστε."
@@ -5161,25 +5161,25 @@ msgid "Deep sleep"
 msgstr "Βαθιά αναστολή"
 
 msgid "While sleeping, stop the processor and keep only the memory alive (weeks of standby). Turn off only if waking up fails."
-msgstr "Κατά τη διάρκεια του ύπνου, σταματήστε τον επεξεργαστή και κρατήστε μόνο τη μνήμη ζωντανή (εβδομάδες αναμονής). Απενεργοποιήστε το μόνο εάν αποτύχει η αφύπνιση."
+msgstr "Σε αναστολή, σταματά τον επεξεργαστή και κρατά ενεργή μόνο τη μνήμη (εβδομάδες αναμονής). Απενεργοποιήστε το μόνο αν αποτυγχάνει η αφύπνιση."
 
 msgid "Deep sleep depth"
 msgstr "Επίπεδο βαθιάς αναστολής"
 
 msgid "If the reader ever fails to wake, GlyphexOS restarts it by itself and uses a lighter sleep until the next update."
-msgstr "Αν ο αναγνώστης αποτύχει να αφυπνιστεί, το επανεκκινεί τον αναγνώστη από μόνο του και χρησιμοποιεί μια ελαφρύτερη κατάσταση αναστολής λειτουργίας μέχρι την επόμενη ενημέρωση."
+msgstr "Αν η συσκευή δεν ξυπνήσει ποτέ, το GlyphexOS την επανεκκινεί μόνο του και χρησιμοποιεί ελαφρύτερη αναστολή μέχρι την επόμενη ενημέρωση."
 
 msgid "Status LED heartbeat"
 msgstr "Αναβόσβημα λυχνίας κατάστασης"
 
 msgid "Blink the white LED every 3 s while running (diagnostics, costs a little battery)."
-msgstr "Αναβοσβήνει η λευκή λυχνία κάθε 3 δευτερόλεπτα κατά τη διάρκεια της λειτουργίας (διαγνωστικά, κοστίζει λίγη μπαταρία)."
+msgstr "Αναβοσβήνει το λευκό LED κάθε 3 δευτ. κατά τη λειτουργία (διαγνωστικό, καταναλώνει λίγη μπαταρία)."
 
 msgid "Language"
 msgstr "Γλώσσα"
 
 msgid "The language of GlyphexOS and of the apps that are translated. The home screen starts again when you change it."
-msgstr "Η γλώσσα του και των εφαρμογών που μεταφράζονται. Η αρχική οθόνη ξεκινά ξανά όταν την αλλάξετε."
+msgstr "Η γλώσσα του GlyphexOS και των εφαρμογών που είναι μεταφρασμένες. Η αρχική οθόνη ξεκινά ξανά όταν την αλλάξετε."
 
 msgid "Current time"
 msgstr "Τρέχουσα ώρα"
@@ -5197,7 +5197,7 @@ msgid "Time zone"
 msgstr "Ζώνη ώρας"
 
 msgid "Choose your region, then the nearest city. Daylight saving time changes automatically."
-msgstr "Επιλέξτε την περιοχή σας, στη συνέχεια την πλησιέστερη πόλη. Η θερινή ώρα αλλάζει αυτόματα."
+msgstr "Επιλέξτε την περιοχή σας και μετά την πλησιέστερη πόλη. Η θερινή ώρα αλλάζει αυτόματα."
 
 msgid "Day"
 msgstr "Μέρα"
@@ -5212,13 +5212,13 @@ msgid "Home manager"
 msgstr "Εφαρμογή αρχικής οθόνης"
 
 msgid "The user interface started at boot (installed in /home/reader/Homes)."
-msgstr "Το περιβάλλον εργασίας χρήστη ξεκίνησε κατά την εκκίνηση (εγκατεστημένη στο /Αρχική σελίδα/Αναγνώστης/Αρχική σελίδα)."
+msgstr "Η διεπαφή χρήστη που ξεκινά στην εκκίνηση (εγκατεστημένη στο /home/reader/Homes)."
 
 msgid "Boot menu countdown"
 msgstr "Αντίστροφη μέτρηση του μενού εκκίνησης"
 
 msgid "How long the boot menu waits before starting the home manager. Touch the screen while GlyphexOS starts to open it at any time."
-msgstr "Πόσο περιμένει το μενού εκκίνησης πριν ανοίξει η αρχική οθόνη. Αγγίξτε την οθόνη όσο ξεκινά το GlyphexOS για να το ανοίξετε οποιαδήποτε στιγμή."
+msgstr "Πόση ώρα περιμένει το μενού εκκίνησης πριν ξεκινήσει την εφαρμογή αρχικής οθόνης. Αγγίξτε την οθόνη κατά την εκκίνηση του GlyphexOS για να το ανοίξετε οποιαδήποτε στιγμή."
 
 msgid "Calibrate touch screen"
 msgstr "Βαθμονόμηση οθόνης αφής"
@@ -5230,7 +5230,7 @@ msgid "Open boot menu"
 msgstr "Ανοίξτε το μενού εκκίνησης"
 
 msgid "Leave the home manager: hardware status, choose a home manager."
-msgstr "Αφήστε τον διαχειριστή του σπιτιού: κατάσταση υλικού, επιλέξτε έναν διαχειριστή του σπιτιού."
+msgstr "Έξοδος από την εφαρμογή αρχικής οθόνης: κατάσταση υλικού, επιλογή εφαρμογής αρχικής οθόνης."
 
 msgid "File manager"
 msgstr "Διαχειριστής αρχείων"
@@ -5242,7 +5242,7 @@ msgid "Open text files with"
 msgstr "Άνοιγμα αρχείων κειμένου με"
 
 msgid "JSON, code, notes, logs and other text. In the file manager, \"Open with\" can remember another app per file type."
-msgstr "κώδικας, σημειώσεις, αρχεία καταγραφής και άλλο κείμενο. Στη διαχείριση αρχείων, το \"Άνοιγμα με\" μπορεί να θυμάται μια άλλη εφαρμογή ανά τύπο αρχείου."
+msgstr "JSON, κώδικας, σημειώσεις, καταγραφές και άλλο κείμενο. Στη διαχείριση αρχείων, το «Άνοιγμα με» μπορεί να θυμάται άλλη εφαρμογή για κάθε τύπο αρχείου."
 
 msgid "Default apps"
 msgstr "Προεπιλεγμένες εφαρμογές"
@@ -5251,7 +5251,7 @@ msgid "Open pictures with"
 msgstr "Άνοιγμα εικόνων με"
 
 msgid "Messages from apps (downloads finished, chat messages). They appear briefly below the top bar and stay in the list behind the bell. Off: apps cannot send any."
-msgstr "Μηνύματα από εφαρμογές (λήψεις που ολοκληρώθηκαν, μηνύματα συνομιλίας). Εμφανίζονται για λίγο κάτω από την επάνω γραμμή και παραμένουν στη λίστα πίσω από το κουδούνι. Απενεργοποιημένη: οι εφαρμογές δεν μπορούν να στείλουν."
+msgstr "Μηνύματα από εφαρμογές (ολοκληρωμένες λήψεις, μηνύματα συνομιλίας). Εμφανίζονται για λίγο κάτω από την επάνω γραμμή και μένουν στη λίστα πίσω από το κουδούνι. Ανενεργό: οι εφαρμογές δεν μπορούν να στείλουν κανένα."
 
 msgid "Send a test notification"
 msgstr "Στείλτε μια δοκιμαστική ειδοποίηση"
@@ -5260,7 +5260,7 @@ msgid "Shows how notifications look."
 msgstr "Δείχνει πώς φαίνονται οι ειδοποιήσεις."
 
 msgid "Keep what you copied before, to paste it again later (kept in your home folder; encrypted if your home is). Off: only the last thing you copied, and only until you restart."
-msgstr "Κρατήστε ό,τι αντιγράψατε πριν, για να το επικολλήσετε ξανά αργότερα (διατηρείται στον αρχικό σας φάκελο· κρυπτογραφημένο αν είναι ο αρχικός σας φάκελος). Απενεργοποίηση: μόνο το τελευταίο πράγμα που αντιγράψατε και μόνο μέχρι να κάνετε επανεκκίνηση."
+msgstr "Κρατά ό,τι αντιγράψατε ώστε να το επικολλήσετε ξανά αργότερα (αποθηκεύεται στον αρχικό σας φάκελο· κρυπτογραφημένο αν ο φάκελος είναι κρυπτογραφημένος). Ανενεργό: μόνο το τελευταίο που αντιγράψατε και μόνο μέχρι την επανεκκίνηση."
 
 msgid "Clipboard"
 msgstr "Πρόχειρο"
@@ -5278,13 +5278,13 @@ msgid "Pinned entries stay."
 msgstr "Οι καρφιτσωμένες καταχωρήσεις παραμένουν."
 
 msgid "Books, apps, logs, statistics, caches: how much each takes, the biggest files, and cleaning up."
-msgstr "Βιβλία, εφαρμογές, αρχεία καταγραφής, στατιστικά στοιχεία, κρυφές μνήμες: πόσο χρόνο καταλαμβάνει το καθένα, τα μεγαλύτερα αρχεία και ο καθαρισμός."
+msgstr "Βιβλία, εφαρμογές, καταγραφές, στατιστικά, κρυφές μνήμες: πόσο χώρο πιάνει το καθένα, τα μεγαλύτερα αρχεία και η εκκαθάριση."
 
 msgid "Refresh library"
 msgstr "Ανανέωση βιβλιοθήκης"
 
 msgid "Look for books, comics and documents added or removed over FTP, USB or the web browser. This also happens by itself; use it if something is missing."
-msgstr "Αναζητήστε βιβλία, κόμικς και έγγραφα που έχουν προστεθεί ή αφαιρεθεί μέσω ή του προγράμματος περιήγησης ιστού. Αυτό συμβαίνει επίσης από μόνο του."
+msgstr "Ψάχνει για βιβλία, κόμικς και έγγραφα που προστέθηκαν ή αφαιρέθηκαν μέσω FTP, USB ή του προγράμματος περιήγησης. Γίνεται και αυτόματα· χρησιμοποιήστε το αν λείπει κάτι."
 
 msgid "Warn me when the card is almost full"
 msgstr "Να με ειδοποιείς όταν η κάρτα είναι σχεδόν γεμάτη"
@@ -5296,10 +5296,10 @@ msgid "Space"
 msgstr "Χώρος"
 
 msgid "Book covers, web pages and other files apps can make again. Nothing of yours is deleted."
-msgstr "Εξώφυλλα βιβλίων, ιστοσελίδες και άλλα αρχεία μπορούν να δημιουργηθούν ξανά από εφαρμογές. Τίποτα από τα δικά σας δεν διαγράφεται."
+msgstr "Εξώφυλλα, ιστοσελίδες και άλλα αρχεία που οι εφαρμογές μπορούν να δημιουργήσουν ξανά. Δεν διαγράφεται τίποτα δικό σας."
 
 msgid "What the top bar shows, and in which order: clock, notifications, Wi-Fi, light, battery, you."
-msgstr "Τι εμφανίζει η επάνω γραμμή και με ποια σειρά: ρολόι, ειδοποιήσεις, φως, μπαταρία, εσείς."
+msgstr "Τι δείχνει η επάνω γραμμή και με ποια σειρά: ρολόι, ειδοποιήσεις, Wi-Fi, φως, μπαταρία, εσείς."
 
 msgid "The bar at the bottom of the home screen: which sections, in which order, and apps of your choice."
 msgstr "Η γραμμή στο κάτω μέρος της αρχικής οθόνης: ποιες ενότητες, με ποια σειρά και εφαρμογές της επιλογής σας."
@@ -5308,7 +5308,7 @@ msgid "App folders open as a pop-up"
 msgstr "Οι φάκελοι εφαρμογών ανοίγουν ως αναδυόμενο παράθυρο"
 
 msgid "A card over the Apps page, like on a phone. Off: a folder opens as a page of its own."
-msgstr "Μια κάρτα πάνω από τη σελίδα Εφαρμογές, όπως σε ένα τηλέφωνο. Απενεργοποίηση: ένας φάκελος ανοίγει ως ξεχωριστή σελίδα."
+msgstr "Μια κάρτα πάνω από τη σελίδα Εφαρμογές, όπως σε τηλέφωνο. Ανενεργό: ο φάκελος ανοίγει ως ξεχωριστή σελίδα."
 
 msgid "A picture behind your apps on the home screen."
 msgstr "Μια εικόνα πίσω από τις εφαρμογές σας στην αρχική οθόνη."
@@ -5344,13 +5344,13 @@ msgid "Lock screen text"
 msgstr "Κείμενο οθόνης κλειδώματος"
 
 msgid "Add people, change your PIN or password, encrypt your home folder, switch user."
-msgstr "Προσθέστε άτομα, αλλάξτε τον κωδικό πρόσβασης ή τον κωδικό σας, κρυπτογραφήστε τον αρχικό φάκελο, αλλάξτε χρήστη."
+msgstr "Προσθήκη ατόμων, αλλαγή του PIN ή του κωδικού σας, κρυπτογράφηση του αρχικού φακέλου, αλλαγή χρήστη."
 
 msgid "Number of notifications on the lock screen"
 msgstr "Αριθμός ειδοποιήσεων στην οθόνη κλειδώματος"
 
 msgid "Only how many there are; what they say shows after unlocking."
-msgstr "Μόνο πόσες υπάρχουν."
+msgstr "Μόνο πόσες είναι· τι λένε εμφανίζεται μετά το ξεκλείδωμα."
 
 msgid "Ask for the PIN or password after sleep"
 msgstr "Ζητήστε τον κωδικό ή τον κωδικό πρόσβασης μετά τον ύπνο"
@@ -5371,7 +5371,7 @@ msgid "Ask who is reading at start"
 msgstr "Ρωτήστε ποιος διαβάζει στην αρχή"
 
 msgid "With several users, the reader starts on a screen to choose (users without a lock tap their name)."
-msgstr "Με πολλούς χρήστες, ο αναγνώστης ξεκινά σε μια οθόνη για να επιλέξετε (οι χρήστες χωρίς κλειδαριά πατήστε το όνομά τους)."
+msgstr "Με πολλούς χρήστες, η συσκευή ξεκινά σε οθόνη επιλογής (οι χρήστες χωρίς κλείδωμα πατούν το όνομά τους)."
 
 msgid "Logs now"
 msgstr "Αρχεία καταγραφής τώρα"
@@ -5383,13 +5383,13 @@ msgid "Keep logs up to"
 msgstr "Κρατήστε τα αρχεία καταγραφής ενημερωμένα"
 
 msgid "All logs together. When they grow past this, the oldest are deleted, a little at a time."
-msgstr "Όλα τα κορμούς μαζί. Όταν μεγαλώσουν πέρα από αυτό, τα παλαιότερα διαγράφονται, λίγο-λίγο."
+msgstr "Όλες οι καταγραφές μαζί. Όταν ξεπεράσουν αυτό το όριο, οι παλαιότερες διαγράφονται λίγο λίγο."
 
 msgid "Keep the logs of"
 msgstr "Κρατήστε τα αρχεία καταγραφής"
 
 msgid "Each start of the reader writes a new log. Whichever limit is reached first applies."
-msgstr "Κάθε εκκίνηση του αναγνώστη γράφει ένα νέο αρχείο καταγραφής. Ισχύει όποιο όριο επιτευχθεί πρώτο."
+msgstr "Κάθε εκκίνηση της συσκευής γράφει μια νέα καταγραφή. Ισχύει το όριο που θα συμπληρωθεί πρώτο."
 
 msgid "Apply the limits now"
 msgstr "Εφαρμόστε τα όρια τώρα"
@@ -5398,13 +5398,13 @@ msgid "Otherwise they are applied at every start and every few minutes."
 msgstr "Διαφορετικά εφαρμόζονται σε κάθε εκκίνηση και κάθε λίγα λεπτά."
 
 msgid "Everything except the log of this start (which is needed if something goes wrong now)."
-msgstr "Τα πάντα εκτός από το αρχείο καταγραφής αυτής της έναρξης (που χρειάζεται σε περίπτωση που κάτι πάει στραβά τώρα)."
+msgstr "Όλα εκτός από την καταγραφή αυτής της εκκίνησης (που χρειάζεται αν κάτι πάει στραβά τώρα)."
 
 msgid "Keep reading statistics"
 msgstr "Τήρηση στατιστικών ανάγνωσης"
 
 msgid "Reading sessions older than this are removed from the statistics (calendar, streaks, time read). Your books' progress and finished marks are kept either way."
-msgstr "Οι αναγνώσεις παλαιότερες από αυτό το χρονικό διάστημα αφαιρούνται από τα στατιστικά στοιχεία (ημερολόγιο, σειρές, χρόνος ανάγνωσης). Η πρόοδος των βιβλίων σας και οι βαθμοί που έχετε πάρει διατηρούνται με οποιονδήποτε τρόπο."
+msgstr "Οι συνεδρίες ανάγνωσης παλαιότερες από αυτό αφαιρούνται από τα στατιστικά (ημερολόγιο, σερί, χρόνος ανάγνωσης). Η πρόοδος και οι ενδείξεις ολοκλήρωσης των βιβλίων σας διατηρούνται σε κάθε περίπτωση."
 
 msgid "Reading statistics"
 msgstr "Στατιστικά ανάγνωσης"
@@ -5416,7 +5416,7 @@ msgid "User name"
 msgstr "Όνομα χρήστη"
 
 msgid "Chosen in the first-start setup: the home folder is /home/<name>."
-msgstr "Επιλέγεται κατά την εγκατάσταση πρώτης εκκίνησης: ο αρχικός φάκελος είναι /<όνομα>."
+msgstr "Επιλέχθηκε στη ρύθμιση πρώτης εκκίνησης: ο αρχικός φάκελος είναι /home/<όνομα>."
 
 msgid "First-start setup done"
 msgstr "Η ρύθμιση πρώτης εκκίνησης έχει γίνει"
@@ -5425,13 +5425,13 @@ msgid "Software update"
 msgstr "Ενημέρωση συστήματος"
 
 msgid "Check for, download and install a new GlyphexOS (a screen of the system itself)."
-msgstr "Έλεγχος, λήψη και εγκατάσταση νέου GlyphexOS (οθόνη του ίδιου του συστήματος)."
+msgstr "Έλεγχος, λήψη και εγκατάσταση νέου GlyphexOS (μια οθόνη του ίδιου του συστήματος)."
 
 msgid "Check now"
 msgstr "Έλεγχος τώρα"
 
 msgid "GlyphexOS, your apps and notices. Switches Wi-Fi on for it if needed."
-msgstr "Οι εφαρμογές και οι ειδοποιήσεις σας. Ενεργοποιεί το για αυτό αν χρειαστεί."
+msgstr "Το GlyphexOS, οι εφαρμογές σας και οι ανακοινώσεις. Ενεργοποιεί το Wi-Fi γι' αυτό αν χρειαστεί."
 
 msgid "What's new in this version"
 msgstr "Τι νέο υπάρχει σε αυτήν την έκδοση"
@@ -5443,7 +5443,7 @@ msgid "Check for updates automatically"
 msgstr "Έλεγχος για ενημερώσεις αυτόματα"
 
 msgid "A notification tells you when something new is out. GlyphexOS itself is never installed without asking."
-msgstr "Μια ειδοποίηση σάς ενημερώνει όταν κυκλοφορεί κάτι καινούργιο. Το ίδιο το δεν εγκαθίσταται ποτέ χωρίς να ρωτηθεί."
+msgstr "Μια ειδοποίηση σάς λέει πότε υπάρχει κάτι καινούργιο. Το ίδιο το GlyphexOS δεν εγκαθίσταται ποτέ χωρίς να ρωτήσει."
 
 msgid "Automatic checks"
 msgstr "Αυτόματοι έλεγχοι"
@@ -5452,28 +5452,28 @@ msgid "How often"
 msgstr "Πόσο συχνά"
 
 msgid "While the reader is in use. A sleeping reader does not check (it stays in deep sleep)."
-msgstr "Όσο ο αναγνώστης βρίσκεται σε χρήση. Ένας αναγνώστης που βρίσκεται σε κατάσταση ύπνου δεν ελέγχει (παραμένει σε βαθύ ύπνο)."
+msgstr "Όσο η συσκευή χρησιμοποιείται. Μια συσκευή σε αναστολή δεν ελέγχει (μένει σε βαθύ ύπνο)."
 
 msgid "Check when the reader wakes up"
 msgstr "Ελέγξτε πότε ξυπνά ο αναγνώστης"
 
 msgid "If the last check is at least 30 minutes old. Runs in the background while you read."
-msgstr "Εάν ο τελευταίος έλεγχος είναι τουλάχιστον 30 λεπτά πριν. Τρέχει στο παρασκήνιο ενώ διαβάζετε."
+msgstr "Αν ο τελευταίος έλεγχος έγινε πριν από τουλάχιστον 30 λεπτά. Εκτελείται στο παρασκήνιο ενώ διαβάζετε."
 
 msgid "When Wi-Fi is off"
 msgstr "Όταν το δίκτυο είναι απενεργοποιημένο"
 
 msgid "Needs a saved network. File access (FTP) does not start for a check."
-msgstr "Χρειάζεται αποθηκευμένο δίκτυο. Η πρόσβαση στα αρχεία (FTP) δεν ξεκινά για τον έλεγχο."
+msgstr "Χρειάζεται αποθηκευμένο δίκτυο. Η πρόσβαση σε αρχεία (FTP) δεν ξεκινά για έναν έλεγχο."
 
 msgid "No automatic checks below this level, unless the reader is charging."
-msgstr "Δεν γίνονται αυτόματοι έλεγχοι κάτω από αυτό το επίπεδο, εκτός αν ο αναγνώστης φορτίζει."
+msgstr "Χωρίς αυτόματους ελέγχους κάτω από αυτό το επίπεδο, εκτός αν η συσκευή φορτίζει."
 
 msgid "Check apps too"
 msgstr "Έλεγχος και για εφαρμογές"
 
 msgid "Apps, home managers and reading managers from the App Store's sources."
-msgstr "Εφαρμογές, διαχειριστές σπιτιού και διαχειριστές ανάγνωσης από τις πηγές του Κατάστημα εφαρμογών."
+msgstr "Εφαρμογές, εφαρμογές αρχικής οθόνης και εφαρμογές ανάγνωσης από τις πηγές του App Store."
 
 msgid "What happens"
 msgstr "Τι γίνεται"
@@ -5491,19 +5491,19 @@ msgid "When several versions behind"
 msgstr "Όταν αρκετές εκδόσεις πίσω"
 
 msgid "Every GlyphexOS release is complete, so the newest can be installed at once. Where a version in between is needed first, it is installed on the way by itself."
-msgstr "Κάθε έκδοση του είναι πλήρης, οπότε η νεότερη μπορεί να εγκατασταθεί αμέσως. Όταν μια ενδιάμεση έκδοση χρειάζεται πρώτα, εγκαθίσταται στο δρόμο από μόνη της."
+msgstr "Κάθε έκδοση του GlyphexOS είναι πλήρης, οπότε η νεότερη μπορεί να εγκατασταθεί αμέσως. Αν χρειάζεται πρώτα μια ενδιάμεση έκδοση, εγκαθίσταται μόνη της στην πορεία."
 
 msgid "Download new GlyphexOS versions"
 msgstr "Κατεβάστε νέες εκδόσεις του Λογισμικού"
 
 msgid "In the background, verified. You choose when to install (App Store > Updates)."
-msgstr "Στο παρασκήνιο, επαληθεύεται. Εσείς επιλέγετε πότε θα εγκατασταθούν (Ενημερώσεις)."
+msgstr "Στο παρασκήνιο, επαληθευμένες. Εσείς επιλέγετε πότε θα εγκατασταθούν (App Store > Ενημερώσεις)."
 
 msgid "Show what's new after an update"
 msgstr "Εμφάνιση των νέων χαρακτηριστικών μετά από μια ενημέρωση"
 
 msgid "Once, when the home screen appears after GlyphexOS was updated."
-msgstr "Μία φορά, όταν εμφανίζεται η αρχική οθόνη μετά την ενημέρωση του Το λειτουργικό σύστημα ενημερώνεται."
+msgstr "Μία φορά, όταν εμφανίζεται η αρχική οθόνη μετά την ενημέρωση του GlyphexOS."
 
 msgid "Notices"
 msgstr "Ανακοινώσεις"
@@ -5512,7 +5512,7 @@ msgid "Notices from GlyphexOS"
 msgstr "Ανακοινώσεις από το ΓλύφειοΛειτουργικό Σύστημα"
 
 msgid "News and warnings about GlyphexOS, for example when a release should be skipped or you should back up first. Important ones also appear on the home screen until you tap OK."
-msgstr "Νέα και προειδοποιήσεις σχετικά με το για παράδειγμα πότε μια έκδοση θα πρέπει να παραλειφθεί ή να δημιουργήσετε πρώτα αντίγραφο ασφαλείας. Οι σημαντικές εμφανίζονται επίσης στην αρχική οθόνη μέχρι να πατήσετε Το στοιχείο ΟΚ."
+msgstr "Νέα και προειδοποιήσεις για το GlyphexOS, π.χ. όταν πρέπει να παραλειφθεί μια έκδοση ή να κάνετε πρώτα αντίγραφο ασφαλείας. Οι σημαντικές εμφανίζονται και στην αρχική οθόνη μέχρι να πατήσετε Εντάξει."
 
 msgid "Build"
 msgstr "Φτιάξτε"
@@ -5569,7 +5569,7 @@ msgid "The update information is incomplete."
 msgstr "Οι πληροφορίες ενημέρωσης είναι ελλιπείς."
 
 msgid "GlyphexOS %s needs %s or newer first, and the list of versions in between could not be read. Try again later."
-msgstr "Το %s χρειάζεται πρώτα το %s ή νεότερο και η λίστα των εκδόσεων που βρίσκονται μεταξύ τους δεν μπόρεσε να διαβαστεί. Δοκιμάστε ξανά αργότερα."
+msgstr "Το GlyphexOS %s απαιτεί πρώτα %s ή νεότερο και η λίστα των ενδιάμεσων εκδόσεων δεν μπόρεσε να διαβαστεί. Δοκιμάστε ξανά αργότερα."
 
 msgid "No release has been published yet."
 msgstr "Δεν έχει δημοσιευθεί ακόμα καμία ανακοίνωση."
@@ -5602,7 +5602,7 @@ msgid "GlyphexOS %s is ready to install"
 msgstr "Το GlyphexOS %s είναι έτοιμο για εγκατάσταση"
 
 msgid "Tap to install it. It takes a minute and the reader restarts."
-msgstr "Πατήστε για να το εγκαταστήσετε. Χρειάζεται ένα λεπτό και ο αναγνώστης επανεκκινείται."
+msgstr "Πατήστε για εγκατάσταση. Διαρκεί ένα λεπτό και η συσκευή επανεκκινείται."
 
 msgid "Download failed: %s"
 msgstr "Αποτυχία λήψης: %s"
@@ -5620,7 +5620,7 @@ msgid "No update has been downloaded."
 msgstr "Δεν έχει γίνει λήψη ενημέρωσης."
 
 msgid "The battery is at %d%%. Charge it to at least 20%% or connect the cable first."
-msgstr "Η μπαταρία είναι στο %d%%. Φορτίστε την τουλάχιστον στο 20%% ή συνδέστε πρώτα το καλώδιο."
+msgstr "Η μπαταρία είναι στο %d%%. Φορτίστε τη τουλάχιστον στο 20%% ή συνδέστε πρώτα το καλώδιο."
 
 msgid "Do not switch the reader off."
 msgstr "Μην απενεργοποιείτε το τερματικό."
@@ -5788,7 +5788,7 @@ msgid "%d%%  (%lld of %lld MB)"
 msgstr "%d%%  (%lld από %lld MB)"
 
 msgid "The newest is GlyphexOS %s. It takes %d updates from here; each one is installed by itself, with a restart in between."
-msgstr "Το νεότερο είναι το GlyphexOS %s. Από εδώ χρειάζονται %d ενημερώσεις· εγκαθίστανται μόνες τους, με επανεκκίνηση ανάμεσα."
+msgstr "Η πιο πρόσφατη είναι το GlyphexOS %s. Από εδώ χρειάζονται %d ενημερώσεις· καθεμία εγκαθίσταται μόνη της, με επανεκκίνηση ανάμεσά τους."
 
 msgid "IMPORTANT UPDATE"
 msgstr "ΣΗΜΑΝΤΙΚΉ ΕΝΗΜΈΡΩΣΗ"
@@ -5806,7 +5806,7 @@ msgid "Download: %lld MB. Your books, apps, notes and settings are kept."
 msgstr "Λήψη: %lld MB. Τα βιβλία, οι εφαρμογές, οι σημειώσεις και οι ρυθμίσεις σας διατηρούνται."
 
 msgid "Installing takes about a minute; every app closes and the reader restarts. A power cut cannot break it: the next start finishes or undoes it."
-msgstr "Η εγκατάσταση διαρκεί περίπου ένα λεπτό. Μια διακοπή ρεύματος δεν μπορεί να το σπάσει: η επόμενη εκκίνηση το τελειώνει ή το αναιρεί."
+msgstr "Η εγκατάσταση διαρκεί περίπου ένα λεπτό· όλες οι εφαρμογές κλείνουν και η συσκευή επανεκκινείται. Μια διακοπή ρεύματος δεν μπορεί να την χαλάσει: η επόμενη εκκίνηση την ολοκληρώνει ή την αναιρεί."
 
 msgid "Automatic checks, Wi-Fi and app updates: Settings > Updates"
 msgstr "Αυτόματοι έλεγχοι, ενημερώσεις και ενημερώσεις εφαρμογών: Ρυθμίσεις > Ενημερώσεις"

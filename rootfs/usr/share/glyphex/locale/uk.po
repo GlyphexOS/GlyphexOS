@@ -2529,7 +2529,7 @@ msgid "+ Add note"
 msgstr "+ Додати замітку"
 
 msgid "Nothing saved in this book yet. Hold a word to highlight it, or tap “+ Add note”."
-msgstr "У цій книзі ще нічого не збережено. Утримуйте слово, щоб виділити його, або натисніть «+ Додати нотатку»."
+msgstr "У цій книзі ще нічого не збережено. Утримуйте слово, щоб виділити його, або натисніть «+ Додати замітку»."
 
 msgid "Favourite chapter: %s"
 msgstr "Улюблена глава: %s"

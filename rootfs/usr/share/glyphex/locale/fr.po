@@ -1065,7 +1065,7 @@ msgid "Only the collection goes; the books stay in your library."
 msgstr "Seule la collection est transférée, les livres restent dans votre bibliothèque."
 
 msgid "No collections yet. Collections are sections you name yourself: tap New, or hold a book and choose “Add to collection”."
-msgstr "Pas encore de collections. Les collections sont des rubriques que vous nommez vous-même : touchez Nouvelle, ou maintenez un livre appuyé et choisissez « Ajouter à une collection »."
+msgstr "Pas encore de collections. Les collections sont des rubriques que vous nommez vous-même : touchez Nouvelle, ou maintenez un livre appuyé et choisissez « Ajouter à la collection »."
 
 msgid "My books"
 msgstr "Mes livres"
@@ -1101,7 +1101,7 @@ msgid "“%s” is empty"
 msgstr "« %s » est vide"
 
 msgid "Hold a book or a series in the library and choose “Add to collection”, or select several and tap Collection."
-msgstr "Maintenez un livre ou une série appuyé dans la bibliothèque et choisissez « Ajouter à une collection », ou sélectionnez-en plusieurs et touchez Collection."
+msgstr "Maintenez un livre ou une série appuyé dans la bibliothèque et choisissez « Ajouter à la collection », ou sélectionnez-en plusieurs et touchez Collection."
 
 msgid "No favourites yet"
 msgstr "Pas encore de favoris"

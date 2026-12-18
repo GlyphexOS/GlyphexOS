@@ -1065,7 +1065,7 @@ msgid "Only the collection goes; the books stay in your library."
 msgstr "Alleen de collectie gaat mee, de boeken blijven in uw bibliotheek."
 
 msgid "No collections yet. Collections are sections you name yourself: tap New, or hold a book and choose “Add to collection”."
-msgstr "Nog geen collecties. Collecties zijn onderdelen die je zelf een naam geeft: tik op Nieuw, of houd een boek ingedrukt en kies ‘Toevoegen aan collectie’."
+msgstr "Nog geen collecties. Collecties zijn onderdelen die je zelf een naam geeft: tik op Nieuw, of houd een boek ingedrukt en kies ‘Voeg toe aan de collectie’."
 
 msgid "My books"
 msgstr "Mijn boeken"
@@ -1101,7 +1101,7 @@ msgid "“%s” is empty"
 msgstr "“%s” is leeg"
 
 msgid "Hold a book or a series in the library and choose “Add to collection”, or select several and tap Collection."
-msgstr "Houd een boek of reeks in de bibliotheek ingedrukt en kies ‘Toevoegen aan collectie’, of selecteer er meerdere en tik op Collectie."
+msgstr "Houd een boek of reeks in de bibliotheek ingedrukt en kies ‘Voeg toe aan de collectie’, of selecteer er meerdere en tik op Collectie."
 
 msgid "No favourites yet"
 msgstr "Nog geen favorieten"
@@ -2518,7 +2518,7 @@ msgid "+ Add note"
 msgstr "+ Voeg notitie toe"
 
 msgid "Nothing saved in this book yet. Hold a word to highlight it, or tap “+ Add note”."
-msgstr "In dit boek is nog niets opgeslagen. Houd een woord ingedrukt om het te markeren, of tik op ‘+ Notitie toevoegen’."
+msgstr "In dit boek is nog niets opgeslagen. Houd een woord ingedrukt om het te markeren, of tik op ‘+ Voeg notitie toe’."
 
 msgid "Favourite chapter: %s"
 msgstr "Favoriete hoofdstuk: %s"

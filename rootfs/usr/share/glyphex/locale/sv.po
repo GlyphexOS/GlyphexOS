@@ -1065,7 +1065,7 @@ msgid "Only the collection goes; the books stay in your library."
 msgstr "Det är bara samlingen som går, böckerna stannar kvar i ditt bibliotek."
 
 msgid "No collections yet. Collections are sections you name yourself: tap New, or hold a book and choose “Add to collection”."
-msgstr "Inga samlingar än. Samlingar är avdelningar som du namnger själv: tryck på Ny, eller håll ned en bok och välj ”Lägg till i samling”."
+msgstr "Inga samlingar än. Samlingar är avdelningar som du namnger själv: tryck på Ny, eller håll ned en bok och välj ”Lägg till i samlingen”."
 
 msgid "My books"
 msgstr "Mina böcker"
@@ -1101,7 +1101,7 @@ msgid "“%s” is empty"
 msgstr "”%s” är tomt"
 
 msgid "Hold a book or a series in the library and choose “Add to collection”, or select several and tap Collection."
-msgstr "Håll ned en bok eller serie i biblioteket och välj ”Lägg till i samling”, eller markera flera och tryck på Samling."
+msgstr "Håll ned en bok eller serie i biblioteket och välj ”Lägg till i samlingen”, eller markera flera och tryck på Samling."
 
 msgid "No favourites yet"
 msgstr "Inga favoriter ännu"
