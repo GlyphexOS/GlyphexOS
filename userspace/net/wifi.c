@@ -782,6 +782,11 @@ static int join(const struct wifi_network *nw, const uint8_t *pmk, char *err, si
     LOGI("associated, AID %u", bss.aid);
     wl_set_link(true);                                   /* BSSID filters for data */
     wl_join_done(true);                                  /* stock "sta add": TSF follows the AP */
+    /* Linked, as far as the radio is concerned: set the receiver's gain for it
+     * now, as stock does. Until 0.14.1 this happened only after the address
+     * had arrived, and the unlinked setting (most sensitive) is overloaded by
+     * a router a few metres away: its DHCP answers were lost for 7-15 s. */
+    wl_dm_watchdog(true, nw->rssi);
     join_step = 30;
     bss.last_beacon = uptime_ms();
     if (nw->security == WSEC_WPA2) {
@@ -807,9 +812,11 @@ static int join(const struct wifi_network *nw, const uint8_t *pmk, char *err, si
     netif_set_link_up(&nif);                             /* with a bound lease: INIT-REBOOT (REQUEST of the old address) */
     if (!reuse) dhcp_start(&nif);
     UNLOCK_TCPIP_CORE();
-    uint32_t t_dhcp = uptime_ms();
+    uint32_t t_dhcp = uptime_ms(), next_dm = t_dhcp + 2000;
+    uint64_t rx0 = st.rx_bytes;
     for (int w = 0; w < 1500; w++) {                     /* up to 15 s */
         pump(10);
+        if ((int32_t)(uptime_ms() - next_dm) >= 0) { wl_dm_watchdog(true, st.rssi); next_dm += 2000; }
         if (dhcp_supplied_address(&nif)) break;
         if (join_step < 0) { ksnprintf(err, errlen, "The router ended the connection"); return -1; }
         if (reuse && w == 300) {                         /* 3 s without an answer to the REQUEST: start over */
@@ -826,8 +833,8 @@ static int join(const struct wifi_network *nw, const uint8_t *pmk, char *err, si
         ksnprintf(err, errlen, "The router did not give this Kobo an address (DHCP)");
         return -1;
     }
-    LOGI("dhcp: address in %lu ms (%s, %u tries)", (unsigned long)(uptime_ms() - t_dhcp),
-         reuse ? "old lease confirmed" : "new lease", dh ? dh->tries : 0);
+    LOGI("dhcp: address in %lu ms (%s; %lu bytes heard from the router, %d dBm)", (unsigned long)(uptime_ms() - t_dhcp),
+         reuse ? "old lease confirmed" : "new lease", (unsigned long)(st.rx_bytes - rx0), st.rssi);
     last.valid = last.lease = true;
     last.nw = *nw;
     kmutex_lock(&lock);

@@ -22,6 +22,7 @@
 #include <glyphex/fb.h>
 #include <glyphex/gfx.h>
 #include <glyphex/power.h>
+#include <glyphex/powermon.h>
 #include <glyphex/time.h>
 #include <glyphex/timezone.h>
 #include <glyphex/settings.h>
@@ -73,6 +74,25 @@ static void centered(int y, const struct pfont *f, const char *t, uint8_t g)
 }
 
 static void draw_news(void);
+
+/* What the header's battery shows now. Right after a wake the fuel gauge
+ * still has the figure from before the sleep and corrects itself a few
+ * seconds later: the lock screen kept the old one until it was unlocked. */
+static int shown_battery = -1;
+
+static int battery_key(void)
+{
+    struct pm_status st;
+    if (!powermon_status(&st)) return -1;
+    return st.percent * 8 + (st.full ? 4 : 0) + (st.charging ? 2 : 0) + (st.usb ? 1 : 0);
+}
+
+static void draw_battery(void)
+{
+    shown_battery = battery_key();
+    ui_draw_battery(W - 28, 24);
+}
+
 static void draw_header(void)
 {
     struct ktm tm;
@@ -91,7 +111,7 @@ static void draw_header(void)
     if (S.picture) gfx_fill_rrect(14, 10, W - 28, hy + 14, 26, GRAY_WHITE);
     centered(36, F(64, true), clock, GRAY_BLACK);
     centered(36 + gfx_line_height(F(64, true)) + 4, F(28, false), date, 0x44);
-    ui_draw_battery(W - 28, 24);
+    draw_battery();
     if (!S.at_boot && S.mode == M_ENTER) draw_news();
 }
 
@@ -465,6 +485,7 @@ int lockscreen_run(const char *user, bool at_boot, bool allow_switch, char *out_
             int news = news_count();
             if (news != S.news && S.mode == M_ENTER && !S.len) { S.news = news; draw_news(); refresh_part(FB_TEXT); }
         }
+        if (battery_key() != shown_battery) { draw_battery(); refresh_part(FB_TEXT); }
         /* 0.12: the cover works here too. A magnetic cover that opens by
          * accident shows this screen; closing it again must put the reader
          * back to sleep (until 0.11 it stayed awake here for a minute, and

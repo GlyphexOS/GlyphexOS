@@ -418,8 +418,9 @@ end
 -- display merges steps it could not show yet, and gx.event.wait skips
 -- finger positions the screen could not keep up with). Redrawing the whole
 -- panel around it (gray text) made each step a slow 16-gray update that
--- lagged behind the finger. On release the slider strip alone gets one
--- short clean-up so the fast updates leave no trail of old knobs.
+-- lagged behind the finger. On release the strip is drawn once more the
+-- normal way; no flashing clean-up: it also covered whatever else changed
+-- with the value (the panel, the top bar) and flashed all of that black.
 function Slider:on_drag(phase, x)
   local v = self:value_at(x)
   local changed = v ~= self.value
@@ -429,7 +430,7 @@ function Slider:on_drag(phase, x)
     if not in_overlay(self) and ui.top_overlay() then ui.repaint_overlays() end
   end
   if phase == "up" then
-    if self.dragged then paint(); ui.request_refresh("clean") end
+    if self.dragged then paint(); ui.request_refresh("text") end
     self.dragged = false
     if self.on_change then self.on_change(self, v) end
   elseif changed then

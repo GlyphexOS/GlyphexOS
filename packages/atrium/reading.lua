@@ -291,12 +291,14 @@ local function new_goal(on_done)
         y = y + n * (f:height() + 4) + 14
       end
     end
-    local info = scr:add(Info{ x = 0, y = 112, w = ui.W, h = ui.H - 112 - 140 })
+    -- the steppers lie over this view without being part of it: a change draws
+    -- the whole screen (drawing this view alone wiped them out)
+    scr:add(Info{ x = 0, y = 112, w = ui.W, h = ui.H - 112 - 140 })
     scr:add(ui.Stepper{ x = PAD, y = 112 + 90, w = ui.W - 2 * PAD, h = 100, value = state.target, min = steps[kind],
-      max = maxs[kind], step = steps[kind], unit = k.unit, on_change = function(_, v) state.target = v; info:redraw("text") end })
+      max = maxs[kind], step = steps[kind], unit = k.unit, on_change = function(_, v) state.target = v; scr:redraw("text") end })
     if k.yearly then
       scr:add(ui.Stepper{ x = PAD, y = 112 + 300, w = ui.W - 2 * PAD, h = 100, value = state.year, min = c.year - 1,
-        max = c.year + 5, step = 1, unit = "", on_change = function(_, v) state.year = v; info:redraw("text") end })
+        max = c.year + 5, step = 1, unit = "", on_change = function(_, v) state.year = v; scr:redraw("text") end })
     end
     scr:add(ui.Button{ x = PAD, y = ui.H - 124, w = ui.W - 2 * PAD, h = 96, label = tr("Save goal"), style = "filled",
       on_tap = function()

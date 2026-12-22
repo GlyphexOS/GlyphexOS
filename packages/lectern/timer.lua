@@ -51,6 +51,11 @@ end
 -- outcome: done (the banner was closed), stopped, sleep, closed (the book was closed)
 local HISTORY = (gx.paths and gx.paths.home or "/home/reader") .. "/.local/share/glyphex/reading-timers.tsv"
 
+local function pages_now()
+  local p = R.view and R.view:book_pages()
+  return p
+end
+
 local function log_session(outcome)
   if not st.started_utc or st.logged then return end
   st.logged = true
@@ -81,11 +86,6 @@ function T.label()
   local s = T.left_ms() // 1000
   if s >= 60 then return trf("%s min", (s // 60 + (s % 60 >= 30 and 1 or 0))) end
   return s .. " s"
-end
-
-local function pages_now()
-  local p = R.view and R.view:book_pages()
-  return p
 end
 
 -- ---------------------------------------------------------------- the pictures

@@ -62,6 +62,8 @@ static void last_sleep(const char *what, const char *depth, uint32_t crumb_reg, 
 
 /* ---- the lock screen's neighbours */
 static bool closed, sleep_cover = true;
+static int gauge = 53, shown = -1, drawn;
+bool powermon_status(struct pm_status *st) { memset(st, 0, sizeof(*st)); st->valid = true; st->percent = gauge; return true; }
 static struct { uint32_t at; int type; } script[16];     /* type: an input event, or 100 = cover opens, 101 = cover closes silently */
 static int nscript, pos;
 bool cover_closed(void) { return closed; }
@@ -71,6 +73,7 @@ bool input_wait(struct input_event *ev, uint32_t timeout)
     while (pos < nscript && script[pos].at <= end) {
         if (script[pos].at > now_ms) now_ms = script[pos].at;
         int t = script[pos++].type;
+        if (t == 102) { gauge = 51; continue; }      /* the fuel gauge catches up after a wake */
         if (t == 100 || t == EV_COVER_OPENED) closed = false;
         if (t == 101 || t == EV_COVER_CLOSED) closed = true;
         if (t >= 100) continue;
@@ -93,7 +96,7 @@ struct gfx_image *users_avatar_load(const char *n, int s) { return NULL; }
 void users_avatar_draw(const struct gfx_image *i, int x, int y, int r, int b) {}
 bool screens_draw_picture(const char *w, int f) { return false; }
 void screens_text(const char *w, char *o, size_t n) { o[0] = 0; }
-int ui_draw_battery(int x, int y) { return 0; }
+int ui_draw_battery(int x, int y) { shown = gauge; drawn++; return 0; }
 bool ui_hit(const struct rect *r, int x, int y, int m) { return false; }
 void unix_to_ktm(uint64_t t, struct ktm *k) { memset(k, 0, sizeof(*k)); }
 int64_t tz_local(int64_t t) { return t; }
@@ -151,6 +154,10 @@ int main(void)
     /* the lock screen */
     lockscreen_set_power_hook(hook);
     int r;
+    /* 0.14.2: the percentage follows the gauge while the lock screen is up */
+    gauge = 53; drawn = 0;
+    r = RUN(false, false, { 5000, 102 }, { 9000, EV_POWER_SHORT });
+    CHECK(r == LS_SLEEP && shown == 51 && drawn == 2, "lock screen battery: shows %d%% after %d draws", shown, drawn);
     for (int boot = 0; boot < 2; boot++) {
         r = RUN(boot, false, { 2000, EV_COVER_CLOSED });
         CHECK(r == LS_SLEEP && now_ms < 4000, "boot %d: cover closed: %d after %u ms", boot, r, now_ms);

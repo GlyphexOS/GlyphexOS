@@ -240,7 +240,9 @@ local function draw_folder(it, x, y, w, h, pressed)
   local ix, iy = x + (w - ICON) // 2, y + (conf.labels and 24 or (h - ICON) // 2)
   if pressed then S.rrect(x + 10, y + 8, w - 20, h - 16, 24, ui.LIGHT) end
   if lifted(it.key) then S.rrect_outline(x + 8, y + 6, w - 16, h - 12, 24, 5, ui.BLACK) end
-  S.rrect(ix, iy, ICON, ICON, ICON // 5, 0xEE)
+  -- white, not a pale gray: the panel drives a pixel through black on its way
+  -- to any gray, so a gray tile flashed black on every page turn
+  S.rrect(ix, iy, ICON, ICON, ICON // 5, ui.WHITE)
   S.rrect_outline(ix, iy, ICON, ICON, ICON // 5, 3, ui.BLACK)
   local pad = ICON // 10
   local mini = (ICON - 3 * pad) // 2

@@ -250,6 +250,7 @@ static struct {
     uint32_t partials;            /* partial updates since the last full refresh */
     bool     any;
     int      x0, y0, x1, y1;      /* area touched by partial updates since then */
+    uint64_t fast_us;             /* when the last black/white update was */
 } ghost;
 
 static struct {
@@ -397,7 +398,18 @@ static int do_refresh(int kind, int x0, int y0, int x1, int y1)
         uint32_t frac = (uint32_t)((uint64_t)changed * 10000u / ((uint32_t)EPD_WIDTH * EPD_HEIGHT));
         if (frac > 1000) frac = 1000;
         ghost.debt += frac * role_weight(role) / 10;
-        ghost.partials++;
+        /* A finger dragging a slider is a run of dozens of fast updates of one
+         * strip. Counted one by one they reached the "many small updates"
+         * limit, and letting go flashed the screen black; the run counts once
+         * (the area it changed still adds to the debt). */
+        bool run = false;
+        if (role == WF_A2 || role == WF_DU) {
+            uint64_t now = uptime_us();
+            run = ghost.fast_us && now - ghost.fast_us < 500000u;
+            ghost.fast_us = now;
+        }
+        if (!run)
+            ghost.partials++;
         ghost_add(x0, y0, x1, y1);
     }
     return 0;

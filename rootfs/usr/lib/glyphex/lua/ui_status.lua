@@ -329,7 +329,7 @@ function ui.light_popover(anchor, on_change)
         toggle.value = true; toggle:redraw("fast")
         if on_change then on_change() end
       end
-      local w = ui.Slider{ x = r.x + 24, y = r.y + 302, w = r.w - 48, min = 0, max = 100, step = 5, value = L.warmth }
+      local w = ui.Slider{ x = r.x + 24, y = r.y + 314, w = r.w - 48, min = 0, max = 100, step = 5, value = L.warmth }
       w.on_preview = function(_, v) gx.light.preview(gx.light.get().brightness, v) end
       w.on_change = function(_, v) gx.light.set{ warmth = v, on = true }; if on_change then on_change() end end
       return { toggle, b, w }

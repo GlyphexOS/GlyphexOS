@@ -245,6 +245,10 @@ be lost. The wake line says `PMIC key pressed / line low / no / not armed`;
 - `/var/log/power.log` now gets one row per minute only during the first 30
   minutes of a boot, then one every 10 minutes.
 
+The fuel gauge does not count while the SoC is stopped and catches up a few
+seconds after waking, so a sleep is accounted 8 s after the wake (two sleeps
+in quick succession count as one).
+
 Time left uses the learned average drain once 3 hours awake have been seen
 (before that: the smoothed current, marked "learning"). Capacity comes from
 counting the charge (mAh) used over discharges of at least 15 % without

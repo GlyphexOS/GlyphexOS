@@ -719,15 +719,21 @@ void powermon_sleep_begin(void)
     learn_save(true);
 }
 
-void powermon_sleep_end(uint32_t slept_ms)
+/* The fuel gauge does not count while the SoC is stopped: right after a wake it
+ * still reads what it read before the sleep and catches up a few seconds later.
+ * Accounted at once, three hours asleep came out as "0 mAh (53% -> 53%)" and the
+ * drop was then booked as awake use, so the sleep is accounted a little later. */
+#define GAUGE_SETTLE_US 8000000u
+static struct { bool on; uint64_t due_us; struct battery_info before; uint32_t slept_ms, wall_end; } nap;
+
+static void account_sleep(void)
 {
-    struct battery_info before = bat;
-    uint32_t wall_end = (uint32_t)time_wallclock();
-    read_battery();
-    float h = (float)slept_ms / 3600000.0f;
-    bool ext = bat.usb_power || bat.adapter_power || before.usb_power || before.adapter_power;
+    if (!nap.on || uptime_us() < nap.due_us) return;
+    nap.on = false;
+    float h = (float)nap.slept_ms / 3600000.0f;
+    bool ext = bat.usb_power || bat.adapter_power || nap.before.usb_power || nap.before.adapter_power;
     if (!ext && h > 0.05f) {
-        int dmah = before.remain_mah - bat.remain_mah;
+        int dmah = nap.before.remain_mah - bat.remain_mah - (int)sess.mah;   /* less what was used since */
         if (dmah < 0) dmah = 0;
         ls.sleep_mah += (float)dmah;
         ls.sleep_h += h;
@@ -735,15 +741,31 @@ void powermon_sleep_end(uint32_t slept_ms)
         ls.out_mah_total += (float)dmah;
         if (seg.on) seg.mah += (float)dmah;
         ls_dirty = true;
-        hist_line("asleep", wall_end - slept_ms / 1000, slept_ms / 1000, before.percent, bat.percent, (float)dmah);
-        LOGI("asleep %lu min: %d mAh (%d%% -> %d%%), average %.2f mA", (unsigned long)(slept_ms / 60000), dmah,
-             before.percent, bat.percent, (double)((float)dmah / h));
-        energy_sleep(slept_ms, (int)(dmah * 3800));          /* mAh at ~3.8 V -> uWh */
+        hist_line("asleep", nap.wall_end - nap.slept_ms / 1000, nap.slept_ms / 1000, nap.before.percent, bat.percent,
+                  (float)dmah);
+        LOGI("asleep %lu min: %d mAh (%d%% -> %d%%), average %.2f mA", (unsigned long)(nap.slept_ms / 60000), dmah,
+             nap.before.percent, bat.percent, (double)((float)dmah / h));
+        energy_sleep(nap.slept_ms, (int)(dmah * 3800));      /* mAh at ~3.8 V -> uWh */
+        if (sess.on) sess.p0 = bat.percent;                  /* the awake period starts from here */
     } else if (!ext) {
-        energy_sleep(slept_ms, 0);
+        energy_sleep(nap.slept_ms, 0);
     }
-    session_open();
     learn_save(true);
+}
+
+void powermon_sleep_end(uint32_t slept_ms)
+{
+    if (nap.on) {                       /* asleep again before the last one was accounted: one long sleep */
+        nap.slept_ms += slept_ms;
+    } else {
+        nap.before = bat;
+        nap.slept_ms = slept_ms;
+        nap.on = true;
+    }
+    nap.wall_end = (uint32_t)time_wallclock();
+    nap.due_us = uptime_us() + GAUGE_SETTLE_US;
+    read_battery();
+    session_open();
 }
 
 void powermon_stats(struct battery_stats *bs)
@@ -890,6 +912,7 @@ static void monitor_task(void *arg)
     for (;;) {
         vTaskDelay(pdMS_TO_TICKS(have_bat && (bat.usb_power || bat.adapter_power) ? POLL_PLUGGED_MS : POLL_MS));
         read_battery();
+        account_sleep();
         if (!boot_done_flag) continue;
         energy_tick(have_bat && !bat.usb_power && !bat.adapter_power, have_bat ? -battery_power_mw(&bat) : -1,
                     have_bat ? bat.percent : -1);
